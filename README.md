@@ -4,19 +4,18 @@
   <img src="https://github.com/user-attachments/assets/260ce434-1501-42d1-a944-c75fbffcbf7c" alt="Auralyne logo" width="100" />
 </p>
 
-<h3 align="center">Local AI. Real hardware. Your ideas.</h3>
+<h3 align="center">Local AI. Made simple.</h3>
 
 <p align="center">
-  An AI-powered development environment for Arduino, ESP32, and embedded systems.
+  Discover and run AI models directly on your computer.
   <br />
-  Write code, explore solutions, and develop firmware with AI running on your own hardware.
+  No technical experience required. No data collection. Your AI, your hardware, your control.
 </p>
 
 <p align="center">
-  <a href="#the-vision">The vision</a> ·
-  <a href="#see-it-in-action">Demo</a> ·
+  <a href="#the-vision">Vision</a> ·
   <a href="#features">Features</a> ·
-  <a href="#architecture--technology">Architecture</a> ·
+  <a href="#marketplace">Marketplace</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -24,142 +23,111 @@
 
 ## The vision
 
-**Embedded development should feel more accessible, without taking control away from the developer.**
+**Local AI should be accessible to everyone.**
 
-Auralyne is a local-first AI development environment built around the intersection of AI-assisted coding, microcontrollers, and electronics.
+Auralyne makes running AI locally simple, even if you've never used a local model before.
 
-The goal is to bring AI assistance closer to the hardware development workflow — from understanding an existing project to writing firmware and investigating errors.
+On first launch, Auralyne analyzes your computer, recommends suitable AI models, and automatically installs the version of [llama.cpp](https://github.com/ggml-org/llama.cpp) best suited to your hardware and configuration.
 
-Designed with local AI at its core, Auralyne aims to give developers greater control over their models, their configuration, and their projects.
+No need to manually choose inference engines, search for compatible builds, or figure out which models your computer can handle.
 
-## See it in action
-
-<p align="center">
-  <img
-    src="./assets/auralyne-demo.gif"
-    alt="Auralyne — local AI coding assistant demonstration"
-    width="900"
-  />
-</p>
-
-<p align="center">
-  <em>From an idea to code, with AI as your development partner.</em>
-</p>
+Just install Auralyne, choose a model, and start using local AI.
 
 ## Features
 
-### AI-assisted development
+### Simple setup
 
-- **AI coding agent** — Generate, explain, and modify code with AI assistance.
-- **Project-aware workflows** — Work with existing project files and code.
-- **Debugging assistance** — Investigate errors and explore possible solutions.
+- **Automatic hardware detection** — Identify your system's capabilities and available resources.
+- **Automatic llama.cpp installation** — Install a suitable inference engine build for your hardware.
+- **Model recommendations** — Discover models selected according to your computer's capabilities.
+- **Model imports** — Add your own compatible models.
 
-### Built for embedded systems
+### AI marketplace
 
-- **Arduino and ESP32** — Focused on microcontroller development.
-- **Libraries and pin guidance** — Get assistance with board-specific details and hardware integration.
-- **Hardware-oriented workflows** — A foundation for connecting firmware development with electronics and wiring.
+- **1,000+ AI models** — Explore models for coding, reasoning, writing, vision, and more.
+- **Direct downloads** — Discover and download models inside Auralyne.
+- **Personal model collection** — Import and manage your own models.
 
-### Local-first AI
+The marketplace is still being improved. Model descriptions, compatibility information, and recommendations may not always be accurate. More reliable discovery and filtering are planned.
 
-- **Local model inference** — Run compatible GGUF models through [`llama.cpp`](https://github.com/ggml-org/llama.cpp).
-- **Configurable inference** — Adjust supported model settings to suit your hardware and workflow.
-- **Greater control** — Keep local inference on your own machine when using local models.
+### Your AI, your way
 
-*Capabilities and hardware support are actively evolving.*
+- **Model customization** — Configure supported inference settings for every model.
+- **Conversation history** — Keep and manage your previous conversations.
+- **Adaptive context management** — Adapt conversation history to model context limits.
+- **Text copy and paste** — Easily reuse external and AI-generated content.
 
-## Architecture & technology
+### Work with your files
 
-Auralyne combines a desktop application, a web-based user interface, a native backend, local model inference, and persistent data storage.
+- **Documents** — Read and analyze supported document formats.
+- **Images** — Analyze images with compatible vision models.
+- **SQL databases** — Work with supported databases through AI assistance.
 
-### Technology stack
+Supported formats and capabilities depend on the selected model and integrations.
 
-| Layer | Technology | Official documentation |
-|---|---|---|
-| Desktop framework | [Tauri](https://tauri.app/) | [Architecture](https://tauri.app/concept/architecture/) · [Process model](https://tauri.app/concept/process-model/) |
-| Frontend | [React](https://react.dev/) | [Learn React](https://react.dev/learn) · [API reference](https://react.dev/reference/react) |
-| Build tooling | [Vite](https://vite.dev/) | [Getting started](https://vite.dev/guide/) · [Configuration](https://vite.dev/config/) |
-| Native backend | [Rust](https://www.rust-lang.org/) | [The Rust Book](https://doc.rust-lang.org/book/) · [Standard library](https://doc.rust-lang.org/std/) |
-| Local inference | [llama.cpp](https://github.com/ggml-org/llama.cpp) | [Repository](https://github.com/ggml-org/llama.cpp) · [Build instructions](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md) |
-| Model format | [GGUF](https://github.com/ggml-org/llama.cpp/wiki) | [llama.cpp documentation and wiki](https://github.com/ggml-org/llama.cpp/wiki) |
-| Database | [SQLite](https://sqlite.org/) | [Documentation](https://sqlite.org/docs.html) · [SQL language](https://sqlite.org/lang.html) |
-| Web technologies | [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) · [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) · [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | [MDN Web Docs](https://developer.mozilla.org/) |
+### Privacy first
 
-### How the architecture fits together
+**Auralyne collects absolutely no user data.**
 
-- **Desktop layer:** Tauri connects the desktop application to its native capabilities through a WebView and a Rust-based core.
-- **Interface layer:** React handles the component-based user interface, while Vite provides the development server and build tooling.
-- **Backend layer:** Rust provides native application functionality and access to system-level operations.
-- **AI layer:** `llama.cpp` provides local inference for compatible GGUF models.
-- **Persistence layer:** SQLite stores application data locally.
+- No telemetry.
+- No analytics.
+- No tracking.
+- No collection of conversations or personal files.
 
+Local model inference runs on your own computer. External services, when configured and used by the user, remain subject to their own privacy policies.
 
-## Local AI & model ecosystem
+---
 
-Auralyne is designed to work with compatible local GGUF models through `llama.cpp`.
+## Marketplace
 
-Actual performance depends on the model architecture, quantization, context size, available memory, and hardware acceleration.
+Auralyne brings a large collection of AI models into one interface, eliminating much of the manual work involved in finding and installing local models.
 
-### Model and inference references
+With over 1,000 models available to explore, users can discover different AI capabilities without constantly switching between platforms.
 
-| Resource | Description |
+The marketplace is still under development. Improving model information, hardware compatibility detection, search accuracy, and recommendations is a priority.
+
+## Technology
+
+| Component | Technology |
 |---|---|
-| [`llama.cpp`](https://github.com/ggml-org/llama.cpp) | C/C++ inference engine for supported language models |
-| [GGUF format documentation](https://github.com/ggml-org/llama.cpp/wiki) | References for the model file format and ecosystem |
-| [Hugging Face Hub](https://huggingface.co/models) | Discover publicly available models |
-| [Hugging Face GGUF documentation](https://huggingface.co/docs/hub/gguf) | Learn about GGUF model files |
-| [Hugging Face Transformers documentation](https://huggingface.co/docs/transformers/index) | Reference for model architectures and machine learning workflows |
-
-These are ecosystem references, not a guarantee that every model, format, or external service is supported directly by Auralyne.
-
-## Embedded development resources
-
-Auralyne focuses on the workflow around microcontrollers and firmware development.
-
-| Resource | What it covers |
-|---|---|
-| [Arduino documentation](https://docs.arduino.cc/) | Boards, programming, libraries, and development tools |
-| [Arduino language reference](https://docs.arduino.cc/language-reference/) | Core language functions and syntax |
-| [Arduino libraries](https://docs.arduino.cc/libraries/) | Library discovery and documentation |
-| [Espressif documentation](https://docs.espressif.com/) | Official ESP32 and Espressif technical documentation |
-| [ESP-IDF programming guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/) | Espressif's development framework for ESP32 |
-| [ESP32 technical documents](https://www.espressif.com/en/support/documents/technical-documents/esp32-) | Hardware manuals and technical references |
-| [PlatformIO documentation](https://docs.platformio.org/) | An additional reference for embedded development workflows |
-
-The availability of a reference does not imply that its associated toolchain is fully integrated into Auralyne.
+| Desktop application | [Tauri](https://tauri.app/) |
+| Frontend | [React](https://react.dev/) |
+| Build tooling | [Vite](https://vite.dev/) |
+| Native backend | [Rust](https://www.rust-lang.org/) |
+| Local inference | [llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| Model format | [GGUF](https://github.com/ggml-org/llama.cpp/wiki) |
+| Database | [SQLite](https://sqlite.org/) |
 
 ## Roadmap
 
-Auralyne is under active development. This roadmap describes areas of work, not guaranteed release dates.
+Auralyne is actively evolving. Planned features include:
 
-- [x] Desktop application foundation
-- [x] Local-first architecture
-- [x] Initial GGUF model integration
-- [ ] Improve autonomous coding and multi-step workflows
-- [ ] Strengthen compilation and debugging assistance
-- [ ] Expand board and library support
-- [ ] Improve model downloads and management
-- [ ] Develop hardware and wiring visualization
-- [ ] Refine the overall user experience
+### Extensibility
+- [ ] Plugin management.
+- [ ] Public SDK for developers to create their own integrations and tools.
 
-## Design principles
+### Creative AI tools
+- [ ] AI-assisted video editing.
+- [ ] Photo editing.
+- [ ] Image generation.
+- [ ] Video generation.
+- [ ] Music creation.
+- [ ] Speech recognition and voice features.
 
-| Principle | What it means |
-|---|---|
-| **Local first** | Prioritize local inference and user control. |
-| **Developer focused** | Keep the workflow centered on real projects. |
-| **Hardware aware** | Build around the needs of embedded development. |
-| **Configurable** | Make relevant model settings accessible. |
-| **Iterative** | Develop, test, and improve through feedback. |
+### Improvements
+- [ ] More accurate marketplace recommendations and compatibility information.
+- [ ] Better model discovery and management.
+- [ ] Inference and performance optimizations.
+- [ ] Expanded model and hardware support.
 
 ## Project status
 
-Auralyne is an independent project in active development. Its features, supported models, and workflows may change as development continues.
+Auralyne is an independent project under active development. Features, model support, and integrations may evolve between releases. Roadmap items are planned, not guaranteed release dates.
 
-The long-term goal is to create a cohesive environment where AI-assisted software development and embedded hardware projects work together naturally.
+The goal is to make local AI as easy to use as any other desktop application, while keeping users in control of their models, hardware, and data.
 
 ## Feedback & contributions
 
-Ideas, feedback, and suggestions are welcome.
+Ideas, feedback, bug reports, and contributions are welcome.
 
-If you're interested in local AI, embedded development, or the intersection of software and hardware, follow the project's progress and share your thoughts.
+If you're interested in local AI and making it accessible to everyone, follow Auralyne's development and share your thoughts.
