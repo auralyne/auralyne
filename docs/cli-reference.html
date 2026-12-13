@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI auralyne — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="cli-reference.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · SDKs · CLI</div>
+    <h1>CLI <code style="font-size:.6em">auralyne</code></h1>
+    <p class="lead">Deux implémentations du même CLI, zéro dépendance : <strong>Node.js</strong> (<code>sdk/bin/auralyne.mjs</code>, packagé dans <code>@auralyne/sdk</code>) et <strong>Python</strong> (<code>sdk-python/auralyne/cli.py</code>, exposé via <code>[project.scripts]</code>).</p>
+
+    <h2>Installation</h2>
+<pre><code><span class="c"># Node — le binaire est inclus dans le package SDK</span>
+npm install -g @auralyne/sdk
+<span class="c"># ou sans install :</span>
+node sdk/bin/auralyne.mjs &lt;commande&gt;
+
+<span class="c"># Python</span>
+pip install auralyne
+<span class="c"># → la commande `auralyne` est disponible</span></code></pre>
+
+    <h2>Configuration</h2>
+    <p>Auth et URL via flags ou variables d'environnement :</p>
+    <table>
+      <tr><th>Variable</th><th>Équivalent flag</th><th>Défaut</th></tr>
+      <tr><td><code>AURALYNE_API_KEY</code></td><td><code>--api-key</code></td><td>— (requis sauf health/plugin init)</td></tr>
+      <tr><td><code>AURALYNE_BASE_URL</code></td><td><code>--base-url</code></td><td><code>http://127.0.0.1:8787</code></td></tr>
+    </table>
+    <p>Ajoutez <code>--json</code> à n'importe quelle commande pour la sortie brute JSON (parfait pour scripts/CI).</p>
+
+    <h2>Référence complète</h2>
+    <table>
+      <tr><th>Commande</th><th>Description</th></tr>
+      <tr><td><code>auralyne status</code></td><td>Statut API + modèle chargé + uptime</td></tr>
+      <tr><td><code>auralyne health</code></td><td>Health check public (sans clé)</td></tr>
+      <tr><td><code>auralyne models list</code></td><td>Lister les modèles GGUF découverts</td></tr>
+      <tr><td><code>auralyne models load &lt;id&gt;</code></td><td>Charger un modèle en mémoire</td></tr>
+      <tr><td><code>auralyne models unload &lt;id&gt;</code></td><td>Décharger un modèle</td></tr>
+      <tr><td><code>auralyne runtime status</code></td><td>État du runtime llama.cpp</td></tr>
+      <tr><td><code>auralyne runtime hardware</code></td><td>GPU/CPU/RAM détectés</td></tr>
+      <tr><td><code>auralyne chat "&lt;message&gt;"</code></td><td>Envoyer un message (chat simple)</td></tr>
+      <tr><td><code>auralyne chat "&lt;msg&gt;" --stream</code></td><td>Réponse en streaming SSE</td></tr>
+      <tr><td><code>auralyne chats</code></td><td>Lister les conversations</td></tr>
+      <tr><td><code>auralyne tools list</code></td><td>Lister tous les tools (builtins + plugins + MCP)</td></tr>
+      <tr><td><code>auralyne tools execute &lt;name&gt; [json-args]</code></td><td>Exécuter un tool</td></tr>
+      <tr><td><code>auralyne plugins list</code></td><td>Plugins unifiés (kind: tool/pack/skill/mcp)</td></tr>
+      <tr><td><code>auralyne plugins install &lt;path&gt; [--overwrite]</code></td><td>Installer dossier ou .zip (kind auto-détecté)</td></tr>
+      <tr><td><code>auralyne plugins enable|disable|delete &lt;id&gt;</code></td><td>Cycle de vie</td></tr>
+      <tr><td><code>auralyne skills</code></td><td>Lister les skills</td></tr>
+      <tr><td><code>auralyne mcp list</code></td><td>Connecteurs MCP + sessions</td></tr>
+      <tr><td><code>auralyne mcp status|start|stop &lt;id&gt;</code></td><td>Cycle de vie MCP</td></tr>
+      <tr><td><code>auralyne mcp enable|disable|delete &lt;id&gt;</code></td><td>Gestion connecteur</td></tr>
+      <tr><td><code>auralyne marketplace catalog</code></td><td>Catalogue complet</td></tr>
+      <tr><td><code>auralyne marketplace updates</code></td><td>Entrées avec update disponible</td></tr>
+      <tr><td><code>auralyne marketplace install &lt;id&gt;</code></td><td>Installer/mettre à jour depuis le catalogue</td></tr>
+      <tr><td><code>auralyne dev stats</code></td><td>Statistiques d'usage</td></tr>
+      <tr><td><code>auralyne dev requests [n]</code></td><td>Dernières requêtes API</td></tr>
+      <tr><td><code>auralyne dev errors [n]</code></td><td>Dernières erreurs API</td></tr>
+      <tr><td><code>auralyne keys list</code></td><td>Lister les clés API</td></tr>
+      <tr><td><code>auralyne keys create &lt;nom&gt; [--scopes a,b]</code></td><td>Créer une clé (affichée une fois)</td></tr>
+      <tr><td><code>auralyne keys revoke &lt;id&gt;</code></td><td>Révoquer une clé</td></tr>
+      <tr><td><code>auralyne storage get|put|list|delete &lt;plugin&gt; [key] [value]</code></td><td>Storage JSON par plugin</td></tr>
+      <tr><td><code>auralyne plugin init &lt;dir&gt; --kind tool|skill|pack|mcp</code></td><td>Scaffolder un plugin</td></tr>
+    </table>
+
+    <h2>Exemples concrets</h2>
+<pre><code><span class="c"># Statut rapide</span>
+$ auralyne status
+service: auralyne-api  v0.1.0  uptime: 2h14m
+model:   qwen3-8b.Q4_K_M.gguf (loaded)
+runtime: llama.cpp — gpu: cuda, vram: 9.2/12 GB
+
+<span class="c"># Chat simple</span>
+$ auralyne chat "Explique l'inversion de contrôle en une phrase"
+L'inversion de contrôle est le principe où le framework appelle votre code
+plutôt que l'inverse — comme un événement qui déclenche un handler.
+
+<span class="c"># Chat en streaming</span>
+$ auralyne chat "Raconte une blague" --stream
+Pourquoi les programmeurs… <span class="c">(tokens au fil de l'eau)</span>
+
+<span class="c"># Exécuter un tool plugin</span>
+$ auralyne tools execute calc_eval '{"expression":"sqrt(144)*2"}'
+{"result":24}
+
+<span class="c"># Installer un plugin depuis un dossier ou un zip</span>
+$ auralyne plugins install ./mon-plugin --overwrite
+{"status":"installed","id":"mon-plugin","kind":"pack"}
+
+<span class="c"># Voir les mises à jour marketplace</span>
+$ auralyne marketplace updates
+pack-security  installed=1.0.0  catalog=1.2.0  update_available=true
+
+<span class="c"># Créer une clé scopée pour un bot</span>
+$ auralyne keys create "mon-bot" --scopes models:read,chats:write,tools:execute
+id: key_abc123
+key: aur_xxxxxxxxxxxxxxxx  <span class="c"># affichée UNE SEULE FOIS</span></code></pre>
+
+    <h2><code>plugin init</code> — scaffolding</h2>
+<pre><code>$ auralyne plugin init ./plugins/mon-outil --kind tool --name "Mon Outil" --description "Fait des trucs"
+created ./plugins/mon-outil/tool.json
+created ./plugins/mon-outil/scripts/run.ps1
+
+Plugin 'mon_outil' scaffolded (tool). Install with:
+  auralyne plugins install "./plugins/mon-outil"
+
+<span class="c"># Les 4 kinds produisent :</span>
+<span class="c"># tool → tool.json + scripts/</span>
+<span class="c"># skill → SKILL.md</span>
+<span class="c"># pack  → pack.json + skills/ + tools/ + mcp.json</span>
+<span class="c"># mcp   → mcp.json (connecteur stdio)</span></code></pre>
+    <div class="tip">Le CLI Node importe <code>dist/client.js</code> — lancez <code>npm run build</code> dans <code>sdk/</code> après modification des sources. Le CLI Python utilise le package directement.</div>
+
+    <footer class="page-foot">← <a href="sdk-examples.html">Exemples SDK</a> · <a href="api-overview.html">Référence API →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

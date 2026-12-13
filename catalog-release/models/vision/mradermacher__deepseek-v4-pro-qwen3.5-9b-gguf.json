@@ -1,0 +1,258 @@
+{
+  "id": "mradermacher__deepseek-v4-pro-qwen3.5-9b-gguf",
+  "name": "DeepSeek-V4-Pro-Qwen3.5-9B",
+  "publisher": "mradermacher",
+  "description": "DeepSeek-V4-Pro-Qwen3.5-9B.",
+  "repo_id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "text-generation-inference",
+    "unsloth",
+    "qwen3_5",
+    "reasoning",
+    "distillation",
+    "deepseek",
+    "sft",
+    "rl",
+    "gspo",
+    "math"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.f16.gguf",
+          "size_bytes": 18407323552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18407323552
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q8_0.gguf",
+          "size_bytes": 9786062752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9786062752
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q6_K.gguf",
+          "size_bytes": 7558903712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7558903712
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q5_K_M.gguf",
+          "size_bytes": 6642546592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6642546592
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q5_K_S.gguf",
+          "size_bytes": 6472644512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6472644512
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q4_K_M.gguf",
+          "size_bytes": 5780092832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5780092832
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q4_K_S.gguf",
+          "size_bytes": 5488555936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5488555936
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q3_K_L.gguf",
+          "size_bytes": 5048514464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5048514464
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q3_K_M.gguf",
+          "size_bytes": 4737611680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4737611680
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q3_K_S.gguf",
+          "size_bytes": 4364023712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4364023712
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.IQ4_XS.gguf",
+          "size_bytes": 5357877152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5357877152
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-9B.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-9B.Q2_K.gguf",
+          "size_bytes": 3914971040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3914971040
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 24546,
+  "likes": 4,
+  "last_modified": "2026-10-10T18:22:28.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 24,546 downloads, 4 likes"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ggml-org__voxtral-mini-3b-2507-gguf",
+  "name": "Voxtral-Mini-3B-2507",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Voxtral-Mini-3B-2507 — Mistral speech model (ASR+speech).",
+  "repo_id": "ggml-org/Voxtral-Mini-3B-2507-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Voxtral-Mini-3B-2507-GGUF/resolve/main/Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+          "size_bytes": 2473001920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2473001920
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/Voxtral-Mini-3B-2507-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 74634,
+  "likes": 6,
+  "last_modified": "2025-07-24T21:17:52.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 74,634 downloads, 6 likes"
+}

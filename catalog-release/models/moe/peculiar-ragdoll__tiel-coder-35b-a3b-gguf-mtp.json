@@ -1,0 +1,244 @@
+{
+  "id": "peculiar-ragdoll__tiel-coder-35b-a3b-gguf-mtp",
+  "name": "Tiel-Coder-35B-A3B-GGUF-MTP",
+  "publisher": "peculiar-ragdoll",
+  "description": "Tiel-Coder-35B-A3B MTP — coder MoE.",
+  "repo_id": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen35moe",
+    "moe",
+    "imatrix",
+    "unsloth-dynamic",
+    "mtp",
+    "speculative-decoding",
+    "agentic-coding",
+    "token-efficient",
+    "vision",
+    "image-text-to-text"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 32233201504,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q6_K_XL.gguf",
+          "size_bytes": 32233201504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 25331474304,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q5_K_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q5_K_S.gguf",
+          "size_bytes": 25331474304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 26981932896,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q5_K_XL.gguf",
+          "size_bytes": 26981932896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 21282439008,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S.gguf",
+          "size_bytes": 21282439008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 22749880160,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "size_bytes": 22749880160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 17234935648,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+          "size_bytes": 17234935648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 14066147200,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-IQ3_S.gguf",
+          "size_bytes": 14066147200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18119933792,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+          "size_bytes": 18119933792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 12680052576,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q2_K_XL.gguf",
+          "size_bytes": 12680052576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 38840606560,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf",
+          "size_bytes": 38840606560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "mit",
+  "website": "https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 68,
+  "is_new": true,
+  "downloads": 2153820,
+  "likes": 371,
+  "last_modified": "2026-10-25T15:44:54.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 2,153,820 downloads, 371 likes"
+}

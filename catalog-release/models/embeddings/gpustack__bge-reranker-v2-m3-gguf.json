@@ -1,0 +1,89 @@
+{
+  "id": "gpustack__bge-reranker-v2-m3-gguf",
+  "name": "bge-reranker-v2-m3",
+  "publisher": "gpustack",
+  "description": "bge-reranker-v2-m3 GGUF — multilingual reranker for search, not chat.",
+  "repo_id": "gpustack/bge-reranker-v2-m3-GGUF",
+  "categories": [
+    "classification",
+    "embeddings",
+    "lightweight",
+    "reranking"
+  ],
+  "tags": [
+    "sentence-transformers",
+    "gguf",
+    "transformers",
+    "text-embeddings-inference",
+    "text-classification",
+    "multilingual",
+    "arxiv:2312.15503",
+    "arxiv:2402.03216",
+    "endpoints_compatible",
+    "feature-extraction"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "total_bytes": 366467488,
+      "files": [
+        {
+          "filename": "bge-reranker-v2-m3-Q2_K.gguf",
+          "url": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/main/bge-reranker-v2-m3-Q2_K.gguf",
+          "size_bytes": 366467488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 1159776896,
+      "files": [
+        {
+          "filename": "bge-reranker-v2-m3-FP16.gguf",
+          "url": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/main/bge-reranker-v2-m3-FP16.gguf",
+          "size_bytes": 1159776896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 34863,
+  "likes": 42,
+  "last_modified": "2024-09-29T07:18:36.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 34,863 downloads, 42 likes"
+}

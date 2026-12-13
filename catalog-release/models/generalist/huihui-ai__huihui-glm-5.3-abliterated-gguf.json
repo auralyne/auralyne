@@ -1,0 +1,138 @@
+{
+  "id": "huihui-ai__huihui-glm-5.3-abliterated-gguf",
+  "name": "Huihui-GLM-5.3-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated GLM-5.3 — huge MoE.",
+  "repo_id": "huihui-ai/Huihui-GLM-5.3-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "huihui",
+    "unsloth",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:zai-org/GLM-5.3",
+    "base_model:quantized:zai-org/GLM-5.3",
+    "endpoints_compatible"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ1_S",
+      "total_bytes": 216715365920,
+      "files": [
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-UD-IQ1_S-00001-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-UD-IQ1_S-00001-of-00006.gguf",
+          "size_bytes": 9428704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-UD-IQ1_S-00002-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-UD-IQ1_S-00002-of-00006.gguf",
+          "size_bytes": 49968868928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-UD-IQ1_S-00003-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-UD-IQ1_S-00003-of-00006.gguf",
+          "size_bytes": 49728982688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-UD-IQ1_S-00004-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-UD-IQ1_S-00004-of-00006.gguf",
+          "size_bytes": 49210788064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-UD-IQ1_S-00005-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-UD-IQ1_S-00005-of-00006.gguf",
+          "size_bytes": 49471673632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-UD-IQ1_S-00006-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-UD-IQ1_S-00006-of-00006.gguf",
+          "size_bytes": 18325623904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 102235095552,
+      "files": [
+        {
+          "filename": "patch-unsloth-Q2/Huihui-GLM-5.3-abliterated-GGUF-patch-Q2-2.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF/resolve/main/patch-unsloth-Q2/Huihui-GLM-5.3-abliterated-GGUF-patch-Q2-2.gguf",
+          "size_bytes": 102235095552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ1_S",
+  "license": "mit",
+  "website": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 25924,
+  "likes": 73,
+  "last_modified": "2026-11-01T04:54:14.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 25,924 downloads, 73 likes"
+}

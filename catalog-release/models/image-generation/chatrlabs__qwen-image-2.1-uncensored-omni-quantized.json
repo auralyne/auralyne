@@ -1,0 +1,153 @@
+{
+  "id": "chatrlabs__qwen-image-2.1-uncensored-omni-quantized",
+  "name": "Qwen-Image-2.1-Uncensored-Omni-Quantized",
+  "publisher": "chatrlabs",
+  "description": "Uncensored omni-quantized Qwen-Image-2.1 — image gen with fewer refusals.",
+  "repo_id": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "diffusers",
+    "safetensors",
+    "gguf",
+    "qwen-image",
+    "qwen-image-2.1",
+    "text-to-image",
+    "image-editing",
+    "fp8",
+    "int8",
+    "nvfp4",
+    "nf4",
+    "quantized"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-step90000-BF16.gguf",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/main/qwen-image-2.1-step90000-BF16.gguf",
+          "size_bytes": 14230297376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14230297376
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-step90000-Q8_0.gguf",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/main/qwen-image-2.1-step90000-Q8_0.gguf",
+          "size_bytes": 7687183136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7687183136
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-step90000-Q6_K.gguf",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/main/qwen-image-2.1-step90000-Q6_K.gguf",
+          "size_bytes": 5996878624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5996878624
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-step90000-Q5_K_M.gguf",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/main/qwen-image-2.1-step90000-Q5_K_M.gguf",
+          "size_bytes": 5212543776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5212543776
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-step90000-Q4_0.gguf",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/main/qwen-image-2.1-step90000-Q4_0.gguf",
+          "size_bytes": 4197522208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4197522208
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-step90000-Q4_K_M.gguf",
+          "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/main/qwen-image-2.1-step90000-Q4_K_M.gguf",
+          "size_bytes": 4474346272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4474346272
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 45,
+  "is_new": true,
+  "downloads": 515591,
+  "likes": 915,
+  "last_modified": "2026-11-23T01:41:20.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 515,591 downloads, 915 likes"
+}

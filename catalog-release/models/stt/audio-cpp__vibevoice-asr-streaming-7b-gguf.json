@@ -1,0 +1,102 @@
+{
+  "id": "audio-cpp__vibevoice-asr-streaming-7b-gguf",
+  "name": "VibeVoice-ASR-Streaming-7B",
+  "publisher": "audio-cpp",
+  "description": "GGUF of VibeVoice-ASR-Streaming-7B — streaming speech-to-text. For transcription pipelines.",
+  "repo_id": "audio-cpp/VibeVoice-ASR-Streaming-7B-GGUF",
+  "categories": [
+    "generalist",
+    "stt"
+  ],
+  "tags": [
+    "gguf",
+    "audio.cpp",
+    "asr",
+    "streaming",
+    "speaker-attributed-transcription",
+    "automatic-speech-recognition",
+    "en",
+    "zh",
+    "es",
+    "pt",
+    "de",
+    "ja"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "vibevoice-asr-streaming-7b-bf16.gguf",
+          "url": "https://huggingface.co/audio-cpp/VibeVoice-ASR-Streaming-7B-GGUF/resolve/main/vibevoice-asr-streaming-7b-bf16.gguf",
+          "size_bytes": 17360678976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17360678976
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "vibevoice-asr-streaming-7b-q8_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/VibeVoice-ASR-Streaming-7B-GGUF/resolve/main/vibevoice-asr-streaming-7b-q8_0.gguf",
+          "size_bytes": 9858232896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9858232896
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "vibevoice-asr-streaming-7b-q4_k.gguf",
+          "url": "https://huggingface.co/audio-cpp/VibeVoice-ASR-Streaming-7B-GGUF/resolve/main/vibevoice-asr-streaming-7b-q4_k.gguf",
+          "size_bytes": 5859083328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5859083328
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/audio-cpp/VibeVoice-ASR-Streaming-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 124923,
+  "likes": 4,
+  "last_modified": "2026-09-09T23:59:46.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 124,923 downloads, 4 likes"
+}

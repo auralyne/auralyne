@@ -1,0 +1,431 @@
+{
+  "id": "microsoft__phi-4-gguf",
+  "name": "Phi-4",
+  "publisher": "microsoft",
+  "description": "Microsoft Phi-4 — strong small reasoning.",
+  "repo_id": "microsoft/Phi-4-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "phi",
+    "nlp",
+    "math",
+    "code",
+    "chat",
+    "conversational",
+    "text-generation",
+    "en",
+    "endpoints_compatible"
+  ],
+  "architecture": "phi",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 29323399360,
+      "files": [
+        {
+          "filename": "phi-4-bf16.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-bf16.gguf",
+          "size_bytes": 29323399360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 15580500160,
+      "files": [
+        {
+          "filename": "phi-4-Q8_0.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q8_0.gguf",
+          "size_bytes": 15580500160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 12030251200,
+      "files": [
+        {
+          "filename": "phi-4-Q6_K.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q6_K.gguf",
+          "size_bytes": 12030251200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 10151579840,
+      "files": [
+        {
+          "filename": "phi-4-Q5_0.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q5_0.gguf",
+          "size_bytes": 10151579840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_1",
+      "total_bytes": 11035660480,
+      "files": [
+        {
+          "filename": "phi-4-Q5_1.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q5_1.gguf",
+          "size_bytes": 11035660480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 10604187840,
+      "files": [
+        {
+          "filename": "phi-4-Q5_K.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q5_K.gguf",
+          "size_bytes": 10604187840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 10151579840,
+      "files": [
+        {
+          "filename": "phi-4-Q5_K_S.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q5_K_S.gguf",
+          "size_bytes": 10151579840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 8383418560,
+      "files": [
+        {
+          "filename": "phi-4-Q4_0.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q4_0.gguf",
+          "size_bytes": 8383418560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 9267499200,
+      "files": [
+        {
+          "filename": "phi-4-Q4_1.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q4_1.gguf",
+          "size_bytes": 9267499200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 9053114560,
+      "files": [
+        {
+          "filename": "phi-4-Q4_K.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q4_K.gguf",
+          "size_bytes": 9053114560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 8440762560,
+      "files": [
+        {
+          "filename": "phi-4-Q4_K_S.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q4_K_S.gguf",
+          "size_bytes": 8440762560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 7363268800,
+      "files": [
+        {
+          "filename": "phi-4-Q3_K.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q3_K.gguf",
+          "size_bytes": 7363268800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 7930155200,
+      "files": [
+        {
+          "filename": "phi-4-Q3_K_L.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q3_K_L.gguf",
+          "size_bytes": 7930155200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 6504747200,
+      "files": [
+        {
+          "filename": "phi-4-Q3_K_S.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q3_K_S.gguf",
+          "size_bytes": 6504747200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 6913835200,
+      "files": [
+        {
+          "filename": "phi-4-IQ3_M.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-IQ3_M.gguf",
+          "size_bytes": 6913835200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 6504747200,
+      "files": [
+        {
+          "filename": "phi-4-IQ3_S.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-IQ3_S.gguf",
+          "size_bytes": 6504747200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 8440762560,
+      "files": [
+        {
+          "filename": "phi-4-IQ4_NL.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-IQ4_NL.gguf",
+          "size_bytes": 8440762560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 8013058240,
+      "files": [
+        {
+          "filename": "phi-4-IQ4_XS.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-IQ4_XS.gguf",
+          "size_bytes": 8013058240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 5547348160,
+      "files": [
+        {
+          "filename": "phi-4-Q2_K.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-Q2_K.gguf",
+          "size_bytes": 5547348160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 6246699200,
+      "files": [
+        {
+          "filename": "phi-4-IQ3_XS.gguf",
+          "url": "https://huggingface.co/microsoft/Phi-4-GGUF/resolve/main/phi-4-IQ3_XS.gguf",
+          "size_bytes": 6246699200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "mit",
+  "website": "https://huggingface.co/microsoft/Phi-4-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 15287,
+  "likes": 210,
+  "last_modified": "2025-11-24T16:58:52.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 15,287 downloads, 210 likes · curated"
+}

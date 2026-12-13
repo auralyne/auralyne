@@ -1,0 +1,170 @@
+{
+  "id": "boldingbuilds__orcarouter_glm-5.3-flash-uncensored-gguf",
+  "name": "orcarouter_GLM-5.3-Flash-Uncensored",
+  "publisher": "BoldingBuilds",
+  "description": "Uncensored GGUF of OrcaRouter GLM-5.3-Flash.",
+  "repo_id": "BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "uncensored",
+    "abliterated",
+    "moe",
+    "glm",
+    "imatrix",
+    "image-text-to-text",
+    "vision",
+    "text-generation",
+    "base_model:orcarouter/GLM-5.3-Flash-Uncensored-FP8",
+    "base_model:quantized:orcarouter/GLM-5.3-Flash-Uncensored-FP8",
+    "endpoints_compatible"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": 320,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "total_bytes": 107466171584,
+      "files": [
+        {
+          "filename": "IQ2_S/GLM-5.3-Flash-Uncensored-IQ2_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ2_S/GLM-5.3-Flash-Uncensored-IQ2_S-00001-of-00003.gguf",
+          "size_bytes": 35986673472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ2_S/GLM-5.3-Flash-Uncensored-IQ2_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ2_S/GLM-5.3-Flash-Uncensored-IQ2_S-00002-of-00003.gguf",
+          "size_bytes": 35549403136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ2_S/GLM-5.3-Flash-Uncensored-IQ2_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ2_S/GLM-5.3-Flash-Uncensored-IQ2_S-00003-of-00003.gguf",
+          "size_bytes": 35930094976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 97104143520,
+      "files": [
+        {
+          "filename": "IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00001-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00001-of-00003.gguf",
+          "size_bytes": 36009226912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00002-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00002-of-00003.gguf",
+          "size_bytes": 35517783296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00003-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00003-of-00003.gguf",
+          "size_bytes": 25577133312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 134305522848,
+      "files": [
+        {
+          "filename": "IQ3_XXS/GLM-5.3-Flash-Uncensored-IQ3_XXS-00001-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ3_XXS/GLM-5.3-Flash-Uncensored-IQ3_XXS-00001-of-00003.gguf",
+          "size_bytes": 45672911040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ3_XXS/GLM-5.3-Flash-Uncensored-IQ3_XXS-00002-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ3_XXS/GLM-5.3-Flash-Uncensored-IQ3_XXS-00002-of-00003.gguf",
+          "size_bytes": 45407495392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ3_XXS/GLM-5.3-Flash-Uncensored-IQ3_XXS-00003-of-00003.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF/resolve/main/IQ3_XXS/GLM-5.3-Flash-Uncensored-IQ3_XXS-00003-of-00003.gguf",
+          "size_bytes": 43225116416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ2_S",
+  "license": "mit",
+  "website": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 34203,
+  "likes": 46,
+  "last_modified": "2026-10-08T15:09:50.000Z",
+  "hardware_min_ram_gb": 99,
+  "hardware_rec_vram_gb": 101,
+  "notes": "HF: 34,203 downloads, 46 likes"
+}

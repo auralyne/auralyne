@@ -1,0 +1,429 @@
+{
+  "id": "bartowski__inkling-2-mini-gguf",
+  "name": "Inkling-2-Mini",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Inkling-2-Mini — small efficient model.",
+  "repo_id": "bartowski/Inkling-2-Mini-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "conversational",
+    "image-text-to-text",
+    "moe",
+    "base_model:thinkingmachines/Inkling-2-Mini",
+    "base_model:quantized:thinkingmachines/Inkling-2-Mini",
+    "endpoints_compatible"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 26,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 52226509632,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-bf16.gguf",
+          "size_bytes": 52226509632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 27820099648,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q8_0.gguf",
+          "size_bytes": 27820099648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 25357317184,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q6_K_L.gguf",
+          "size_bytes": 25357317184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 21216752704,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q5_K_M.gguf",
+          "size_bytes": 21216752704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 19162395712,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q5_K_S.gguf",
+          "size_bytes": 19162395712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 15064977088,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q4_0.gguf",
+          "size_bytes": 15064977088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 16587036352,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q4_1.gguf",
+          "size_bytes": 16587036352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 19719779392,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q4_K_L.gguf",
+          "size_bytes": 19719779392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 18658096192,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q4_K_M.gguf",
+          "size_bytes": 18658096192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16869160000,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q4_K_S.gguf",
+          "size_bytes": 16869160000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 15260709952,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q3_K_L.gguf",
+          "size_bytes": 15260709952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 14554690624,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q3_K_M.gguf",
+          "size_bytes": 14554690624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 13429306432,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q3_K_S.gguf",
+          "size_bytes": 13429306432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11068886080,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ2_S.gguf",
+          "size_bytes": 11068886080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10318961728,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ2_XXS.gguf",
+          "size_bytes": 10318961728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 15260709952,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ3_M.gguf",
+          "size_bytes": 15260709952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 16110056512,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ4_NL.gguf",
+          "size_bytes": 16110056512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15085532224,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ4_XS.gguf",
+          "size_bytes": 15085532224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 11875433536,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q2_K.gguf",
+          "size_bytes": 11875433536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 13765229632,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ3_XS.gguf",
+          "size_bytes": 13765229632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 60331,
+  "likes": 23,
+  "last_modified": "2026-11-23T17:36:12.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 60,331 downloads, 23 likes"
+}

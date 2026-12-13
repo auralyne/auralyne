@@ -1,0 +1,90 @@
+{
+  "id": "nvidia__nvidia-nemotron-3.5-transcribe-30b-a4b-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+  "publisher": "nvidia",
+  "description": "Nemotron-3.5-Transcribe-30B-A4B — transcription MoE.",
+  "repo_id": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+  "categories": [
+    "lightweight",
+    "stt",
+    "translation"
+  ],
+  "tags": [
+    "gguf",
+    "nvidia",
+    "nemotron-3.5",
+    "nvfp4",
+    "iq4_nl",
+    "speech",
+    "asr",
+    "speech-translation",
+    "speaker-diarization",
+    "transcription",
+    "speech-to-text",
+    "multilingual"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 20352805856,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-IQ4_NL.gguf",
+          "size_bytes": 20352805856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "NVFP4",
+      "total_bytes": 22765076480,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4.gguf",
+          "size_bytes": 22765076480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ4_NL",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 35771,
+  "likes": 3,
+  "last_modified": "2026-11-20T11:24:56.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 35,771 downloads, 3 likes"
+}

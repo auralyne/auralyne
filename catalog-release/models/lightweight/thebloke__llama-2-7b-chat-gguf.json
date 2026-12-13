@@ -1,0 +1,255 @@
+{
+  "id": "thebloke__llama-2-7b-chat-gguf",
+  "name": "Llama-2-7B-Chat",
+  "publisher": "TheBloke",
+  "description": "TheBloke Llama-2-7B-Chat — very old.",
+  "repo_id": "TheBloke/Llama-2-7B-Chat-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama",
+    "facebook",
+    "meta",
+    "pytorch",
+    "llama-2",
+    "text-generation",
+    "en",
+    "arxiv:2307.09288",
+    "base_model:meta-llama/Llama-2-7b-chat-hf",
+    "base_model:quantized:meta-llama/Llama-2-7b-chat-hf"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q8_0.gguf",
+          "size_bytes": 7161089728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7161089728
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q6_K.gguf",
+          "size_bytes": 5529194176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5529194176
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q5_0.gguf",
+          "size_bytes": 4651691712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4651691712
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q5_K_M.gguf",
+          "size_bytes": 4783156928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4783156928
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q5_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q5_K_S.gguf",
+          "size_bytes": 4651691712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4651691712
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q4_0.gguf",
+          "size_bytes": 3825807040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3825807040
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q4_K_M.gguf",
+          "size_bytes": 4081004224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4081004224
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q4_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q4_K_S.gguf",
+          "size_bytes": 3856740032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3856740032
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q3_K_L.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q3_K_L.gguf",
+          "size_bytes": 3597110976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3597110976
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q3_K_M.gguf",
+          "size_bytes": 3298004672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3298004672
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q3_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q3_K_S.gguf",
+          "size_bytes": 2948304576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2948304576
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "llama-2-7b-chat.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/resolve/main/llama-2-7b-chat.Q2_K.gguf",
+          "size_bytes": 2825940672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2825940672
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama2",
+  "website": "https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 25,
+  "is_new": false,
+  "downloads": 61743,
+  "likes": 517,
+  "last_modified": "2023-10-14T21:36:33.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 61,743 downloads, 517 likes · curated"
+}

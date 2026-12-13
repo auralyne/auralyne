@@ -1,0 +1,286 @@
+{
+  "id": "bartowski__qwen2.5-math-1.5b-instruct-gguf",
+  "name": "Qwen2.5-Math-1.5B-Instruct",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Qwen2.5-Math-1.5B-Instruct — math-focused tiny model.",
+  "repo_id": "bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "chat",
+    "text-generation",
+    "en",
+    "base_model:Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "base_model:quantized:Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 1.5,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-f16.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-f16.gguf",
+          "size_bytes": 3093669408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3093669408
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q8_0.gguf",
+          "size_bytes": 1646573376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1646573376
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q6_K_L.gguf",
+          "size_bytes": 1329260352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1329260352
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q5_K_L.gguf",
+          "size_bytes": 1181570880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1181570880
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q5_K_M.gguf",
+          "size_bytes": 1125050688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1125050688
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q5_K_S.gguf",
+          "size_bytes": 1098729792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1098729792
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q4_0.gguf",
+          "size_bytes": 937535808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 937535808
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q4_K_L.gguf",
+          "size_bytes": 1042569024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1042569024
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q4_K_M.gguf",
+          "size_bytes": 986048832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 986048832
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q4_K_S.gguf",
+          "size_bytes": 940312896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 940312896
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q3_K_L.gguf",
+          "size_bytes": 880163136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 880163136
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-Q3_K_XL.gguf",
+          "size_bytes": 936683328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 936683328
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-IQ3_M.gguf",
+          "size_bytes": 776664384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 776664384
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen2.5-Math-1.5B-Instruct-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Math-1.5B-Instruct-IQ4_XS.gguf",
+          "size_bytes": 895732032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 895732032
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 21742,
+  "likes": 4,
+  "last_modified": "2024-09-19T17:44:09.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 21,742 downloads, 4 likes"
+}

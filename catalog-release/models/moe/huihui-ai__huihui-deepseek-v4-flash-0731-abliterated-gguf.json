@@ -1,0 +1,117 @@
+{
+  "id": "huihui-ai__huihui-deepseek-v4-flash-0731-abliterated-gguf",
+  "name": "Huihui-DeepSeek-V4-Flash-0731-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated DeepSeek-V4-Flash-0731.",
+  "repo_id": "huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "GGUF",
+    "huihui",
+    "quantized",
+    "deepseek",
+    "deepseek-v4",
+    "deepseek-v4-flash-0731",
+    "moe",
+    "mixture-of-experts",
+    "2-bit"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "total_bytes": 155976458848,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-Q4-mxfp4-0731.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF/resolve/main/DeepSeek-V4-Flash-Q4-mxfp4-0731.gguf",
+          "size_bytes": 155976458848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 164633502592,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-Q4_K-0731.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF/resolve/main/DeepSeek-V4-Flash-Q4_K-0731.gguf",
+          "size_bytes": 164633502592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 184311858944,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-Q2_K-0731.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF/resolve/main/DeepSeek-V4-Flash-Q2_K-0731.gguf",
+          "size_bytes": 97591747456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4-Flash-Q2-0731.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF/resolve/main/DeepSeek-V4-Flash-Q2-0731.gguf",
+          "size_bytes": 86720111488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "mit",
+  "website": "https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": false,
+  "downloads": 250483,
+  "likes": 248,
+  "last_modified": "2026-08-03T14:05:07.000Z",
+  "hardware_min_ram_gb": 88,
+  "hardware_rec_vram_gb": 90,
+  "notes": "HF: 250,483 downloads, 248 likes"
+}

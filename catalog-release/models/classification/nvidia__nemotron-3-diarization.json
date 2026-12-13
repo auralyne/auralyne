@@ -1,0 +1,68 @@
+{
+  "id": "nvidia__nemotron-3-diarization",
+  "name": "Nemotron-3-Diarization",
+  "publisher": "nvidia",
+  "description": "NVIDIA Nemotron-3-Diarization — speaker diarization.",
+  "repo_id": "nvidia/Nemotron-3-Diarization",
+  "categories": [
+    "classification",
+    "lightweight"
+  ],
+  "tags": [
+    "nemo",
+    "safetensors",
+    "gguf",
+    "nemotron3_diarization",
+    "audio-frame-classification",
+    "speaker-diarization",
+    "streaming-sortformer",
+    "speaker-tagging",
+    "transformers",
+    "voice-activity-detection",
+    "arxiv:2611.12246",
+    "arxiv:2409.06656"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Nemotron-3-Diarization.q8_0.gguf",
+          "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization/resolve/main/Nemotron-3-Diarization.q8_0.gguf",
+          "size_bytes": 107012128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 107012128
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "openmdw-1.1",
+  "website": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 42,
+  "is_new": true,
+  "downloads": 241983,
+  "likes": 856,
+  "last_modified": "2026-11-10T10:42:18.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 241,983 downloads, 856 likes"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "serveurperso__ace-step-1.5-gguf",
+  "name": "ACE-Step-1.5",
+  "publisher": "Serveurperso",
+  "description": "ACE-Step-1.5 — music generation.",
+  "repo_id": "Serveurperso/ACE-Step-1.5-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "music-generation",
+    "text-to-music",
+    "ggml",
+    "cpp",
+    "ace-step",
+    "diffusion",
+    "flow-matching",
+    "en",
+    "fr",
+    "zh",
+    "ja"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "acestep-v15-xl-sftturbo50-BF16.gguf",
+          "url": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/acestep-v15-xl-sftturbo50-BF16.gguf",
+          "size_bytes": 9978530816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9978530816
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "acestep-v15-xl-sftturbo50-Q8_0.gguf",
+          "url": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/acestep-v15-xl-sftturbo50-Q8_0.gguf",
+          "size_bytes": 5305828768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5305828768
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "acestep-v15-xl-sftturbo50-Q6_K.gguf",
+          "url": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/acestep-v15-xl-sftturbo50-Q6_K.gguf",
+          "size_bytes": 4098813024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4098813024
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "acestep-v15-xl-sftturbo50-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/acestep-v15-xl-sftturbo50-Q5_K_M.gguf",
+          "size_bytes": 3527566496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3527566496
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "acestep-v15-xl-sftturbo50-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/acestep-v15-xl-sftturbo50-Q4_K_M.gguf",
+          "size_bytes": 2989922720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2989922720
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 56,
+  "is_new": true,
+  "downloads": 2246597,
+  "likes": 122,
+  "last_modified": "2026-09-12T22:19:02.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 2,246,597 downloads, 122 likes"
+}

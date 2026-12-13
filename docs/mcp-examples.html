@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemples MCP — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="mcp-examples.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · MCP · Exemples</div>
+    <h1>Exemples de serveurs MCP</h1>
+    <p class="lead">Des connecteurs MCP réels à brancher sur Auralyne — du plus simple au plus utile. Tous testés via l'API <code>/api/v1/mcp</code>.</p>
+
+    <h2>1. Serveur echo/add custom (Node pur)</h2>
+    <p>Le plus simple : le serveur minimal de <a href="mcp-authoring.html">la page authoring</a> — echo + add. Idéal pour valider votre setup.</p>
+<pre><code>POST /api/v1/mcp
+{"id":"test-utils","name":"Test Utils","enabled":true,
+ "config":{"transport":"stdio","command":"node",
+   "args":["C:/serveurs/serveur_mcp.js"]}}</code></pre>
+
+    <h2>2. Filesystem — lire/écrire des fichiers</h2>
+    <p>Le serveur officiel expose read_file, write_file, list_directory, search_files… Le modèle peut alors manipuler vos fichiers via des outils nommés.</p>
+<pre><code>POST /api/v1/mcp
+{"id":"filesystem","name":"Filesystem","enabled":true,
+ "config":{"transport":"stdio","command":"npx",
+   "args":["-y","@modelcontextprotocol/server-filesystem","C:/Users/moi/Documents"]}}</code></pre>
+    <div class="tip">Npx télécharge le package au premier lancement — nécessite Node/npm. Les outils deviennent <code>mcp__filesystem__read_file</code> etc.</div>
+
+    <h2>3. GitHub — issues, PRs, repos</h2>
+<pre><code>POST /api/v1/mcp
+{"id":"github","name":"GitHub","enabled":true,
+ "config":{"transport":"stdio","command":"npx",
+   "args":["-y","@modelcontextprotocol/server-github"],
+   "env":{"GITHUB_TOKEN":"ghp_votre_token"}}}</code></pre>
+    <p>Le token va dans <code>env</code> — il sera <strong>masqué</strong> dans les réponses GET. Outils : create_issue, list_repos, search_code…</p>
+
+    <h2>4. Postgres / SQLite — requêtes SQL</h2>
+<pre><code>POST /api/v1/mcp
+{"id":"db","name":"Postgres","enabled":true,
+ "config":{"transport":"stdio","command":"npx",
+   "args":["-y","@modelcontextprotocol/server-postgres",
+           "postgresql://user:pass@localhost:5432/ma_base"]}}</code></pre>
+    <p>Attention : les credentials sont dans l'URL — protégés par la rédaction des secrets à l'affichage, mais la connexion elle-même les utilise.</p>
+
+    <h2>5. Serveur HTTP distant</h2>
+<pre><code>POST /api/v1/mcp
+{"id":"api-interne","name":"API Interne","enabled":true,
+ "config":{"transport":"http",
+   "url":"https://mcp.exemple.com/mcp",
+   "headers":{"Authorization":"Bearer eyJ…"}}}</code></pre>
+    <p>Pour les serveurs MCP streamables HTTP — Auralyne gère le header <code>mcp-session-id</code> automatiquement.</p>
+
+    <h2>6. Serveur Python (FastMCP)</h2>
+<pre><code><span class="c"># serveur.py</span>
+<span class="k">from</span> fastmcp <span class="k">import</span> FastMCP
+mcp = FastMCP(<span class="s">"mon-outils"</span>)
+
+@mcp.tool()
+<span class="k">def</span> <span class="f">weather</span>(city: str) -> str:
+    <span class="k">return</span> f<span class="s">"Météo de {city}: 22°C, ensoleillé"</span>
+
+mcp.<span class="f">run</span>()  <span class="c"># stdio par défaut</span></code></pre>
+<pre><code>POST /api/v1/mcp
+{"id":"meteo","name":"Météo","enabled":true,
+ "config":{"transport":"stdio","command":"python",
+   "args":["C:/serveurs/serveur.py"]}}</code></pre>
+
+    <h2>7. Multi-connecteurs dans un pack</h2>
+    <p>Un pack peut livrer plusieurs connecteurs via <code>mcp/*.json</code> — chacun devient une entrée MCP indépendante, trackée dans <code>installed.mcp</code>.</p>
+<pre><code>mon-pack/
+├── pack.json
+├── mcp/
+│   ├── fs.json        <span class="c"># → connecteur "fs"</span>
+│   └── github.json    <span class="c"># → connecteur "github"</span>
+└── skills/…</code></pre>
+
+    <h2>Cycle de test type</h2>
+<pre><code><span class="c"># 1. Installer</span>
+POST /api/v1/mcp  →  {"id":"filesystem",…}
+
+<span class="c"># 2. Vérifier la session</span>
+GET /api/v1/mcp/filesystem/status
+→ {"state":"running","serverInfo":{…},"tools":[10 outils]}
+
+<span class="c"># 3. Lister les outils découverts</span>
+GET /api/v1/mcp/filesystem/tools
+→ [{"name":"read_file"},{"name":"write_file"},…]
+
+<span class="c"># 4. Exécuter un outil</span>
+POST /api/v1/tools/mcp__filesystem__list_directory/execute
+{"args":{"path":"C:/data"},"conversation_id":585}
+→ {"result":"file1.txt\nfile2.txt\n…"}
+
+<span class="c"># 5. Ou laisser le modèle l'appeler via chat</span>
+POST /api/v1/chat/completions
+{"model":"…","messages":[{"role":"user","content":"Liste les fichiers de C:/data"}]}
+→ le modèle appelle mcp__filesystem__list_directory tout seul</code></pre>
+
+    <h2>Débogage</h2>
+    <ul>
+      <li><code>GET /mcp/{id}/status</code> → <code>state:"error"</code> + message si le handshake échoue (souvent : commande introuvable, args invalides, serveur qui ne répond pas).</li>
+      <li><strong>Stdio Windows</strong> : les commandes composées (<code>npx</code>) peuvent nécessiter <code>command:"cmd"</code> + <code>args:["/c","npx","-y",…]</code> selon l'environnement.</li>
+      <li>Testez le serveur <strong>standalone</strong> d'abord (echo d'une requête JSON-RPC dans stdin) pour isoler les problèmes Auralyne vs serveur.</li>
+    </ul>
+
+    <footer class="page-foot">← <a href="mcp-authoring.html">Authoring</a> · <a href="marketplace.html">Marketplace →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

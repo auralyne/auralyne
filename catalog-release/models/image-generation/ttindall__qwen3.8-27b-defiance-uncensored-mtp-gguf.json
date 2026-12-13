@@ -1,0 +1,89 @@
+{
+  "id": "ttindall__qwen3.8-27b-defiance-uncensored-mtp-gguf",
+  "name": "Qwen3.8-27B-Defiance-Uncensored-MTP",
+  "publisher": "ttindall",
+  "description": "Defiance uncensored MTP Qwen3.8-27B.",
+  "repo_id": "ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3.8",
+    "uncensored",
+    "mtp",
+    "reasoning",
+    "roleplay",
+    "conversational",
+    "llama.cpp",
+    "open-webui",
+    "vision",
+    "agents",
+    "image-text-to-text"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Defiance-Uncensored-Q6_K_P.gguf",
+          "url": "https://huggingface.co/ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF/resolve/main/Qwen3.8-27B-Defiance-Uncensored-Q6_K_P.gguf",
+          "size_bytes": 25924369472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 25924369472
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Defiance-Uncensored-IQ4_XS.gguf",
+          "url": "https://huggingface.co/ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF/resolve/main/Qwen3.8-27B-Defiance-Uncensored-IQ4_XS.gguf",
+          "size_bytes": 15706078272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15706078272
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 61,
+  "is_new": true,
+  "downloads": 1010754,
+  "likes": 223,
+  "last_modified": "2026-11-23T02:16:56.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,010,754 downloads, 223 likes"
+}

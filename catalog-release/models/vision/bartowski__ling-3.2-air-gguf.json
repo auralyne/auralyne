@@ -1,0 +1,795 @@
+{
+  "id": "bartowski__ling-3.2-air-gguf",
+  "name": "Ling-3.2-air",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Ling-3.2-Air (Ant Group) — MoE, good multilingual.",
+  "repo_id": "bartowski/Ling-3.2-air-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:inclusionAI/Ling-3.2-air",
+    "base_model:quantized:inclusionAI/Ling-3.2-air",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "of",
+  "is_moe": false,
+  "total_params_b": 128,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 255091086240,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00001-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00001-of-00007.gguf",
+          "size_bytes": 39671624096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00002-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00002-of-00007.gguf",
+          "size_bytes": 38252054016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00003-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00003-of-00007.gguf",
+          "size_bytes": 38252054016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00004-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00004-of-00007.gguf",
+          "size_bytes": 38252054016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00005-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00005-of-00007.gguf",
+          "size_bytes": 38252054016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00006-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00006-of-00007.gguf",
+          "size_bytes": 38252054016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-bf16/Ling-3.2-air-bf16-00007-of-00007.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-bf16/Ling-3.2-air-bf16-00007-of-00007.gguf",
+          "size_bytes": 24159192064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 135633375776,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00001-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00001-of-00004.gguf",
+          "size_bytes": 39386131360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00002-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00002-of-00004.gguf",
+          "size_bytes": 39383925568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00003-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00003-of-00004.gguf",
+          "size_bytes": 39383925568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00004-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q8_0/Ling-3.2-air-Q8_0-00004-of-00004.gguf",
+          "size_bytes": 17479393280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 111426791040,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q6_K/Ling-3.2-air-Q6_K-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q6_K/Ling-3.2-air-Q6_K-00001-of-00003.gguf",
+          "size_bytes": 39521385440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q6_K/Ling-3.2-air-Q6_K-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q6_K/Ling-3.2-air-Q6_K-00002-of-00003.gguf",
+          "size_bytes": 39971530656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q6_K/Ling-3.2-air-Q6_K-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q6_K/Ling-3.2-air-Q6_K-00003-of-00003.gguf",
+          "size_bytes": 31933874944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 97617045120,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q5_K_M/Ling-3.2-air-Q5_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q5_K_M/Ling-3.2-air-Q5_K_M-00001-of-00003.gguf",
+          "size_bytes": 39434634528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q5_K_M/Ling-3.2-air-Q5_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q5_K_M/Ling-3.2-air-Q5_K_M-00002-of-00003.gguf",
+          "size_bytes": 39954665504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q5_K_M/Ling-3.2-air-Q5_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q5_K_M/Ling-3.2-air-Q5_K_M-00003-of-00003.gguf",
+          "size_bytes": 18227745088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 90688579200,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q5_K_S/Ling-3.2-air-Q5_K_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q5_K_S/Ling-3.2-air-Q5_K_S-00001-of-00003.gguf",
+          "size_bytes": 39826960864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q5_K_S/Ling-3.2-air-Q5_K_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q5_K_S/Ling-3.2-air-Q5_K_S-00002-of-00003.gguf",
+          "size_bytes": 39453843264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q5_K_S/Ling-3.2-air-Q5_K_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q5_K_S/Ling-3.2-air-Q5_K_S-00003-of-00003.gguf",
+          "size_bytes": 11407775072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 72841128448,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q4_0/Ling-3.2-air-Q4_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_0/Ling-3.2-air-Q4_0-00001-of-00002.gguf",
+          "size_bytes": 39598079360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_0/Ling-3.2-air-Q4_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_0/Ling-3.2-air-Q4_0-00002-of-00002.gguf",
+          "size_bytes": 33243049088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 80204412544,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q4_1/Ling-3.2-air-Q4_1-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_1/Ling-3.2-air-Q4_1-00001-of-00003.gguf",
+          "size_bytes": 39659608288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_1/Ling-3.2-air-Q4_1-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_1/Ling-3.2-air-Q4_1-00002-of-00003.gguf",
+          "size_bytes": 39970063264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_1/Ling-3.2-air-Q4_1-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_1/Ling-3.2-air-Q4_1-00003-of-00003.gguf",
+          "size_bytes": 574740992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 86614861440,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q4_K_L/Ling-3.2-air-Q4_K_L-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_L/Ling-3.2-air-Q4_K_L-00001-of-00003.gguf",
+          "size_bytes": 39874425376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_K_L/Ling-3.2-air-Q4_K_L-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_L/Ling-3.2-air-Q4_K_L-00002-of-00003.gguf",
+          "size_bytes": 39501307776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_K_L/Ling-3.2-air-Q4_K_L-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_L/Ling-3.2-air-Q4_K_L-00003-of-00003.gguf",
+          "size_bytes": 7239128288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 80394184320,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf",
+          "size_bytes": 39487785152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00002-of-00003.gguf",
+          "size_bytes": 39759067840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00003-of-00003.gguf",
+          "size_bytes": 1147331328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 75710326272,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q4_K_S/Ling-3.2-air-Q4_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_S/Ling-3.2-air-Q4_K_S-00001-of-00002.gguf",
+          "size_bytes": 40003838848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q4_K_S/Ling-3.2-air-Q4_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_S/Ling-3.2-air-Q4_K_S-00002-of-00002.gguf",
+          "size_bytes": 35706487424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 65077765632,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q3_K_L/Ling-3.2-air-Q3_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q3_K_L/Ling-3.2-air-Q3_K_L-00001-of-00002.gguf",
+          "size_bytes": 39691671200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q3_K_L/Ling-3.2-air-Q3_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q3_K_L/Ling-3.2-air-Q3_K_L-00002-of-00002.gguf",
+          "size_bytes": 25386094432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 61499500032,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q3_K_M/Ling-3.2-air-Q3_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q3_K_M/Ling-3.2-air-Q3_K_M-00001-of-00002.gguf",
+          "size_bytes": 39762728672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q3_K_M/Ling-3.2-air-Q3_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q3_K_M/Ling-3.2-air-Q3_K_M-00002-of-00002.gguf",
+          "size_bytes": 21736771360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 58566108672,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q3_K_S/Ling-3.2-air-Q3_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q3_K_S/Ling-3.2-air-Q3_K_S-00001-of-00002.gguf",
+          "size_bytes": 39648715488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-Q3_K_S/Ling-3.2-air-Q3_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q3_K_S/Ling-3.2-air-Q3_K_S-00002-of-00002.gguf",
+          "size_bytes": 18917393184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 33033337920,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ1_M.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ1_M.gguf",
+          "size_bytes": 33033337920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 29797759040,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ1_S.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ1_S.gguf",
+          "size_bytes": 29797759040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 42739483968,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ2_S.gguf",
+          "size_bytes": 42739483968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 40337261888,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ2_XS.gguf",
+          "size_bytes": 40337261888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 38425167168,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ2_XXS.gguf",
+          "size_bytes": 38425167168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 69345338912,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ3_M/Ling-3.2-air-IQ3_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ3_M/Ling-3.2-air-IQ3_M-00001-of-00002.gguf",
+          "size_bytes": 39799920256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-IQ3_M/Ling-3.2-air-IQ3_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ3_M/Ling-3.2-air-IQ3_M-00002-of-00002.gguf",
+          "size_bytes": 29545418656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 80410437248,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ4_NL/Ling-3.2-air-IQ4_NL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ4_NL/Ling-3.2-air-IQ4_NL-00001-of-00003.gguf",
+          "size_bytes": 39484639424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-IQ4_NL/Ling-3.2-air-IQ4_NL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ4_NL/Ling-3.2-air-IQ4_NL-00002-of-00003.gguf",
+          "size_bytes": 39778466496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-IQ4_NL/Ling-3.2-air-IQ4_NL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ4_NL/Ling-3.2-air-IQ4_NL-00003-of-00003.gguf",
+          "size_bytes": 1147331328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 71106946560,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ4_XS/Ling-3.2-air-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ4_XS/Ling-3.2-air-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 40000056512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-IQ4_XS/Ling-3.2-air-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ4_XS/Ling-3.2-air-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 31106890048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 49537869120,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q2_K.gguf",
+          "size_bytes": 49537869120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 58563356160,
+      "files": [
+        {
+          "filename": "Ling-3.2-air-IQ3_XS/Ling-3.2-air-IQ3_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ3_XS/Ling-3.2-air-IQ3_XS-00001-of-00002.gguf",
+          "size_bytes": 39646749408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Ling-3.2-air-IQ3_XS/Ling-3.2-air-IQ3_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-IQ3_XS/Ling-3.2-air-IQ3_XS-00002-of-00002.gguf",
+          "size_bytes": 18916606752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 79910,
+  "likes": 13,
+  "last_modified": "2026-11-23T21:03:31.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 79,910 downloads, 13 likes"
+}

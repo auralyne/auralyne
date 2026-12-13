@@ -1,0 +1,170 @@
+{
+  "id": "unsloth__deepseek-r1-distill-qwen-14b-gguf",
+  "name": "DeepSeek-R1-Distill-Qwen-14B",
+  "publisher": "unsloth",
+  "description": "unsloth DeepSeek-R1-Distill-Qwen-14B — strong reasoning.",
+  "repo_id": "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+  "categories": [
+    "generalist",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "deepseek",
+    "qwen",
+    "qwen2",
+    "unsloth",
+    "en",
+    "arxiv:2501.12948",
+    "base_model:deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "base_model:quantized:deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-F16.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-F16.gguf",
+          "size_bytes": 29547715744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29547715744
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q8_0.gguf",
+          "size_bytes": 15701597344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15701597344
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q6_K.gguf",
+          "size_bytes": 12124683424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12124683424
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q5_K_M.gguf",
+          "size_bytes": 10508872864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10508872864
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+          "size_bytes": 8988109984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8988109984
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q3_K_M.gguf",
+          "size_bytes": 7339203744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7339203744
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-14B-Q2_K_L.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q2_K_L.gguf",
+          "size_bytes": 5952973984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5952973984
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": false,
+  "downloads": 72135,
+  "likes": 147,
+  "last_modified": "2025-01-25T09:06:24.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 72,135 downloads, 147 likes · curated"
+}

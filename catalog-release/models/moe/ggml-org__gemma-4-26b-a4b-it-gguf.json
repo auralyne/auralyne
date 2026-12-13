@@ -1,0 +1,99 @@
+{
+  "id": "ggml-org__gemma-4-26b-a4b-it-gguf",
+  "name": "gemma-4-26B-A4B-it",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Gemma-4-26B-A4B-it — MoE ~4B active, excellent speed.",
+  "repo_id": "ggml-org/gemma-4-26B-A4B-it-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "image-text-to-text",
+    "base_model:google/gemma-4-26B-A4B-it",
+    "base_model:quantized:google/gemma-4-26B-A4B-it",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-BF16.gguf",
+          "size_bytes": 50505137152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 50505137152
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-Q8_0.gguf",
+          "size_bytes": 26859860992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 26859860992
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-Q4_0.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-Q4_0.gguf",
+          "size_bytes": 14618145824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14618145824
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": true,
+  "downloads": 195009,
+  "likes": 104,
+  "last_modified": "2026-11-12T09:56:35.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 195,009 downloads, 104 likes"
+}

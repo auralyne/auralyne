@@ -1,0 +1,189 @@
+{
+  "id": "hauhaucs__qwen3.6-27b-uncensored-hauhaucs-aggressive",
+  "name": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive",
+  "publisher": "HauhauCS",
+  "description": "HauhauCS aggressive uncensored of Qwen3.6-27B.",
+  "repo_id": "HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "uncensored",
+    "qwen3.6",
+    "vision",
+    "multimodal",
+    "image-text-to-text",
+    "en",
+    "zh",
+    "multilingual",
+    "base_model:Qwen/Qwen3.6-27B",
+    "base_model:quantized:Qwen/Qwen3.6-27B",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q6_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q6_K_P.gguf",
+          "size_bytes": 23154960096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 23154960096
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf",
+          "size_bytes": 20812953056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20812953056
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+          "size_bytes": 17536279776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17536279776
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q3_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q3_K_P.gguf",
+          "size_bytes": 14301709536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14301709536
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-IQ3_M.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-IQ3_M.gguf",
+          "size_bytes": 12580873696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12580873696
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
+          "size_bytes": 15082505696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15082505696
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q2_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q2_K_P.gguf",
+          "size_bytes": 11516069856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11516069856
+    },
+    {
+      "name": "Q8_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q8_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q8_K_P.gguf",
+          "size_bytes": 31963749856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 31963749856
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 37,
+  "is_new": false,
+  "downloads": 59232,
+  "likes": 756,
+  "last_modified": "2026-04-24T00:21:01.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 59,232 downloads, 756 likes"
+}

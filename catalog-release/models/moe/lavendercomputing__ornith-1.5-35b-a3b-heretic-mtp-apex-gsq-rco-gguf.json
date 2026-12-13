@@ -1,0 +1,121 @@
+{
+  "id": "lavendercomputing__ornith-1.5-35b-a3b-heretic-mtp-apex-gsq-rco-gguf",
+  "name": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO",
+  "publisher": "lavendercomputing",
+  "description": "Heretic MTP APEX GSQ-RCO of Ornith-1.5-35B-A3B — uncensored MoE.",
+  "repo_id": "lavendercomputing/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:SC117/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF",
+    "base_model:quantized:SC117/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11101439712,
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ2_S.gguf",
+          "url": "https://huggingface.co/lavendercomputing/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-GGUF/resolve/main/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ2_S.gguf",
+          "size_bytes": 11101439712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10126932448,
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/lavendercomputing/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-GGUF/resolve/main/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ2_XXS.gguf",
+          "size_bytes": 10126932448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 15603140288,
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ3_S.gguf",
+          "url": "https://huggingface.co/lavendercomputing/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-GGUF/resolve/main/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ3_S.gguf",
+          "size_bytes": 15603140288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 13388547776,
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/lavendercomputing/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-GGUF/resolve/main/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-IQ3_XXS.gguf",
+          "size_bytes": 13388547776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ3_S",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lavendercomputing/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GSQ-RCO-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 44857,
+  "likes": 4,
+  "last_modified": "2026-11-02T10:14:28.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 44,857 downloads, 4 likes"
+}

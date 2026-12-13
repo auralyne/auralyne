@@ -1,0 +1,429 @@
+{
+  "id": "bartowski__whiterabbitneo_whiterabbitneo-v3-7b-gguf",
+  "name": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of WhiteRabbitNeo-V3-7B — uncensored creative writing model.",
+  "repo_id": "bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "code",
+    "qwen-coder",
+    "finetune",
+    "text-generation",
+    "en",
+    "base_model:DeepHat/DeepHat-V1-7B",
+    "base_model:quantized:DeepHat/DeepHat-V1-7B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 15237854112,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-bf16.gguf",
+          "size_bytes": 15237854112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 8098526400,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q8_0.gguf",
+          "size_bytes": 8098526400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 6518183104,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q6_K_L.gguf",
+          "size_bytes": 6518183104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 5781198016,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q5_K_L.gguf",
+          "size_bytes": 5781198016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5444832448,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q5_K_M.gguf",
+          "size_bytes": 5444832448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5315177664,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q5_K_S.gguf",
+          "size_bytes": 5315177664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 4444122304,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_0.gguf",
+          "size_bytes": 4444122304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 4873284800,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_1.gguf",
+          "size_bytes": 4873284800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 5087564992,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_L.gguf",
+          "size_bytes": 5087564992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4683074752,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_M.gguf",
+          "size_bytes": 4683074752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4457770176,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_S.gguf",
+          "size_bytes": 4457770176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4088460480,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_L.gguf",
+          "size_bytes": 4088460480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 3808392384,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_M.gguf",
+          "size_bytes": 3808392384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3492369600,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_S.gguf",
+          "size_bytes": 3492369600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 4565333184,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q3_K_XL.gguf",
+          "size_bytes": 4565333184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 3574013120,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ3_M.gguf",
+          "size_bytes": 3574013120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 4437814464,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ4_NL.gguf",
+          "size_bytes": 4437814464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 4218473664,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ4_XS.gguf",
+          "size_bytes": 4218473664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3548165312,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q2_K_L.gguf",
+          "size_bytes": 3548165312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 3346257088,
+      "files": [
+        {
+          "filename": "WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-IQ3_XS.gguf",
+          "size_bytes": 3346257088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 22097,
+  "likes": 41,
+  "last_modified": "2025-05-22T21:04:58.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 22,097 downloads, 41 likes"
+}

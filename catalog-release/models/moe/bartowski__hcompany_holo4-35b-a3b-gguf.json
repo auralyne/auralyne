@@ -1,0 +1,460 @@
+{
+  "id": "bartowski__hcompany_holo4-35b-a3b-gguf",
+  "name": "Hcompany_Holo4-35B-A3B",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Hcompany Holo4-35B-A3B — MoE, strong reasoning for active params.",
+  "repo_id": "bartowski/Hcompany_Holo4-35B-A3B-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "multimodal",
+    "computer-use",
+    "agent",
+    "image-text-to-text",
+    "base_model:Hcompany/Holo4-35B-A3B",
+    "base_model:quantized:Hcompany/Holo4-35B-A3B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 69376637504,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-bf16/Hcompany_Holo4-35B-A3B-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-bf16/Hcompany_Holo4-35B-A3B-bf16-00001-of-00002.gguf",
+          "size_bytes": 39753376000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-bf16/Hcompany_Holo4-35B-A3B-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-bf16/Hcompany_Holo4-35B-A3B-bf16-00002-of-00002.gguf",
+          "size_bytes": 29623261504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 36914690752,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q8_0.gguf",
+          "size_bytes": 36914690752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 32298859200,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q6_K_L.gguf",
+          "size_bytes": 32298859200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 26984676032,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q5_K_M.gguf",
+          "size_bytes": 26984676032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 25137085120,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q5_K_S.gguf",
+          "size_bytes": 25137085120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 19942611648,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q4_0.gguf",
+          "size_bytes": 19942611648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 21973768896,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q4_1.gguf",
+          "size_bytes": 21973768896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 24113674944,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q4_K_L.gguf",
+          "size_bytes": 24113674944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 22318512832,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q4_K_M.gguf",
+          "size_bytes": 22318512832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 20946975424,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q4_K_S.gguf",
+          "size_bytes": 20946975424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 18267077312,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q3_K_L.gguf",
+          "size_bytes": 18267077312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 17344330432,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q3_K_M.gguf",
+          "size_bytes": 17344330432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 16318692032,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q3_K_S.gguf",
+          "size_bytes": 16318692032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11979545280,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ2_S.gguf",
+          "size_bytes": 11979545280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 11265260224,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ2_XS.gguf",
+          "size_bytes": 11265260224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10793196224,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ2_XXS.gguf",
+          "size_bytes": 10793196224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 18958219968,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ3_M.gguf",
+          "size_bytes": 18958219968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 22318512832,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ4_NL.gguf",
+          "size_bytes": 22318512832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 19886930624,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ4_XS.gguf",
+          "size_bytes": 19886930624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 13839334080,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-Q2_K.gguf",
+          "size_bytes": 13839334080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 16318692032,
+      "files": [
+        {
+          "filename": "Hcompany_Holo4-35B-A3B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF/resolve/main/Hcompany_Holo4-35B-A3B-IQ3_XS.gguf",
+          "size_bytes": 16318692032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 36890,
+  "likes": 2,
+  "last_modified": "2026-09-30T01:17:18.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 36,890 downloads, 2 likes"
+}

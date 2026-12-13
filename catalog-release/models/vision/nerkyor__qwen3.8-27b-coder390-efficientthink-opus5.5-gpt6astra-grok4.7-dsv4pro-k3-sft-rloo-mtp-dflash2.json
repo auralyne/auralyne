@@ -1,0 +1,107 @@
+{
+  "id": "nerkyor__qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+  "name": "Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+  "publisher": "nerkyor",
+  "description": "Multi-model distilled SFT-RLOO MTP-DFlash2 of Qwen3.8-27B.",
+  "repo_id": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "qwen3.8",
+    "efficient-thinking",
+    "reasoning",
+    "coding",
+    "uncensored",
+    "sft",
+    "simpo",
+    "rloo",
+    "fp8",
+    "bf16"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 100000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "GGUF/Qwen3.8-27B-Coder390-EfficientThink-Q8_0-MTP.gguf",
+          "url": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2/resolve/main/GGUF/Qwen3.8-27B-Coder390-EfficientThink-Q8_0-MTP.gguf",
+          "size_bytes": 29069202688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29069202688
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "GGUF/Qwen3.8-27B-Coder390-EfficientThink-Q6_K-MTP.gguf",
+          "url": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2/resolve/main/GGUF/Qwen3.8-27B-Coder390-EfficientThink-Q6_K-MTP.gguf",
+          "size_bytes": 23177516384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 23177516384
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "GGUF/Qwen3.8-27B-Coder390-EfficientThink-Q4LynnStyle-Q8MTP.gguf",
+          "url": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2/resolve/main/GGUF/Qwen3.8-27B-Coder390-EfficientThink-Q4LynnStyle-Q8MTP.gguf",
+          "size_bytes": 19832743232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19832743232
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 29,
+  "is_new": true,
+  "downloads": 890761,
+  "likes": 595,
+  "last_modified": "2026-11-15T13:32:17.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 890,761 downloads, 595 likes"
+}

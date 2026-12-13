@@ -1,0 +1,102 @@
+{
+  "id": "ggml-org__smollm3-3b-gguf",
+  "name": "SmolLM3-3B",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org SmolLM3-3B — small capable model.",
+  "repo_id": "ggml-org/SmolLM3-3B-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "en",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "zh",
+    "ar",
+    "ru",
+    "base_model:HuggingFaceTB/SmolLM3-3B",
+    "base_model:quantized:HuggingFaceTB/SmolLM3-3B",
+    "endpoints_compatible"
+  ],
+  "architecture": "smollm",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 64000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "SmolLM3-f16.gguf",
+          "url": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-f16.gguf",
+          "size_bytes": 6158339424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6158339424
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "SmolLM3-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q8_0.gguf",
+          "size_bytes": 3275574624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3275574624
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "SmolLM3-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q4_K_M.gguf",
+          "size_bytes": 1915305312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1915305312
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 27567,
+  "likes": 84,
+  "last_modified": "2025-07-08T23:36:47.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 27,567 downloads, 84 likes"
+}

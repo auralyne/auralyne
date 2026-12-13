@@ -1,0 +1,235 @@
+{
+  "id": "mradermacher__huihui-glm-4.7-flash-abliterated-gguf",
+  "name": "Huihui-GLM-4.7-Flash-abliterated",
+  "publisher": "mradermacher",
+  "description": "Abliterated Huihui-GLM-4.7-Flash.",
+  "repo_id": "mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "en",
+    "zh",
+    "base_model:huihui-ai/Huihui-GLM-4.7-Flash-abliterated",
+    "base_model:quantized:huihui-ai/Huihui-GLM-4.7-Flash-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": 70,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q8_0.gguf",
+          "size_bytes": 31842800000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 31842800000
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q6_K.gguf",
+          "size_bytes": 24614786432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24614786432
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q5_K_M.gguf",
+          "size_bytes": 21264515456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21264515456
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q5_K_S.gguf",
+          "size_bytes": 20664287616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20664287616
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q4_K_M.gguf",
+          "size_bytes": 18132722048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18132722048
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q4_K_S.gguf",
+          "size_bytes": 17072431488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17072431488
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q3_K_L.gguf",
+          "size_bytes": 15591779712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15591779712
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q3_K_M.gguf",
+          "size_bytes": 14380019072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14380019072
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q3_K_S.gguf",
+          "size_bytes": 13034401152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13034401152
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.IQ4_XS.gguf",
+          "size_bytes": 16164360576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16164360576
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Huihui-GLM-4.7-Flash-abliterated.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF/resolve/main/Huihui-GLM-4.7-Flash-abliterated.Q2_K.gguf",
+          "size_bytes": 11042965888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11042965888
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/mradermacher/Huihui-GLM-4.7-Flash-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 34926,
+  "likes": 24,
+  "last_modified": "2026-01-22T21:56:01.000Z",
+  "hardware_min_ram_gb": 13,
+  "hardware_rec_vram_gb": 15,
+  "notes": "HF: 34,926 downloads, 24 likes"
+}

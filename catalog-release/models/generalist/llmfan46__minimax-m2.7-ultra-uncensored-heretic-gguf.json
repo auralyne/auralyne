@@ -1,0 +1,250 @@
+{
+  "id": "llmfan46__minimax-m2.7-ultra-uncensored-heretic-gguf",
+  "name": "MiniMax-M2.7-ultra-uncensored-heretic",
+  "publisher": "llmfan46",
+  "description": "Ultra-uncensored-heretic of MiniMax-M2.7.",
+  "repo_id": "llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "minimax_m2",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "ara",
+    "text-generation",
+    "base_model:llmfan46/MiniMax-M2.7-BF16-ultra-uncensored-heretic",
+    "base_model:quantized:llmfan46/MiniMax-M2.7-BF16-ultra-uncensored-heretic",
+    "endpoints_compatible"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "BF16/MiniMax-M2.7-ultra-uncensored-heretic-BF16.gguf-00001-of-00003.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/BF16/MiniMax-M2.7-ultra-uncensored-heretic-BF16.gguf-00001-of-00003.gguf",
+          "size_bytes": 199482726816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/MiniMax-M2.7-ultra-uncensored-heretic-BF16.gguf-00002-of-00003.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/BF16/MiniMax-M2.7-ultra-uncensored-heretic-BF16.gguf-00002-of-00003.gguf",
+          "size_bytes": 198154039840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/MiniMax-M2.7-ultra-uncensored-heretic-BF16.gguf-00003-of-00003.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/BF16/MiniMax-M2.7-ultra-uncensored-heretic-BF16.gguf-00003-of-00003.gguf",
+          "size_bytes": 59850257504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 457487024160
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Q8_0/MiniMax-M2.7-ultra-uncensored-heretic-Q8_0.gguf-00001-of-00002.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/Q8_0/MiniMax-M2.7-ultra-uncensored-heretic-Q8_0.gguf-00001-of-00002.gguf",
+          "size_bytes": 198949404672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/MiniMax-M2.7-ultra-uncensored-heretic-Q8_0.gguf-00002-of-00002.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/Q8_0/MiniMax-M2.7-ultra-uncensored-heretic-Q8_0.gguf-00002-of-00002.gguf",
+          "size_bytes": 44187467680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 243136872352
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q6_K.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q6_K.gguf",
+          "size_bytes": 187763082976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 187763082976
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q5_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q5_K_M.gguf",
+          "size_bytes": 162303935200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 162303935200
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q5_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q5_K_S.gguf",
+          "size_bytes": 157478437600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 157478437600
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q4_K_M.gguf",
+          "size_bytes": 138342384352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 138342384352
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q4_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q4_K_S.gguf",
+          "size_bytes": 130033779424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 130033779424
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q3_K_L.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q3_K_L.gguf",
+          "size_bytes": 118351052512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 118351052512
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q3_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q3_K_M.gguf",
+          "size_bytes": 109272481504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 109272481504
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q3_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF/resolve/main/MiniMax-M2.7-BF16-ultra-uncensored-heretic-Q3_K_S.gguf",
+          "size_bytes": 98690596576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 98690596576
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/llmfan46/MiniMax-M2.7-ultra-uncensored-heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 21515,
+  "likes": 31,
+  "last_modified": "2026-11-19T17:01:13.000Z",
+  "hardware_min_ram_gb": 100,
+  "hardware_rec_vram_gb": 102,
+  "notes": "HF: 21,515 downloads, 31 likes"
+}

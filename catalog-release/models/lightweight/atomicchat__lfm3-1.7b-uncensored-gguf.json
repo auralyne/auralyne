@@ -1,0 +1,85 @@
+{
+  "id": "atomicchat__lfm3-1.7b-uncensored-gguf",
+  "name": "LFM3-1.7B-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored quant of LFM3-1.7B — tiny edge model, fast but limited.",
+  "repo_id": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "lfm3",
+    "text-generation",
+    "en",
+    "zh",
+    "de",
+    "base_model:LiquidAI/LFM3-1.7B",
+    "base_model:quantized:LiquidAI/LFM3-1.7B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 1.7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Uncensored-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF/resolve/main/LFM3-1.7B-Uncensored-AD-Q6_K.gguf",
+          "size_bytes": 1587969920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1587969920
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF/resolve/main/LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
+          "size_bytes": 1132208000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1132208000
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 17,
+  "is_new": true,
+  "downloads": 193591,
+  "likes": 358,
+  "last_modified": "2026-10-28T08:47:07.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 193,591 downloads, 358 likes"
+}

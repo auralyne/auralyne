@@ -1,0 +1,100 @@
+{
+  "id": "ggml-org__qwen2.5-omni-7b-gguf",
+  "name": "Qwen2.5-Omni-7B",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Qwen2.5-Omni-7B — multimodal, dated.",
+  "repo_id": "ggml-org/Qwen2.5-Omni-7B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "multimodal",
+    "any-to-any",
+    "en",
+    "base_model:Qwen/Qwen2.5-Omni-7B",
+    "base_model:quantized:Qwen/Qwen2.5-Omni-7B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen2.5-Omni-7B-f16.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF/resolve/main/Qwen2.5-Omni-7B-f16.gguf",
+          "size_bytes": 15237852032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15237852032
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen2.5-Omni-7B-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF/resolve/main/Qwen2.5-Omni-7B-Q8_0.gguf",
+          "size_bytes": 8098524032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8098524032
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-Omni-7B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF/resolve/main/Qwen2.5-Omni-7B-Q4_K_M.gguf",
+          "size_bytes": 4683072384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4683072384
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 192999,
+  "likes": 26,
+  "last_modified": "2025-05-26T09:30:23.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 192,999 downloads, 26 likes"
+}

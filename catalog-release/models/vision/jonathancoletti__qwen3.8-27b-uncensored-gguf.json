@@ -1,0 +1,168 @@
+{
+  "id": "jonathancoletti__qwen3.8-27b-uncensored-gguf",
+  "name": "Qwen3.8-27B-Uncensored",
+  "publisher": "JonathanColetti",
+  "description": "Uncensored Qwen3.8-27B.",
+  "repo_id": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "uncensored",
+    "qwen3.8",
+    "mtp",
+    "speculative-decoding",
+    "imatrix",
+    "quantized",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:Qwen/Qwen3.8-27B"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 29047084448,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "size_bytes": 29047084448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 22430999968,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Q6_K.gguf",
+          "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Q6_K.gguf",
+          "size_bytes": 22430999968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19535701408,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Q5_K_M.gguf",
+          "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Q5_K_M.gguf",
+          "size_bytes": 19535701408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16810714528,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Q4_K_M.gguf",
+          "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Q4_K_M.gguf",
+          "size_bytes": 16810714528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15309039008,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-IQ4_XS.gguf",
+          "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-IQ4_XS.gguf",
+          "size_bytes": 15309039008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 10624771968,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-IQ2_M.gguf",
+          "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-IQ2_M.gguf",
+          "size_bytes": 10624771968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 100,
+  "is_new": true,
+  "downloads": 2135073,
+  "likes": 2084,
+  "last_modified": "2026-08-29T04:18:18.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 2,135,073 downloads, 2084 likes"
+}

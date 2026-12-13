@@ -1,0 +1,72 @@
+{
+  "id": "unsloth__glm-4.6v-flash-gguf",
+  "name": "GLM-4.6V-Flash",
+  "publisher": "unsloth",
+  "description": "unsloth GLM-4.6V-Flash — vision.",
+  "repo_id": "unsloth/GLM-4.6V-Flash-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "unsloth",
+    "image-text-to-text",
+    "zh",
+    "en",
+    "arxiv:2507.01006",
+    "base_model:zai-org/GLM-4.6V-Flash",
+    "base_model:quantized:zai-org/GLM-4.6V-Flash",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": 106,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 12075304544,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash-UD-Q8_K_XL.gguf",
+          "size_bytes": 12075304544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q8_K_XL",
+  "license": "mit",
+  "website": "https://huggingface.co/unsloth/GLM-4.6V-Flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": false,
+  "downloads": 56984,
+  "likes": 128,
+  "last_modified": "2025-12-27T11:17:13.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 56,984 downloads, 128 likes"
+}

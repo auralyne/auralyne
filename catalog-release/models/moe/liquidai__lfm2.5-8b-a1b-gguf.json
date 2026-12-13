@@ -1,0 +1,169 @@
+{
+  "id": "liquidai__lfm2.5-8b-a1b-gguf",
+  "name": "LFM2.5-8B-A1B",
+  "publisher": "LiquidAI",
+  "description": "LiquidAI LFM2.5-8B-A1B — MoE ~1B active, very fast.",
+  "repo_id": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "liquid",
+    "lfm2",
+    "edge",
+    "llama.cpp",
+    "text-generation",
+    "en",
+    "ar",
+    "zh",
+    "fr",
+    "de",
+    "ja"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 8,
+  "active_params_b": 1,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-BF16.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-BF16.gguf",
+          "size_bytes": 16947260640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16947260640
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-F16.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-F16.gguf",
+          "size_bytes": 16947260640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16947260640
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-Q8_0.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q8_0.gguf",
+          "size_bytes": 9010195680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9010195680
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-Q6_K.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q6_K.gguf",
+          "size_bytes": 6959787232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6959787232
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q5_K_M.gguf",
+          "size_bytes": 6030339296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6030339296
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-Q4_0.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q4_0.gguf",
+          "size_bytes": 4844678368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4844678368
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q4_K_M.gguf",
+          "size_bytes": 5155564768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5155564768
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 17,
+  "is_new": false,
+  "downloads": 135750,
+  "likes": 340,
+  "last_modified": "2026-08-24T19:41:51.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 135,750 downloads, 340 likes"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "webmp3__sakura-minimax-h3-uncensored-gguf",
+  "name": "Sakura-MiniMax-H3-Uncensored",
+  "publisher": "webmp3",
+  "description": "Uncensored Sakura-MiniMax-H3.",
+  "repo_id": "webmp3/Sakura-MiniMax-H3-Uncensored-GGUF",
+  "categories": [
+    "coding",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "sakura",
+    "stable-diffusion.cpp",
+    "minimax-h3",
+    "text-encoder",
+    "uncensored",
+    "abliterated",
+    "not-for-all-audiences",
+    "image-text-to-video",
+    "base_model:MiniMaxAI/MiniMax-H3",
+    "base_model:quantized:MiniMaxAI/MiniMax-H3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Sakura-MiniMax-H3-TextEncoder-Uncensored-Q8_0-25.60GiB.gguf",
+          "url": "https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF/resolve/main/Sakura-MiniMax-H3-TextEncoder-Uncensored-Q8_0-25.60GiB.gguf",
+          "size_bytes": 27492749824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27492749824
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Sakura-MiniMax-H3-TextEncoder-Uncensored-Q6_K-20.13GiB.gguf",
+          "url": "https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF/resolve/main/Sakura-MiniMax-H3-TextEncoder-Uncensored-Q6_K-20.13GiB.gguf",
+          "size_bytes": 21616356128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21616356128
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Sakura-MiniMax-H3-TextEncoder-Uncensored-Q5_K_M-17.00GiB.gguf",
+          "url": "https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF/resolve/main/Sakura-MiniMax-H3-TextEncoder-Uncensored-Q5_K_M-17.00GiB.gguf",
+          "size_bytes": 18251265184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18251265184
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Sakura-MiniMax-H3-TextEncoder-Uncensored-Q4_K_M-14.05GiB.gguf",
+          "url": "https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF/resolve/main/Sakura-MiniMax-H3-TextEncoder-Uncensored-Q4_K_M-14.05GiB.gguf",
+          "size_bytes": 15084123104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 15084123104
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 108923,
+  "likes": 53,
+  "last_modified": "2026-10-17T10:45:00.000Z",
+  "hardware_min_ram_gb": 17,
+  "hardware_rec_vram_gb": 19,
+  "notes": "HF: 108,923 downloads, 53 likes"
+}

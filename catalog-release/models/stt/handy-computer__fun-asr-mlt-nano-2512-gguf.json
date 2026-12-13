@@ -1,0 +1,154 @@
+{
+  "id": "handy-computer__fun-asr-mlt-nano-2512-gguf",
+  "name": "Fun-ASR-MLT-Nano-2512",
+  "publisher": "handy-computer",
+  "description": "Fun-ASR-MLT-Nano-2512 — multilingual ASR nano.",
+  "repo_id": "handy-computer/Fun-ASR-MLT-Nano-2512-gguf",
+  "categories": [
+    "coding",
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "fun-asr-nano",
+    "fun-asr-mlt-nano",
+    "sense-voice-encoder",
+    "qwen3",
+    "audio-llm",
+    "multilingual",
+    "automatic-speech-recognition",
+    "zh"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Fun-ASR-MLT-Nano-2512-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf/resolve/main/Fun-ASR-MLT-Nano-2512-BF16.gguf",
+          "size_bytes": 1667504352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1667504352
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Fun-ASR-MLT-Nano-2512-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf/resolve/main/Fun-ASR-MLT-Nano-2512-F16.gguf",
+          "size_bytes": 1667504352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1667504352
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Fun-ASR-MLT-Nano-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf/resolve/main/Fun-ASR-MLT-Nano-2512-Q8_0.gguf",
+          "size_bytes": 891271392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 891271392
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Fun-ASR-MLT-Nano-2512-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf/resolve/main/Fun-ASR-MLT-Nano-2512-Q6_K.gguf",
+          "size_bytes": 690744544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 690744544
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Fun-ASR-MLT-Nano-2512-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf/resolve/main/Fun-ASR-MLT-Nano-2512-Q5_K_M.gguf",
+          "size_bytes": 631129312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 631129312
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Fun-ASR-MLT-Nano-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf/resolve/main/Fun-ASR-MLT-Nano-2512-Q4_K_M.gguf",
+          "size_bytes": 556975328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 556975328
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/handy-computer/Fun-ASR-MLT-Nano-2512-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 164950,
+  "likes": 1,
+  "last_modified": "2026-10-26T09:20:51.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 164,950 downloads, 1 likes"
+}

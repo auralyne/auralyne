@@ -1,0 +1,658 @@
+{
+  "id": "unsloth__qwen3-coder-next-gguf",
+  "name": "Qwen3-Coder-Next",
+  "publisher": "unsloth",
+  "description": "unsloth Qwen3-Coder-Next — dedicated coding.",
+  "repo_id": "unsloth/Qwen3-Coder-Next-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3_next",
+    "unsloth",
+    "qwen",
+    "qwen3",
+    "text-generation",
+    "base_model:Qwen/Qwen3-Coder-Next",
+    "base_model:quantized:Qwen/Qwen3-Coder-Next",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 159458415168,
+      "files": [
+        {
+          "filename": "BF16/Qwen3-Coder-Next-BF16-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/BF16/Qwen3-Coder-Next-BF16-00001-of-00004.gguf",
+          "size_bytes": 49004195968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Qwen3-Coder-Next-BF16-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/BF16/Qwen3-Coder-Next-BF16-00002-of-00004.gguf",
+          "size_bytes": 49426194752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Qwen3-Coder-Next-BF16-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/BF16/Qwen3-Coder-Next-BF16-00003-of-00004.gguf",
+          "size_bytes": 49447199840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Qwen3-Coder-Next-BF16-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/BF16/Qwen3-Coder-Next-BF16-00004-of-00004.gguf",
+          "size_bytes": 11580824608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 84812255584,
+      "files": [
+        {
+          "filename": "Q8_0/Qwen3-Coder-Next-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Q8_0/Qwen3-Coder-Next-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 5936288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-Coder-Next-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Q8_0/Qwen3-Coder-Next-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 49772613984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-Coder-Next-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Q8_0/Qwen3-Coder-Next-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 35033705312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 73118769504,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Qwen3-Coder-Next-UD-Q6_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q6_K_XL/Qwen3-Coder-Next-UD-Q6_K_XL-00001-of-00003.gguf",
+          "size_bytes": 5936288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Qwen3-Coder-Next-UD-Q6_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q6_K_XL/Qwen3-Coder-Next-UD-Q6_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49957125920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Qwen3-Coder-Next-UD-Q6_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q6_K_XL/Qwen3-Coder-Next-UD-Q6_K_XL-00003-of-00003.gguf",
+          "size_bytes": 23155707296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "MXFP4",
+      "total_bytes": 48033779712,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-MXFP4_MOE.gguf",
+          "size_bytes": 48033779712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 59242008928,
+      "files": [
+        {
+          "filename": "UD-Q5_K_M/Qwen3-Coder-Next-UD-Q5_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_M/Qwen3-Coder-Next-UD-Q5_K_M-00001-of-00003.gguf",
+          "size_bytes": 5936288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Qwen3-Coder-Next-UD-Q5_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_M/Qwen3-Coder-Next-UD-Q5_K_M-00002-of-00003.gguf",
+          "size_bytes": 49941862624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Qwen3-Coder-Next-UD-Q5_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_M/Qwen3-Coder-Next-UD-Q5_K_M-00003-of-00003.gguf",
+          "size_bytes": 9294210016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 55819456832,
+      "files": [
+        {
+          "filename": "UD-Q5_K_S/Qwen3-Coder-Next-UD-Q5_K_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_S/Qwen3-Coder-Next-UD-Q5_K_S-00001-of-00003.gguf",
+          "size_bytes": 5936288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Qwen3-Coder-Next-UD-Q5_K_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_S/Qwen3-Coder-Next-UD-Q5_K_S-00002-of-00003.gguf",
+          "size_bytes": 49694312640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Qwen3-Coder-Next-UD-Q5_K_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_S/Qwen3-Coder-Next-UD-Q5_K_S-00003-of-00003.gguf",
+          "size_bytes": 6119207904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 59541180768,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Qwen3-Coder-Next-UD-Q5_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_XL/Qwen3-Coder-Next-UD-Q5_K_XL-00001-of-00003.gguf",
+          "size_bytes": 5936288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Qwen3-Coder-Next-UD-Q5_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_XL/Qwen3-Coder-Next-UD-Q5_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49941862624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Qwen3-Coder-Next-UD-Q5_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q5_K_XL/Qwen3-Coder-Next-UD-Q5_K_XL-00003-of-00003.gguf",
+          "size_bytes": 9593381856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 50057423200,
+      "files": [
+        {
+          "filename": "Q4_1/Qwen3-Coder-Next-Q4_1-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Q4_1/Qwen3-Coder-Next-Q4_1-00001-of-00003.gguf",
+          "size_bytes": 5936320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Qwen3-Coder-Next-Q4_1-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Q4_1/Qwen3-Coder-Next-Q4_1-00002-of-00003.gguf",
+          "size_bytes": 49715376992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Qwen3-Coder-Next-Q4_1-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Q4_1/Qwen3-Coder-Next-Q4_1-00003-of-00003.gguf",
+          "size_bytes": 336109888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 45330098208,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q4_0.gguf",
+          "size_bytes": 45330098208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 49301055488,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-Q4_K_M.gguf",
+          "size_bytes": 49301055488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 46079830016,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-Q4_K_S.gguf",
+          "size_bytes": 46079830016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 49608478720,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-Q4_K_XL.gguf",
+          "size_bytes": 49608478720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 38322487328,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q3_K_M.gguf",
+          "size_bytes": 38322487328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 34603089952,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q3_K_S.gguf",
+          "size_bytes": 34603089952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 36282685440,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-Q3_K_XL.gguf",
+          "size_bytes": 36282685440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 45130344480,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-IQ4_NL.gguf",
+          "size_bytes": 45130344480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 42676135968,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-IQ4_XS.gguf",
+          "size_bytes": 42676135968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 21701693440,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-IQ1_M.gguf",
+          "size_bytes": 21701693440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 21508749344,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-IQ1_S.gguf",
+          "size_bytes": 21508749344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 23312490496,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-IQ2_XXS.gguf",
+          "size_bytes": 23312490496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 29690687488,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-IQ3_S.gguf",
+          "size_bytes": 29690687488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 29297379360,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q2_K_L.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q2_K_L.gguf",
+          "size_bytes": 29297379360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 86348747104,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Qwen3-Coder-Next-UD-Q8_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q8_K_XL/Qwen3-Coder-Next-UD-Q8_K_XL-00001-of-00003.gguf",
+          "size_bytes": 5936288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Qwen3-Coder-Next-UD-Q8_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q8_K_XL/Qwen3-Coder-Next-UD-Q8_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49772613984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Qwen3-Coder-Next-UD-Q8_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/UD-Q8_K_XL/Qwen3-Coder-Next-UD-Q8_K_XL-00003-of-00003.gguf",
+          "size_bytes": 36570196832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 45,
+  "is_new": false,
+  "downloads": 215604,
+  "likes": 905,
+  "last_modified": "2026-03-06T14:38:33.000Z",
+  "hardware_min_ram_gb": 20,
+  "hardware_rec_vram_gb": 22,
+  "notes": "HF: 215,604 downloads, 905 likes"
+}

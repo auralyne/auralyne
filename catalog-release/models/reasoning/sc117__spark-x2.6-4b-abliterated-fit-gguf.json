@@ -1,0 +1,153 @@
+{
+  "id": "sc117__spark-x2.6-4b-abliterated-fit-gguf",
+  "name": "Spark-X2.6-4B-abliterated-FIT",
+  "publisher": "SC117",
+  "description": "Abliterated FIT Spark-X2.6-4B.",
+  "repo_id": "SC117/Spark-X2.6-4B-abliterated-FIT-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "llama-cpp",
+    "quantization",
+    "fit-gguf",
+    "imatrix",
+    "abliterated",
+    "uncensored",
+    "spark2_5",
+    "dense",
+    "reasoning",
+    "long-context",
+    "agent"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Spark-X2.6-4B-abliterated-BF16.gguf",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF/resolve/main/Spark-X2.6-4B-abliterated-BF16.gguf",
+          "size_bytes": 8229922048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8229922048
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Spark-X2.6-4B-abliterated-FIT-REFERENCE-3G-Q6_K.gguf",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF/resolve/main/Spark-X2.6-4B-abliterated-FIT-REFERENCE-3G-Q6_K.gguf",
+          "size_bytes": 3379174144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3379174144
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Spark-X2.6-4B-abliterated-FIT-QUALITY-3G-Q5_K_M.gguf",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF/resolve/main/Spark-X2.6-4B-abliterated-FIT-QUALITY-3G-Q5_K_M.gguf",
+          "size_bytes": 3001768704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3001768704
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Spark-X2.6-4B-abliterated-FIT-BALANCED-3G-Q4_K_M.gguf",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF/resolve/main/Spark-X2.6-4B-abliterated-FIT-BALANCED-3G-Q4_K_M.gguf",
+          "size_bytes": 2695724544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2695724544
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Spark-X2.6-4B-abliterated-FIT-MINI-2G-Q3_K_M.gguf",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF/resolve/main/Spark-X2.6-4B-abliterated-FIT-MINI-2G-Q3_K_M.gguf",
+          "size_bytes": 2337421824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2337421824
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Spark-X2.6-4B-abliterated-FIT-COMPACT-2G-IQ4_XS.gguf",
+          "url": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF/resolve/main/Spark-X2.6-4B-abliterated-FIT-COMPACT-2G-IQ4_XS.gguf",
+          "size_bytes": 2376047104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2376047104
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/SC117/Spark-X2.6-4B-abliterated-FIT-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 44702,
+  "likes": 49,
+  "last_modified": "2026-10-22T04:34:16.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 44,702 downloads, 49 likes"
+}

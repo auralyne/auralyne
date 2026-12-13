@@ -1,0 +1,68 @@
+{
+  "id": "myric__kat-coder-v2.5-dev-mtp-apex-gguf",
+  "name": "KAT-Coder-V2.5-Dev-MTP-APEX",
+  "publisher": "Myric",
+  "description": "KAT-Coder-V2.5-Dev MTP APEX — coder MoE.",
+  "repo_id": "Myric/KAT-Coder-V2.5-Dev-MTP-APEX-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "safetensors",
+    "qwen3_5_moe",
+    "moe",
+    "apex",
+    "quantized",
+    "imatrix",
+    "torch-imatrix",
+    "mtp",
+    "speculative-decoding",
+    "coding",
+    "agentic-coding"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 35,
+  "active_params_b": null,
+  "context_length": 82000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "KAT-Coder-V2.5-Dev-MTP-APEX-i-quality.gguf",
+          "url": "https://huggingface.co/Myric/KAT-Coder-V2.5-Dev-MTP-APEX-GGUF/resolve/main/KAT-Coder-V2.5-Dev-MTP-APEX-i-quality.gguf",
+          "size_bytes": 20724843904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 20724843904
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Myric/KAT-Coder-V2.5-Dev-MTP-APEX-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 130855,
+  "likes": 15,
+  "last_modified": "2026-08-21T19:16:57.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 130,855 downloads, 15 likes"
+}

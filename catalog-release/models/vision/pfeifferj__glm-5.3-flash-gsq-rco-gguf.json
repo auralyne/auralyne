@@ -1,0 +1,72 @@
+{
+  "id": "pfeifferj__glm-5.3-flash-gsq-rco-gguf",
+  "name": "GLM-5.3-Flash-GSQ-RCO",
+  "publisher": "pfeifferj",
+  "description": "GSQ-RCO of GLM-5.3-Flash.",
+  "repo_id": "pfeifferj/GLM-5.3-Flash-GSQ-RCO-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gsq",
+    "rco",
+    "quantization",
+    "mixed-precision",
+    "multimodal",
+    "vision",
+    "image-text-to-text",
+    "arxiv:2604.18556",
+    "arxiv:2605.00649",
+    "base_model:zai-org/GLM-5.3-Flash",
+    "base_model:quantized:zai-org/GLM-5.3-Flash"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": 320,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 137073274080,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-GSQ-RCO-3.5bit.gguf",
+          "url": "https://huggingface.co/pfeifferj/GLM-5.3-Flash-GSQ-RCO-GGUF/resolve/main/GLM-5.3-Flash-GSQ-RCO-3.5bit.gguf",
+          "size_bytes": 137073274080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/pfeifferj/GLM-5.3-Flash-GSQ-RCO-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 37248,
+  "likes": 36,
+  "last_modified": "2026-09-14T20:13:26.000Z",
+  "hardware_min_ram_gb": 119,
+  "hardware_rec_vram_gb": 121,
+  "notes": "HF: 37,248 downloads, 36 likes"
+}

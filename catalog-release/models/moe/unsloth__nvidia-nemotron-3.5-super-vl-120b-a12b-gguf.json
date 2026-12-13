@@ -1,0 +1,425 @@
+{
+  "id": "unsloth__nvidia-nemotron-3.5-super-vl-120b-a12b-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
+  "publisher": "unsloth",
+  "description": "unsloth Nemotron-3.5-Super-VL-120B-A12B — huge vision MoE.",
+  "repo_id": "unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "nemotron-3.5",
+    "unsloth",
+    "image-text-to-text",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "ja"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 120,
+  "active_params_b": 12,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 131605437178,
+      "files": [
+        {
+          "filename": "Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00001-of-00004.gguf",
+          "size_bytes": 7874266,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00002-of-00004.gguf",
+          "size_bytes": 49931083552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00003-of-00004.gguf",
+          "size_bytes": 49462651360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/Q8_0/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q8_0-00004-of-00004.gguf",
+          "size_bytes": 32203828000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 120985852968,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00001-of-00004.gguf",
+          "size_bytes": 7874568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49997421504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49600416960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q6_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q6_K_XL-00004-of-00004.gguf",
+          "size_bytes": 21380139936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 110702468136,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00001-of-00004.gguf",
+          "size_bytes": 7874568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49292279680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49336455200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q5_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q5_K_XL-00004-of-00004.gguf",
+          "size_bytes": 12065858688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 86907243432,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q4_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q4_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q4_K_XL-00001-of-00003.gguf",
+          "size_bytes": 7874568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q4_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q4_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q4_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49851272832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q4_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q4_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q4_K_XL-00003-of-00003.gguf",
+          "size_bytes": 37048096032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 65761541032,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00001-of-00003.gguf",
+          "size_bytes": 7874568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49225290592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00003-of-00003.gguf",
+          "size_bytes": 16528375872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 46140308288,
+      "files": [
+        {
+          "filename": "UD-IQ1_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ1_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-IQ1_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ1_M-00001-of-00002.gguf",
+          "size_bytes": 7874592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ1_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-IQ1_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ1_M-00002-of-00002.gguf",
+          "size_bytes": 46132433696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 51120348072,
+      "files": [
+        {
+          "filename": "UD-IQ2_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ2_XXS-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-IQ2_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ2_XXS-00001-of-00003.gguf",
+          "size_bytes": 7874568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ2_XXS-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-IQ2_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ2_XXS-00002-of-00003.gguf",
+          "size_bytes": 49555992928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ2_XXS-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-IQ2_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-IQ2_XXS-00003-of-00003.gguf",
+          "size_bytes": 1556480576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 57788537768,
+      "files": [
+        {
+          "filename": "UD-Q2_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q2_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q2_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q2_K_XL-00001-of-00003.gguf",
+          "size_bytes": 7874568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q2_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q2_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q2_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49700937760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q2_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/UD-Q2_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q2_K_XL-00003-of-00003.gguf",
+          "size_bytes": 8079725440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "NVFP4",
+      "total_bytes": 77686053984,
+      "files": [
+        {
+          "filename": "NVFP4/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVFP4/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00001-of-00003.gguf",
+          "size_bytes": 7874272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NVFP4/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVFP4/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00002-of-00003.gguf",
+          "size_bytes": 47786634752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NVFP4/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVFP4/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00003-of-00003.gguf",
+          "size_bytes": 29891544960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 57984,
+  "likes": 78,
+  "last_modified": "2026-10-15T14:55:06.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 57,984 downloads, 78 likes"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "lmstudio-community__gemma-4-12b-it-gguf",
+  "name": "gemma-4-12B-it",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community gemma-4-12B-it — current-gen.",
+  "repo_id": "lmstudio-community/gemma-4-12B-it-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:google/gemma-4-12B-it",
+    "base_model:quantized:google/gemma-4-12B-it",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-12B-it-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF/resolve/main/gemma-4-12B-it-Q8_0.gguf",
+          "size_bytes": 12669648544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12669648544
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-4-12B-it-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF/resolve/main/gemma-4-12B-it-Q6_K.gguf",
+          "size_bytes": 9786023584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9786023584
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-12B-it-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF/resolve/main/gemma-4-12B-it-Q4_K_M.gguf",
+          "size_bytes": 7381382944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 7381382944
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 153665,
+  "likes": 36,
+  "last_modified": "2026-07-20T21:57:22.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 153,665 downloads, 36 likes"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "syndicatelabs__glm-5.3-flash-cybersecurity-gguf",
+  "name": "GLM-5.3-Flash-CYBERSECURITY",
+  "publisher": "SyndicateLabs",
+  "description": "Cybersecurity-tuned GLM-5.3-Flash — security domain.",
+  "repo_id": "SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF",
+  "categories": [
+    "generalist",
+    "specialized"
+  ],
+  "tags": [
+    "gguf",
+    "glm",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "cybersecurity",
+    "uncensored",
+    "abliterated",
+    "moe",
+    "imatrix",
+    "dynamic-quant",
+    "mtp",
+    "llama.cpp"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 321,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 195512877856,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-CYBER-Q4_K_M-MTP.gguf",
+          "url": "https://huggingface.co/SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF/resolve/main/GLM-5.3-Flash-CYBER-Q4_K_M-MTP.gguf",
+          "size_bytes": 195512877856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 101208277792,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-CYBER-IQ1_M-MTP.gguf",
+          "url": "https://huggingface.co/SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF/resolve/main/GLM-5.3-Flash-CYBER-IQ1_M-MTP.gguf",
+          "size_bytes": 101208277792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 154853950240,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-CYBER-IQ3_M-MTP.gguf",
+          "url": "https://huggingface.co/SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF/resolve/main/GLM-5.3-Flash-CYBER-IQ3_M-MTP.gguf",
+          "size_bytes": 154853950240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 175981445920,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-CYBER-IQ4_XS-MTP.gguf",
+          "url": "https://huggingface.co/SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF/resolve/main/GLM-5.3-Flash-CYBER-IQ4_XS-MTP.gguf",
+          "size_bytes": 175981445920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 121865093920,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-CYBER-IQ2_M-MTP.gguf",
+          "url": "https://huggingface.co/SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF/resolve/main/GLM-5.3-Flash-CYBER-IQ2_M-MTP.gguf",
+          "size_bytes": 121865093920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 361965,
+  "likes": 40,
+  "last_modified": "2026-09-15T07:14:08.000Z",
+  "hardware_min_ram_gb": 103,
+  "hardware_rec_vram_gb": 105,
+  "notes": "HF: 361,965 downloads, 40 likes"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "osaurusai__diplodocus-preview-gguf",
+  "name": "Diplodocus-preview",
+  "publisher": "OsaurusAI",
+  "description": "Diplodocus-preview — OsaurusAI preview model.",
+  "repo_id": "OsaurusAI/Diplodocus-preview-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "specialized"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "imatrix",
+    "reasoning",
+    "tool-use",
+    "finance",
+    "documents",
+    "spreadsheets",
+    "k2_horizon",
+    "text-generation",
+    "en"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Diplodocus-preview-Q8_0.gguf",
+          "url": "https://huggingface.co/OsaurusAI/Diplodocus-preview-GGUF/resolve/main/Diplodocus-preview-Q8_0.gguf",
+          "size_bytes": 9573973632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9573973632
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Diplodocus-preview-Q6_K.gguf",
+          "url": "https://huggingface.co/OsaurusAI/Diplodocus-preview-GGUF/resolve/main/Diplodocus-preview-Q6_K.gguf",
+          "size_bytes": 7760248672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7760248672
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Diplodocus-preview-Q4_K_M.gguf",
+          "url": "https://huggingface.co/OsaurusAI/Diplodocus-preview-GGUF/resolve/main/Diplodocus-preview-Q4_K_M.gguf",
+          "size_bytes": 6327738208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 6327738208
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/OsaurusAI/Diplodocus-preview-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": true,
+  "downloads": 1296509,
+  "likes": 2,
+  "last_modified": "2026-10-15T03:56:03.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,296,509 downloads, 2 likes"
+}

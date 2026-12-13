@@ -1,0 +1,61 @@
+{
+  "id": "ggml-org__qwen3-coder-next-gguf",
+  "name": "Qwen3-Coder-Next",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Qwen3-Coder-Next — dedicated coding model.",
+  "repo_id": "ggml-org/Qwen3-Coder-Next-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:Qwen/Qwen3-Coder-Next",
+    "base_model:quantized:Qwen/Qwen3-Coder-Next",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q8_0.gguf",
+          "size_bytes": 84812255040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 84812255040
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/Qwen3-Coder-Next-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 24255,
+  "likes": 11,
+  "last_modified": "2026-02-15T20:33:56.000Z",
+  "hardware_min_ram_gb": 86,
+  "hardware_rec_vram_gb": 88,
+  "notes": "HF: 24,255 downloads, 11 likes"
+}

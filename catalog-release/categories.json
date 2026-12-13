@@ -1,0 +1,380 @@
+{
+  "categories": [
+    {
+      "id": "generalist",
+      "label": "Generalists",
+      "description": "All-purpose models for chat, writing and everyday tasks.",
+      "icon": "sparkles",
+      "order": 1,
+      "grid": "general",
+      "label_i18n": {
+        "fr": "Généralistes",
+        "es": "Generalistas",
+        "de": "Allrounder",
+        "hi": "सामान्य",
+        "zh": "通用模型",
+        "ja": "汎用モデル"
+      },
+      "description_i18n": {
+        "fr": "Modèles polyvalents pour le chat, la rédaction et les tâches du quotidien.",
+        "es": "Modelos polivalentes para chat, escritura y tareas cotidianas.",
+        "de": "Vielseitige Modelle für Chat, Schreiben und alltägliche Aufgaben.",
+        "hi": "चैट, लेखन और रोज़मर्रा के कार्यों के लिए बहुमुखी मॉडल।",
+        "zh": "适用于聊天、写作和日常任务的全能模型。",
+        "ja": "チャット、文章作成、日常業務に使える万能モデル。"
+      }
+    },
+    {
+      "id": "coding",
+      "label": "Coding",
+      "description": "Code-specialized models: completion, debugging, refactoring, agents.",
+      "icon": "code",
+      "order": 2,
+      "grid": "coding",
+      "label_i18n": {
+        "fr": "Programmation",
+        "es": "Programación",
+        "de": "Programmierung",
+        "hi": "कोडिंग",
+        "zh": "编程",
+        "ja": "コーディング"
+      },
+      "description_i18n": {
+        "fr": "Modèles spécialisés code : complétion, debug, refactoring, agents.",
+        "es": "Modelos especializados en código: autocompletado, depuración, refactorización, agentes.",
+        "de": "Code-spezialisierte Modelle: Completion, Debugging, Refactoring, Agenten.",
+        "hi": "कोड-विशेषज्ञ मॉडल: पूर्णता, डिबगिंग, रीफ़ैक्टरिंग, एजेंट।",
+        "zh": "代码专用模型：补全、调试、重构、智能体。",
+        "ja": "コード特化モデル：補完、デバッグ、リファクタリング、エージェント。"
+      }
+    },
+    {
+      "id": "vision",
+      "label": "Vision",
+      "description": "Multimodal models able to analyze images and documents.",
+      "icon": "eye",
+      "order": 3,
+      "grid": "vision",
+      "label_i18n": {
+        "fr": "Vision",
+        "es": "Visión",
+        "de": "Bildverstehen",
+        "hi": "विज़न",
+        "zh": "视觉",
+        "ja": "ビジョン"
+      },
+      "description_i18n": {
+        "fr": "Modèles multimodaux capables d'analyser images et documents.",
+        "es": "Modelos multimodales capaces de analizar imágenes y documentos.",
+        "de": "Multimodale Modelle, die Bilder und Dokumente analysieren können.",
+        "hi": "छवियों और दस्तावेज़ों का विश्लेषण करने में सक्षम मल्टीमॉडल मॉडल।",
+        "zh": "能够分析图像和文档的多模态模型。",
+        "ja": "画像やドキュメントを解析できるマルチモーダルモデル。"
+      }
+    },
+    {
+      "id": "reasoning",
+      "label": "Reasoning",
+      "description": "Models with strong reasoning and chain-of-thought ability.",
+      "icon": "nodes",
+      "order": 4,
+      "grid": "reasoning",
+      "label_i18n": {
+        "fr": "Raisonnement",
+        "es": "Razonamiento",
+        "de": "Reasoning",
+        "hi": "तर्क",
+        "zh": "推理",
+        "ja": "推論"
+      },
+      "description_i18n": {
+        "fr": "Modèles à forte capacité de raisonnement et de réflexion.",
+        "es": "Modelos con gran capacidad de razonamiento y reflexión.",
+        "de": "Modelle mit starker Reasoning- und Denkfähigkeit.",
+        "hi": "मजबूत तर्क और विचार क्षमता वाले मॉडल।",
+        "zh": "推理和思维能力很强的模型。",
+        "ja": "推論・思考能力に優れたモデル。"
+      }
+    },
+    {
+      "id": "long-context",
+      "label": "Long context",
+      "description": "Large context windows for documents and long histories.",
+      "icon": "layers",
+      "order": 5,
+      "label_i18n": {
+        "fr": "Longue conversation",
+        "es": "Contexto largo",
+        "de": "Langer Kontext",
+        "hi": "लंबा कॉन्टेक्स्ट",
+        "zh": "长上下文",
+        "ja": "ロングコンテキスト"
+      },
+      "description_i18n": {
+        "fr": "Grandes fenêtres de contexte pour documents et historiques longs.",
+        "es": "Grandes ventanas de contexto para documentos e historiales largos.",
+        "de": "Große Kontextfenster für Dokumente und lange Verläufe.",
+        "hi": "दस्तावेज़ों और लंबे इतिहास के लिए बड़े कॉन्टेक्स्ट विंडो।",
+        "zh": "适用于文档和长历史记录的大上下文窗口。",
+        "ja": "ドキュメントや長い履歴向けの大きなコンテキストウィンドウ。"
+      }
+    },
+    {
+      "id": "lightweight",
+      "label": "Lightweight",
+      "description": "Small, fast models ideal for modest machines.",
+      "icon": "zap",
+      "order": 6,
+      "grid": "small",
+      "label_i18n": {
+        "fr": "Légers",
+        "es": "Ligeros",
+        "de": "Leichtgewichtig",
+        "hi": "हल्के",
+        "zh": "轻量级",
+        "ja": "軽量"
+      },
+      "description_i18n": {
+        "fr": "Petits modèles rapides, idéaux pour machines modestes.",
+        "es": "Modelos pequeños y rápidos, ideales para equipos modestos.",
+        "de": "Kleine, schnelle Modelle für bescheidene Hardware.",
+        "hi": "छोटे, तेज़ मॉडल — साधारण मशीनों के लिए आदर्श।",
+        "zh": "小巧快速的模型，适合普通电脑。",
+        "ja": "小型で高速なモデル。控えめなマシンに最適。"
+      }
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "description": "Audio models: speech recognition and synthesis.",
+      "icon": "audio",
+      "order": 7,
+      "grid": "audio",
+      "label_i18n": {
+        "fr": "Audio",
+        "es": "Audio",
+        "de": "Audio",
+        "hi": "ऑडियो",
+        "zh": "音频",
+        "ja": "オーディオ"
+      },
+      "description_i18n": {
+        "fr": "Modèles audio : reconnaissance et synthèse vocale.",
+        "es": "Modelos de audio: reconocimiento y síntesis de voz.",
+        "de": "Audiomodelle: Spracherkennung und -synthese.",
+        "hi": "ऑडियो मॉडल: भाषण पहचान और संश्लेषण।",
+        "zh": "音频模型：语音识别与合成。",
+        "ja": "オーディオモデル：音声認識と合成。"
+      }
+    },
+    {
+      "id": "image-generation",
+      "label": "Image generation",
+      "description": "Image generation and editing models.",
+      "icon": "image",
+      "order": 8,
+      "grid": "image-gen",
+      "label_i18n": {
+        "fr": "Génération d'images",
+        "es": "Generación de imágenes",
+        "de": "Bildgenerierung",
+        "hi": "छवि निर्माण",
+        "zh": "图像生成",
+        "ja": "画像生成"
+      },
+      "description_i18n": {
+        "fr": "Modèles de génération et d'édition d'images.",
+        "es": "Modelos de generación y edición de imágenes.",
+        "de": "Modelle zur Bildgenerierung und -bearbeitung.",
+        "hi": "छवि निर्माण और संपादन मॉडल।",
+        "zh": "图像生成与编辑模型。",
+        "ja": "画像生成・編集モデル。"
+      }
+    },
+    {
+      "id": "embeddings",
+      "label": "Embeddings",
+      "description": "Vector representations for search and RAG.",
+      "icon": "link",
+      "order": 9,
+      "grid": "embedding",
+      "label_i18n": {
+        "fr": "Embeddings",
+        "es": "Embeddings",
+        "de": "Embeddings",
+        "hi": "एम्बेडिंग",
+        "zh": "嵌入",
+        "ja": "埋め込み"
+      },
+      "description_i18n": {
+        "fr": "Représentations vectorielles pour recherche et RAG.",
+        "es": "Representaciones vectoriales para búsqueda y RAG.",
+        "de": "Vektorrepräsentationen für Suche und RAG.",
+        "hi": "खोज और RAG के लिए वेक्टर निरूपण।",
+        "zh": "用于搜索和 RAG 的向量表示。",
+        "ja": "検索とRAG向けのベクトル表現。"
+      }
+    },
+    {
+      "id": "tts",
+      "label": "Text-to-Speech",
+      "description": "Speech synthesis models.",
+      "icon": "mic",
+      "order": 10,
+      "label_i18n": {
+        "fr": "Synthèse vocale",
+        "es": "Texto a voz",
+        "de": "Text-to-Speech",
+        "hi": "टेक्स्ट-टू-स्पीच",
+        "zh": "语音合成",
+        "ja": "音声合成"
+      },
+      "description_i18n": {
+        "fr": "Modèles de synthèse vocale (Text-to-Speech).",
+        "es": "Modelos de síntesis de voz (texto a voz).",
+        "de": "Sprachsynthesemodelle (Text-to-Speech).",
+        "hi": "भाषण संश्लेषण मॉडल (टेक्स्ट-टू-स्पीच)।",
+        "zh": "语音合成模型（文本转语音）。",
+        "ja": "音声合成モデル（Text-to-Speech）。"
+      }
+    },
+    {
+      "id": "stt",
+      "label": "Speech-to-Text",
+      "description": "Speech recognition models.",
+      "icon": "mic",
+      "order": 11,
+      "label_i18n": {
+        "fr": "Reconnaissance vocale",
+        "es": "Voz a texto",
+        "de": "Speech-to-Text",
+        "hi": "स्पीच-टू-टेक्स्ट",
+        "zh": "语音转文字",
+        "ja": "音声認識"
+      },
+      "description_i18n": {
+        "fr": "Modèles de reconnaissance vocale (Speech-to-Text).",
+        "es": "Modelos de reconocimiento de voz (voz a texto).",
+        "de": "Spracherkennungsmodelle (Speech-to-Text).",
+        "hi": "भाषण पहचान मॉडल (स्पीच-टू-टेक्स्ट)।",
+        "zh": "语音识别模型（语音转文字）。",
+        "ja": "音声認識モデル（Speech-to-Text）。"
+      }
+    },
+    {
+      "id": "translation",
+      "label": "Translation",
+      "description": "Machine translation models.",
+      "icon": "globe",
+      "order": 12,
+      "label_i18n": {
+        "fr": "Traduction",
+        "es": "Traducción",
+        "de": "Übersetzung",
+        "hi": "अनुवाद",
+        "zh": "翻译",
+        "ja": "翻訳"
+      },
+      "description_i18n": {
+        "fr": "Modèles de traduction automatique.",
+        "es": "Modelos de traducción automática.",
+        "de": "Modelle für maschinelle Übersetzung.",
+        "hi": "मशीन अनुवाद मॉडल।",
+        "zh": "机器翻译模型。",
+        "ja": "機械翻訳モデル。"
+      }
+    },
+    {
+      "id": "classification",
+      "label": "Classification",
+      "description": "Text classification and moderation models.",
+      "icon": "check",
+      "order": 13,
+      "label_i18n": {
+        "fr": "Classification",
+        "es": "Clasificación",
+        "de": "Klassifikation",
+        "hi": "वर्गीकरण",
+        "zh": "分类",
+        "ja": "分類"
+      },
+      "description_i18n": {
+        "fr": "Classification de texte et modération.",
+        "es": "Clasificación de texto y moderación.",
+        "de": "Textklassifikation und Moderation.",
+        "hi": "पाठ वर्गीकरण और मॉडरेशन।",
+        "zh": "文本分类与内容审核。",
+        "ja": "テキスト分類とモデレーション。"
+      }
+    },
+    {
+      "id": "reranking",
+      "label": "Reranking",
+      "description": "Result reranking models for search and RAG pipelines.",
+      "icon": "arrowUpDown",
+      "order": 14,
+      "label_i18n": {
+        "fr": "Reranking",
+        "es": "Reranking",
+        "de": "Reranking",
+        "hi": "रीरैंकिंग",
+        "zh": "重排序",
+        "ja": "リランキング"
+      },
+      "description_i18n": {
+        "fr": "Reclassement de résultats pour la recherche et le RAG.",
+        "es": " Reclasificación de resultados para búsqueda y RAG.",
+        "de": "Ergebnis-Reranking für Suche und RAG-Pipelines.",
+        "hi": "खोज और RAG पाइपलाइन के लिए परिणाम पुनः-रैंकिंग।",
+        "zh": "用于搜索和 RAG 流水线的结果重排序。",
+        "ja": "検索・RAGパイプライン向けの結果リランキング。"
+      }
+    },
+    {
+      "id": "specialized",
+      "label": "Specialized",
+      "description": "Models dedicated to specific domains (science, law, math…).",
+      "icon": "flask",
+      "order": 15,
+      "label_i18n": {
+        "fr": "Spécialisés",
+        "es": "Especializados",
+        "de": "Spezialisiert",
+        "hi": "विशेषज्ञ",
+        "zh": "专业模型",
+        "ja": "専門モデル"
+      },
+      "description_i18n": {
+        "fr": "Modèles dédiés à des domaines précis (sciences, droit, math…).",
+        "es": "Modelos dedicados a dominios específicos (ciencias, derecho, matemáticas…).",
+        "de": "Modelle für bestimmte Fachbereiche (Wissenschaft, Recht, Mathematik…).",
+        "hi": "विशिष्ट क्षेत्रों (विज्ञान, कानून, गणित…) के लिए समर्पित मॉडल।",
+        "zh": "专注于特定领域的模型（科学、法律、数学等）。",
+        "ja": "特定分野に特化したモデル（科学、法律、数学など）。"
+      }
+    },
+    {
+      "id": "experimental",
+      "label": "Experimental",
+      "description": "New releases and models under evaluation.",
+      "icon": "flask",
+      "order": 16,
+      "label_i18n": {
+        "fr": "Expérimental",
+        "es": "Experimental",
+        "de": "Experimentell",
+        "hi": "प्रायोगिक",
+        "zh": "实验性",
+        "ja": "実験的"
+      },
+      "description_i18n": {
+        "fr": "Nouveautés et modèles en évaluation.",
+        "es": "Novedades y modelos en evaluación.",
+        "de": "Neuheiten und Modelle in der Erprobung.",
+        "hi": "नई चीज़ें और मूल्यांकनाधीन मॉडल।",
+        "zh": "新发布和正在评估的模型。",
+        "ja": "新着・評価中のモデル。"
+      }
+    }
+  ]
+}

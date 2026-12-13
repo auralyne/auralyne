@@ -1,0 +1,118 @@
+{
+  "id": "jmica__nvidia-nemotron-3.5-transcribe-30b-a4b-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+  "publisher": "Jmica",
+  "description": "Nemotron-3.5-Transcribe-30B-A4B — speech transcription MoE.",
+  "repo_id": "Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+  "categories": [
+    "stt",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "audio",
+    "audio.cpp",
+    "community-model",
+    "automatic-speech-recognition",
+    "en",
+    "ja",
+    "base_model:nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "base_model:quantized:nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "nemotron-transcribe-30b-a4b-experts-Q4_K_S.gguf",
+          "url": "https://huggingface.co/Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/nemotron-transcribe-30b-a4b-experts-Q4_K_S.gguf",
+          "size_bytes": 21672721184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 21672721184
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "nemotron-transcribe-30b-a4b-experts-Q3_K_S.gguf",
+          "url": "https://huggingface.co/Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/nemotron-transcribe-30b-a4b-experts-Q3_K_S.gguf",
+          "size_bytes": 17294261024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17294261024
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "nemotron-transcribe-30b-a4b-experts-IQ4_NL.gguf",
+          "url": "https://huggingface.co/Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/nemotron-transcribe-30b-a4b-experts-IQ4_NL.gguf",
+          "size_bytes": 20370389728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20370389728
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "nemotron-transcribe-30b-a4b-experts-Q2_K.gguf",
+          "url": "https://huggingface.co/Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/nemotron-transcribe-30b-a4b-experts-Q2_K.gguf",
+          "size_bytes": 13946026784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13946026784
+    }
+  ],
+  "recommended_quant": "Q4_K_S",
+  "license": "other",
+  "website": "https://huggingface.co/Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 178622,
+  "likes": 2,
+  "last_modified": "2026-11-01T06:28:27.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 178,622 downloads, 2 likes"
+}

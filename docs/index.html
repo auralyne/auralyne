@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auralyne — Developer Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="index.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs">Auralyne · Developer Docs</div>
+    <h1>Auralyne Developer Platform</h1>
+    <p class="lead">Auralyne est une application de chat IA 100% locale (Tauri + llama.cpp). Cette documentation couvre tout ce qu'un développeur externe peut faire avec elle : API HTTP, SDK TypeScript &amp; Python, CLI, plugins, skills, packs, connecteurs MCP et marketplace.</p>
+
+    <div class="badge-row">
+      <span class="badge b-get">GET</span><span class="badge b-post">POST</span><span class="badge b-put">PUT</span><span class="badge b-del">DELETE</span><span class="badge b-patch">PATCH</span>
+      <span class="badge b-scope">40+ endpoints</span><span class="badge b-scope">2 SDKs</span><span class="badge b-scope">1 CLI</span><span class="badge b-scope">runtime MCP</span>
+    </div>
+
+    <h2>Par où commencer ?</h2>
+    <div class="cards">
+      <a class="card" href="getting-started.html"><span class="ico">🚀</span><h3>Prise en main</h3><p>Activer l'API, créer une clé, premier appel en 5 minutes.</p></a>
+      <a class="card" href="sdk-typescript.html"><span class="ico">📘</span><h3>SDK TypeScript</h3><p><code>@auralyne/sdk</code> — chat, tools, plugins, MCP, marketplace.</p></a>
+      <a class="card" href="sdk-python.html"><span class="ico">🐍</span><h3>SDK Python</h3><p><code>auralyne</code> — même surface, syntaxe Pythonique.</p></a>
+      <a class="card" href="cli-reference.html"><span class="ico">⌨️</span><h3>CLI auralyne</h3><p>Tout le contrôle depuis le terminal + <code>plugin init</code>.</p></a>
+      <a class="card" href="agent-loop.html"><span class="ico">🤖</span><h3>Boucle agentique</h3><p>Tool calling OpenAI-compatible de bout en bout.</p></a>
+      <a class="card" href="plugin-tools.html"><span class="ico">🧩</span><h3>Écrire un plugin</h3><p>Outils scriptés, skills, packs — guide d'authoring complet.</p></a>
+      <a class="card" href="mcp-overview.html"><span class="ico">🔌</span><h3>Runtime MCP</h3><p>Brancher des serveurs MCP externes à Auralyne.</p></a>
+      <a class="card" href="marketplace.html"><span class="ico">🏪</span><h3>Marketplace</h3><p>Catalogue multi-sources, versions, dépendances, SHA-256.</p></a>
+    </div>
+
+    <h2>Les 3 façons d'utiliser Auralyne</h2>
+    <table>
+      <tr><th>Approche</th><th>Pour qui</th><th>Comment</th></tr>
+      <tr><td><strong>API HTTP brute</strong></td><td>Tout langage, curl, tests</td><td><code>http://127.0.0.1:8787</code> + clé <code>aur_…</code></td></tr>
+      <tr><td><strong>SDK</strong> (TS / Python)</td><td>Apps Node.js, Python, scripts</td><td><code>npm i @auralyne/sdk</code> / <code>pip install auralyne</code></td></tr>
+      <tr><td><strong>CLI</strong></td><td>Terminal, CI, automation</td><td><code>auralyne chat "…"</code>, <code>auralyne plugins …</code></td></tr>
+      <tr><td><strong>OpenAI-compatible</strong></td><td>Apps existantes (LangChain, etc.)</td><td>Pointer <code>base_url</code> vers <code>http://127.0.0.1:8787/v1</code></td></tr>
+    </table>
+
+    <h2>Architecture en 30 secondes</h2>
+    <pre><code>Votre app / SDK / CLI
+        │  HTTP + Bearer aur_…  (scopes)
+        ▼
+┌─────────────────────────────────────────────┐
+│  Auralyne API  (axum, port 8787)            │
+│  ├─ /health  /playground        (public)    │
+│  ├─ /v1/*     compatibilité OpenAI          │
+│  └─ /api/v1/* API native complète           │
+├─────────────────────────────────────────────┤
+│  Services partagés avec l'app Tauri :       │
+│  LlamaClient · Database · PluginManager     │
+│  SkillManager · McpManager + Runtime MCP    │
+│  ToolExecutor (builtins + plugins + MCP)    │
+└─────────────────────────────────────────────┘
+        │
+        ▼
+  llama-server (modèle local GGUF)</code></pre>
+
+    <div class="note">L'API n'est <strong>pas une réimplémentation</strong> : chaque endpoint passe par les mêmes services que l'interface graphique. Ce que vous testez via l'API est exactement ce que voit l'utilisateur dans l'app.</div>
+
+    <footer class="page-foot">Auralyne Developer Docs — généré pour la plateforme API/SDK/plugins/MCP. Voir aussi <a href="AURALYNE_API.md">AURALYNE_API.md</a> (référence brute) et <a href="ARCHITECTURE.md">ARCHITECTURE.md</a>.</footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

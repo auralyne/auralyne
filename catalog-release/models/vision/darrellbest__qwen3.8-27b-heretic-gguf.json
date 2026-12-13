@@ -1,0 +1,104 @@
+{
+  "id": "darrellbest__qwen3.8-27b-heretic-gguf",
+  "name": "Qwen3.8-27B-Heretic",
+  "publisher": "darrellbest",
+  "description": "Heretic (uncensored) GGUF of Qwen3.8-27B.",
+  "repo_id": "darrellbest/Qwen3.8-27B-Heretic-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "heretic",
+    "ara",
+    "abliterated",
+    "uncensored",
+    "qwen3.8",
+    "llama-cpp",
+    "ollama",
+    "image-text-to-text",
+    "base_model:darrellbest/Qwen3.8-27B-Heretic",
+    "base_model:quantized:darrellbest/Qwen3.8-27B-Heretic",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Heretic-BF16.gguf",
+          "url": "https://huggingface.co/darrellbest/Qwen3.8-27B-Heretic-GGUF/resolve/main/Qwen3.8-27B-Heretic-BF16.gguf",
+          "size_bytes": 54657734400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 54657734400
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Heretic-Q8_0.gguf",
+          "url": "https://huggingface.co/darrellbest/Qwen3.8-27B-Heretic-GGUF/resolve/main/Qwen3.8-27B-Heretic-Q8_0.gguf",
+          "size_bytes": 29047084800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047084800
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/darrellbest/Qwen3.8-27B-Heretic-GGUF/resolve/main/Qwen3.8-27B-Heretic-Q4_K_M.gguf",
+          "size_bytes": 16810714880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16810714880
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/darrellbest/Qwen3.8-27B-Heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 26285,
+  "likes": 1,
+  "last_modified": "2026-09-24T07:17:11.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 26,285 downloads, 1 likes"
+}

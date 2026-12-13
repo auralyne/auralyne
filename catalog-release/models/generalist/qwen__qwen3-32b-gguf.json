@@ -1,0 +1,130 @@
+{
+  "id": "qwen__qwen3-32b-gguf",
+  "name": "Qwen3-32B",
+  "publisher": "Qwen",
+  "description": "Official Qwen Qwen3-32B — strong dense.",
+  "repo_id": "Qwen/Qwen3-32B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "arxiv:2309.00071",
+    "base_model:Qwen/Qwen3-32B",
+    "base_model:quantized:Qwen/Qwen3-32B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-32B-Q8_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-32B-GGUF/resolve/main/Qwen3-32B-Q8_0.gguf",
+          "size_bytes": 34817718912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 34817718912
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-32B-Q6_K.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-32B-GGUF/resolve/main/Qwen3-32B-Q6_K.gguf",
+          "size_bytes": 26883306112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26883306112
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Qwen3-32B-Q5_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-32B-GGUF/resolve/main/Qwen3-32B-Q5_0.gguf",
+          "size_bytes": 22635493024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22635493024
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-32B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-32B-GGUF/resolve/main/Qwen3-32B-Q5_K_M.gguf",
+          "size_bytes": 23214831232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23214831232
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-32B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-32B-GGUF/resolve/main/Qwen3-32B-Q4_K_M.gguf",
+          "size_bytes": 19762149024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 19762149024
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Qwen/Qwen3-32B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 111833,
+  "likes": 85,
+  "last_modified": "2025-05-09T07:16:46.000Z",
+  "hardware_min_ram_gb": 21,
+  "hardware_rec_vram_gb": 23,
+  "notes": "HF: 111,833 downloads, 85 likes · curated"
+}

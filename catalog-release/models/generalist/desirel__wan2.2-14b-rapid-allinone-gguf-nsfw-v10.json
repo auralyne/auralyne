@@ -1,0 +1,281 @@
+{
+  "id": "desirel__wan2.2-14b-rapid-allinone-gguf-nsfw-v10",
+  "name": "WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10",
+  "publisher": "desirel",
+  "description": "NSFW-tuned v10 of Wan2.2-14B-Rapid-AllInOne — video gen, explicit-content tuned.",
+  "repo_id": "desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "not-for-all-audiences",
+    "en",
+    "base_model:Phr00t/WAN2.2-14B-Rapid-AllInOne",
+    "base_model:quantized:Phr00t/WAN2.2-14B-Rapid-AllInOne"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-F16.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-F16.gguf",
+          "size_bytes": 32791324416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32791324416
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q8_0.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q8_0.gguf",
+          "size_bytes": 17652508416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17652508416
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q6_K.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q6_K.gguf",
+          "size_bytes": 13741647616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13741647616
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q5_0.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q5_0.gguf",
+          "size_bytes": 11773929216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11773929216
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q5_1.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q5_1.gguf",
+          "size_bytes": 12606236416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12606236416
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q5_K_M.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q5_K_M.gguf",
+          "size_bytes": 12251522816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12251522816
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q5_K_S.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q5_K_S.gguf",
+          "size_bytes": 11596982016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11596982016
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q4_0.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q4_0.gguf",
+          "size_bytes": 9755420416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9755420416
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q4_1.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q4_1.gguf",
+          "size_bytes": 10587727616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10587727616
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q4_K_M.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q4_K_M.gguf",
+          "size_bytes": 10849052416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 10849052416
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q4_K_S.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q4_K_S.gguf",
+          "size_bytes": 9945474816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9945474816
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q3_K_M.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q3_K_M.gguf",
+          "size_bytes": 8094902016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8094902016
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q3_K_S.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q3_K_S.gguf",
+          "size_bytes": 7433807616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7433807616
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "wan2.2-i2v-rapid-aio-v10-nsfw-Q2_K.gguf",
+          "url": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10/resolve/main/wan2.2-i2v-rapid-aio-v10-nsfw-Q2_K.gguf",
+          "size_bytes": 6006761216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6006761216
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/desirel/WAN2.2-14B-Rapid-AllInOne-GGUF-NSFW-v10",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 59399,
+  "likes": 43,
+  "last_modified": "2026-07-08T10:55:46.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 59,399 downloads, 43 likes"
+}

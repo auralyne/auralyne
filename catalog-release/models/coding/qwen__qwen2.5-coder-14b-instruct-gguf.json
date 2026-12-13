@@ -1,0 +1,362 @@
+{
+  "id": "qwen__qwen2.5-coder-14b-instruct-gguf",
+  "name": "Qwen2.5-Coder-14B-Instruct",
+  "publisher": "Qwen",
+  "description": "Official Qwen Qwen2.5-Coder-14B — strong coder.",
+  "repo_id": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "code",
+    "codeqwen",
+    "chat",
+    "qwen",
+    "qwen-coder",
+    "text-generation",
+    "en",
+    "arxiv:2409.12186",
+    "arxiv:2407.10671",
+    "base_model:Qwen/Qwen2.5-Coder-14B-Instruct"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 31403195392,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q8_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q8_0-00001-of-00002.gguf",
+          "size_bytes": 8004181408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q8_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q8_0-00002-of-00002.gguf",
+          "size_bytes": 7697416352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q8_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q8_0.gguf",
+          "size_bytes": 15701597632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 24249367552,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q6_k-00001-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q6_k-00001-of-00002.gguf",
+          "size_bytes": 7988339488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q6_k-00002-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q6_k-00002-of-00002.gguf",
+          "size_bytes": 4136344352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q6_k.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q6_k.gguf",
+          "size_bytes": 12124683712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 20533107712,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q5_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_0-00001-of-00002.gguf",
+          "size_bytes": 7972795808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q5_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_0-00002-of-00002.gguf",
+          "size_bytes": 2293758112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q5_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_0.gguf",
+          "size_bytes": 10266553792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 21017746432,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q5_k_m-00001-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_k_m-00001-of-00002.gguf",
+          "size_bytes": 8003097408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q5_k_m-00002-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_k_m-00002-of-00002.gguf",
+          "size_bytes": 2505775872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q5_k_m.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_k_m.gguf",
+          "size_bytes": 10508873152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 8517725568,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q4_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_0.gguf",
+          "size_bytes": 8517725568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17976220672,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q4_k_m-00001-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m-00001-of-00002.gguf",
+          "size_bytes": 8000444480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q4_k_m-00002-of-00002.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m-00002-of-00002.gguf",
+          "size_bytes": 987665920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q4_k_m.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m.gguf",
+          "size_bytes": 8988110272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 7339203968,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q3_k_m.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q3_k_m.gguf",
+          "size_bytes": 7339203968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 5770497408,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-q2_k.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q2_k.gguf",
+          "size_bytes": 5770497408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 59095432416,
+      "files": [
+        {
+          "filename": "qwen2.5-coder-14b-instruct-fp16-00001-of-00004.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-fp16-00001-of-00004.gguf",
+          "size_bytes": 7886805984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-fp16-00002-of-00004.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-fp16-00002-of-00004.gguf",
+          "size_bytes": 7991174912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-fp16-00003-of-00004.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-fp16-00003-of-00004.gguf",
+          "size_bytes": 7975434208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-fp16-00004-of-00004.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-fp16-00004-of-00004.gguf",
+          "size_bytes": 5694301280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2.5-coder-14b-instruct-fp16.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-fp16.gguf",
+          "size_bytes": 29547716032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 14,
+  "is_new": false,
+  "downloads": 165929,
+  "likes": 286,
+  "last_modified": "2024-11-12T09:54:27.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 165,929 downloads, 286 likes · curated"
+}

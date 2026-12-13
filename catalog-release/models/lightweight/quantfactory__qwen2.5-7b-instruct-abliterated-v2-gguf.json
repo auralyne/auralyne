@@ -1,0 +1,288 @@
+{
+  "id": "quantfactory__qwen2.5-7b-instruct-abliterated-v2-gguf",
+  "name": "Qwen2.5-7B-Instruct-abliterated-v2",
+  "publisher": "QuantFactory",
+  "description": "Abliterated-v2 Qwen2.5-7B.",
+  "repo_id": "QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "chat",
+    "abliterated",
+    "uncensored",
+    "text-generation",
+    "en",
+    "base_model:Qwen/Qwen2.5-7B-Instruct",
+    "base_model:quantized:Qwen/Qwen2.5-7B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q8_0.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q8_0.gguf",
+          "size_bytes": 8098525568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8098525568
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q6_K.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q6_K.gguf",
+          "size_bytes": 6254199168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6254199168
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q5_0.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q5_0.gguf",
+          "size_bytes": 5315176832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5315176832
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q5_1.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q5_1.gguf",
+          "size_bytes": 5757069696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5757069696
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q5_K_M.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q5_K_M.gguf",
+          "size_bytes": 5444831616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5444831616
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q5_K_S.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q5_K_S.gguf",
+          "size_bytes": 5315176832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5315176832
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q4_0.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q4_0.gguf",
+          "size_bytes": 4431391104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4431391104
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q4_1.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q4_1.gguf",
+          "size_bytes": 4873283968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4873283968
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q4_K_M.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q4_K_M.gguf",
+          "size_bytes": 4683073920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4683073920
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q4_K_S.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q4_K_S.gguf",
+          "size_bytes": 4457769344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4457769344
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q3_K_L.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q3_K_L.gguf",
+          "size_bytes": 4088459648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4088459648
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q3_K_M.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q3_K_M.gguf",
+          "size_bytes": 3808391552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3808391552
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q3_K_S.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q3_K_S.gguf",
+          "size_bytes": 3492368768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3492368768
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated-v2.Q2_K.gguf",
+          "url": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated-v2.Q2_K.gguf",
+          "size_bytes": 3015940480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3015940480
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/QuantFactory/Qwen2.5-7B-Instruct-abliterated-v2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 34683,
+  "likes": 15,
+  "last_modified": "2024-09-25T20:47:27.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 34,683 downloads, 15 likes"
+}

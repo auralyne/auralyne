@@ -1,0 +1,234 @@
+{
+  "id": "mradermacher__qwen3-14b-uncensored-gguf",
+  "name": "Qwen3-14B-Uncensored",
+  "publisher": "mradermacher",
+  "description": "Uncensored Qwen3-14B.",
+  "repo_id": "mradermacher/Qwen3-14B-Uncensored-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "generated_from_trainer",
+    "en",
+    "dataset:Guilherme34/uncensor",
+    "base_model:nicoboss/Qwen3-14B-Uncensored",
+    "base_model:quantized:nicoboss/Qwen3-14B-Uncensored",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q8_0.gguf",
+          "size_bytes": 15698534848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15698534848
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q6_K.gguf",
+          "size_bytes": 12121938368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12121938368
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q5_K_M.gguf",
+          "size_bytes": 10514570688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10514570688
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q5_K_S.gguf",
+          "size_bytes": 10263895488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10263895488
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q4_K_M.gguf",
+          "size_bytes": 9001754048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9001754048
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q4_K_S.gguf",
+          "size_bytes": 8573476288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8573476288
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q3_K_L.gguf",
+          "size_bytes": 7900651968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7900651968
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q3_K_M.gguf",
+          "size_bytes": 7321313728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7321313728
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q3_K_S.gguf",
+          "size_bytes": 6657106368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6657106368
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.IQ4_XS.gguf",
+          "size_bytes": 8180362688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8180362688
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Uncensored.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF/resolve/main/Qwen3-14B-Uncensored.Q2_K.gguf",
+          "size_bytes": 5753984448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5753984448
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Qwen3-14B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 21878,
+  "likes": 45,
+  "last_modified": "2026-10-13T05:11:46.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 21,878 downloads, 45 likes"
+}

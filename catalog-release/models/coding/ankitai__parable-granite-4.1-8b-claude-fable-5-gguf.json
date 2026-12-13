@@ -1,0 +1,136 @@
+{
+  "id": "ankitai__parable-granite-4.1-8b-claude-fable-5-gguf",
+  "name": "Parable-Granite-4.1-8B-Claude-Fable-5",
+  "publisher": "AnkitAI",
+  "description": "Parable fine-tune of Granite-4.1-8B styled after Claude Fable 5. Better capacity than 3B, still a style mimic.",
+  "repo_id": "AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF",
+  "categories": [
+    "coding",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "qlora",
+    "agentic",
+    "agent",
+    "coding",
+    "tool-use",
+    "terminal",
+    "reasoning",
+    "thinking",
+    "claude",
+    "claude-fable-5",
+    "distillation"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-F16.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-F16.gguf",
+          "size_bytes": 16765334208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16765334208
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q8_0.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q8_0.gguf",
+          "size_bytes": 8908878528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8908878528
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q6_K.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q6_K.gguf",
+          "size_bytes": 6879294144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6879294144
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q5_K_M.gguf",
+          "size_bytes": 5971292864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5971292864
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF-Q4_K_M.gguf",
+          "size_bytes": 5116703424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5116703424
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-8B-Claude-Fable-5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 72820,
+  "likes": 5,
+  "last_modified": "2026-09-22T12:40:46.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 72,820 downloads, 5 likes"
+}

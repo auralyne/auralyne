@@ -1,0 +1,255 @@
+{
+  "id": "thebloke__openhermes-2.5-mistral-7b-gguf",
+  "name": "OpenHermes-2.5-Mistral-7B",
+  "publisher": "TheBloke",
+  "description": "TheBloke OpenHermes-2.5-Mistral-7B — old uncensored.",
+  "repo_id": "TheBloke/OpenHermes-2.5-Mistral-7B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "mistral",
+    "instruct",
+    "finetune",
+    "chatml",
+    "gpt4",
+    "synthetic data",
+    "distillation",
+    "en",
+    "base_model:teknium/OpenHermes-2.5-Mistral-7B",
+    "base_model:quantized:teknium/OpenHermes-2.5-Mistral-7B"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q8_0.gguf",
+          "size_bytes": 7695874752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7695874752
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q6_K.gguf",
+          "size_bytes": 5942078272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5942078272
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q5_0.gguf",
+          "size_bytes": 4997728000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4997728000
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q5_K_M.gguf",
+          "size_bytes": 5131421440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5131421440
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q5_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q5_K_S.gguf",
+          "size_bytes": 4997728000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4997728000
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q4_0.gguf",
+          "size_bytes": 4108927744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4108927744
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q4_K_M.gguf",
+          "size_bytes": 4368450304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4368450304
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q4_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q4_K_S.gguf",
+          "size_bytes": 4140385024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4140385024
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q3_K_L.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q3_K_L.gguf",
+          "size_bytes": 3822034624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3822034624
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q3_K_M.gguf",
+          "size_bytes": 3518996160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3518996160
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q3_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q3_K_S.gguf",
+          "size_bytes": 3164577472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3164577472
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "openhermes-2.5-mistral-7b.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF/resolve/main/openhermes-2.5-mistral-7b.Q2_K.gguf",
+          "size_bytes": 3083107200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3083107200
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/TheBloke/OpenHermes-2.5-Mistral-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 14,
+  "is_new": false,
+  "downloads": 8991,
+  "likes": 286,
+  "last_modified": "2023-11-02T21:48:38.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 8,991 downloads, 286 likes · curated"
+}

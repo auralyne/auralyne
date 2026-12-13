@@ -1,0 +1,252 @@
+{
+  "id": "thebloke__phi-2-gguf",
+  "name": "phi-2",
+  "publisher": "TheBloke",
+  "description": "TheBloke phi-2 — very old small.",
+  "repo_id": "TheBloke/phi-2-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "phi-msft",
+    "nlp",
+    "code",
+    "text-generation",
+    "en",
+    "base_model:microsoft/phi-2",
+    "base_model:quantized:microsoft/phi-2"
+  ],
+  "architecture": "phi",
+  "is_moe": false,
+  "total_params_b": 13,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "phi-2.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q8_0.gguf",
+          "size_bytes": 2958032736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2958032736
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "phi-2.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q6_K.gguf",
+          "size_bytes": 2285059936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2285059936
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "phi-2.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q5_0.gguf",
+          "size_bytes": 1933418336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1933418336
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "phi-2.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q5_K_M.gguf",
+          "size_bytes": 2072682336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2072682336
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "phi-2.Q5_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q5_K_S.gguf",
+          "size_bytes": 1933418336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1933418336
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "phi-2.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q4_0.gguf",
+          "size_bytes": 1602461536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1602461536
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "phi-2.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q4_K_M.gguf",
+          "size_bytes": 1789239136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1789239136
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "phi-2.Q4_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q4_K_S.gguf",
+          "size_bytes": 1615568736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1615568736
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "phi-2.Q3_K_L.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q3_K_L.gguf",
+          "size_bytes": 1604714336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1604714336
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "phi-2.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q3_K_M.gguf",
+          "size_bytes": 1480195936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1480195936
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "phi-2.Q3_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q3_K_S.gguf",
+          "size_bytes": 1250819936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1250819936
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "phi-2.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q2_K.gguf",
+          "size_bytes": 1173610336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1173610336
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/TheBloke/phi-2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": false,
+  "downloads": 21666,
+  "likes": 233,
+  "last_modified": "2023-12-18T20:25:44.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 21,666 downloads, 233 likes"
+}

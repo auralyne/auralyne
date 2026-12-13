@@ -1,0 +1,463 @@
+{
+  "id": "bartowski__sensenova_sensenova-6.8-code2video-gguf",
+  "name": "sensenova_SenseNova-6.8-Code2Video",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of SenseNova-6.8-Code2Video — code-to-video generation model.",
+  "repo_id": "bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "code-video",
+    "video-generation",
+    "agent",
+    "claude-code",
+    "qwen3.8",
+    "image-text-to-text",
+    "en",
+    "zh",
+    "base_model:sensenova/SenseNova-6.8-Code2Video",
+    "base_model:quantized:sensenova/SenseNova-6.8-Code2Video",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 53808282720,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-bf16/sensenova_SenseNova-6.8-Code2Video-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-bf16/sensenova_SenseNova-6.8-Code2Video-bf16-00001-of-00002.gguf",
+          "size_bytes": 39960209952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-bf16/sensenova_SenseNova-6.8-Code2Video-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-bf16/sensenova_SenseNova-6.8-Code2Video-bf16-00002-of-00002.gguf",
+          "size_bytes": 13848072768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 28665068768,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q8_0.gguf",
+          "size_bytes": 28665068768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 24719924448,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q6_K_L.gguf",
+          "size_bytes": 24719924448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 20684893408,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q5_K_M.gguf",
+          "size_bytes": 20684893408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 19327929568,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q5_K_S.gguf",
+          "size_bytes": 19327929568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 16109784288,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q4_0.gguf",
+          "size_bytes": 16109784288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 17586474208,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q4_1.gguf",
+          "size_bytes": 17586474208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 18581720288,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q4_K_L.gguf",
+          "size_bytes": 18581720288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17203416288,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q4_K_M.gguf",
+          "size_bytes": 17203416288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16124529888,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q4_K_S.gguf",
+          "size_bytes": 16124529888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 13883833568,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q3_K_L.gguf",
+          "size_bytes": 13883833568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13165067488,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q3_K_M.gguf",
+          "size_bytes": 13165067488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12500901088,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q3_K_S.gguf",
+          "size_bytes": 12500901088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9445059808,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ2_S.gguf",
+          "size_bytes": 9445059808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8849542368,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ2_XS.gguf",
+          "size_bytes": 8849542368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 8642284768,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ2_XXS.gguf",
+          "size_bytes": 8642284768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 14621646048,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ3_M.gguf",
+          "size_bytes": 14621646048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 17203416288,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ4_NL.gguf",
+          "size_bytes": 17203416288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15236967648,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ4_XS.gguf",
+          "size_bytes": 15236967648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10582559968,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-Q2_K.gguf",
+          "size_bytes": 10582559968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 12560620768,
+      "files": [
+        {
+          "filename": "sensenova_SenseNova-6.8-Code2Video-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF/resolve/main/sensenova_SenseNova-6.8-Code2Video-IQ3_XS.gguf",
+          "size_bytes": 12560620768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/sensenova_SenseNova-6.8-Code2Video-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 33571,
+  "likes": 3,
+  "last_modified": "2026-10-31T18:32:19.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 33,571 downloads, 3 likes"
+}

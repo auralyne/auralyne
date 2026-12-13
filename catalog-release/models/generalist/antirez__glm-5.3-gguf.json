@@ -1,0 +1,58 @@
+{
+  "id": "antirez__glm-5.3-gguf",
+  "name": "glm-5.3",
+  "publisher": "antirez",
+  "description": "GGUF of GLM-5.3 by antirez. Full-size Z.ai GLM — very large MoE.",
+  "repo_id": "antirez/glm-5.3-gguf",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "GLM-5.3-UD-IQ2_XXS_RoutedIQ2XXS_blk78Q2K.gguf",
+          "url": "https://huggingface.co/antirez/glm-5.3-gguf/resolve/main/GLM-5.3-UD-IQ2_XXS_RoutedIQ2XXS_blk78Q2K.gguf",
+          "size_bytes": 211075860864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 211075860864
+    }
+  ],
+  "recommended_quant": "IQ2_XXS",
+  "license": null,
+  "website": "https://huggingface.co/antirez/glm-5.3-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 37060,
+  "likes": 6,
+  "last_modified": "2026-08-31T11:26:40.000Z",
+  "hardware_min_ram_gb": 213,
+  "hardware_rec_vram_gb": 215,
+  "notes": "HF: 37,060 downloads, 6 likes"
+}

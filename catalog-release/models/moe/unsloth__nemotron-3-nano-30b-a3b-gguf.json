@@ -1,0 +1,423 @@
+{
+  "id": "unsloth__nemotron-3-nano-30b-a3b-gguf",
+  "name": "Nemotron-3-Nano-30B-A3B",
+  "publisher": "unsloth",
+  "description": "unsloth Nemotron-3-Nano-30B-A3B — MoE.",
+  "repo_id": "unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+  "categories": [
+    "coding",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "nvidia",
+    "unsloth",
+    "text-generation",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "ja",
+    "it",
+    "dataset:nvidia/Nemotron-Pretraining-Code-v1"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 63181504736,
+      "files": [
+        {
+          "filename": "BF16/Nemotron-3-Nano-30B-A3B-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/BF16/Nemotron-3-Nano-30B-A3B-BF16-00001-of-00002.gguf",
+          "size_bytes": 49921121952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Nemotron-3-Nano-30B-A3B-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/BF16/Nemotron-3-Nano-30B-A3B-BF16-00002-of-00002.gguf",
+          "size_bytes": 13260382784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 33585495840,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q8_0.gguf",
+          "size_bytes": 33585495840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 33508167456,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q6_K.gguf",
+          "size_bytes": 33508167456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 26149294368,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q5_K_M.gguf",
+          "size_bytes": 26149294368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 23953735968,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q5_K_S.gguf",
+          "size_bytes": 23953735968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 27506196768,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-UD-Q5_K_XL.gguf",
+          "size_bytes": 27506196768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 18214716192,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q4_0.gguf",
+          "size_bytes": 18214716192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 20057254176,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q4_1.gguf",
+          "size_bytes": 20057254176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 24574373664,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q4_K_M.gguf",
+          "size_bytes": 24574373664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 22019698464,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q4_K_S.gguf",
+          "size_bytes": 22019698464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 22833947424,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf",
+          "size_bytes": 22833947424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 20007397152,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q3_K_M.gguf",
+          "size_bytes": 20007397152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 18122184480,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-Q3_K_S.gguf",
+          "size_bytes": 18122184480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 19939207968,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-UD-Q3_K_XL.gguf",
+          "size_bytes": 19939207968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 18178933536,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-IQ4_NL.gguf",
+          "size_bytes": 18178933536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18168955680,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-IQ4_XS.gguf",
+          "size_bytes": 18168955680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 18113840928,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-UD-IQ2_XXS.gguf",
+          "size_bytes": 18113840928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 19919660832,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-UD-Q2_K_XL.gguf",
+          "size_bytes": 19919660832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 40447959840,
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-30B-A3B-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/resolve/main/Nemotron-3-Nano-30B-A3B-UD-Q8_K_XL.gguf",
+          "size_bytes": 40447959840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 16,
+  "is_new": false,
+  "downloads": 31510,
+  "likes": 333,
+  "last_modified": "2025-12-31T06:30:55.000Z",
+  "hardware_min_ram_gb": 20,
+  "hardware_rec_vram_gb": 22,
+  "notes": "HF: 31,510 downloads, 333 likes"
+}

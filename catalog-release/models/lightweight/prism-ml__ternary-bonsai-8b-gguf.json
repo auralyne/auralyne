@@ -1,0 +1,85 @@
+{
+  "id": "prism-ml__ternary-bonsai-8b-gguf",
+  "name": "Ternary-Bonsai-8B",
+  "publisher": "prism-ml",
+  "description": "Ternary-Bonsai-8B — ternary.",
+  "repo_id": "prism-ml/Ternary-Bonsai-8B-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "ternary",
+    "1.58-bit",
+    "llama-cpp",
+    "q2_0",
+    "on-device",
+    "prismml",
+    "bonsai",
+    "text-generation",
+    "base_model:prism-ml/Ternary-Bonsai-8B-unpacked",
+    "base_model:quantized:prism-ml/Ternary-Bonsai-8B-unpacked",
+    "eval-results"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Ternary-Bonsai-8B-F16.gguf",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-8B-gguf/resolve/main/Ternary-Bonsai-8B-F16.gguf",
+          "size_bytes": 16383663200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16383663200
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Ternary-Bonsai-8B-Q2_0_g64.gguf",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-8B-gguf/resolve/main/Ternary-Bonsai-8B-Q2_0_g64.gguf",
+          "size_bytes": 2310125920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2310125920
+    }
+  ],
+  "recommended_quant": "F16",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/prism-ml/Ternary-Bonsai-8B-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 8,
+  "is_new": false,
+  "downloads": 67621,
+  "likes": 179,
+  "last_modified": "2026-06-10T22:41:30.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 67,621 downloads, 179 likes"
+}

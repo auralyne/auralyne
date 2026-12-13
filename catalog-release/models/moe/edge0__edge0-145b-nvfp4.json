@@ -1,0 +1,73 @@
+{
+  "id": "edge0__edge0-145b-nvfp4",
+  "name": "Edge0-145B-NVFP4",
+  "publisher": "Edge0",
+  "description": "Edge0-145B NVFP4 — very large MoE in NVIDIA 4-bit, still needs big VRAM.",
+  "repo_id": "Edge0/Edge0-145B-NVFP4",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "edge0",
+    "gguf",
+    "moe",
+    "edge-inference",
+    "latent-moe",
+    "4-bit",
+    "agent",
+    "coding",
+    "cuda",
+    "text-generation",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:quantized:Qwen/Qwen3.8-Flash-Next"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 145,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "FP8",
+      "total_bytes": 51200246112,
+      "files": [
+        {
+          "filename": "ple-fp8.gguf",
+          "url": "https://huggingface.co/Edge0/Edge0-145B-NVFP4/resolve/main/ple-fp8.gguf",
+          "size_bytes": 51200246112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "FP8",
+  "license": "other",
+  "website": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 41,
+  "is_new": true,
+  "downloads": 104914,
+  "likes": 834,
+  "last_modified": "2026-11-21T08:52:34.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 104,914 downloads, 834 likes"
+}

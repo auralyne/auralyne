@@ -1,0 +1,349 @@
+{
+  "id": "abliterant__qwen3.8-27b-rana-abliterated-gguf",
+  "name": "Qwen3.8-27B-RANA-abliterated",
+  "publisher": "abliterant",
+  "description": "RANA-method abliterated quant of Qwen3.8-27B. Dense 27B general model, refusal direction removed.",
+  "repo_id": "abliterant/Qwen3.8-27B-RANA-abliterated-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "abliterant",
+    "llama.cpp",
+    "imatrix",
+    "abliteration",
+    "abliterated",
+    "uncensored",
+    "qwen3.8",
+    "refusal-direction",
+    "qwen3",
+    "vision-language",
+    "image-text-to-text"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 53808282688,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-BF16/Qwen3.8-27B-RANA-abliterated-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-BF16/Qwen3.8-27B-RANA-abliterated-BF16-00001-of-00002.gguf",
+          "size_bytes": 44977268960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-BF16/Qwen3.8-27B-RANA-abliterated-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-BF16/Qwen3.8-27B-RANA-abliterated-BF16-00002-of-00002.gguf",
+          "size_bytes": 8831013728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 28595764352,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q8_0.gguf",
+          "size_bytes": 28595764352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 22082530432,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q6_K.gguf",
+          "size_bytes": 22082530432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19231100032,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q5_K_M.gguf",
+          "size_bytes": 19231100032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 18679614592,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q5_K_S.gguf",
+          "size_bytes": 18679614592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 15521434752,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q4_0.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q4_0.gguf",
+          "size_bytes": 15521434752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16547400832,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q4_K_M.gguf",
+          "size_bytes": 16547400832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 15586315392,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q4_K_S.gguf",
+          "size_bytes": 15586315392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 14344776832,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q3_K_L.gguf",
+          "size_bytes": 14344776832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13301443712,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q3_K_M.gguf",
+          "size_bytes": 13301443712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 12580875392,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-IQ3_M.gguf",
+          "size_bytes": 12580875392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 15801928832,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-IQ4_NL.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-IQ4_NL.gguf",
+          "size_bytes": 15801928832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15082507392,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-IQ4_XS.gguf",
+          "size_bytes": 15082507392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10711665792,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-Q2_K.gguf",
+          "size_bytes": 10711665792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 11186371712,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-RANA-abliterated-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/resolve/main/Qwen3.8-27B-RANA-abliterated-IQ3_XXS.gguf",
+          "size_bytes": 11186371712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 37247,
+  "likes": 3,
+  "last_modified": "2026-11-06T03:05:08.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 37,247 downloads, 3 likes"
+}

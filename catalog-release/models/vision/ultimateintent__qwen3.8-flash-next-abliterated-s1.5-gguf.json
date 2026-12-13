@@ -1,0 +1,135 @@
+{
+  "id": "ultimateintent__qwen3.8-flash-next-abliterated-s1.5-gguf",
+  "name": "Qwen3.8-Flash-Next-Abliterated-s1.5",
+  "publisher": "UltimateIntent",
+  "description": "Abliterated s1.5 Qwen3.8-Flash-Next.",
+  "repo_id": "UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen4_exp",
+    "multimodal",
+    "abliteration",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 125,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Abliterated-s1.5-Q8_0.gguf",
+          "url": "https://huggingface.co/UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF/resolve/main/Qwen3.8-Flash-Next-Abliterated-s1.5-Q8_0.gguf",
+          "size_bytes": 188224949536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 188224949536
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Abliterated-s1.5-Q6_K.gguf",
+          "url": "https://huggingface.co/UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF/resolve/main/Qwen3.8-Flash-Next-Abliterated-s1.5-Q6_K.gguf",
+          "size_bytes": 167639838592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 167639838592
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Abliterated-s1.5-Q5_K_M.gguf",
+          "url": "https://huggingface.co/UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF/resolve/main/Qwen3.8-Flash-Next-Abliterated-s1.5-Q5_K_M.gguf",
+          "size_bytes": 134100052352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 134100052352
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Abliterated-s1.5-Q4_K_M.gguf",
+          "url": "https://huggingface.co/UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF/resolve/main/Qwen3.8-Flash-Next-Abliterated-s1.5-Q4_K_M.gguf",
+          "size_bytes": 119137881472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 119137881472
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Abliterated-s1.5-IQ4_XS.gguf",
+          "url": "https://huggingface.co/UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF/resolve/main/Qwen3.8-Flash-Next-Abliterated-s1.5-IQ4_XS.gguf",
+          "size_bytes": 98421788032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 98421788032
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 47190,
+  "likes": 6,
+  "last_modified": "2026-08-29T10:35:29.000Z",
+  "hardware_min_ram_gb": 100,
+  "hardware_rec_vram_gb": 102,
+  "notes": "HF: 47,190 downloads, 6 likes"
+}

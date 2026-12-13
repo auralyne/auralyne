@@ -1,0 +1,71 @@
+{
+  "id": "hauhaucs__gemma4-31b-qat-uncensored-hauhaucs-balanced-mtp",
+  "name": "Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+  "publisher": "HauhauCS",
+  "description": "HauhauCS balanced QAT MTP uncensored of Gemma4-31B.",
+  "repo_id": "HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+  "categories": [
+    "coding",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "uncensored",
+    "gemma4",
+    "vision",
+    "multimodal",
+    "agentic",
+    "coding",
+    "creative-writing",
+    "roleplay",
+    "rp",
+    "conversational",
+    "image-text-to-text"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 31,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP/resolve/main/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+          "size_bytes": 18687062176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18687062176
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "gemma",
+  "website": "https://huggingface.co/HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 88039,
+  "likes": 215,
+  "last_modified": "2026-06-25T00:22:44.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 88,039 downloads, 215 likes"
+}

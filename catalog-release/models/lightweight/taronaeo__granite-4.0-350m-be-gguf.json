@@ -1,0 +1,374 @@
+{
+  "id": "taronaeo__granite-4.0-350m-be-gguf",
+  "name": "Granite-4.0-350M-BE",
+  "publisher": "taronaeo",
+  "description": "BE Granite-4.0-350M — tiny.",
+  "repo_id": "taronaeo/Granite-4.0-350M-BE-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "language",
+    "granite-4.0",
+    "mainframe",
+    "s390x",
+    "z15",
+    "z16",
+    "z17",
+    "big-endian",
+    "arxiv:0000.00000",
+    "base_model:ibm-granite/granite-4.0-350m",
+    "base_model:quantized:ibm-granite/granite-4.0-350m"
+  ],
+  "architecture": "granite",
+  "is_moe": false,
+  "total_params_b": 0.35,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-BF16.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-BF16.gguf",
+          "size_bytes": 708439392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 708439392
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-F16.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-F16.gguf",
+          "size_bytes": 708439392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 708439392
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-F32.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-F32.gguf",
+          "size_bytes": 1413082464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1413082464
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q8_0.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q8_0.gguf",
+          "size_bytes": 378137952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 378137952
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q6_K.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q6_K.gguf",
+          "size_bytes": 292810080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 292810080
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q5_0.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q5_0.gguf",
+          "size_bytes": 259665248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 259665248
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q5_1.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q5_1.gguf",
+          "size_bytes": 280505760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 280505760
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q5_K_M.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q5_K_M.gguf",
+          "size_bytes": 264052064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 264052064
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q5_K_S.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q5_K_S.gguf",
+          "size_bytes": 259665248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 259665248
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q4_0.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q4_0.gguf",
+          "size_bytes": 228470112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 228470112
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q4_1.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q4_1.gguf",
+          "size_bytes": 249834912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 249834912
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q4_K_M.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q4_K_M.gguf",
+          "size_bytes": 236985696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 236985696
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q4_K_S.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q4_K_S.gguf",
+          "size_bytes": 229387616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 229387616
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q3_K_L.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q3_K_L.gguf",
+          "size_bytes": 219925856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 219925856
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q3_K_M.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q3_K_M.gguf",
+          "size_bytes": 208325984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 208325984
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q3_K_S.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q3_K_S.gguf",
+          "size_bytes": 195325280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 195325280
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-IQ4_NL.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-IQ4_NL.gguf",
+          "size_bytes": 230174048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 230174048
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-IQ4_XS.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-IQ4_XS.gguf",
+          "size_bytes": 222801248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 222801248
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Granite-4.0-350M-BE-Q2_K.gguf",
+          "url": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF/resolve/main/Granite-4.0-350M-BE-Q2_K.gguf",
+          "size_bytes": 180645216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 180645216
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/taronaeo/Granite-4.0-350M-BE-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 21118,
+  "likes": 0,
+  "last_modified": "2026-11-07T10:37:03.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 21,118 downloads, 0 likes"
+}

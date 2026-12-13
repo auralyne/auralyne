@@ -1,0 +1,237 @@
+{
+  "id": "thaurock__qwen3.5-122b-a10b-abliterated-gguf",
+  "name": "Qwen3.5-122B-A10B-abliterated",
+  "publisher": "Thaurock",
+  "description": "Abliterated Qwen3.5-122B-A10B — huge MoE.",
+  "repo_id": "Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "qwen3.5",
+    "moe",
+    "text-generation",
+    "abliterix",
+    "uncensored",
+    "text-generation-inference",
+    "conversational",
+    "Transformers",
+    "Text Generation",
+    "abliterated"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 122,
+  "active_params_b": 10,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-f16.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-f16.gguf",
+          "size_bytes": 244314010976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 244314010976
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q8_0.gguf",
+          "size_bytes": 129871934432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 129871934432
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q6_K.gguf",
+          "size_bytes": 100307731424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 100307731424
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q5_K_M.gguf",
+          "size_bytes": 86864856032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 86864856032
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q5_K_S.gguf",
+          "size_bytes": 84196418528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 84196418528
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q4_K_M.gguf",
+          "size_bytes": 74212738016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 74212738016
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q4_K_S.gguf",
+          "size_bytes": 69653521376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 69653521376
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q3_K_L.gguf",
+          "size_bytes": 63359189984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 63359189984
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q3_K_M.gguf",
+          "size_bytes": 58611106784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 58611106784
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q3_K_S.gguf",
+          "size_bytes": 52921517024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 52921517024
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF/resolve/main/Qwen3.5-122B-A10B-abliterated-Q2_K.gguf",
+          "size_bytes": 44895904736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 44895904736
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Thaurock/Qwen3.5-122B-A10B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 37417,
+  "likes": 1,
+  "last_modified": "2026-11-08T02:09:36.000Z",
+  "hardware_min_ram_gb": 46,
+  "hardware_rec_vram_gb": 48,
+  "notes": "HF: 37,417 downloads, 1 likes"
+}

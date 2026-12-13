@@ -1,0 +1,68 @@
+{
+  "id": "nomic-ai__nomic-embed-text-v2-moe-gguf",
+  "name": "nomic-embed-text-v2-moe",
+  "publisher": "nomic-ai",
+  "description": "Official Nomic nomic-embed-text-v2-moe — MoE embeddings.",
+  "repo_id": "nomic-ai/nomic-embed-text-v2-moe-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "sentence-similarity",
+    "feature-extraction",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "pl",
+    "nl",
+    "tr"
+  ],
+  "architecture": "yi",
+  "is_moe": true,
+  "total_params_b": 1.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v2-moe.Q2_K.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe-GGUF/resolve/main/nomic-embed-text-v2-moe.Q2_K.gguf",
+          "size_bytes": 273286112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 273286112
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 192230,
+  "likes": 82,
+  "last_modified": "2025-05-15T00:35:53.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 192,230 downloads, 82 likes"
+}

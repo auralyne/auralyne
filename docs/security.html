@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécurité — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="security.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Sécurité</div>
+    <h1>Sécurité</h1>
+    <p class="lead">Auralyne est un serveur <strong>local</strong> (127.0.0.1) — la surface d'attaque est limitée, mais l'API est conçue pour être utilisée par des apps externes. Voici le modèle de sécurité et les garde-fous implémentés.</p>
+
+    <h2>Surface exposée</h2>
+    <table>
+      <tr><th>Route</th><th>Auth</th><th>Note</th></tr>
+      <tr><td><code>/health</code></td><td>❌ publique</td><td>Liveness probe — retourne juste ok</td></tr>
+      <tr><td><code>/playground</code></td><td>❌ publique (page)</td><td>La page charge sans clé ; les appels API demandent une clé</td></tr>
+      <tr><td><code>/v1/*</code></td><td>✅ clé requise</td><td>Compat OpenAI</td></tr>
+      <tr><td><code>/api/v1/*</code></td><td>✅ clé requise</td><td>Sauf docs éventuelles</td></tr>
+    </table>
+    <div class="tip">Pas de CORS configuré → un site web tiers ne peut pas appeler l'API depuis un navigateur (same-origin policy). C'est voulu : l'API est pour des apps locales/server-side.</div>
+
+    <h2>Authentification</h2>
+    <ul>
+      <li><strong>Clés API</strong> <code>aur_…</code> — hashées en DB (jamais stockées en clair), montrées une seule fois à la création.</li>
+      <li>Deux modes : header <code>Authorization: Bearer aur_…</code> <strong>ou</strong> <code>X-API-Key: aur_…</code>.</li>
+      <li><strong>Scopes</strong> : chaque clé a une liste de permissions (<code>chat:write</code>, <code>plugins:manage</code>, <code>keys:manage</code>…). Un scope <code>manage</code> implique le <code>read</code> correspondant.</li>
+      <li>Clé invalide → <code>401 unauthorized</code> ; scope insuffisant → <code>403 insufficient_scope</code>.</li>
+    </ul>
+
+    <h2>Rate limiting</h2>
+    <p><strong>AuthLimiter</strong> : 30 échecs d'authentification par IP sur une fenêtre de 60s → <code>429 rate_limited</code>. Les succès resettent le compteur. La boucle locale (127.0.0.1) est <strong>exempte</strong> — c'est l'utilisateur lui-même.</p>
+    <div class="warn">Le rate-limit ne s'applique qu'aux <strong>échecs</strong> — un client authentifié peut appeler l'API sans limite (c'est local, pas de DoS externe).</div>
+
+    <h2>Redaction des secrets</h2>
+    <p>Les connecteurs MCP peuvent contenir des credentials (<code>env</code>, <code>headers</code>). Ces valeurs sont <strong>masquées</strong> dans toutes les réponses API :</p>
+<pre><code>GET /api/v1/mcp
+→ {"id":"github","config":{"env":{"GITHUB_TOKEN":"***"},
+   "headers":{"Authorization":"***"}}}
+
+<span class="c">// clés contenant key/token/secret/password/credential/authorization → "***"</span></code></pre>
+    <p>Appliqué sur <code>GET /mcp</code> et <code>GET /mcp/{id}/status</code>. Les secrets servent à la connexion mais ne quittent jamais l'API.</p>
+
+    <h2>Outils plugin — exécution sécurisée</h2>
+    <ul>
+      <li><strong>Arguments jamais interpolés</strong> dans la commande shell — passés via <code>AURALYNE_TOOL_ARGS</code> (env). Un argument contenant <code>"; rm -rf /"</code> reste une donnée, pas une injection.</li>
+      <li><strong>Permission gate</strong> : les commandes passent par <code>authorize_command</code> — denylist sur <code>cmd</code>, <code>powershell</code>, <code>curl</code>… (les plugins doivent utiliser des commandes autorisées).</li>
+      <li><strong>Workspace confiné</strong> : <code>cwd</code> = project root ; pas d'accès hors workspace pour les tools (sauf chemin absolu explicite dans les args, à la charge du script).</li>
+      <li><strong>Timeout</strong> borné (1s–300s) → pas de tool qui pend indéfiniment.</li>
+      <li><strong>ask_safe</strong> : les tools non-sûrs ne sont pas exposés en mode Ask (lecture seule).</li>
+    </ul>
+
+    <h2>Storage &amp; fichiers</h2>
+    <ul>
+      <li><strong>Anti-traversal</strong> : <code>plugin_storage_dir</code> rejette <code>..</code> — un id ou une clé ne peut pas sortir de son dossier. Testé : <code>..</code> → <code>400</code>.</li>
+      <li><strong>Zip sanitizé</strong> : les archives d'install rejettent les entrées avec <code>..</code> ou chemins absolus.</li>
+      <li><strong>Ids validés</strong> : <code>^[a-z][a-z0-9_]{1,47}$</code> pour les tools — pas d'injection dans les noms exposés au modèle.</li>
+    </ul>
+
+    <h2>Limites de requêtes</h2>
+    <ul>
+      <li><strong>Body limit 8 MiB</strong> (<code>DefaultBodyLimit</code>) → pas de requête géante en mémoire.</li>
+      <li>JSON invalide ou trop gros → body traité comme absent (comportement permissif pré-existant, documenté — pas de DoS car mémoire bornée).</li>
+    </ul>
+
+    <h2>Marketplace</h2>
+    <ul>
+      <li><strong>SHA-256</strong> optionnel sur les sources — un package corrompu ou malveillant avec hash connu est rejeté avant écriture.</li>
+      <li><strong>Dépendances bornées</strong> : profondeur ≤8, cycle-safe → pas de fork bomb de deps.</li>
+      <li>Les plugins installés tournent avec <strong>les mêmes droits</strong> que l'app — n'installez que des sources de confiance.</li>
+    </ul>
+
+    <h2>Ce qui n'est PAS implémenté (honnêteté)</h2>
+    <ul>
+      <li>Pas de TLS — serveur HTTP local simple (127.0.0.1). Ne pas exposer sur le réseau sans reverse proxy.</li>
+      <li>Pas de rate-limit sur les requêtes <em>authentifiées</em> (local only).</li>
+      <li>Pas de sandbox OS pour les plugins — un tool/plugin a les droits de l'utilisateur Auralyne.</li>
+      <li>Pas d'audit log externe — les logs dev sont en mémoire (ring buffer).</li>
+    </ul>
+
+    <h2>Recommandations</h2>
+    <div class="cards">
+      <div class="card"><h3>Clés à scopes minimaux</h3><p>Une clé "chat only" pour une app de chat, une autre "plugins" pour l'admin — pas de clé universelle.</p></div>
+      <div class="card"><h3>Révoquez les clés perdues</h3><p><code>DELETE /keys/{id}</code> — immédiat.</p></div>
+      <div class="card"><h3>Ne partagez pas l'API</h3><p>127.0.0.1 = votre machine. Si vous forwardez le port, ajoutez une auth forte devant.</p></div>
+      <div class="card"><h3>Plugins de confiance</h3><p>Un plugin = du code qui tourne. Vérifiez la source, le sha256, l'auteur.</p></div>
+    </div>
+
+    <footer class="page-foot">← <a href="dev-platform.html">Dev Platform</a> · <a href="errors-faq.html">Erreurs & FAQ →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

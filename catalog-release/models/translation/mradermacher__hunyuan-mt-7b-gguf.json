@@ -1,0 +1,255 @@
+{
+  "id": "mradermacher__hunyuan-mt-7b-gguf",
+  "name": "Hunyuan-MT-7B",
+  "publisher": "mradermacher",
+  "description": "Hunyuan-MT-7B — Tencent translation model.",
+  "repo_id": "mradermacher/Hunyuan-MT-7B-GGUF",
+  "categories": [
+    "lightweight",
+    "translation"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "translation",
+    "zh",
+    "en",
+    "fr",
+    "pt",
+    "es",
+    "ja",
+    "tr",
+    "ru",
+    "ar"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.f16.gguf",
+          "size_bytes": 15017935872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15017935872
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q8_0.gguf",
+          "size_bytes": 7982318592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7982318592
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q6_K.gguf",
+          "size_bytes": 6164784128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6164784128
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q5_K_M.gguf",
+          "size_bytes": 5371536384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5371536384
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q5_K_S.gguf",
+          "size_bytes": 5237842944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5237842944
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q4_K_M.gguf",
+          "size_bytes": 4624950272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4624950272
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q4_K_S.gguf",
+          "size_bytes": 4396884992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4396884992
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q3_K_L.gguf",
+          "size_bytes": 4095943680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4095943680
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q3_K_M.gguf",
+          "size_bytes": 3792905216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3792905216
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q3_K_S.gguf",
+          "size_bytes": 3438486528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3438486528
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.IQ4_XS.gguf",
+          "size_bytes": 4204995584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4204995584
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Hunyuan-MT-7B.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF/resolve/main/Hunyuan-MT-7B.Q2_K.gguf",
+          "size_bytes": 3006473216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3006473216
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/mradermacher/Hunyuan-MT-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 20485,
+  "likes": 20,
+  "last_modified": "2026-11-21T03:19:48.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 20,485 downloads, 20 likes"
+}

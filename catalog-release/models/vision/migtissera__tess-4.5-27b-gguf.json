@@ -1,0 +1,106 @@
+{
+  "id": "migtissera__tess-4.5-27b-gguf",
+  "name": "Tess-4.5-27B",
+  "publisher": "migtissera",
+  "description": "Tess-4.5-27B — migtissera model, niche.",
+  "repo_id": "migtissera/Tess-4.5-27B-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "tess",
+    "llama.cpp",
+    "agentic",
+    "coding",
+    "reasoning",
+    "mtp",
+    "image-text-to-text",
+    "en",
+    "base_model:migtissera/Tess-4.5-27B",
+    "base_model:quantized:migtissera/Tess-4.5-27B",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Tess-4.5-27B-Q8_0.gguf",
+          "url": "https://huggingface.co/migtissera/Tess-4.5-27B-GGUF/resolve/main/Tess-4.5-27B-Q8_0.gguf",
+          "size_bytes": 28595763424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28595763424
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Tess-4.5-27B-Q6_K.gguf",
+          "url": "https://huggingface.co/migtissera/Tess-4.5-27B-GGUF/resolve/main/Tess-4.5-27B-Q6_K.gguf",
+          "size_bytes": 22082529504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22082529504
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Tess-4.5-27B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/migtissera/Tess-4.5-27B-GGUF/resolve/main/Tess-4.5-27B-Q4_K_M.gguf",
+          "size_bytes": 16547399904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16547399904
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/migtissera/Tess-4.5-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 53,
+  "is_new": true,
+  "downloads": 1750330,
+  "likes": 71,
+  "last_modified": "2026-11-08T04:31:25.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 1,750,330 downloads, 71 likes"
+}

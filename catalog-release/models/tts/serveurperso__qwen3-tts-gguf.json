@@ -1,0 +1,119 @@
+{
+  "id": "serveurperso__qwen3-tts-gguf",
+  "name": "Qwen3-TTS",
+  "publisher": "Serveurperso",
+  "description": "Qwen3-TTS — Qwen text-to-speech.",
+  "repo_id": "Serveurperso/Qwen3-TTS-GGUF",
+  "categories": [
+    "lightweight",
+    "tts"
+  ],
+  "tags": [
+    "gguf",
+    "tts",
+    "text-to-speech",
+    "voice-cloning",
+    "voice-design",
+    "mandarin-dialects",
+    "ggml",
+    "qwen",
+    "qwen3",
+    "qwen3-tts",
+    "cpp",
+    "zh"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "qwen-talker-1.7b-base-BF16.gguf",
+          "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-BF16.gguf",
+          "size_bytes": 3876199616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3876199616
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "qwen-talker-1.7b-base-F32.gguf",
+          "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-F32.gguf",
+          "size_bytes": 7720664192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7720664192
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen-talker-1.7b-base-Q8_0.gguf",
+          "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-Q8_0.gguf",
+          "size_bytes": 2079448256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2079448256
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen-talker-1.7b-base-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-Q4_K_M.gguf",
+          "size_bytes": 1219245248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1219245248
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 53,
+  "is_new": true,
+  "downloads": 1646869,
+  "likes": 76,
+  "last_modified": "2026-09-09T15:05:30.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,646,869 downloads, 76 likes"
+}

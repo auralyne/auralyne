@@ -1,0 +1,60 @@
+name: Release Linux
+
+# Builds the Linux bundles (AppImage + .deb) on ubuntu-22.04 — Tauri v1
+# links webkit2gtk which was removed from Ubuntu 24.04+, so the runner
+# must stay on 22.04. Trigger manually from the Actions tab, then attach
+# the produced artifacts to the app release (`v*` tag or the evergreen
+# `auralyne` release) next to the Windows MSI/NSIS installers.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev \
+            libappindicator3-dev librsvg2-dev patchelf \
+            libssl-dev libxdo-dev build-essential \
+            curl wget file rpm libfuse2
+
+      - name: Build Auralyne
+        env:
+          # Google OAuth desktop client — PUBLIC by design (PKCE is the
+          # protection; the same values are already compiled into the
+          # Windows MSI via dev-tauri.local.bat). Needed so Gmail /
+          # Calendar / Drive connectors work in the Linux build.
+          # Values live in repo Variables (Settings → Secrets and
+          # variables → Actions → Variables): AURALYNE_GOOGLE_CLIENT_ID
+          # and AURALYNE_GOOGLE_CLIENT_SECRET.
+          AURALYNE_GOOGLE_CLIENT_ID: ${{ vars.AURALYNE_GOOGLE_CLIENT_ID }}
+          AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
+        run: |
+          npm ci
+          npm run tauri build
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: auralyne-linux
+          path: |
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/rpm/*.rpm
+          if-no-files-found: warn

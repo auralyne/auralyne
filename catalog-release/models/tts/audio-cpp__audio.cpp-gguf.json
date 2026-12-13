@@ -1,0 +1,170 @@
+{
+  "id": "audio-cpp__audio.cpp-gguf",
+  "name": "audio.cpp",
+  "publisher": "audio-cpp",
+  "description": "GGUF weights for audio.cpp runtime (FireRedAudio included) — local audio playback, not an LLM.",
+  "repo_id": "audio-cpp/audio.cpp-gguf",
+  "categories": [
+    "lightweight",
+    "tts"
+  ],
+  "tags": [
+    "audio.cpp",
+    "gguf",
+    "quantized",
+    "text-to-speech",
+    "automatic-speech-recognition",
+    "voice-conversion",
+    "text-to-audio",
+    "audio-to-audio",
+    "source-separation",
+    "speaker-diarization",
+    "speech",
+    "base_model:ACE-Step/Ace-Step1.5"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "VibeVoice-ASR-Streaming-7B-GGUF/vibevoice-asr-streaming-7b-bf16.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/VibeVoice-ASR-Streaming-7B-GGUF/vibevoice-asr-streaming-7b-bf16.gguf",
+          "size_bytes": 17360682304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17360682304
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "ControlFoley-GGUF/controlfoley-large-44k-f32.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/ControlFoley-GGUF/controlfoley-large-44k-f32.gguf",
+          "size_bytes": 19972035744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19972035744
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "VibeVoice-ASR-GGUF/vibevoice-asr-f16.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/VibeVoice-ASR-GGUF/vibevoice-asr-f16.gguf",
+          "size_bytes": 17361094560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17361094560
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "DramaBox-GGUF/dramabox-q8_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/DramaBox-GGUF/dramabox-q8_0.gguf",
+          "size_bytes": 18942803808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18942803808
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Breeze-TTS-2-GGUF/breeze-tts-2-q4_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Breeze-TTS-2-GGUF/breeze-tts-2-q4_0.gguf",
+          "size_bytes": 3794800192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3794800192
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "MiniMax-H3-Q4-GGUF/text_encoder_q4_k.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/MiniMax-H3-Q4-GGUF/text_encoder_q4_k.gguf",
+          "size_bytes": 15270376000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15270376000
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "FireRedAudio-GGUF/firered-audio-orig.gguf",
+          "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/FireRedAudio-GGUF/firered-audio-orig.gguf",
+          "size_bytes": 25023730464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25023730464
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 67,
+  "is_new": true,
+  "downloads": 10014231,
+  "likes": 343,
+  "last_modified": "2026-11-24T18:15:21.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 10,014,231 downloads, 343 likes"
+}

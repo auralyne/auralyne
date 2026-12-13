@@ -1,0 +1,477 @@
+{
+  "id": "mrfakename__deepseek-v4.1-flash-1017-gguf",
+  "name": "DeepSeek-V4.1-Flash-1017",
+  "publisher": "mrfakename",
+  "description": "DeepSeek-V4.1-Flash-1017.",
+  "repo_id": "mrfakename/DeepSeek-V4.1-Flash-1017-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "deepseek",
+    "image-text-to-text",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00001-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00001-of-00010.gguf",
+          "size_bytes": 43322444352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00002-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00002-of-00010.gguf",
+          "size_bytes": 43316676000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00003-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00003-of-00010.gguf",
+          "size_bytes": 43316676032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00004-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00004-of-00010.gguf",
+          "size_bytes": 43316676032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00005-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00005-of-00010.gguf",
+          "size_bytes": 43316676032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00006-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00006-of-00010.gguf",
+          "size_bytes": 43316676032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00007-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00007-of-00010.gguf",
+          "size_bytes": 28877784064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00008-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00008-of-00010.gguf",
+          "size_bytes": 104449677888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00009-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00009-of-00010.gguf",
+          "size_bytes": 104452537696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00010-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0-00010-of-00010.gguf",
+          "size_bytes": 10268402880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 507954227008
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00001-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00001-of-00010.gguf",
+          "size_bytes": 51709741632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00002-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00002-of-00010.gguf",
+          "size_bytes": 48200418720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00003-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00003-of-00010.gguf",
+          "size_bytes": 48200418752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00004-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00004-of-00010.gguf",
+          "size_bytes": 48200418752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00005-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00005-of-00010.gguf",
+          "size_bytes": 48200418752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00006-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00006-of-00010.gguf",
+          "size_bytes": 49368270272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00007-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00007-of-00010.gguf",
+          "size_bytes": 35247883264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00008-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00008-of-00010.gguf",
+          "size_bytes": 55296888384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00009-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00009-of-00010.gguf",
+          "size_bytes": 55298402400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00010-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M-00010-of-00010.gguf",
+          "size_bytes": 5014711488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 444737572416
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00001-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00001-of-00010.gguf",
+          "size_bytes": 39783500352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00002-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00002-of-00010.gguf",
+          "size_bytes": 38645269920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00003-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00003-of-00010.gguf",
+          "size_bytes": 38645269952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00004-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00004-of-00010.gguf",
+          "size_bytes": 38645269952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00005-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00005-of-00010.gguf",
+          "size_bytes": 38645269952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00006-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00006-of-00010.gguf",
+          "size_bytes": 38645269952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00007-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00007-of-00010.gguf",
+          "size_bytes": 25763513344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00008-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00008-of-00010.gguf",
+          "size_bytes": 42240678688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00009-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00009-of-00010.gguf",
+          "size_bytes": 42241835232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00010-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M-00010-of-00010.gguf",
+          "size_bytes": 4015723712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 347271601056
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00001-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00001-of-00010.gguf",
+          "size_bytes": 29520562752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00002-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00002-of-00010.gguf",
+          "size_bytes": 29514794400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00003-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00003-of-00010.gguf",
+          "size_bytes": 29514794432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00004-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00004-of-00010.gguf",
+          "size_bytes": 29514794432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00005-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00005-of-00010.gguf",
+          "size_bytes": 29514794432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00006-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00006-of-00010.gguf",
+          "size_bytes": 29514794432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00007-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00007-of-00010.gguf",
+          "size_bytes": 19676529664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00008-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00008-of-00010.gguf",
+          "size_bytes": 32256518304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00009-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00009-of-00010.gguf",
+          "size_bytes": 32257401504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00010-of-00010.gguf",
+          "url": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K-00010-of-00010.gguf",
+          "size_bytes": 3230432448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 264515416800
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 22232,
+  "likes": 23,
+  "last_modified": "2026-10-18T06:06:04.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 22,232 downloads, 23 likes"
+}

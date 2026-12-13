@@ -1,0 +1,63 @@
+{
+  "id": "ggml-org__gpt-oss-120b-gguf",
+  "name": "gpt-oss-120b",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org gpt-oss-120b — OpenAI MoE reasoning, elite but needs big VRAM.",
+  "repo_id": "ggml-org/gpt-oss-120b-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "text-generation",
+    "base_model:openai/gpt-oss-120b",
+    "base_model:quantized:openai/gpt-oss-120b",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-MXFP4.gguf",
+          "url": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4.gguf",
+          "size_bytes": 63387346208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 63387346208
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 422229,
+  "likes": 87,
+  "last_modified": "2026-11-12T09:57:35.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 422,229 downloads, 87 likes"
+}

@@ -1,0 +1,153 @@
+{
+  "id": "videorebirthai__hyperflow-h3-flash",
+  "name": "hyperflow-h3-flash",
+  "publisher": "VideoRebirthAI",
+  "description": "hyperflow-h3-flash — VideoRebirthAI video model.",
+  "repo_id": "VideoRebirthAI/hyperflow-h3-flash",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "minimax-h3",
+    "diffusers",
+    "safetensors",
+    "gguf",
+    "hyperflow-h3",
+    "audio-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "few-step",
+    "int8",
+    "bf16"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.004,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q8_0.gguf",
+          "url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/resolve/main/ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q8_0.gguf",
+          "size_bytes": 15164430848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15164430848
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q6_K.gguf",
+          "url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/resolve/main/ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q6_K.gguf",
+          "size_bytes": 11761426432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11761426432
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q5_K_M.gguf",
+          "url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/resolve/main/ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q5_K_M.gguf",
+          "size_bytes": 10452388352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10452388352
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/resolve/main/ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q4_K_M.gguf",
+          "size_bytes": 9220352512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9220352512
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q4_K_S.gguf",
+          "url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/resolve/main/ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q4_K_S.gguf",
+          "size_bytes": 8138873344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8138873344
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q3_K_M.gguf",
+          "url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/resolve/main/ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q3_K_M.gguf",
+          "size_bytes": 7354188800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7354188800
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 18,
+  "is_new": true,
+  "downloads": 952617,
+  "likes": 362,
+  "last_modified": "2026-11-14T09:27:03.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 952,617 downloads, 362 likes"
+}

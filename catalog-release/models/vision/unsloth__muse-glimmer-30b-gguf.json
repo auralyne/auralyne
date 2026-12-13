@@ -1,0 +1,290 @@
+{
+  "id": "unsloth__muse-glimmer-30b-gguf",
+  "name": "Muse-Glimmer-30B",
+  "publisher": "unsloth",
+  "description": "unsloth Muse-Glimmer-30B.",
+  "repo_id": "unsloth/Muse-Glimmer-30B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "unsloth",
+    "meta",
+    "image-text-to-text",
+    "arxiv:2504.13181",
+    "arxiv:2602.06036",
+    "base_model:meta-models/Muse-Glimmer-30B",
+    "base_model:quantized:meta-models/Muse-Glimmer-30B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 30,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 55725511168,
+      "files": [
+        {
+          "filename": "BF16/Muse-Glimmer-30B-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/BF16/Muse-Glimmer-30B-BF16-00001-of-00002.gguf",
+          "size_bytes": 29805191936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Muse-Glimmer-30B-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/BF16/Muse-Glimmer-30B-BF16-00002-of-00002.gguf",
+          "size_bytes": 25920319232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 29612957984,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-Q8_0.gguf",
+          "size_bytes": 29612957984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 26265362976,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q6_K_XL.gguf",
+          "size_bytes": 26265362976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 21789618976,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q5_K_XL.gguf",
+          "size_bytes": 21789618976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19194274848,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q5_K_M.gguf",
+          "size_bytes": 19194274848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 15878222368,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q4_K_XL.gguf",
+          "size_bytes": 15878222368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 13360983072,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q3_K_XL.gguf",
+          "size_bytes": 13360983072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 11513104416,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-IQ2_XS.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-IQ2_XS.gguf",
+          "size_bytes": 11513104416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10746373152,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-IQ2_XXS.gguf",
+          "size_bytes": 10746373152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 14122705696,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-IQ3_M.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-IQ3_M.gguf",
+          "size_bytes": 14122705696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 12444212256,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q2_K_XL.gguf",
+          "size_bytes": 12444212256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 32300651040,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-UD-Q8_K_XL.gguf",
+          "size_bytes": 32300651040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 30,
+  "is_new": false,
+  "downloads": 380304,
+  "likes": 600,
+  "last_modified": "2026-08-10T17:24:23.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 380,304 downloads, 600 likes"
+}

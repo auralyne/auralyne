@@ -1,0 +1,253 @@
+{
+  "id": "thebloke__tinyllama-1.1b-chat-v1.0-gguf",
+  "name": "TinyLlama-1.1B-Chat-v1.0",
+  "publisher": "TheBloke",
+  "description": "TheBloke TinyLlama-1.1B-v1.0 — tiny old.",
+  "repo_id": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "tinyllama",
+    "en",
+    "dataset:cerebras/SlimPajama-627B",
+    "dataset:bigcode/starcoderdata",
+    "dataset:OpenAssistant/oasst_top1_2023-08-25",
+    "base_model:TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "base_model:quantized:TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1.1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q8_0.gguf",
+          "size_bytes": 1170781568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1170781568
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q6_K.gguf",
+          "size_bytes": 904385920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 904385920
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q5_0.gguf",
+          "size_bytes": 767001984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 767001984
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q5_K_M.gguf",
+          "size_bytes": 783017344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 783017344
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q5_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q5_K_S.gguf",
+          "size_bytes": 767001984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 767001984
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_0.gguf",
+          "size_bytes": 637699456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 637699456
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+          "size_bytes": 668788096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 668788096
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q4_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_S.gguf",
+          "size_bytes": 643728768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 643728768
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q3_K_L.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q3_K_L.gguf",
+          "size_bytes": 592500096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 592500096
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q3_K_M.gguf",
+          "size_bytes": 550819200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 550819200
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q3_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q3_K_S.gguf",
+          "size_bytes": 500315520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 500315520
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "tinyllama-1.1b-chat-v1.0.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q2_K.gguf",
+          "size_bytes": 483116416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 483116416
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": false,
+  "downloads": 71134,
+  "likes": 240,
+  "last_modified": "2023-12-31T21:29:33.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 71,134 downloads, 240 likes"
+}

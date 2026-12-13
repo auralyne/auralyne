@@ -1,0 +1,115 @@
+{
+  "id": "ggml-org__gemma-3-27b-it-gguf",
+  "name": "gemma-3-27b-it",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Gemma-3-27B-it — strong dense Google model.",
+  "repo_id": "ggml-org/gemma-3-27b-it-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "arxiv:1905.07830",
+    "arxiv:1905.10044",
+    "arxiv:1911.11641",
+    "arxiv:1904.09728",
+    "arxiv:1705.03551",
+    "arxiv:1911.01547",
+    "arxiv:1907.10641",
+    "arxiv:1903.00161",
+    "arxiv:2009.03300",
+    "arxiv:2304.06364"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-f16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-f16-00001-of-00002.gguf",
+          "size_bytes": 39987970624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "gemma-3-27b-it-f16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-f16-00002-of-00002.gguf",
+          "size_bytes": 14039304192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 54027274816
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-Q8_0.gguf",
+          "size_bytes": 28707604864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28707604864
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-Q4_K_M.gguf",
+          "size_bytes": 16546404736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16546404736
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "gemma",
+  "website": "https://huggingface.co/ggml-org/gemma-3-27b-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 23527,
+  "likes": 25,
+  "last_modified": "2025-05-21T15:38:17.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 23,527 downloads, 25 likes"
+}

@@ -1,0 +1,73 @@
+[package]
+name = "auralyne-chatbot"
+version = "0.1.29"
+description = "Auralyne Local AI Chatbot"
+authors = ["Auralyne contributors"]
+license = "MIT"
+repository = "https://github.com/auralyne/auralyne"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = [ "shell-open", "dialog-open", "http-request", "process-relaunch", "process-exit", "window-close", "window-maximize", "window-minimize", "window-unmaximize", "window-unminimize", "window-set-focus", "window-start-dragging"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Simplified backend dependencies
+tokio = { version = "1.0", features = ["rt-multi-thread", "macros", "process", "sync"] }
+rusqlite = { version = "0.30", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+iana-time-zone = "0.1"
+anyhow = "1.0"
+reqwest = { version = "0.11", features = ["json", "stream", "gzip"] }
+futures-util = "0.3"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+sha2 = "0.10"
+base64 = "0.21"
+# At-rest secret encryption (AES-256-GCM, master key in OS credential store)
+aes-gcm = "0.10"
+rand = "0.8"
+pdf-extract = "0.7"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+tracing-appender = "0.2"
+time = { version = "0.3", features = ["macros", "formatting"] }
+
+# Hardware detection
+sysinfo = "0.30"
+num_cpus = "1.16"
+
+# Directory utilities
+dirs = "5.0"
+
+# Web tools dependencies
+lru = "0.12"
+url = "2.5"
+urlencoding = "2.1"
+regex = "1.10"
+zip = "9.7.3"
+tar = "0.4"
+flate2 = "1"
+calamine = "0.38.0"
+mail-parser = "0.11.9"
+
+# GPU detection (Windows-specific)
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_Security_Credentials", "Win32_Foundation", "Win32_Graphics_Dxgi", "Win32_System_SystemInformation"] }
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+
+# OS credential store: Keychain on macOS, Secret Service on Linux/*nix.
+# keyring v3 requires an explicit store feature per platform.
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+keyring = { version = "3", default-features = false, features = ["sync-secret-service"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

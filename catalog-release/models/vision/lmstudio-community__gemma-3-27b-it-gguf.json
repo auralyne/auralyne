@@ -1,0 +1,115 @@
+{
+  "id": "lmstudio-community__gemma-3-27b-it-gguf",
+  "name": "gemma-3-27b-it",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community gemma-3-27b-it — strong previous-gen.",
+  "repo_id": "lmstudio-community/gemma-3-27b-it-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:google/gemma-3-27b-it",
+    "base_model:quantized:google/gemma-3-27b-it",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-Q8_0.gguf",
+          "size_bytes": 28707604864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28707604864
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-Q6_K.gguf",
+          "size_bytes": 22166690176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22166690176
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-Q4_K_M.gguf",
+          "size_bytes": 16546404736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16546404736
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it-Q3_K_L.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it-Q3_K_L.gguf",
+          "size_bytes": 14543178112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14543178112
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "gemma",
+  "website": "https://huggingface.co/lmstudio-community/gemma-3-27b-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 8157,
+  "likes": 51,
+  "last_modified": "2025-03-12T18:33:15.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 8,157 downloads, 51 likes · curated"
+}

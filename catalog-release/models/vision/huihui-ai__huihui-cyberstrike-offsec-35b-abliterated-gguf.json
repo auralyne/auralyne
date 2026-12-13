@@ -1,0 +1,138 @@
+{
+  "id": "huihui-ai__huihui-cyberstrike-offsec-35b-abliterated-gguf",
+  "name": "Huihui-CyberStrike-OffSec-35B-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated CyberStrike-OffSec-35B — security/offensive-security tuned, abliterated.",
+  "repo_id": "huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF",
+  "categories": [
+    "specialized",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "huihui",
+    "offensive-security",
+    "pentesting",
+    "tool-calling",
+    "cyberstrike",
+    "qwen3",
+    "text-generation",
+    "base_model:oyildirim/CyberStrike-OffSec-35B",
+    "base_model:quantized:oyildirim/CyberStrike-OffSec-35B"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 35,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Huihui-CyberStrike-OffSec-35B-abliterated-bf16.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF/resolve/main/Huihui-CyberStrike-OffSec-35B-abliterated-bf16.gguf",
+          "size_bytes": 71066994176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 71066994176
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Huihui-CyberStrike-OffSec-35B-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF/resolve/main/Huihui-CyberStrike-OffSec-35B-abliterated-Q8_0.gguf",
+          "size_bytes": 37802149056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37802149056
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Huihui-CyberStrike-OffSec-35B-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF/resolve/main/Huihui-CyberStrike-OffSec-35B-abliterated-Q6_K.gguf",
+          "size_bytes": 29208730816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 29208730816
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Huihui-CyberStrike-OffSec-35B-abliterated-Q5_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF/resolve/main/Huihui-CyberStrike-OffSec-35B-abliterated-Q5_K.gguf",
+          "size_bytes": 25347531968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25347531968
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Huihui-CyberStrike-OffSec-35B-abliterated-Q4_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF/resolve/main/Huihui-CyberStrike-OffSec-35B-abliterated-Q4_K.gguf",
+          "size_bytes": 21713462464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21713462464
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 78258,
+  "likes": 70,
+  "last_modified": "2026-08-12T00:42:56.000Z",
+  "hardware_min_ram_gb": 23,
+  "hardware_rec_vram_gb": 25,
+  "notes": "HF: 78,258 downloads, 70 likes"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "dealignai__nanbeige4.3-33b-uncensored-gguf",
+  "name": "Nanbeige4.3-33B-UNCENSORED",
+  "publisher": "dealignai",
+  "description": "Uncensored GGUF of Nanbeige4.3-33B — Chinese-origin model, strong multilingual.",
+  "repo_id": "dealignai/Nanbeige4.3-33B-UNCENSORED-GGUF",
+  "categories": [
+    "coding",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "nanbeige",
+    "nanbeige4.3",
+    "uncensored",
+    "abliterated",
+    "imatrix",
+    "reasoning",
+    "512k-context",
+    "agentic",
+    "coding",
+    "tool-use",
+    "teacher-model"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 33,
+  "active_params_b": null,
+  "context_length": 512000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Nanbeige4.3-33B-UNCENSORED-Q6_K.gguf",
+          "url": "https://huggingface.co/dealignai/Nanbeige4.3-33B-UNCENSORED-GGUF/resolve/main/Nanbeige4.3-33B-UNCENSORED-Q6_K.gguf",
+          "size_bytes": 27174308896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27174308896
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Nanbeige4.3-33B-UNCENSORED-Q4_K_M.gguf",
+          "url": "https://huggingface.co/dealignai/Nanbeige4.3-33B-UNCENSORED-GGUF/resolve/main/Nanbeige4.3-33B-UNCENSORED-Q4_K_M.gguf",
+          "size_bytes": 20051495968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 20051495968
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Nanbeige4.3-33B-UNCENSORED-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/dealignai/Nanbeige4.3-33B-UNCENSORED-GGUF/resolve/main/Nanbeige4.3-33B-UNCENSORED-IQ2_XXS.gguf",
+          "size_bytes": 9326390304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9326390304
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/dealignai/Nanbeige4.3-33B-UNCENSORED-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 40343,
+  "likes": 57,
+  "last_modified": "2026-10-25T23:06:11.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 40,343 downloads, 57 likes"
+}

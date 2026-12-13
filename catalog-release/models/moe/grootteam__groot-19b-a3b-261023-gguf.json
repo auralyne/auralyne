@@ -1,0 +1,63 @@
+{
+  "id": "grootteam__groot-19b-a3b-261023-gguf",
+  "name": "Groot-19B-A3B-261023",
+  "publisher": "GrootTeam",
+  "description": "GrootTeam Groot-19B-A3B — MoE ~3B active.",
+  "repo_id": "GrootTeam/Groot-19B-A3B-261023-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "image-text-to-text",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 19,
+  "active_params_b": 3,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Groot-19B-A3B-261023-Q4_K_M.gguf",
+          "url": "https://huggingface.co/GrootTeam/Groot-19B-A3B-261023-GGUF/resolve/main/Groot-19B-A3B-261023-Q4_K_M.gguf",
+          "size_bytes": 11657618560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 11657618560
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/GrootTeam/Groot-19B-A3B-261023-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 44737,
+  "likes": 70,
+  "last_modified": "2026-10-23T09:45:17.000Z",
+  "hardware_min_ram_gb": 13,
+  "hardware_rec_vram_gb": 15,
+  "notes": "HF: 44,737 downloads, 70 likes"
+}

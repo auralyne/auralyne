@@ -1,0 +1,80 @@
+{
+  "id": "ista-daslab__qwen3.8-flash-next-gsq-rco-coder-gguf",
+  "name": "Qwen3.8-Flash-Next-GSQ-RCO-Coder",
+  "publisher": "ISTA-DASLab",
+  "description": "GSQ-RCO coder of Qwen3.8-Flash-Next by ISTA-DASLab.",
+  "repo_id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gsq",
+    "rco",
+    "quantization",
+    "pruning",
+    "expert-pruning",
+    "mixed-precision",
+    "ist-daslab",
+    "moe",
+    "code",
+    "image-text-to-text",
+    "arxiv:2604.18556"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 176.9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF/resolve/main/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "size_bytes": 29608446496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF/resolve/main/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf",
+          "size_bytes": 28800138432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 58408584928
+    }
+  ],
+  "recommended_quant": "IQ1_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 34,
+  "is_new": true,
+  "downloads": 970097,
+  "likes": 688,
+  "last_modified": "2026-10-19T17:48:41.000Z",
+  "hardware_min_ram_gb": 60,
+  "hardware_rec_vram_gb": 62,
+  "notes": "HF: 970,097 downloads, 688 likes"
+}

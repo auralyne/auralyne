@@ -1,0 +1,119 @@
+{
+  "id": "chun121__qwen3-4b-rpg-roleplay-v2",
+  "name": "Qwen3-4B-RPG-Roleplay-V2",
+  "publisher": "Chun121",
+  "description": "Qwen3-4B roleplay fine-tune v2 — creative writing/RP focused, weaker at technical tasks.",
+  "repo_id": "Chun121/Qwen3-4B-RPG-Roleplay-V2",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "qwen3",
+    "roleplay",
+    "Creative",
+    "Writing",
+    "NSFW",
+    "lora",
+    "grpo",
+    "unsloth",
+    "trl"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "unsloth.F16.gguf",
+          "url": "https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2/resolve/main/unsloth.F16.gguf",
+          "size_bytes": 8051280896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8051280896
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "unsloth.Q8_0.gguf",
+          "url": "https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2/resolve/main/unsloth.Q8_0.gguf",
+          "size_bytes": 4280400896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4280400896
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "unsloth.Q5_K_M.gguf",
+          "url": "https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2/resolve/main/unsloth.Q5_K_M.gguf",
+          "size_bytes": 2889509376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2889509376
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "unsloth.Q4_K_M.gguf",
+          "url": "https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2/resolve/main/unsloth.Q4_K_M.gguf",
+          "size_bytes": 2497276416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2497276416
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 22467,
+  "likes": 92,
+  "last_modified": "2025-08-24T03:23:45.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 22,467 downloads, 92 likes"
+}

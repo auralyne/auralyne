@@ -1,0 +1,170 @@
+{
+  "id": "huihui-ai__huihui-kolibri-1-bf16-abliterated-gguf",
+  "name": "Huihui-Kolibri-1-BF16-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated BF16 Kolibri-1 — Aleph Alpha model.",
+  "repo_id": "huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "reasoning"
+  ],
+  "tags": [
+    "vllm",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "huihui",
+    "reasoning",
+    "moe",
+    "text-generation",
+    "de",
+    "en",
+    "base_model:Aleph-Alpha/Kolibri-1-BF16",
+    "base_model:quantized:Aleph-Alpha/Kolibri-1-BF16"
+  ],
+  "architecture": "yet.",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-bf16.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-bf16.gguf",
+          "size_bytes": 156310433056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 156310433056
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-Q8_0.gguf",
+          "size_bytes": 83135393056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 83135393056
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-Q6_K.gguf",
+          "size_bytes": 64231841056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 64231841056
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-Q5_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-Q5_K.gguf",
+          "size_bytes": 55588769056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 55588769056
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-Q4_K_M.gguf",
+          "size_bytes": 47454113056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 47454113056
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-Q3_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-Q3_K.gguf",
+          "size_bytes": 37523995936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37523995936
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Huihui-Kolibri-1-abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF/resolve/main/Huihui-Kolibri-1-abliterated-Q2_K.gguf",
+          "size_bytes": 28634017056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28634017056
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/huihui-ai/Huihui-Kolibri-1-BF16-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 54829,
+  "likes": 43,
+  "last_modified": "2026-10-08T04:45:44.000Z",
+  "hardware_min_ram_gb": 30,
+  "hardware_rec_vram_gb": 32,
+  "notes": "HF: 54,829 downloads, 43 likes"
+}

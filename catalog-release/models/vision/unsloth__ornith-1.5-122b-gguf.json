@@ -1,0 +1,420 @@
+{
+  "id": "unsloth__ornith-1.5-122b-gguf",
+  "name": "Ornith-1.5-122B",
+  "publisher": "unsloth",
+  "description": "unsloth Ornith-1.5-122B — large.",
+  "repo_id": "unsloth/Ornith-1.5-122B-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "ornith",
+    "qwen3_5_moe",
+    "unsloth",
+    "text-generation",
+    "base_model:ornith-ai/Ornith-1.5-122B",
+    "base_model:quantized:ornith-ai/Ornith-1.5-122B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 122,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 249362981521,
+      "files": [
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00001-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00001-of-00007.gguf",
+          "size_bytes": 10942929,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00002-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00002-of-00007.gguf",
+          "size_bytes": 48628603808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00003-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00003-of-00007.gguf",
+          "size_bytes": 48407443296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00004-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00004-of-00007.gguf",
+          "size_bytes": 48640204960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00005-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00005-of-00007.gguf",
+          "size_bytes": 48638053472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00006-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00006-of-00007.gguf",
+          "size_bytes": 48642405824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Ornith-1.5-122B-BF16-00007-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/BF16/Ornith-1.5-122B-BF16-00007-of-00007.gguf",
+          "size_bytes": 6395327232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 132555710737,
+      "files": [
+        {
+          "filename": "Q8_0/Ornith-1.5-122B-Q8_0-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Q8_0/Ornith-1.5-122B-Q8_0-00001-of-00004.gguf",
+          "size_bytes": 10942929,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Ornith-1.5-122B-Q8_0-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Q8_0/Ornith-1.5-122B-Q8_0-00002-of-00004.gguf",
+          "size_bytes": 49855668288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Ornith-1.5-122B-Q8_0-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Q8_0/Ornith-1.5-122B-Q8_0-00003-of-00004.gguf",
+          "size_bytes": 49903347168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Ornith-1.5-122B-Q8_0-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Q8_0/Ornith-1.5-122B-Q8_0-00004-of-00004.gguf",
+          "size_bytes": 32785752352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 114222407953,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00001-of-00004.gguf",
+          "size_bytes": 10942929,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49676529056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49911179808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q6_K_XL/Ornith-1.5-122B-UD-Q6_K_XL-00004-of-00004.gguf",
+          "size_bytes": 14623756160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 94611939505,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Ornith-1.5-122B-UD-Q5_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q5_K_XL/Ornith-1.5-122B-UD-Q5_K_XL-00001-of-00003.gguf",
+          "size_bytes": 10942929,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Ornith-1.5-122B-UD-Q5_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q5_K_XL/Ornith-1.5-122B-UD-Q5_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49598966816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Ornith-1.5-122B-UD-Q5_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q5_K_XL/Ornith-1.5-122B-UD-Q5_K_XL-00003-of-00003.gguf",
+          "size_bytes": 45002029760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 79713771665,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00001-of-00003.gguf",
+          "size_bytes": 10942929,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49971099680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00003-of-00003.gguf",
+          "size_bytes": 29731729056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 59761254545,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00001-of-00003.gguf",
+          "size_bytes": 10942929,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49791670080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00003-of-00003.gguf",
+          "size_bytes": 9958641536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 40356745472,
+      "files": [
+        {
+          "filename": "Ornith-1.5-122B-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Ornith-1.5-122B-UD-IQ1_M.gguf",
+          "size_bytes": 40356745472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 41967395072,
+      "files": [
+        {
+          "filename": "Ornith-1.5-122B-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Ornith-1.5-122B-UD-IQ2_XXS.gguf",
+          "size_bytes": 41967395072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 44533952768,
+      "files": [
+        {
+          "filename": "Ornith-1.5-122B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Ornith-1.5-122B-UD-Q2_K_XL.gguf",
+          "size_bytes": 44533952768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 49515667712,
+      "files": [
+        {
+          "filename": "Ornith-1.5-122B-UD-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF/resolve/main/Ornith-1.5-122B-UD-IQ3_XXS.gguf",
+          "size_bytes": 49515667712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "mit",
+  "website": "https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 55,
+  "is_new": true,
+  "downloads": 1074389,
+  "likes": 117,
+  "last_modified": "2026-10-21T20:05:20.000Z",
+  "hardware_min_ram_gb": 42,
+  "hardware_rec_vram_gb": 44,
+  "notes": "HF: 1,074,389 downloads, 117 likes"
+}

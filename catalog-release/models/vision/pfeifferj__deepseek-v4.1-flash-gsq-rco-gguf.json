@@ -1,0 +1,70 @@
+{
+  "id": "pfeifferj__deepseek-v4.1-flash-gsq-rco-gguf",
+  "name": "DeepSeek-V4.1-Flash-GSQ-RCO",
+  "publisher": "pfeifferj",
+  "description": "GSQ-RCO of DeepSeek-V4.1-Flash.",
+  "repo_id": "pfeifferj/DeepSeek-V4.1-Flash-GSQ-RCO-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gsq",
+    "rco",
+    "quantization",
+    "mixed-precision",
+    "multimodal",
+    "vision",
+    "image-text-to-text",
+    "arxiv:2604.18556",
+    "arxiv:2605.00649",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 552,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-GSQ-RCO-3.0bit.gguf",
+          "url": "https://huggingface.co/pfeifferj/DeepSeek-V4.1-Flash-GSQ-RCO-GGUF/resolve/main/DeepSeek-V4.1-Flash-GSQ-RCO-3.0bit.gguf",
+          "size_bytes": 415759495360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 415759495360
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "mit",
+  "website": "https://huggingface.co/pfeifferj/DeepSeek-V4.1-Flash-GSQ-RCO-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 34700,
+  "likes": 22,
+  "last_modified": "2026-09-14T20:13:49.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 34,700 downloads, 22 likes"
+}

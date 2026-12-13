@@ -1,0 +1,411 @@
+{
+  "id": "bartowski__mistral-nemo-instruct-2407-gguf",
+  "name": "Mistral-Nemo-Instruct-2407",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Mistral-Nemo-Instruct-2407 — 12B, good quality, dated.",
+  "repo_id": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt",
+    "ru",
+    "zh",
+    "ja",
+    "base_model:mistralai/Mistral-Nemo-Instruct-2407"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 24504279872,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-f16.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-f16.gguf",
+          "size_bytes": 24504279872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F32",
+      "total_bytes": 48999012032,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-f32.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-f32.gguf",
+          "size_bytes": 48999012032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 13022372992,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q8_0.gguf",
+          "size_bytes": 13022372992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 10381272192,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q6_K_L.gguf",
+          "size_bytes": 10381272192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 9141822592,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q5_K_L.gguf",
+          "size_bytes": 9141822592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 8727635072,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q5_K_M.gguf",
+          "size_bytes": 8727635072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 8518739072,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q5_K_S.gguf",
+          "size_bytes": 8518739072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 7094641792,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q4_0.gguf",
+          "size_bytes": 7094641792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 7975281792,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q4_K_L.gguf",
+          "size_bytes": 7975281792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 7477208192,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+          "size_bytes": 7477208192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 7120200832,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q4_K_S.gguf",
+          "size_bytes": 7120200832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 6561506432,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q3_K_L.gguf",
+          "size_bytes": 6561506432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 6083093632,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q3_K_M.gguf",
+          "size_bytes": 6083093632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 5534229632,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q3_K_S.gguf",
+          "size_bytes": 5534229632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 7148708992,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q3_K_XL.gguf",
+          "size_bytes": 7148708992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 5722236032,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-IQ3_M.gguf",
+          "size_bytes": 5722236032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 6742713472,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-IQ4_XS.gguf",
+          "size_bytes": 6742713472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 5446411392,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q2_K_L.gguf",
+          "size_bytes": 5446411392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 5306492032,
+      "files": [
+        {
+          "filename": "Mistral-Nemo-Instruct-2407-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-IQ3_XS.gguf",
+          "size_bytes": 5306492032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": false,
+  "downloads": 38133,
+  "likes": 139,
+  "last_modified": "2024-11-05T00:16:41.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 38,133 downloads, 139 likes · curated"
+}

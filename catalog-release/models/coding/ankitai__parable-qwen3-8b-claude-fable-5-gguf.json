@@ -1,0 +1,137 @@
+{
+  "id": "ankitai__parable-qwen3-8b-claude-fable-5-gguf",
+  "name": "Parable-Qwen3-8B-Claude-Fable-5",
+  "publisher": "AnkitAI",
+  "description": "Parable fine-tune of Qwen3-8B styled after Claude Fable 5. Qwen3 base = solid reasoning; style tuning is cosmetic.",
+  "repo_id": "AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF",
+  "categories": [
+    "coding",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "qlora",
+    "agentic",
+    "agent",
+    "coding",
+    "tool-use",
+    "terminal",
+    "reasoning",
+    "thinking",
+    "claude",
+    "claude-fable-5",
+    "distillation"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Parable-Qwen3-8B-Claude-Fable-5-GGUF-F16.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Qwen3-8B-Claude-Fable-5-GGUF-F16.gguf",
+          "size_bytes": 16388043744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16388043744
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q8_0.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q8_0.gguf",
+          "size_bytes": 8709518304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8709518304
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q6_K.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q6_K.gguf",
+          "size_bytes": 6725899232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6725899232
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q5_K_M.gguf",
+          "size_bytes": 5851112416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5851112416
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF/resolve/main/Parable-Qwen3-8B-Claude-Fable-5-GGUF-Q4_K_M.gguf",
+          "size_bytes": 5027783648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5027783648
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AnkitAI/Parable-Qwen3-8B-Claude-Fable-5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 94548,
+  "likes": 9,
+  "last_modified": "2026-09-22T12:41:07.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 94,548 downloads, 9 likes"
+}

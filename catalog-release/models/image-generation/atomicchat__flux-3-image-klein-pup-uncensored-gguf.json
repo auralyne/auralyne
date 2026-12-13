@@ -1,0 +1,139 @@
+{
+  "id": "atomicchat__flux-3-image-klein-pup-uncensored-gguf",
+  "name": "FLUX-3-Image-Klein-pup-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored GGUF of FLUX-3-Image-Klein-pup (image gen). Klein = compact FLUX variant; uncensored for fewer refusals.",
+  "repo_id": "AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "prompt-upsampling",
+    "flux",
+    "flux-3",
+    "abliteration",
+    "refusal-direction",
+    "atomic-chat",
+    "image-text-to-text",
+    "base_model:black-forest-labs/flux-3-image-klein-pup",
+    "base_model:finetune:black-forest-labs/flux-3-image-klein-pup",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "FLUX-3-Image-Klein-pup-Uncensored-BF16.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF/resolve/main/FLUX-3-Image-Klein-pup-Uncensored-BF16.gguf",
+          "size_bytes": 17920697792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17920697792
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "FLUX-3-Image-Klein-pup-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF/resolve/main/FLUX-3-Image-Klein-pup-Uncensored-Q8_0.gguf",
+          "size_bytes": 9527502560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9527502560
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "FLUX-3-Image-Klein-pup-Uncensored-AD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF/resolve/main/FLUX-3-Image-Klein-pup-Uncensored-AD-Q5_K_M.gguf",
+          "size_bytes": 6571124448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 6571124448
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "FLUX-3-Image-Klein-pup-Uncensored-AD-IQ3_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF/resolve/main/FLUX-3-Image-Klein-pup-Uncensored-AD-IQ3_S.gguf",
+          "size_bytes": 4683540192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4683540192
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "FLUX-3-Image-Klein-pup-Uncensored-AD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF/resolve/main/FLUX-3-Image-Klein-pup-Uncensored-AD-IQ4_XS.gguf",
+          "size_bytes": 5508064992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5508064992
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 75571,
+  "likes": 36,
+  "last_modified": "2026-10-28T09:59:30.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 75,571 downloads, 36 likes"
+}

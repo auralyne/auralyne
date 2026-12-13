@@ -1,0 +1,72 @@
+{
+  "id": "icecubetr__deepseek-v4.1-flash-1017-dsx-2.6bit",
+  "name": "DeepSeek-V4.1-Flash-1017-dsx-2.6bit",
+  "publisher": "icecubetr",
+  "description": "DSX 2.6-bit of DeepSeek-V4.1-Flash-1017 — ultra-low-bit, quality degraded.",
+  "repo_id": "icecubetr/DeepSeek-V4.1-Flash-1017-dsx-2.6bit",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "dsx",
+    "gguf",
+    "deepseek",
+    "deepseek-v4.1",
+    "moe",
+    "quantized",
+    "2.6-bit",
+    "mixed-precision",
+    "gptq",
+    "consumer-gpu",
+    "rtx-3090",
+    "image-text-to-text"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 552,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 187600289792,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-dsx-2.6bit.gguf",
+          "url": "https://huggingface.co/icecubetr/DeepSeek-V4.1-Flash-1017-dsx-2.6bit/resolve/main/DeepSeek-V4.1-Flash-1017-dsx-2.6bit.gguf",
+          "size_bytes": 187600289792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "mit",
+  "website": "https://huggingface.co/icecubetr/DeepSeek-V4.1-Flash-1017-dsx-2.6bit",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 33865,
+  "likes": 4,
+  "last_modified": "2026-10-23T09:28:39.000Z",
+  "hardware_min_ram_gb": 189,
+  "hardware_rec_vram_gb": 191,
+  "notes": "HF: 33,865 downloads, 4 likes"
+}

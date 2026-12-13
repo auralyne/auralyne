@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Rust build artifacts
+src-tauri/target/
+
+# llama.cpp is a separate upstream project — clone it yourself,
+# see README for the expected location and version.
+llama.cpp/
+
+# Runtime data (databases, models, uploads, logs — never commit)
+data/
+src-tauri/data/
+src-tauri/database/
+src-tauri/models/
+src-tauri/uploads/
+src-tauri/temp/
+src-tauri/logs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.gguf
+*.log
+
+# Design sources (large artwork masters, not needed to build the app)
+design/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+NUL
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test/debug leftovers
+errors.txt
+check_output.txt
+full_errors.txt
+*.tmp
+
+# Python tooling cache
+tools/__pycache__/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Local build secrets (OAuth client credentials — never commit)
+dev-tauri.local.bat

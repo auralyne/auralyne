@@ -1,0 +1,154 @@
+{
+  "id": "handy-computer__breeze-asr-25-gguf",
+  "name": "Breeze-ASR-25",
+  "publisher": "handy-computer",
+  "description": "Breeze-ASR-25 GGUF — MediaTek ASR for transcription.",
+  "repo_id": "handy-computer/Breeze-ASR-25-gguf",
+  "categories": [
+    "coding",
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "whisper",
+    "mediatek",
+    "mandarin",
+    "traditional-chinese",
+    "code-switching",
+    "automatic-speech-recognition",
+    "zh",
+    "en"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Breeze-ASR-25-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf/resolve/main/Breeze-ASR-25-BF16.gguf",
+          "size_bytes": 3096013408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3096013408
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Breeze-ASR-25-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf/resolve/main/Breeze-ASR-25-F16.gguf",
+          "size_bytes": 3106458208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3106458208
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Breeze-ASR-25-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf/resolve/main/Breeze-ASR-25-Q8_0.gguf",
+          "size_bytes": 1667964224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1667964224
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Breeze-ASR-25-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf/resolve/main/Breeze-ASR-25-Q6_K.gguf",
+          "size_bytes": 1296353280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1296353280
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Breeze-ASR-25-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf/resolve/main/Breeze-ASR-25-Q5_K_M.gguf",
+          "size_bytes": 1160366080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1160366080
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Breeze-ASR-25-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf/resolve/main/Breeze-ASR-25-Q4_K_M.gguf",
+          "size_bytes": 996526080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 996526080
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/handy-computer/Breeze-ASR-25-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 48376,
+  "likes": 0,
+  "last_modified": "2026-10-16T08:26:14.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 48,376 downloads, 0 likes"
+}

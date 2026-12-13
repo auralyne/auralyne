@@ -1,0 +1,469 @@
+{
+  "id": "unsloth__deepseek-r1-distill-llama-8b-gguf",
+  "name": "DeepSeek-R1-Distill-Llama-8B",
+  "publisher": "unsloth",
+  "description": "unsloth DeepSeek-R1-Distill-Llama-8B — reasoning.",
+  "repo_id": "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama",
+    "text-generation",
+    "deepseek",
+    "unsloth",
+    "llama-3",
+    "meta",
+    "en",
+    "arxiv:2501.12948",
+    "base_model:deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+    "base_model:quantized:deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 16068893856,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-BF16.gguf",
+          "size_bytes": 16068893856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 16068893408,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-F16.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-F16.gguf",
+          "size_bytes": 16068893408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 8540773088,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf",
+          "size_bytes": 8540773088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 7329930688,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-Q6_K_XL.gguf",
+          "size_bytes": 7329930688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5732990400,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q5_K_M.gguf",
+          "size_bytes": 5732990400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5599296960,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q5_K_S.gguf",
+          "size_bytes": 5599296960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 5738134976,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-Q5_K_XL.gguf",
+          "size_bytes": 5738134976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 4675894720,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_0.gguf",
+          "size_bytes": 4675894720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 5130255808,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_1.gguf",
+          "size_bytes": 5130255808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4920737216,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf",
+          "size_bytes": 4920737216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4692671936,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_K_S.gguf",
+          "size_bytes": 4692671936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 4994203072,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-Q4_K_XL.gguf",
+          "size_bytes": 4994203072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4018920896,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q3_K_M.gguf",
+          "size_bytes": 4018920896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3664502208,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q3_K_S.gguf",
+          "size_bytes": 3664502208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 4199611840,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-Q3_K_XL.gguf",
+          "size_bytes": 4199611840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 4677991872,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ4_NL.gguf",
+          "size_bytes": 4677991872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 4464082368,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ4_XS.gguf",
+          "size_bytes": 4464082368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 2292202944,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-IQ1_M.gguf",
+          "size_bytes": 2292202944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 2164669888,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-IQ1_S.gguf",
+          "size_bytes": 2164669888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 2504867264,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-IQ2_XXS.gguf",
+          "size_bytes": 2504867264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3388767680,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-Q2_K_XL.gguf",
+          "size_bytes": 3388767680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 10575666624,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Llama-8B-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-UD-Q8_K_XL.gguf",
+          "size_bytes": 10575666624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3.1",
+  "website": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 15,
+  "is_new": false,
+  "downloads": 45616,
+  "likes": 313,
+  "last_modified": "2025-05-10T13:04:41.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 45,616 downloads, 313 likes · curated"
+}

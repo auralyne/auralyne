@@ -1,0 +1,357 @@
+{
+  "id": "groxaxo__huihui-gemma-4-26b-a4b-it-abliterated-gguf",
+  "name": "Huihui-gemma-4-26B-A4B-it-abliterated",
+  "publisher": "groxaxo",
+  "description": "Abliterated GGUF of Huihui-gemma-4-26B-A4B-it — uncensored MoE Gemma.",
+  "repo_id": "groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "gemma4",
+    "mxfp4",
+    "quantized",
+    "multimodal",
+    "abliterated",
+    "uncensored",
+    "image-text-to-text",
+    "conversational",
+    "base_model:huihui-ai/Huihui-gemma-4-26B-A4B-it-abliterated",
+    "base_model:quantized:huihui-ai/Huihui-gemma-4-26B-A4B-it-abliterated"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 23295384512,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q6_K_XL.gguf",
+          "size_bytes": 23295384512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 21150358464,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q5_K_M.gguf",
+          "size_bytes": 21150358464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 18771401664,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q5_K_S.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q5_K_S.gguf",
+          "size_bytes": 18771401664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 21217762240,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q5_K_XL.gguf",
+          "size_bytes": 21217762240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16868236224,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+          "size_bytes": 16868236224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16392444864,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+          "size_bytes": 16392444864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 17090272192,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+          "size_bytes": 17090272192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 12526279616,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+          "size_bytes": 12526279616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12526279616,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q3_K_S.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_S.gguf",
+          "size_bytes": 12526279616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 12875553728,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf",
+          "size_bytes": 12875553728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 9882663872,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ2_XXS.gguf",
+          "size_bytes": 9882663872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 11219402176,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+          "size_bytes": 11219402176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 13418748864,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+          "size_bytes": 13418748864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 13418748864,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+          "size_bytes": 13418748864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10545958592,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+          "size_bytes": 10545958592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 27866180544,
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf",
+          "size_bytes": 27866180544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 56956,
+  "likes": 57,
+  "last_modified": "2026-08-22T07:45:43.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 56,956 downloads, 57 likes"
+}

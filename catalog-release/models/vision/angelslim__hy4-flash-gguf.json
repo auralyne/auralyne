@@ -1,0 +1,117 @@
+{
+  "id": "angelslim__hy4-flash-gguf",
+  "name": "Hy4-flash",
+  "publisher": "AngelSlim",
+  "description": "AngelSlim compressed quants of Hy4-Flash — very large MoE, only fits with heavy offload; quality per GB is decent but slow.",
+  "repo_id": "AngelSlim/Hy4-flash-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "zh",
+    "en",
+    "arxiv:2602.21233",
+    "base_model:tencent/Hy4-flash",
+    "base_model:quantized:tencent/Hy4-flash",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 224,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 330856910880,
+      "files": [
+        {
+          "filename": "Hy4-flash-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 104986517504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hy4-flash-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 63360616128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hy4-flash-SPARK-4Bit.gguf",
+          "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF/resolve/main/Hy4-flash-SPARK-4Bit.gguf",
+          "size_bytes": 162509777248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 155371005632,
+      "files": [
+        {
+          "filename": "Hy4-flash-Q3_K-00001-of-00002.gguf",
+          "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q3_K-00001-of-00002.gguf",
+          "size_bytes": 92010389504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hy4-flash-Q3_K-00002-of-00002.gguf",
+          "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q3_K-00002-of-00002.gguf",
+          "size_bytes": 63360616128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": true,
+  "downloads": 154473,
+  "likes": 236,
+  "last_modified": "2026-11-25T06:24:34.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 154,473 downloads, 236 likes"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "huggingfacebio__carbon-8b-gguf",
+  "name": "Carbon-8B",
+  "publisher": "HuggingFaceBio",
+  "description": "HuggingFaceBio Carbon-8B — biomedical domain model.",
+  "repo_id": "HuggingFaceBio/Carbon-8B-GGUF",
+  "categories": [
+    "generalist",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "dna",
+    "genomic",
+    "llama.cpp",
+    "hybriddna",
+    "base_model:HuggingFaceBio/Carbon-8B",
+    "base_model:quantized:HuggingFaceBio/Carbon-8B",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": 65000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "carbon-8b-bf16.gguf",
+          "url": "https://huggingface.co/HuggingFaceBio/Carbon-8B-GGUF/resolve/main/carbon-8b-bf16.gguf",
+          "size_bytes": 16517969024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16517969024
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "carbon-8b-q8_0.gguf",
+          "url": "https://huggingface.co/HuggingFaceBio/Carbon-8B-GGUF/resolve/main/carbon-8b-q8_0.gguf",
+          "size_bytes": 8778495104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8778495104
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "carbon-8b-q6_k.gguf",
+          "url": "https://huggingface.co/HuggingFaceBio/Carbon-8B-GGUF/resolve/main/carbon-8b-q6_k.gguf",
+          "size_bytes": 7088190592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7088190592
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "carbon-8b-q5_k_m.gguf",
+          "url": "https://huggingface.co/HuggingFaceBio/Carbon-8B-GGUF/resolve/main/carbon-8b-q5_k_m.gguf",
+          "size_bytes": 6294942848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6294942848
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "carbon-8b-q4_k_m.gguf",
+          "url": "https://huggingface.co/HuggingFaceBio/Carbon-8B-GGUF/resolve/main/carbon-8b-q4_k_m.gguf",
+          "size_bytes": 5548356736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5548356736
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/HuggingFaceBio/Carbon-8B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 217526,
+  "likes": 14,
+  "last_modified": "2026-10-27T18:23:17.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 217,526 downloads, 14 likes"
+}

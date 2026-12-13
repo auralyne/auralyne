@@ -1,0 +1,72 @@
+{
+  "id": "jica98__qwen3.5-4b-super-coder",
+  "name": "qwen3.5-4B-super-coder",
+  "publisher": "jica98",
+  "description": "Qwen3.5-4B super-coder — code fine-tune, weak general.",
+  "repo_id": "jica98/qwen3.5-4B-super-coder",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "qwen3_5",
+    "coding",
+    "tool-calling",
+    "unsloth",
+    "llama-cpp",
+    "thinking-mode",
+    "Gated-DeltaNet",
+    "mobile-fit",
+    "text-generation",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "qwen3.5-4B-super-coder.Q4_0.gguf",
+          "url": "https://huggingface.co/jica98/qwen3.5-4B-super-coder/resolve/main/qwen3.5-4B-super-coder.Q4_0.gguf",
+          "size_bytes": 2611783040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2611783040
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": null,
+  "website": "https://huggingface.co/jica98/qwen3.5-4B-super-coder",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": false,
+  "downloads": 24369,
+  "likes": 135,
+  "last_modified": "2026-06-27T11:24:38.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 24,369 downloads, 135 likes"
+}

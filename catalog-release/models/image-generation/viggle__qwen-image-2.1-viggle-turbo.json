@@ -1,0 +1,119 @@
+{
+  "id": "viggle__qwen-image-2.1-viggle-turbo",
+  "name": "Qwen-Image-2.1-viggle-turbo",
+  "publisher": "Viggle",
+  "description": "Viggle turbo Qwen-Image-2.1 — fast image gen.",
+  "repo_id": "Viggle/Qwen-Image-2.1-viggle-turbo",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "diffusers",
+    "safetensors",
+    "gguf",
+    "lora",
+    "text-to-image",
+    "image-to-image",
+    "image-editing",
+    "distillation",
+    "turbo",
+    "few-step",
+    "qwen-image",
+    "comfyui"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q8_0.gguf",
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo/resolve/main/Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q8_0.gguf",
+          "size_bytes": 7687180448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7687180448
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q6_K.gguf",
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo/resolve/main/Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q6_K.gguf",
+          "size_bytes": 5996875936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5996875936
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo/resolve/main/Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q5_K_M.gguf",
+          "size_bytes": 5141237920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5141237920
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo/resolve/main/Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q4_K_M.gguf",
+          "size_bytes": 4335931552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4335931552
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 41,
+  "is_new": true,
+  "downloads": 180645,
+  "likes": 832,
+  "last_modified": "2026-10-01T02:44:17.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 180,645 downloads, 832 likes"
+}

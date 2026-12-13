@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="changelog.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Guides · Changelog</div>
+    <h1>Changelog / statut</h1>
+    <p class="lead">Historique des phases livrées et état de validation de la plateforme API/SDK/plugin.</p>
+
+    <h2>Phase 11 — Sécurité + E2E (actuelle)</h2>
+    <ul>
+      <li><strong>Redaction secrets MCP</strong> — env/headers masqués dans GET /mcp et /mcp/{id}/status.</li>
+      <li><strong>Rate-limit auth</strong> — 30 échecs/min/IP → 429 ; loopback exempté.</li>
+      <li><strong>Audit surface</strong> — routes publiques limitées à /health + /playground ; body limit 8 MiB ; storage anti-traversal ; zips sanitizés.</li>
+      <li><strong>Tests</strong> — 189/190 cargo tests, sweep live 17/17.</li>
+    </ul>
+
+    <h2>Phase 10 — CLI + templates + packaging</h2>
+    <ul>
+      <li><code>auralyne</code> CLI Node (<code>sdk/bin/auralyne.mjs</code>) + Python (<code>cli.py</code>).</li>
+      <li>Toutes les commandes API : status, models, chat, chats, tools, plugins, skills, mcp, marketplace, dev, keys, storage.</li>
+      <li><code>plugin init --kind tool|skill|pack|mcp</code> — scaffolding.</li>
+      <li>Packaging <code>bin</code> dans @auralyne/sdk + pyproject scripts.</li>
+    </ul>
+
+    <h2>Phase 9 — Marketplace v2</h2>
+    <ul>
+      <li>Catalogue multi-remotes (<code>remotes[]</code>) mergé + <code>origin</code>.</li>
+      <li>Versions + <code>update_available</code> + <code>GET /updates</code>.</li>
+      <li>Dépendances <code>depends_on</code> — install récursive cycle-safe.</li>
+      <li>Vérification <code>sha256</code> sur sources url/path.</li>
+      <li>Refactor <code>CatalogHost</code> partagé GUI+API ; installs démarrent sessions MCP.</li>
+      <li>Fix : dédup des tools plugin dans /tools (builtin+plugin).</li>
+    </ul>
+
+    <h2>Phase 8 — Developer Platform</h2>
+    <ul>
+      <li><code>/dev/stats</code>, <code>/dev/requests</code>, <code>/dev/errors</code> (ring buffer).</li>
+      <li>Gestion clés par API : <code>/keys</code> GET/POST/DELETE + scopes keys:read/manage.</li>
+      <li><code>/playground</code> public — console chat native+OpenAI.</li>
+      <li>SDK : namespaces dev + keys.</li>
+    </ul>
+
+    <h2>Phase 7 — Runtime MCP</h2>
+    <ul>
+      <li>Vrai client MCP : stdio (spawn + JSON-RPC newline) + HTTP (Streamable, SSE).</li>
+      <li>Handshake initialize→tools/list ; tools exposés <code>mcp__&lt;id&gt;__&lt;tool&gt;</code>.</li>
+      <li>Cycle de vie : auto-start, start/stop/enable/disable, propagation packs.</li>
+      <li>Hook dans ToolExecutor::execute_by_name.</li>
+      <li>Fix : double-unwrap du result JSON-RPC.</li>
+    </ul>
+
+    <h2>Phase 6 — Unification plugins (4 kinds)</h2>
+    <ul>
+      <li>Un endpoint <code>/plugins/*</code> pour tool/pack/skill/mcp.</li>
+      <li>Install auto-détection (dossier ou zip) par marqueurs.</li>
+      <li>Enable/disable/delete routés par kind ; propagation pack complète.</li>
+      <li>Storage plugins unifié + anti-traversal.</li>
+    </ul>
+
+    <h2>Phases 4-5 — SDKs</h2>
+    <ul>
+      <li><code>@auralyne/sdk</code> TypeScript — namespaces openai/models/runtime/chats/tools/plugins/skills/mcp/dev/keys/marketplace/storage.</li>
+      <li><code>auralyne</code> Python — même surface.</li>
+      <li>Exemples complets dans sdk-examples.</li>
+    </ul>
+
+    <h2>Phases 1-3 — API Core + compat</h2>
+    <ul>
+      <li>Serveur Axum 127.0.0.1:8787, clés API hashées + scopes.</li>
+      <li><code>/v1/*</code> OpenAI-compat (models, chat/completions, tool_calls, SSE).</li>
+      <li><code>/api/v1/*</code> natif complet.</li>
+      <li>Durcissement : key store partagé, storage skills.</li>
+    </ul>
+
+    <h2>Correctifs notables (post-livraison)</h2>
+    <table>
+      <tr><th>Bug</th><th>Fix</th></tr>
+      <tr><td>cmd /C + quoting Rust cassait les commandes avec guillemets (Windows)</td><td><code>raw_arg("/C ").raw_arg(command)</code> dans shell.rs</td></tr>
+      <tr><td>run.js + require() cassait (type:module parent)</td><td>Scripts renommés <code>.cjs</code> ; documenté</td></tr>
+      <tr><td>storage.put SDK envoyait valeur brute</td><td>Enveloppe <code>{"value":…}</code> corrigée TS+Python</td></tr>
+      <tr><td>plugin_storage_dir rejetait les ids avec /</td><td>/ → sous-dossiers + validation anti-traversal</td></tr>
+      <tr><td>Secrets MCP en clair dans GET</td><td>redact_config_secrets()</td></tr>
+      <tr><td>Tools plugin en double dans /tools</td><td>Dédup par nom dans le listing</td></tr>
+    </table>
+
+    <h2>État de validation</h2>
+    <table>
+      <tr><th>Métrique</th><th>Valeur</th></tr>
+      <tr><td>Tests unitaires Rust</td><td>189/190 (1 ignoré = smoke HF live)</td></tr>
+      <tr><td>Sweep API live</td><td>17/17 endpoints</td></tr>
+      <tr><td>Suite 40 plugins</td><td>140/140 PASS</td></tr>
+      <tr><td>Tools plugin exécutés</td><td>26/26</td></tr>
+      <tr><td>Sessions MCP live</td><td>running + tools/call vérifiés</td></tr>
+      <tr><td>Boucle agentique</td><td>tool_calls → execute → résultat → réponse ✅</td></tr>
+      <tr><td>Prompts testés</td><td>6/6 (JSON strict, streaming, mémoire, multi-tours)</td></tr>
+    </table>
+
+    <footer class="page-foot">← <a href="errors-faq.html">Erreurs & FAQ</a> · <a href="index.html">Accueil →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

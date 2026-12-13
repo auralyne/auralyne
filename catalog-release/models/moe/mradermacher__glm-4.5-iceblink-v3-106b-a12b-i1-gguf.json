@@ -1,0 +1,450 @@
+{
+  "id": "mradermacher__glm-4.5-iceblink-v3-106b-a12b-i1-gguf",
+  "name": "GLM-4.5-Iceblink-v3-106B-A12B-i1",
+  "publisher": "mradermacher",
+  "description": "GLM-4.5 Iceblink-v3-106B-A12B i1 — huge MoE.",
+  "repo_id": "mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "en",
+    "dataset:zerofata/Instruct-Anime",
+    "dataset:zerofata/Roleplay-Anime-Characters",
+    "dataset:zerofata/Gemini-3.1-Pro-GLM5-Characters",
+    "dataset:zerofata/Gemini-3.1-Pro-SmallWiki",
+    "base_model:zerofata/GLM-4.5-Iceblink-v3-106B-A12B",
+    "base_model:quantized:zerofata/GLM-4.5-Iceblink-v3-106B-A12B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": true,
+  "total_params_b": 106,
+  "active_params_b": 12,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 95858850080,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q6_K.gguf",
+          "size_bytes": 95858850080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 80638077216,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q5_K_M.gguf",
+          "size_bytes": 80638077216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 75729545504,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q5_K_S.gguf",
+          "size_bytes": 75729545504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 60547279136,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_0.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_0.gguf",
+          "size_bytes": 60547279136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 66996414752,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_1.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_1.gguf",
+          "size_bytes": 66996414752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 70448212256,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_K_M.gguf",
+          "size_bytes": 70448212256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 64739780896,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q4_K_S.gguf",
+          "size_bytes": 64739780896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 57637443872,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q3_K_L.gguf",
+          "size_bytes": 57637443872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 55279065376,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q3_K_M.gguf",
+          "size_bytes": 55279065376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 50705193248,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q3_K_S.gguf",
+          "size_bytes": 50705193248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 35515705632,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ1_M.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ1_M.gguf",
+          "size_bytes": 35515705632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 33885518112,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ1_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ1_S.gguf",
+          "size_bytes": 33885518112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 40867248416,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ2_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ2_S.gguf",
+          "size_bytes": 40867248416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 40478619936,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ2_XS.gguf",
+          "size_bytes": 40478619936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 38232684832,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ2_XXS.gguf",
+          "size_bytes": 38232684832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 51415898400,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ3_M.gguf",
+          "size_bytes": 51415898400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 50730817824,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ3_S.gguf",
+          "size_bytes": 50730817824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 58117269792,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ4_XS.gguf",
+          "size_bytes": 58117269792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 43603626272,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q2_K.gguf",
+          "size_bytes": 43603626272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 43746068768,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-Q2_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-Q2_K_S.gguf",
+          "size_bytes": 43746068768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 48172112160,
+      "files": [
+        {
+          "filename": "GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ3_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF/resolve/main/GLM-4.5-Iceblink-v3-106B-A12B.i1-IQ3_XS.gguf",
+          "size_bytes": 48172112160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/mradermacher/GLM-4.5-Iceblink-v3-106B-A12B-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 21686,
+  "likes": 0,
+  "last_modified": "2026-03-12T18:00:10.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 21,686 downloads, 0 likes"
+}

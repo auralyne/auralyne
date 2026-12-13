@@ -1,0 +1,167 @@
+{
+  "id": "culturerevolt__gemma-4-12b-heretic-abliterated-gguf",
+  "name": "gemma-4-12b-heretic-abliterated",
+  "publisher": "culturerevolt",
+  "description": "Heretic-abliterated GGUF of Gemma-4-12B — uncensored Google mid-size.",
+  "repo_id": "culturerevolt/gemma-4-12b-heretic-abliterated-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gemma-4",
+    "abliterated",
+    "uncensored",
+    "heretic",
+    "imatrix",
+    "multi-quant",
+    "text-generation",
+    "base_model:culturerevolt/gemma-4-12b-heretic-abliterated",
+    "base_model:quantized:culturerevolt/gemma-4-12b-heretic-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": 131000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 12669645440,
+      "files": [
+        {
+          "filename": "gemma-4-12b-heretic-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/resolve/main/gemma-4-12b-heretic-abliterated-Q8_0.gguf",
+          "size_bytes": 12669645440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 9786021216,
+      "files": [
+        {
+          "filename": "gemma-4-12b-heretic-Q6_K.gguf",
+          "url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/resolve/main/gemma-4-12b-heretic-Q6_K.gguf",
+          "size_bytes": 9786021216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 8547267936,
+      "files": [
+        {
+          "filename": "gemma-4-12b-heretic-Q5_K_M.gguf",
+          "url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/resolve/main/gemma-4-12b-heretic-Q5_K_M.gguf",
+          "size_bytes": 8547267936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 7381382496,
+      "files": [
+        {
+          "filename": "gemma-4-12b-heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/resolve/main/gemma-4-12b-heretic-Q4_K_M.gguf",
+          "size_bytes": 7381382496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 6635255136,
+      "files": [
+        {
+          "filename": "gemma-4-12b-heretic-IQ4_XS.gguf",
+          "url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/resolve/main/gemma-4-12b-heretic-IQ4_XS.gguf",
+          "size_bytes": 6635255136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 5272393056,
+      "files": [
+        {
+          "filename": "gemma-4-12b-heretic-IQ3_XS.gguf",
+          "url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/resolve/main/gemma-4-12b-heretic-IQ3_XS.gguf",
+          "size_bytes": 5272393056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": false,
+  "downloads": 133893,
+  "likes": 104,
+  "last_modified": "2026-06-05T11:32:36.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 133,893 downloads, 104 likes"
+}

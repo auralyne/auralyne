@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèles & runtime — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="models-runtime.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · API HTTP · Modèles</div>
+    <h1>Modèles &amp; Runtime</h1>
+    <p class="lead">Auralyne tourne sur <strong>llama.cpp</strong> (serveur local, GGUF). L'API expose la découverte des modèles sur disque, leur chargement/déchargement à chaud, et l'état du runtime matériel.</p>
+
+    <h2>Endpoints</h2>
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/models</span><span class="scope">models:read</span></div>
+      <div class="body"><p>Modèles GGUF découverts dans les dossiers de modèles. Format : <code>{"object":"list","data":[Model…],"loaded_model":"…"}</code>.</p>
+<pre><code>{"id":"qwen3-8b.Q4_K_M.gguf","name":"Qwen3 8B","path":"…/models/…",
+ "size_bytes":5024167424,"quantization":"Q4_K_M","context_length":32768,…}</code></pre></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/models/{id}</span><span class="scope">models:read</span></div>
+      <div class="body"><p>Détail complet d'un modèle (métadonnées GGUF, architecture, tenseurs…).</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/models/{id}/load</span><span class="scope">models:manage</span></div>
+      <div class="body">
+        <p>Charge le modèle en mémoire VRAM/RAM. Body : <code>{"eager": true|false}</code> (optionnel — pré-charge les tenseurs).</p>
+        <p>Le modèle devient disponible pour <code>model:"default"</code> dans les complétions.</p>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/models/{id}/unload</span><span class="scope">models:manage</span></div>
+      <div class="body"><p>Décharge le modèle de la mémoire. Si c'était le modèle actif, <code>loaded_model</code> devient <code>null</code>.</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/runtime/status</span><span class="scope">runtime:read</span></div>
+      <div class="body"><p>État du serveur llama.cpp : slots, file d'attente, modèle actif, métriques d'inférence.</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/runtime/hardware</span><span class="scope">runtime:read</span></div>
+      <div class="body"><p>Matériel détecté : GPU (CUDA/Metal/Vulkan), VRAM totale/libre, CPU, RAM, threading recommandé.</p></div></div>
+
+    <h2>Format OpenAI — /v1/models</h2>
+<pre><code>GET /v1/models        <span class="c"># → {"object":"list","data":[{"id","object":"model","created","owned_by"}]}</span>
+GET /v1/models/{id}   <span class="c"># → détail au format OpenAI</span></code></pre>
+
+    <h2>Cycle de vie type</h2>
+<pre><code><span class="c"># 1. Voir ce qui est dispo</span>
+GET /api/v1/models
+→ data: [qwen3-8b.Q4_K_M.gguf, llama-3.1-8b.Q5_K_M.gguf, …]
+
+<span class="c"># 2. Charger celui qu'on veut</span>
+POST /api/v1/models/qwen3-8b.Q4_K_M.gguf/load
+→ {"status":"loading","id":"…"}  puis le modèle devient "default"
+
+<span class="c"># 3. Utiliser</span>
+POST /v1/chat/completions  {"model":"default","messages":[…]}
+
+<span class="c"># 4. Changer de modèle à chaud</span>
+POST /api/v1/models/llama-3.1-8b.Q5_K_M.gguf/load   <span class="c"># swap sans redémarrer</span>
+
+<span class="c"># 5. Libérer la mémoire</span>
+POST /api/v1/models/qwen3-8b.Q4_K_M.gguf/unload</code></pre>
+
+    <h2>Hardware — ce que vous obtenez</h2>
+    <table>
+      <tr><th>Champ</th><th>Contenu</th></tr>
+      <tr><td><code>gpu</code></td><td>Nom, backend (CUDA/Metal/Vulkan/CPU), VRAM totale/libre</td></tr>
+      <tr><td><code>cpu</code></td><td>Modèle, cœurs logiques</td></tr>
+      <tr><td><code>ram</code></td><td>Total/libre</td></tr>
+      <tr><td><code>recommendation</code></td><td>Guidance de quantization/contexte selon le matériel</td></tr>
+    </table>
+    <div class="tip">Utilisez <code>runtime/hardware</code> pour décider dynamiquement quel modèle charger — un script peut choisir le plus gros GGUF qui tient en VRAM.</div>
+
+    <h2>Erreurs courantes</h2>
+    <ul>
+      <li><code>model_loaded:false</code> + completion → le serveur refuse proprement ; chargez d'abord un modèle.</li>
+      <li><code>exceed_context_size_error</code> → la requête + historique dépasse <code>n_ctx</code> du modèle ; réduisez l'historique ou augmentez le contexte du modèle.</li>
+      <li><code>404</code> sur <code>/models/{id}</code> → l'id doit correspondre exactement au nom de fichier GGUF.</li>
+    </ul>
+
+    <footer class="page-foot">← <a href="chats-api.html">Chats API</a> · <a href="tools-api.html">Tools →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

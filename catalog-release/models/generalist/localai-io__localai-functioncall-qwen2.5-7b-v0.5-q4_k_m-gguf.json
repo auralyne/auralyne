@@ -1,0 +1,67 @@
+{
+  "id": "localai-io__localai-functioncall-qwen2.5-7b-v0.5-q4_k_m-gguf",
+  "name": "LocalAI-functioncall-qwen2.5-7b-v0.5-Q4_K_M",
+  "publisher": "LocalAI-io",
+  "description": "LocalAI function-call Qwen2.5-7B v0.5 Q4_K_M — agentic function calling.",
+  "repo_id": "LocalAI-io/LocalAI-functioncall-qwen2.5-7b-v0.5-Q4_K_M-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "text-generation-inference",
+    "unsloth",
+    "qwen2",
+    "trl",
+    "sft",
+    "llama-cpp",
+    "gguf-my-repo",
+    "en",
+    "base_model:LocalAI-io/LocalAI-functioncall-qwen2.5-7b-v0.5",
+    "base_model:quantized:LocalAI-io/LocalAI-functioncall-qwen2.5-7b-v0.5"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "localai-functioncall-qwen2.5-7b-v0.5-q4_k_m.gguf",
+          "url": "https://huggingface.co/LocalAI-io/LocalAI-functioncall-qwen2.5-7b-v0.5-Q4_K_M-GGUF/resolve/main/localai-functioncall-qwen2.5-7b-v0.5-q4_k_m.gguf",
+          "size_bytes": 4683074048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4683074048
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/LocalAI-io/LocalAI-functioncall-qwen2.5-7b-v0.5-Q4_K_M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 29034,
+  "likes": 0,
+  "last_modified": "2025-02-10T10:05:34.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 29,034 downloads, 0 likes"
+}

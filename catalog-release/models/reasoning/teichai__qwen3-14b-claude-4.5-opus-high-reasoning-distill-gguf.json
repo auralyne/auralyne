@@ -1,0 +1,169 @@
+{
+  "id": "teichai__qwen3-14b-claude-4.5-opus-high-reasoning-distill-gguf",
+  "name": "Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill",
+  "publisher": "TeichAI",
+  "description": "Claude-4.5-Opus high-reasoning distilled Qwen3-14B — reasoning distill.",
+  "repo_id": "TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF",
+  "categories": [
+    "generalist",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen3",
+    "text-generation",
+    "text-generation-inference",
+    "unsloth",
+    "dataset:TeichAI/claude-4.5-opus-high-reasoning-250x",
+    "base_model:TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill",
+    "base_model:quantized:TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Claude-4.5-Opus-Distill.bf16.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/Qwen3-14B-Claude-4.5-Opus-Distill.bf16.gguf",
+          "size_bytes": 29543424640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29543424640
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "qwen3-14b.F16.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/qwen3-14b.F16.gguf",
+          "size_bytes": 29543424000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29543424000
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Claude-4.5-Opus-Distill.q8_0.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/Qwen3-14B-Claude-4.5-Opus-Distill.q8_0.gguf",
+          "size_bytes": 15698535040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15698535040
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Claude-4.5-Opus-Distill.q4_k_m.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/Qwen3-14B-Claude-4.5-Opus-Distill.q4_k_m.gguf",
+          "size_bytes": 9001754240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9001754240
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Claude-4.5-Opus-Distill.q3_k_m.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/Qwen3-14B-Claude-4.5-Opus-Distill.q3_k_m.gguf",
+          "size_bytes": 7321313920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7321313920
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Claude-4.5-Opus-Distill.q3_k_s.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/Qwen3-14B-Claude-4.5-Opus-Distill.q3_k_s.gguf",
+          "size_bytes": 6657106560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6657106560
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Qwen3-14B-Claude-4.5-Opus-Distill.iq4_nl.gguf",
+          "url": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF/resolve/main/Qwen3-14B-Claude-4.5-Opus-Distill.iq4_nl.gguf",
+          "size_bytes": 8597069440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8597069440
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 16,
+  "is_new": false,
+  "downloads": 25811,
+  "likes": 335,
+  "last_modified": "2026-02-22T21:07:13.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 25,811 downloads, 335 likes"
+}

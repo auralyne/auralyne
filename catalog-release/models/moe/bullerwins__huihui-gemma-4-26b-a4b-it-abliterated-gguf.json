@@ -1,0 +1,446 @@
+{
+  "id": "bullerwins__huihui-gemma-4-26b-a4b-it-abliterated-gguf",
+  "name": "Huihui-gemma-4-26B-A4B-it-abliterated",
+  "publisher": "bullerwins",
+  "description": "Abliterated GGUF of Huihui-gemma-4-26B-A4B-it — uncensored MoE Gemma.",
+  "repo_id": "bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "any-to-any",
+    "base_model:google/gemma-4-26B-A4B",
+    "base_model:quantized:google/gemma-4-26B-A4B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 50505130656,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-bf16.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-bf16.gguf",
+          "size_bytes": 50505130656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 26859854496,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q8_0.gguf",
+          "size_bytes": 26859854496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 22638394528,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q6_K.gguf",
+          "size_bytes": 22638394528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "MXFP4",
+      "total_bytes": 14727174816,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-MXFP4_MOE.gguf",
+          "size_bytes": 14727174816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 17499785888,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q5_0.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q5_0.gguf",
+          "size_bytes": 17499785888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_1",
+      "total_bytes": 19030000288,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q5_1.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q5_1.gguf",
+          "size_bytes": 19030000288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19132885664,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q5_K_M.gguf",
+          "size_bytes": 19132885664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 17986728608,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q5_K_S.gguf",
+          "size_bytes": 17986728608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 14439357088,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q4_0.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q4_0.gguf",
+          "size_bytes": 14439357088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 15969571488,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q4_1.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q4_1.gguf",
+          "size_bytes": 15969571488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16796011168,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_M.gguf",
+          "size_bytes": 16796011168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 15464820384,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q4_K_S.gguf",
+          "size_bytes": 15464820384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 13824483488,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q3_K_L.gguf",
+          "size_bytes": 13824483488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13286728864,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q3_K_M.gguf",
+          "size_bytes": 13286728864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12222404768,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q3_K_S.gguf",
+          "size_bytes": 12222404768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 12392558752,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-IQ3_M.gguf",
+          "size_bytes": 12392558752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12222404768,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-IQ3_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-IQ3_S.gguf",
+          "size_bytes": 12222404768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 14585439904,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-IQ4_NL.gguf",
+          "size_bytes": 14585439904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 14063804064,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-IQ4_XS.gguf",
+          "size_bytes": 14063804064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10582732448,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-Q2_K.gguf",
+          "size_bytes": 10582732448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "TQ2_0",
+      "total_bytes": 9353407648,
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-abliterated-TQ2_0.gguf",
+          "url": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-abliterated-TQ2_0.gguf",
+          "size_bytes": 9353407648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bullerwins/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 28142,
+  "likes": 9,
+  "last_modified": "2026-04-11T11:08:59.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 28,142 downloads, 9 likes"
+}

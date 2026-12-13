@@ -1,0 +1,251 @@
+{
+  "id": "mradermacher__qwen3-0.6b-heretic-gguf",
+  "name": "Qwen3-0.6B-Heretic",
+  "publisher": "mradermacher",
+  "description": "Heretic Qwen3-0.6B.",
+  "repo_id": "mradermacher/Qwen3-0.6B-Heretic-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "heretic",
+    "en",
+    "base_model:bruhmoment4242/Qwen3-0.6B-Heretic",
+    "base_model:quantized:bruhmoment4242/Qwen3-0.6B-Heretic",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.f16.gguf",
+          "size_bytes": 1198182880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1198182880
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q8_0.gguf",
+          "size_bytes": 639447520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 639447520
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q6_K.gguf",
+          "size_bytes": 495107552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 495107552
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q5_K_M.gguf",
+          "size_bytes": 444415456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 444415456
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q5_K_S.gguf",
+          "size_bytes": 436616672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 436616672
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q4_K_M.gguf",
+          "size_bytes": 396705248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 396705248
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q4_K_S.gguf",
+          "size_bytes": 383270368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 383270368
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q3_K_L.gguf",
+          "size_bytes": 368492000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 368492000
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q3_K_M.gguf",
+          "size_bytes": 347127264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 347127264
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q3_K_S.gguf",
+          "size_bytes": 323075552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 323075552
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.IQ4_XS.gguf",
+          "size_bytes": 369278432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 369278432
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Heretic.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF/resolve/main/Qwen3-0.6B-Heretic.Q2_K.gguf",
+          "size_bytes": 296238560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 296238560
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Qwen3-0.6B-Heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 45083,
+  "likes": 2,
+  "last_modified": "2025-11-18T15:50:36.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 45,083 downloads, 2 likes"
+}

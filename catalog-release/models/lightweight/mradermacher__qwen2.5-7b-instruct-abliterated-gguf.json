@@ -1,0 +1,336 @@
+{
+  "id": "mradermacher__qwen2.5-7b-instruct-abliterated-gguf",
+  "name": "Qwen2.5-7B-Instruct-abliterated",
+  "publisher": "mradermacher",
+  "description": "Abliterated Qwen2.5-7B.",
+  "repo_id": "mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "chat",
+    "abliterated",
+    "uncensored",
+    "zho",
+    "eng",
+    "fra",
+    "spa",
+    "por",
+    "deu",
+    "ita"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 15237854208,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.f16.gguf",
+          "size_bytes": 15237854208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 8098526208,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q8_0.gguf",
+          "size_bytes": 8098526208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 6254199808,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q6_K.gguf",
+          "size_bytes": 6254199808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5444832256,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q5_K_M.gguf",
+          "size_bytes": 5444832256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5315177472,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q5_K_S.gguf",
+          "size_bytes": 5315177472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4683074560,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q4_K_M.gguf",
+          "size_bytes": 4683074560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4457769984,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q4_K_S.gguf",
+          "size_bytes": 4457769984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4088460288,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q3_K_L.gguf",
+          "size_bytes": 4088460288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 3808392192,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q3_K_M.gguf",
+          "size_bytes": 3808392192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3492369408,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q3_K_S.gguf",
+          "size_bytes": 3492369408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 3574012928,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.IQ3_M.gguf",
+          "size_bytes": 3574012928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 3499193344,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.IQ3_S.gguf",
+          "size_bytes": 3499193344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 4250299392,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.IQ4_XS.gguf",
+          "size_bytes": 4250299392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3015941120,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.Q2_K.gguf",
+          "size_bytes": 3015941120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 3346256896,
+      "files": [
+        {
+          "filename": "Qwen2.5-7B-Instruct-abliterated.IQ3_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-7B-Instruct-abliterated.IQ3_XS.gguf",
+          "size_bytes": 3346256896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 59828,
+  "likes": 10,
+  "last_modified": "2025-04-30T05:22:39.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 59,828 downloads, 10 likes"
+}

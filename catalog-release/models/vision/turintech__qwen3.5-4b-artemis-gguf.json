@@ -1,0 +1,104 @@
+{
+  "id": "turintech__qwen3.5-4b-artemis-gguf",
+  "name": "Qwen3.5-4B-Artemis",
+  "publisher": "turintech",
+  "description": "Artemis Qwen3.5-4B.",
+  "repo_id": "turintech/Qwen3.5-4B-Artemis-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "qwen3.5",
+    "llama.cpp",
+    "function-calling",
+    "vision",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.5-4B",
+    "base_model:quantized:Qwen/Qwen3.5-4B",
+    "model-index",
+    "endpoints_compatible",
+    "imatrix"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-Artemis-Q5_K_M.gguf",
+          "url": "https://huggingface.co/turintech/Qwen3.5-4B-Artemis-GGUF/resolve/main/Qwen3.5-4B-Artemis-Q5_K_M.gguf",
+          "size_bytes": 3010956512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3010956512
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-Artemis-Q5_K_S.gguf",
+          "url": "https://huggingface.co/turintech/Qwen3.5-4B-Artemis-GGUF/resolve/main/Qwen3.5-4B-Artemis-Q5_K_S.gguf",
+          "size_bytes": 2902822112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2902822112
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-Artemis-Q4_K_M.gguf",
+          "url": "https://huggingface.co/turintech/Qwen3.5-4B-Artemis-GGUF/resolve/main/Qwen3.5-4B-Artemis-Q4_K_M.gguf",
+          "size_bytes": 2714078432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2714078432
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/turintech/Qwen3.5-4B-Artemis-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 995512,
+  "likes": 8,
+  "last_modified": "2026-11-16T12:09:09.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 995,512 downloads, 8 likes"
+}

@@ -1,0 +1,466 @@
+{
+  "id": "mradermacher__qwen3.5-text-9b-nsfw-rp-roleplay-i1-gguf",
+  "name": "Qwen3.5-text-9B-NSFW-RP-RolePlay-i1",
+  "publisher": "mradermacher",
+  "description": "NSFW RP i1 Qwen3.5-text-9B.",
+  "repo_id": "mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "en",
+    "base_model:DGDGDG12/Qwen3.5-text-9B-NSFW-RP-RolePlay",
+    "base_model:quantized:DGDGDG12/Qwen3.5-text-9B-NSFW-RP-RolePlay",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational",
+    "not-for-all-audiences"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 7359258912,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q6_K.gguf",
+          "size_bytes": 7359258912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 6467969312,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q5_K_M.gguf",
+          "size_bytes": 6467969312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 6305308960,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q5_K_S.gguf",
+          "size_bytes": 6305308960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 5325938976,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_0.gguf",
+          "size_bytes": 5325938976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 5809332512,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_1.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_1.gguf",
+          "size_bytes": 5809332512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 5629108512,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_K_M.gguf",
+          "size_bytes": 5629108512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 5351629088,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q4_K_S.gguf",
+          "size_bytes": 5351629088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4925514016,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q3_K_L.gguf",
+          "size_bytes": 4925514016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4623524128,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q3_K_M.gguf",
+          "size_bytes": 4623524128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 4259406112,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q3_K_S.gguf",
+          "size_bytes": 4259406112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 2877268256,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ1_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ1_M.gguf",
+          "size_bytes": 2877268256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 2742640928,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ1_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ1_S.gguf",
+          "size_bytes": 2742640928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 3427967264,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ2_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ2_S.gguf",
+          "size_bytes": 3427967264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 3285344544,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ2_XS.gguf",
+          "size_bytes": 3285344544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 3101647136,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ2_XXS.gguf",
+          "size_bytes": 3101647136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 4415381792,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ3_M.gguf",
+          "size_bytes": 4415381792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 4370817312,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ3_S.gguf",
+          "size_bytes": 4370817312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 5418213664,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ4_NL.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ4_NL.gguf",
+          "size_bytes": 5418213664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 5196439840,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ4_XS.gguf",
+          "size_bytes": 5196439840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3827261728,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q2_K.gguf",
+          "size_bytes": 3827261728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 3697238304,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q2_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-Q2_K_S.gguf",
+          "size_bytes": 3697238304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 4243415328,
+      "files": [
+        {
+          "filename": "Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ3_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF/resolve/main/Qwen3.5-text-9B-NSFW-RP-RolePlay.i1-IQ3_XS.gguf",
+          "size_bytes": 4243415328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/mradermacher/Qwen3.5-text-9B-NSFW-RP-RolePlay-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 22167,
+  "likes": 24,
+  "last_modified": "2026-08-24T11:43:24.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 22,167 downloads, 24 likes"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "diffuspace__clover-35b-a3b-preview-gguf",
+  "name": "Clover-35B-A3B-Preview",
+  "publisher": "Diffuspace",
+  "description": "Clover-35B-A3B Preview — Diffuspace MoE, preview quality.",
+  "repo_id": "Diffuspace/Clover-35B-A3B-Preview-GGUF",
+  "categories": [
+    "coding",
+    "image-generation",
+    "long-context"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "clover",
+    "diffusion",
+    "mixture-of-experts",
+    "self-speculative-decoding",
+    "text-generation",
+    "base_model:Diffuspace/Clover-35B-A3B-Preview",
+    "base_model:quantized:Diffuspace/Clover-35B-A3B-Preview",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Clover-35B-A3B-Preview-Q8_0.gguf",
+          "url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview-GGUF/resolve/main/Clover-35B-A3B-Preview-Q8_0.gguf",
+          "size_bytes": 37863343264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37863343264
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Clover-35B-A3B-Preview-Q4_0.gguf",
+          "url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview-GGUF/resolve/main/Clover-35B-A3B-Preview-Q4_0.gguf",
+          "size_bytes": 19586909600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19586909600
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Clover-35B-A3B-Preview-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview-GGUF/resolve/main/Clover-35B-A3B-Preview-Q4_K_M.gguf",
+          "size_bytes": 22998009248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 22998009248
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 87204,
+  "likes": 51,
+  "last_modified": "2026-10-29T09:31:51.000Z",
+  "hardware_min_ram_gb": 21,
+  "hardware_rec_vram_gb": 23,
+  "notes": "HF: 87,204 downloads, 51 likes"
+}

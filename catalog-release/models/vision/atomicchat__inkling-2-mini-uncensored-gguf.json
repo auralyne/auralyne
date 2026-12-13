@@ -1,0 +1,110 @@
+{
+  "id": "atomicchat__inkling-2-mini-uncensored-gguf",
+  "name": "Inkling-2-Mini-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored quant of Inkling-2-Mini. Small model, uncensored edition.",
+  "repo_id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "inkling2",
+    "uncensored",
+    "lora",
+    "image-text-to-text",
+    "base_model:thinkingmachines/Inkling-2-Mini",
+    "base_model:adapter:thinkingmachines/Inkling-2-Mini",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K",
+      "total_bytes": 16525559776,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+          "size_bytes": 16525559776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 13340510176,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf",
+          "size_bytes": 13340510176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 8665091680,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf",
+          "size_bytes": 8665091680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 39,
+  "is_new": true,
+  "downloads": 762491,
+  "likes": 797,
+  "last_modified": "2026-11-24T11:48:10.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 762,491 downloads, 797 likes"
+}

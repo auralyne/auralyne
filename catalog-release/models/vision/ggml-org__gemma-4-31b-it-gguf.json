@@ -1,0 +1,99 @@
+{
+  "id": "ggml-org__gemma-4-31b-it-gguf",
+  "name": "gemma-4-31B-it",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Gemma-4-31B-it — strong dense Google model.",
+  "repo_id": "ggml-org/gemma-4-31B-it-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "image-text-to-text",
+    "base_model:google/gemma-4-31B-it",
+    "base_model:quantized:google/gemma-4-31B-it",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 31,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "gemma-4-31B-it-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-BF16.gguf",
+          "size_bytes": 61413189856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 61413189856
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-31B-it-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q8_0.gguf",
+          "size_bytes": 32635676896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 32635676896
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "gemma-4-31B-it-Q4_0.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_0.gguf",
+          "size_bytes": 17992313088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17992313088
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/gemma-4-31B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 67911,
+  "likes": 49,
+  "last_modified": "2026-11-12T09:56:48.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 67,911 downloads, 49 likes"
+}

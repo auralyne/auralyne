@@ -1,0 +1,72 @@
+{
+  "id": "os-software__ternary-bonsai-2-27b-uncensored-heretic-v2-gguf",
+  "name": "Ternary-Bonsai-2-27B-Uncensored-Heretic-v2",
+  "publisher": "OS-Software",
+  "description": "Uncensored-heretic v2 Ternary-Bonsai-2-27B.",
+  "repo_id": "OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-v2-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "ternary",
+    "bonsai",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "text-generation",
+    "base_model:prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "base_model:quantized:prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "PQ2_0",
+      "total_bytes": 7206168928,
+      "files": [
+        {
+          "filename": "Ternary-Bonsai-2-27B-Uncensored-Heretic-v2-PQ2_0.gguf",
+          "url": "https://huggingface.co/OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-v2-GGUF/resolve/main/Ternary-Bonsai-2-27B-Uncensored-Heretic-v2-PQ2_0.gguf",
+          "size_bytes": 7206168928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "PQ2_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/OS-Software/Ternary-Bonsai-2-27B-Uncensored-Heretic-v2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 51211,
+  "likes": 65,
+  "last_modified": "2026-10-03T08:28:17.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 51,211 downloads, 65 likes"
+}

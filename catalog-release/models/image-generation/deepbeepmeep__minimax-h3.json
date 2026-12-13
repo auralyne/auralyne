@@ -1,0 +1,76 @@
+{
+  "id": "deepbeepmeep__minimax-h3",
+  "name": "MiniMax-H3",
+  "publisher": "DeepBeepMeep",
+  "description": "MiniMax-H3 GGUF — MiniMax multimodal model.",
+  "repo_id": "DeepBeepMeep/MiniMax-H3",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "diffusion-single-file",
+    "onnx",
+    "gguf"
+  ],
+  "architecture": "Tools",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Instruct/qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+          "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/main/Qwen3-VL-32B-Instruct/qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+          "size_bytes": 14576977888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14576977888
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Instruct/qwen3vl-32B-MiniMax-H3-Q2_K.gguf",
+          "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/main/Qwen3-VL-32B-Instruct/qwen3vl-32B-MiniMax-H3-Q2_K.gguf",
+          "size_bytes": 8487968160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8487968160
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/DeepBeepMeep/MiniMax-H3",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 54,
+  "is_new": true,
+  "downloads": 1786982,
+  "likes": 96,
+  "last_modified": "2026-11-22T01:12:54.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 1,786,982 downloads, 96 likes"
+}

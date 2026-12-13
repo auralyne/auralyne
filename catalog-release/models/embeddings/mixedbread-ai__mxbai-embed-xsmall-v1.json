@@ -1,0 +1,119 @@
+{
+  "id": "mixedbread-ai__mxbai-embed-xsmall-v1",
+  "name": "mxbai-embed-xsmall-v1",
+  "publisher": "mixedbread-ai",
+  "description": "mixedbread mxbai-embed-xsmall-v1 — tiny embeddings.",
+  "repo_id": "mixedbread-ai/mxbai-embed-xsmall-v1",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "sentence-transformers",
+    "onnx",
+    "safetensors",
+    "openvino",
+    "gguf",
+    "bert",
+    "mteb",
+    "feature-extraction",
+    "en",
+    "arxiv:2309.12871",
+    "arxiv:2402.14776",
+    "base_model:mixedbread-ai/mxbai-embed-xsmall-v1"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.07,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "gguf/mxbai-embed-xsmall-v1-bf16.gguf",
+          "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1/resolve/main/gguf/mxbai-embed-xsmall-v1-bf16.gguf",
+          "size_bytes": 51725344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 51725344
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "gguf/mxbai-embed-xsmall-v1-f16.gguf",
+          "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1/resolve/main/gguf/mxbai-embed-xsmall-v1-f16.gguf",
+          "size_bytes": 51725344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 51725344
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "gguf/mxbai-embed-xsmall-v1-f32.gguf",
+          "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1/resolve/main/gguf/mxbai-embed-xsmall-v1-f32.gguf",
+          "size_bytes": 96399904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 96399904
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gguf/mxbai-embed-xsmall-v1-q8_0.gguf",
+          "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1/resolve/main/gguf/mxbai-embed-xsmall-v1-q8_0.gguf",
+          "size_bytes": 30784160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 30784160
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 36083,
+  "likes": 39,
+  "last_modified": "2025-03-13T04:17:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 36,083 downloads, 39 likes"
+}

@@ -1,0 +1,297 @@
+{
+  "id": "christianazinn__mxbai-embed-large-v1-gguf",
+  "name": "mxbai-embed-large-v1",
+  "publisher": "ChristianAzinn",
+  "description": "GGUF of mxbai-embed-large-v1 — 1024-dim English embeddings for RAG. Embeddings only.",
+  "repo_id": "ChristianAzinn/mxbai-embed-large-v1-gguf",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "sentence-transformers",
+    "gguf",
+    "mteb",
+    "transformers",
+    "transformers.js",
+    "feature-extraction",
+    "en",
+    "arxiv:2309.12871",
+    "base_model:mixedbread-ai/mxbai-embed-large-v1",
+    "base_model:quantized:mixedbread-ai/mxbai-embed-large-v1",
+    "deploy:azure"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.335,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 358235712,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q8_0.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q8_0.gguf",
+          "size_bytes": 358235712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 277528096,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q6_K.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q6_K.gguf",
+          "size_bytes": 277528096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 237420064,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q5_0.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q5_0.gguf",
+          "size_bytes": 237420064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 245775904,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q5_K_M.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q5_K_M.gguf",
+          "size_bytes": 245775904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 237420064,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q5_K_S.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q5_K_S.gguf",
+          "size_bytes": 237420064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 199671328,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q4_0.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q4_0.gguf",
+          "size_bytes": 199671328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 215891488,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q4_K_M.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q4_K_M.gguf",
+          "size_bytes": 215891488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 203341344,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q4_K_S.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q4_K_S.gguf",
+          "size_bytes": 203341344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 198491680,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q3_K_L.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q3_K_L.gguf",
+          "size_bytes": 198491680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 181452320,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q3_K_M.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q3_K_M.gguf",
+          "size_bytes": 181452320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 159563296,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q3_K_S.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q3_K_S.gguf",
+          "size_bytes": 159563296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 144227872,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1.Q2_K.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1.Q2_K.gguf",
+          "size_bytes": 144227872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F32",
+      "total_bytes": 1337141120,
+      "files": [
+        {
+          "filename": "mxbai-embed-large-v1_fp32.gguf",
+          "url": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf/resolve/main/mxbai-embed-large-v1_fp32.gguf",
+          "size_bytes": 1337141120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ChristianAzinn/mxbai-embed-large-v1-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 197414,
+  "likes": 8,
+  "last_modified": "2024-04-07T21:56:31.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 197,414 downloads, 8 likes"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "dogcontext__glm-5.3-flash-uncensored-q2-ds4",
+  "name": "GLM-5.3-Flash-Uncensored-Q2-ds4",
+  "publisher": "DogContext",
+  "description": "Uncensored Q2 ds4 quant of GLM-5.3-Flash — extreme low-bit, quality degraded.",
+  "repo_id": "DogContext/GLM-5.3-Flash-Uncensored-Q2-ds4",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "ds4",
+    "gguf",
+    "glm",
+    "glm-5.3-flash",
+    "glm5next",
+    "moe",
+    "uncensored",
+    "abliterated",
+    "dwarfstar",
+    "imatrix",
+    "iq2_xxs",
+    "q2_k"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": 320,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 96505818432,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-Uncensored-IQ2-imatrix-MTP-ds4.gguf",
+          "url": "https://huggingface.co/DogContext/GLM-5.3-Flash-Uncensored-Q2-ds4/resolve/main/GLM-5.3-Flash-Uncensored-IQ2-imatrix-MTP-ds4.gguf",
+          "size_bytes": 96505818432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ2_XS",
+  "license": "mit",
+  "website": "https://huggingface.co/DogContext/GLM-5.3-Flash-Uncensored-Q2-ds4",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 37787,
+  "likes": 25,
+  "last_modified": "2026-09-21T16:43:52.000Z",
+  "hardware_min_ram_gb": 98,
+  "hardware_rec_vram_gb": 100,
+  "notes": "HF: 37,787 downloads, 25 likes"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "gnlolot__minicpm5-1b-claude-opus-fable5-v2-thinking-gguf",
+  "name": "MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking",
+  "publisher": "GnLOLot",
+  "description": "MiniCPM5-1B thinking fine-tune distilling Claude Opus/Fable-5 style — tiny, style-focused.",
+  "repo_id": "GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "minicpm5",
+    "thinking",
+    "fable5",
+    "tool-calling",
+    "function-calling",
+    "coding",
+    "instruction-following",
+    "conversational",
+    "text-generation"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-F16.gguf",
+          "url": "https://huggingface.co/GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-GGUF/resolve/main/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-F16.gguf",
+          "size_bytes": 2166551904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2166551904
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-Q8_0.gguf",
+          "url": "https://huggingface.co/GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-GGUF/resolve/main/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-Q8_0.gguf",
+          "size_bytes": 1153529184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1153529184
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": false,
+  "downloads": 83172,
+  "likes": 227,
+  "last_modified": "2026-07-13T14:58:54.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 83,172 downloads, 227 likes"
+}

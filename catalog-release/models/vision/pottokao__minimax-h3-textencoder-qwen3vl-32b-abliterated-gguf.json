@@ -1,0 +1,69 @@
+{
+  "id": "pottokao__minimax-h3-textencoder-qwen3vl-32b-abliterated-gguf",
+  "name": "MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated",
+  "publisher": "pottokao",
+  "description": "Abliterated Qwen3VL-32B text-encoder for MiniMax-H3 — component.",
+  "repo_id": "pottokao/MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "q3_k_s",
+    "abliterated",
+    "uncensored",
+    "minimax-h3",
+    "text-encoder",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3-VL-32B-Instruct",
+    "base_model:quantized:Qwen/Qwen3-VL-32B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-Q3_K_S_vis.gguf",
+          "url": "https://huggingface.co/pottokao/MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-GGUF/resolve/main/MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-Q3_K_S_vis.gguf",
+          "size_bytes": 12646554528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 12646554528
+    }
+  ],
+  "recommended_quant": "Q3_K_S",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/pottokao/MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 39562,
+  "likes": 17,
+  "last_modified": "2026-10-21T00:47:11.000Z",
+  "hardware_min_ram_gb": 13,
+  "hardware_rec_vram_gb": 15,
+  "notes": "HF: 39,562 downloads, 17 likes"
+}

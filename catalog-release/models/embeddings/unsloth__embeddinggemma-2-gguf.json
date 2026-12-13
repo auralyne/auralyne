@@ -1,0 +1,156 @@
+{
+  "id": "unsloth__embeddinggemma-2-gguf",
+  "name": "embeddinggemma-2",
+  "publisher": "unsloth",
+  "description": "unsloth embeddinggemma-2 — Google embeddings.",
+  "repo_id": "unsloth/embeddinggemma-2-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "embedding",
+    "feature-extraction",
+    "multimodal-embedding",
+    "multimodal",
+    "vision",
+    "audio",
+    "video",
+    "image-feature-extraction",
+    "audio-feature-extraction",
+    "video-feature-extraction",
+    "sentence-similarity"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-BF16.gguf",
+          "size_bytes": 557950240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 557950240
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-F16.gguf",
+          "url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-F16.gguf",
+          "size_bytes": 557950240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 557950240
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-Q8_0.gguf",
+          "size_bytes": 309855520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 309855520
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-UD-Q6_K_XL.gguf",
+          "size_bytes": 248812032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 248812032
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-UD-Q5_K_XL.gguf",
+          "size_bytes": 210055680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 210055680
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-UD-Q4_K_XL.gguf",
+          "size_bytes": 175673856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 175673856
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 19,
+  "is_new": true,
+  "downloads": 79024,
+  "likes": 389,
+  "last_modified": "2026-10-07T07:09:29.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 79,024 downloads, 389 likes"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "cypherfox__glm-5.3-flash-dealignai-orcarouter-merge",
+  "name": "GLM-5.3-Flash-dealignai-orcarouter-merge",
+  "publisher": "Cypherfox",
+  "description": "DealignAI/OrcaRouter merge of GLM-5.3-Flash — uncensored-ish merge, results vary.",
+  "repo_id": "Cypherfox/GLM-5.3-Flash-dealignai-orcarouter-merge",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "glm",
+    "moe",
+    "abliterated",
+    "uncensored",
+    "merge",
+    "not-for-all-audiences",
+    "text-generation",
+    "base_model:dealignai/GLM-5.3-Flash-UNCENSORED-FP8",
+    "base_model:merge:dealignai/GLM-5.3-Flash-UNCENSORED-FP8",
+    "base_model:orcarouter/GLM-5.3-Flash-Uncensored-FP8",
+    "base_model:merge:orcarouter/GLM-5.3-Flash-Uncensored-FP8"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "glm5.3-Flash-combined-q8_0.gguf",
+          "url": "https://huggingface.co/Cypherfox/GLM-5.3-Flash-dealignai-orcarouter-merge/resolve/main/glm5.3-Flash-combined-q8_0.gguf",
+          "size_bytes": 340981966240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 340981966240
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "glm5.3-Flash-combined-iq4_xs.gguf",
+          "url": "https://huggingface.co/Cypherfox/GLM-5.3-Flash-dealignai-orcarouter-merge/resolve/main/glm5.3-Flash-combined-iq4_xs.gguf",
+          "size_bytes": 170919003008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 170919003008
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/Cypherfox/GLM-5.3-Flash-dealignai-orcarouter-merge",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 34137,
+  "likes": 7,
+  "last_modified": "2026-10-16T18:17:26.000Z",
+  "hardware_min_ram_gb": 172,
+  "hardware_rec_vram_gb": 174,
+  "notes": "HF: 34,137 downloads, 7 likes"
+}

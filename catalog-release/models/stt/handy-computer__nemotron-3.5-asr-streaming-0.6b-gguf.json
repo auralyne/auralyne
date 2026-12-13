@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__nemotron-3.5-asr-streaming-0.6b-gguf",
+  "name": "nemotron-3.5-asr-streaming-0.6b",
+  "publisher": "handy-computer",
+  "description": "nemotron-3.5-asr-streaming-0.6b — NVIDIA streaming ASR.",
+  "repo_id": "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "parakeet",
+    "conformer",
+    "rnnt",
+    "streaming",
+    "cache-aware",
+    "multilingual",
+    "automatic-speech-recognition",
+    "en"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/main/nemotron-3.5-asr-streaming-0.6b-F16.gguf",
+          "size_bytes": 1277750240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1277750240
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b-F32.gguf",
+          "url": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/main/nemotron-3.5-asr-streaming-0.6b-F32.gguf",
+          "size_bytes": 2552277984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2552277984
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/main/nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf",
+          "size_bytes": 751094240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 751094240
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/main/nemotron-3.5-asr-streaming-0.6b-Q6_K.gguf",
+          "size_bytes": 621356512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 621356512
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/main/nemotron-3.5-asr-streaming-0.6b-Q5_K_M.gguf",
+          "size_bytes": 559647200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 559647200
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/main/nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf",
+          "size_bytes": 495831520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 495831520
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 51,
+  "is_new": true,
+  "downloads": 1139680,
+  "likes": 39,
+  "last_modified": "2026-10-16T08:28:50.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,139,680 downloads, 39 likes"
+}

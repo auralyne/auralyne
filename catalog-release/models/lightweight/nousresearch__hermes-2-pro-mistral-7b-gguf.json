@@ -1,0 +1,255 @@
+{
+  "id": "nousresearch__hermes-2-pro-mistral-7b-gguf",
+  "name": "Hermes-2-Pro-Mistral-7B",
+  "publisher": "NousResearch",
+  "description": "NousResearch Hermes-2-Pro-Mistral-7B — function-calling, dated.",
+  "repo_id": "NousResearch/Hermes-2-Pro-Mistral-7B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "Mistral",
+    "instruct",
+    "finetune",
+    "chatml",
+    "DPO",
+    "RLHF",
+    "gpt4",
+    "synthetic data",
+    "distillation",
+    "function calling",
+    "json mode"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q8_0.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q8_0.gguf",
+          "size_bytes": 7696136960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7696136960
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q6_K.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q6_K.gguf",
+          "size_bytes": 5942280960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5942280960
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q5_0.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q5_0.gguf",
+          "size_bytes": 4997914368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4997914368
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q5_K_M.gguf",
+          "size_bytes": 5131607808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5131607808
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q5_K_S.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q5_K_S.gguf",
+          "size_bytes": 4997914368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4997914368
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q4_0.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q4_0.gguf",
+          "size_bytes": 4109098752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4109098752
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q4_K_M.gguf",
+          "size_bytes": 4368621312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4368621312
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q4_K_S.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q4_K_S.gguf",
+          "size_bytes": 4140556032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4140556032
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q3_K_L.gguf",
+          "size_bytes": 3822189312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3822189312
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q3_K_M.gguf",
+          "size_bytes": 3519150848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3519150848
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q3_K_S.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q3_K_S.gguf",
+          "size_bytes": 3164732160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3164732160
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Hermes-2-Pro-Mistral-7B.Q2_K.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF/resolve/main/Hermes-2-Pro-Mistral-7B.Q2_K.gguf",
+          "size_bytes": 2719393536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2719393536
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 13,
+  "is_new": false,
+  "downloads": 73992,
+  "likes": 263,
+  "last_modified": "2024-03-28T20:07:04.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 73,992 downloads, 263 likes · curated"
+}

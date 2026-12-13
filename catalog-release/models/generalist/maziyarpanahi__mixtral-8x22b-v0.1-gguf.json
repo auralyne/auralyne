@@ -1,0 +1,816 @@
+{
+  "id": "maziyarpanahi__mixtral-8x22b-v0.1-gguf",
+  "name": "Mixtral-8x22B-v0.1",
+  "publisher": "MaziyarPanahi",
+  "description": "Mixtral-8x22B — MoE, dated.",
+  "repo_id": "MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "mixtral",
+    "text-generation",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "16-bit"
+  ],
+  "architecture": "mixtral",
+  "is_moe": false,
+  "total_params_b": 22,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 149414798080,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q8_0-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q8_0-00001-of-00005.gguf",
+          "size_bytes": 33942344672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q8_0-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q8_0-00002-of-00005.gguf",
+          "size_bytes": 35390578880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q8_0-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q8_0-00003-of-00005.gguf",
+          "size_bytes": 32028188800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q8_0-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q8_0-00004-of-00005.gguf",
+          "size_bytes": 34548211872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q8_0-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q8_0-00005-of-00005.gguf",
+          "size_bytes": 13505473856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 115529728768,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q6_K-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q6_K-00001-of-00005.gguf",
+          "size_bytes": 26245694432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q6_K-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q6_K-00002-of-00005.gguf",
+          "size_bytes": 27360616640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q6_K-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q6_K-00003-of-00005.gguf",
+          "size_bytes": 24769224832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q6_K-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q6_K-00004-of-00005.gguf",
+          "size_bytes": 26713284768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q6_K-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q6_K-00005-of-00005.gguf",
+          "size_bytes": 10440908096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 99968439040,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_M-00001-of-00005.gguf",
+          "size_bytes": 22987543520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_M-00002-of-00005.gguf",
+          "size_bytes": 23384907968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_M-00003-of-00005.gguf",
+          "size_bytes": 21216321664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_M-00004-of-00005.gguf",
+          "size_bytes": 23058440352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_M-00005-of-00005.gguf",
+          "size_bytes": 9321225536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 96973705984,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_S-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_S-00001-of-00005.gguf",
+          "size_bytes": 22024950752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_S-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_S-00002-of-00005.gguf",
+          "size_bytes": 22957088960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_S-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_S-00003-of-00005.gguf",
+          "size_bytes": 20788502656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_S-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_S-00004-of-00005.gguf",
+          "size_bytes": 22416711840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q5_K_S-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q5_K_S-00005-of-00005.gguf",
+          "size_bytes": 8786451776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 85586760448,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_M-00001-of-00005.gguf",
+          "size_bytes": 19982390240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_M-00002-of-00005.gguf",
+          "size_bytes": 19699687616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_M-00003-of-00005.gguf",
+          "size_bytes": 17938473088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_M-00004-of-00005.gguf",
+          "size_bytes": 19675209888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_M-00005-of-00005.gguf",
+          "size_bytes": 8290999616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 80478098176,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_S-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_S-00001-of-00005.gguf",
+          "size_bytes": 18818470880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_S-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_S-00002-of-00005.gguf",
+          "size_bytes": 18869215424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_S-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_S-00003-of-00005.gguf",
+          "size_bytes": 17108000896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_S-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_S-00004-of-00005.gguf",
+          "size_bytes": 18429501600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q4_K_S-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q4_K_S-00005-of-00005.gguf",
+          "size_bytes": 7252909376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 72579801856,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_L-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_L-00001-of-00005.gguf",
+          "size_bytes": 16530777056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_L-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_L-00002-of-00005.gguf",
+          "size_bytes": 17108099264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_L-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_L-00003-of-00005.gguf",
+          "size_bytes": 15552635008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_L-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_L-00004-of-00005.gguf",
+          "size_bytes": 16775340192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_L-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_L-00005-of-00005.gguf",
+          "size_bytes": 6612950336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 67789644544,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_M-00001-of-00005.gguf",
+          "size_bytes": 15650661344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_M-00002-of-00005.gguf",
+          "size_bytes": 15916261568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_M-00003-of-00005.gguf",
+          "size_bytes": 14480924800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_M-00004-of-00005.gguf",
+          "size_bytes": 15583502496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_M-00005-of-00005.gguf",
+          "size_bytes": 6158294336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 61498188544,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_S-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_S-00001-of-00005.gguf",
+          "size_bytes": 13958259680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_S-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_S-00002-of-00005.gguf",
+          "size_bytes": 14525849792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_S-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_S-00003-of-00005.gguf",
+          "size_bytes": 13197467776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_S-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_S-00004-of-00005.gguf",
+          "size_bytes": 14193090720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q3_K_S-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q3_K_S-00005-of-00005.gguf",
+          "size_bytes": 5623520576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 32732397728,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ1_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ1_M.gguf",
+          "size_bytes": 32732397728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 29644079264,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ1_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ1_S.gguf",
+          "size_bytes": 29644079264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 76354196224,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ4_XS-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ4_XS-00001-of-00005.gguf",
+          "size_bytes": 18016850912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ4_XS-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ4_XS-00002-of-00005.gguf",
+          "size_bytes": 17847247040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ4_XS-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ4_XS-00003-of-00005.gguf",
+          "size_bytes": 16187875456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ4_XS-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ4_XS-00004-of-00005.gguf",
+          "size_bytes": 17432699040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.IQ4_XS-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.IQ4_XS-00005-of-00005.gguf",
+          "size_bytes": 6869523776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 52103164672,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q2_K-00001-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q2_K-00001-of-00005.gguf",
+          "size_bytes": 11843728352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q2_K-00002-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q2_K-00002-of-00005.gguf",
+          "size_bytes": 12267708608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q2_K-00003-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q2_K-00003-of-00005.gguf",
+          "size_bytes": 11188527232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q2_K-00004-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q2_K-00004-of-00005.gguf",
+          "size_bytes": 12016738464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.Q2_K-00005-of-00005.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.Q2_K-00005-of-00005.gguf",
+          "size_bytes": 4786462016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 281243411424,
+      "files": [
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00001-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00001-of-00007.gguf",
+          "size_bytes": 45467232832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00002-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00002-of-00007.gguf",
+          "size_bytes": 45073323776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00003-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00003-of-00007.gguf",
+          "size_bytes": 45073323808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00004-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00004-of-00007.gguf",
+          "size_bytes": 45073323808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00005-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00005-of-00007.gguf",
+          "size_bytes": 45073323808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00006-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00006-of-00007.gguf",
+          "size_bytes": 45073323808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Mixtral-8x22B-v0.1.fp16-00007-of-00007.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF/resolve/main/Mixtral-8x22B-v0.1.fp16-00007-of-00007.gguf",
+          "size_bytes": 10409559584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/MaziyarPanahi/Mixtral-8x22B-v0.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 64892,
+  "likes": 78,
+  "last_modified": "2024-04-15T20:30:10.000Z",
+  "hardware_min_ram_gb": 31,
+  "hardware_rec_vram_gb": 33,
+  "notes": "HF: 64,892 downloads, 78 likes"
+}

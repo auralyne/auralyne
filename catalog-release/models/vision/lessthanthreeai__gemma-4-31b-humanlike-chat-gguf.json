@@ -1,0 +1,165 @@
+{
+  "id": "lessthanthreeai__gemma-4-31b-humanlike-chat-gguf",
+  "name": "Gemma-4-31B-Humanlike-Chat",
+  "publisher": "LessThanThreeAI",
+  "description": "Humanlike-chat fine-tune of Gemma-4-31B — conversational style tuned.",
+  "repo_id": "LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "safetensors",
+    "llama.cpp",
+    "gemma4",
+    "conversational",
+    "roleplay",
+    "creative-writing",
+    "character",
+    "humanlike",
+    "sillytavern",
+    "tool-calling",
+    "function-calling"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 31,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "BF16/Gemma-4-31B-Humanlike-Chat-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/BF16/Gemma-4-31B-Humanlike-Chat-BF16-00001-of-00002.gguf",
+          "size_bytes": 44818919296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Gemma-4-31B-Humanlike-Chat-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/BF16/Gemma-4-31B-Humanlike-Chat-BF16-00002-of-00002.gguf",
+          "size_bytes": 16594270304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 61413189600
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Gemma-4-31B-Humanlike-Chat-Q8_0.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/Gemma-4-31B-Humanlike-Chat-Q8_0.gguf",
+          "size_bytes": 32635676448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32635676448
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Gemma-4-31B-Humanlike-Chat-Q6_K.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/Gemma-4-31B-Humanlike-Chat-Q6_K.gguf",
+          "size_bytes": 25201485888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25201485888
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Gemma-4-31B-Humanlike-Chat-Q5_K_M.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/Gemma-4-31B-Humanlike-Chat-Q5_K_M.gguf",
+          "size_bytes": 21845571648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21845571648
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Gemma-4-31B-Humanlike-Chat-Q4_K_M.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/Gemma-4-31B-Humanlike-Chat-Q4_K_M.gguf",
+          "size_bytes": 18687064128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18687064128
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Gemma-4-31B-Humanlike-Chat-IQ4_XS.gguf",
+          "url": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF/resolve/main/Gemma-4-31B-Humanlike-Chat-IQ4_XS.gguf",
+          "size_bytes": 16735791168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16735791168
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 20269,
+  "likes": 51,
+  "last_modified": "2026-10-30T09:21:27.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 20,269 downloads, 51 likes"
+}

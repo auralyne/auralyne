@@ -1,0 +1,119 @@
+{
+  "id": "serveurperso__minimax-music3-gguf",
+  "name": "MiniMax-Music3",
+  "publisher": "Serveurperso",
+  "description": "MiniMax-Music3 — music generation.",
+  "repo_id": "Serveurperso/MiniMax-Music3-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "music-generation",
+    "text-to-music",
+    "ggml",
+    "cpp",
+    "minimax-music3",
+    "diffusion",
+    "flow-matching",
+    "en",
+    "zh",
+    "base_model:MiniMaxAI/MiniMax-Music3",
+    "base_model:quantized:MiniMaxAI/MiniMax-Music3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "MiniMax-Music3-language_model-BF16.gguf",
+          "url": "https://huggingface.co/Serveurperso/MiniMax-Music3-GGUF/resolve/main/MiniMax-Music3-language_model-BF16.gguf",
+          "size_bytes": 17174297792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17174297792
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MiniMax-Music3-language_model-Q8_0.gguf",
+          "url": "https://huggingface.co/Serveurperso/MiniMax-Music3-GGUF/resolve/main/MiniMax-Music3-language_model-Q8_0.gguf",
+          "size_bytes": 9127257376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9127257376
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "MiniMax-Music3-language_model-Q6_K.gguf",
+          "url": "https://huggingface.co/Serveurperso/MiniMax-Music3-GGUF/resolve/main/MiniMax-Music3-language_model-Q6_K.gguf",
+          "size_bytes": 7048279328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7048279328
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-Music3-language_model-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Serveurperso/MiniMax-Music3-GGUF/resolve/main/MiniMax-Music3-language_model-Q5_K_M.gguf",
+          "size_bytes": 6277696800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 6277696800
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/Serveurperso/MiniMax-Music3-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 917557,
+  "likes": 7,
+  "last_modified": "2026-09-12T19:39:31.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 917,557 downloads, 7 likes"
+}

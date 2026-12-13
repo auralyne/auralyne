@@ -1,0 +1,411 @@
+{
+  "id": "mannix-ita__jackod-9b-coder-mtp-gguf",
+  "name": "JackOD-9B-Coder-MTP-GGUF",
+  "publisher": "ManniX-ITA",
+  "description": "JackOD-9B coder MTP.",
+  "repo_id": "ManniX-ITA/JackOD-9B-Coder-MTP-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "agentic",
+    "code",
+    "imatrix",
+    "merge",
+    "qwen3.5",
+    "tool-calling",
+    "text-generation",
+    "en",
+    "base_model:ManniX-ITA/JackOD-9B-Coder",
+    "base_model:quantized:ManniX-ITA/JackOD-9B-Coder",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 18407321248,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-F16.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-F16.gguf",
+          "size_bytes": 18407321248,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 9786060448,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q8_0.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q8_0.gguf",
+          "size_bytes": 9786060448,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 8051568576,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q6_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q6_K_L.gguf",
+          "size_bytes": 8051568576,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 6642544576,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q5_K_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q5_K_M.gguf",
+          "size_bytes": 6642544576,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 7270297536,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q5_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q5_K_L.gguf",
+          "size_bytes": 7270297536,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 6472642496,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q5_K_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q5_K_S.gguf",
+          "size_bytes": 6472642496,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 5780090816,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q4_K_M.gguf",
+          "size_bytes": 5780090816,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 6534983616,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q4_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q4_K_L.gguf",
+          "size_bytes": 6534983616,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 5488553920,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q4_K_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q4_K_S.gguf",
+          "size_bytes": 5488553920,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 5048512448,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q3_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q3_K_L.gguf",
+          "size_bytes": 5048512448,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4737609664,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q3_K_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q3_K_M.gguf",
+          "size_bytes": 4737609664,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 4364021696,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q3_K_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q3_K_S.gguf",
+          "size_bytes": 4364021696,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 5627588544,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q3_K_XL.gguf",
+          "size_bytes": 5627588544,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 3564892096,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-IQ2_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-IQ2_S.gguf",
+          "size_bytes": 3564892096,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 3422269376,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-IQ2_XS.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-IQ2_XS.gguf",
+          "size_bytes": 3422269376,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 4522782656,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-IQ3_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-IQ3_M.gguf",
+          "size_bytes": 4522782656,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 5555662784,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-IQ4_NL.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-IQ4_NL.gguf",
+          "size_bytes": 5555662784,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 5326417856,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-IQ4_XS.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-IQ4_XS.gguf",
+          "size_bytes": 5326417856,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 4908249024,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-Q2_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-Q2_K_L.gguf",
+          "size_bytes": 4908249024,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 4380340160,
+      "files": [
+        {
+          "filename": "JackOD-9B-Coder-IQ3_XS.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF/resolve/3ab35cec79dfa2c26ae22c353549fe1bb5a4cff8/JackOD-9B-Coder-IQ3_XS.gguf",
+          "size_bytes": 4380340160,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 43454,
+  "likes": 6,
+  "last_modified": "2026-10-25T12:19:38.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 43,454 downloads, 6 likes"
+}

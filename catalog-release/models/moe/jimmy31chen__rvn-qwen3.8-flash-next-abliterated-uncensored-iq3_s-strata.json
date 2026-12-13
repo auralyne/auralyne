@@ -1,0 +1,68 @@
+{
+  "id": "jimmy31chen__rvn-qwen3.8-flash-next-abliterated-uncensored-iq3_s-strata",
+  "name": "RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata",
+  "publisher": "jimmy31chen",
+  "description": "Abliterated/uncensored IQ3_S Strata of RVN-Qwen3.8-Flash-Next — 3-bit, moderate quality loss.",
+  "repo_id": "jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata",
+  "categories": [
+    "generalist",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "strata",
+    "abliterated",
+    "uncensored",
+    "moe",
+    "qwen",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:0bserverx/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored",
+    "base_model:quantized:0bserverx/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored",
+    "imatrix"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": 262000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "RVN-Qwen3.8-Flash-Next-IQ3_S-merged.gguf",
+          "url": "https://huggingface.co/jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata/resolve/main/RVN-Qwen3.8-Flash-Next-IQ3_S-merged.gguf",
+          "size_bytes": 88882765184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 88882765184
+    }
+  ],
+  "recommended_quant": "IQ3_S",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 380803,
+  "likes": 63,
+  "last_modified": "2026-10-01T05:31:55.000Z",
+  "hardware_min_ram_gb": 90,
+  "hardware_rec_vram_gb": 92,
+  "notes": "HF: 380,803 downloads, 63 likes"
+}

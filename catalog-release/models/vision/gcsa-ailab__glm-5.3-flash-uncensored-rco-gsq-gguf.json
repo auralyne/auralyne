@@ -1,0 +1,91 @@
+{
+  "id": "gcsa-ailab__glm-5.3-flash-uncensored-rco-gsq-gguf",
+  "name": "GLM-5.3-Flash-Uncensored-RCO-GSQ",
+  "publisher": "GCSA-AiLab",
+  "description": "Uncensored RCO-GSQ quant of GLM-5.3-Flash by GCSA-AiLab.",
+  "repo_id": "GCSA-AiLab/GLM-5.3-Flash-Uncensored-RCO-GSQ-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gsq",
+    "rco",
+    "lora-merged",
+    "abliteration",
+    "uncensored",
+    "Q8",
+    "Q6",
+    "Q4",
+    "image-text-to-text",
+    "base_model:zai-org/GLM-5.3-Flash",
+    "base_model:quantized:zai-org/GLM-5.3-Flash"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 333201812736,
+      "files": [
+        {
+          "filename": "Q8/GLM-5.3-Flash-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/GCSA-AiLab/GLM-5.3-Flash-Uncensored-RCO-GSQ-GGUF/resolve/main/Q8/GLM-5.3-Flash-Uncensored-Q8_0.gguf",
+          "size_bytes": 333201812736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 234890472224,
+      "files": [
+        {
+          "filename": "Q6/GLM-5.3-Flash-Uncensored-GSQ-RCO-Q6.gguf",
+          "url": "https://huggingface.co/GCSA-AiLab/GLM-5.3-Flash-Uncensored-RCO-GSQ-GGUF/resolve/main/Q6/GLM-5.3-Flash-Uncensored-GSQ-RCO-Q6.gguf",
+          "size_bytes": 234890472224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/GCSA-AiLab/GLM-5.3-Flash-Uncensored-RCO-GSQ-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 42125,
+  "likes": 12,
+  "last_modified": "2026-11-15T09:06:06.000Z",
+  "hardware_min_ram_gb": 139,
+  "hardware_rec_vram_gb": 141,
+  "notes": "HF: 42,125 downloads, 12 likes"
+}

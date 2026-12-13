@@ -1,0 +1,117 @@
+{
+  "id": "chriscoletech__qwen-image-edit-uncensored-gguf",
+  "name": "qwen-image-edit-uncensored",
+  "publisher": "ChrisColeTech",
+  "description": "Uncensored GGUF of Qwen-Image-Edit — instruction-based image editing.",
+  "repo_id": "ChrisColeTech/qwen-image-edit-uncensored-GGUF",
+  "categories": [
+    "image-generation",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "not-for-all-audiences",
+    "qwen-image-edit",
+    "turbo",
+    "lora-merge",
+    "image-to-image",
+    "base_model:Phr00t/Qwen-Image-Edit-Rapid-AIO",
+    "base_model:quantized:Phr00t/Qwen-Image-Edit-Rapid-AIO"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "split/diffusion_models/qwen-image-edit-2511-uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/qwen-image-edit-uncensored-GGUF/resolve/main/split/diffusion_models/qwen-image-edit-2511-uncensored-Q8_0.gguf",
+          "size_bytes": 21723847264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21723847264
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "split/diffusion_models/qwen-image-edit-2511-uncensored-Q6_K.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/qwen-image-edit-uncensored-GGUF/resolve/main/split/diffusion_models/qwen-image-edit-2511-uncensored-Q6_K.gguf",
+          "size_bytes": 16777443424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16777443424
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "split/diffusion_models/qwen-image-edit-2511-uncensored-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/qwen-image-edit-uncensored-GGUF/resolve/main/split/diffusion_models/qwen-image-edit-2511-uncensored-Q4_K_M.gguf",
+          "size_bytes": 11657701984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 11657701984
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "split/text_encoders/Qwen2.5-VL-7B-Instruct-q4_0.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/qwen-image-edit-uncensored-GGUF/resolve/main/split/text_encoders/Qwen2.5-VL-7B-Instruct-q4_0.gguf",
+          "size_bytes": 4431389248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4431389248
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "unknown",
+  "website": "https://huggingface.co/ChrisColeTech/qwen-image-edit-uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": false,
+  "downloads": 102899,
+  "likes": 123,
+  "last_modified": "2026-08-19T21:10:19.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 102,899 downloads, 123 likes"
+}

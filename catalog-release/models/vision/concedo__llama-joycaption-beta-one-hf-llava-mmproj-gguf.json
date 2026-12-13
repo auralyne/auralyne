@@ -1,0 +1,95 @@
+{
+  "id": "concedo__llama-joycaption-beta-one-hf-llava-mmproj-gguf",
+  "name": "llama-joycaption-beta-one-hf-llava-mmproj",
+  "publisher": "concedo",
+  "description": "LLaVA-JoyCaption-beta-one GGUF + mmproj — image captioning model, not chat.",
+  "repo_id": "concedo/llama-joycaption-beta-one-hf-llava-mmproj-gguf",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Llama-Joycaption-Beta-One-Hf-Llava-F16.gguf",
+          "url": "https://huggingface.co/concedo/llama-joycaption-beta-one-hf-llava-mmproj-gguf/resolve/main/Llama-Joycaption-Beta-One-Hf-Llava-F16.gguf",
+          "size_bytes": 16068892864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16068892864
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Llama-Joycaption-Beta-One-Hf-Llava-Q8_0.gguf",
+          "url": "https://huggingface.co/concedo/llama-joycaption-beta-one-hf-llava-mmproj-gguf/resolve/main/Llama-Joycaption-Beta-One-Hf-Llava-Q8_0.gguf",
+          "size_bytes": 8540772544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8540772544
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Llama-Joycaption-Beta-One-Hf-Llava-Q4_K.gguf",
+          "url": "https://huggingface.co/concedo/llama-joycaption-beta-one-hf-llava-mmproj-gguf/resolve/main/Llama-Joycaption-Beta-One-Hf-Llava-Q4_K.gguf",
+          "size_bytes": 4920735936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4920735936
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/concedo/llama-joycaption-beta-one-hf-llava-mmproj-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 36391,
+  "likes": 77,
+  "last_modified": "2025-05-15T15:53:26.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 36,391 downloads, 77 likes"
+}

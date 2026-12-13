@@ -1,0 +1,182 @@
+{
+  "id": "antirez__deepseek-v4.1-flash-gguf",
+  "name": "deepseek-v4.1-flash",
+  "publisher": "antirez",
+  "description": "GGUF of DeepSeek-V4.1-Flash by antirez. Flash = smaller/faster DeepSeek V4 variant.",
+  "repo_id": "antirez/deepseek-v4.1-flash-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "deepseek",
+    "metal",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash",
+    "imatrix"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "total_bytes": 501602535360,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00001-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00001-of-00009.gguf",
+          "size_bytes": 49353784544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00002-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00002-of-00009.gguf",
+          "size_bytes": 49412635712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00003-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00003-of-00009.gguf",
+          "size_bytes": 49582960352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00004-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00004-of-00009.gguf",
+          "size_bytes": 49418206432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00005-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00005-of-00009.gguf",
+          "size_bytes": 49412829632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00006-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00006-of-00009.gguf",
+          "size_bytes": 49257603776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00007-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00007-of-00009.gguf",
+          "size_bytes": 2406482112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00008-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00008-of-00009.gguf",
+          "size_bytes": 101377628544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-MXFP4-experts-00009-of-00009.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00009-of-00009.gguf",
+          "size_bytes": 101380404256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 365713686528,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-IQ2_XXS-Q2_K-imatrix.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-1017-IQ2_XXS-Q2_K-imatrix.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 365713686528,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-Q2.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/resolve/main/DeepSeek-V4.1-Flash-Q2.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "mit",
+  "website": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 680279,
+  "likes": 94,
+  "last_modified": "2026-10-19T09:15:23.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 680,279 downloads, 94 likes"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "sensenova__sensenova-loop-9b-gguf",
+  "name": "SenseNova-Loop-9B",
+  "publisher": "sensenova",
+  "description": "SenseNova Loop-9B — SenseTime model.",
+  "repo_id": "sensenova/SenseNova-Loop-9B-GGUF",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "multimodal",
+    "text-generation",
+    "image-text-to-text",
+    "looped-transformer",
+    "mhc",
+    "custom_code",
+    "en",
+    "zh",
+    "base_model:sensenova/SenseNova-Loop-9B",
+    "base_model:quantized:sensenova/SenseNova-Loop-9B"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": 512000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "SenseNova-Loop-9B-BF16.gguf",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF/resolve/main/SenseNova-Loop-9B-BF16.gguf",
+          "size_bytes": 18419909536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18419909536
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "SenseNova-Loop-9B-Q8_0.gguf",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF/resolve/main/SenseNova-Loop-9B-Q8_0.gguf",
+          "size_bytes": 9798648736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9798648736
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "SenseNova-Loop-9B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF/resolve/main/SenseNova-Loop-9B-Q5_K_M.gguf",
+          "size_bytes": 6668501920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6668501920
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "SenseNova-Loop-9B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF/resolve/main/SenseNova-Loop-9B-Q4_K_M.gguf",
+          "size_bytes": 5818631072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5818631072
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": true,
+  "downloads": 117621,
+  "likes": 259,
+  "last_modified": "2026-11-20T11:08:59.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 117,621 downloads, 259 likes"
+}

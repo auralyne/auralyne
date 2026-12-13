@@ -1,0 +1,80 @@
+{
+  "id": "scragnog__moss-music-8b-instruct-gguf",
+  "name": "MOSS-Music-8B-Instruct",
+  "publisher": "scragnog",
+  "description": "MOSS-Music-8B — music generation.",
+  "repo_id": "scragnog/MOSS-Music-8B-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "music",
+    "audio-captioning",
+    "audio-text-to-text",
+    "hot-step-cpp",
+    "base_model:OpenMOSS-Team/MOSS-Music-8B-Instruct",
+    "base_model:quantized:OpenMOSS-Team/MOSS-Music-8B-Instruct"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "moss-lm-f16.gguf",
+          "url": "https://huggingface.co/scragnog/MOSS-Music-8B-Instruct-GGUF/resolve/main/moss-lm-f16.gguf",
+          "size_bytes": 16388039232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16388039232
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "moss-lm-q8_0.gguf",
+          "url": "https://huggingface.co/scragnog/MOSS-Music-8B-Instruct-GGUF/resolve/main/moss-lm-q8_0.gguf",
+          "size_bytes": 8709513792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8709513792
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/scragnog/MOSS-Music-8B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": false,
+  "downloads": 1001478,
+  "likes": 15,
+  "last_modified": "2026-08-16T12:31:08.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 1,001,478 downloads, 15 likes"
+}

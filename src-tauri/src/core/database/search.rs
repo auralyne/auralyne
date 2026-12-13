@@ -1,0 +1,285 @@
+use super::*;
+
+impl Database {
+    /// Full-text search over messages, strictly scoped to one workspace.
+    /// Returns conversation/message ids, titles, snippets and dates.
+    pub fn search_workspace_messages(
+        &self,
+        workspace_id: i64,
+        query: &str,
+        limit: usize,
+    ) -> Result<Vec<WorkspaceSearchHit>> {
+        // Sanitize the query into safe FTS5 terms (alphanumeric tokens ANDed).
+        let terms: Vec<String> = query
+            .split_whitespace()
+            .map(|t| {
+                t.chars()
+                    .filter(|c| c.is_alphanumeric() || *c == '_' || *c == '-')
+                    .collect::<String>()
+            })
+            .filter(|t| !t.is_empty())
+            .take(8)
+            .map(|t| format!("\"{}\"", t.replace('"', "\"\"")))
+            .collect();
+        if terms.is_empty() {
+            return Ok(Vec::new());
+        }
+        let fts_query = terms.join(" AND ");
+
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT m.conversation_id, c.title, m.id, m.role, m.created_at,
+                    snippet(messages_fts, 0, '<<', '>>', ' … ', 24) AS snippet
+             FROM messages_fts
+             JOIN messages m ON m.id = messages_fts.rowid
+             JOIN conversations c ON c.id = m.conversation_id
+             WHERE messages_fts MATCH ?1 AND c.workspace_id = ?2
+             ORDER BY rank
+             LIMIT ?3",
+        )?;
+
+        let rows = stmt
+            .query_map(params![fts_query, workspace_id, limit as i64], |row| {
+                let created_str: String = row.get(4)?;
+                Ok(WorkspaceSearchHit {
+                    conversation_id: row.get(0)?,
+                    conversation_title: row.get(1)?,
+                    message_id: row.get(2)?,
+                    role: row.get(3)?,
+                    snippet: row.get(5)?,
+                    created_at: Self::ws_ts(&created_str),
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(rows)
+    }
+
+    /// Rebuild the entire messages_fts index from the messages table.
+    /// Used for maintenance and after any suspected desynchronization.
+    pub fn rebuild_messages_fts(&self) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        conn.execute("INSERT INTO messages_fts(messages_fts) VALUES('rebuild')", [])?;
+        Ok(())
+    }
+
+    // ----- Inter-conversation access (workspace tools) -----
+
+    /// Resolve a chat inside a workspace by numeric id or (unique,
+    /// case-insensitive) title. Returns None when absent or ambiguous.
+    pub fn find_workspace_chat(
+        &self,
+        workspace_id: i64,
+        chat_ref: &str,
+    ) -> Result<Option<Conversation>> {
+        let chats = self.get_workspace_chats(workspace_id)?;
+        let r = chat_ref.trim();
+        if let Ok(id) = r.parse::<i64>() {
+            return Ok(chats.into_iter().find(|c| c.id == id));
+        }
+        let lower = r.to_lowercase();
+        let exact: Vec<&Conversation> = chats
+            .iter()
+            .filter(|c| c.title.to_lowercase() == lower)
+            .collect();
+        if exact.len() == 1 {
+            return Ok(exact.into_iter().next().map(|c| c.clone()));
+        }
+        // Unique substring fallback.
+        let partial: Vec<&Conversation> = chats
+            .iter()
+            .filter(|c| c.title.to_lowercase().contains(&lower))
+            .collect();
+        if partial.len() == 1 {
+            return Ok(partial.into_iter().next().map(|c| c.clone()));
+        }
+        Ok(None)
+    }
+
+    /// Bounded message read for cross-conversation tools: returns at most
+    /// `limit` messages starting at `offset` (0-based, chronological).
+    /// Content is truncated per-message to keep tool results inside the
+    /// context budget.
+    pub fn get_messages_bounded(
+        &self,
+        conversation_id: i64,
+        offset: usize,
+        limit: usize,
+        max_chars_per_message: usize,
+    ) -> Result<(Vec<Message>, usize)> {
+        let conn = self.conn.lock().unwrap();
+        let total: usize = conn.query_row(
+            "SELECT COUNT(*) FROM messages WHERE conversation_id = ?1",
+            params![conversation_id],
+            |r| r.get::<_, i64>(0),
+        )? as usize;
+
+        let mut stmt = conn.prepare(
+            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, created_at
+             FROM messages WHERE conversation_id = ?1 ORDER BY created_at ASC LIMIT ?2 OFFSET ?3",
+        )?;
+        let messages = stmt
+            .query_map(params![conversation_id, limit as i64, offset as i64], |row| {
+                let created_str: String = row.get(6)?;
+                let created_at = DateTime::parse_from_rfc3339(&created_str)
+                    .map(|dt| dt.with_timezone(&Utc))
+                    .unwrap_or_else(|_| Utc::now());
+                let mut content: String = row.get(3)?;
+                if content.chars().count() > max_chars_per_message {
+                    let truncated: String = content.chars().take(max_chars_per_message).collect();
+                    content = format!("{}… [truncated]", truncated);
+                }
+                Ok(Message {
+                    id: row.get(0)?,
+                    conversation_id: row.get(1)?,
+                    role: row.get(2)?,
+                    content,
+                    reasoning_content: row.get(4)?,
+                    tool_call_id: row.get(5)?,
+                    created_at,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok((messages, total))
+    }
+
+    /// Latest (highest-version, non-replaced) summary for a conversation,
+    /// returned as raw JSON text for tool output.
+    pub fn get_latest_summary_text(&self, conversation_id: i64) -> Result<Option<String>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT summary FROM conversation_summaries
+             WHERE conversation_id = ?1 AND replaced_at IS NULL
+             ORDER BY summary_version DESC LIMIT 1",
+        )?;
+        let result = stmt.query_row(params![conversation_id], |row| row.get::<_, String>(0));
+        match result {
+            Ok(s) => Ok(Some(s)),
+            Err(rusqlite::Error::QueryReturnedNoRows) => Ok(None),
+            Err(e) => Err(e.into()),
+        }
+    }
+
+    /// Delete a conversation and every row scoped to it.
+    ///
+    /// NOTE: `PRAGMA foreign_keys` is intentionally NOT enabled globally —
+    /// the ON DELETE CASCADE clauses are decorative, so cleanup is explicit
+    /// and transactional here. messages_fts entries are removed by the
+    /// messages_fts_ad trigger when the messages themselves are deleted.
+    pub fn delete_conversation(&self, id: i64) -> Result<()> {
+        let mut conn = self.conn.lock().unwrap();
+        let tx = conn.transaction()?;
+
+        // messages_fts rows are removed by the messages_fts_ad trigger when
+        // messages are deleted below — deleting them manually first would
+        // make the trigger's FTS5 'delete' command hit an already-removed
+        // entry and corrupt the index.
+        tx.execute("DELETE FROM tool_calls WHERE conversation_id = ?1", params![id])?;
+        tx.execute("DELETE FROM attachments WHERE conversation_id = ?1", params![id])?;
+        tx.execute(
+            "DELETE FROM conversation_projects WHERE conversation_id = ?1",
+            params![id],
+        )?;
+        // conversation_metadata.current_summary_id -> conversation_summaries
+        // is NO ACTION, and conversation_summaries.replaced_by_id is a
+        // self-reference: break both links before deleting the summaries.
+        tx.execute(
+            "UPDATE conversation_metadata SET current_summary_id = NULL WHERE current_summary_id IN (SELECT id FROM conversation_summaries WHERE conversation_id = ?1)",
+            params![id],
+        )?;
+        tx.execute(
+            "UPDATE conversation_summaries SET replaced_by_id = NULL WHERE replaced_by_id IN (SELECT id FROM conversation_summaries WHERE conversation_id = ?1)",
+            params![id],
+        )?;
+        tx.execute(
+            "DELETE FROM conversation_summaries WHERE conversation_id = ?1",
+            params![id],
+        )?;
+        tx.execute(
+            "DELETE FROM conversation_metadata WHERE conversation_id = ?1",
+            params![id],
+        )?;
+        tx.execute("DELETE FROM task_state WHERE conversation_id = ?1", params![id])?;
+        tx.execute("DELETE FROM paste_refs WHERE conversation_id = ?1", params![id])?;
+        tx.execute(
+            "DELETE FROM paste_read_ranges WHERE conversation_id = ?1",
+            params![id],
+        )?;
+        tx.execute(
+            "DELETE FROM conversation_skills WHERE conversation_id = ?1",
+            params![id],
+        )?;
+        // Workspace knowledge keeps its rows but loses the dead source link.
+        tx.execute(
+            "UPDATE workspace_memory SET source_conversation_id = NULL, source_message_id = NULL, updated_at = ?2 WHERE source_conversation_id = ?1",
+            params![id, Utc::now().to_rfc3339()],
+        )?;
+        tx.execute(
+            "UPDATE workspace_memory_proposals SET source_conversation_id = NULL, source_message_id = NULL WHERE source_conversation_id = ?1",
+            params![id],
+        )?;
+        tx.execute("DELETE FROM messages WHERE conversation_id = ?1", params![id])?;
+        tx.execute(
+            "UPDATE inference_metrics SET conversation_id = NULL WHERE conversation_id = ?1",
+            params![id],
+        )?;
+        tx.execute("DELETE FROM conversations WHERE id = ?1", params![id])?;
+        tx.commit()?;
+
+        Ok(())
+    }
+
+    /// Delete every conversation. Returns the number removed.
+    pub fn delete_all_conversations(&self) -> Result<usize> {
+        let ids: Vec<i64> = {
+            let conn = self.conn.lock().unwrap();
+            let mut stmt = conn.prepare("SELECT id FROM conversations")?;
+            let rows = stmt.query_map([], |r| r.get(0))?;
+            rows.collect::<rusqlite::Result<Vec<_>>>()?
+        };
+        let count = ids.len();
+        for id in ids {
+            self.delete_conversation(id)?;
+        }
+        Ok(count)
+    }
+
+    /// Delete conversations whose `updated_at` is older than `retention_days`.
+    /// `except_id` spares one conversation (e.g. the one currently open).
+    /// Returns the number removed. `retention_days <= 0` disables the purge.
+    pub fn purge_old_conversations(
+        &self,
+        retention_days: i32,
+        except_id: Option<i64>,
+    ) -> Result<usize> {
+        if retention_days <= 0 {
+            return Ok(0);
+        }
+        let cutoff = (Utc::now() - chrono::Duration::days(retention_days as i64)).to_rfc3339();
+        let ids: Vec<i64> = {
+            let conn = self.conn.lock().unwrap();
+            let sql = if except_id.is_some() {
+                "SELECT id FROM conversations WHERE updated_at < ?1 AND id != ?2"
+            } else {
+                "SELECT id FROM conversations WHERE updated_at < ?1"
+            };
+            let mut stmt = conn.prepare(sql)?;
+            let ids = if let Some(ex) = except_id {
+                stmt.query_map(params![cutoff, ex], |r| r.get(0))?
+                    .collect::<rusqlite::Result<Vec<i64>>>()?
+            } else {
+                stmt.query_map(params![cutoff], |r| r.get(0))?
+                    .collect::<rusqlite::Result<Vec<i64>>>()?
+            };
+            ids
+        };
+        let count = ids.len();
+        for id in ids {
+            self.delete_conversation(id)?;
+        }
+        Ok(count)
+    }
+
+
+
+    // --- Task State Management ---
+}

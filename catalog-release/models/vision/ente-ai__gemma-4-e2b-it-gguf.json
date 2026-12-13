@@ -1,0 +1,394 @@
+{
+  "id": "ente-ai__gemma-4-e2b-it-gguf",
+  "name": "gemma-4-E2B-it",
+  "publisher": "ente-ai",
+  "description": "Gemma-4-E2B-it GGUF by ente-ai — efficient edge model.",
+  "repo_id": "ente-ai/gemma-4-E2B-it-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gemma4",
+    "unsloth",
+    "gemma",
+    "google",
+    "image-text-to-text",
+    "base_model:google/gemma-4-E2B-it",
+    "base_model:quantized:google/gemma-4-E2B-it",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 2,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 9311305568,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-BF16.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-BF16.gguf",
+          "size_bytes": 9311305568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 5048352864,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q8_0.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q8_0.gguf",
+          "size_bytes": 5048352864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 4710088800,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-UD-Q6_K_XL.gguf",
+          "size_bytes": 4710088800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 3356037216,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q5_K_M.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q5_K_M.gguf",
+          "size_bytes": 3356037216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 3321151584,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q5_K_S.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q5_K_S.gguf",
+          "size_bytes": 3321151584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 4294176864,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-UD-Q5_K_XL.gguf",
+          "size_bytes": 4294176864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 3041378400,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q4_0.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_0.gguf",
+          "size_bytes": 3041378400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 3154919520,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q4_1.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_1.gguf",
+          "size_bytes": 3154919520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 3106738272,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf",
+          "size_bytes": 3106738272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 3043934304,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q4_K_S.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_S.gguf",
+          "size_bytes": 3043934304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 3184496736,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-UD-Q4_K_XL.gguf",
+          "size_bytes": 3184496736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 2536786016,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q3_K_M.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q3_K_M.gguf",
+          "size_bytes": 2536786016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 2445652064,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-Q3_K_S.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q3_K_S.gguf",
+          "size_bytes": 2445652064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 2923782240,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-UD-Q3_K_XL.gguf",
+          "size_bytes": 2923782240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 3041083488,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-IQ4_NL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-IQ4_NL.gguf",
+          "size_bytes": 3041083488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 2983944288,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-IQ4_XS.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-IQ4_XS.gguf",
+          "size_bytes": 2983944288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 2403614816,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-UD-Q2_K_XL.gguf",
+          "size_bytes": 2403614816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 5282807904,
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-UD-Q8_K_XL.gguf",
+          "size_bytes": 5282807904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ente-ai/gemma-4-E2B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 27944,
+  "likes": 0,
+  "last_modified": "2026-08-05T10:45:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 27,944 downloads, 0 likes"
+}

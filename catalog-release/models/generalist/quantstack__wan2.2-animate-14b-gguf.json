@@ -1,0 +1,231 @@
+{
+  "id": "quantstack__wan2.2-animate-14b-gguf",
+  "name": "Wan2.2-Animate-14B",
+  "publisher": "QuantStack",
+  "description": "Wan2.2-Animate-14B — character animation video.",
+  "repo_id": "QuantStack/Wan2.2-Animate-14B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "video-to-video",
+    "en",
+    "zh",
+    "base_model:Wan-AI/Wan2.2-Animate-14B",
+    "base_model:quantized:Wan-AI/Wan2.2-Animate-14B"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q8_0.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q8_0.gguf",
+          "size_bytes": 18719217472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18719217472
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q6_K.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q6_K.gguf",
+          "size_bytes": 14605195072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14605195072
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q5_0.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q5_0.gguf",
+          "size_bytes": 12526065472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12526065472
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q5_K_M.gguf",
+          "size_bytes": 13003659072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13003659072
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q5_K_S.gguf",
+          "size_bytes": 12349118272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12349118272
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q4_0.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q4_0.gguf",
+          "size_bytes": 10402699072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10402699072
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q4_K_M.gguf",
+          "size_bytes": 11496331072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 11496331072
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q4_K_S.gguf",
+          "size_bytes": 10592753472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10592753472
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q3_K_M.gguf",
+          "size_bytes": 8630769472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8630769472
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q3_K_S.gguf",
+          "size_bytes": 7969675072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7969675072
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Wan2.2-Animate-14B-Q2_K.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/resolve/main/Wan2.2-Animate-14B-Q2_K.gguf",
+          "size_bytes": 6457431872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6457431872
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": false,
+  "downloads": 395651,
+  "likes": 239,
+  "last_modified": "2025-09-20T17:43:33.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 395,651 downloads, 239 likes"
+}

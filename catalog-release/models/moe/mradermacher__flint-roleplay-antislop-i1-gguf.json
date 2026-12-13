@@ -1,0 +1,336 @@
+{
+  "id": "mradermacher__flint-roleplay-antislop-i1-gguf",
+  "name": "flint-roleplay-antislop-i1",
+  "publisher": "mradermacher",
+  "description": "Flint roleplay antislop i1 — RP fine-tune.",
+  "repo_id": "mradermacher/flint-roleplay-antislop-i1-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "flint",
+    "roleplay",
+    "creative-writing",
+    "antislop - reinforcement-learning",
+    "moe",
+    "bf16",
+    "llama.cpp",
+    "en",
+    "base_model:rawmodels/flint-roleplay-antislop",
+    "base_model:quantized:rawmodels/flint-roleplay-antislop"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 70,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_1",
+      "total_bytes": 25015228224,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-Q4_1.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-Q4_1.gguf",
+          "size_bytes": 25015228224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 24166840128,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-Q4_K_M.gguf",
+          "size_bytes": 24166840128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 20713377600,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-Q3_K_L.gguf",
+          "size_bytes": 20713377600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 19100274496,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-Q3_K_M.gguf",
+          "size_bytes": 19100274496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 9075916608,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ1_M.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ1_M.gguf",
+          "size_bytes": 9075916608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 8182554432,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ1_S.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ1_S.gguf",
+          "size_bytes": 8182554432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11915388736,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ2_S.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ2_S.gguf",
+          "size_bytes": 11915388736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 11768848192,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ2_XS.gguf",
+          "size_bytes": 11768848192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10564853568,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ2_XXS.gguf",
+          "size_bytes": 10564853568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 17518055232,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ3_M.gguf",
+          "size_bytes": 17518055232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 17316400960,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ3_S.gguf",
+          "size_bytes": 17316400960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 21324543808,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ4_XS.gguf",
+          "size_bytes": 21324543808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 14650353472,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-Q2_K.gguf",
+          "size_bytes": 14650353472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 13574203200,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-Q2_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-Q2_K_S.gguf",
+          "size_bytes": 13574203200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 16381677376,
+      "files": [
+        {
+          "filename": "flint-roleplay-antislop.i1-IQ3_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF/resolve/main/flint-roleplay-antislop.i1-IQ3_XS.gguf",
+          "size_bytes": 16381677376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/flint-roleplay-antislop-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 28130,
+  "likes": 1,
+  "last_modified": "2026-10-28T11:29:09.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 28,130 downloads, 1 likes"
+}

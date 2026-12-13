@@ -1,0 +1,200 @@
+{
+  "id": "sicariussicariistuff__impish_llama_4b_gguf",
+  "name": "Impish_LLAMA_4B",
+  "publisher": "SicariusSicariiStuff",
+  "description": "Impish LLAMA-4B — niche.",
+  "repo_id": "SicariusSicariiStuff/Impish_LLAMA_4B_GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "en",
+    "dataset:SicariusSicariiStuff/UBW_Tapestries",
+    "base_model:SicariusSicariiStuff/Impish_LLAMA_4B",
+    "base_model:quantized:SicariusSicariiStuff/Impish_LLAMA_4B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q8_0.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q8_0.gguf",
+          "size_bytes": 4803216032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4803216032
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q6_K.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q6_K.gguf",
+          "size_bytes": 3710333600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3710333600
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q5_K_M.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q5_K_M.gguf",
+          "size_bytes": 3230186144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3230186144
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q5_K_S.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q5_K_S.gguf",
+          "size_bytes": 3163339424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3163339424
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q4_K_M.gguf",
+          "size_bytes": 2778282656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2778282656
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q4_K_S.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q4_K_S.gguf",
+          "size_bytes": 2664250016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2664250016
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q3_K_L.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q3_K_L.gguf",
+          "size_bytes": 2464858784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2464858784
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q3_K_M.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q3_K_M.gguf",
+          "size_bytes": 2296562336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2296562336
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Impish_LLAMA_V2-Q3_K_S.gguf",
+          "url": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF/resolve/main/Impish_LLAMA_V2-Q3_K_S.gguf",
+          "size_bytes": 2101527200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2101527200
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/SicariusSicariiStuff/Impish_LLAMA_4B_GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 33730,
+  "likes": 10,
+  "last_modified": "2025-07-15T22:00:42.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 33,730 downloads, 10 likes"
+}

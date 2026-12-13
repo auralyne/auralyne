@@ -1,0 +1,68 @@
+{
+  "id": "nvidia__nvidia-nemotron-3.5-bolt-74b-a9b-24gb-lilicorr-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr",
+  "publisher": "nvidia",
+  "description": "LiLiCorr-corrected 24GB Bolt-74B-A9B — improved quant.",
+  "repo_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "nvidia",
+    "ModelOpt",
+    "Nemotron-3.5-Bolt",
+    "latent-moe",
+    "LiLiCorr",
+    "text-generation",
+    "arxiv:2608.20530",
+    "base_model:nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+    "base_model:quantized:nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 74,
+  "active_params_b": 9,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr.gguf",
+          "size_bytes": 998242560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 998242560
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 31985,
+  "likes": 25,
+  "last_modified": "2026-10-15T15:42:39.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 31,985 downloads, 25 likes"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "jackrong__qwopus3.8-27b-coder-flash-gguf",
+  "name": "Qwopus3.8-27B-Coder-Flash",
+  "publisher": "Jackrong",
+  "description": "Qwopus3.8-27B coder-flash — coder-tuned Qwen3.8.",
+  "repo_id": "Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF",
+  "categories": [
+    "coding",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama.cpp",
+    "image-text-to-text",
+    "vision",
+    "multimodal",
+    "conversational",
+    "qwen3_5",
+    "qwopus3_8",
+    "vllm",
+    "fine-tuned",
+    "coding"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwopus3.8-27B-Coder-Flash-Q8_0.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF/resolve/main/Qwopus3.8-27B-Coder-Flash-Q8_0.gguf",
+          "size_bytes": 29047085312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047085312
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwopus3.8-27B-Coder-Flash-Q6_K.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF/resolve/main/Qwopus3.8-27B-Coder-Flash-Q6_K.gguf",
+          "size_bytes": 22431000832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22431000832
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwopus3.8-27B-Coder-Flash-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF/resolve/main/Qwopus3.8-27B-Coder-Flash-Q5_K_M.gguf",
+          "size_bytes": 19535702272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19535702272
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF/resolve/main/Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf",
+          "size_bytes": 16810715392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16810715392
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 35760,
+  "likes": 79,
+  "last_modified": "2026-11-07T15:14:16.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 35,760 downloads, 79 likes"
+}

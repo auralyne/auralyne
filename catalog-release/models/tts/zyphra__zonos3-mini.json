@@ -1,0 +1,68 @@
+{
+  "id": "zyphra__zonos3-mini",
+  "name": "ZONOS3-Mini",
+  "publisher": "Zyphra",
+  "description": "Zyphra ZONOS3-Mini — text-to-speech.",
+  "repo_id": "Zyphra/ZONOS3-Mini",
+  "categories": [
+    "lightweight",
+    "tts"
+  ],
+  "tags": [
+    "zonos3",
+    "safetensors",
+    "gguf",
+    "text-to-speech",
+    "tts",
+    "speech-synthesis",
+    "voice-cloning",
+    "multilingual",
+    "zonos",
+    "zyphra",
+    "en",
+    "fr"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "gguf/zac-encoder.gguf",
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/main/gguf/zac-encoder.gguf",
+          "size_bytes": 4034646368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4034646368
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 33,
+  "is_new": true,
+  "downloads": 196010,
+  "likes": 665,
+  "last_modified": "2026-11-17T19:41:37.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 196,010 downloads, 665 likes"
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erreurs & FAQ — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="errors-faq.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Guides · Erreurs & FAQ</div>
+    <h1>Erreurs & FAQ</h1>
+    <p class="lead">Les erreurs API courantes, leur cause et leur fix — plus les questions fréquentes.</p>
+
+    <h2>Codes HTTP & erreurs API</h2>
+    <table>
+      <tr><th>Code / erreur</th><th>Signification</th><th>Cause fréquente → Fix</th></tr>
+      <tr><td><code>401 unauthorized</code></td><td>Pas de clé ou clé invalide</td><td>Clé expirée/révoquée/fautive → vérifiez <code>X-API-Key</code> ou Bearer</td></tr>
+      <tr><td><code>403 insufficient_scope</code></td><td>Clé valide mais scope manquant</td><td>Ex. <code>plugins:manage</code> sans <code>plugins:read</code> → ajoutez le scope à la clé</td></tr>
+      <tr><td><code>404 not_found</code></td><td>Route ou ressource inconnue</td><td>Id plugin/tool/conv inexistant → vérifiez la casse et l'existence</td></tr>
+      <tr><td><code>400 bad_request</code></td><td>Body invalide ou paramètre</td><td>JSON malformé, champ requis manquant, chemin invalide → lisez <code>error.message</code></td></tr>
+      <tr><td><code>400 disabled</code></td><td>Plugin/tool désactivé</td><td>Le plugin est <code>enabled:false</code> → enable-le d'abord</td></tr>
+      <tr><td><code>400 Unrecognized plugin source</code></td><td>Install sans marqueur</td><td>Pas de tool.json/pack.json/SKILL.md/mcp.json → ajoutez-en un</td></tr>
+      <tr><td><code>409 conflict</code></td><td>Existe déjà</td><td>Plugin déjà installé + <code>overwrite:false</code> → <code>overwrite:true</code> ou delete d'abord</td></tr>
+      <tr><td><code>429 rate_limited</code></td><td>Trop d'échecs d'auth</td><td>30 échecs/min par IP → attendez 60s, corrigez la clé</td></tr>
+      <tr><td><code>exceed_context_size_error</code></td><td>Contexte LLM dépassé</td><td>Historique > fenêtre modèle (ex. 32k > 16k) → nouveau chat ou contexte réduit</td></tr>
+    </tr></table>
+
+    <h2>Erreurs métier fréquentes</h2>
+
+    <h3>"No project linked" / tool n'a pas de workspace</h3>
+    <p>Les tools plugin ont besoin d'un <code>project.root_path</code> pour le <code>cwd</code>. La conversation doit être liée à un projet :</p>
+<pre><code><span class="c"># En DB : conversation_projects (conv_id, project_id)</span>
+<span class="c"># Ou via l'UI : attachez un projet au chat</span>
+POST /api/v1/tools/calc_eval/execute
+{"args":{…},"conversation_id":585}   <span class="c"># 585 doit avoir un projet</span></code></pre>
+
+    <h3>Tool plugin : "Cannot find module" ou chemin bizarre</h3>
+    <ul>
+      <li><strong>Windows + espaces</strong> : utilisez <code>"command":"node \"%AURALYNE_TOOL_DIR%\\run.cjs\""</code> — <code>{tool_dir}</code> est canonicalisé (<code>\\?\</code>) et casse cmd.</li>
+      <li><strong><code>require()</code> échoue</strong> : renommez en <code>.cjs</code> (le package.json parent est <code>type:module</code>).</li>
+      <li><strong>Arguments</strong> : jamais dans argv — lisez <code>process.env.AURALYNE_TOOL_ARGS</code>.</li>
+    </ul>
+
+    <h3>MCP : session "error" ou tools absents</h3>
+    <ul>
+      <li>Vérifiez <code>GET /mcp/{id}/status</code> → <code>state:"error"</code> + message.</li>
+      <li><strong>Commande introuvable</strong> : <code>npx</code> peut nécessiter <code>"command":"cmd","args":["/c","npx","-y",…]</code> sous Windows.</li>
+      <li><strong>Handshake timeout</strong> : le serveur doit répondre vite à <code>initialize</code>.</li>
+      <li><strong>Serveur sans tools</strong> : <code>tools/list</code> vide → rien n'est exposé.</li>
+      <li>Testez le serveur standalone (stdin JSON-RPC) pour isoler.</li>
+    </ul>
+
+    <h3>Pas de tool_calls dans la réponse chat</h3>
+    <ul>
+      <li>L'outil n'est pas <code>enabled</code> ou pas dans le registry → <code>GET /tools</code>.</li>
+      <li>La description de l'outil ne matche pas la tâche → reformulez le prompt ou la description.</li>
+      <li>Le modèle est petit → les tool_calls sont moins fiables ; précisez "utilise l'outil X".</li>
+    </ul>
+
+    <h2>FAQ</h2>
+
+    <details class="faq"><summary>L'API est-elle accessible depuis internet ?</summary>
+    <p>Non — elle bind <code>127.0.0.1</code> uniquement. C'est une API <strong>locale</strong>. Pour un accès distant, mettez un reverse proxy authentifié devant (et sachez que l'API n'a pas de TLS natif).</p></details>
+
+    <details class="faq"><summary>Quelle différence entre /v1 et /api/v1 ?</summary>
+    <p><code>/v1/*</code> = compatibilité OpenAI (chat/completions, models) — les SDK OpenAI marchent tels quels. <code>/api/v1/*</code> = API native riche (chats, tools, plugins, mcp, marketplace, storage, dev, keys).</p></details>
+
+    <details class="faq"><summary>Puis-je utiliser les plugins dans l'UI desktop ?</summary>
+    <p>Oui — tout ce qui est installé via l'API apparaît dans l'UI (Marketplace, Settings → plugins/skills/MCP). Les deux partagent le même filesystem et la même DB.</p></details>
+
+    <details class="faq"><summary>Les tools plugin peuvent-ils accéder à tout le disque ?</summary>
+    <p>Le script tourne avec les droits de l'utilisateur Auralyne. Le <code>cwd</code> est le project root, mais un chemin absolu dans les args peut sortir du workspace — c'est au script de valider. <code>ask_safe:true</code> limite aux tools lecture seule en mode Ask.</p></details>
+
+    <details class="faq"><summary>Comment les skills influencent-elles le modèle ?</summary>
+    <p>Le modèle voit la <code>description</code> de chaque skill dans son contexte et "active" la pertinente. Le corps SKILL.md est injecté quand la skill est invoquée. Description précise = skill utilisée au bon moment.</p></details>
+
+    <details class="faq"><summary>Packs vs plugins unitaires ?</summary>
+    <p>Un pack = bundle skills+tools+mcp géré comme une unité (enable/disable/delete propage). Les unitaires sont gérés séparément. Le pack est pratique pour distribuer un "kit" cohérent.</p></details>
+
+    <details class="faq"><summary>Les connecteurs MCP survivent-ils au redémarrage ?</summary>
+    <p>La <strong>config</strong> persiste (<code>mcp_connectors.json</code>), mais les <strong>sessions</strong> sont en mémoire — redémarrées au lancement pour les connecteurs <code>enabled:true</code>.</p></details>
+
+    <details class="faq"><summary>Le SDK Python/TS est-il obligatoire ?</summary>
+    <p>Non — c'est du HTTP + clé API. Le SDK est un confort (typage, namespaces). Vous pouvez appeler l'API avec n'importe quel client HTTP, curl, ou même un navigateur (si same-origin).</p></details>
+
+    <details class="faq"><summary>Où sont stockées les données ?</summary>
+    <p><code>data/auralyne.db</code> (SQLite : conversations, clés, prefs) + <code>plugins/</code>, <code>skills/</code>, <code>mcp_connectors.json</code>, <code>data/plugin_storage/</code> pour le storage plugin.</p></details>
+
+    <footer class="page-foot">← <a href="agent-loop.html">Boucle agentique</a> · <a href="changelog.html">Changelog →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

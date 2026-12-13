@@ -1,0 +1,73 @@
+{
+  "id": "runmyai__qwen3.8-flash-next-tokenwing",
+  "name": "Qwen3.8-Flash-Next-TokenWing",
+  "publisher": "runmyai",
+  "description": "TokenWing build of Qwen3.8-Flash-Next — fast MoE.",
+  "repo_id": "runmyai/Qwen3.8-Flash-Next-TokenWing",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "tokenwing",
+    "run-my-ai",
+    "moe",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-WV-v5-3.5bpw.tokenwing-00001-of-00002.gguf",
+          "url": "https://huggingface.co/runmyai/Qwen3.8-Flash-Next-TokenWing/resolve/main/Qwen3.8-Flash-Next-WV-v5-3.5bpw.tokenwing-00001-of-00002.gguf",
+          "size_bytes": 55203205120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-WV-v5-3.5bpw.tokenwing-00002-of-00002.gguf",
+          "url": "https://huggingface.co/runmyai/Qwen3.8-Flash-Next-TokenWing/resolve/main/Qwen3.8-Flash-Next-WV-v5-3.5bpw.tokenwing-00002-of-00002.gguf",
+          "size_bytes": 28800138432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 84003343552
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "other",
+  "website": "https://huggingface.co/runmyai/Qwen3.8-Flash-Next-TokenWing",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 361470,
+  "likes": 5,
+  "last_modified": "2026-11-20T09:03:26.000Z",
+  "hardware_min_ram_gb": 86,
+  "hardware_rec_vram_gb": 88,
+  "notes": "HF: 361,470 downloads, 5 likes"
+}

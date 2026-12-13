@@ -1,0 +1,169 @@
+{
+  "id": "spiritfather__nvidia-nemotron-3.5-super-vl-120b-a12b-heretic-ara-i1-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1",
+  "publisher": "spiritfather",
+  "description": "Heretic-ARA i1 Nemotron-3.5-Super-VL-120B-A12B — huge vision MoE.",
+  "repo_id": "spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "imatrix",
+    "creative-writing",
+    "heretic",
+    "ara",
+    "uncensored",
+    "abliterated",
+    "mtp",
+    "vision",
+    "image-text-to-text",
+    "base_model:spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 120,
+  "active_params_b": 12,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 86051082848,
+      "files": [
+        {
+          "filename": "i1-Q4_K_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-Q4_K_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 44456972480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "i1-Q4_K_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-Q4_K_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 41594110368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 60778082912,
+      "files": [
+        {
+          "filename": "i1-IQ3_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-IQ3_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_M-00001-of-00002.gguf",
+          "size_bytes": 44547970688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "i1-IQ3_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-IQ3_M/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_M-00002-of-00002.gguf",
+          "size_bytes": 16230112224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 66330579520,
+      "files": [
+        {
+          "filename": "i1-IQ4_XS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-IQ4_XS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 44262523104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "i1-IQ4_XS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-IQ4_XS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 22068056416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 56830251584,
+      "files": [
+        {
+          "filename": "i1-IQ3_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-IQ3_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_XXS-00001-of-00002.gguf",
+          "size_bytes": 44233063488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "i1-IQ3_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF/resolve/main/i1-IQ3_XXS/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara.i1-IQ3_XXS-00002-of-00002.gguf",
+          "size_bytes": 12597188096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/spiritfather/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-heretic-ara-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 20783,
+  "likes": 4,
+  "last_modified": "2026-10-19T04:43:53.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 20,783 downloads, 4 likes"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "thebloke__mixtral-8x7b-instruct-v0.1-gguf",
+  "name": "Mixtral-8x7B-Instruct-v0.1",
+  "publisher": "TheBloke",
+  "description": "TheBloke Mixtral-8x7B — old MoE.",
+  "repo_id": "TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "mixtral",
+    "fr",
+    "it",
+    "de",
+    "es",
+    "en",
+    "base_model:mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "base_model:quantized:mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q8_0.gguf",
+          "size_bytes": 49624262592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 49624262592
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q6_K.gguf",
+          "size_bytes": 38378760128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 38378760128
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q5_0.gguf",
+          "size_bytes": 32229279680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32229279680
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q5_K_M.gguf",
+          "size_bytes": 32229279680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32229279680
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q4_0.gguf",
+          "size_bytes": 26441533376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26441533376
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q4_K_M.gguf",
+          "size_bytes": 26441533376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 26441533376
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q3_K_M.gguf",
+          "size_bytes": 20363356096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20363356096
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "mixtral-8x7b-instruct-v0.1.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/resolve/main/mixtral-8x7b-instruct-v0.1.Q2_K.gguf",
+          "size_bytes": 15644035008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15644035008
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 32,
+  "is_new": false,
+  "downloads": 26512,
+  "likes": 658,
+  "last_modified": "2023-12-14T14:30:43.000Z",
+  "hardware_min_ram_gb": 17,
+  "hardware_rec_vram_gb": 19,
+  "notes": "HF: 26,512 downloads, 658 likes"
+}

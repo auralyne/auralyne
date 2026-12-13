@@ -1,0 +1,105 @@
+{
+  "id": "jackrong__qwen3.5-27b-claude-4.6-opus-reasoning-distilled-gguf",
+  "name": "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled",
+  "publisher": "Jackrong",
+  "description": "Qwen3.5-27B Claude-4.6-Opus reasoning-distilled — distills frontier reasoning.",
+  "repo_id": "Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+  "categories": [
+    "long-context",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen3_5",
+    "image-text-to-text",
+    "llama.cpp",
+    "vision",
+    "multimodal",
+    "text-generation-inference",
+    "unsloth",
+    "conversational",
+    "qwen",
+    "qwen3.5"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-27B.Q8_0.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF/resolve/main/Qwen3.5-27B.Q8_0.gguf",
+          "size_bytes": 28595758528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28595758528
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-27B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF/resolve/main/Qwen3.5-27B.Q4_K_M.gguf",
+          "size_bytes": 16540267968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16540267968
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-27B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF/resolve/main/Qwen3.5-27B.Q3_K_M.gguf",
+          "size_bytes": 13289641376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13289641376
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 34,
+  "is_new": false,
+  "downloads": 35365,
+  "likes": 685,
+  "last_modified": "2026-07-09T03:28:22.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 35,365 downloads, 685 likes"
+}

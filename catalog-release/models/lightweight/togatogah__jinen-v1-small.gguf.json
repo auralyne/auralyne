@@ -1,0 +1,75 @@
+{
+  "id": "togatogah__jinen-v1-small.gguf",
+  "name": "jinen-v1-small.",
+  "publisher": "togatogah",
+  "description": "Jinen-v1-small — niche.",
+  "repo_id": "togatogah/jinen-v1-small.gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "jinen-v1-small-f16.gguf",
+          "url": "https://huggingface.co/togatogah/jinen-v1-small.gguf/resolve/main/jinen-v1-small-f16.gguf",
+          "size_bytes": 443281664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 443281664
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "jinen-v1-small-Q5_K_M.gguf",
+          "url": "https://huggingface.co/togatogah/jinen-v1-small.gguf/resolve/main/jinen-v1-small-Q5_K_M.gguf",
+          "size_bytes": 88484544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 88484544
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "cc-by-sa-4.0",
+  "website": "https://huggingface.co/togatogah/jinen-v1-small.gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 21443,
+  "likes": 1,
+  "last_modified": "2026-08-16T09:44:27.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 21,443 downloads, 1 likes"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "audreyt__deepseek-v4.1-flash-abliterated-gguf",
+  "name": "DeepSeek-V4.1-Flash-Abliterated",
+  "publisher": "audreyt",
+  "description": "Abliterated quant of DeepSeek-V4.1-Flash by audreyt. Refusal direction removed.",
+  "repo_id": "audreyt/DeepSeek-V4.1-Flash-Abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "deepseek",
+    "deepseek_v41",
+    "abliterated",
+    "uncensored",
+    "iq1_s",
+    "iq2_xxs",
+    "q2_k",
+    "moe",
+    "base_model:peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF",
+    "base_model:quantized:peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF",
+    "imatrix"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MAYA-XS",
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-Maya-XS-Abliterated.gguf",
+          "url": "https://huggingface.co/audreyt/DeepSeek-V4.1-Flash-Abliterated-GGUF/resolve/main/DeepSeek-V4.1-Flash-1017-Maya-XS-Abliterated.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 365713686528
+    }
+  ],
+  "recommended_quant": "MAYA-XS",
+  "license": "mit",
+  "website": "https://huggingface.co/audreyt/DeepSeek-V4.1-Flash-Abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 131269,
+  "likes": 16,
+  "last_modified": "2026-10-22T17:55:20.000Z",
+  "hardware_min_ram_gb": 367,
+  "hardware_rec_vram_gb": 369,
+  "notes": "HF: 131,269 downloads, 16 likes"
+}

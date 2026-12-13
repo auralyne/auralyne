@@ -1,0 +1,392 @@
+{
+  "id": "mradermacher__nvidia-nemotron-3-nano-30b-a3b-bf16-heretic-i1-gguf",
+  "name": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1",
+  "publisher": "mradermacher",
+  "description": "BF16 heretic i1 Nemotron-3-Nano-30B-A3B — full precision, huge.",
+  "repo_id": "mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "ara",
+    "en",
+    "es",
+    "fr"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q6_K.gguf",
+          "size_bytes": 33508172608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33508172608
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q5_K_M.gguf",
+          "size_bytes": 26040166720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26040166720
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q5_K_S.gguf",
+          "size_bytes": 23810309440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23810309440
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_0.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_0.gguf",
+          "size_bytes": 18058193728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18058193728
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_1.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_1.gguf",
+          "size_bytes": 19928170816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19928170816
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_K_M.gguf",
+          "size_bytes": 24515135296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 24515135296
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q4_K_S.gguf",
+          "size_bytes": 21920548672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21920548672
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q3_K_L.gguf",
+          "size_bytes": 20749440832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20749440832
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q3_K_M.gguf",
+          "size_bytes": 19849240384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19849240384
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q3_K_S.gguf",
+          "size_bytes": 17934717760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17934717760
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ1_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ1_M.gguf",
+          "size_bytes": 17870463808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17870463808
+    },
+    {
+      "name": "IQ1_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ1_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ1_S.gguf",
+          "size_bytes": 17864528704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17864528704
+    },
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ2_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ2_S.gguf",
+          "size_bytes": 17899623232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17899623232
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ2_XS.gguf",
+          "size_bytes": 17890333504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17890333504
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ2_XXS.gguf",
+          "size_bytes": 17880355648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17880355648
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ3_M.gguf",
+          "size_bytes": 18106147648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18106147648
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ3_S.gguf",
+          "size_bytes": 17934717760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17934717760
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-IQ4_XS.gguf",
+          "size_bytes": 17967145792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17967145792
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q2_K.gguf",
+          "size_bytes": 17908998976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17908998976
+    },
+    {
+      "name": "Q2_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q2_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic.i1-Q2_K_S.gguf",
+          "size_bytes": 18064429888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18064429888
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-heretic-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 23484,
+  "likes": 5,
+  "last_modified": "2026-03-19T05:00:09.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 23,484 downloads, 5 likes"
+}

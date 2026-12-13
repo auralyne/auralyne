@@ -1,0 +1,336 @@
+{
+  "id": "maziyarpanahi__phi-3.5-mini-instruct-gguf",
+  "name": "Phi-3.5-mini-instruct",
+  "publisher": "MaziyarPanahi",
+  "description": "Phi-3.5-mini — dated small.",
+  "repo_id": "MaziyarPanahi/Phi-3.5-mini-instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:microsoft/Phi-3.5-mini-instruct"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 3.8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 4061222624,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q8_0.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q8_0.gguf",
+          "size_bytes": 4061222624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 3135853280,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q6_K.gguf",
+          "size_bytes": 3135853280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 2815276256,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q5_K_M.gguf",
+          "size_bytes": 2815276256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 2641474784,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q5_K_S.gguf",
+          "size_bytes": 2641474784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 2393232608,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q4_K_M.gguf",
+          "size_bytes": 2393232608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 2188760288,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q4_K_S.gguf",
+          "size_bytes": 2188760288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 2087597792,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q3_K_L.gguf",
+          "size_bytes": 2087597792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 1955477216,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q3_K_M.gguf",
+          "size_bytes": 1955477216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 1681798880,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q3_K_S.gguf",
+          "size_bytes": 1681798880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 917107424,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.IQ1_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.IQ1_M.gguf",
+          "size_bytes": 917107424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 841609952,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.IQ1_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.IQ1_S.gguf",
+          "size_bytes": 841609952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 1153037024,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.IQ2_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.IQ2_XS.gguf",
+          "size_bytes": 1153037024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 2059853024,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.IQ4_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.IQ4_XS.gguf",
+          "size_bytes": 2059853024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 1416204512,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.Q2_K.gguf",
+          "size_bytes": 1416204512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 1625175776,
+      "files": [
+        {
+          "filename": "Phi-3.5-mini-instruct.IQ3_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct.IQ3_XS.gguf",
+          "size_bytes": 1625175776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/Phi-3.5-mini-instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 69073,
+  "likes": 34,
+  "last_modified": "2024-08-20T20:24:18.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 69,073 downloads, 34 likes"
+}

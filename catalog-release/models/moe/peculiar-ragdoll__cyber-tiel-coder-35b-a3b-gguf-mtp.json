@@ -1,0 +1,265 @@
+{
+  "id": "peculiar-ragdoll__cyber-tiel-coder-35b-a3b-gguf-mtp",
+  "name": "Cyber-Tiel-Coder-35B-A3B-GGUF-MTP",
+  "publisher": "peculiar-ragdoll",
+  "description": "Cyber-Tiel-Coder-35B-A3B MTP — cyber-focused coder MoE.",
+  "repo_id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "specialized",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen35moe",
+    "moe",
+    "imatrix",
+    "unsloth-dynamic",
+    "mtp",
+    "speculative-decoding",
+    "agentic-coding",
+    "abliterated",
+    "uncensored",
+    "vision"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 32233201984,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q6_K_XL.gguf",
+          "size_bytes": 32233201984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 25331474752,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q5_K_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q5_K_S.gguf",
+          "size_bytes": 25331474752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 26981933376,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q5_K_XL.gguf",
+          "size_bytes": 26981933376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 22523953472,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_M.gguf",
+          "size_bytes": 22523953472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 21282439488,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S.gguf",
+          "size_bytes": 21282439488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 22749880640,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "size_bytes": 22749880640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 17234936128,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+          "size_bytes": 17234936128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 14066147648,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ3_S.gguf",
+          "size_bytes": 14066147648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18119934272,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+          "size_bytes": 18119934272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 12680053056,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q2_K_XL.gguf",
+          "size_bytes": 12680053056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 38840607040,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf",
+          "size_bytes": 38840607040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 70,
+  "is_new": true,
+  "downloads": 1002349,
+  "likes": 419,
+  "last_modified": "2026-11-18T23:26:02.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,002,349 downloads, 419 likes"
+}

@@ -1,0 +1,321 @@
+{
+  "id": "unsloth__qwen-image-edit-2511-gguf",
+  "name": "Qwen-Image-Edit-2511",
+  "publisher": "unsloth",
+  "description": "unsloth Qwen-Image-Edit-2511 — image editing.",
+  "repo_id": "unsloth/Qwen-Image-Edit-2511-GGUF",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "unsloth",
+    "qwen",
+    "image-to-image",
+    "en",
+    "zh",
+    "arxiv:2508.02324",
+    "base_model:Qwen/Qwen-Image-Edit-2511",
+    "base_model:quantized:Qwen/Qwen-Image-Edit-2511"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 20,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-BF16.gguf",
+          "size_bytes": 40872114784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 40872114784
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-F16.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-F16.gguf",
+          "size_bytes": 40872114784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 40872114784
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q8_0.gguf",
+          "size_bytes": 22354590304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22354590304
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q6_K.gguf",
+          "size_bytes": 17947757152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17947757152
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q5_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q5_0.gguf",
+          "size_bytes": 14400813664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14400813664
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q5_1.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q5_1.gguf",
+          "size_bytes": 15391717984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15391717984
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q5_K_M.gguf",
+          "size_bytes": 15395662432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15395662432
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q5_K_S.gguf",
+          "size_bytes": 14381017696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14381017696
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_0.gguf",
+          "size_bytes": 11852773984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11852773984
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_1.gguf",
+          "size_bytes": 12843678304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12843678304
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_K_M.gguf",
+          "size_bytes": 12842830432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 12842830432
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_K_S.gguf",
+          "size_bytes": 12466227808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12466227808
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q3_K_L.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q3_K_L.gguf",
+          "size_bytes": 10581408352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10581408352
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q3_K_M.gguf",
+          "size_bytes": 9920805472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9920805472
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q3_K_S.gguf",
+          "size_bytes": 9274468960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9274468960
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "qwen-image-edit-2511-Q2_K.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q2_K.gguf",
+          "size_bytes": 7736355424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7736355424
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 83,
+  "is_new": true,
+  "downloads": 1074393,
+  "likes": 663,
+  "last_modified": "2026-10-29T10:15:39.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 1,074,393 downloads, 663 likes"
+}

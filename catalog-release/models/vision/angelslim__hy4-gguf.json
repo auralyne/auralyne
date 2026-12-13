@@ -1,0 +1,88 @@
+{
+  "id": "angelslim__hy4-gguf",
+  "name": "Hy4",
+  "publisher": "AngelSlim",
+  "description": "AngelSlim compressed quants of Hy4 — massive MoE model; runs only with large RAM/VRAM offload.",
+  "repo_id": "AngelSlim/Hy4-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "zh",
+    "en",
+    "arxiv:2602.21233",
+    "base_model:tencent/Hy4",
+    "base_model:quantized:tencent/Hy4",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 49,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 470228739392,
+      "files": [
+        {
+          "filename": "Hy4-Q4_K_M.gguF",
+          "url": "https://huggingface.co/AngelSlim/Hy4-GGUF/resolve/main/Hy4-Q4_K_M.gguF",
+          "size_bytes": 470228739392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 332404172096,
+      "files": [
+        {
+          "filename": "Hy4-IQ2.gguf",
+          "url": "https://huggingface.co/AngelSlim/Hy4-GGUF/resolve/main/Hy4-IQ2.gguf",
+          "size_bytes": 332404172096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/AngelSlim/Hy4-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 38474,
+  "likes": 18,
+  "last_modified": "2026-11-20T06:29:37.000Z",
+  "hardware_min_ram_gb": 232,
+  "hardware_rec_vram_gb": 234,
+  "notes": "HF: 38,474 downloads, 18 likes"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "llmfan46__gemma-4-26b-a4b-it-ultra-uncensored-heretic-gguf",
+  "name": "gemma-4-26B-A4B-it-ultra-uncensored-heretic",
+  "publisher": "llmfan46",
+  "description": "Ultra-uncensored-heretic of gemma-4-26B-A4B-it.",
+  "repo_id": "llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "ara",
+    "image-text-to-text",
+    "base_model:llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic",
+    "base_model:quantized:llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-BF16.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-BF16.gguf",
+          "size_bytes": 50505134624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 50505134624
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q8_0.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q8_0.gguf",
+          "size_bytes": 26859858464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26859858464
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q6_K.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q6_K.gguf",
+          "size_bytes": 22638398496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22638398496
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q5_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q5_K_M.gguf",
+          "size_bytes": 19132889632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19132889632
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q5_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q5_K_S.gguf",
+          "size_bytes": 17986732576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17986732576
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+          "size_bytes": 16796015136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16796015136
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_S.gguf",
+          "size_bytes": 15464824352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15464824352
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q3_K_L.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q3_K_L.gguf",
+          "size_bytes": 13824487456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13824487456
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q3_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q3_K_M.gguf",
+          "size_bytes": 13286732832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13286732832
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 9,
+  "is_new": true,
+  "downloads": 102661,
+  "likes": 198,
+  "last_modified": "2026-11-19T16:56:46.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 102,661 downloads, 198 likes"
+}

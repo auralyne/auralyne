@@ -1,0 +1,259 @@
+{
+  "id": "maziyarpanahi__mistral-small-24b-instruct-2501-gguf",
+  "name": "Mistral-Small-24B-Instruct-2501",
+  "publisher": "MaziyarPanahi",
+  "description": "Mistral-Small-24B-2501 — strong 24B.",
+  "repo_id": "MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:mistralai/Mistral-Small-24B-Instruct-2501"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 25054778816,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q8_0.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q8_0.gguf",
+          "size_bytes": 25054778816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 19345937856,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q6_K.gguf",
+          "size_bytes": 19345937856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 16763983296,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q5_K_M.gguf",
+          "size_bytes": 16763983296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 16304412096,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q5_K_S.gguf",
+          "size_bytes": 16304412096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 14333908416,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q4_K_M.gguf",
+          "size_bytes": 14333908416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 13549278656,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q4_K_S.gguf",
+          "size_bytes": 13549278656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 12400760256,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q3_K_L.gguf",
+          "size_bytes": 12400760256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 11474081216,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q3_K_M.gguf",
+          "size_bytes": 11474081216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 10400273856,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q3_K_S.gguf",
+          "size_bytes": 10400273856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 8890324416,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.Q2_K.gguf",
+          "size_bytes": 8890324416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 47153518016,
+      "files": [
+        {
+          "filename": "Mistral-Small-24B-Instruct-2501.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF/resolve/main/Mistral-Small-24B-Instruct-2501.fp16.gguf",
+          "size_bytes": 47153518016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 61249,
+  "likes": 12,
+  "last_modified": "2025-06-23T09:27:53.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 61,249 downloads, 12 likes"
+}

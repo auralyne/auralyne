@@ -1,0 +1,126 @@
+{
+  "id": "0bserverx__qwen3.8-27b-heretic-gsq-rco-gguf",
+  "name": "Qwen3.8-27B-Heretic-GSQ-RCO",
+  "publisher": "0bserverx",
+  "description": "GSQ-RCO heretic quant of Qwen3.8-27B. RCO quants prioritize important weights; expect slightly better quality-per-bit than standard K-quants at low bitrates.",
+  "repo_id": "0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen3.8",
+    "abliterated",
+    "uncensored",
+    "gsq",
+    "rco",
+    "non-uniform",
+    "mixed-precision",
+    "imatrix",
+    "mtp",
+    "text-generation"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9734424000,
+      "files": [
+        {
+          "filename": "RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ2_S-mtp.gguf",
+          "url": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF/resolve/main/RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ2_S-mtp.gguf",
+          "size_bytes": 9734424000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8897754560,
+      "files": [
+        {
+          "filename": "RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ2_XS-mtp.gguf",
+          "url": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF/resolve/main/RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ2_XS-mtp.gguf",
+          "size_bytes": 8897754560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12246459840,
+      "files": [
+        {
+          "filename": "RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ3_S-mtp.gguf",
+          "url": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF/resolve/main/RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ3_S-mtp.gguf",
+          "size_bytes": 12246459840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 10569270720,
+      "files": [
+        {
+          "filename": "RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ3_XXS-mtp.gguf",
+          "url": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF/resolve/main/RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ3_XXS-mtp.gguf",
+          "size_bytes": 10569270720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ3_S",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 46756,
+  "likes": 90,
+  "last_modified": "2026-09-20T13:42:18.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 46,756 downloads, 90 likes"
+}

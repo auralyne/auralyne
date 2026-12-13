@@ -1,0 +1,70 @@
+{
+  "id": "lmstudio-community__gpt-oss-120b-gguf",
+  "name": "gpt-oss-120b",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community gpt-oss-120b — huge MoE.",
+  "repo_id": "lmstudio-community/gpt-oss-120b-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:openai/gpt-oss-120b",
+    "base_model:quantized:openai/gpt-oss-120b",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-MXFP4-00001-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4-00001-of-00002.gguf",
+          "size_bytes": 39815566336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "gpt-oss-120b-MXFP4-00002-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4-00002-of-00002.gguf",
+          "size_bytes": 23571779104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 63387345440
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/gpt-oss-120b-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 35627,
+  "likes": 20,
+  "last_modified": "2025-08-05T17:40:07.000Z",
+  "hardware_min_ram_gb": 65,
+  "hardware_rec_vram_gb": 67,
+  "notes": "HF: 35,627 downloads, 20 likes"
+}

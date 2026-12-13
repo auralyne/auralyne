@@ -1,0 +1,100 @@
+{
+  "id": "chriscoletech__ltx-2.3-uncensored-v1.4-fp8",
+  "name": "LTX-2.3-uncensored-v1.4-FP8",
+  "publisher": "ChrisColeTech",
+  "description": "Uncensored FP8 LTX-2.3 — LTX video generation, FP8 needs ~modern GPU support.",
+  "repo_id": "ChrisColeTech/LTX-2.3-uncensored-v1.4-FP8",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "not-for-all-audiences",
+    "text-to-video",
+    "image-to-video",
+    "video-to-video",
+    "audio-to-video",
+    "quantized",
+    "ltx-video",
+    "base_model:Lightricks/LTX-2.3",
+    "base_model:quantized:Lightricks/LTX-2.3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "split/diffusion_models/v1.0/ltx-2.3-22b-uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/LTX-2.3-uncensored-v1.4-FP8/resolve/main/split/diffusion_models/v1.0/ltx-2.3-22b-uncensored-Q8_0.gguf",
+          "size_bytes": 22755535616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22755535616
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "split/diffusion_models/v1.0/ltx-2.3-22b-uncensored-Q6_K.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/LTX-2.3-uncensored-v1.4-FP8/resolve/main/split/diffusion_models/v1.0/ltx-2.3-22b-uncensored-Q6_K.gguf",
+          "size_bytes": 17774902016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17774902016
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "split/diffusion_models/v1.0/ltx-2.3-22b-uncensored-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ChrisColeTech/LTX-2.3-uncensored-v1.4-FP8/resolve/main/split/diffusion_models/v1.0/ltx-2.3-22b-uncensored-Q4_K_M.gguf",
+          "size_bytes": 14296160607,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14296160607
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "unknown",
+  "website": "https://huggingface.co/ChrisColeTech/LTX-2.3-uncensored-v1.4-FP8",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 18,
+  "is_new": true,
+  "downloads": 96222,
+  "likes": 371,
+  "last_modified": "2026-10-14T22:31:42.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 96,222 downloads, 371 likes"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "nousresearch__hermes-3-llama-3.1-8b-gguf",
+  "name": "Hermes-3-Llama-3.1-8B",
+  "publisher": "NousResearch",
+  "description": "NousResearch Hermes-3-Llama-3.1-8B — function-calling.",
+  "repo_id": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "Llama-3",
+    "instruct",
+    "finetune",
+    "chatml",
+    "gpt4",
+    "synthetic data",
+    "distillation",
+    "function calling",
+    "json mode",
+    "axolotl",
+    "roleplaying"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Hermes-3-Llama-3.1-8B.Q8_0.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF/resolve/main/Hermes-3-Llama-3.1-8B.Q8_0.gguf",
+          "size_bytes": 8540770432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8540770432
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Hermes-3-Llama-3.1-8B.Q6_K.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF/resolve/main/Hermes-3-Llama-3.1-8B.Q6_K.gguf",
+          "size_bytes": 6596006016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6596006016
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Hermes-3-Llama-3.1-8B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF/resolve/main/Hermes-3-Llama-3.1-8B.Q5_K_M.gguf",
+          "size_bytes": 5732987008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5732987008
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Hermes-3-Llama-3.1-8B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF/resolve/main/Hermes-3-Llama-3.1-8B.Q4_K_M.gguf",
+          "size_bytes": 4920733824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4920733824
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3",
+  "website": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": false,
+  "downloads": 61067,
+  "likes": 233,
+  "last_modified": "2024-08-23T01:22:33.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 61,067 downloads, 233 likes"
+}

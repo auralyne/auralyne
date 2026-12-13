@@ -1,0 +1,531 @@
+use super::*;
+
+impl LlamaClient {
+
+    /// Start server with process monitoring to detect early termination
+    /// Serialized entry point — see [`Self::start_server`].
+    pub async fn start_server_monitored(&self, model_name: &str) -> Result<()> {
+        let _guard = self.server_start_lock.lock().await;
+        self.fit_budget_milli
+            .store(1000, std::sync::atomic::Ordering::Relaxed);
+        self.start_server_monitored_inner(model_name, 0).await
+    }
+
+    pub(crate) async fn start_server_monitored_inner(
+        &self,
+        model_name: &str,
+        oom_retries: u32,
+    ) -> Result<()> {
+        // Reset runtime stats: each server start is a new session
+        {
+            let mut stats = self.runtime_stats.lock().await;
+            *stats = crate::system::LlamaRuntimeStats::default();
+        }
+
+        let server_path = find_llama_server(&self.llama_path).ok_or_else(|| {
+            anyhow::anyhow!(
+                "{} not found in {:?} (or build/bin, build)",
+                llama_server_binary_name(),
+                self.llama_path
+            )
+        })?;
+
+        if !server_path.exists() {
+            return Err(anyhow::anyhow!(
+                "{} not found at {:?}",
+                llama_server_binary_name(),
+                server_path
+            ));
+        }
+
+        let server_path_abs = crate::paths::fs_friendly(
+            &std::fs::canonicalize(&server_path).unwrap_or_else(|_| server_path.clone()),
+        );
+        let model_path_abs = crate::paths::fs_friendly(
+            &std::fs::canonicalize(&self.model_path).unwrap_or_else(|_| self.model_path.clone()),
+        );
+
+        println!("[LLAMA] Starting model: {}", model_name);
+        println!("[LLAMA] Executable: {}", server_path_abs.display());
+        println!("[LLAMA] Model: {}", model_path_abs.display());
+
+        // Fast kill any existing llama-server process — also frees VRAM so
+        // the fit computation below sees the real free GPU memory.
+        self.stop_server().await.ok();
+
+        let mut ctx_size = self.config.context_length;
+        let gpu_layers_str = if self.gpu_layers == -1 {
+            "all (auto)".to_string()
+        } else {
+            self.gpu_layers.to_string()
+        };
+        println!("[LLAMA] GPU layers setting: {}", gpu_layers_str);
+
+        // GPU Manager: resolve the per-model placement into llama.cpp args.
+        // effective_ngl overrides --n-gpu-layers (0 for CPU-only, explicit
+        // layer count for manual device placements, -1 auto otherwise).
+        let gpu_resolved = self.resolve_gpu_placement();
+        let mut effective_ngl = gpu_resolved
+            .as_ref()
+            .map(|r| match r.mode {
+                crate::gpu::PlacementMode::CpuOnly => 0,
+                crate::gpu::PlacementMode::Devices => r.gpu_layers,
+                crate::gpu::PlacementMode::Auto => self.gpu_layers,
+            })
+            .unwrap_or(self.gpu_layers);
+
+        // mmproj selection feeds both the fit computation (its VRAM cost)
+        // and the spawn args below. The picker "Vision" toggle disables
+        // it: vision-capable models then spawn text-only.
+        let mmproj_sel = if self.vision_enabled {
+            crate::vision::mmproj::select_mmproj(&model_path_abs, None)
+        } else {
+            None
+        };
+
+        // Auralyne-managed fit: no explicit GPU placement and the user has
+        // not declined auto-fit -> compute our own context/layer plan and
+        // disable llama.cpp --fit.
+        let mut fit_args: Vec<String> = Vec::new();
+        if let Some(fit) = self.compute_managed_fit(&model_path_abs, mmproj_sel.as_ref()) {
+            println!(
+                "[FIT] ctx {} -> {}, gpu_layers {}, budget={:.1}GiB weights={:.1}GiB kv={:.1}GiB, fits_on_gpu={}, partial={}, cpu_moe_layers={}, needs_fit={}",
+                self.config.context_length,
+                fit.ctx_size,
+                fit.gpu_layers,
+                fit.budget_bytes as f64 / 1073741824.0,
+                (fit.weights_bytes + fit.mmproj_bytes) as f64 / 1073741824.0,
+                fit.kv_bytes as f64 / 1073741824.0,
+                fit.fits_on_gpu,
+                fit.partial_offload,
+                fit.n_cpu_moe,
+                fit.needs_fit
+            );
+            ctx_size = fit.ctx_size;
+            effective_ngl = fit.gpu_layers;
+            fit_args = managed_fit_args(&fit);
+            *self.last_fit.lock().await = Some(fit);
+        }
+        self.spawn_ctx_size
+            .store(ctx_size, std::sync::atomic::Ordering::Relaxed);
+        let ctx_size_arg = ctx_size.to_string();
+
+        let args = vec![
+            "--model".to_string(),
+            model_path_abs.display().to_string(),
+            "--host".to_string(),
+            "127.0.0.1".to_string(),
+            "--port".to_string(),
+            "8080".to_string(),
+            "--cors-origins".to_string(),
+            LLAMA_CORS_ORIGINS.to_string(),
+            "--api-key".to_string(),
+            self.api_key.clone(),
+            "--ctx-size".to_string(),
+            ctx_size_arg,
+            "--n-gpu-layers".to_string(),
+            effective_ngl.to_string(),
+            "--threads".to_string(),
+            self.perf_config.threads.to_string(),
+            "--threads-batch".to_string(),
+            self.perf_config.threads_batch.to_string(),
+            "--batch-size".to_string(),
+            self.perf_config.batch_size.to_string(),
+            "--ubatch-size".to_string(),
+            self.perf_config.ubatch_size.to_string(),
+            "--load-mode".to_string(),
+            "mmap".to_string(),
+            "--flash-attn".to_string(),
+            self.perf_config.flash_attn.clone(),
+            "--cache-type-k".to_string(),
+            self.perf_config.cache_type_k.clone(),
+            "--cache-type-v".to_string(),
+            self.perf_config.cache_type_v.clone(),
+            "--poll".to_string(),
+            self.perf_config.poll.to_string(),
+            "--reasoning-format".to_string(),
+            // "auto" lets llama.cpp detect the reasoning format from the model's
+            // chat template (deepseek/<think> for Qwen, harmony channels for gpt-oss).
+            // Forcing "deepseek" leaves gpt-oss analysis-channel text in content.
+            "auto".to_string(),
+        ];
+
+        let mut args = args;
+
+        // Multimodal: attach the model's mmproj projector when one is
+        // present and verified. llama-server has no runtime projector
+        // loading — it must be passed at spawn. --no-mmproj-auto keeps
+        // the server offline-deterministic (no surprise HF downloads).
+        match mmproj_sel {
+            Some(mm) => {
+                println!(
+                    "[VISION] Attaching mmproj: {} ({}, {} bytes, verified={})",
+                    mm.file_name, mm.quant, mm.size_bytes, mm.verified
+                );
+                args.push("--mmproj".to_string());
+                args.push(mm.path.display().to_string());
+            }
+            None => {
+                args.push("--no-mmproj-auto".to_string());
+            }
+        }
+
+        // Qwen4 family (GGUF arch "qwen4exp" — Qwen4-35B-A3B,
+        // Qwen3.8-Flash-Next): ships a giant PLE n-gram embedding table
+        // ("engram") plus an embedded MTP draft head.
+        //   - Engram residency: pinned off the GPU layers by default
+        //     (CPU = RAM page-cache or SSD streaming via --lazy-mode),
+        //     but promoted to the GPU only on >=32 GiB VRAM machines
+        //     when weights+table+overhead still fit — Q4-class quants
+        //     never do, so they keep streaming.
+        //   - --lazy-mode follows RAM: >=24 GB lets the table live in
+        //     the page cache, below that rows stream from the SSD.
+        //   - draft-mtp enables the built-in MTP head when the GGUF
+        //     actually carries nextn tensors (skipped otherwise so
+        //     --no-mtp conversions still spawn cleanly).
+        if let Some(arch) = crate::models::gguf_meta::read_architecture(&model_path_abs) {
+            if arch.to_lowercase().starts_with("qwen4") {
+                let ram_gb = crate::core::detect_ram_gb();
+                let lazy = if ram_gb >= 24 { "off" } else { "on" };
+                let engram_dev =
+                    self.qwen4_engram_device(&model_path_abs, gpu_resolved.as_ref());
+                println!(
+                    "[QWEN4] arch={}, RAM={}GB -> --lazy-mode {} (engram {}), engram device={}",
+                    arch, ram_gb, lazy,
+                    if lazy == "off" { "RAM/page-cache" } else { "SSD streaming" },
+                    engram_dev
+                );
+                args.push("--lazy-mode".to_string());
+                args.push(lazy.to_string());
+                args.push("-ot".to_string());
+                args.push(format!("per_layer_token_embd={}", engram_dev));
+                if crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
+                    .unwrap_or(0) > 0
+                {
+                    println!("[QWEN4] nextn head detected -> --spec-type draft-mtp");
+                    args.push("--spec-type".to_string());
+                    args.push("draft-mtp".to_string());
+                    args.push("--spec-draft-n-max".to_string());
+                    args.push("2".to_string());
+                }
+            }
+        }
+
+        // GPU placement args (--device/--split-mode/--tensor-split/--fit…).
+        if let Some(resolved) = &gpu_resolved {
+            let before = args.len();
+            crate::gpu::allocation::append_args(&mut args, resolved);
+            if args.len() > before {
+                println!(
+                    "[GPU] placement args: {:?}",
+                    &args[before..]
+                );
+            }
+        }
+
+        // Auralyne-managed fit args (--fit off + explicit --device…).
+        let managed_fit_active = !fit_args.is_empty();
+        if managed_fit_active {
+            println!("[FIT] managed args: {:?}", fit_args);
+            args.extend(fit_args);
+        }
+
+        println!("[LLAMA] Spawning process...");
+        println!("[LLAMA] arguments: {:?}", args);
+
+        let mut cmd = TokioCommand::new(&server_path);
+        cmd.args(&args)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        // No console window for the inference server — pipes carry
+        // stdout/stderr, a visible shell would just be noise.
+        crate::core::shell::no_console(cmd.as_std_mut());
+        let mut child = cmd.spawn()?;
+
+        let pid = child.id().unwrap_or(0);
+        println!("[LLAMA] PID = {}", pid);
+        {
+            let mut stats = self.runtime_stats.lock().await;
+            stats.server_pid = Some(pid);
+        }
+
+        // Capture stderr for error detection
+        let stderr = child.stderr.take();
+        let error_detected = Arc::new(TokioMutex::new(false));
+        let error_detected_clone = error_detected.clone();
+        // Keep the last error-looking stderr lines so a failed load can
+        // surface the real cause (VRAM, corrupt file, bad flag…) instead
+        // of the opaque "check stderr" message.
+        let load_errors = Arc::new(TokioMutex::new(Vec::<String>::new()));
+        let load_errors_clone = load_errors.clone();
+        let oom_detected = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let oom_detected_clone = oom_detected.clone();
+        let runtime_stats_ref = self.runtime_stats.clone();
+
+        if let Some(stderr) = stderr {
+            tokio::spawn(async move {
+                use tokio::io::{AsyncBufReadExt, BufReader};
+                let reader = BufReader::new(stderr);
+                let mut lines = reader.lines();
+
+                while let Ok(Some(line)) = lines.next_line().await {
+                    println!("[LLAMA STDERR] {}", line);
+                    {
+                        let mut rt = runtime_stats_ref.lock().await;
+                        crate::system::parse_llama_log_line(&mut rt, &line);
+                    }
+
+                    // Detect common error patterns
+                    if line.contains("error loading model")
+                        || line.contains("failed to load model")
+                        || line.contains("model is corrupted")
+                        || line.contains("not within the file bounds")
+                        || line.contains("out of memory")
+                        || line.contains("OOM")
+                        || line.contains("failed to allocate")
+                        || line.contains("VK_ERROR")
+                        || line.contains("Cannot allocate")
+                    {
+                        println!("[LLAMA] ERROR DETECTED IN STDERR: {}", line);
+                        *error_detected_clone.lock().await = true;
+                        {
+                            let mut errs = load_errors_clone.lock().await;
+                            if errs.len() >= 8 { errs.remove(0); }
+                            errs.push(line.clone());
+                        }
+                    }
+
+                    // GPU allocation failures specifically: these trigger
+                    // an automatic retry with a reduced fit budget.
+                    if line.contains("out of memory")
+                        || line.contains("OOM")
+                        || line.contains("failed to allocate")
+                        || line.contains("VK_ERROR")
+                        || line.contains("Cannot allocate")
+                    {
+                        oom_detected_clone.store(true, std::sync::atomic::Ordering::Relaxed);
+                    }
+
+                    // Extract GPU offload information from stderr
+                    if line.contains("ggml_cuda_init")
+                        || line.contains("CUDA")
+                        || line.contains("Vulkan")
+                        || line.contains("metal")
+                    {
+                        println!("[GPU] Backend detected in stderr: {}", line);
+                    }
+                    if line.contains("n_gpu_layers")
+                        || line.contains("gpu layers")
+                        || line.contains("total layers")
+                    {
+                        println!("[GPU] GPU layer info in stderr: {}", line);
+                    }
+                    if line.contains("offload") || line.contains("offloaded") {
+                        println!("[GPU] Offload info in stderr: {}", line);
+                    }
+
+                    // Try to extract specific GPU layer counts
+                    if line.contains("BLAS") {
+                        if line.contains("CUDA") || line.contains("cuBLAS") {
+                            println!("[GPU] CUDA backend confirmed");
+                        } else if line.contains("metal") {
+                            println!("[GPU] Metal backend confirmed");
+                        } else if line.contains("Vulkan") {
+                            println!("[GPU] Vulkan backend confirmed");
+                        }
+                    }
+
+                    // Extract layer count information
+                    if line.contains("BLAS") && line.contains("layers") {
+                        // Extract number like "BLAS = 1, have 20 layers, using 20"
+                        if let Some(idx) = line.find("using") {
+                            let after_using = &line[idx + 5..];
+                            if let Some(num) = after_using.split_whitespace().next() {
+                                if let Ok(layer_count) = num.parse::<u64>() {
+                                    println!(
+                                        "[GPU] GPU layers in use: {} (from stderr)",
+                                        layer_count
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        *self.server_process.lock().await = Some(child);
+
+        println!("[LLAMA] Waiting for server to become ready...");
+
+        // Wait for HTTP server with fast 100ms health check polling
+        for attempt in 1..=600 {
+            tokio::time::sleep(tokio::time::Duration::from_millis(100)).await;
+
+            // Check if process exited early
+            let is_exited = {
+                let mut proc_guard = self.server_process.lock().await;
+                if let Some(ref mut child) = *proc_guard {
+                    matches!(child.try_wait(), Ok(Some(_)))
+                } else {
+                    true
+                }
+            };
+
+            if is_exited {
+                // Managed-fit spawn died on VRAM allocation: shrink the fit
+                // budget ~15% and retry (bounded). Estimates are best-effort;
+                // this makes borderline full-offload attempts self-correcting
+                // instead of failing the load.
+                if oom_detected.load(std::sync::atomic::Ordering::Relaxed)
+                    && managed_fit_active
+                    && oom_retries < 3
+                {
+                    let milli = self
+                        .fit_budget_milli
+                        .load(std::sync::atomic::Ordering::Relaxed);
+                    let next = milli.saturating_sub(150).max(500);
+                    if next < milli {
+                        self.fit_budget_milli
+                            .store(next, std::sync::atomic::Ordering::Relaxed);
+                        println!(
+                            "[FIT] GPU allocation failed - retrying with reduced budget ({} per-mille)",
+                            next
+                        );
+                        let _ = self.stop_server().await;
+                        return Box::pin(
+                            self.start_server_monitored_inner(model_name, oom_retries + 1),
+                        )
+                        .await;
+                    }
+                }
+                if *error_detected.lock().await {
+                    let details = load_errors.lock().await.clone();
+                    let detail = if details.is_empty() {
+                        String::new()
+                    } else {
+                        format!(": {}", details.join(" | "))
+                    };
+                    return Err(anyhow::anyhow!(
+                        "Model load failed{}",
+                        detail
+                    ));
+                }
+                return Err(anyhow::anyhow!("llama-server process exited unexpectedly"));
+            }
+
+            // Fast HTTP health check
+            if self.health_check().await.unwrap_or(false) {
+                println!(
+                    "[LLAMA] HTTP health check = OK (ready in {} ms)",
+                    attempt * 100
+                );
+
+                // Query GPU information from the API after server is ready.
+                // llama.cpp rounds --ctx-size up (e.g. 16000 -> 16128); sync
+                // spawn_ctx_size with the server's real n_ctx so prompt-budget
+                // checks use the truth instead of the requested value.
+                if let Ok(info_str) = self.get_model_info().await {
+                    if let Ok(json) = serde_json::from_str::<serde_json::Value>(&info_str) {
+                        if let Some(n_ctx) = json["default_generation_settings"]["n_ctx"]
+                            .as_u64()
+                        {
+                            let actual = n_ctx as usize;
+                            let requested = self
+                                .spawn_ctx_size
+                                .load(std::sync::atomic::Ordering::Relaxed);
+                            if actual > 0 && actual != requested {
+                                println!(
+                                    "[LLAMA] Server effective n_ctx={} (requested {})",
+                                    actual, requested
+                                );
+                                self.spawn_ctx_size.store(
+                                    actual,
+                                    std::sync::atomic::Ordering::Relaxed,
+                                );
+                            }
+                        }
+                    }
+                }
+
+                return Ok(());
+            }
+        }
+
+        Err(anyhow::anyhow!(
+            "HTTP server did not become ready after 10 seconds"
+        ))
+    }
+
+    /// Decide where the Qwen4 PLE "engram" table is placed.
+    ///
+    /// Returns a llama.cpp `-ot` device name. GPU is only chosen on
+    /// machines with >=32 GiB of total dedicated VRAM AND when
+    /// weights + table + overhead still fit — Q4-class quants never
+    /// do (the ~11.5-21.8 GB table doesn't fit next to them), so they
+    /// keep streaming from CPU RAM/SSD. Anything uncertain falls back
+    /// to "CPU", the safe default.
+    fn qwen4_engram_device(
+        &self,
+        model_path: &std::path::Path,
+        gpu_resolved: Option<&crate::gpu::allocation::ResolvedPlacement>,
+    ) -> String {
+        const GIB: u64 = 1 << 30;
+        let vram: u64 = crate::system::gpu::detect_gpus()
+            .iter()
+            .filter(|g| !g.is_software)
+            .map(|g| g.dedicated_memory_bytes)
+            .sum();
+        if vram < 32 * GIB {
+            return "CPU".to_string();
+        }
+
+        // Engram shard = sibling shard file next to the main GGUF
+        // (Unsloth UD two-file layout). Single-file quants embed the
+        // table inside the main file, so `weights` already includes it.
+        let weights = std::fs::metadata(model_path).map(|m| m.len()).unwrap_or(0);
+        let mut engram = 0u64;
+        if let Some(dir) = model_path.parent() {
+            if let Ok(rd) = std::fs::read_dir(dir) {
+                for e in rd.flatten() {
+                    let p = e.path();
+                    if p == model_path {
+                        continue;
+                    }
+                    let name = p
+                        .file_name()
+                        .map(|n| n.to_string_lossy().to_lowercase())
+                        .unwrap_or_default();
+                    if name.ends_with(".gguf") && name.contains("-of-") {
+                        engram = engram.max(e.metadata().map(|m| m.len()).unwrap_or(0));
+                    }
+                }
+            }
+        }
+        let total = weights.saturating_add(engram);
+        if total == 0 {
+            return "CPU".to_string();
+        }
+        // Fit estimate: weights+table + ~14% buffers + KV/context headroom
+        // + 0.5 GB misc, kept under ~92% of total VRAM.
+        let need = total + total / 7 + 300_000_000 + 500_000_000;
+        if need > vram * 92 / 100 {
+            return "CPU".to_string();
+        }
+
+        // Honor the resolved placement's first device; otherwise ask
+        // llama.cpp which backend device names are usable.
+        if let Some(r) = gpu_resolved {
+            if let Some(d) = r.device_names.first() {
+                return d.clone();
+            }
+        }
+        let devices = crate::gpu::detection::detect_devices(Some(&self.llama_path));
+        if let Some((_, name)) =
+            crate::gpu::compatibility::usable_devices(&devices).into_iter().next()
+        {
+            return name;
+        }
+        "CPU".to_string()
+    }
+}

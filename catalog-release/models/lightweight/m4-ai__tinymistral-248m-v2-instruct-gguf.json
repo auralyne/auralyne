@@ -1,0 +1,147 @@
+{
+  "id": "m4-ai__tinymistral-248m-v2-instruct-gguf",
+  "name": "TinyMistral-248M-v2-Instruct",
+  "publisher": "M4-ai",
+  "description": "TinyMistral-248M-v2 — demo-grade tiny model.",
+  "repo_id": "M4-ai/TinyMistral-248M-v2-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "en",
+    "dataset:HuggingFaceH4/ultrachat_200k",
+    "base_model:Locutusque/TinyMistral-248M-v2-Instruct",
+    "base_model:quantized:Locutusque/TinyMistral-248M-v2-Instruct",
+    "endpoints_compatible"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 0.248,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "TinyMistral-248M-v2-Instruct.Q8_0.gguf",
+          "url": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF/resolve/main/TinyMistral-248M-v2-Instruct.Q8_0.gguf",
+          "size_bytes": 264325088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 264325088
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "TinyMistral-248M-v2-Instruct.Q6_K.gguf",
+          "url": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF/resolve/main/TinyMistral-248M-v2-Instruct.Q6_K.gguf",
+          "size_bytes": 204263008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 204263008
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "TinyMistral-248M-v2-Instruct.Q5_K_M.gguf",
+          "url": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF/resolve/main/TinyMistral-248M-v2-Instruct.Q5_K_M.gguf",
+          "size_bytes": 179229600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 179229600
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "TinyMistral-248M-v2-Instruct.Q4_K_M.gguf",
+          "url": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF/resolve/main/TinyMistral-248M-v2-Instruct.Q4_K_M.gguf",
+          "size_bytes": 155668768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 155668768
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "TinyMistral-248M-v2-Instruct.Q3_K_M.gguf",
+          "url": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF/resolve/main/TinyMistral-248M-v2-Instruct.Q3_K_M.gguf",
+          "size_bytes": 129029760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 129029760
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "TinyMistral-248M-v2-Instruct.Q2_K.gguf",
+          "url": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF/resolve/main/TinyMistral-248M-v2-Instruct.Q2_K.gguf",
+          "size_bytes": 105458816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 105458816
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/M4-ai/TinyMistral-248M-v2-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 76024,
+  "likes": 6,
+  "last_modified": "2024-02-03T20:17:48.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 76,024 downloads, 6 likes"
+}

@@ -1,0 +1,358 @@
+{
+  "id": "dphn__dolphin3.0-llama3.1-8b-gguf",
+  "name": "Dolphin3.0-Llama3.1-8B",
+  "publisher": "dphn",
+  "description": "Dolphin3.0-Llama3.1-8B — uncensored Llama fine-tune.",
+  "repo_id": "dphn/Dolphin3.0-Llama3.1-8B-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "en",
+    "dataset:OpenCoder-LLM/opc-sft-stage1",
+    "dataset:OpenCoder-LLM/opc-sft-stage2",
+    "dataset:microsoft/orca-agentinstruct-1M-v1",
+    "dataset:microsoft/orca-math-word-problems-200k",
+    "dataset:NousResearch/hermes-function-calling-v1",
+    "dataset:AI-MO/NuminaMath-CoT",
+    "dataset:AI-MO/NuminaMath-TIR",
+    "dataset:allenai/tulu-3-sft-mixture",
+    "dataset:cognitivecomputations/dolphin-coder",
+    "dataset:HuggingFaceTB/smoltalk"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-F16.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-F16.gguf",
+          "size_bytes": 16068924224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16068924224
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q8_0.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q8_0.gguf",
+          "size_bytes": 8540788544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8540788544
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q6_K.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q6_K.gguf",
+          "size_bytes": 6596020160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6596020160
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q5_0.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q5_0.gguf",
+          "size_bytes": 5599306624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5599306624
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q5_1.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q5_1.gguf",
+          "size_bytes": 6068348288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6068348288
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q5_K.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q5_K.gguf",
+          "size_bytes": 5733000064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5733000064
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q5_K_M.gguf",
+          "size_bytes": 5733000064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5733000064
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q5_K_S.gguf",
+          "size_bytes": 5599306624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5599306624
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q4_0.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_0.gguf",
+          "size_bytes": 4661223296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4661223296
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q4_1.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_1.gguf",
+          "size_bytes": 5130264960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5130264960
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q4_K.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_K.gguf",
+          "size_bytes": 4920745856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4920745856
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+          "size_bytes": 4920745856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4920745856
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_K_S.gguf",
+          "size_bytes": 4692680576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4692680576
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q3_K.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q3_K.gguf",
+          "size_bytes": 4018928448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4018928448
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q3_K_L.gguf",
+          "size_bytes": 4321966912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4321966912
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q3_K_M.gguf",
+          "size_bytes": 4018928448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4018928448
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q3_K_S.gguf",
+          "size_bytes": 3664509760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3664509760
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Dolphin3.0-Llama3.1-8B-Q2_K.gguf",
+          "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q2_K.gguf",
+          "size_bytes": 3179141120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3179141120
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3.1",
+  "website": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 13,
+  "is_new": true,
+  "downloads": 59360,
+  "likes": 260,
+  "last_modified": "2026-11-21T09:53:30.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 59,360 downloads, 260 likes"
+}

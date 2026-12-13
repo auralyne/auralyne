@@ -1,0 +1,97 @@
+{
+  "id": "lmstudio-community__ministral-3-14b-reasoning-2512-gguf",
+  "name": "Ministral-3-14B-Reasoning-2512",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Ministral-3-14B-Reasoning — Mistral reasoning.",
+  "repo_id": "lmstudio-community/Ministral-3-14B-Reasoning-2512-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:mistralai/Ministral-3-14B-Reasoning-2512",
+    "base_model:quantized:mistralai/Ministral-3-14B-Reasoning-2512",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Ministral-3-14B-Reasoning-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Ministral-3-14B-Reasoning-2512-GGUF/resolve/main/Ministral-3-14B-Reasoning-2512-Q8_0.gguf",
+          "size_bytes": 14359309344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14359309344
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Ministral-3-14B-Reasoning-2512-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Ministral-3-14B-Reasoning-2512-GGUF/resolve/main/Ministral-3-14B-Reasoning-2512-Q6_K.gguf",
+          "size_bytes": 11088407584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11088407584
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Ministral-3-14B-Reasoning-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Ministral-3-14B-Reasoning-2512-GGUF/resolve/main/Ministral-3-14B-Reasoning-2512-Q4_K_M.gguf",
+          "size_bytes": 8239066144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8239066144
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/Ministral-3-14B-Reasoning-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 33390,
+  "likes": 4,
+  "last_modified": "2025-12-02T18:28:26.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 33,390 downloads, 4 likes"
+}

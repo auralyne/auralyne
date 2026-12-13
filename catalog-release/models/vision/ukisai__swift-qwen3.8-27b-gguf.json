@@ -1,0 +1,472 @@
+{
+  "id": "ukisai__swift-qwen3.8-27b-gguf",
+  "name": "Swift-Qwen3.8-27B",
+  "publisher": "ukisai",
+  "description": "Swift-Qwen3.8-27B.",
+  "repo_id": "ukisai/Swift-Qwen3.8-27B-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen3_8",
+    "qwen3_5",
+    "efficient-thinking",
+    "reasoning",
+    "token-efficient",
+    "image-text-to-text",
+    "base_model:ukisai/Swift-Qwen3.8-27b",
+    "base_model:quantized:ukisai/Swift-Qwen3.8-27b",
+    "endpoints_compatible",
+    "imatrix"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 54657734400,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-F16-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-F16-00001-of-00003.gguf",
+          "size_bytes": 19897826112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Swift-Qwen3.8-27B-F16-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-F16-00002-of-00003.gguf",
+          "size_bytes": 19957525952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Swift-Qwen3.8-27B-F16-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-F16-00003-of-00003.gguf",
+          "size_bytes": 14802382336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 29116389280,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q8_0.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q8_0.gguf",
+          "size_bytes": 29116389280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 25171245152,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q6_K_L.gguf",
+          "size_bytes": 25171245152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 20199745696,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q5_K_M.gguf",
+          "size_bytes": 20199745696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 19779250272,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q5_K_S.gguf",
+          "size_bytes": 19779250272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 15972755552,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q4_0.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q4_0.gguf",
+          "size_bytes": 15972755552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 17529563232,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q4_1.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q4_1.gguf",
+          "size_bytes": 17529563232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 19033040992,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q4_K_L.gguf",
+          "size_bytes": 19033040992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 18024380576,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q4_K_M.gguf",
+          "size_bytes": 18024380576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16575850592,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q4_K_S.gguf",
+          "size_bytes": 16575850592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 14335154272,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q3_K_L.gguf",
+          "size_bytes": 14335154272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13616388192,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q3_K_M.gguf",
+          "size_bytes": 13616388192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12952221792,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q3_K_S.gguf",
+          "size_bytes": 12952221792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9896380512,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ2_S.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ2_S.gguf",
+          "size_bytes": 9896380512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 9300863072,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ2_XS.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ2_XS.gguf",
+          "size_bytes": 9300863072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 9093605472,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ2_XXS.gguf",
+          "size_bytes": 9093605472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 15072966752,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ3_M.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ3_M.gguf",
+          "size_bytes": 15072966752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 17654736992,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ4_NL.gguf",
+          "size_bytes": 17654736992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15688288352,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ4_XS.gguf",
+          "size_bytes": 15688288352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 11033880672,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-Q2_K.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-Q2_K.gguf",
+          "size_bytes": 11033880672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 13011941472,
+      "files": [
+        {
+          "filename": "Swift-Qwen3.8-27B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF/resolve/main/Swift-Qwen3.8-27B-IQ3_XS.gguf",
+          "size_bytes": 13011941472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 24,
+  "is_new": true,
+  "downloads": 413732,
+  "likes": 485,
+  "last_modified": "2026-10-01T14:18:23.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 413,732 downloads, 485 likes"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "ggml-org__stories15m_moe",
+  "name": "stories15M_MOE",
+  "publisher": "ggml-org",
+  "description": "Stories15M MoE — tiny test model.",
+  "repo_id": "ggml-org/stories15M_MOE",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "mixtral",
+    "text-generation",
+    "text-generation-inference",
+    "endpoints_compatible"
+  ],
+  "architecture": "mixtral",
+  "is_moe": true,
+  "total_params_b": 0.015,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "stories15M_MOE-F16.gguf",
+          "url": "https://huggingface.co/ggml-org/stories15M_MOE/resolve/main/stories15M_MOE-F16.gguf",
+          "size_bytes": 73466432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 73466432
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "stories15M_MOE-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/stories15M_MOE/resolve/main/stories15M_MOE-Q8_0.gguf",
+          "size_bytes": 39390272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 39390272
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "moe_shakespeare15M.gguf",
+          "url": "https://huggingface.co/ggml-org/stories15M_MOE/resolve/main/moe_shakespeare15M.gguf",
+          "size_bytes": 16364896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16364896
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/ggml-org/stories15M_MOE",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 42607,
+  "likes": 8,
+  "last_modified": "2024-08-05T21:45:59.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 42,607 downloads, 8 likes"
+}

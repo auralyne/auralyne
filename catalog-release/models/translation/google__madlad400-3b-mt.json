@@ -1,0 +1,68 @@
+{
+  "id": "google__madlad400-3b-mt",
+  "name": "madlad400-3b-mt",
+  "publisher": "google",
+  "description": "Google madlad400-3B-MT — multilingual machine translation specialist.",
+  "repo_id": "google/madlad400-3b-mt",
+  "categories": [
+    "lightweight",
+    "translation"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "t5",
+    "text2text-generation",
+    "text-generation-inference",
+    "translation",
+    "multilingual",
+    "en",
+    "ru",
+    "es",
+    "fr"
+  ],
+  "architecture": "yi",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "model-q4k.gguf",
+          "url": "https://huggingface.co/google/madlad400-3b-mt/resolve/main/model-q4k.gguf",
+          "size_bytes": 1654597280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1654597280
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/google/madlad400-3b-mt",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": false,
+  "downloads": 228682,
+  "likes": 245,
+  "last_modified": "2023-11-27T15:58:35.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 228,682 downloads, 245 likes"
+}

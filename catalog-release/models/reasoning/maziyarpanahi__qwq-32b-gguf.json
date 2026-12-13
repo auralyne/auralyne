@@ -1,0 +1,221 @@
+{
+  "id": "maziyarpanahi__qwq-32b-gguf",
+  "name": "QwQ-32B",
+  "publisher": "MaziyarPanahi",
+  "description": "QwQ-32B — Alibaba reasoning model, strong math.",
+  "repo_id": "MaziyarPanahi/QwQ-32B-GGUF",
+  "categories": [
+    "generalist",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:Qwen/QwQ-32B",
+    "base_model:quantized:Qwen/QwQ-32B"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q8_0.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q8_0.gguf",
+          "size_bytes": 34821493792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 34821493792
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q6_K.gguf",
+          "size_bytes": 26886763552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26886763552
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q5_K_M.gguf",
+          "size_bytes": 23262766112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23262766112
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q5_K_S.gguf",
+          "size_bytes": 22638863392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22638863392
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q4_K_M.gguf",
+          "size_bytes": 19851944992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 19851944992
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q4_K_S.gguf",
+          "size_bytes": 18785018912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18785018912
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q3_K_L.gguf",
+          "size_bytes": 17247687712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17247687712
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q3_K_M.gguf",
+          "size_bytes": 15935656992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15935656992
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q3_K_S.gguf",
+          "size_bytes": 14392939552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14392939552
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "QwQ-32B.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF/resolve/main/QwQ-32B.Q2_K.gguf",
+          "size_bytes": 12313707552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12313707552
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/QwQ-32B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 59216,
+  "likes": 4,
+  "last_modified": "2025-03-07T08:44:18.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 59,216 downloads, 4 likes"
+}

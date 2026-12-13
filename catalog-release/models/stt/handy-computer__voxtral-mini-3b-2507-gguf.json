@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__voxtral-mini-3b-2507-gguf",
+  "name": "Voxtral-Mini-3B-2507",
+  "publisher": "handy-computer",
+  "description": "Voxtral-Mini-3B-2507 — Mistral speech model.",
+  "repo_id": "handy-computer/Voxtral-Mini-3B-2507-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "voxtral",
+    "audio-llm",
+    "multilingual",
+    "automatic-speech-recognition",
+    "en",
+    "fr",
+    "de",
+    "es"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf/resolve/main/Voxtral-Mini-3B-2507-BF16.gguf",
+          "size_bytes": 9365764768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9365764768
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf/resolve/main/Voxtral-Mini-3B-2507-F16.gguf",
+          "size_bytes": 9376578208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9376578208
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf/resolve/main/Voxtral-Mini-3B-2507-Q8_0.gguf",
+          "size_bytes": 5000084128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5000084128
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf/resolve/main/Voxtral-Mini-3B-2507-Q6_K.gguf",
+          "size_bytes": 3869489824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3869489824
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf/resolve/main/Voxtral-Mini-3B-2507-Q5_K_M.gguf",
+          "size_bytes": 3464182432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3464182432
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf/resolve/main/Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+          "size_bytes": 2984721056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2984721056
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/handy-computer/Voxtral-Mini-3B-2507-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 222527,
+  "likes": 4,
+  "last_modified": "2026-10-16T08:29:53.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 222,527 downloads, 4 likes"
+}

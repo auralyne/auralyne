@@ -1,0 +1,100 @@
+{
+  "id": "ggml-org__glm-4.6v-gguf",
+  "name": "GLM-4.6V",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org GLM-4.6V — Z.ai vision-language model.",
+  "repo_id": "ggml-org/GLM-4.6V-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:zai-org/GLM-4.6V",
+    "base_model:quantized:zai-org/GLM-4.6V",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "GLM-4.6V-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/GLM-4.6V-GGUF/resolve/main/GLM-4.6V-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 39838052448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-4.6V-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/GLM-4.6V-GGUF/resolve/main/GLM-4.6V-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 39831102144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-4.6V-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/GLM-4.6V-GGUF/resolve/main/GLM-4.6V-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 33943098912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 113612253504
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "GLM-4.6V-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/GLM-4.6V-GGUF/resolve/main/GLM-4.6V-Q4_K_M.gguf",
+          "size_bytes": 70448211840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 70448211840
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/GLM-4.6V-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 40697,
+  "likes": 7,
+  "last_modified": "2026-01-15T21:20:36.000Z",
+  "hardware_min_ram_gb": 72,
+  "hardware_rec_vram_gb": 74,
+  "notes": "HF: 40,697 downloads, 7 likes"
+}

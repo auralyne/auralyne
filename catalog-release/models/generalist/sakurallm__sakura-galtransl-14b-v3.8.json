@@ -1,0 +1,110 @@
+{
+  "id": "sakurallm__sakura-galtransl-14b-v3.8",
+  "name": "Sakura-GalTransl-14B-v3.8",
+  "publisher": "SakuraLLM",
+  "description": "SakuraLLM Sakura-GalTransl-14B v3.8 — Galician translation.",
+  "repo_id": "SakuraLLM/Sakura-GalTransl-14B-v3.8",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Sakura-Galtransl-14B-v3-Q5_K_S.gguf",
+          "url": "https://huggingface.co/SakuraLLM/Sakura-GalTransl-14B-v3.8/resolve/main/Sakura-Galtransl-14B-v3-Q5_K_S.gguf",
+          "size_bytes": 10266553632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10266553632
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Sakura-Galtransl-14B-v3.8-Q4_K_M.gguf",
+          "url": "https://huggingface.co/SakuraLLM/Sakura-GalTransl-14B-v3.8/resolve/main/Sakura-Galtransl-14B-v3.8-Q4_K_M.gguf",
+          "size_bytes": 8988108096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8988108096
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Sakura-Galtransl-14B-v3.7-IQ4_XS.gguf",
+          "url": "https://huggingface.co/SakuraLLM/Sakura-GalTransl-14B-v3.8/resolve/main/Sakura-Galtransl-14B-v3.7-IQ4_XS.gguf",
+          "size_bytes": 8186193216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8186193216
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Sakura-Galtransl-14B-v3.8.gguf",
+          "url": "https://huggingface.co/SakuraLLM/Sakura-GalTransl-14B-v3.8/resolve/main/Sakura-Galtransl-14B-v3.8.gguf",
+          "size_bytes": 12124681536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12124681536
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-nc-sa-4.0",
+  "website": "https://huggingface.co/SakuraLLM/Sakura-GalTransl-14B-v3.8",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 32394,
+  "likes": 44,
+  "last_modified": "2025-09-11T00:06:50.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 32,394 downloads, 44 likes"
+}

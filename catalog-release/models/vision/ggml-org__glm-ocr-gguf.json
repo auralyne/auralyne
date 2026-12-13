@@ -1,0 +1,80 @@
+{
+  "id": "ggml-org__glm-ocr-gguf",
+  "name": "GLM-OCR",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org GLM-OCR — document OCR specialist.",
+  "repo_id": "ggml-org/GLM-OCR-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:zai-org/GLM-OCR",
+    "base_model:quantized:zai-org/GLM-OCR",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "GLM-OCR-f16.gguf",
+          "url": "https://huggingface.co/ggml-org/GLM-OCR-GGUF/resolve/main/GLM-OCR-f16.gguf",
+          "size_bytes": 1785771648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1785771648
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "GLM-OCR-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/GLM-OCR-GGUF/resolve/main/GLM-OCR-Q8_0.gguf",
+          "size_bytes": 950433408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 950433408
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/GLM-OCR-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": false,
+  "downloads": 92900,
+  "likes": 125,
+  "last_modified": "2026-03-10T06:44:23.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 92,900 downloads, 125 likes"
+}

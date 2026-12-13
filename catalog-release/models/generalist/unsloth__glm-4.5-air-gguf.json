@@ -1,0 +1,678 @@
+{
+  "id": "unsloth__glm-4.5-air-gguf",
+  "name": "GLM-4.5-Air",
+  "publisher": "unsloth",
+  "description": "unsloth GLM-4.5-Air — Z.ai MoE.",
+  "repo_id": "unsloth/GLM-4.5-Air-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "unsloth",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:zai-org/GLM-4.5-Air",
+    "base_model:quantized:zai-org/GLM-4.5-Air",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 220997406080,
+      "files": [
+        {
+          "filename": "BF16/GLM-4.5-Air-BF16-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/BF16/GLM-4.5-Air-BF16-00001-of-00005.gguf",
+          "size_bytes": 49820314848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/GLM-4.5-Air-BF16-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/BF16/GLM-4.5-Air-BF16-00002-of-00005.gguf",
+          "size_bytes": 49793597056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/GLM-4.5-Air-BF16-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/BF16/GLM-4.5-Air-BF16-00003-of-00005.gguf",
+          "size_bytes": 48572097408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/GLM-4.5-Air-BF16-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/BF16/GLM-4.5-Air-BF16-00004-of-00005.gguf",
+          "size_bytes": 49793597056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/GLM-4.5-Air-BF16-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/BF16/GLM-4.5-Air-BF16-00005-of-00005.gguf",
+          "size_bytes": 23017799712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 117456506240,
+      "files": [
+        {
+          "filename": "Q8_0/GLM-4.5-Air-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q8_0/GLM-4.5-Air-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 49793116576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/GLM-4.5-Air-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q8_0/GLM-4.5-Air-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 49788877664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/GLM-4.5-Air-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q8_0/GLM-4.5-Air-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 17874512000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 101557079424,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/GLM-4.5-Air-UD-Q6_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q6_K_XL/GLM-4.5-Air-UD-Q6_K_XL-00001-of-00003.gguf",
+          "size_bytes": 49817607200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-4.5-Air-UD-Q6_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q6_K_XL/GLM-4.5-Air-UD-Q6_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49467993536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-4.5-Air-UD-Q6_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q6_K_XL/GLM-4.5-Air-UD-Q6_K_XL-00003-of-00003.gguf",
+          "size_bytes": 2271478688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 83519589632,
+      "files": [
+        {
+          "filename": "Q5_K_M/GLM-4.5-Air-Q5_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q5_K_M/GLM-4.5-Air-Q5_K_M-00001-of-00002.gguf",
+          "size_bytes": 49912654752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/GLM-4.5-Air-Q5_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q5_K_M/GLM-4.5-Air-Q5_K_M-00002-of-00002.gguf",
+          "size_bytes": 33606934880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 78417661216,
+      "files": [
+        {
+          "filename": "Q5_K_S/GLM-4.5-Air-Q5_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q5_K_S/GLM-4.5-Air-Q5_K_S-00001-of-00002.gguf",
+          "size_bytes": 49931667232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/GLM-4.5-Air-Q5_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q5_K_S/GLM-4.5-Air-Q5_K_S-00002-of-00002.gguf",
+          "size_bytes": 28485993984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 82845023520,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/GLM-4.5-Air-UD-Q5_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q5_K_XL/GLM-4.5-Air-UD-Q5_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49924337920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/GLM-4.5-Air-UD-Q5_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q5_K_XL/GLM-4.5-Air-UD-Q5_K_XL-00002-of-00002.gguf",
+          "size_bytes": 32920685600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 62781050112,
+      "files": [
+        {
+          "filename": "Q4_0/GLM-4.5-Air-Q4_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_0/GLM-4.5-Air-Q4_0-00001-of-00002.gguf",
+          "size_bytes": 49734890208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/GLM-4.5-Air-Q4_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_0/GLM-4.5-Air-Q4_0-00002-of-00002.gguf",
+          "size_bytes": 13046159904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 69407886592,
+      "files": [
+        {
+          "filename": "Q4_1/GLM-4.5-Air-Q4_1-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_1/GLM-4.5-Air-Q4_1-00001-of-00002.gguf",
+          "size_bytes": 49588338464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/GLM-4.5-Air-Q4_1-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_1/GLM-4.5-Air-Q4_1-00002-of-00002.gguf",
+          "size_bytes": 19819548128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 72975748384,
+      "files": [
+        {
+          "filename": "Q4_K_M/GLM-4.5-Air-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_K_M/GLM-4.5-Air-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 50000746752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/GLM-4.5-Air-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_K_M/GLM-4.5-Air-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 22975001632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 67033386240,
+      "files": [
+        {
+          "filename": "Q4_K_S/GLM-4.5-Air-Q4_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_K_S/GLM-4.5-Air-Q4_K_S-00001-of-00002.gguf",
+          "size_bytes": 49904313792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/GLM-4.5-Air-Q4_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q4_K_S/GLM-4.5-Air-Q4_K_S-00002-of-00002.gguf",
+          "size_bytes": 17129072448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 67721071872,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/GLM-4.5-Air-UD-Q4_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q4_K_XL/GLM-4.5-Air-UD-Q4_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49580287296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/GLM-4.5-Air-UD-Q4_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q4_K_XL/GLM-4.5-Air-UD-Q4_K_XL-00002-of-00002.gguf",
+          "size_bytes": 18140784576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 57203694848,
+      "files": [
+        {
+          "filename": "Q3_K_M/GLM-4.5-Air-Q3_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q3_K_M/GLM-4.5-Air-Q3_K_M-00001-of-00002.gguf",
+          "size_bytes": 49958754976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/GLM-4.5-Air-Q3_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q3_K_M/GLM-4.5-Air-Q3_K_M-00002-of-00002.gguf",
+          "size_bytes": 7244939872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 52655381792,
+      "files": [
+        {
+          "filename": "Q3_K_S/GLM-4.5-Air-Q3_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q3_K_S/GLM-4.5-Air-Q3_K_S-00001-of-00002.gguf",
+          "size_bytes": 49839534784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/GLM-4.5-Air-Q3_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/Q3_K_S/GLM-4.5-Air-Q3_K_S-00002-of-00002.gguf",
+          "size_bytes": 2815847008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 54785805600,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/GLM-4.5-Air-UD-Q3_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q3_K_XL/GLM-4.5-Air-UD-Q3_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49926035200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/GLM-4.5-Air-UD-Q3_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q3_K_XL/GLM-4.5-Air-UD-Q3_K_XL-00002-of-00002.gguf",
+          "size_bytes": 4859770400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 40061520960,
+      "files": [
+        {
+          "filename": "GLM-4.5-Air-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/GLM-4.5-Air-UD-IQ1_M.gguf",
+          "size_bytes": 40061520960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 38503140416,
+      "files": [
+        {
+          "filename": "GLM-4.5-Air-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/GLM-4.5-Air-UD-IQ1_S.gguf",
+          "size_bytes": 38503140416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 42682240064,
+      "files": [
+        {
+          "filename": "GLM-4.5-Air-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/GLM-4.5-Air-UD-IQ2_XXS.gguf",
+          "size_bytes": 42682240064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 62710615296,
+      "files": [
+        {
+          "filename": "IQ4_NL/GLM-4.5-Air-IQ4_NL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/IQ4_NL/GLM-4.5-Air-IQ4_NL-00001-of-00002.gguf",
+          "size_bytes": 49989059680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/GLM-4.5-Air-IQ4_NL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/IQ4_NL/GLM-4.5-Air-IQ4_NL-00002-of-00002.gguf",
+          "size_bytes": 12721555616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 60480900352,
+      "files": [
+        {
+          "filename": "IQ4_XS/GLM-4.5-Air-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/IQ4_XS/GLM-4.5-Air-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 49906712160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/GLM-4.5-Air-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/IQ4_XS/GLM-4.5-Air-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 10574188192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 47444888640,
+      "files": [
+        {
+          "filename": "GLM-4.5-Air-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/GLM-4.5-Air-UD-Q2_K_XL.gguf",
+          "size_bytes": 47444888640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 127740333440,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/GLM-4.5-Air-UD-Q8_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q8_K_XL/GLM-4.5-Air-UD-Q8_K_XL-00001-of-00003.gguf",
+          "size_bytes": 49786100928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/GLM-4.5-Air-UD-Q8_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q8_K_XL/GLM-4.5-Air-UD-Q8_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49975655264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/GLM-4.5-Air-UD-Q8_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF/resolve/main/UD-Q8_K_XL/GLM-4.5-Air-UD-Q8_K_XL-00003-of-00003.gguf",
+          "size_bytes": 27978577248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 9,
+  "is_new": false,
+  "downloads": 130169,
+  "likes": 192,
+  "last_modified": "2025-12-25T17:45:13.000Z",
+  "hardware_min_ram_gb": 40,
+  "hardware_rec_vram_gb": 42,
+  "notes": "HF: 130,169 downloads, 192 likes · curated"
+}

@@ -1,0 +1,284 @@
+{
+  "id": "bartowski__gemma-2-2b-it-abliterated-gguf",
+  "name": "gemma-2-2b-it-abliterated",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Gemma-2-2B-it abliterated — old small model, uncensored.",
+  "repo_id": "bartowski/gemma-2-2b-it-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "en",
+    "base_model:IlyaGusev/gemma-2-2b-it-abliterated",
+    "base_model:quantized:IlyaGusev/gemma-2-2b-it-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-f32.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-f32.gguf",
+          "size_bytes": 10463413856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10463413856
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q8_0.gguf",
+          "size_bytes": 2784495488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2784495488
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q6_K_L.gguf",
+          "size_bytes": 2294241152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2294241152
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q5_K_L.gguf",
+          "size_bytes": 2066126720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2066126720
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q5_K_M.gguf",
+          "size_bytes": 1923278720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1923278720
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q5_K_S.gguf",
+          "size_bytes": 1882544000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1882544000
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q4_K_L.gguf",
+          "size_bytes": 1851430784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1851430784
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q4_K_M.gguf",
+          "size_bytes": 1708582784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1708582784
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q4_K_S.gguf",
+          "size_bytes": 1638651776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1638651776
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q3_K_L.gguf",
+          "size_bytes": 1550436224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1550436224
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q3_K_XL.gguf",
+          "size_bytes": 1693284224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1693284224
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-IQ3_M.gguf",
+          "size_bytes": 1393561472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1393561472
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-IQ4_XS.gguf",
+          "size_bytes": 1566250880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1566250880
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "gemma-2-2b-it-abliterated-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF/resolve/main/gemma-2-2b-it-abliterated-Q2_K_L.gguf",
+          "size_bytes": 1372678016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1372678016
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "gemma",
+  "website": "https://huggingface.co/bartowski/gemma-2-2b-it-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 38468,
+  "likes": 99,
+  "last_modified": "2024-08-05T19:14:03.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 38,468 downloads, 99 likes"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "jiunsong__supergemma4-26b-uncensored-gguf-v2",
+  "name": "supergemma4-26b-uncensored-gguf-v2",
+  "publisher": "Jiunsong",
+  "description": "Uncensored v2 supergemma4-26B — merge, uncensored.",
+  "repo_id": "Jiunsong/supergemma4-26b-uncensored-gguf-v2",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "gemma4",
+    "uncensored",
+    "fast",
+    "llama.cpp",
+    "apple-silicon",
+    "conversational",
+    "korean",
+    "coding",
+    "tool-use",
+    "text-generation",
+    "en"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 26,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "supergemma4-26b-uncensored-fast-v2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Jiunsong/supergemma4-26b-uncensored-gguf-v2/resolve/main/supergemma4-26b-uncensored-fast-v2-Q4_K_M.gguf",
+          "size_bytes": 16796015232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16796015232
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "gemma",
+  "website": "https://huggingface.co/Jiunsong/supergemma4-26b-uncensored-gguf-v2",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 51,
+  "is_new": false,
+  "downloads": 22993,
+  "likes": 1024,
+  "last_modified": "2026-04-12T13:42:43.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 22,993 downloads, 1024 likes"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "edge0__edge0-120b-q3k",
+  "name": "Edge0-120B-q3k",
+  "publisher": "Edge0",
+  "description": "Edge0-120B Q3_K — large MoE at low quant, needs big VRAM.",
+  "repo_id": "Edge0/Edge0-120B-q3k",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "edge0",
+    "gguf",
+    "moe",
+    "edge-inference",
+    "latent-moe",
+    "4-bit",
+    "agent",
+    "coding",
+    "cuda",
+    "text-generation",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:quantized:Qwen/Qwen3.8-Flash-Next"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "FP8",
+      "total_bytes": 51200246112,
+      "files": [
+        {
+          "filename": "ple-fp8.gguf",
+          "url": "https://huggingface.co/Edge0/Edge0-120B-q3k/resolve/main/ple-fp8.gguf",
+          "size_bytes": 51200246112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "FP8",
+  "license": "other",
+  "website": "https://huggingface.co/Edge0/Edge0-120B-q3k",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 96868,
+  "likes": 27,
+  "last_modified": "2026-11-21T08:52:43.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 96,868 downloads, 27 likes"
+}

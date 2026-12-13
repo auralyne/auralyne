@@ -1,0 +1,252 @@
+{
+  "id": "mradermacher__qwen3-8b-abliterated-gguf",
+  "name": "Qwen3-8B-abliterated",
+  "publisher": "mradermacher",
+  "description": "Abliterated Qwen3-8B.",
+  "repo_id": "mradermacher/Qwen3-8B-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliteration",
+    "abliterated",
+    "en",
+    "base_model:mlabonne/Qwen3-8B-abliterated",
+    "base_model:quantized:mlabonne/Qwen3-8B-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.f16.gguf",
+          "size_bytes": 16388044032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16388044032
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q8_0.gguf",
+          "size_bytes": 8709518592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8709518592
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q6_K.gguf",
+          "size_bytes": 6725899520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6725899520
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q5_K_M.gguf",
+          "size_bytes": 5851112704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5851112704
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q5_K_S.gguf",
+          "size_bytes": 5720761600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5720761600
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q4_K_M.gguf",
+          "size_bytes": 5027783936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5027783936
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q4_K_S.gguf",
+          "size_bytes": 4802012416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4802012416
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q3_K_L.gguf",
+          "size_bytes": 4431394048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4431394048
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q3_K_M.gguf",
+          "size_bytes": 4124161280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4124161280
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q3_K_S.gguf",
+          "size_bytes": 3769611520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3769611520
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.IQ4_XS.gguf",
+          "size_bytes": 4593296640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4593296640
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3-8B-abliterated.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF/resolve/main/Qwen3-8B-abliterated.Q2_K.gguf",
+          "size_bytes": 3281732864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3281732864
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Qwen3-8B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 27902,
+  "likes": 1,
+  "last_modified": "2025-07-11T04:07:00.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 27,902 downloads, 1 likes"
+}

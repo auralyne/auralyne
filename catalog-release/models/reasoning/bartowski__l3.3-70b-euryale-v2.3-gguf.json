@@ -1,0 +1,457 @@
+{
+  "id": "bartowski__l3.3-70b-euryale-v2.3-gguf",
+  "name": "L3.3-70B-Euryale-v2.3",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of L3.3-70B-Euryale-v2.3 — roleplay fine-tune, needs big VRAM.",
+  "repo_id": "bartowski/L3.3-70B-Euryale-v2.3-GGUF",
+  "categories": [
+    "generalist",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "generated_from_trainer",
+    "text-generation",
+    "base_model:Sao10K/L3.3-70B-Euryale-v2.3",
+    "base_model:quantized:Sao10K/L3.3-70B-Euryale-v2.3",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 70,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 74975054624,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q8_0/L3.3-70B-Euryale-v2.3-Q8_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q8_0/L3.3-70B-Euryale-v2.3-Q8_0-00001-of-00002.gguf",
+          "size_bytes": 39927003680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q8_0/L3.3-70B-Euryale-v2.3-Q8_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q8_0/L3.3-70B-Euryale-v2.3-Q8_0-00002-of-00002.gguf",
+          "size_bytes": 35048050944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 57888148544,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q6_K/L3.3-70B-Euryale-v2.3-Q6_K-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q6_K/L3.3-70B-Euryale-v2.3-Q6_K-00001-of-00002.gguf",
+          "size_bytes": 39953847936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q6_K/L3.3-70B-Euryale-v2.3-Q6_K-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q6_K/L3.3-70B-Euryale-v2.3-Q6_K-00002-of-00002.gguf",
+          "size_bytes": 17934300608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 49949822016,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q5_K_M/L3.3-70B-Euryale-v2.3-Q5_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q5_K_M/L3.3-70B-Euryale-v2.3-Q5_K_M-00001-of-00002.gguf",
+          "size_bytes": 39987554784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q5_K_M/L3.3-70B-Euryale-v2.3-Q5_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q5_K_M/L3.3-70B-Euryale-v2.3-Q5_K_M-00002-of-00002.gguf",
+          "size_bytes": 9962267232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 48657451872,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q5_K_S.gguf",
+          "size_bytes": 48657451872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 40116538208,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q4_0.gguf",
+          "size_bytes": 40116538208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 43300195168,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q4_K_L.gguf",
+          "size_bytes": 43300195168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 42520398688,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q4_K_M.gguf",
+          "size_bytes": 42520398688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 40347224928,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q4_K_S.gguf",
+          "size_bytes": 40347224928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 37140597600,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q3_K_L.gguf",
+          "size_bytes": 37140597600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 34267499360,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q3_K_M.gguf",
+          "size_bytes": 34267499360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 30912056160,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q3_K_S.gguf",
+          "size_bytes": 30912056160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 38059936608,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q3_K_XL.gguf",
+          "size_bytes": 38059936608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 16751201120,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ1_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ1_M.gguf",
+          "size_bytes": 16751201120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 21142113120,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ2_XS.gguf",
+          "size_bytes": 21142113120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 19097389920,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ2_XXS.gguf",
+          "size_bytes": 19097389920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 31937039200,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ3_M.gguf",
+          "size_bytes": 31937039200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 40053623648,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ4_NL.gguf",
+          "size_bytes": 40053623648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 37902666592,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ4_XS.gguf",
+          "size_bytes": 37902666592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 27401161568,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-Q2_K_L.gguf",
+          "size_bytes": 27401161568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 27469499232,
+      "files": [
+        {
+          "filename": "L3.3-70B-Euryale-v2.3-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF/resolve/main/L3.3-70B-Euryale-v2.3-IQ3_XXS.gguf",
+          "size_bytes": 27469499232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3",
+  "website": "https://huggingface.co/bartowski/L3.3-70B-Euryale-v2.3-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 34898,
+  "likes": 11,
+  "last_modified": "2024-12-10T00:22:28.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 34,898 downloads, 11 likes"
+}

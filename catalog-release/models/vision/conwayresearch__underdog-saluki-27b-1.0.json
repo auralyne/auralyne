@@ -1,0 +1,72 @@
+{
+  "id": "conwayresearch__underdog-saluki-27b-1.0",
+  "name": "Underdog-Saluki-27B-1.0",
+  "publisher": "ConwayResearch",
+  "description": "Underdog-Saluki-27B v1.0 — ConwayResearch reasoning model, niche but capable.",
+  "repo_id": "ConwayResearch/Underdog-Saluki-27B-1.0",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "2-bit",
+    "tool-calling",
+    "function-calling",
+    "agents",
+    "qwen3.8",
+    "text-generation",
+    "en",
+    "base_model:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "base_model:quantized:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 7898369152,
+      "files": [
+        {
+          "filename": "Underdog-Saluki-27B-1.0-IQ2-mix.gguf",
+          "url": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0/resolve/main/Underdog-Saluki-27B-1.0-IQ2-mix.gguf",
+          "size_bytes": 7898369152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ2_XS",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 36,
+  "is_new": true,
+  "downloads": 431123,
+  "likes": 729,
+  "last_modified": "2026-11-05T04:47:50.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 431,123 downloads, 729 likes"
+}

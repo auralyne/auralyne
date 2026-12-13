@@ -1,0 +1,103 @@
+{
+  "id": "davidau__openai-gpt-oss-20b-heretic-uncensored-neo-imatrix-gguf",
+  "name": "OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix",
+  "publisher": "DavidAU",
+  "description": "DavidAU heretic/uncensored NEO-imatrix of gpt-oss-20b.",
+  "repo_id": "DavidAU/OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix-gguf",
+  "categories": [
+    "coding",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "gpt_oss",
+    "gpt-oss",
+    "openai",
+    "mxfp4",
+    "programming",
+    "code generation",
+    "code",
+    "coding",
+    "coder",
+    "chat",
+    "reasoning"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 20,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "OpenAI-20B-NEO-CODE-DI-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/DavidAU/OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix-gguf/resolve/main/OpenAI-20B-NEO-CODE-DI-Uncensored-Q8_0.gguf",
+          "size_bytes": 22080933344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 22080933344
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "OpenAI-20B-NEO-Uncensored2-Q5_1.gguf",
+          "url": "https://huggingface.co/DavidAU/OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix-gguf/resolve/main/OpenAI-20B-NEO-Uncensored2-Q5_1.gguf",
+          "size_bytes": 16452837312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16452837312
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "OpenAI-20B-NEO-CODEPlus16-Uncensored-IQ4_NL.gguf",
+          "url": "https://huggingface.co/DavidAU/OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix-gguf/resolve/main/OpenAI-20B-NEO-CODEPlus16-Uncensored-IQ4_NL.gguf",
+          "size_bytes": 12648265184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12648265184
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/DavidAU/OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": true,
+  "downloads": 81745,
+  "likes": 222,
+  "last_modified": "2026-11-09T05:02:48.000Z",
+  "hardware_min_ram_gb": 13,
+  "hardware_rec_vram_gb": 15,
+  "notes": "HF: 81,745 downloads, 222 likes"
+}

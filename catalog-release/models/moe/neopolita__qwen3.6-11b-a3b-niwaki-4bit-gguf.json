@@ -1,0 +1,78 @@
+{
+  "id": "neopolita__qwen3.6-11b-a3b-niwaki-4bit-gguf",
+  "name": "Qwen3.6-11B-A3B-Niwaki-4bit",
+  "publisher": "neopolita",
+  "description": "Niwaki 4-bit Qwen3.6-11B-A3B.",
+  "repo_id": "neopolita/Qwen3.6-11B-A3B-Niwaki-4bit-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "moe",
+    "pruning",
+    "mixture-of-experts",
+    "text-generation",
+    "base_model:neopolita/Qwen3.6-11B-A3B-Niwaki-4bit-mlx",
+    "base_model:quantized:neopolita/Qwen3.6-11B-A3B-Niwaki-4bit-mlx",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 11,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 12938807616,
+      "files": [
+        {
+          "filename": "Qwen3.6-11B-A3B-Niwaki-4bit-Q4_K_M.gguf",
+          "url": "https://huggingface.co/neopolita/Qwen3.6-11B-A3B-Niwaki-4bit-GGUF/resolve/main/Qwen3.6-11B-A3B-Niwaki-4bit-Q4_K_M.gguf",
+          "size_bytes": 7031953568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.6-11B-A3B-Niwaki-4bit-UD-Q3K.gguf",
+          "url": "https://huggingface.co/neopolita/Qwen3.6-11B-A3B-Niwaki-4bit-GGUF/resolve/main/Qwen3.6-11B-A3B-Niwaki-4bit-UD-Q3K.gguf",
+          "size_bytes": 5906854048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/neopolita/Qwen3.6-11B-A3B-Niwaki-4bit-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 44590,
+  "likes": 4,
+  "last_modified": "2026-08-09T16:43:37.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 44,590 downloads, 4 likes"
+}

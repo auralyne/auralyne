@@ -1,0 +1,793 @@
+{
+  "id": "unsloth__mistral-small-4-119b-2603-gguf",
+  "name": "Mistral-Small-4-119B-2603",
+  "publisher": "unsloth",
+  "description": "unsloth Mistral-Small-4-119B — large.",
+  "repo_id": "unsloth/Mistral-Small-4-119B-2603-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "vLLM",
+    "unsloth",
+    "ar",
+    "en",
+    "fr",
+    "es",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "ja"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 119,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 237992005728,
+      "files": [
+        {
+          "filename": "BF16/Mistral-Small-4-119B-2603-BF16-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/BF16/Mistral-Small-4-119B-2603-BF16-00001-of-00006.gguf",
+          "size_bytes": 45756464352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Mistral-Small-4-119B-2603-BF16-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/BF16/Mistral-Small-4-119B-2603-BF16-00002-of-00006.gguf",
+          "size_bytes": 45857122464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Mistral-Small-4-119B-2603-BF16-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/BF16/Mistral-Small-4-119B-2603-BF16-00003-of-00006.gguf",
+          "size_bytes": 48113156160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Mistral-Small-4-119B-2603-BF16-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/BF16/Mistral-Small-4-119B-2603-BF16-00004-of-00006.gguf",
+          "size_bytes": 48004606304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Mistral-Small-4-119B-2603-BF16-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/BF16/Mistral-Small-4-119B-2603-BF16-00005-of-00006.gguf",
+          "size_bytes": 45857122560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Mistral-Small-4-119B-2603-BF16-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/BF16/Mistral-Small-4-119B-2603-BF16-00006-of-00006.gguf",
+          "size_bytes": 4403533888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 126472999072,
+      "files": [
+        {
+          "filename": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Q8_0/Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Q8_0/Mistral-Small-4-119B-2603-Q8_0-00002-of-00004.gguf",
+          "size_bytes": 49907902432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Q8_0/Mistral-Small-4-119B-2603-Q8_0-00003-of-00004.gguf",
+          "size_bytes": 49897984704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Q8_0/Mistral-Small-4-119B-2603-Q8_0-00004-of-00004.gguf",
+          "size_bytes": 26659236320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 108269719680,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00001-of-00004.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49068955648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00003-of-00004.gguf",
+          "size_bytes": 48538944224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q6_K_XL/Mistral-Small-4-119B-2603-UD-Q6_K_XL-00004-of-00004.gguf",
+          "size_bytes": 10653944192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "MXFP4",
+      "total_bytes": 71812829184,
+      "files": [
+        {
+          "filename": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00002-of-00003.gguf",
+          "size_bytes": 48912374208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00003-of-00003.gguf",
+          "size_bytes": 22892579360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 89160470528,
+      "files": [
+        {
+          "filename": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00002-of-00003.gguf",
+          "size_bytes": 49748260960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00003-of-00003.gguf",
+          "size_bytes": 39404333952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 83556880384,
+      "files": [
+        {
+          "filename": "UD-Q5_K_S/Mistral-Small-4-119B-2603-UD-Q5_K_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_S/Mistral-Small-4-119B-2603-UD-Q5_K_S-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Mistral-Small-4-119B-2603-UD-Q5_K_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_S/Mistral-Small-4-119B-2603-UD-Q5_K_S-00002-of-00003.gguf",
+          "size_bytes": 49810084224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Mistral-Small-4-119B-2603-UD-Q5_K_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_S/Mistral-Small-4-119B-2603-UD-Q5_K_S-00003-of-00003.gguf",
+          "size_bytes": 33738920544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 89445683200,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Mistral-Small-4-119B-2603-UD-Q5_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_XL/Mistral-Small-4-119B-2603-UD-Q5_K_XL-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Mistral-Small-4-119B-2603-UD-Q5_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_XL/Mistral-Small-4-119B-2603-UD-Q5_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49994736096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Mistral-Small-4-119B-2603-UD-Q5_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q5_K_XL/Mistral-Small-4-119B-2603-UD-Q5_K_XL-00003-of-00003.gguf",
+          "size_bytes": 39443071488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 73763180544,
+      "files": [
+        {
+          "filename": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+          "size_bytes": 49299298464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf",
+          "size_bytes": 24456006464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 69468213280,
+      "files": [
+        {
+          "filename": "UD-Q4_K_S/Mistral-Small-4-119B-2603-UD-Q4_K_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_S/Mistral-Small-4-119B-2603-UD-Q4_K_S-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_S/Mistral-Small-4-119B-2603-UD-Q4_K_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_S/Mistral-Small-4-119B-2603-UD-Q4_K_S-00002-of-00003.gguf",
+          "size_bytes": 49953523936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_S/Mistral-Small-4-119B-2603-UD-Q4_K_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_S/Mistral-Small-4-119B-2603-UD-Q4_K_S-00003-of-00003.gguf",
+          "size_bytes": 19506813728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 74161639424,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49697757344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00003-of-00003.gguf",
+          "size_bytes": 24456006464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 49641737920,
+      "files": [
+        {
+          "filename": "Mistral-Small-4-119B-2603-UD-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Mistral-Small-4-119B-2603-UD-Q3_K_S.gguf",
+          "size_bytes": 49641737920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 54372913152,
+      "files": [
+        {
+          "filename": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00002-of-00003.gguf",
+          "size_bytes": 49730924896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00003-of-00003.gguf",
+          "size_bytes": 4634112640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 54821703680,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49318877792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00003-of-00003.gguf",
+          "size_bytes": 5494950272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 32306941632,
+      "files": [
+        {
+          "filename": "Mistral-Small-4-119B-2603-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Mistral-Small-4-119B-2603-UD-IQ1_M.gguf",
+          "size_bytes": 32306941632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 34924187328,
+      "files": [
+        {
+          "filename": "Mistral-Small-4-119B-2603-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Mistral-Small-4-119B-2603-UD-IQ2_XXS.gguf",
+          "size_bytes": 34924187328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 44407639744,
+      "files": [
+        {
+          "filename": "Mistral-Small-4-119B-2603-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Mistral-Small-4-119B-2603-UD-IQ3_S.gguf",
+          "size_bytes": 44407639744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 59200557056,
+      "files": [
+        {
+          "filename": "UD-IQ4_NL/Mistral-Small-4-119B-2603-UD-IQ4_NL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-IQ4_NL/Mistral-Small-4-119B-2603-UD-IQ4_NL-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_NL/Mistral-Small-4-119B-2603-UD-IQ4_NL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-IQ4_NL/Mistral-Small-4-119B-2603-UD-IQ4_NL-00002-of-00003.gguf",
+          "size_bytes": 49780337216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_NL/Mistral-Small-4-119B-2603-UD-IQ4_NL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-IQ4_NL/Mistral-Small-4-119B-2603-UD-IQ4_NL-00003-of-00003.gguf",
+          "size_bytes": 9412344224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 58126815232,
+      "files": [
+        {
+          "filename": "UD-IQ4_XS/Mistral-Small-4-119B-2603-UD-IQ4_XS-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-IQ4_XS/Mistral-Small-4-119B-2603-UD-IQ4_XS-00001-of-00003.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/Mistral-Small-4-119B-2603-UD-IQ4_XS-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-IQ4_XS/Mistral-Small-4-119B-2603-UD-IQ4_XS-00002-of-00003.gguf",
+          "size_bytes": 49768759616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/Mistral-Small-4-119B-2603-UD-IQ4_XS-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-IQ4_XS/Mistral-Small-4-119B-2603-UD-IQ4_XS-00003-of-00003.gguf",
+          "size_bytes": 8350180000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 40199278272,
+      "files": [
+        {
+          "filename": "Mistral-Small-4-119B-2603-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/Mistral-Small-4-119B-2603-UD-Q2_K_XL.gguf",
+          "size_bytes": 40199278272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 132562686080,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00001-of-00004.gguf",
+          "size_bytes": 7875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49496461248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49897984704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q8_K_XL/Mistral-Small-4-119B-2603-UD-Q8_K_XL-00004-of-00004.gguf",
+          "size_bytes": 33160364512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 20583,
+  "likes": 94,
+  "last_modified": "2026-04-20T03:50:21.000Z",
+  "hardware_min_ram_gb": 34,
+  "hardware_rec_vram_gb": 36,
+  "notes": "HF: 20,583 downloads, 94 likes"
+}

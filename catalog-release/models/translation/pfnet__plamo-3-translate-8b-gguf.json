@@ -1,0 +1,102 @@
+{
+  "id": "pfnet__plamo-3-translate-8b-gguf",
+  "name": "plamo-3-translate-8b",
+  "publisher": "pfnet",
+  "description": "Preferred Networks PLaMo-3-Translate-8B — Japanese translation specialist.",
+  "repo_id": "pfnet/plamo-3-translate-8b-GGUF",
+  "categories": [
+    "lightweight",
+    "translation"
+  ],
+  "tags": [
+    "gguf",
+    "translation",
+    "multilingual",
+    "plamo",
+    "llama.cpp",
+    "ar",
+    "az",
+    "be",
+    "bg",
+    "bn",
+    "ca",
+    "ceb"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "plamo-3-translate-8b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/pfnet/plamo-3-translate-8b-GGUF/resolve/main/plamo-3-translate-8b-Q4_K_M.gguf",
+          "size_bytes": 5280445728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5280445728
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "plamo-3-translate-8b-Q3_K_M.gguf",
+          "url": "https://huggingface.co/pfnet/plamo-3-translate-8b-GGUF/resolve/main/plamo-3-translate-8b-Q3_K_M.gguf",
+          "size_bytes": 4310218016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4310218016
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "plamo-3-translate-8b-Q2_K.gguf",
+          "url": "https://huggingface.co/pfnet/plamo-3-translate-8b-GGUF/resolve/main/plamo-3-translate-8b-Q2_K.gguf",
+          "size_bytes": 3450746144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3450746144
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/pfnet/plamo-3-translate-8b-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 68834,
+  "likes": 25,
+  "last_modified": "2026-11-19T14:26:22.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 68,834 downloads, 25 likes"
+}

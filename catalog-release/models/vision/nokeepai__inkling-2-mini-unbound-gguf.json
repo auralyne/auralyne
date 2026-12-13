@@ -1,0 +1,184 @@
+{
+  "id": "nokeepai__inkling-2-mini-unbound-gguf",
+  "name": "Inkling-2-Mini-Unbound",
+  "publisher": "nokeepai",
+  "description": "Unbound Inkling-2-Mini.",
+  "repo_id": "nokeepai/Inkling-2-Mini-Unbound-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "abliterated",
+    "uncensored",
+    "inkling2",
+    "image-text-to-text",
+    "base_model:nokeepai/Inkling-2-Mini-Unbound",
+    "base_model:quantized:nokeepai/Inkling-2-Mini-Unbound",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 52226509504,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-BF16.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-BF16.gguf",
+          "size_bytes": 52226509504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 27820099264,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-Q8_0.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-Q8_0.gguf",
+          "size_bytes": 27820099264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 23640831648,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-v2-Q6_K.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-v2-Q6_K.gguf",
+          "size_bytes": 23640831648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 20136468000,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-v2-Q5_K_M.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-v2-Q5_K_M.gguf",
+          "size_bytes": 20136468000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17782517280,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-v2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-v2-Q4_K_M.gguf",
+          "size_bytes": 17782517280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 13258938528,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-v2-IQ3_M.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-v2-IQ3_M.gguf",
+          "size_bytes": 13258938528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 11156525856,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Unbound-v2-IQ2_M.gguf",
+          "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF/resolve/main/Inkling-2-Mini-Unbound-v2-IQ2_M.gguf",
+          "size_bytes": 11156525856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 122028,
+  "likes": 99,
+  "last_modified": "2026-11-24T00:59:25.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 122,028 downloads, 99 likes"
+}

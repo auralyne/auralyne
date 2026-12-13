@@ -1,0 +1,248 @@
+{
+  "id": "thebloke__deepseek-coder-6.7b-instruct-gguf",
+  "name": "deepseek-coder-6.7B-instruct",
+  "publisher": "TheBloke",
+  "description": "TheBloke deepseek-coder-6.7B — old coder.",
+  "repo_id": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "deepseek",
+    "base_model:deepseek-ai/deepseek-coder-6.7b-instruct",
+    "base_model:quantized:deepseek-ai/deepseek-coder-6.7b-instruct"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 6.7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q8_0.gguf",
+          "size_bytes": 7163879648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7163879648
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q6_K.gguf",
+          "size_bytes": 5531476192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5531476192
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q5_0.gguf",
+          "size_bytes": 4653834464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4653834464
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q5_K_M.gguf",
+          "size_bytes": 4785299680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4785299680
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+          "size_bytes": 4653834464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4653834464
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q4_0.gguf",
+          "size_bytes": 3827818720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3827818720
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q4_K_M.gguf",
+          "size_bytes": 4083015904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4083015904
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q4_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q4_K_S.gguf",
+          "size_bytes": 3858751712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3858751712
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q3_K_L.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q3_K_L.gguf",
+          "size_bytes": 3598983392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3598983392
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q3_K_M.gguf",
+          "size_bytes": 3299877088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3299877088
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q3_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q3_K_S.gguf",
+          "size_bytes": 2950176992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2950176992
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "deepseek-coder-6.7b-instruct.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q2_K.gguf",
+          "size_bytes": 2827706592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2827706592
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": false,
+  "downloads": 34906,
+  "likes": 254,
+  "last_modified": "2023-11-05T16:43:41.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 34,906 downloads, 254 likes"
+}

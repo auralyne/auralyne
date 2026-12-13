@@ -1,0 +1,536 @@
+{
+  "id": "bartowski__huihui-ai_qwen3-coder-next-abliterated-gguf",
+  "name": "huihui-ai_Qwen3-Coder-Next-abliterated",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Huihui Qwen3-Coder-Next abliterated — uncensored coder.",
+  "repo_id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "text-generation",
+    "base_model:huihui-ai/Huihui-Qwen3-Coder-Next-abliterated",
+    "base_model:quantized:huihui-ai/Huihui-Qwen3-Coder-Next-abliterated",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 84812058880,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 39835340800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 39746147936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0/huihui-ai_Qwen3-Coder-Next-abliterated-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 5230570144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 65718804608,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L-00001-of-00002.gguf",
+          "size_bytes": 39991137440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L-00002-of-00002.gguf",
+          "size_bytes": 25727667168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 57040916608,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L-00001-of-00002.gguf",
+          "size_bytes": 39708581760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_L-00002-of-00002.gguf",
+          "size_bytes": 17332334848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 56848869536,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M-00001-of-00002.gguf",
+          "size_bytes": 39890946208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M-00002-of-00002.gguf",
+          "size_bytes": 16957923328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 55037978752,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S-00001-of-00002.gguf",
+          "size_bytes": 39885791232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_S-00002-of-00002.gguf",
+          "size_bytes": 15152187520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 45939779520,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_0.gguf",
+          "size_bytes": 45939779520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 50085931136,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1-00001-of-00002.gguf",
+          "size_bytes": 39760924832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_1-00002-of-00002.gguf",
+          "size_bytes": 10325006304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 48787574720,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_L.gguf",
+          "size_bytes": 48787574720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 48556632000,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_M.gguf",
+          "size_bytes": 48556632000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 46758193088,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_S.gguf",
+          "size_bytes": 46758193088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 38028001216,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_L.gguf",
+          "size_bytes": 38028001216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 36442030016,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_M.gguf",
+          "size_bytes": 36442030016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 34648604608,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_S.gguf",
+          "size_bytes": 34648604608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 38300270528,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q3_K_XL.gguf",
+          "size_bytes": 38300270528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 17194434496,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ1_M.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ1_M.gguf",
+          "size_bytes": 17194434496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 22175188928,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ2_S.gguf",
+          "size_bytes": 22175188928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 22131003328,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ2_XS.gguf",
+          "size_bytes": 22131003328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 36429971392,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ3_M.gguf",
+          "size_bytes": 36429971392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 45139191744,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ4_NL.gguf",
+          "size_bytes": 45139191744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 42667001792,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ4_XS.gguf",
+          "size_bytes": 42667001792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 28226383808,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-Q2_K_L.gguf",
+          "size_bytes": 28226383808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 32817102784,
+      "files": [
+        {
+          "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/resolve/main/huihui-ai_Qwen3-Coder-Next-abliterated-IQ3_XS.gguf",
+          "size_bytes": 32817102784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 64981,
+  "likes": 39,
+  "last_modified": "2026-02-10T15:29:06.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 64,981 downloads, 39 likes"
+}

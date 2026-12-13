@@ -1,0 +1,129 @@
+{
+  "id": "byteshape__qwen3.8-27b-gguf",
+  "name": "Qwen3.8-27B",
+  "publisher": "byteshape",
+  "description": "byteshape quant of Qwen3.8-27B — dense 27B general model.",
+  "repo_id": "byteshape/Qwen3.8-27B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen3.8",
+    "byteshape",
+    "shapelearn",
+    "mtp",
+    "dflash",
+    "agentic",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.8-27B",
+    "base_model:quantized:Qwen/Qwen3.8-27B",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 8843953536,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-IQ2_XXS-2.56bpw.gguf",
+          "url": "https://huggingface.co/byteshape/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-IQ2_XXS-2.56bpw.gguf",
+          "size_bytes": 8843953536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 11035354496,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-IQ3_S-3.23bpw.gguf",
+          "url": "https://huggingface.co/byteshape/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-IQ3_S-3.23bpw.gguf",
+          "size_bytes": 11035354496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 13083052416,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-IQ4_XS-3.84bpw.gguf",
+          "url": "https://huggingface.co/byteshape/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-IQ4_XS-3.84bpw.gguf",
+          "size_bytes": 13083052416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 10353001856,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-IQ3_XS-3.01bpw.gguf",
+          "url": "https://huggingface.co/byteshape/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-IQ3_XS-3.01bpw.gguf",
+          "size_bytes": 10353001856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ4_XS",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/byteshape/Qwen3.8-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 61,
+  "is_new": true,
+  "downloads": 2171142,
+  "likes": 226,
+  "last_modified": "2026-09-18T16:06:20.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 2,171,142 downloads, 226 likes"
+}

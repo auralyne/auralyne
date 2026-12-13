@@ -1,0 +1,108 @@
+{
+  "id": "studioyebisu-ship-it__drama-3-japanese-speech-cpp-gguf",
+  "name": "Drama-3-Japanese-speech-cpp",
+  "publisher": "StudioYebisu-ship-it",
+  "description": "Drama-3 Japanese speech — TTS/ASR.",
+  "repo_id": "StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf",
+  "categories": [
+    "generalist",
+    "tts"
+  ],
+  "tags": [
+    "speech.cpp",
+    "gguf",
+    "ggml",
+    "audio.cpp",
+    "drama3",
+    "tts",
+    "speech",
+    "voice-cloning",
+    "japanese",
+    "emotional-speech-generation",
+    "imatrix",
+    "text-to-speech"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 35,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K",
+      "total_bytes": 26386005344,
+      "files": [
+        {
+          "filename": "Drama-35B-A3B-Japanese-v3-Q5_K.gguf",
+          "url": "https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf/resolve/main/Drama-35B-A3B-Japanese-v3-Q5_K.gguf",
+          "size_bytes": 26386005344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 22359473504,
+      "files": [
+        {
+          "filename": "Drama-35B-A3B-Japanese-v3-Q4_K.gguf",
+          "url": "https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf/resolve/main/Drama-35B-A3B-Japanese-v3-Q4_K.gguf",
+          "size_bytes": 22359473504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 9962579296,
+      "files": [
+        {
+          "filename": "drama3-japanese-small-IQ3_XXS-audiocpp.gguf",
+          "url": "https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf/resolve/main/drama3-japanese-small-IQ3_XXS-audiocpp.gguf",
+          "size_bytes": 9962579296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K",
+  "license": "other",
+  "website": "https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 35937,
+  "likes": 67,
+  "last_modified": "2026-11-24T00:54:26.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 35,937 downloads, 67 likes"
+}

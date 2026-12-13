@@ -1,0 +1,114 @@
+{
+  "id": "atomicchat__nvidia-nemotron-3.5-bolt-74b-a9b-uncensored-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored quant of Nemotron-3.5-Bolt-74B-A9B — large MoE reasoning model, ~9B active; needs big VRAM.",
+  "repo_id": "AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "atomic-dynamic",
+    "nvidia",
+    "nemotron",
+    "nemotron_h_moe",
+    "moe",
+    "imatrix",
+    "llama.cpp",
+    "abliteration",
+    "refusal-direction",
+    "image-text-to-text"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 74,
+  "active_params_b": 9,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 44278339744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 7431394688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 51709734432
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-IQ1_M_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-IQ1_M_S.gguf",
+          "size_bytes": 21939907936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21939907936
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-IQ2_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-AD-IQ2_XS.gguf",
+          "size_bytes": 29080644960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29080644960
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 41192,
+  "likes": 25,
+  "last_modified": "2026-10-28T10:44:32.000Z",
+  "hardware_min_ram_gb": 23,
+  "hardware_rec_vram_gb": 25,
+  "notes": "HF: 41,192 downloads, 25 likes"
+}

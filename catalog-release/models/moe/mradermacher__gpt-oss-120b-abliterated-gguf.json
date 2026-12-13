@@ -1,0 +1,237 @@
+{
+  "id": "mradermacher__gpt-oss-120b-abliterated-gguf",
+  "name": "gpt-oss-120b-abliterated",
+  "publisher": "mradermacher",
+  "description": "Abliterated gpt-oss-120b — huge MoE.",
+  "repo_id": "mradermacher/gpt-oss-120b-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "moe",
+    "gpt-oss",
+    "mxfp4",
+    "direct-steering",
+    "ega",
+    "moe-router-suppression",
+    "vllm-in-place-editing",
+    "abliterix"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q8_0.gguf",
+          "size_bytes": 124301420864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 124301420864
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q6_K.gguf",
+          "size_bytes": 124198570304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 124198570304
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q5_K_M.gguf",
+          "size_bytes": 93943755584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 93943755584
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q5_K_S.gguf",
+          "size_bytes": 87963493184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 87963493184
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q4_K_M.gguf",
+          "size_bytes": 87850988864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 87850988864
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q4_K_S.gguf",
+          "size_bytes": 80940463424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 80940463424
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q3_K_L.gguf",
+          "size_bytes": 73432602944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 73432602944
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q3_K_M.gguf",
+          "size_bytes": 71120308544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 71120308544
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q3_K_S.gguf",
+          "size_bytes": 66146801984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 66146801984
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.IQ4_XS.gguf",
+          "size_bytes": 66996148544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 66996148544
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "gpt-oss-120b-abliterated.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF/resolve/main/gpt-oss-120b-abliterated.Q2_K.gguf",
+          "size_bytes": 66153437504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 66153437504
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 32611,
+  "likes": 7,
+  "last_modified": "2026-09-13T18:57:44.000Z",
+  "hardware_min_ram_gb": 65,
+  "hardware_rec_vram_gb": 67,
+  "notes": "HF: 32,611 downloads, 7 likes"
+}

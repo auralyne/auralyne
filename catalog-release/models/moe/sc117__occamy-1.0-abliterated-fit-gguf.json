@@ -1,0 +1,225 @@
+{
+  "id": "sc117__occamy-1.0-abliterated-fit-gguf",
+  "name": "occamy-1.0-abliterated-FIT",
+  "publisher": "SC117",
+  "description": "Abliterated FIT occamy-1.0.",
+  "repo_id": "SC117/occamy-1.0-abliterated-FIT-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama-cpp",
+    "quantization",
+    "moe",
+    "mixture-of-experts",
+    "qwen35moe",
+    "fit-gguf",
+    "imatrix",
+    "abliterated",
+    "uncensored",
+    "multimodal",
+    "vision"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 35,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 69376636896,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-BF16.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-BF16.gguf",
+          "size_bytes": 69376636896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 25335984128,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-APEX-I-BALANCED-Q6_K.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-APEX-I-BALANCED-Q6_K.gguf",
+          "size_bytes": 25335984128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 25287710720,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-FIT-REFERENCE-24G-Q5_K_M.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-FIT-REFERENCE-24G-Q5_K_M.gguf",
+          "size_bytes": 25287710720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16538851328,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-APEX-I-COMPACT-Q4_K_M.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-APEX-I-COMPACT-Q4_K_M.gguf",
+          "size_bytes": 16538851328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13467210752,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-APEX-I-MINI-Q3_K_M.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-APEX-I-MINI-Q3_K_M.gguf",
+          "size_bytes": 13467210752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 14815721472,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-FIT-BALANCED-14G-IQ3_S.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-FIT-BALANCED-14G-IQ3_S.gguf",
+          "size_bytes": 14815721472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11749003264,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-FIT-MINI-11G-IQ2_S.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-FIT-MINI-11G-IQ2_S.gguf",
+          "size_bytes": 11749003264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18790029312,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-FIT-QUALITY-17G-IQ4_XS.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-FIT-QUALITY-17G-IQ4_XS.gguf",
+          "size_bytes": 18790029312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 13699375104,
+      "files": [
+        {
+          "filename": "occamy-1.0-abliterated-FIT-COMPACT-13G-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF/resolve/main/occamy-1.0-abliterated-FIT-COMPACT-13G-IQ3_XXS.gguf",
+          "size_bytes": 13699375104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/SC117/occamy-1.0-abliterated-FIT-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 43926,
+  "likes": 22,
+  "last_modified": "2026-10-03T10:27:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 43,926 downloads, 22 likes"
+}

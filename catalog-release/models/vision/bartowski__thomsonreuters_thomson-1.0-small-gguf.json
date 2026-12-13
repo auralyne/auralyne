@@ -1,0 +1,495 @@
+{
+  "id": "bartowski__thomsonreuters_thomson-1.0-small-gguf",
+  "name": "thomsonreuters_Thomson-1.0-Small",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Thomson Reuters Thomson-1.0-Small — legal/finance domain model.",
+  "repo_id": "bartowski/thomsonreuters_Thomson-1.0-Small-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:thomsonreuters/Thomson-1.0-Small",
+    "base_model:quantized:thomsonreuters/Thomson-1.0-Small",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 35,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 69376637440,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-bf16/thomsonreuters_Thomson-1.0-Small-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-bf16/thomsonreuters_Thomson-1.0-Small-bf16-00001-of-00002.gguf",
+          "size_bytes": 39688355584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-bf16/thomsonreuters_Thomson-1.0-Small-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-bf16/thomsonreuters_Thomson-1.0-Small-bf16-00002-of-00002.gguf",
+          "size_bytes": 29688281856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 36914690688,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q8_0.gguf",
+          "size_bytes": 36914690688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 30299748992,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q6_K_L.gguf",
+          "size_bytes": 30299748992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 25331333760,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q5_K_L.gguf",
+          "size_bytes": 25331333760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 25017457280,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q5_K_M.gguf",
+          "size_bytes": 25017457280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 24156150400,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q5_K_S.gguf",
+          "size_bytes": 24156150400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 19942611584,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q4_0.gguf",
+          "size_bytes": 19942611584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 21973768832,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q4_1.gguf",
+          "size_bytes": 21973768832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 21768895104,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q4_K_L.gguf",
+          "size_bytes": 21768895104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 21391448704,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q4_K_M.gguf",
+          "size_bytes": 21391448704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 20592728704,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q4_K_S.gguf",
+          "size_bytes": 20592728704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 16886495872,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q3_K_L.gguf",
+          "size_bytes": 16886495872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 16226548352,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q3_K_M.gguf",
+          "size_bytes": 16226548352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 15513516672,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q3_K_S.gguf",
+          "size_bytes": 15513516672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 17331485312,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q3_K_XL.gguf",
+          "size_bytes": 17331485312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11010275968,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ2_S.gguf",
+          "size_bytes": 11010275968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 10797144704,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ2_XS.gguf",
+          "size_bytes": 10797144704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 9778453120,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ2_XXS.gguf",
+          "size_bytes": 9778453120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 16900258432,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ3_M.gguf",
+          "size_bytes": 16900258432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 19861346944,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ4_NL.gguf",
+          "size_bytes": 19861346944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18806446720,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ4_XS.gguf",
+          "size_bytes": 18806446720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 13113719424,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-Q2_K_L.gguf",
+          "size_bytes": 13113719424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 16218684032,
+      "files": [
+        {
+          "filename": "thomsonreuters_Thomson-1.0-Small-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF/resolve/main/thomsonreuters_Thomson-1.0-Small-IQ3_XS.gguf",
+          "size_bytes": 16218684032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/bartowski/thomsonreuters_Thomson-1.0-Small-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 352296,
+  "likes": 21,
+  "last_modified": "2026-08-26T07:26:55.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 352,296 downloads, 21 likes"
+}

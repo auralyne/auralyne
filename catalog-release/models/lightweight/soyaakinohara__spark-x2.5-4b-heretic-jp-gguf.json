@@ -1,0 +1,136 @@
+{
+  "id": "soyaakinohara__spark-x2.5-4b-heretic-jp-gguf",
+  "name": "Spark-X2.5-4B-Heretic-jp",
+  "publisher": "soyaakinohara",
+  "description": "Heretic JP Spark-X2.5-4B — Japanese uncensored.",
+  "repo_id": "soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "spark2_5",
+    "uncensored",
+    "refusal-removed",
+    "quantized",
+    "bf16",
+    "q8_0",
+    "q6_k",
+    "q5_k_m",
+    "q4_k_m",
+    "tool-calling"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Spark-X2.5-4B-Heretic-jp-BF16.gguf",
+          "url": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf/resolve/main/Spark-X2.5-4B-Heretic-jp-BF16.gguf",
+          "size_bytes": 8229920384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8229920384
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Spark-X2.5-4B-Heretic-jp-Q8_0.gguf",
+          "url": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf/resolve/main/Spark-X2.5-4B-Heretic-jp-Q8_0.gguf",
+          "size_bytes": 4375021184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4375021184
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Spark-X2.5-4B-Heretic-jp-Q6_K.gguf",
+          "url": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf/resolve/main/Spark-X2.5-4B-Heretic-jp-Q6_K.gguf",
+          "size_bytes": 3379172224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3379172224
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Spark-X2.5-4B-Heretic-jp-Q5_K_M.gguf",
+          "url": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf/resolve/main/Spark-X2.5-4B-Heretic-jp-Q5_K_M.gguf",
+          "size_bytes": 2977896064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2977896064
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Spark-X2.5-4B-Heretic-jp-Q4_K_M.gguf",
+          "url": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf/resolve/main/Spark-X2.5-4B-Heretic-jp-Q4_K_M.gguf",
+          "size_bytes": 2600224384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2600224384
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 613415,
+  "likes": 22,
+  "last_modified": "2026-09-18T00:50:03.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 613,415 downloads, 22 likes"
+}

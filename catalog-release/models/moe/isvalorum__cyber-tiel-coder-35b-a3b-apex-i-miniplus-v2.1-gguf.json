@@ -1,0 +1,74 @@
+{
+  "id": "isvalorum__cyber-tiel-coder-35b-a3b-apex-i-miniplus-v2.1-gguf",
+  "name": "Cyber-Tiel-Coder-35B-A3B-APEX-I-MiniPlus-V2.1",
+  "publisher": "IsValorum",
+  "description": "Cyber-Tiel-Coder-35B-A3B APEX-I-MiniPlus-V2.1 — coder MoE, APEX quant.",
+  "repo_id": "IsValorum/Cyber-Tiel-Coder-35B-A3B-APEX-I-MiniPlus-V2.1-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "reasoning",
+    "specialized",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "quantization",
+    "apex",
+    "apex-quant",
+    "apex-i-miniplus",
+    "v2.1",
+    "custom-quantization",
+    "unsloth-studio",
+    "qwen3.6",
+    "qwen35moe"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "APEX-I-MINIPLUS",
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B.APEX-I-MiniPlus-V2.1.gguf",
+          "url": "https://huggingface.co/IsValorum/Cyber-Tiel-Coder-35B-A3B-APEX-I-MiniPlus-V2.1-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B.APEX-I-MiniPlus-V2.1.gguf",
+          "size_bytes": 14751324128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14751324128
+    }
+  ],
+  "recommended_quant": "APEX-I-MINIPLUS",
+  "license": "mit",
+  "website": "https://huggingface.co/IsValorum/Cyber-Tiel-Coder-35B-A3B-APEX-I-MiniPlus-V2.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 21027,
+  "likes": 44,
+  "last_modified": "2026-11-11T21:17:31.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 21,027 downloads, 44 likes"
+}

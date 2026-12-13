@@ -1,0 +1,68 @@
+{
+  "id": "dcostenco__smollm2-360m-aac-watch",
+  "name": "smollm2-360m-aac-watch",
+  "publisher": "dcostenco",
+  "description": "SmolLM2-360M fine-tuned for AAC watch-face summaries — ultra-niche tiny model.",
+  "repo_id": "dcostenco/smollm2-360m-aac-watch",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "aac",
+    "augmentative-alternative-communication",
+    "llama.cpp",
+    "apple-watch",
+    "clinical",
+    "smollm2",
+    "text-generation",
+    "en",
+    "base_model:HuggingFaceTB/SmolLM2-360M-Instruct",
+    "base_model:quantized:HuggingFaceTB/SmolLM2-360M-Instruct",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 0.36,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "smollm2-360m-aac-q3ks.gguf",
+          "url": "https://huggingface.co/dcostenco/smollm2-360m-aac-watch/resolve/main/smollm2-360m-aac-q3ks.gguf",
+          "size_bytes": 218674240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 218674240
+    }
+  ],
+  "recommended_quant": "Q3_K_S",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/dcostenco/smollm2-360m-aac-watch",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 82600,
+  "likes": 0,
+  "last_modified": "2026-11-12T16:45:00.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 82,600 downloads, 0 likes"
+}

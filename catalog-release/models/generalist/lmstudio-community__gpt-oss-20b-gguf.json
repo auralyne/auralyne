@@ -1,0 +1,60 @@
+{
+  "id": "lmstudio-community__gpt-oss-20b-gguf",
+  "name": "gpt-oss-20b",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community gpt-oss-20b — great for 16GB.",
+  "repo_id": "lmstudio-community/gpt-oss-20b-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:openai/gpt-oss-20b",
+    "base_model:quantized:openai/gpt-oss-20b",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 20,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "gpt-oss-20b-MXFP4.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
+          "size_bytes": 12109565632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 12109565632
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/gpt-oss-20b-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 122994,
+  "likes": 93,
+  "last_modified": "2025-08-05T17:24:50.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 122,994 downloads, 93 likes"
+}

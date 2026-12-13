@@ -1,0 +1,64 @@
+{
+  "id": "rippertnt__hyperclovax-seed-text-instruct-1.5b-q4_k_m-gguf",
+  "name": "HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M",
+  "publisher": "rippertnt",
+  "description": "Q4_K_M HyperCLOVAX-SEED-Text-1.5B — Korean LLM.",
+  "repo_id": "rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "llama",
+    "llama-cpp",
+    "gguf-my-repo",
+    "base_model:naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B",
+    "base_model:quantized:naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1.5,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "hyperclovax-seed-text-instruct-1.5b-q4_k_m.gguf",
+          "url": "https://huggingface.co/rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF/resolve/main/hyperclovax-seed-text-instruct-1.5b-q4_k_m.gguf",
+          "size_bytes": 1133974368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1133974368
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": false,
+  "downloads": 1135032,
+  "likes": 18,
+  "last_modified": "2025-04-28T03:43:00.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 1,135,032 downloads, 18 likes"
+}

@@ -1,0 +1,138 @@
+{
+  "id": "liquidai__lfm3-omni-2b-gguf",
+  "name": "LFM3-Omni-2B",
+  "publisher": "LiquidAI",
+  "description": "LiquidAI LFM3-Omni-2B — omnimodal edge model.",
+  "repo_id": "LiquidAI/LFM3-Omni-2B-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "liquid",
+    "lfm3",
+    "lfm3-omni",
+    "omni",
+    "audio",
+    "vision",
+    "llama.cpp",
+    "any-to-any",
+    "en",
+    "ar",
+    "zh"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "LFM3-Omni-2B-BF16.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/main/LFM3-Omni-2B-BF16.gguf",
+          "size_bytes": 3466628608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3466628608
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "LFM3-Omni-2B-F16.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/main/LFM3-Omni-2B-F16.gguf",
+          "size_bytes": 3466628608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3466628608
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "LFM3-Omni-2B-Q8_0.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/main/LFM3-Omni-2B-Q8_0.gguf",
+          "size_bytes": 1846240768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1846240768
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "LFM3-Omni-2B-Q4_0.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/main/LFM3-Omni-2B-Q4_0.gguf",
+          "size_bytes": 1049617920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1049617920
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "LFM3-Omni-2B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/main/LFM3-Omni-2B-Q4_K_M.gguf",
+          "size_bytes": 1099630080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1099630080
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": true,
+  "downloads": 574520,
+  "likes": 204,
+  "last_modified": "2026-11-03T07:41:21.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 574,520 downloads, 204 likes"
+}

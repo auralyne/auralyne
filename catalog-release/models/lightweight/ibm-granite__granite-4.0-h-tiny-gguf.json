@@ -1,0 +1,302 @@
+{
+  "id": "ibm-granite__granite-4.0-h-tiny-gguf",
+  "name": "granite-4.0-h-tiny",
+  "publisher": "ibm-granite",
+  "description": "IBM Granite-4.0-H-Tiny — hybrid tiny model.",
+  "repo_id": "ibm-granite/granite-4.0-h-tiny-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "language",
+    "granite-4.0",
+    "base_model:ibm-granite/granite-4.0-h-tiny",
+    "base_model:quantized:ibm-granite/granite-4.0-h-tiny",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-bf16.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-bf16.gguf",
+          "size_bytes": 13891206272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13891206272
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q8_0.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q8_0.gguf",
+          "size_bytes": 7390331744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7390331744
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q6_K.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q6_K.gguf",
+          "size_bytes": 5710939232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5710939232
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q5_0.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q5_0.gguf",
+          "size_bytes": 4810453856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4810453856
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q5_1.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q5_1.gguf",
+          "size_bytes": 5234211680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5234211680
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q5_K_M.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q5_K_M.gguf",
+          "size_bytes": 4948534112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4948534112
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q5_K_S.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q5_K_S.gguf",
+          "size_bytes": 4810453856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4810453856
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q4_0.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q4_0.gguf",
+          "size_bytes": 3962938208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3962938208
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q4_1.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q4_1.gguf",
+          "size_bytes": 4386696032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4386696032
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q4_K_M.gguf",
+          "size_bytes": 4230976352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4230976352
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q4_K_S.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q4_K_S.gguf",
+          "size_bytes": 3995771744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3995771744
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q3_K_L.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q3_K_L.gguf",
+          "size_bytes": 3600962144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3600962144
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q3_K_M.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q3_K_M.gguf",
+          "size_bytes": 3353039456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3353039456
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q3_K_S.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q3_K_S.gguf",
+          "size_bytes": 3062452832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3062452832
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "granite-4.0-h-tiny-Q2_K.gguf",
+          "url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF/resolve/main/granite-4.0-h-tiny-Q2_K.gguf",
+          "size_bytes": 2585986400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2585986400
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 20730,
+  "likes": 29,
+  "last_modified": "2026-11-19T18:47:57.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 20,730 downloads, 29 likes"
+}

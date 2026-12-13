@@ -1,0 +1,136 @@
+{
+  "id": "handy-computer__whisper-large-v3-turbo-gguf",
+  "name": "whisper-large-v3-turbo",
+  "publisher": "handy-computer",
+  "description": "whisper-large-v3-turbo — faster Whisper variant, slight quality tradeoff.",
+  "repo_id": "handy-computer/whisper-large-v3-turbo-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "whisper",
+    "openai",
+    "automatic-speech-recognition",
+    "af",
+    "am",
+    "ar",
+    "as",
+    "az"
+  ],
+  "architecture": "yi",
+  "is_moe": false,
+  "total_params_b": 0.8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "whisper-large-v3-turbo-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/resolve/main/whisper-large-v3-turbo-F16.gguf",
+          "size_bytes": 1625935488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1625935488
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "whisper-large-v3-turbo-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/resolve/main/whisper-large-v3-turbo-Q8_0.gguf",
+          "size_bytes": 886381728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 886381728
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "whisper-large-v3-turbo-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/resolve/main/whisper-large-v3-turbo-Q6_K.gguf",
+          "size_bytes": 692536896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 692536896
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "whisper-large-v3-turbo-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/resolve/main/whisper-large-v3-turbo-Q5_K_M.gguf",
+          "size_bytes": 619628096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 619628096
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "whisper-large-v3-turbo-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/resolve/main/whisper-large-v3-turbo-Q4_K_M.gguf",
+          "size_bytes": 536069696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 536069696
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 702907,
+  "likes": 8,
+  "last_modified": "2026-10-16T08:30:21.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 702,907 downloads, 8 likes"
+}

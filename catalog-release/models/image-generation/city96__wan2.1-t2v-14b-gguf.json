@@ -1,0 +1,281 @@
+{
+  "id": "city96__wan2.1-t2v-14b-gguf",
+  "name": "Wan2.1-T2V-14B",
+  "publisher": "city96",
+  "description": "GGUF of Wan2.1-T2V-14B — text-to-video, Alibaba Wan series.",
+  "repo_id": "city96/Wan2.1-T2V-14B-gguf",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "text-to-video",
+    "base_model:Wan-AI/Wan2.1-T2V-14B",
+    "base_model:quantized:Wan-AI/Wan2.1-T2V-14B"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-BF16.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-BF16.gguf",
+          "size_bytes": 29052197504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29052197504
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-F16.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-F16.gguf",
+          "size_bytes": 29052197504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29052197504
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q8_0.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q8_0.gguf",
+          "size_bytes": 15879461504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15879461504
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q6_K.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q6_K.gguf",
+          "size_bytes": 12476504704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12476504704
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q5_0.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q5_0.gguf",
+          "size_bytes": 10787314304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10787314304
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q5_1.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q5_1.gguf",
+          "size_bytes": 11488549504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11488549504
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q5_K_M.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q5_K_M.gguf",
+          "size_bytes": 11264907904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11264907904
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q5_K_S.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q5_K_S.gguf",
+          "size_bytes": 10610367104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10610367104
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q4_0.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q4_0.gguf",
+          "size_bytes": 9030949504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9030949504
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q4_1.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q4_1.gguf",
+          "size_bytes": 9732184704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9732184704
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q4_K_M.gguf",
+          "size_bytes": 10124581504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 10124581504
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q4_K_S.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q4_K_S.gguf",
+          "size_bytes": 9221003904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9221003904
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q3_K_M.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q3_K_M.gguf",
+          "size_bytes": 7648959104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7648959104
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "wan2.1-t2v-14b-Q3_K_S.gguf",
+          "url": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf/resolve/main/wan2.1-t2v-14b-Q3_K_S.gguf",
+          "size_bytes": 6987864704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6987864704
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/city96/Wan2.1-T2V-14B-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 9,
+  "is_new": false,
+  "downloads": 38133,
+  "likes": 196,
+  "last_modified": "2025-02-26T07:15:36.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 38,133 downloads, 196 likes"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "nazeshinjite__deepseek-v4.1-flash-1017-ds4-gguf",
+  "name": "DeepSeek-V4.1-Flash-1017-ds4",
+  "publisher": "nazeshinjite",
+  "description": "DS4 DeepSeek-V4.1-Flash-1017.",
+  "repo_id": "nazeshinjite/DeepSeek-V4.1-Flash-1017-ds4-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "deepseek",
+    "metal",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "imatrix"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "total_bytes": 365713686528,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-Q2.gguf",
+          "url": "https://huggingface.co/nazeshinjite/DeepSeek-V4.1-Flash-1017-ds4-GGUF/resolve/main/DeepSeek-V4.1-Flash-1017-Q2.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "mit",
+  "website": "https://huggingface.co/nazeshinjite/DeepSeek-V4.1-Flash-1017-ds4-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 69361,
+  "likes": 13,
+  "last_modified": "2026-10-23T19:39:48.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 69,361 downloads, 13 likes"
+}

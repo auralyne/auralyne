@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authoring : packs — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="plugin-packs.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Plugins · Authoring · Packs</div>
+    <h1>Écrire un pack</h1>
+    <p class="lead">Un <strong>pack</strong> = un bundle qui regroupe skills + outils + connecteurs MCP en une seule unité installable/désinstallable. C'est la forme la plus riche — un "kit" complet pour un domaine (security, devops, data…).</p>
+
+    <h2>Structure</h2>
+<pre><code>mon-pack/
+├── pack.json                    <span class="c"># manifest du pack</span>
+├── skills/
+│   └── ma-skill/
+│       └── SKILL.md             <span class="c"># une ou plusieurs skills</span>
+├── tools/
+│   └── mon-outil/
+│       ├── tool.json            <span class="c"># un ou plusieurs outils</span>
+│       └── run.cjs
+└── mcp.json                     <span class="c"># ou mcp/connexion1.json, mcp/connexion2.json</span></code></pre>
+
+    <h2>pack.json — référence</h2>
+<pre><code>{
+  <span class="s">"id"</span>: <span class="s">"pack-security"</span>,              <span class="c">// slug unique</span>
+  <span class="s">"name"</span>: <span class="s">"Security Pack"</span>,
+  <span class="s">"description"</span>: <span class="s">"Threat modeling + secret scanner…"</span>,
+  <span class="s">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="s">"author"</span>: <span class="s">"Votre nom"</span>,
+  <span class="s">"enabled"</span>: <span class="k">true</span>                     <span class="c">// état par défaut à l'install</span>
+}</code></pre>
+    <p>Le champ <code>installed</code> (skills/tools/mcp effectivement installés) est <strong>généré par Auralyne</strong> à l'installation — ne l'écrivez pas à la main.</p>
+
+    <h2>Composants</h2>
+    <table>
+      <tr><th>Dossier/fichier</th><th>Contenu</th><th>Installé vers</th></tr>
+      <tr><td><code>skills/&lt;id&gt;/SKILL.md</code></td><td>Skills du pack</td><td><code>skills/&lt;id&gt;/</code></td></tr>
+      <tr><td><code>tools/&lt;id&gt;/tool.json + scripts</code></td><td>Outils du pack</td><td><code>plugins/tools/&lt;id&gt;/</code></td></tr>
+      <tr><td><code>mcp.json</code> ou <code>mcp/*.json</code></td><td>Connecteurs MCP</td><td><code>mcp_connectors.json</code></td></tr>
+    </table>
+    <p>Chaque composant est installé par le <strong>même pipeline</strong> que les installs unitaires — skills via SkillManager, tools via tools registry + <code>sync_registry</code>, MCP via McpManager.</p>
+
+    <h2>Exemple complet — Security Pack</h2>
+<pre><code>pack-security/
+├── pack.json
+├── skills/
+│   └── threat-modeling/
+│       └── SKILL.md
+├── tools/
+│   └── secret_scan/
+│       ├── tool.json
+│       └── run.cjs
+└── mcp.json</code></pre>
+<pre><code><span class="c">// pack.json</span>
+{ <span class="s">"id"</span>:<span class="s">"pack-security"</span>, <span class="s">"name"</span>:<span class="s">"Security Pack"</span>,
+  <span class="s">"description"</span>:<span class="s">"Threat modeling + secret scanner + MCP server"</span>,
+  <span class="s">"version"</span>:<span class="s">"1.0.0"</span>, <span class="s">"author"</span>:<span class="s">"Test Lab"</span>, <span class="s">"enabled"</span>:<span class="k">true</span> }
+
+<span class="c">// mcp.json — connecteur inclus dans le pack</span>
+{ <span class="s">"id"</span>:<span class="s">"pack-security-mcp"</span>, <span class="s">"name"</span>:<span class="s">"Security MCP"</span>,
+  <span class="s">"enabled"</span>:<span class="k">true</span>,
+  <span class="s">"config"</span>: { <span class="s">"command"</span>:<span class="s">"node"</span>, <span class="s">"args"</span>:[<span class="s">"C:/serveurs/sec_mcp.js"</span>] } }</code></pre>
+
+    <h2>Cycle de vie — la puissance du pack</h2>
+    <p>L'install enregistre <strong>ce qui</strong> a été installé dans <code>pack.json → installed</code>. Ensuite :</p>
+<pre><code><span class="c"># Enable/disable propage à TOUS les composants</span>
+POST /api/v1/plugins/pack-security/disable
+→ threat-modeling (skill) → disabled
+→ secret_scan (tool) → disabled + retiré du registry
+→ pack-security-mcp (mcp) → session stoppée + désactivé
+
+POST /api/v1/plugins/pack-security/enable
+→ tout redémarre : skill prefs, tool registry, session MCP + sync</code></pre>
+    <div class="tip">C'est <strong>idempotent</strong> : enable sur un pack déjà enabled ne casse rien ; disable sur déjà disabled non plus.</div>
+
+    <h2>Suppression — cleanup complet</h2>
+<pre><code>DELETE /api/v1/plugins/pack-security
+→ supprime le pack manifest
+→ supprime les skills listées dans installed.skills
+→ supprime les tools listées dans installed.tools (+ sync registry)
+→ supprime les connecteurs MCP listés dans installed.mcp (+ stop sessions)</code></pre>
+    <p>Le <code>installed.*</code> du manifest est la <strong>source de vérité</strong> pour le cleanup — ce qui a été tracké à l'install est ce qui est retiré.</p>
+
+    <h2>Pièges à éviter</h2>
+    <ul>
+      <li><strong>Ids en collision</strong> : si un composant existe déjà (skill/tool/mcp avec le même id), l'install peut écraser ou échouer selon <code>overwrite</code>. Préfixez vos ids (<code>pack-x-tool</code>).</li>
+      <li><strong>Un dossier avec seulement <code>mcp/</code></strong> est détecté comme connecteurs MCP, pas pack — incluez <code>pack.json</code> ou <code>skills/</code>/<code>tools/</code> pour forcer le kind pack.</li>
+      <li><strong>Composants lourds</strong> : un pack avec 10 outils + 3 MCP = 13 sessions/process potentiels — restez raisonnable.</li>
+    </ul>
+
+    <h2>Versions &amp; marketplace</h2>
+    <p>Les packs peuvent être publiés dans le <a href="marketplace.html">catalogue</a> avec <code>version</code> + <code>source</code> (path ou url) + <code>sha256</code> + <code>depends_on</code> — l'install marketplace gère les deps et la vérification.</p>
+
+    <footer class="page-foot">← <a href="plugin-skills.html">Skills</a> · <a href="plugin-detection.html">Détection &amp; install →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

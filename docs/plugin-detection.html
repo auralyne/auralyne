@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détection & installation — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="plugin-detection.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Plugins · Détection</div>
+    <h1>Détection automatique du kind</h1>
+    <p class="lead"><code>POST /api/v1/plugins/install</code> accepte un <strong>dossier ou un fichier .zip</strong>. Le kind n'est jamais demandé — il est <strong>détecté par les marqueurs</strong> présents dans la source.</p>
+
+    <h2>Règles de détection</h2>
+    <table>
+      <tr><th>Kind</th><th>Marqueurs (par ordre de priorité)</th></tr>
+      <tr><td><code>pack</code></td><td><code>pack.json</code> <strong>ou</strong> dossier <code>skills/</code> <strong>ou</strong> dossier <code>tools/</code> à la racine</td></tr>
+      <tr><td><code>tool</code></td><td><code>tool.json</code></td></tr>
+      <tr><td><code>mcp</code></td><td><code>mcp.json</code> <strong>ou</strong> dossier <code>mcp/</code> contenant des <code>.json</code></td></tr>
+      <tr><td><code>skill</code></td><td><code>SKILL.md</code> (à la racine ou dans un sous-dossier)</td></tr>
+    </table>
+    <p>Ordre d'évaluation : pack → tool → mcp → skill. Si aucun marqueur : <code>400 Unrecognized plugin source</code>.</p>
+
+    <h2>Sources acceptées</h2>
+    <h3>Dossier</h3>
+    <p><code>"path":"C:/plugins/mon-pack"</code> — lu directement depuis le filesystem. Utile en dev local.</p>
+    <h3>Fichier .zip</h3>
+    <p><code>"path":"C:/downloads/pack.zip"</code> — extrait dans un staging temporaire puis traité comme un dossier. Le zip est <strong>sanitizé</strong> : les entrées avec <code>..</code> ou chemins absolus sont rejetées (path traversal impossible).</p>
+
+    <h2>overwrite</h2>
+<pre><code>{"path":"C:/plugins/mon-outil","overwrite":false}   <span class="c"># défaut</span>
+{"path":"C:/plugins/mon-outil","overwrite":true}    <span class="c"># remplace l'existant</span></code></pre>
+    <ul>
+      <li><code>overwrite:false</code> + plugin déjà installé → erreur <code>409 conflict</code> (sauf skills qui fusionnent par design).</li>
+      <li><code>overwrite:true</code> → l'ancien contenu est remplacé proprement.</li>
+    </ul>
+
+    <h2>Ce qui se passe à l'installation</h2>
+    <ol>
+      <li><strong>Staging</strong> — le dossier/zip est résolu en chemin local.</li>
+      <li><strong>Détection</strong> — scan des marqueurs → kind.</li>
+      <li><strong>Copie</strong> — vers l'emplacement du kind :
+        <ul>
+          <li>tool → <code>plugins/tools/&lt;id&gt;/</code></li>
+          <li>skill → <code>skills/&lt;id&gt;/SKILL.md</code></li>
+          <li>mcp → entrée dans <code>mcp_connectors.json</code></li>
+          <li>pack → skills→<code>skills/</code>, tools→<code>plugins/tools/</code>, mcp→registry</li>
+        </ul>
+      </li>
+      <li><strong>Activation</strong> — tool → <code>sync_registry</code> (visible au modèle) ; skill → pref enabled ; mcp → session démarrée si <code>enabled:true</code> dans la config.</li>
+      <li><strong>Réponse</strong> — <code>{status:"installed",kind,…}</code>.</li>
+    </ol>
+
+    <h2>Exemples concrets</h2>
+<pre><code><span class="c"># Un tool seul</span>
+{"path":"C:/plugins/calc_eval"}   → kind:"tool"
+
+<span class="c"># Un pack complet</span>
+{"path":"C:/plugins/pack-security.zip"}  → kind:"pack"
+→ installe threat-modeling + secret_scan + connecteur MCP
+→ réponse: {kind:"pack", components:{skills:[…],tools:[…],mcp:[…]}}
+
+<span class="c"># Un skill seul</span>
+{"path":"C:/plugins/code-review"}  → kind:"skill" → {ids:["code-review"]}
+
+<span class="c"># Un connecteur MCP seul</span>
+{"path":"C:/plugins/mcp-test-utils"} → kind:"mcp" → {ids:["mcp-test-utils"]}</code></pre>
+
+    <h2>Cas limites</h2>
+    <table>
+      <tr><th>Cas</th><th>Comportement</th></tr>
+      <tr><td>Dossier avec <code>pack.json</code> + <code>tool.json</code></td><td>→ <strong>pack</strong> (priorité haute)</td></tr>
+      <tr><td>Dossier avec seulement <code>mcp/*.json</code></td><td>→ <strong>mcp</strong> (plusieurs connecteurs en une install)</td></tr>
+      <tr><td><code>SKILL.md</code> dans un sous-dossier</td><td>→ <strong>skill</strong> (recherche récursive)</td></tr>
+      <tr><td>Zip contenant un dossier racine unique</td><td>✅ géré — le contenu du sous-dossier est utilisé</td></tr>
+      <tr><td>Chemin inexistant</td><td><code>400/404</code> erreur claire</td></tr>
+    </table>
+
+    <div class="tip">Astuce dev : <code>auralyne plugin init ./x --kind pack</code> crée directement la bonne structure — la détection fonctionnera au premier coup.</div>
+
+    <footer class="page-foot">← <a href="plugin-packs.html">Packs</a> · <a href="mcp-overview.html">MCP →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

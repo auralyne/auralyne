@@ -1,0 +1,80 @@
+{
+  "id": "datkurai__qwen3.8-flash-next-gsq-rco-coder-uncen-iq1_m-gguf",
+  "name": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M",
+  "publisher": "DatKurai",
+  "description": "Uncensored GSQ-RCO coder IQ1_M quant of Qwen3.8-Flash-Next — 1-bit class, extreme compression, quality loss.",
+  "repo_id": "DatKurai/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "strata",
+    "gguf",
+    "moe",
+    "qwen3.8",
+    "mixture-of-experts",
+    "expert-pruning",
+    "coding",
+    "agent",
+    "multilingual",
+    "uncensored",
+    "uncen",
+    "abliterated"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/DatKurai/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-GGUF/resolve/main/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-00001-of-00002.gguf",
+          "size_bytes": 29854370336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/DatKurai/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-GGUF/resolve/main/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-00002-of-00002.gguf",
+          "size_bytes": 28800138432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 58654508768
+    }
+  ],
+  "recommended_quant": "IQ1_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/DatKurai/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 58090,
+  "likes": 12,
+  "last_modified": "2026-10-12T17:40:56.000Z",
+  "hardware_min_ram_gb": 60,
+  "hardware_rec_vram_gb": 62,
+  "notes": "HF: 58,090 downloads, 12 likes"
+}

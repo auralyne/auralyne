@@ -1,0 +1,257 @@
+{
+  "id": "mradermacher__ornith-1.5-9b-uncensored-gguf",
+  "name": "Ornith-1.5-9B-uncensored",
+  "publisher": "mradermacher",
+  "description": "Uncensored Ornith-1.5-9B.",
+  "repo_id": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "ornith",
+    "qwen3_5",
+    "abliterated",
+    "uncensored",
+    "multimodal",
+    "vision",
+    "en",
+    "base_model:junafinity/Ornith-1.5-9B-uncensored",
+    "base_model:quantized:junafinity/Ornith-1.5-9B-uncensored",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.f16.gguf",
+          "size_bytes": 17920697504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17920697504
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q8_0.gguf",
+          "size_bytes": 9527501984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9527501984
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q6_K.gguf",
+          "size_bytes": 7359259808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7359259808
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q5_K_M.gguf",
+          "size_bytes": 6467970208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6467970208
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q5_K_S.gguf",
+          "size_bytes": 6305309856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6305309856
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q4_K_M.gguf",
+          "size_bytes": 5629109408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5629109408
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q4_K_S.gguf",
+          "size_bytes": 5351629984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5351629984
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q3_K_L.gguf",
+          "size_bytes": 4925514912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4925514912
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q3_K_M.gguf",
+          "size_bytes": 4623525024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4623525024
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q3_K_S.gguf",
+          "size_bytes": 4259407008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4259407008
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.IQ4_XS.gguf",
+          "size_bytes": 5227898016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5227898016
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Ornith-1.5-9B-uncensored.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q2_K.gguf",
+          "size_bytes": 3827262624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3827262624
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 64,
+  "is_new": true,
+  "downloads": 1713886,
+  "likes": 292,
+  "last_modified": "2026-11-04T15:10:51.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 1,713,886 downloads, 292 likes"
+}

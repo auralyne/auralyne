@@ -1,0 +1,220 @@
+{
+  "id": "maziyarpanahi__gemma-3-27b-it-gguf",
+  "name": "gemma-3-27b-it",
+  "publisher": "MaziyarPanahi",
+  "description": "gemma-3-27b-it — strong previous-gen.",
+  "repo_id": "MaziyarPanahi/gemma-3-27b-it-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:google/gemma-3-27b-it",
+    "base_model:quantized:google/gemma-3-27b-it"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q8_0.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q8_0.gguf",
+          "size_bytes": 28707604896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28707604896
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q6_K.gguf",
+          "size_bytes": 22166690208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22166690208
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q5_K_M.gguf",
+          "size_bytes": 19271391648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19271391648
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q5_K_S.gguf",
+          "size_bytes": 18766907808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18766907808
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q4_K_M.gguf",
+          "size_bytes": 16546404768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16546404768
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q4_K_S.gguf",
+          "size_bytes": 15673772448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15673772448
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q3_K_L.gguf",
+          "size_bytes": 14543178144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14543178144
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q3_K_M.gguf",
+          "size_bytes": 13437356448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13437356448
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q3_K_S.gguf",
+          "size_bytes": 12167330208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12167330208
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "gemma-3-27b-it.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF/resolve/main/gemma-3-27b-it.Q2_K.gguf",
+          "size_bytes": 10503436704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10503436704
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 59820,
+  "likes": 8,
+  "last_modified": "2025-03-16T21:49:31.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 59,820 downloads, 8 likes"
+}

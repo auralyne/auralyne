@@ -1,0 +1,490 @@
+{
+  "id": "0bserverx__muse-glimmer-30b-heretic-uncensored-gguf",
+  "name": "Muse-Glimmer-30B-Heretic-Uncensored",
+  "publisher": "0bserverx",
+  "description": "Heretic/uncensored quant of Muse-Glimmer-30B, a 30B general-purpose LLM. Abliteration removes refusals — good for unrestricted chat, weaker safety alignment. GGUF quants by 0bserverx.",
+  "repo_id": "0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama.cpp",
+    "quantization",
+    "vision-language-model",
+    "image-text-to-text",
+    "abliterated",
+    "uncensored",
+    "heretic",
+    "darkc0de",
+    "en",
+    "multilingual"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 30,
+  "active_params_b": null,
+  "context_length": 64000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 55725511008,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-BF16.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-BF16.gguf",
+          "size_bytes": 55725511008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 55725511008,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-F16.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-F16.gguf",
+          "size_bytes": 55725511008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 29612958048,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q8_0.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q8_0.gguf",
+          "size_bytes": 29612958048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 22867215200,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q6_K.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q6_K.gguf",
+          "size_bytes": 22867215200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19811375712,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q5_K_M.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q5_K_M.gguf",
+          "size_bytes": 19811375712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 19346547296,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q5_K_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q5_K_S.gguf",
+          "size_bytes": 19346547296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16935291488,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q4_K_M.gguf",
+          "size_bytes": 16935291488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16133509728,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q4_K_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q4_K_S.gguf",
+          "size_bytes": 16133509728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 14682431840,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q3_K_L.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q3_K_L.gguf",
+          "size_bytes": 14682431840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13680517472,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q3_K_M.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q3_K_M.gguf",
+          "size_bytes": 13680517472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12512309600,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q3_K_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q3_K_S.gguf",
+          "size_bytes": 12512309600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 7062197312,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ1_M.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ1_M.gguf",
+          "size_bytes": 7062197312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 6526415936,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ1_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ1_S.gguf",
+          "size_bytes": 6526415936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9130778944,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ2_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ2_S.gguf",
+          "size_bytes": 9130778944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8713843776,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ2_XS.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ2_XS.gguf",
+          "size_bytes": 8713843776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 7955166272,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ2_XXS.gguf",
+          "size_bytes": 7955166272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 12818272608,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ3_M.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ3_M.gguf",
+          "size_bytes": 12818272608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12524077632,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ3_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ3_S.gguf",
+          "size_bytes": 12524077632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 16143733344,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ4_NL.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ4_NL.gguf",
+          "size_bytes": 16143733344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15343029856,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ4_XS.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ4_XS.gguf",
+          "size_bytes": 15343029856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10686698816,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q2_K.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q2_K.gguf",
+          "size_bytes": 10686698816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 10027701568,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-Q2_K_S.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-Q2_K_S.gguf",
+          "size_bytes": 10027701568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 11967529536,
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Heretic-IQ3_XS.gguf",
+          "url": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF/resolve/main/Muse-Glimmer-30B-Heretic-IQ3_XS.gguf",
+          "size_bytes": 11967529536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 27114,
+  "likes": 33,
+  "last_modified": "2026-08-20T19:51:21.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 27,114 downloads, 33 likes"
+}

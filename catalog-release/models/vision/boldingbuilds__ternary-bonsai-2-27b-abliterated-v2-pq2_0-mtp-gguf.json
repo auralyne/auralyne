@@ -1,0 +1,73 @@
+{
+  "id": "boldingbuilds__ternary-bonsai-2-27b-abliterated-v2-pq2_0-mtp-gguf",
+  "name": "Ternary-Bonsai-2-27B-Abliterated-v2-PQ2_0-MTP",
+  "publisher": "BoldingBuilds",
+  "description": "Abliterated v2 PQ2_0-MTP quant of Ternary-Bonsai-2-27B — 2-bit ternary, extreme compression, quality loss.",
+  "repo_id": "BoldingBuilds/Ternary-Bonsai-2-27B-Abliterated-v2-PQ2_0-MTP-GGUF",
+  "categories": [
+    "coding",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3_5",
+    "ternary",
+    "2-bit",
+    "abliterated",
+    "uncensored",
+    "reasoning",
+    "mtp",
+    "speculative-decoding",
+    "vision",
+    "multimodal",
+    "text-generation"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "PQ2_0",
+      "total_bytes": 7657489696,
+      "files": [
+        {
+          "filename": "Ternary-Bonsai-2-27B-Abliterated-v2-PQ2_0-MTP.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/Ternary-Bonsai-2-27B-Abliterated-v2-PQ2_0-MTP-GGUF/resolve/main/Ternary-Bonsai-2-27B-Abliterated-v2-PQ2_0-MTP.gguf",
+          "size_bytes": 7657489696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "PQ2_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/BoldingBuilds/Ternary-Bonsai-2-27B-Abliterated-v2-PQ2_0-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 43021,
+  "likes": 61,
+  "last_modified": "2026-11-01T01:29:26.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 43,021 downloads, 61 likes"
+}

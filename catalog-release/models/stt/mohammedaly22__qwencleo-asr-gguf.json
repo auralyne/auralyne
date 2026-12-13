@@ -1,0 +1,86 @@
+{
+  "id": "mohammedaly22__qwencleo-asr-gguf",
+  "name": "QwenCleo-ASR",
+  "publisher": "mohammedaly22",
+  "description": "QwenCleo-ASR — Qwen speech recognition variant.",
+  "repo_id": "mohammedaly22/QwenCleo-ASR-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "audio.cpp",
+    "gguf",
+    "automatic-speech-recognition",
+    "asr",
+    "egyptian-arabic",
+    "arabic",
+    "code-switching",
+    "qwen3-asr",
+    "ar",
+    "en",
+    "base_model:mohammedaly22/QwenCleo-ASR",
+    "base_model:quantized:mohammedaly22/QwenCleo-ASR"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 1.7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "qwencleo-asr-f16.gguf",
+          "url": "https://huggingface.co/mohammedaly22/QwenCleo-ASR-GGUF/resolve/main/qwencleo-asr-f16.gguf",
+          "size_bytes": 4092119456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4092119456
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwencleo-asr-q8_0.gguf",
+          "url": "https://huggingface.co/mohammedaly22/QwenCleo-ASR-GGUF/resolve/main/qwencleo-asr-q8_0.gguf",
+          "size_bytes": 2477476256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2477476256
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mohammedaly22/QwenCleo-ASR-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 94978,
+  "likes": 3,
+  "last_modified": "2026-10-04T09:19:13.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 94,978 downloads, 3 likes"
+}

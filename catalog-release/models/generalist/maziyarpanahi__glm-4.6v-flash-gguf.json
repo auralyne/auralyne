@@ -1,0 +1,183 @@
+{
+  "id": "maziyarpanahi__glm-4.6v-flash-gguf",
+  "name": "GLM-4.6V-Flash",
+  "publisher": "MaziyarPanahi",
+  "description": "GLM-4.6V-Flash — vision.",
+  "repo_id": "MaziyarPanahi/GLM-4.6V-Flash-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:zai-org/GLM-4.6V-Flash"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 8266646304,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.Q6_K.gguf",
+          "size_bytes": 8266646304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 7050920736,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.Q5_K_M.gguf",
+          "size_bytes": 7050920736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 6166577952,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.Q4_K_M.gguf",
+          "size_bytes": 6166577952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 5196612384,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.Q3_K_L.gguf",
+          "size_bytes": 5196612384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4974510880,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.Q3_K_M.gguf",
+          "size_bytes": 4974510880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 4006347552,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.Q2_K.gguf",
+          "size_bytes": 4006347552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 18811585312,
+      "files": [
+        {
+          "filename": "GLM-4.6V-Flash.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF/resolve/main/GLM-4.6V-Flash.fp16.gguf",
+          "size_bytes": 18811585312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/GLM-4.6V-Flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 32513,
+  "likes": 7,
+  "last_modified": "2025-12-08T15:12:40.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 32,513 downloads, 7 likes"
+}

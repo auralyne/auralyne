@@ -1,0 +1,307 @@
+{
+  "id": "frostwolfai__frost-cyber-mini-uncensored-v1.1-gguf",
+  "name": "Frost-Cyber-Mini-Uncensored-v1.1",
+  "publisher": "FrostWolfAI",
+  "description": "Uncensored v1.1 Frost-Cyber-Mini — security-focused small model.",
+  "repo_id": "FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "specialized"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "cybersecurity",
+    "uncensored",
+    "abliterated",
+    "spark2_5",
+    "agentic",
+    "tool-use",
+    "text-generation",
+    "en",
+    "base_model:FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1",
+    "base_model:quantized:FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": 232000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-BF16.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-BF16.gguf",
+          "size_bytes": 8229920672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8229920672
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q8_0.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q8_0.gguf",
+          "size_bytes": 4375021472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4375021472
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q6_K.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q6_K.gguf",
+          "size_bytes": 3379172512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3379172512
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q5_K_M.gguf",
+          "size_bytes": 2977896352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2977896352
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q5_K_S.gguf",
+          "size_bytes": 2877626272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2877626272
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q4_0.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q4_0.gguf",
+          "size_bytes": 2405582752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2405582752
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q4_1.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q4_1.gguf",
+          "size_bytes": 2641604512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2641604512
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q4_K_M.gguf",
+          "size_bytes": 2600224672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2600224672
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q4_K_S.gguf",
+          "size_bytes": 2426554272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2426554272
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q3_K_L.gguf",
+          "size_bytes": 2390641312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2390641312
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q3_K_M.gguf",
+          "size_bytes": 2165197472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2165197472
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q3_K_S.gguf",
+          "size_bytes": 1904036512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1904036512
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-IQ3_S.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-IQ3_S.gguf",
+          "size_bytes": 1979239072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1979239072
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-IQ4_XS.gguf",
+          "size_bytes": 2392429472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2392429472
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Frost-Cyber-Mini-Uncensored-v1.1-Q2_K.gguf",
+          "url": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF/resolve/main/Frost-Cyber-Mini-Uncensored-v1.1-Q2_K.gguf",
+          "size_bytes": 1787396512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1787396512
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/FrostWolfAI/Frost-Cyber-Mini-Uncensored-v1.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 49073,
+  "likes": 10,
+  "last_modified": "2026-11-06T18:49:37.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 49,073 downloads, 10 likes"
+}

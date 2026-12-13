@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoriels pas à pas — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="tutorials.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Guides · Tutoriels</div>
+    <h1>Tutoriels pas à pas</h1>
+    <p class="lead">Des recettes complètes de bout en bout — de la première clé API à un agent outillé.</p>
+
+    <h2>Tutoriel 1 — Premiers pas avec l'API</h2>
+    <ol>
+      <li><strong>Démarrez Auralyne</strong> — l'app desktop lance le serveur sur <code>127.0.0.1:8787</code>.</li>
+      <li><strong>Créez une clé</strong> — Settings → Auralyne API → New Key. Cochez au minimum <code>chat:write</code> + <code>api:status</code>. Copiez la clé <code>aur_…</code> (affichée une fois).</li>
+      <li><strong>Testez</strong> :
+<pre><code>curl http://127.0.0.1:8787/health
+→ {"status":"ok"}
+
+curl -H "X-API-Key: aur_VOTRE_CLE" http://127.0.0.1:8787/api/v1/status
+→ état du serveur + modèle chargé</code></pre></li>
+      <li><strong>Chat</strong> :
+<pre><code>curl -X POST http://127.0.0.1:8787/v1/chat/completions \
+  -H "X-API-Key: aur_VOTRE_CLE" -H "Content-Type: application/json" \
+  -d '{"model":"local","messages":[{"role":"user","content":"Dis bonjour"}]}'</code></pre></li>
+    </ol>
+
+    <h2>Tutoriel 2 — Installer votre premier outil plugin</h2>
+    <ol>
+      <li><strong>Scaffolder</strong> :
+<pre><code>$ auralyne plugin init ./plugins/mon-outil --kind tool --name "Mon Outil"
+→ tool.json + scripts/run.ps1</code></pre></li>
+      <li><strong>Éditez</strong> <code>tool.json</code> : id, description, parameters, command. Éditez le script pour votre logique.</li>
+      <li><strong>Installez</strong> :
+<pre><code>$ auralyne plugins install ./plugins/mon-outil
+→ {"status":"installed","kind":"tool","id":"mon_outil"}</code></pre></li>
+      <li><strong>Vérifiez</strong> :
+<pre><code>$ auralyne tools list | findstr mon_outil
+$ auralyne tools execute mon_outil --args '{"param":"valeur"}' --conversation 585</code></pre></li>
+      <li><strong>Utilisez-le</strong> — le modèle peut maintenant l'appeler dans ses réponses.</li>
+    </ol>
+
+    <h2>Tutoriel 3 — Connecter un serveur MCP</h2>
+    <ol>
+      <li><strong>Choisissez un serveur</strong> — ex. filesystem : <code>@modelcontextprotocol/server-filesystem</code>.</li>
+      <li><strong>Enregistrez le connecteur</strong> :
+<pre><code>POST /api/v1/mcp
+{"id":"filesystem","name":"Files","enabled":true,
+ "config":{"transport":"stdio","command":"npx",
+   "args":["-y","@modelcontextprotocol/server-filesystem","C:/data"]}}</code></pre></li>
+      <li><strong>Vérifiez</strong> :
+<pre><code>GET /api/v1/mcp/filesystem/status
+→ {"state":"running","tools":[read_file, write_file, list_directory,…]}</code></pre></li>
+      <li><strong>Exécutez</strong> :
+<pre><code>POST /api/v1/tools/mcp__filesystem__list_directory/execute
+{"args":{"path":"C:/data"},"conversation_id":585}</code></pre></li>
+      <li>Le modèle peut maintenant manipuler vos fichiers via le chat.</li>
+    </ol>
+
+    <h2>Tutoriel 4 — Builder un agent complet</h2>
+    <ol>
+      <li><strong>Installez des outils</strong> (plugin tool + MCP) utiles à votre cas.</li>
+      <li><strong>Liez un projet</strong> à une conversation (pour le workspace des tools).</li>
+      <li><strong>Écrivez la boucle agentique</strong> (voir <a href="agent-loop.html">Boucle agentique</a>) : prompt → tool_calls → execute → result → réponse.</li>
+      <li><strong>Ajoutez une skill</strong> pour guider le comportement du modèle (ex. code-review).</li>
+      <li><strong>Testez</strong> avec des prompts concrets, itérez sur les descriptions d'outils pour améliorer le tool-calling.</li>
+    </ol>
+<pre><code><span class="c">// Agent minimal TypeScript</span>
+<span class="k">async function</span> <span class="f">ask</span>(userMsg) {
+  <span class="k">const</span> r1 = <span class="k">await</span> client.openai.<span class="f">chat</span>({messages:[{role:<span class="s">"user"</span>,content:userMsg}]});
+  <span class="k">const</span> m = r1.choices[<span class="n">0</span>].message;
+  <span class="k">if</span> (!m.tool_calls) <span class="k">return</span> m.content;
+  <span class="c">// … exécuter les tool_calls, renvoyer, retourner la réponse finale</span>
+}</code></pre>
+
+    <h2>Tutoriel 5 — Publier sur la marketplace</h2>
+    <ol>
+      <li>Créez votre plugin (tool/skill/pack).</li>
+      <li>Packagez en zip, hébergez-le.</li>
+      <li>Calculez le sha256.</li>
+      <li>Ajoutez l'entrée à un <code>catalog.json</code> (local ou remote).</li>
+      <li>Testez : <code>GET /marketplace/catalog</code> → <code>POST /marketplace/install/{id}</code>.</li>
+      <li>Versionnez : incrémentez <code>version</code> à chaque release → <code>update_available</code> se déclenche chez les utilisateurs.</li>
+    </ol>
+
+    <h2>Tutoriel 6 — Monitoring &amp; dev platform</h2>
+<pre><code><span class="c"># Stats</span>
+GET /api/v1/dev/stats → uptime, requêtes, erreurs, plugins actifs
+
+<span class="c"># Requêtes récentes</span>
+GET /api/v1/dev/requests?limit=20 → qui appelle quoi
+
+<span class="c"># Erreurs</span>
+GET /api/v1/dev/errors?limit=20 → ce qui échoue
+
+<span class="c"># Playground</span>
+→ http://127.0.0.1:8787/playground (test sans code)</code></pre>
+
+    <h2>Checklist "mon premier agent outillé"</h2>
+    <ul>
+      <li>☐ Clé API avec <code>chat:write</code> + <code>tools:execute</code></li>
+      <li>☐ Au moins 1 outil installé et enabled</li>
+      <li>☐ Conversation avec projet lié (pour les tools workspace)</li>
+      <li>☐ Boucle tool_calls implémentée (ou SDK qui la gère)</li>
+      <li>☐ Max iters + gestion d'erreurs</li>
+      <li>☐ Testé end-to-end avec un prompt réel</li>
+    </ul>
+
+    <footer class="page-foot">← <a href="security.html">Sécurité</a> · <a href="agent-loop.html">Boucle agentique →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

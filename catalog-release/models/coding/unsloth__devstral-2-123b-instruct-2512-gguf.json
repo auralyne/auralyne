@@ -1,0 +1,687 @@
+{
+  "id": "unsloth__devstral-2-123b-instruct-2512-gguf",
+  "name": "Devstral-2-123B-Instruct-2512",
+  "publisher": "unsloth",
+  "description": "unsloth Devstral-2-123B — Mistral huge coder.",
+  "repo_id": "unsloth/Devstral-2-123B-Instruct-2512-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "vllm",
+    "gguf",
+    "mistral-common",
+    "unsloth",
+    "mistral",
+    "base_model:mistralai/Devstral-2-123B-Instruct-2512",
+    "base_model:quantized:mistralai/Devstral-2-123B-Instruct-2512",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 123,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 250064773760,
+      "files": [
+        {
+          "filename": "BF16/Devstral-2-123B-Instruct-2512-BF16-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/BF16/Devstral-2-123B-Instruct-2512-BF16-00001-of-00006.gguf",
+          "size_bytes": 49838509216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Devstral-2-123B-Instruct-2512-BF16-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/BF16/Devstral-2-123B-Instruct-2512-BF16-00002-of-00006.gguf",
+          "size_bytes": 49830110784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Devstral-2-123B-Instruct-2512-BF16-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/BF16/Devstral-2-123B-Instruct-2512-BF16-00003-of-00006.gguf",
+          "size_bytes": 49653950208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Devstral-2-123B-Instruct-2512-BF16-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/BF16/Devstral-2-123B-Instruct-2512-BF16-00004-of-00006.gguf",
+          "size_bytes": 49326794112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Devstral-2-123B-Instruct-2512-BF16-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/BF16/Devstral-2-123B-Instruct-2512-BF16-00005-of-00006.gguf",
+          "size_bytes": 49351712960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Devstral-2-123B-Instruct-2512-BF16-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/BF16/Devstral-2-123B-Instruct-2512-BF16-00006-of-00006.gguf",
+          "size_bytes": 2063696480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 132854948384,
+      "files": [
+        {
+          "filename": "Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 49745521376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 49630365600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 33479061408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 109840802336,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Devstral-2-123B-Instruct-2512-UD-Q6_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q6_K_XL/Devstral-2-123B-Instruct-2512-UD-Q6_K_XL-00001-of-00003.gguf",
+          "size_bytes": 49963268416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Devstral-2-123B-Instruct-2512-UD-Q6_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q6_K_XL/Devstral-2-123B-Instruct-2512-UD-Q6_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49772321024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Devstral-2-123B-Instruct-2512-UD-Q6_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q6_K_XL/Devstral-2-123B-Instruct-2512-UD-Q6_K_XL-00003-of-00003.gguf",
+          "size_bytes": 10105212896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 88317338016,
+      "files": [
+        {
+          "filename": "Q5_K_M/Devstral-2-123B-Instruct-2512-Q5_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q5_K_M/Devstral-2-123B-Instruct-2512-Q5_K_M-00001-of-00002.gguf",
+          "size_bytes": 49941794560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Devstral-2-123B-Instruct-2512-Q5_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q5_K_M/Devstral-2-123B-Instruct-2512-Q5_K_M-00002-of-00002.gguf",
+          "size_bytes": 38375543456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 86184927680,
+      "files": [
+        {
+          "filename": "Q5_K_S/Devstral-2-123B-Instruct-2512-Q5_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q5_K_S/Devstral-2-123B-Instruct-2512-Q5_K_S-00001-of-00002.gguf",
+          "size_bytes": 49778807072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Devstral-2-123B-Instruct-2512-Q5_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q5_K_S/Devstral-2-123B-Instruct-2512-Q5_K_S-00002-of-00002.gguf",
+          "size_bytes": 36406120608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 88249704864,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Devstral-2-123B-Instruct-2512-UD-Q5_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q5_K_XL/Devstral-2-123B-Instruct-2512-UD-Q5_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49736388704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Devstral-2-123B-Instruct-2512-UD-Q5_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q5_K_XL/Devstral-2-123B-Instruct-2512-UD-Q5_K_XL-00002-of-00002.gguf",
+          "size_bytes": 38513316160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 71000498592,
+      "files": [
+        {
+          "filename": "Q4_0/Devstral-2-123B-Instruct-2512-Q4_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_0/Devstral-2-123B-Instruct-2512-Q4_0-00001-of-00002.gguf",
+          "size_bytes": 49983629536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Devstral-2-123B-Instruct-2512-Q4_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_0/Devstral-2-123B-Instruct-2512-Q4_0-00002-of-00002.gguf",
+          "size_bytes": 21016869056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 78471602592,
+      "files": [
+        {
+          "filename": "Q4_1/Devstral-2-123B-Instruct-2512-Q4_1-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_1/Devstral-2-123B-Instruct-2512-Q4_1-00001-of-00002.gguf",
+          "size_bytes": 49928772672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Devstral-2-123B-Instruct-2512-Q4_1-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_1/Devstral-2-123B-Instruct-2512-Q4_1-00002-of-00002.gguf",
+          "size_bytes": 28542829920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 74897662400,
+      "files": [
+        {
+          "filename": "Q4_K_M/Devstral-2-123B-Instruct-2512-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_K_M/Devstral-2-123B-Instruct-2512-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 49936343776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Devstral-2-123B-Instruct-2512-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_K_M/Devstral-2-123B-Instruct-2512-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 24961318624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 71249011104,
+      "files": [
+        {
+          "filename": "Q4_K_S/Devstral-2-123B-Instruct-2512-Q4_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_K_S/Devstral-2-123B-Instruct-2512-Q4_K_S-00001-of-00002.gguf",
+          "size_bytes": 49828603840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Devstral-2-123B-Instruct-2512-Q4_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q4_K_S/Devstral-2-123B-Instruct-2512-Q4_K_S-00002-of-00002.gguf",
+          "size_bytes": 21420407264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 75498889664,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Devstral-2-123B-Instruct-2512-UD-Q4_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q4_K_XL/Devstral-2-123B-Instruct-2512-UD-Q4_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49956004576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Devstral-2-123B-Instruct-2512-UD-Q4_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q4_K_XL/Devstral-2-123B-Instruct-2512-UD-Q4_K_XL-00002-of-00002.gguf",
+          "size_bytes": 25542885088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 60620382656,
+      "files": [
+        {
+          "filename": "Q3_K_M/Devstral-2-123B-Instruct-2512-Q3_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q3_K_M/Devstral-2-123B-Instruct-2512-Q3_K_M-00001-of-00002.gguf",
+          "size_bytes": 50006687648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Devstral-2-123B-Instruct-2512-Q3_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q3_K_M/Devstral-2-123B-Instruct-2512-Q3_K_M-00002-of-00002.gguf",
+          "size_bytes": 10613695008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 54367461792,
+      "files": [
+        {
+          "filename": "Q3_K_S/Devstral-2-123B-Instruct-2512-Q3_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q3_K_S/Devstral-2-123B-Instruct-2512-Q3_K_S-00001-of-00002.gguf",
+          "size_bytes": 49900769728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Devstral-2-123B-Instruct-2512-Q3_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Q3_K_S/Devstral-2-123B-Instruct-2512-Q3_K_S-00002-of-00002.gguf",
+          "size_bytes": 4466692064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 61939622304,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/Devstral-2-123B-Instruct-2512-UD-Q3_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q3_K_XL/Devstral-2-123B-Instruct-2512-UD-Q3_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49951784416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Devstral-2-123B-Instruct-2512-UD-Q3_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q3_K_XL/Devstral-2-123B-Instruct-2512-UD-Q3_K_XL-00002-of-00002.gguf",
+          "size_bytes": 11987837888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 30565310688,
+      "files": [
+        {
+          "filename": "Devstral-2-123B-Instruct-2512-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Devstral-2-123B-Instruct-2512-UD-IQ1_M.gguf",
+          "size_bytes": 30565310688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 28445876448,
+      "files": [
+        {
+          "filename": "Devstral-2-123B-Instruct-2512-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Devstral-2-123B-Instruct-2512-UD-IQ1_S.gguf",
+          "size_bytes": 28445876448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 34404671712,
+      "files": [
+        {
+          "filename": "Devstral-2-123B-Instruct-2512-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Devstral-2-123B-Instruct-2512-UD-IQ2_XXS.gguf",
+          "size_bytes": 34404671712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 70896689568,
+      "files": [
+        {
+          "filename": "IQ4_NL/Devstral-2-123B-Instruct-2512-IQ4_NL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/IQ4_NL/Devstral-2-123B-Instruct-2512-IQ4_NL-00001-of-00002.gguf",
+          "size_bytes": 50007222624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Devstral-2-123B-Instruct-2512-IQ4_NL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/IQ4_NL/Devstral-2-123B-Instruct-2512-IQ4_NL-00002-of-00002.gguf",
+          "size_bytes": 20889466944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 67124961696,
+      "files": [
+        {
+          "filename": "IQ4_XS/Devstral-2-123B-Instruct-2512-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/IQ4_XS/Devstral-2-123B-Instruct-2512-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 49978077344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Devstral-2-123B-Instruct-2512-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/IQ4_XS/Devstral-2-123B-Instruct-2512-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 17146884352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 47942312160,
+      "files": [
+        {
+          "filename": "Devstral-2-123B-Instruct-2512-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/Devstral-2-123B-Instruct-2512-UD-Q2_K_XL.gguf",
+          "size_bytes": 47942312160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 146067005984,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Devstral-2-123B-Instruct-2512-UD-Q8_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q8_K_XL/Devstral-2-123B-Instruct-2512-UD-Q8_K_XL-00001-of-00003.gguf",
+          "size_bytes": 49925218688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Devstral-2-123B-Instruct-2512-UD-Q8_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q8_K_XL/Devstral-2-123B-Instruct-2512-UD-Q8_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49643636416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Devstral-2-123B-Instruct-2512-UD-Q8_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF/resolve/main/UD-Q8_K_XL/Devstral-2-123B-Instruct-2512-UD-Q8_K_XL-00003-of-00003.gguf",
+          "size_bytes": 46498150880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/Devstral-2-123B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 23131,
+  "likes": 60,
+  "last_modified": "2025-12-15T19:31:16.000Z",
+  "hardware_min_ram_gb": 30,
+  "hardware_rec_vram_gb": 32,
+  "notes": "HF: 23,131 downloads, 60 likes"
+}

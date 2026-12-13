@@ -1,0 +1,84 @@
+{
+  "id": "igorls__gemma-4-12b-it-heretic-gguf",
+  "name": "gemma-4-12B-it-heretic",
+  "publisher": "igorls",
+  "description": "Heretic (uncensored) of gemma-4-12B-it.",
+  "repo_id": "igorls/gemma-4-12B-it-heretic-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "gemma-4",
+    "llama.cpp",
+    "ollama",
+    "text-generation",
+    "base_model:igorls/gemma-4-12B-it-heretic-v1",
+    "base_model:quantized:igorls/gemma-4-12B-it-heretic-v1",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-12B-it-heretic-Q8_0.gguf",
+          "url": "https://huggingface.co/igorls/gemma-4-12B-it-heretic-GGUF/resolve/main/gemma-4-12B-it-heretic-Q8_0.gguf",
+          "size_bytes": 12669645440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12669645440
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-12B-it-heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/igorls/gemma-4-12B-it-heretic-GGUF/resolve/main/gemma-4-12B-it-heretic-Q4_K_M.gguf",
+          "size_bytes": 7381381760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 7381381760
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "gemma",
+  "website": "https://huggingface.co/igorls/gemma-4-12B-it-heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 25123,
+  "likes": 81,
+  "last_modified": "2026-06-04T11:58:49.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 25,123 downloads, 81 likes"
+}

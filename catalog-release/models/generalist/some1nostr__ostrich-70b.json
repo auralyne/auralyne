@@ -1,0 +1,122 @@
+{
+  "id": "some1nostr__ostrich-70b",
+  "name": "Ostrich-70B",
+  "publisher": "some1nostr",
+  "description": "Ostrich-70B — large model.",
+  "repo_id": "some1nostr/Ostrich-70B",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "base_model:some1nostr/Ostrich-Llama-3-70B",
+    "base_model:quantized:some1nostr/Ostrich-Llama-3-70B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 70,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "ostrich-70b-v32090-Q8_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/some1nostr/Ostrich-70B/resolve/main/ostrich-70b-v32090-Q8_0-00001-of-00002.gguf",
+          "size_bytes": 39969368352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "ostrich-70b-v32090-Q8_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/some1nostr/Ostrich-70B/resolve/main/ostrich-70b-v32090-Q8_0-00002-of-00002.gguf",
+          "size_bytes": 35005681440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 74975049792
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "ostrich-70b-v43001-Q5_K.gguf",
+          "url": "https://huggingface.co/some1nostr/Ostrich-70B/resolve/main/ostrich-70b-v43001-Q5_K.gguf",
+          "size_bytes": 49949816672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 49949816672
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "ostrich-70b-v43000-Q4_0.gguf",
+          "url": "https://huggingface.co/some1nostr/Ostrich-70B/resolve/main/ostrich-70b-v43000-Q4_0.gguf",
+          "size_bytes": 39969732448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 39969732448
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "ostrich-70b-v43001-Q3_K.gguf",
+          "url": "https://huggingface.co/some1nostr/Ostrich-70B/resolve/main/ostrich-70b-v43001-Q3_K.gguf",
+          "size_bytes": 34267494240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 34267494240
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/some1nostr/Ostrich-70B",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 24718,
+  "likes": 5,
+  "last_modified": "2026-08-16T14:30:07.000Z",
+  "hardware_min_ram_gb": 36,
+  "hardware_rec_vram_gb": 38,
+  "notes": "HF: 24,718 downloads, 5 likes"
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="marketplace.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Marketplace</div>
+    <h1>Marketplace v2</h1>
+    <p class="lead">Le catalogue de plugins Auralyne : sources multiples (officiel + communautaire), versions, dépendances, vérification SHA-256, installation avec deps automatiques.</p>
+
+    <h2>Sources de catalogue</h2>
+    <p>Le fichier <code>catalog.json</code> supporte <strong>plusieurs remotes</strong> mergés en un seul catalogue :</p>
+<pre><code>{
+  <span class="s">"version"</span>: <span class="n">2</span>,
+  <span class="s">"entries"</span>: [
+    { <span class="c">/* entrées locales — prioritaire sur les remotes */</span> }
+  ],
+  <span class="s">"remotes"</span>: [
+    <span class="s">"https://exemple.com/catalog-officiel.json"</span>,
+    <span class="s">"https://communaute.dev/catalog.json"</span>
+  ]
+}</code></pre>
+    <ul>
+      <li>Chaque remote est fetché et mergé — dédup par <code>id</code> (les entrées <strong>locales</strong> et les remotes dans l'ordre gagnent).</li>
+      <li>Chaque entrée expose <code>origin</code> : <code>"local"</code> ou l'URL du remote dont elle vient.</li>
+      <li>Le catalogue est aussi accessible en lecture seule si vide — les installs locales restent listées.</li>
+    </ul>
+
+    <h2>Format d'une entrée</h2>
+<pre><code>{
+  <span class="s">"id"</span>: <span class="s">"security-pack"</span>,              <span class="c">// unique</span>
+  <span class="s">"name"</span>: <span class="s">"Security Pack"</span>,
+  <span class="s">"description"</span>: <span class="s">"Threat modeling + scanner…"</span>,
+  <span class="s">"version"</span>: <span class="s">"1.2.0"</span>,                <span class="c">// semver — comparée à l'installé</span>
+  <span class="s">"kind"</span>: <span class="s">"pack"</span>,                     <span class="c">// tool|skill|pack|mcp — ou auto-détecté</span>
+  <span class="s">"author"</span>: <span class="s">"Équipe Auralyne"</span>,
+  <span class="s">"tags"</span>: [<span class="s">"security"</span>,<span class="s">"audit"</span>],
+  <span class="s">"source"</span>: {
+    <span class="s">"type"</span>: <span class="s">"url"</span>,                   <span class="c">// "path" | "url" | "git"</span>
+    <span class="s">"url"</span>: <span class="s">"https://…/security-pack.zip"</span>,
+    <span class="s">"sha256"</span>: <span class="s">"a1b2c3…64hex"</span>        <span class="c">// optionnel — vérifié après download</span>
+  },
+  <span class="s">"depends_on"</span>: [<span class="s">"base-utils"</span>],       <span class="c">// ids d'autres entrées</span>
+  <span class="s">"homepage"</span>: <span class="s">"https://…"</span>,
+  <span class="s">"icon"</span>: <span class="s">"…"</span>
+}</code></pre>
+
+    <h2>Endpoints</h2>
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/marketplace/catalog</span><span class="scope">plugins:read</span></div>
+      <div class="body">
+        <p>Catalogue mergé. Chaque entrée enrichie :</p>
+<pre><code>{"id":"security-pack","origin":"local","kind":"pack",
+ "installed":true,"installed_version":"1.1.0",
+ "update_available":true,"depends_on":["base-utils"],…}</code></pre>
+        <ul>
+          <li><code>installed</code> — présent dans les plugins locaux.</li>
+          <li><code>installed_version</code> — lue depuis tool.json/pack.json/SKILL.md.</li>
+          <li><code>update_available</code> — <code>catalog.version &gt; installed_version</code>.</li>
+        </ul>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/marketplace/updates</span><span class="scope">plugins:read</span></div>
+      <div class="body"><p>Filtre <code>update_available:true</code> — "que puis-je mettre à jour ?".</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/marketplace/install/{id}</span><span class="scope">plugins:manage</span></div>
+      <div class="body">
+        <p>Installe <strong>ou met à jour</strong> (même chemin — overwrite). Pipeline :</p>
+        <ol>
+          <li>Résout <code>source</code> → path local (download si url).</li>
+          <li><strong>Vérifie sha256</strong> si fourni → mismatch = <code>400</code> avant toute écriture.</li>
+          <li><strong>Installe les dépendances d'abord</strong> (récursif, cycle-safe, profondeur ≤8).</li>
+          <li>Installe l'entrée elle-même via le pipeline plugin unifié.</li>
+          <li>Démarre les sessions MCP enabled + <code>sync_registry</code>.</li>
+        </ol>
+      </div></div>
+
+    <h2>Versions &amp; mise à jour</h2>
+    <p><code>version_newer(a,b)</code> compare les versions dotted-numériques : <code>1.2.0 &gt; 1.10.0</code>? Non — comparaison par segments numériques, <code>10 &gt; 2</code> au bon endroit. Pré-release (<code>-rc.1</code>) gérée.</p>
+
+    <h2>Dépendances</h2>
+    <p><code>depends_on</code> liste des ids d'<strong>autres entrées du catalogue</strong> (ou déjà installées). À l'install :</p>
+    <ul>
+      <li>Si la dep est installée → skip.</li>
+      <li>Si elle est dans le catalogue → installée <strong>récursivement d'abord</strong>.</li>
+      <li>Si absente des deux → erreur claire.</li>
+      <li>Cycles détectés via visiting set → pas de boucle infinie.</li>
+    </ul>
+    <div class="tip">Testé live : <code>mktest_main</code> avec <code>depends_on:["mktest_dep"]</code> → dep auto-installée avant le principal.</div>
+
+    <h2>Vérification SHA-256</h2>
+    <p>Pour les sources <code>url</code> (et <code>path</code> fichier), si <code>source.sha256</code> est présent :</p>
+    <ul>
+      <li>Le hash est calculé sur le contenu téléchargé/lui.</li>
+      <li>Mismatch → <code>400 bad_request</code> avec expected/got — <strong>rien n'est écrit</strong>.</li>
+      <li>64 hex caractères exactement.</li>
+    </ul>
+
+    <h2>SDK</h2>
+<pre><code><span class="c">// TypeScript</span>
+<span class="k">const</span> cat = <span class="k">await</span> client.marketplace.<span class="f">catalog</span>();
+<span class="k">const</span> ups = <span class="k">await</span> client.marketplace.<span class="f">updates</span>();
+<span class="k">await</span> client.marketplace.<span class="f">install</span>(<span class="s">"security-pack"</span>);
+
+<span class="c"># Python</span>
+cat = client.marketplace.catalog()
+ups = client.marketplace.updates()
+client.marketplace.install("security-pack")</code></pre>
+
+    <h2>Publier son plugin</h2>
+    <ol>
+      <li>Créez le plugin (<a href="plugin-tools.html">tool</a> / <a href="plugin-skills.html">skill</a> / <a href="plugin-packs.html">pack</a>).</li>
+      <li>Hébergez-le (zip sur une URL, ou dossier local).</li>
+      <li>Calculez le sha256 : <code>certutil -hashfile pack.zip SHA256</code> (Windows) / <code>shasum -a 256 pack.zip</code>.</li>
+      <li>Ajoutez l'entrée à un <code>catalog.json</code> exposé (ou faites-le lire comme remote).</li>
+      <li>Les utilisateurs l'installent via <code>marketplace/install/{id}</code> ou l'UI Marketplace.</li>
+    </ol>
+
+    <footer class="page-foot">← <a href="mcp-examples.html">MCP exemples</a> · <a href="dev-platform.html">Dev Platform →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

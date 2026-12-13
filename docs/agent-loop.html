@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour de boucle agentique — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="agent-loop.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Guides · Boucle agentique</div>
+    <h1>Boucle agentique (tool calling)</h1>
+    <p class="lead">Comment faire appeler des outils par le modèle et boucler jusqu'à la réponse finale — le pattern "agent" complet, testé en live sur Auralyne.</p>
+
+    <h2>Le principe</h2>
+    <p>Le modèle ne <strong>exécute</strong> rien lui-même : il <strong>demande</strong> un appel d'outil (<code>tool_calls</code>), votre app l'exécute via l'API, et renvoie le résultat au modèle pour un second tour. C'est vous qui orchestrez la boucle.</p>
+<pre><code>┌────────┐  1. prompt   ┌────────┐  2. tool_calls   ┌────────┐
+│ Client │ ──────────► │ Auralyne│ ───────────────► │ Client │
+└────────┘             │ (LLM)  │                  └────────┘
+    ▲                  └────────┘                        │
+    │                       ▲                            │ 3. execute
+    │   4. réponse finale   │                            ▼
+    │   ◄───────────────────┘                     ┌──────────────┐
+    │                                             │ /tools/{name}│
+    └─────────────────────────────────────────────│   /execute   │
+                       5. result injecté ◄────────└──────────────┘</code></pre>
+
+    <h2>Étape par étape</h2>
+
+    <h3>1. Envoyer le prompt avec les outils disponibles</h3>
+    <p>Le modèle doit <strong>connaître</strong> les outils pour les appeler. Deux façons :</p>
+    <ul>
+      <li><strong>Naturel</strong> : les tools enregistrés dans le registry (builtin + plugins + MCP) sont automatiquement exposés au modèle — il voit leurs schémas et décide d'appeler.</li>
+      <li><strong>Explicite (OpenAI)</strong> : passez <code>tools</code> + <code>tool_choice</code> dans la requête pour contrôler.</li>
+    </ul>
+<pre><code>POST /v1/chat/completions
+{"model":"local","messages":[
+   {"role":"user","content":"Calcule sqrt(16)+3*4. Utilise l'outil calc_eval."}],
+ "tools":[{"type":"function","function":{
+   "name":"calc_eval","description":"Evaluate a math expression",
+   "parameters":{"type":"object","properties":{"expression":{"type":"string"}},
+                 "required":["expression"]}}}],
+ "tool_choice":"auto"}</code></pre>
+
+    <h3>2. Recevoir le tool_call</h3>
+<pre><code>→ {"choices":[{"message":{
+     "role":"assistant",
+     "content":null,
+     "tool_calls":[{
+       "id":"call_1",
+       "type":"function",
+       "function":{"name":"calc_eval",
+                   "arguments":"{\"expression\":\"sqrt(16) + 3 * 4\"}"}}}]}}]}</code></pre>
+    <p>Le modèle a <strong>décidé</strong> d'appeler <code>calc_eval</code> avec les bons arguments. Notez le <code>tool_call_id</code> et le JSON dans <code>arguments</code> (string → parsez-la).</p>
+
+    <h3>3. Exécuter l'outil</h3>
+<pre><code>POST /api/v1/tools/calc_eval/execute
+{"args":{"expression":"sqrt(16) + 3 * 4"},"conversation_id":585}
+
+→ {"result":"{\"result\":16}"}</code></pre>
+    <p>L'outil plugin tourne dans le workspace du projet lié à la conversation. Le résultat est une string (souvent du JSON) — parsez-la si besoin.</p>
+    <div class="warn"><strong>conversation_id requis</strong> pour les tools plugin : il résout le <code>project.root_path</code> (le cwd d'exécution). Sans projet lié → erreur claire.</div>
+
+    <h3>4. Renvoyer le résultat au modèle</h3>
+<pre><code>POST /v1/chat/completions
+{"model":"local","messages":[
+   {"role":"user","content":"Calcule sqrt(16)+3*4. Utilise l'outil calc_eval."},
+   {"role":"assistant","tool_calls":[ …le tool_call reçu… ]},
+   {"role":"tool","tool_call_id":"call_1",
+    "content":"{\"result\":16}"}]}</code></pre>
+    <p>Le message <code>role:"tool"</code> + <code>tool_call_id</code> matche le call — le modèle sait que c'est la réponse à son appel.</p>
+
+    <h3>5. Réponse finale</h3>
+<pre><code>→ {"choices":[{"message":{
+     "role":"assistant",
+     "content":"Le résultat de √16 + 3 × 4 est 16."}}]}</code></pre>
+
+    <h2>En code — la boucle complète</h2>
+<pre><code><span class="k">const</span> r1 = <span class="k">await</span> client.openai.<span class="f">chat</span>({
+  messages: [{role:<span class="s">"user"</span>, content:<span class="s">"Calcule sqrt(16)+3*4 avec calc_eval"</span>}],
+  tools: [TOOL_SCHEMA], tool_choice: <span class="s">"auto"</span>
+});
+<span class="k">const</span> msg = r1.choices[<span class="n">0</span>].message;
+
+<span class="k">if</span> (msg.tool_calls?.length) {
+  <span class="k">const</span> call = msg.tool_calls[<span class="n">0</span>];
+  <span class="k">const</span> args = JSON.<span class="f">parse</span>(call.function.arguments);
+
+  <span class="c">// Exécuter l'outil via l'API</span>
+  <span class="k">const</span> res = <span class="k">await</span> client.tools.<span class="f">execute</span>(
+    call.function.name, args, CONVERSATION_ID);
+
+  <span class="c">// Renvoyer le résultat</span>
+  <span class="k">const</span> r2 = <span class="k">await</span> client.openai.<span class="f">chat</span>({
+    messages: [
+      {role:<span class="s">"user"</span>, content:<span class="s">"Calcule sqrt(16)+3*4 avec calc_eval"</span>},
+      {role:<span class="s">"assistant"</span>, tool_calls: msg.tool_calls},
+      {role:<span class="s">"tool"</span>, tool_call_id: call.id, content: res.result}
+    ]});
+  console.<span class="f">log</span>(r2.choices[<span class="n">0</span>].message.content);
+}</code></pre>
+
+    <h2>Multi-outils &amp; multi-tours</h2>
+    <ul>
+      <li><strong>Plusieurs tool_calls</strong> dans une réponse → exécutez-les tous, renvoyez <strong>un message tool par call</strong> (même ordre).</li>
+      <li><strong>Boucle</strong> : après le résultat, le modèle peut redemander un autre outil → répétez étapes 2-5 jusqu'à <code>content</code> non-null ou max_iters.</li>
+      <li><strong>Max iters</strong> : fixez une limite (ex. 5-10) pour éviter les boucles infinies du modèle.</li>
+    </ul>
+
+    <h2>Outils MCP dans la boucle</h2>
+    <p>Même pattern — les tools <code>mcp__&lt;id&gt;__&lt;tool&gt;</code> sont exécutés par <code>/tools/{name}/execute</code> qui route vers le serveur MCP. Le client n'a pas besoin de savoir que c'est du MCP.</p>
+<pre><code><span class="c">// Le modèle appelle mcp__github__create_issue → même flux :</span>
+client.tools.execute(<span class="s">"mcp__github__create_issue"</span>,
+  {title:<span class="s">"Bug"</span>, body:<span class="s">"…"</span>}, convId)
+→ le serveur MCP GitHub crée l'issue → résultat renvoyé</code></pre>
+
+    <h2>Erreurs fréquentes</h2>
+    <table>
+      <tr><th>Symptôme</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td>Pas de tool_calls</td><td>Outil pas dans le registry / désactivé</td><td>Vérifier <code>GET /tools</code> + <code>enabled:true</code></td></tr>
+      <tr><td><code>400</code> execute</td><td>conversation sans projet lié</td><td>Lier un projet à la conversation</td></tr>
+      <tr><td>tool_calls mais content vide</td><td>Normal — le modèle attend le résultat</td><td>Exécuter + renvoyer le tool message</td></tr>
+      <tr><td>Boucle infinie</td><td>Modèle qui re-demande sans fin</td><td>Max iters + clarifier le prompt</td></tr>
+      <tr><td><code>exceed_context_size_error</code></td><td>Historique trop long</td><td>Réduire le contexte / nouveaux chats</td></tr>
+    </table>
+
+    <h2>Testé en live</h2>
+    <p>Validé sur Auralyne : prompt "Calcule sqrt(16)+3*4 avec calc_eval" → tool_call propre → execute → <code>{"result":16}</code> → réponse finale "…est 16". Trois appels API, boucle complète.</p>
+
+    <footer class="page-foot">← <a href="tutorials.html">Tutoriels</a> · <a href="errors-faq.html">Erreurs & FAQ →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

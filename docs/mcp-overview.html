@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP — Model Context Protocol — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="mcp-overview.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · MCP</div>
+    <h1>Model Context Protocol (MCP)</h1>
+    <p class="lead">MCP est un standard ouvert pour connecter des serveurs d'outils externes à un client IA. Auralyne embarque un <strong>vrai runtime MCP</strong> : il lance vos serveurs, fait le handshake, découvre leurs outils et les expose au modèle sous le nom <code>mcp__&lt;connecteur&gt;__&lt;outil&gt;</code>.</p>
+
+    <h2>Pourquoi MCP</h2>
+    <p>Les outils plugin Auralyne sont <em>scriptés en interne</em> (tool.json + commande). MCP va plus loin : il branche des <strong>serveurs tiers</strong> — bases de données, APIs, fichiers, services cloud — sans écrire une ligne de code dans Auralyne. Un serveur MCP est un processus autonome (Node, Python, binaire…) qui parle JSON-RPC.</p>
+    <div class="cards">
+      <div class="card"><h3>Tool plugin</h3><p>Vous écrivez le script. Parfait pour la logique métier custom.</p></div>
+      <div class="card"><h3>Connecteur MCP</h3><p>Vous branchez un serveur existant. Parfait pour réutiliser l'écosystème (GitHub, Postgres, filesystem…).</p></div>
+      <div class="card"><h3>Pack</h3><p>Les deux combinés + skills, livrés en un bundle.</p></div>
+    </div>
+
+    <h2>Architecture du runtime</h2>
+<pre><code>┌─────────────┐   tools/call    ┌──────────────────┐   JSON-RPC    ┌──────────────┐
+│   LLM       │ ──────────────► │  Auralyne Engine │ ────────────► │  Serveur MCP │
+│  (llama.cpp)│                 │  mcp/runtime.rs  │  stdio ou HTTP│  (node/py…)  │
+└─────────────┘                 └──────────────────┘               └──────────────┘
+       ▲                                │
+       └──── mcp__&lt;id&gt;__&lt;tool&gt; ◄── tools/list → registry llama</code></pre>
+    <ul>
+      <li><strong>Découverte</strong> : au démarrage de session → <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code>. Les outils sont enregistrés dans le registry llama → visibles dans <code>GET /tools</code> et utilisables par le modèle.</li>
+      <li><strong>Exécution</strong> : quand le modèle appelle <code>mcp__mon-serveur__mon-outil</code>, <code>ToolExecutor::execute_by_name</code> route vers <code>tools/call</code> JSON-RPC → réponse concaténée (texte) renvoyée au modèle.</li>
+      <li><strong>Cycle de vie</strong> : sessions auto-démarrées au lancement de l'app pour les connecteurs <code>enabled:true</code>, stoppées/redémarrées sur enable/disable/delete, pack-set_enabled propagé.</li>
+    </ul>
+
+    <h2>Transports supportés</h2>
+    <table>
+      <tr><th>Transport</th><th>Config</th><th>Usage</th></tr>
+      <tr><td><strong>stdio</strong></td><td><code>{"command":"npx","args":["-y","@modelcontextprotocol/server-filesystem","C:/data"]}</code></td><td>Process local spawné par Auralyne — le plus courant</td></tr>
+      <tr><td><strong>HTTP</strong> (Streamable)</td><td><code>{"url":"http://localhost:3000/mcp"}</code></td><td>Serveur MCP distant — JSON ou SSE, header <code>mcp-session-id</code> géré</td></tr>
+    </table>
+
+    <h2>Cycle de vie d'une session</h2>
+<pre><code>enabled:true
+   │
+   ▼
+┌──────────┐   spawn/connexion   ┌──────────┐   initialize      ┌────────────┐
+│  stopped │ ──────────────────► │ starting │ ────────────────► │  running   │
+└──────────┘                     └──────────┘                   └────────────┘
+   ▲                                  │                              │
+   │                                  │ erreur                        │ tools/call
+   │                                  ▼                              ▼
+   │                              ┌──────────┐                  ┌──────────┐
+   └──────────────────────────────│  error   │                  │  outils  │
+                                  └──────────┘                  │  exposés │
+                                                                └──────────┘</code></pre>
+    <ul>
+      <li><code>POST /api/v1/mcp/{id}/start</code> → démarre la session.</li>
+      <li><code>POST /api/v1/mcp/{id}/stop</code> → tue le process / ferme la connexion.</li>
+      <li><code>GET /api/v1/mcp/{id}/status</code> → <code>{state, serverInfo, tools:[…]}</code>.</li>
+      <li><code>GET /api/v1/mcp/{id}/tools</code> → liste les outils découverts.</li>
+    </ul>
+
+    <h2>Nommage des outils exposés</h2>
+    <p>Un outil MCP <code>echo</code> du connecteur <code>mcp-test-utils</code> devient <code>mcp__mcp-test-utils__echo</code>. Le préfixe <code>mcp__</code> évite les collisions avec les tools builtin et plugin.</p>
+
+    <h2>Exécution via l'API</h2>
+<pre><code><span class="c"># Exécuter un outil MCP directement (sans passer par le LLM)</span>
+POST /api/v1/tools/mcp__mcp-test-utils__add/execute
+{"args":{"a":19,"b":23},"conversation_id":585}
+→ {"result":"42"}    <span class="c"># le serveur a fait 19+23</span>
+
+<span class="c"># Ou via le SDK</span>
+client.tools.execute("mcp__mcp-test-utils__add", {a:19,b:23}, 585)</code></pre>
+
+    <h2>Limitations connues (honnêteté)</h2>
+    <ul>
+      <li><strong>sampling</strong>, <strong>roots</strong> et <strong>elicitation</strong> (requêtes serveur→client) ne sont pas implémentés — un serveur en ayant besoin échouera proprement à <code>initialize</code>.</li>
+      <li>Les resources et prompts MCP ne sont pas exposés au modèle (seuls les <strong>tools</strong> le sont).</li>
+      <li>Transport HTTP = Streamable HTTP uniquement (pas le SSE GET long-lived séparé).</li>
+    </ul>
+
+    <h2>Aller plus loin</h2>
+    <div class="cards">
+      <div class="card"><a href="mcp-connectors.html"><h3>Connecteurs</h3></a><p>Installer et configurer des connecteurs MCP via l'API.</p></div>
+      <div class="card"><a href="mcp-authoring.html"><h3>Écrire un serveur MCP</h3></a><p>Créer votre propre serveur MCP stdio/HTTP.</p></div>
+      <div class="card"><a href="mcp-examples.html"><h3>Exemples</h3></a><p>Serveurs MCP réels testés : filesystem, GitHub, Postgres…</p></div>
+    </div>
+
+    <footer class="page-foot">← <a href="plugin-detection.html">Détection</a> · <a href="mcp-connectors.html">Connecteurs →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

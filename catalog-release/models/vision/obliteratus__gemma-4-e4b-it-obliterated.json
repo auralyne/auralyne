@@ -1,0 +1,104 @@
+{
+  "id": "obliteratus__gemma-4-e4b-it-obliterated",
+  "name": "gemma-4-E4B-it-OBLITERATED",
+  "publisher": "OBLITERATUS",
+  "description": "OBLITERATED gemma-4-E4B-it — uncensored build.",
+  "repo_id": "OBLITERATUS/gemma-4-E4B-it-OBLITERATED",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "gemma4",
+    "abliterated",
+    "uncensored",
+    "obliteratus",
+    "refusal-removal",
+    "text-generation",
+    "conversational",
+    "base_model:google/gemma-4-E4B-it",
+    "base_model:quantized:google/gemma-4-E4B-it",
+    "endpoints_compatible"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-OBLITERATED-Q8_0.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/gemma-4-E4B-it-OBLITERATED/resolve/main/gemma-4-E4B-it-OBLITERATED-Q8_0.gguf",
+          "size_bytes": 8031240128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8031240128
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-OBLITERATED-Q5_K_M.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/gemma-4-E4B-it-OBLITERATED/resolve/main/gemma-4-E4B-it-OBLITERATED-Q5_K_M.gguf",
+          "size_bytes": 5762912192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5762912192
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-OBLITERATED-Q4_K_M.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/gemma-4-E4B-it-OBLITERATED/resolve/main/gemma-4-E4B-it-OBLITERATED-Q4_K_M.gguf",
+          "size_bytes": 5335289792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5335289792
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/OBLITERATUS/gemma-4-E4B-it-OBLITERATED",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 42,
+  "is_new": false,
+  "downloads": 41830,
+  "likes": 842,
+  "last_modified": "2026-04-19T21:43:06.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 41,830 downloads, 842 likes"
+}

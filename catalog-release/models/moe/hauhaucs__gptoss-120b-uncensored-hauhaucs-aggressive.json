@@ -1,0 +1,67 @@
+{
+  "id": "hauhaucs__gptoss-120b-uncensored-hauhaucs-aggressive",
+  "name": "GPTOSS-120B-Uncensored-HauhauCS-Aggressive",
+  "publisher": "HauhauCS",
+  "description": "HauhauCS aggressive uncensored of gpt-oss-120B — huge MoE, needs big VRAM.",
+  "repo_id": "HauhauCS/GPTOSS-120B-Uncensored-HauhauCS-Aggressive",
+  "categories": [
+    "generalist",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "uncensored",
+    "abliterated",
+    "mxfp4",
+    "moe",
+    "gpt-oss",
+    "en",
+    "base_model:openai/gpt-oss-120b",
+    "base_model:quantized:openai/gpt-oss-120b",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "GPTOSS-120B-Uncensored-HauhauCS-Aggressive-MXFP4.gguf",
+          "url": "https://huggingface.co/HauhauCS/GPTOSS-120B-Uncensored-HauhauCS-Aggressive/resolve/main/GPTOSS-120B-Uncensored-HauhauCS-Aggressive-MXFP4.gguf",
+          "size_bytes": 65369016544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 65369016544
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/HauhauCS/GPTOSS-120B-Uncensored-HauhauCS-Aggressive",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": false,
+  "downloads": 59776,
+  "likes": 105,
+  "last_modified": "2026-04-05T19:00:21.000Z",
+  "hardware_min_ram_gb": 67,
+  "hardware_rec_vram_gb": 69,
+  "notes": "HF: 59,776 downloads, 105 likes"
+}

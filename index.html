@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auralyne</title>
+    <link rel="stylesheet" href="/src/styles.css">
+    <script>
+        // Apply the saved theme before first paint (avoids a flash).
+        // 'auto' resolves to light/dark by local time, keeping the
+        // nature/plain decor variant stored in auralyne_theme_variant.
+        // First run (no theme, onboarding not done yet): follow the OS —
+        // light system -> light-nature, dark system -> dark-nature,
+        // undecidable -> 'auto'.
+        (function () {
+            // Boot guard: layout transitions (sidebar width, panels) stay
+            // off until the first painted frame settles, so restoring
+            // state never plays a visible open/close animation.
+            document.documentElement.classList.add('auralyne-boot');
+            window.addEventListener('load', function () {
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        document.documentElement.classList.remove('auralyne-boot');
+                    });
+                });
+            });
+            var sel = localStorage.getItem('auralyne_theme');
+            if (!sel && localStorage.getItem('auralyne_onboarded_v2') !== '1') {
+                try {
+                    if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                        sel = 'light-nature';
+                    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        sel = 'dark-nature';
+                    } else {
+                        sel = 'auto';
+                    }
+                } catch (e) { sel = 'dark-nature'; }
+                // First run: remember the system-derived choice so later
+                // launches don't re-detect (Settings can still override).
+                // 'auralyne_theme_src' distinguishes an auto-picked theme
+                // from a deliberate Settings choice: only auto themes get
+                // corrected against the real OS mode on startup.
+                try {
+                    localStorage.setItem('auralyne_theme', sel);
+                    localStorage.setItem('auralyne_theme_src', 'auto');
+                } catch (e) {}
+            }
+            sel = sel || 'dark-nature';
+            var theme = sel;
+            if (sel === 'auto') {
+                var variant = localStorage.getItem('auralyne_theme_variant') || 'nature';
+                var h = new Date().getHours();
+                theme = ((h >= 7 && h < 20) ? 'light' : 'dark') + '-' + variant;
+            }
+            document.documentElement.dataset.theme = theme;
+
+            // First-run detection: the done flag doubles as the
+            // "already installed" marker. When it's absent the wizard
+            // will own the screen — hide the app shell from the very
+            // first paint so the normal UI never flashes for a few
+            // seconds while init probes for models. OnboardingPanel
+            // removes the class if it turns out onboarding isn't needed.
+            if (localStorage.getItem('auralyne_onboarded_v2') !== '1') {
+                document.documentElement.classList.add('onb-active');
+            }
+            // Custom window controls only make sense inside the real
+            // Tauri shell — hide them in plain-browser previews.
+            if (window.__TAURI__) {
+                document.documentElement.classList.add('has-tauri');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <script>
+                // Apply the persisted collapse state before first paint:
+                // adding the class later would play the width transition
+                // as a visible "panel closes" animation on every launch.
+                // Default is folded — only an explicit 'false' expands it.
+                if (localStorage.getItem('sidebarCollapsed') !== 'false') {
+                    document.getElementById('sidebar').classList.add('collapsed');
+                }
+            </script>
+
+            <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar" data-i18n-title>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item" data-action="new-chat">
+                    <img src="/src/assets/new-chat.png" alt="New Chat" class="nav-icon">
+                    <span data-i18n>New Chat</span>
+                </div>
+                <div class="nav-item" data-action="new-workspace">
+                    <img src="/src/assets/workspace.png" alt="New Workspace" class="nav-icon">
+                    <span data-i18n>New Workspace</span>
+                </div>
+                <div class="nav-item" data-action="marketplace">
+                    <img src="/src/assets/marketplace.png" alt="Marketplace" class="nav-icon">
+                    <span data-i18n>Marketplace</span>
+                </div>
+                <div class="nav-item" data-action="skills">
+                    <svg class="nav-icon nav-icon-vector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M17.5 13.5v7M14 17h7"/></svg>
+                    <span data-i18n>Extensions</span>
+                </div>
+                <div class="nav-item" data-action="settings">
+                    <img src="/src/assets/settings.png" alt="Settings" class="nav-icon">
+                    <span data-i18n>Settings</span>
+                </div>
+            </nav>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search conversations..." data-i18n-ph class="search-input">
+            </div>
+            
+            <div class="sidebar-history">
+                <div class="history-list" id="history-list">
+                    <!-- Workspaces and conversations will be loaded here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Workspace create/edit modal -->
+        <div class="ws-modal-overlay hidden" id="workspace-modal">
+            <div class="ws-modal" role="dialog" aria-modal="true">
+                <h3 class="ws-modal-title" id="ws-modal-title" data-i18n>New Workspace</h3>
+                <div class="ws-modal-body">
+                    <label class="ws-field">
+                        <span data-i18n>Name</span>
+                        <input type="text" id="ws-name" placeholder="e.g. My Project" data-i18n-ph maxlength="80">
+                    </label>
+                    <label class="ws-field">
+                        <span><span data-i18n>Description</span> <em data-i18n>(optional)</em></span>
+                        <input type="text" id="ws-description" placeholder="What is this workspace about?" data-i18n-ph maxlength="200">
+                    </label>
+                    <label class="ws-field">
+                        <span><span data-i18n>Instructions</span> <em data-i18n>(applied to every chat in this workspace)</em></span>
+                        <textarea id="ws-instructions" rows="5" placeholder="e.g. Always answer in French. Focus on Rust code." data-i18n-ph></textarea>
+                    </label>
+                    <label class="ws-field">
+                        <span><span data-i18n>Default model</span> <em data-i18n>(runs in every chat of this workspace)</em></span>
+                        <select id="ws-default-model" class="ws-folder-add"></select>
+                    </label>
+                    <div class="ws-field" id="ws-folders-field" style="display:none">
+                        <span data-i18n>Shared folders</span>
+                        <div class="ws-folders-list" id="ws-folders-list"></div>
+                        <button type="button" class="ws-btn ws-btn-secondary ws-browse-btn" id="ws-folder-browse" data-i18n>Browse folder…</button>
+                    </div>
+                    <div class="ws-field" id="ws-files-field" style="display:none">
+                        <span><span data-i18n>Workspace files</span> <em data-i18n>(documents the AI can read in every chat)</em></span>
+                        <div class="ws-files-list" id="ws-files-list"></div>
+                        <button type="button" class="ws-btn ws-btn-secondary ws-browse-btn" id="ws-file-attach" data-i18n>Attach file…</button>
+                    </div>
+                    <div class="ws-field" id="ws-memory-field" style="display:none">
+                        <span><span data-i18n>Memory</span> <em data-i18n>(AI suggestions need your approval)</em></span>
+                        <div class="ws-memory-list" id="ws-memory-list"></div>
+                    </div>
+                </div>
+                <div class="ws-modal-danger" id="ws-modal-danger" style="display:none">
+                    <button type="button" class="ws-btn ws-btn-secondary" id="ws-modal-archive" data-i18n>Archive</button>
+                    <button type="button" class="ws-btn ws-btn-danger" id="ws-modal-delete" data-i18n>Delete</button>
+                </div>
+                <div class="ws-modal-actions">
+                    <button type="button" class="ws-btn ws-btn-secondary" id="ws-modal-cancel" data-i18n>Cancel</button>
+                    <button type="button" class="ws-btn ws-btn-primary" id="ws-modal-save" data-i18n>Create</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generic confirmation dialog -->
+        <div class="ws-modal-overlay hidden" id="confirm-modal">
+            <div class="ws-modal ws-modal-confirm" role="alertdialog" aria-modal="true">
+                <h3 class="ws-modal-title" id="confirm-modal-title" data-i18n>Are you sure?</h3>
+                <div class="ws-modal-body">
+                    <p class="confirm-modal-text" id="confirm-modal-text"></p>
+                </div>
+                <div class="ws-modal-actions">
+                    <button type="button" class="ws-btn ws-btn-secondary" id="confirm-modal-cancel" data-i18n>Cancel</button>
+                    <button type="button" class="ws-btn ws-btn-danger" id="confirm-modal-ok" data-i18n>Confirm</button>
+                </div>
+            </div>
+        </div>
+        <!-- Main Chat Area -->
+        <div class="chat-container">
+            <!-- Botanical atmosphere: persists in chat, recedes on conversation -->
+            <div class="botanical-layer" aria-hidden="true">
+                <img class="scene-backdrop" src="/src/assets/botanical/conservatory-bg.webp" alt="" draggable="false">
+                <div class="botanical-mist botanical-mist--bl"></div>
+                <div class="botanical-mist botanical-mist--br"></div>
+                <div class="mote-field">
+                    <span class="mote" style="left:14%; top:76%; width:2px; height:2px; animation-duration:15s; animation-delay:-3s;"></span>
+                    <span class="mote" style="left:26%; top:86%; width:2px; height:2px; animation-duration:18s; animation-delay:-8s;"></span>
+                    <span class="mote" style="left:38%; top:70%; width:2px; height:2px; animation-duration:13s; animation-delay:-5s;"></span>
+                    <span class="mote" style="left:50%; top:80%; width:2px; height:2px; animation-duration:16s; animation-delay:-1s;"></span>
+                    <span class="mote" style="left:62%; top:62%; width:2px; height:2px; animation-duration:12s; animation-delay:-9s;"></span>
+                    <span class="mote" style="left:74%; top:84%; width:2px; height:2px; animation-duration:14s; animation-delay:-4s;"></span>
+                    <span class="mote" style="left:86%; top:68%; width:2px; height:2px; animation-duration:13s; animation-delay:-6s;"></span>
+                    <span class="mote" style="left:92%; top:50%; width:2px; height:2px; animation-duration:17s; animation-delay:-11s;"></span>
+                    <span class="mote" style="left:8%; top:52%; width:2px; height:2px; animation-duration:19s; animation-delay:-13s;"></span>
+                    <span class="mote" style="left:58%; top:46%; width:2px; height:2px; animation-duration:15s; animation-delay:-14s;"></span>
+                </div>
+            </div>
+            <main class="chat-area welcome-state">
+                <div class="chat-header" data-tauri-drag-region></div>
+                
+                <!-- Welcome Screen (shown when no conversation) -->
+                <div id="welcome-screen" class="welcome-screen active">
+                    <div class="welcome-content">
+                        <div class="welcome-heading" data-tauri-drag-region>
+                            <div class="welcome-halo welcome-halo--inner" aria-hidden="true"></div>
+                            <div class="welcome-halo welcome-halo--outer" aria-hidden="true"></div>
+                            <p class="welcome-greeting" id="welcome-greeting">Good evening.</p>
+                            <h1 class="welcome-title" data-i18n>What will you grow today?</h1>
+                            <p class="welcome-subtitle" data-i18n>A quiet space for ideas, discoveries and creations.</p>
+                            <p class="welcome-signature" data-i18n>Ideas take root here.</p>
+                        </div>
+                        <div class="welcome-input-container">
+                            <div class="welcome-chips">
+                                <button class="welcome-chip" type="button" data-prompt="I have an idea I want to explore: " data-i18n-attrs="data-prompt">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+                                    <span data-i18n>Explore an idea</span>
+                                </button>
+                                <button class="welcome-chip" type="button" data-prompt="I want to build something: " data-i18n-attrs="data-prompt">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg>
+                                    <span data-i18n>Build something</span>
+                                </button>
+                                <button class="welcome-chip" type="button" data-prompt="Help me understand: " data-i18n-attrs="data-prompt">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+                                    <span data-i18n>Understand</span>
+                                </button>
+                                <button class="welcome-chip" type="button" data-prompt="I want to analyze this file: " data-i18n-attrs="data-prompt">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>
+                                    <span data-i18n>Analyze a file</span>
+                                </button>
+                            </div>
+                            <!-- Input bar will be moved here via JS when welcome screen is active -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conversation Layout (shown when conversation exists) -->
+                <div id="conversation-layout" class="conversation-layout">
+                    <!-- Attachments Container -->
+                    <div id="attachments-container">
+                        <!-- Attachment cards will be rendered here -->
+                    </div>
+
+                    <div id="messages-container" class="messages-container">
+                        <div id="messages-content" class="messages-content">
+                            <!-- Messages will be rendered here -->
+                        </div>
+                        <div id="bottom-spacer" class="bottom-spacer"></div>
+                    </div>
+                    
+                    <!-- Custom scrollbar -->
+                    <div class="custom-scrollbar" id="custom-scrollbar">
+                        <div class="custom-scrollbar-thumb" id="custom-scrollbar-thumb"></div>
+                    </div>
+                </div>
+                    
+                    <div class="conversation-input-container">
+                        <div class="input-bar">
+                            <div class="input-wrapper">
+                                <!-- Attachment Tray - Shows attached files in the chat bar -->
+                                <div id="attachment-tray" class="attachment-tray empty">
+                                    <!-- Attached file cards will be rendered here -->
+                                </div>
+
+                                <!-- Paste Vault chips - large pasted documents -->
+                                <div id="paste-chips" class="paste-chips empty">
+                                    <!-- Paste document chips will be rendered here -->
+                                </div>
+
+                                <!-- Active skill chips - skills loaded for this conversation -->
+                                <div id="skill-chips" class="skill-chips empty">
+                                    <!-- Active skill chips will be rendered here -->
+                                </div>
+
+                                <textarea
+                                    id="message-input"
+                                    placeholder="Send a message"
+                                    data-i18n-ph
+                                    rows="1"
+                                    class="message-input"
+                                ></textarea>
+
+                                <!-- Slash-command menu: typing "/" lists skills -->
+                                <div id="skill-menu" class="skill-menu hidden"></div>
+                        <div class="input-footer">
+                            <div class="input-actions-left">
+                                <button class="attach-button" id="attach-button" title="Attach files" data-i18n-title>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                </button>
+                                <div class="model-picker-wrapper">
+                                    <button id="model-picker-trigger" class="model-picker-trigger" type="button">
+                                        <span id="current-model-name">Loading...</span>
+                                    </button>
+                                    <div id="model-picker-popover" class="model-picker-popover">
+                                        <div class="model-picker-header" data-i18n>Models</div>
+                                        <div id="model-picker-list" class="model-picker-list">
+                                            <!-- Models will be loaded dynamically -->
+                                        </div>
+                                        <div class="model-picker-footer">
+                                            <div class="thinking-mode-row">
+                                                <span class="thinking-mode-label" data-i18n>Thinking mode</span>
+                                                <div class="thinking-mode-toggle">
+                                                    <input type="checkbox" id="thinking-mode-toggle-picker">
+                                                    <label for="thinking-mode-toggle-picker"></label>
+                                                </div>
+                                            </div>
+                                            <div class="thinking-mode-row">
+                                                <span class="thinking-mode-label" data-i18n>Vision</span>
+                                                <div class="thinking-mode-toggle">
+                                                    <input type="checkbox" id="vision-mode-toggle-picker">
+                                                    <label for="vision-mode-toggle-picker"></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mode-picker-wrapper">
+                                    <button id="mode-picker-trigger" class="mode-picker-trigger" type="button">
+                                        <span id="current-mode-name">Ask</span>
+                                    </button>
+                                    <div id="mode-picker-popover" class="mode-picker-popover">
+                                        <div class="mode-picker-header" data-i18n>Mode</div>
+                                        <div id="mode-picker-list" class="mode-picker-list">
+                                            <div class="mode-option" data-mode="ask">
+                                                <span class="mode-name" data-i18n>Ask</span>
+                                                <span class="mode-description" data-i18n>Consultation only</span>
+                                            </div>
+                                            <div class="mode-option" data-mode="code">
+                                                <span class="mode-name" data-i18n>Code</span>
+                                                <span class="mode-description" data-i18n>Development</span>
+                                            </div>
+                                        </div>
+                                        <div id="permission-level-picker" class="permission-level-picker hidden">
+                                            <div class="permission-level-header" data-i18n>Autonomy level</div>
+                                            <div class="permission-level-list">
+                                                <button type="button" class="permission-level" data-level="ask" title="Approve every command" data-i18n-title>
+                                                    <span class="permission-level-name" data-i18n>Ask</span>
+                                                    <span class="permission-level-desc" data-i18n>Approve every command</span>
+                                                </button>
+                                                <button type="button" class="permission-level" data-level="standard" title="Safe auto, sensitive asks" data-i18n-title>
+                                                    <span class="permission-level-name" data-i18n>Standard</span>
+                                                    <span class="permission-level-desc" data-i18n>Safe auto, sensitive asks</span>
+                                                </button>
+                                                <button type="button" class="permission-level" data-level="bypass" title="Full autonomy" data-i18n-title>
+                                                    <span class="permission-level-name" data-i18n>Bypass</span>
+                                                    <span class="permission-level-desc" data-i18n>Full autonomy</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="permission-level-note" class="permission-level-note hidden">
+                                            <span data-i18n>Autonomy level:</span> <span class="permission-level-note-value"></span> — <span data-i18n>available in Code mode</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="thinking-effort-trigger" class="thinking-effort-trigger hidden" type="button" title="Thinking effort" data-i18n-title>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+                                        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+                                        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+                                        <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/>
+                                        <path d="M6.401 6.5a3 3 0 0 1 .399-1.375"/>
+                                    </svg>
+                                </button>
+                                <div id="thinking-effort-popover" class="thinking-effort-popover">
+                                    <div class="thinking-effort-header" data-i18n>Thinking effort</div>
+                                    <div id="thinking-effort-list" class="thinking-effort-list">
+                                        <!-- Effort levels rendered dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Input sheet: a single floating panel above the
+                                 input bar. The "+", model and mode buttons open
+                                 it with their own content; ask_user questions
+                                 and command approvals render here too. The
+                                 model/mode popovers are moved inside at runtime
+                                 so all pickers share this one surface. -->
+                            <div id="composer-panel" class="composer-panel hidden">
+                                <div class="composer-sheet-scroll">
+                                    <div id="composer-sheet-content" class="composer-sheet-content"></div>
+                                </div>
+                            </div>
+
+                            <div class="input-actions-right">
+                                <button id="send-btn" class="send-btn disabled">
+                                    <svg class="send-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="19" x2="12" y2="5"/>
+                                        <polyline points="5 12 12 5 19 12"/>
+                                    </svg>
+                                    <svg class="stop-icon hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="6" y="6" width="12" height="12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Settings Page -->
+        <div id="settings-page" class="settings-page hidden">
+            <div class="settings-page-header">
+                <div class="settings-header-text">
+                    <h1 class="settings-page-title" data-i18n>Settings</h1>
+                    <p class="settings-page-subtitle" data-i18n>Tune how Auralyne thinks, remembers and generates.</p>
+                </div>
+            </div>
+            <div class="settings-page-content" id="settings-page-content">
+                <!-- Settings content will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Marketplace Page -->
+        <div id="marketplace-page" class="marketplace-page hidden">
+            <div class="marketplace-header">
+                <h1 class="marketplace-title" data-i18n>Marketplace</h1>
+            </div>
+            <div class="marketplace-content" id="marketplace-content">
+                <!-- Marketplace content will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Skills Page -->
+        <div id="skills-page" class="skills-page hidden">
+            <div class="skills-header">
+                <div class="skills-header-text">
+                    <h1 class="skills-page-title" data-i18n>Skills</h1>
+                    <p class="skills-page-subtitle" data-i18n>Modular skills the AI can discover and use.</p>
+                </div>
+            </div>
+            <div class="skills-content" id="skills-content">
+                <!-- Skills content will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Foreground botanical layer: global (outside chat-container) so it
+             stays rendered above the sidebar on every page, including the
+             Settings and Marketplace overlays. -->
+        <!-- Ambient chromatic wash: a deep sage atmosphere over the whole
+             scene so black never meets green abruptly — every transition
+             is a long, continuous oklch gradient. -->
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="leaf-scene" aria-hidden="true">
+            <div class="leaf-halo leaf-halo--right"></div>
+            <!-- Mid-ground: two large ferns rooted in the lower corners -->
+            <img class="botanical-img fern-side-l" src="/src/assets/botanical/leaf-4.webp" alt="" draggable="false">
+            <img class="botanical-img fern-canopy-tr" src="/src/assets/botanical/leaf-3.webp" alt="" draggable="false">
+            <img class="botanical-img fern-under-l" src="/src/assets/botanical/leaf-4.webp" alt="" draggable="false">
+            <img class="botanical-img fern-under-r" src="/src/assets/botanical/leaf-2.webp" alt="" draggable="false">
+            <img class="botanical-img fern-near-l" src="/src/assets/botanical/leaf-2.webp" alt="" draggable="false">
+            <div class="botanical-main-right">
+                <img class="botanical-main-right-img" src="/src/assets/botanical/leaf-3.webp" alt="" draggable="false">
+            </div>
+            <!-- Foreground: closest leaves, slight blur for depth -->
+            <img class="botanical-img fern-fg-br" src="/src/assets/botanical/leaf-2.webp" alt="" draggable="false">
+            <img class="botanical-img fern-near-r" src="/src/assets/botanical/leaf-4.webp" alt="" draggable="false">
+            <img class="botanical-img botanical-main-left" src="/src/assets/botanical/leaf-1.webp" alt="" draggable="false">
+            <div class="leaf-halo leaf-halo--left"></div>
+        </div>
+        <script>
+            // Compute --leaf-scale before first paint (same formula as
+            // setupLeafScale() in AuralyneApp.js) so every leaf is sized
+            // correctly from the start — no init-time relayout of ~10 images.
+            (function () {
+                var scenes = document.querySelectorAll('.leaf-scene');
+                if (!scenes.length) return;
+                var w = window.innerWidth, h = window.innerHeight;
+                if (!w || !h) return;
+                var REF_MIN_DIM = 1080, REF_ASPECT = 16 / 9;
+                var aspect = w / h;
+                var aspectComp = Math.min(1.2, Math.max(0.8, Math.pow(aspect / REF_ASPECT, 0.3)));
+                var scale = Math.min(1.35, Math.max(0.45, (Math.min(w, h) / REF_MIN_DIM) * aspectComp));
+                scenes.forEach(function (s) { s.style.setProperty('--leaf-scale', scale.toFixed(3)); });
+            })();
+        </script>
+
+    </div>
+
+    <!-- Custom window controls: the native title bar is disabled
+         (decorations: false), so minimize/maximize/close live here,
+         floating above every layer including the onboarding wizard. -->
+    <div id="window-controls" aria-hidden="true">
+        <button type="button" id="win-min" title="Minimize" data-i18n-title>
+            <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg>
+        </button>
+        <button type="button" id="win-max" title="Maximize" data-i18n-title>
+            <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        </button>
+        <button type="button" id="win-close" title="Close" data-i18n-title>
+            <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1"/></svg>
+        </button>
+    </div>
+
+    <script type="module" src="/src/app/AuralyneApp.js"></script>
+</body>
+</html>

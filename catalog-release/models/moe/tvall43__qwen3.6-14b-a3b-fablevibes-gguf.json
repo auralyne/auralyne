@@ -1,0 +1,190 @@
+{
+  "id": "tvall43__qwen3.6-14b-a3b-fablevibes-gguf",
+  "name": "Qwen3.6-14B-A3B-FableVibes",
+  "publisher": "tvall43",
+  "description": "FableVibes Qwen3.6-14B-A3B.",
+  "repo_id": "tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF",
+  "categories": [
+    "coding",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "llama.cpp",
+    "text-generation",
+    "vision",
+    "en",
+    "dataset:Glint-Research/Fable-5-traces",
+    "dataset:angrygiraffe/claude-opus-4.6-4.7-reasoning-8.7k",
+    "dataset:osieosie/tmax-sft-skill-tax-20260505-2.2k-combined-balanced-qwen3.6-27b-thinking",
+    "dataset:zake7749/Qwen3.6-35B-A3B-Tool-Calling",
+    "dataset:nickrosh/Evol-Instruct-Code-80k-v1",
+    "base_model:tvall43/Qwen3.6-14B-A3B-FableVibes"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 14,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-Q8_0.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-Q8_0.gguf",
+          "size_bytes": 14655633920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14655633920
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf",
+          "size_bytes": 11325370880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11325370880
+    },
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-MXFP4_MOE.gguf",
+          "size_bytes": 8639429120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8639429120
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-Q5_K_M.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-Q5_K_M.gguf",
+          "size_bytes": 9852131840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9852131840
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf",
+          "size_bytes": 8465553920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8465553920
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-Q3_K_M.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-Q3_K_M.gguf",
+          "size_bytes": 6766985728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6766985728
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-Q2_K.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-Q2_K.gguf",
+          "size_bytes": 5324311040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5324311040
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Qwen3.6-14B-A3B-FableVibes-BPW4.75.gguf",
+          "url": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/resolve/main/Qwen3.6-14B-A3B-FableVibes-BPW4.75.gguf",
+          "size_bytes": 8485812736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8485812736
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 40142,
+  "likes": 210,
+  "last_modified": "2026-06-15T00:32:57.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 40,142 downloads, 210 likes"
+}

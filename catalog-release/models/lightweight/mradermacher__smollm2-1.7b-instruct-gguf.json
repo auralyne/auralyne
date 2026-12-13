@@ -1,0 +1,270 @@
+{
+  "id": "mradermacher__smollm2-1.7b-instruct-gguf",
+  "name": "SmolLM2-1.7B-Instruct",
+  "publisher": "mradermacher",
+  "description": "SmolLM2-1.7B — small.",
+  "repo_id": "mradermacher/SmolLM2-1.7B-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "safetensors",
+    "onnx",
+    "transformers.js",
+    "en",
+    "base_model:HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "base_model:quantized:HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "smollm",
+  "is_moe": false,
+  "total_params_b": 1.7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.f16.gguf",
+          "size_bytes": 3424736320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3424736320
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q8_0.gguf",
+          "size_bytes": 1820415040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1820415040
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q6_K.gguf",
+          "size_bytes": 1405965376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1405965376
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q5_K_M.gguf",
+          "size_bytes": 1225479232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1225479232
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q5_K_S.gguf",
+          "size_bytes": 1192055872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1192055872
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q4_0_4_4.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q4_0_4_4.gguf",
+          "size_bytes": 990729280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 990729280
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q4_K_M.gguf",
+          "size_bytes": 1055609920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1055609920
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q4_K_S.gguf",
+          "size_bytes": 999117888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 999117888
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q3_K_L.gguf",
+          "size_bytes": 932533312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 932533312
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q3_K_M.gguf",
+          "size_bytes": 860181568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 860181568
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q3_K_S.gguf",
+          "size_bytes": 776819776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 776819776
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.IQ4_XS.gguf",
+          "size_bytes": 948261952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 948261952
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "SmolLM2-1.7B-Instruct.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF/resolve/main/SmolLM2-1.7B-Instruct.Q2_K.gguf",
+          "size_bytes": 674583616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 674583616
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/SmolLM2-1.7B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 256,
+  "likes": 1,
+  "last_modified": "2024-11-26T09:39:53.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 256 downloads, 1 likes · curated"
+}

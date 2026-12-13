@@ -1,0 +1,369 @@
+{
+  "id": "bartowski__codestral-22b-v0.1-gguf",
+  "name": "Codestral-22B-v0.1",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Mistral Codestral-22B-v0.1 — dedicated code model, strong on programming tasks, weaker at general chat.",
+  "repo_id": "bartowski/Codestral-22B-v0.1-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "code",
+    "text-generation",
+    "base_model:mistralai/Codestral-22B-v0.1",
+    "base_model:quantized:mistralai/Codestral-22B-v0.1",
+    "imatrix"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 22,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F32",
+      "total_bytes": 88989901184,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-f32.gguf/Codestral-22B-v0.1-f32-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-f32.gguf/Codestral-22B-v0.1-f32-00001-of-00003.gguf",
+          "size_bytes": 42935001984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Codestral-22B-v0.1-f32.gguf/Codestral-22B-v0.1-f32-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-f32.gguf/Codestral-22B-v0.1-f32-00002-of-00003.gguf",
+          "size_bytes": 42934237536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Codestral-22B-v0.1-f32.gguf/Codestral-22B-v0.1-f32-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-f32.gguf/Codestral-22B-v0.1-f32-00003-of-00003.gguf",
+          "size_bytes": 3120661664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 23640547680,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q8_0.gguf",
+          "size_bytes": 23640547680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 18252702048,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q6_K.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q6_K.gguf",
+          "size_bytes": 18252702048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 15722553696,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q5_K_M.gguf",
+          "size_bytes": 15722553696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 15324815712,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q5_K_S.gguf",
+          "size_bytes": 15324815712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 13341237600,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q4_K_M.gguf",
+          "size_bytes": 13341237600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 12660384096,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q4_K_S.gguf",
+          "size_bytes": 12660384096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 11730428256,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q3_K_L.gguf",
+          "size_bytes": 11730428256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 10756825440,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q3_K_M.gguf",
+          "size_bytes": 10756825440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 9641271648,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q3_K_S.gguf",
+          "size_bytes": 9641271648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 7035429216,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-IQ2_S.gguf",
+          "size_bytes": 7035429216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 6646145376,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-IQ2_XS.gguf",
+          "size_bytes": 6646145376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 10062405984,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-IQ3_M.gguf",
+          "size_bytes": 10062405984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 11935293792,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-IQ4_XS.gguf",
+          "size_bytes": 11935293792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 8272093536,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-Q2_K.gguf",
+          "size_bytes": 8272093536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 9176097120,
+      "files": [
+        {
+          "filename": "Codestral-22B-v0.1-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF/resolve/main/Codestral-22B-v0.1-IQ3_XS.gguf",
+          "size_bytes": 9176097120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 46610,
+  "likes": 205,
+  "last_modified": "2024-06-05T17:00:40.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 46,610 downloads, 205 likes"
+}

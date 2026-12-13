@@ -1,0 +1,821 @@
+// Model commands - Tauri command handlers for model operations
+use crate::core::{
+    AppState, DiscoveredModel, ModelCapabilitiesDetailed, ToolCall, ToolDefinition,
+};
+use tauri::State;
+
+#[tauri::command]
+pub async fn discover_models(state: State<'_, AppState>) -> Result<Vec<DiscoveredModel>, String> {
+    // Try to use cached models first
+    let cache = state.discovered_models.lock().await;
+    if let Some(models) = cache.as_ref() {
+        println!(
+            "[Backend] Returning cached models ({} models)",
+            models.len()
+        );
+        return Ok(models.clone());
+    }
+    drop(cache);
+
+    // If cache is empty, discover and cache them
+    println!("[Backend] Cache empty, discovering models...");
+    let models_dir = state.model_downloader.models_dir.clone();
+    let models = crate::core::discover_local_models(&models_dir);
+
+    // Update cache
+    let mut cache = state.discovered_models.lock().await;
+    *cache = Some(models.clone());
+
+    Ok(models)
+}
+
+#[tauri::command]
+pub async fn register_tool(state: State<'_, AppState>, tool: ToolDefinition) -> Result<(), String> {
+    let llama = state.llama.lock().await;
+    llama.register_tool(tool);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn get_registered_tools(
+    state: State<'_, AppState>,
+) -> Result<Vec<ToolDefinition>, String> {
+    let llama = state.llama.lock().await;
+    Ok(llama.get_tools())
+}
+
+#[tauri::command]
+pub async fn get_tool_calls_for_message(
+    state: State<'_, AppState>,
+    message_id: i64,
+) -> Result<Vec<ToolCall>, String> {
+    let db = &state.db;
+    db.get_tool_calls_for_message(message_id)
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub async fn get_tool_calls_for_conversation(
+    state: State<'_, AppState>,
+    conversation_id: i64,
+) -> Result<Vec<ToolCall>, String> {
+    let db = &state.db;
+    println!(
+        "[DB] Getting tool calls for conversation {}",
+        conversation_id
+    );
+    match db.get_tool_calls_for_conversation(conversation_id) {
+        Ok(calls) => {
+            println!(
+                "[DB] Found {} tool calls for conversation {}",
+                calls.len(),
+                conversation_id
+            );
+            Ok(calls)
+        }
+        Err(e) => {
+            eprintln!(
+                "[ERROR] Failed to get tool calls for conversation {}: {}",
+                conversation_id, e
+            );
+            // Return empty array instead of error to avoid JSON parsing issues
+            Ok(vec![])
+        }
+    }
+}
+
+#[tauri::command]
+pub async fn get_model_capabilities(
+    state: State<'_, AppState>,
+) -> Result<ModelCapabilitiesDetailed, String> {
+    let llama = state.llama.lock().await;
+
+    // First try to get capabilities from the running server via /props
+    if let Ok(Some(server_caps)) = llama.get_server_capabilities().await {
+        println!("[CAPABILITY] Using server-reported capabilities from /props");
+        return Ok(server_caps);
+    }
+
+    // Fallback to file-based detection if server is not running or /props fails
+    println!("[CAPABILITY] Server not available or /props failed, using file-based detection");
+    drop(llama);
+
+    let current_model = state.current_model.lock().await.clone();
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(model_path) =
+        crate::core::resolve_model_file(&models_dir, &current_model)
+    else {
+        return Err("Model file not found".to_string());
+    };
+
+    let capabilities = crate::core::detect_model_capabilities(&model_path);
+    Ok(capabilities)
+}
+
+#[tauri::command]
+pub async fn select_model(
+    model_name: String,
+    provider: String,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    let mut current_model = state.current_model.lock().await;
+    *current_model = model_name.clone();
+
+    let mut current_provider = state.current_provider.lock().await;
+    *current_provider = provider;
+
+    Ok(())
+}
+
+/// Compute the Auralyne fit plan for a model exactly as the spawn path
+/// would (same requested context resolution, same lock rules). Returns
+/// None when an explicit GPU placement is configured — in that case the
+/// user manages devices manually and auto-fit does not apply.
+async fn fit_report_for_model(
+    state: &AppState,
+    model_name: &str,
+    model_path: &std::path::Path,
+) -> Option<crate::gpu::fit::FitComputation> {
+    if state
+        .db
+        .get_model_gpu_placement(model_name)
+        .ok()
+        .flatten()
+        .is_some()
+    {
+        return None;
+    }
+
+    let settings = state.db.get_model_settings(model_name).ok().flatten();
+    let default_ctx = state
+        .db
+        .get_user_settings()
+        .ok()
+        .map(|s| s.default_context_size)
+        .filter(|&c| c > 0)
+        .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize;
+
+    let ctx_locked = settings
+        .as_ref()
+        .map(|s| s.context_size > 0)
+        .unwrap_or(false);
+    let requested_ctx = settings
+        .as_ref()
+        .map(|s| s.context_size)
+        .filter(|&c| c > 0)
+        .map(|c| c as usize)
+        .unwrap_or(default_ctx);
+    // gpu_layers >= 90 is the "all layers" sentinel written by the
+    // marketplace download path, not a manual pin (same rule as
+    // LlamaClient::new_with_settings).
+    let ngl_locked = settings.as_ref().and_then(|s| {
+        (s.gpu_layers >= 0 && s.gpu_layers < 90).then_some(s.gpu_layers)
+    });
+    let cache_type_k = settings
+        .as_ref()
+        .map(|s| s.cache_type_k.clone())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "q8_0".to_string());
+    let cache_type_v = settings
+        .as_ref()
+        .map(|s| s.cache_type_v.clone())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "q8_0".to_string());
+
+    let llama_path = state.llama_path.lock().await.clone();
+    let devices = crate::gpu::detection::detect_devices(Some(&llama_path));
+    // Honor the picker Vision toggle: a disabled mmproj costs no VRAM.
+    let vision_on = state
+        .db
+        .get_user_settings()
+        .ok()
+        .map(|s| s.vision_enabled)
+        .unwrap_or(true);
+    let mmproj = if vision_on {
+        crate::vision::mmproj::select_mmproj(model_path, None)
+    } else {
+        None
+    };
+
+    Some(crate::gpu::fit::compute(&crate::gpu::fit::FitRequest {
+        model_path: model_path.to_path_buf(),
+        mmproj_path: mmproj.map(|m| m.path),
+        requested_ctx,
+        cache_type_k,
+        cache_type_v,
+        devices,
+        ctx_locked,
+        ngl_locked,
+        budget_milli: 1000,
+    }))
+}
+
+/// Pre-flight fit check for the model picker: reports whether loading
+/// this model requires the auto-fit confirmation popup.
+/// File-based vision capability of the selected model, independent of
+/// the running server. The attach gate needs to know whether the MODEL
+/// can do vision even while llama-server runs without --mmproj (the
+/// picker Vision toggle off) — /props would report Unsupported there.
+#[tauri::command]
+pub async fn get_model_vision_capability(
+    state: State<'_, AppState>,
+) -> Result<serde_json::Value, String> {
+    let model_name = state.current_model.lock().await.clone();
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(model_path) =
+        crate::core::resolve_model_file(&models_dir, &model_name)
+    else {
+        return Ok(serde_json::json!({ "status": "Unknown" }));
+    };
+    let caps = crate::core::detect_vision_capability(&model_path);
+    Ok(serde_json::json!({
+        "status": format!("{:?}", caps.status),
+        "requires_mmproj": caps.requires_mmproj,
+        "mmproj_available": caps.mmproj_available,
+    }))
+}
+
+#[tauri::command]
+pub async fn check_model_fit(
+    model_name: String,
+    state: State<'_, AppState>,
+) -> Result<serde_json::Value, String> {
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(model_path) =
+        crate::core::resolve_model_file(&models_dir, &model_name)
+    else {
+        return Err(format!(
+            "Model file not found: {:?}",
+            models_dir.join(&model_name)
+        ));
+    };
+    match fit_report_for_model(&state, &model_name, &model_path).await {
+        Some(fit) => Ok(serde_json::json!({
+            "needs_fit": fit.needs_fit,
+            "fit": fit,
+        })),
+        None => Ok(serde_json::json!({
+            "needs_fit": false,
+            "managed": false,
+        })),
+    }
+}
+
+#[tauri::command]
+pub async fn switch_model(
+    model_name: String,
+    auto_fit: Option<bool>,
+    state: State<'_, AppState>,
+) -> Result<serde_json::Value, String> {
+    let current_model = state.current_model.lock().await.clone();
+    println!("[MODEL SWITCH] Current: {}", current_model);
+    println!("[MODEL SWITCH] Requested: {}", model_name);
+
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(model_path) =
+        crate::core::resolve_model_file(&models_dir, &model_name)
+    else {
+        return Err(format!(
+            "Model file not found: {:?}",
+            models_dir.join(&model_name)
+        ));
+    };
+
+    // Auto-fit gate: when the model does not fit the GPU at the requested
+    // settings, ask the frontend to confirm before touching the running
+    // server. auto_fit: None = ask, Some(true) = accepted, Some(false) =
+    // declined (llama.cpp --fit applies instead).
+    let fit_report = fit_report_for_model(&state, &model_name, &model_path).await;
+    if let Some(fit) = &fit_report {
+        if fit.needs_fit && auto_fit.is_none() {
+            println!(
+                "[MODEL SWITCH] Model needs fit (ctx {} -> {}, gpu_layers {}) - asking user",
+                fit.requested_ctx, fit.ctx_size, fit.gpu_layers
+            );
+            return Ok(serde_json::json!({
+                "status": "needs_fit",
+                "fit": fit,
+            }));
+        }
+    }
+
+    // Persist the user's choice immediately: if the server restart below
+    // fails or the app exits mid-switch, the next launch must still restore
+    // THIS model instead of silently falling back to the previous one.
+    {
+        let mut path = dirs::config_dir().unwrap_or_else(|| std::path::PathBuf::from("."));
+        path.push("auralyne");
+        path.push("last_model.json");
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        if let Ok(json) = serde_json::to_string(&model_name) {
+            let _ = std::fs::write(&path, json);
+        }
+    }
+
+    println!("[MODEL SWITCH] Stopping old llama-server...");
+
+    // Capture whether a server was actually running BEFORE killing it. The
+    // restart decision below must not health-check the new client after the
+    // old server is already dead - that always reports false and silently
+    // defers the boot to the next message, stalling the first send by the
+    // full model load time.
+    let was_running = {
+        let llama = state.llama.lock().await;
+        let running = llama.health_check().await.unwrap_or(false);
+        if let Err(e) = llama.stop_server().await {
+            println!("Warning: Failed to stop server: {}", e);
+        }
+        running
+    };
+
+    println!("[MODEL SWITCH] Old llama-server stopped");
+
+    // Get current config
+    let mut config = state.current_config.lock().await.clone();
+    let params = state.current_params.lock().await.clone();
+
+    // Extract quantization from actual model filename
+    let actual_quantization = crate::core::Quantization::from_filename(&model_name);
+    println!(
+        "[MODEL SWITCH] Actual quantization from filename: {}",
+        actual_quantization.display_name()
+    );
+
+    println!("[MODEL SWITCH] Starting llama-server with {}", model_name);
+
+    // Get llama.cpp path from state
+    let mut llama_path = state.llama_path.lock().await.clone();
+
+    // Self-heal: the session path may still point at the legacy dir if a
+    // runtime was activated without the repoint landing (busy lock, older
+    // build). When the managed runtime has a server, prefer it and repair
+    // the session pointer so every later spawn benefits too.
+    if crate::core::find_llama_server(&llama_path).is_none() {
+        if let Some(mgr) = crate::runtime::manager() {
+            let active = mgr.paths().active.clone();
+            if crate::core::find_llama_server(&active).is_some() {
+                println!("[MODEL SWITCH] session runtime path stale — using managed active: {:?}", active);
+                llama_path = active.clone();
+                *state.llama_path.lock().await = active;
+            }
+        }
+    }
+
+    println!("[MODEL SWITCH] llama.cpp path: {:?}", llama_path);
+    println!("[MODEL SWITCH] model path: {:?}", model_path);
+
+    // Load model settings from database
+    let db = &state.db;
+    let model_settings = db.get_model_settings(&model_name).map_err(|e| {
+        println!("[MODEL SWITCH] Failed to load model settings: {}", e);
+        e.to_string()
+    })?;
+
+    println!("[MODEL SWITCH] Model settings: {:?}", model_settings);
+
+    // Global default context, used whenever the model has no custom
+    // context_size (per-model settings always take priority).
+    let default_ctx = db
+        .get_user_settings()
+        .ok()
+        .map(|s| s.default_context_size)
+        .filter(|&c| c > 0)
+        .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize;
+
+    // Create new llama client with model settings
+    let resolved_ctx: usize;
+    let mut new_llama = if let Some(settings) = model_settings {
+        println!(
+            "[MODEL SWITCH] Using custom model settings: context={}",
+            settings.context_size
+        );
+        let mut custom_config = config.clone();
+        if settings.context_size > 0 {
+            custom_config.context_length = settings.context_size as usize;
+            resolved_ctx = custom_config.context_length;
+        } else {
+            // context_size = 0: inherit the global default context
+            custom_config.context_length = default_ctx;
+            resolved_ctx = default_ctx;
+        }
+
+        // Update AppState current_config with the resolved context
+        {
+            let mut current_config = state.current_config.lock().await;
+            current_config.context_length = resolved_ctx;
+        }
+
+        let mut custom_params = params.clone();
+        custom_params.apply_model_settings(&settings);
+
+        // Update AppState current_params
+        let mut current_params = state.current_params.lock().await;
+        *current_params = custom_params.clone();
+        drop(current_params);
+
+        crate::core::LlamaClient::new_with_settings(
+            "127.0.0.1".to_string(),
+            8080,
+            llama_path,
+            model_path,
+            custom_config,
+            custom_params,
+            actual_quantization.clone(),
+            Some(settings),
+        )
+    } else {
+        // No per-model settings: resolve fresh params = defaults + global profile.
+        // Do NOT reuse current_params: it may carry the previous model's settings.
+        println!("[MODEL SWITCH] Using default model settings + global profile");
+
+        // No per-model settings: inherit the global default context
+        config.context_length = default_ctx;
+        resolved_ctx = default_ctx;
+        {
+            let mut current_config = state.current_config.lock().await;
+            current_config.context_length = default_ctx;
+        }
+        println!(
+            "[MODEL SWITCH] No per-model context, using global default_context_size = {}",
+            default_ctx
+        );
+
+        let mut profile_params = crate::core::InferenceParams::default();
+        if let Ok(user_settings) = db.get_user_settings() {
+            profile_params.apply_inference_profile(&user_settings.inference_profile);
+        }
+
+        // Keep AppState current_params in sync for the next switch
+        let mut current_params = state.current_params.lock().await;
+        *current_params = profile_params.clone();
+        drop(current_params);
+
+        crate::core::LlamaClient::new(
+            "127.0.0.1".to_string(),
+            8080,
+            llama_path,
+            model_path,
+            config,
+            profile_params,
+            actual_quantization.clone(),
+        )
+    };
+
+    // GPU Manager: attach the persisted per-model placement. It is resolved
+    // into llama-server args the next time the server spawns (lazy start or
+    // the ensure_server_running call below).
+    match db.get_model_gpu_placement(&model_name) {
+        Ok(Some(cfg)) => {
+            println!(
+                "[MODEL SWITCH] GPU placement: mode={:?}, devices={:?}",
+                cfg.placement.mode, cfg.placement.devices
+            );
+            new_llama.set_gpu_placement(Some(cfg.placement));
+        }
+        Ok(None) => new_llama.set_gpu_placement(None),
+        Err(e) => println!("[MODEL SWITCH] GPU placement load failed: {}", e),
+    }
+
+    // Picker "Vision" toggle: carried over from user settings so a model
+    // switch respawns with (or without) --mmproj accordingly.
+    if let Ok(us) = db.get_user_settings() {
+        new_llama.vision_enabled = us.vision_enabled;
+    }
+
+    // User declined auto-fit: bypass the Auralyne fit engine for this
+    // model and let llama.cpp defaults (--fit) handle the offload.
+    if auto_fit == Some(false) {
+        new_llama.fit_disabled = true;
+    }
+
+    // Update state
+    let mut llama_state = state.llama.lock().await;
+    // The new client starts with an empty tool registry: carry over the tools
+    // registered on the old one (built-ins, MCP tools, current schemas) instead
+    // of re-declaring potentially stale definitions.
+    let existing_tools = llama_state.get_tools();
+    *llama_state = new_llama;
+    for tool in existing_tools {
+        llama_state.register_tool(tool);
+    }
+    llama_state.update_config(resolved_ctx);
+    drop(llama_state);
+
+    // Update current quantization in AppState
+    let mut current_quantization = state.current_quantization.lock().await;
+    *current_quantization = actual_quantization.clone();
+    drop(current_quantization);
+
+    // Restart immediately when a server was actually running: switching
+    // models must kill + relaunch llama-server right away instead of
+    // deferring the boot to the next message. When no server was running
+    // (idle timeout / never started), keep the lazy start so picking a
+    // model in the picker does not pay the full load time for nothing.
+    let llama = state.llama.lock().await;
+    if was_running {
+        if let Err(e) = llama.ensure_server_running().await {
+            return Err(format!("Failed to start server with new model: {}", e));
+        }
+        println!("[MODEL SWITCH] New llama-server ready");
+    } else {
+        println!("[MODEL SWITCH] Server was stopped - will start lazily on next message");
+    }
+    println!("[MODEL SWITCH] Loaded model: {}", model_name);
+
+    // Update current model
+    let mut current_model = state.current_model.lock().await;
+    *current_model = model_name.clone();
+
+    println!("[MODEL SWITCH] Persistence updated");
+
+    // Report the fit plan when auto-fit was applied so the UI can tell
+    // the user the context/offload was adjusted automatically. The spawn's
+    // own plan is authoritative: the pre-switch estimate ran while the old
+    // server still held VRAM, so it can promise a context reduction the
+    // real spawn did not need (or vice versa). Only fall back to it when
+    // no spawn happened at all (lazy start).
+    let spawn_fit = llama.last_fit_report().await;
+    let fit_applied = match spawn_fit {
+        Some(f) if f.needs_fit => Some(f),
+        Some(_) => None,
+        None => fit_report.filter(|f| f.needs_fit && auto_fit == Some(true)),
+    };
+    // server_running tells the frontend the truth: false means the model
+    // is selected but llama-server has NOT booted (lazy start) — the UI
+    // must stay in 'loading' instead of flashing 'ready' and triggering
+    // a bogus "llama.cpp unreachable" popup on the next health poll.
+    Ok(serde_json::json!({
+        "status": "switched",
+        "fit": fit_applied,
+        "server_running": was_running,
+    }))
+}
+
+#[tauri::command]
+pub async fn get_current_model(state: State<'_, AppState>) -> Result<String, String> {
+    let current_model = state.current_model.lock().await;
+    Ok(current_model.clone())
+}
+
+#[tauri::command]
+pub async fn get_current_info(
+    _state: State<'_, AppState>,
+) -> Result<crate::core::SystemInfo, String> {
+    let info = crate::core::SystemInfo {
+        cpu: "Unknown".to_string(),
+        gpu: "Unknown".to_string(),
+        ram_gb: crate::core::detect_ram_gb(),
+        os: std::env::consts::OS.to_string(),
+        compatible_models: vec![],
+    };
+    Ok(info)
+}
+
+#[tauri::command]
+pub async fn check_llama_health(state: State<'_, AppState>) -> Result<bool, String> {
+    let llama = state.llama.lock().await;
+    let is_healthy = llama.health_check().await.map_err(|e| e.to_string())?;
+    Ok(is_healthy)
+}
+
+#[tauri::command]
+pub async fn cancel_generation(state: State<'_, AppState>) -> Result<(), String> {
+    println!("[CANCEL] Generation cancellation requested");
+    *state.generation_cancelled.lock().await = true;
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn download_model(
+    model_id: String,
+    state: State<'_, AppState>,
+    window: tauri::Window,
+) -> Result<String, String> {
+    println!("[MARKETPLACE] Download requested for model: {}", model_id);
+
+    let file_path = match state
+        .model_downloader
+        .download_model_from_hf_url(&model_id, Some(&window))
+        .await
+    {
+        Ok(p) => p,
+        Err(e) => {
+            // Surface the failure as a global notification event so it is
+            // visible even when the user is not on the marketplace page.
+            // A user-initiated cancel is not an error: skip the popup.
+            let msg = e.to_string();
+            if !msg.contains("cancelled") && !msg.contains("canceled") {
+                let _ = window.emit("model_download_error", (&model_id, &msg));
+            }
+            return Err(msg);
+        }
+    };
+
+    // Emit completion event
+    let _ = window.emit("model_download_completed", (&model_id, &file_path));
+
+    // Invalidate the discovered models cache so the new model appears immediately
+    let mut cache = state.discovered_models.lock().await;
+    *cache = None;
+    drop(cache);
+    println!("[MARKETPLACE] Model cache invalidated after download");
+
+    // Save model settings to database with optimal llama.cpp parameters.
+    // context_size = 0 means "inherit the global default" (Settings slider,
+    // 8000 tokens by default) until the user customizes it per-model.
+    let db = &state.db;
+    let llama_params = get_model_llama_params(&model_id);
+
+    // Use only the filename for settings lookup, not the full path
+    let filename = std::path::Path::new(&file_path)
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or(&file_path);
+
+    let settings = crate::core::ModelSettings {
+        model_name: filename.to_string(),
+        temperature: 0.7,
+        top_p: 0.95,
+        top_k: 20,
+        min_p: 0.05,
+        repeat_penalty: 1.0,
+        repeat_last_n: 64,
+        presence_penalty: 0.0,
+        max_tokens: -1,
+        seed: -1,
+        context_size: 0,
+        batch_size: llama_params["batch_size"].as_i64().unwrap_or(512) as i32,
+        micro_batch_size: llama_params["micro_batch_size"].as_i64().unwrap_or(512) as i32,
+        gpu_layers: llama_params["gpu_layers"].as_i64().unwrap_or(99) as i32,
+        flash_attention: llama_params["flash_attention"].as_bool().unwrap_or(true),
+        threads: -1,
+        threads_batch: -1,
+        cache_type_k: "q8_0".to_string(),
+        cache_type_v: "q8_0".to_string(),
+        backend: "auto".to_string(),
+        stop_sequences: None,
+    };
+
+    db.save_model_settings(&settings)
+        .map_err(|e| e.to_string())?;
+
+    println!(
+        "[MARKETPLACE] Download completed and settings saved for: {}",
+        filename
+    );
+    Ok(file_path)
+}
+
+fn get_model_llama_params(model_id: &str) -> serde_json::Value {
+    match model_id {
+        "arduino-llm-7b-v2" => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 512,
+            "micro_batch_size": 512
+        }),
+        "qwen3.5-27b" => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 256,
+            "micro_batch_size": 256
+        }),
+        "qwen3.5-9b" => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 512,
+            "micro_batch_size": 512
+        }),
+        "qwen2.5-coder-14b" => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 512,
+            "micro_batch_size": 512
+        }),
+        "qwen2.5-coder-7b" => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 512,
+            "micro_batch_size": 512
+        }),
+        "qwen3-coder-next" => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 512,
+            "micro_batch_size": 512
+        }),
+        _ => serde_json::json!({
+            "kv_k": "Q8_0",
+            "kv_v": "Q8_0",
+            "gpu_layers": 99,
+            "flash_attention": true,
+            "parallel": 1,
+            "batch_size": 512,
+            "micro_batch_size": 512
+        }),
+    }
+}
+
+#[tauri::command]
+pub async fn cancel_model_download(
+    _model_id: String,
+    state: State<'_, AppState>,
+    _window: tauri::Window,
+) -> Result<(), String> {
+    println!("[MARKETPLACE] Cancel download requested");
+    state.model_downloader.cancel_download().await;
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn get_model_download_status(
+    _model_id: String,
+    _state: State<'_, AppState>,
+) -> Result<serde_json::Value, String> {
+    Ok(serde_json::Value::Null)
+}
+
+#[tauri::command]
+pub async fn get_marketplace_catalog() -> Result<Vec<serde_json::Value>, String> {
+    let catalog = crate::core::ModelDownloadManager::get_model_catalog();
+    catalog
+        .into_iter()
+        .map(|m| serde_json::to_value(m).map_err(|e| e.to_string()))
+        .collect()
+}
+
+#[tauri::command]
+pub async fn get_file_size(file_path: String) -> Result<u64, String> {
+    let path = std::path::PathBuf::from(&file_path);
+    let metadata =
+        std::fs::metadata(&path).map_err(|e| format!("Failed to get file metadata: {}", e))?;
+    Ok(metadata.len())
+}
+
+#[tauri::command]
+pub async fn delete_model(model_id: String, state: State<'_, AppState>) -> Result<(), String> {
+    println!("[MARKETPLACE] Delete requested for model: {}", model_id);
+
+    // Try to find model info by ID first
+    let model_info = crate::core::ModelDownloadManager::get_model_info(&model_id);
+
+    let (filename, target_path) = if let Some(info) = model_info {
+        (info.filename.clone(), info.filename)
+    } else {
+        // If not found in catalog, treat model_id as filename directly
+        println!(
+            "[MARKETPLACE] Model ID not in catalog, treating as filename: {}",
+            model_id
+        );
+        (model_id.clone(), model_id.as_str().to_string())
+    };
+
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(target_path) =
+        crate::core::resolve_model_file(&models_dir, &target_path)
+    else {
+        return Err(format!(
+            "Model file not found: {:?}",
+            models_dir.join(&target_path)
+        ));
+    };
+
+    println!("[MARKETPLACE] Deleting file: {:?}", target_path);
+
+    // Models downloaded into a per-model subdirectory (models/{slug}/)
+    // own their whole folder — remove it so mmproj/shards go with it.
+    let parent = target_path.parent().unwrap_or(models_dir.as_path());
+    let result = if parent != models_dir {
+        std::fs::remove_dir_all(parent)
+    } else {
+        std::fs::remove_file(&target_path)
+    };
+    result.map_err(|e| format!("Failed to delete model: {}", e))?;
+
+    // Also delete model settings from database
+    let db = &state.db;
+    let _ = db.delete_model_settings(&filename);
+
+    println!("[MARKETPLACE] Delete completed");
+    Ok(())
+}

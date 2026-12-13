@@ -1,0 +1,170 @@
+{
+  "id": "unsloth__minimax-h3-gguf",
+  "name": "MiniMax-H3",
+  "publisher": "unsloth",
+  "description": "unsloth MiniMax-H3 — MiniMax multimodal.",
+  "repo_id": "unsloth/MiniMax-H3-GGUF",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "text-to-video",
+    "image-to-video",
+    "video-generation",
+    "stable-diffusion.cpp",
+    "unsloth",
+    "minimax",
+    "multimodal",
+    "image-text-to-video",
+    "en",
+    "zh",
+    "base_model:MiniMaxAI/MiniMax-H3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "minimax_h3_fl2va_pruned-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/minimax_h3_fl2va_pruned-Q8_0.gguf",
+          "size_bytes": 21437786208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21437786208
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "minimax_h3_fl2va_pruned-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/minimax_h3_fl2va_pruned-Q6_K.gguf",
+          "size_bytes": 16586784864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16586784864
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "minimax_h3_fl2va_pruned-Q5_0.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/minimax_h3_fl2va_pruned-Q5_0.gguf",
+          "size_bytes": 13923170400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13923170400
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/minimax_h3_fl2va_pruned-Q4_K.gguf",
+          "size_bytes": 11420663904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11420663904
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen3vl_32b_minimax_h3-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/qwen3vl_32b_minimax_h3-Q4_K_M.gguf",
+          "size_bytes": 18218065024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18218065024
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "minimax_h3_fl2va_pruned-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/minimax_h3_fl2va_pruned-UD-Q3_K_XL.gguf",
+          "size_bytes": 9558675552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9558675552
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "qwen3vl_32b_minimax_h3-Q2_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/main/qwen3vl_32b_minimax_h3-Q2_K_M.gguf",
+          "size_bytes": 13102161024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13102161024
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 72,
+  "is_new": true,
+  "downloads": 3674003,
+  "likes": 453,
+  "last_modified": "2026-10-16T12:52:16.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 3,674,003 downloads, 453 likes"
+}

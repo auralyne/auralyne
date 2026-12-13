@@ -1,0 +1,131 @@
+{
+  "id": "lmstudio-community__devstral-small-2-24b-instruct-2512-gguf",
+  "name": "Devstral-Small-2-24B-Instruct-2512",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Devstral-Small-2-24B — Mistral agentic coder.",
+  "repo_id": "lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "base_model:quantized:mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-F16.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-F16.gguf",
+          "size_bytes": 47154047104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47154047104
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf",
+          "size_bytes": 25055307904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25055307904
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q6_K.gguf",
+          "size_bytes": 19346466944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19346466944
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+          "size_bytes": 14334437504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14334437504
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q3_K_L.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q3_K_L.gguf",
+          "size_bytes": 12401289344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12401289344
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 36277,
+  "likes": 7,
+  "last_modified": "2025-12-10T17:23:46.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 36,277 downloads, 7 likes"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "dotnfc__tiel-coder-35b-a3b-gguf-mtp",
+  "name": "Tiel-Coder-35B-A3B-GGUF-MTP",
+  "publisher": "dotnfc",
+  "description": "Tiel-Coder-35B-A3B MTP GGUF — MoE coder, multi-token prediction for speed.",
+  "repo_id": "dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen35moe",
+    "moe",
+    "imatrix",
+    "unsloth-dynamic",
+    "mtp",
+    "speculative-decoding",
+    "agentic-coding",
+    "token-efficient",
+    "vision",
+    "image-text-to-text"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 32742808096,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q6_K_XL.gguf",
+          "size_bytes": 32742808096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 27491539488,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q5_K_XL.gguf",
+          "size_bytes": 27491539488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 21792045600,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S.gguf",
+          "size_bytes": 21792045600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 23259486752,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "size_bytes": 23259486752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 17744542240,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+          "size_bytes": 17744542240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18629540384,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+          "size_bytes": 18629540384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 13189659168,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q2_K_XL.gguf",
+          "size_bytes": 13189659168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 39350213152,
+      "files": [
+        {
+          "filename": "Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP/resolve/main/Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf",
+          "size_bytes": 39350213152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "mit",
+  "website": "https://huggingface.co/dotnfc/Tiel-Coder-35B-A3B-GGUF-MTP",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 35688,
+  "likes": 3,
+  "last_modified": "2026-08-31T01:51:19.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 35,688 downloads, 3 likes"
+}

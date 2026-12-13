@@ -1,0 +1,127 @@
+{
+  "id": "puwaer__deepseek-v4-flash-0731-reap-150b-gguf",
+  "name": "DeepSeek-V4-Flash-0731-reap-150b",
+  "publisher": "puwaer",
+  "description": "REAP-pruned 150B DeepSeek-V4-Flash-0731 — 150B experts pruned, still huge.",
+  "repo_id": "puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "moe",
+    "expert-pruning",
+    "reap",
+    "deepseek_v4",
+    "compressed",
+    "llama.cpp",
+    "text-generation",
+    "arxiv:2510.13999",
+    "arxiv:2604.04356",
+    "base_model:puwaer/DeepSeek-V4-Flash-0731-reap-150b",
+    "base_model:quantized:puwaer/DeepSeek-V4-Flash-0731-reap-150b"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 150,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "total_bytes": 85049311040,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-0731-reap-150b-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf/resolve/main/DeepSeek-V4-Flash-0731-reap-150b-MXFP4_MOE.gguf",
+          "size_bytes": 85049311040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 70941617920,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-0731-reap-150b-Q3_K_M.gguf",
+          "url": "https://huggingface.co/puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf/resolve/main/DeepSeek-V4-Flash-0731-reap-150b-Q3_K_M.gguf",
+          "size_bytes": 70941617920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 62394674944,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-0731-reap-150b-Q2_K.gguf",
+          "url": "https://huggingface.co/puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf/resolve/main/DeepSeek-V4-Flash-0731-reap-150b-Q2_K.gguf",
+          "size_bytes": 62394674944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 66996875008,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-0731-reap-150b-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf/resolve/main/DeepSeek-V4-Flash-0731-reap-150b-IQ3_XXS.gguf",
+          "size_bytes": 66996875008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "mit",
+  "website": "https://huggingface.co/puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 42470,
+  "likes": 17,
+  "last_modified": "2026-08-26T09:09:37.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 42,470 downloads, 17 likes"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "google__gemma-4-e4b-it-qat-q4_0-gguf",
+  "name": "gemma-4-E4B-it-qat-q4_0",
+  "publisher": "google",
+  "description": "Official Google QAT Q4_0 gemma-4-E4B-it — efficient 4B-class, QAT quality.",
+  "repo_id": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "any-to-any",
+    "arxiv:2607.02770",
+    "base_model:google/gemma-4-E4B-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-4-E4B-it-qat-q4_0-unquantized",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "gemma-4-E4B_q4_0-it.gguf",
+          "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/main/gemma-4-E4B_q4_0-it.gguf",
+          "size_bytes": 5154941280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5154941280
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 60,
+  "is_new": false,
+  "downloads": 1090243,
+  "likes": 208,
+  "last_modified": "2026-07-17T21:23:49.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 1,090,243 downloads, 208 likes"
+}

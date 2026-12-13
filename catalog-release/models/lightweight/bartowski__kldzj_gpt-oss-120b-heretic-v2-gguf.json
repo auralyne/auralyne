@@ -1,0 +1,105 @@
+{
+  "id": "bartowski__kldzj_gpt-oss-120b-heretic-v2-gguf",
+  "name": "kldzj_gpt-oss-120b-heretic-v2",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of kldzj gpt-oss-120b heretic v2 — uncensored OpenAI MoE, needs big VRAM.",
+  "repo_id": "bartowski/kldzj_gpt-oss-120b-heretic-v2-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "vllm",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "mxfp4",
+    "text-generation",
+    "base_model:kldzj/gpt-oss-120b-heretic-v2",
+    "base_model:quantized:kldzj/gpt-oss-120b-heretic-v2",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "kldzj_gpt-oss-120b-heretic-v2-bf16/kldzj_gpt-oss-120b-heretic-v2-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/kldzj_gpt-oss-120b-heretic-v2-GGUF/resolve/main/kldzj_gpt-oss-120b-heretic-v2-bf16/kldzj_gpt-oss-120b-heretic-v2-bf16-00001-of-00002.gguf",
+          "size_bytes": 39494329760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "kldzj_gpt-oss-120b-heretic-v2-bf16/kldzj_gpt-oss-120b-heretic-v2-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/kldzj_gpt-oss-120b-heretic-v2-GGUF/resolve/main/kldzj_gpt-oss-120b-heretic-v2-bf16/kldzj_gpt-oss-120b-heretic-v2-bf16-00002-of-00002.gguf",
+          "size_bytes": 25874687168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 65369016928
+    },
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE/kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/kldzj_gpt-oss-120b-heretic-v2-GGUF/resolve/main/kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE/kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE-00001-of-00002.gguf",
+          "size_bytes": 39815567712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE/kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/kldzj_gpt-oss-120b-heretic-v2-GGUF/resolve/main/kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE/kldzj_gpt-oss-120b-heretic-v2-MXFP4_MOE-00002-of-00002.gguf",
+          "size_bytes": 23571779104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 63387346816
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/kldzj_gpt-oss-120b-heretic-v2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 71181,
+  "likes": 34,
+  "last_modified": "2025-11-21T02:11:02.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 71,181 downloads, 34 likes"
+}

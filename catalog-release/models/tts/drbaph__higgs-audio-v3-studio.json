@@ -1,0 +1,136 @@
+{
+  "id": "drbaph__higgs-audio-v3-studio",
+  "name": "Higgs-Audio-v3-Studio",
+  "publisher": "drbaph",
+  "description": "Higgs-Audio-v3-Studio — Boson Higgs audio generation model.",
+  "repo_id": "drbaph/Higgs-Audio-v3-Studio",
+  "categories": [
+    "stt",
+    "tts"
+  ],
+  "tags": [
+    "gguf",
+    "text-to-speech",
+    "speech-generation",
+    "voice-cloning",
+    "expressive-speech",
+    "controllable-tts",
+    "multilingual-tts",
+    "cpp",
+    "windows",
+    "whisper.cpp",
+    "cuda",
+    "higgs-audio-v3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "models/higgs-bf16/bf16.gguf",
+          "url": "https://huggingface.co/drbaph/Higgs-Audio-v3-Studio/resolve/main/models/higgs-bf16/bf16.gguf",
+          "size_bytes": 9309814496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9309814496
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "models/higgs-q8_0/q8_0.gguf",
+          "url": "https://huggingface.co/drbaph/Higgs-Audio-v3-Studio/resolve/main/models/higgs-q8_0/q8_0.gguf",
+          "size_bytes": 5519235296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5519235296
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "models/higgs-q6_k/q6_k.gguf",
+          "url": "https://huggingface.co/drbaph/Higgs-Audio-v3-Studio/resolve/main/models/higgs-q6_k/q6_k.gguf",
+          "size_bytes": 5023637248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5023637248
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "models/higgs-q5_k/q5_k.gguf",
+          "url": "https://huggingface.co/drbaph/Higgs-Audio-v3-Studio/resolve/main/models/higgs-q5_k/q5_k.gguf",
+          "size_bytes": 4541087488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4541087488
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "models/higgs-q4_k_m/q4_k_m.gguf",
+          "url": "https://huggingface.co/drbaph/Higgs-Audio-v3-Studio/resolve/main/models/higgs-q4_k_m/q4_k_m.gguf",
+          "size_bytes": 4086922976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4086922976
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/drbaph/Higgs-Audio-v3-Studio",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": false,
+  "downloads": 1088374,
+  "likes": 9,
+  "last_modified": "2026-07-06T18:23:55.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 1,088,374 downloads, 9 likes"
+}

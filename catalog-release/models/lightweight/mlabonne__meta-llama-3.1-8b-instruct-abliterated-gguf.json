@@ -1,0 +1,166 @@
+{
+  "id": "mlabonne__meta-llama-3.1-8b-instruct-abliterated-gguf",
+  "name": "Meta-Llama-3.1-8B-Instruct-abliterated",
+  "publisher": "mlabonne",
+  "description": "Abliterated Llama-3.1-8B by mlabonne.",
+  "repo_id": "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "base_model:meta-llama/Llama-3.1-8B-Instruct",
+    "base_model:quantized:meta-llama/Llama-3.1-8B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.bf16.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.bf16.gguf",
+          "size_bytes": 16068891712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16068891712
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.Q8_0.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q8_0.gguf",
+          "size_bytes": 8540771392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8540771392
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.Q6_K.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q6_K.gguf",
+          "size_bytes": 6596006976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6596006976
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q5_K_M.gguf",
+          "size_bytes": 5732987968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5732987968
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf",
+          "size_bytes": 4920734784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4920734784
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q3_K_M.gguf",
+          "size_bytes": 4018918464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4018918464
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "meta-llama-3.1-8b-instruct-abliterated.Q2_K.gguf",
+          "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q2_K.gguf",
+          "size_bytes": 3179131968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3179131968
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3.1",
+  "website": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": false,
+  "downloads": 34383,
+  "likes": 252,
+  "last_modified": "2024-08-03T22:11:58.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 34,383 downloads, 252 likes"
+}

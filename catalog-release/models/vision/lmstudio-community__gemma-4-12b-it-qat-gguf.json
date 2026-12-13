@@ -1,0 +1,63 @@
+{
+  "id": "lmstudio-community__gemma-4-12b-it-qat-gguf",
+  "name": "gemma-4-12B-it-QAT",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community QAT gemma-4-12B-it — quantization-aware.",
+  "repo_id": "lmstudio-community/gemma-4-12B-it-QAT-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "gemma-4-12B-it-QAT-Q4_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-QAT-GGUF/resolve/main/gemma-4-12B-it-QAT-Q4_0.gguf",
+          "size_bytes": 6975879008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 6975879008
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-QAT-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 321429,
+  "likes": 26,
+  "last_modified": "2026-07-20T21:55:47.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 321,429 downloads, 26 likes"
+}

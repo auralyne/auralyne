@@ -1,0 +1,66 @@
+{
+  "id": "google__gemma-4-12b-it-qat-q4_0-gguf",
+  "name": "gemma-4-12B-it-qat-q4_0",
+  "publisher": "google",
+  "description": "Official Google QAT Q4_0 gemma-4-12B-it — quantization-aware trained, excellent quality at 4-bit.",
+  "repo_id": "google/gemma-4-12B-it-qat-q4_0-gguf",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "any-to-any",
+    "arxiv:2607.02770",
+    "base_model:google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "gemma-4-12b-it-qat-q4_0.gguf",
+          "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf",
+          "size_bytes": 6975879296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 6975879296
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 71,
+  "is_new": false,
+  "downloads": 1187972,
+  "likes": 421,
+  "last_modified": "2026-07-17T21:24:41.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 1,187,972 downloads, 421 likes"
+}

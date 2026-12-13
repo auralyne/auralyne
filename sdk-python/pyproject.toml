@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auralyne"
+version = "0.1.0"
+description = "Python SDK for the Auralyne local API — OpenAI-compatible inference plus native chats, models, tools, plugins, skills, MCP and plugin storage."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Auralyne" }]
+keywords = ["auralyne", "llm", "openai", "sdk", "local-api"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://auralyne.local"
+
+[project.scripts]
+auralyne = "auralyne.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["auralyne*"]

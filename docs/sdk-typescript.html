@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDK TypeScript — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sdk-typescript.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · SDKs · TypeScript</div>
+    <h1>SDK TypeScript — <code style="font-size:.6em">@auralyne/sdk</code></h1>
+    <p class="lead">Client officiel TypeScript/JavaScript pour l'API Auralyne. Zéro dépendance externe (utilise <code>fetch</code> natif, Node ≥ 18), typé, avec support SSE streaming.</p>
+
+    <h2>Installation</h2>
+<pre><code>npm install @auralyne/sdk
+<span class="c"># ou depuis les sources du repo : cd sdk && npm run build</span></code></pre>
+
+    <h2>Initialisation</h2>
+<pre><code><span class="k">import</span> { AuralyneClient, AuralyneAPIError } <span class="k">from</span> <span class="s">"@auralyne/sdk"</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> <span class="f">AuralyneClient</span>({
+  apiKey: <span class="s">"aur_xxxxxxxx"</span>,          <span class="c">// requis (ou env AURALYNE_API_KEY)</span>
+  baseUrl: <span class="s">"http://127.0.0.1:8787"</span>, <span class="c">// optionnel — défaut</span>
+  fetchImpl: fetch,                    <span class="c">// optionnel — injecter fetch custom (tests, proxy)</span>
+});</code></pre>
+    <table>
+      <tr><th>Option</th><th>Type</th><th>Défaut</th><th>Description</th></tr>
+      <tr><td><code>apiKey</code></td><td><code>string</code></td><td><code>process.env.AURALYNE_API_KEY</code></td><td>Clé API <code>aur_…</code></td></tr>
+      <tr><td><code>baseUrl</code></td><td><code>string</code></td><td><code>http://127.0.0.1:8787</code></td><td>URL du backend (ou <code>AURALYNE_BASE_URL</code>)</td></tr>
+      <tr><td><code>fetchImpl</code></td><td><code>typeof fetch</code></td><td>global fetch</td><td>Implémentation fetch alternative</td></tr>
+    </table>
+
+    <h2>Vue d'ensemble des namespaces</h2>
+    <table>
+      <tr><th>Namespace</th><th>Contenu</th></tr>
+      <tr><td><code>client.openai.*</code></td><td>Compatibilité OpenAI : <code>models</code>, <code>chat.completions</code> (create/stream), <code>completions</code></td></tr>
+      <tr><td><code>client.models.*</code></td><td>Modèles découverts : list/retrieve/load/unload</td></tr>
+      <tr><td><code>client.runtime.*</code></td><td><code>status()</code>, <code>hardware()</code></td></tr>
+      <tr><td><code>client.chats.*</code></td><td>Conversations persistées + messages + génération</td></tr>
+      <tr><td><code>client.tools.*</code></td><td>Tools : list/retrieve/execute/register/permissions</td></tr>
+      <tr><td><code>client.plugins.*</code></td><td>Plugins unifiés (tool/pack/skill/mcp) : CRUD + install</td></tr>
+      <tr><td><code>client.skills.*</code></td><td>Skills : list/retrieve</td></tr>
+      <tr><td><code>client.mcp.*</code></td><td>Connecteurs MCP : add/enable/disable/start/stop/status/delete</td></tr>
+      <tr><td><code>client.marketplace.*</code></td><td>Catalogue, updates, install par id</td></tr>
+      <tr><td><code>client.dev.*</code></td><td>stats/requests/errors (developer platform)</td></tr>
+      <tr><td><code>client.keys.*</code></td><td>Gestion des clés API (n'est pas limité aux clés)</td></tr>
+      <tr><td><code>client.storage.*</code></td><td>Storage JSON privé par plugin</td></tr>
+      <tr><td><code>client.health()</code> <code>client.status()</code></td><td>Health public / statut API</td></tr>
+    </table>
+
+    <h2>Health &amp; statut</h2>
+<pre><code><span class="k">const</span> health = <span class="k">await</span> client.<span class="f">health</span>();
+<span class="c">// { status: "ok", service: "auralyne-api", version: "0.1.0", uptime_secs: 123 }</span>
+<span class="c">// ← aucun scope requis</span>
+
+<span class="k">const</span> status = <span class="k">await</span> client.<span class="f">status</span>();
+<span class="c">// { service, api_version, app_version, uptime_secs, runtime,
+//   model_loaded, server: { host, port, authenticated, key_name } }</span></code></pre>
+
+    <h2>OpenAI-compatible</h2>
+<pre><code><span class="c">// Lister les modèles au format OpenAI</span>
+<span class="k">const</span> { data } = <span class="k">await</span> client.openai.models.<span class="f">list</span>();
+
+<span class="c">// Chat completion — non-stream</span>
+<span class="k">const</span> res = <span class="k">await</span> client.openai.chat.completions.<span class="f">create</span>({
+  model: <span class="s">"default"</span>,
+  messages: [
+    { role: <span class="s">"system"</span>, content: <span class="s">"Tu es un assistant concis."</span> },
+    { role: <span class="s">"user"</span>, content: <span class="s">"Explique les closures en 2 phrases."</span> },
+  ],
+  temperature: <span class="n">0.7</span>,
+  max_tokens: <span class="n">512</span>,
+});
+console.<span class="f">log</span>(res.choices[<span class="n">0</span>].message.content);
+
+<span class="c">// Streaming SSE — async generator</span>
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> client.openai.chat.completions.<span class="f">stream</span>({
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Raconte une anecdote."</span> }],
+})) {
+  process.<span class="f">stdout</span>.<span class="f">write</span>(chunk.choices?.[<span class="n">0</span>]?.delta?.content ?? <span class="s">""</span>);
+}</code></pre>
+    <div class="note"><code>stream()</code> retourne un <code>AsyncGenerator</code> de chunks OpenAI. <code>create()</code> accepte tous les champs OpenAI (<code>tools</code>, <code>tool_choice</code>, <code>response_format</code>…) — voir <a href="agent-loop.html">la boucle agentique</a>.</div>
+
+    <h2>Modèles &amp; runtime</h2>
+<pre><code><span class="c">// Modèles découverts sur le disque</span>
+<span class="k">const</span> models = <span class="k">await</span> client.models.<span class="f">list</span>();
+<span class="c">// { object:"list", data:[{id,name,path,size_bytes,...}], loaded_model }</span>
+
+<span class="k">await</span> client.models.<span class="f">load</span>(<span class="s">"qwen3-8b.Q4_K_M.gguf"</span>, { eager: <span class="k">true</span> });
+<span class="k">await</span> client.models.<span class="f">unload</span>(<span class="s">"qwen3-8b.Q4_K_M.gguf"</span>);
+
+<span class="c">// Runtime llama.cpp</span>
+<span class="k">const</span> rt = <span class="k">await</span> client.runtime.<span class="f">status</span>();
+<span class="k">const</span> hw = <span class="k">await</span> client.runtime.<span class="f">hardware</span>();
+<span class="c">// → GPU/CPU, VRAM, threading, etc.</span></code></pre>
+
+    <h2>Chats persistants (API native)</h2>
+<pre><code><span class="c">// CRUD conversations</span>
+<span class="k">const</span> chat = <span class="k">await</span> client.chats.<span class="f">create</span>({ title: <span class="s">"Mon projet"</span> });
+<span class="k">const</span> chats = <span class="k">await</span> client.chats.<span class="f">list</span>();
+<span class="k">await</span> client.chats.<span class="f">update</span>(chat.id, { title: <span class="s">"Renommé"</span> });
+
+<span class="c">// Messages</span>
+<span class="k">const</span> msg = <span class="k">await</span> client.chats.messages.<span class="f">add</span>(chat.id, {
+  role: <span class="s">"user"</span>, content: <span class="s">"Rappelle-toi que mon projet s'appelle Phoenix."</span>,
+});
+<span class="k">const</span> history = <span class="k">await</span> client.chats.messages.<span class="f">list</span>(chat.id);
+
+<span class="c">// Génération dans le contexte de la conversation
+// (historique persisté envoyé au modèle, réponse assistant sauvegardée)</span>
+<span class="k">const</span> reply = <span class="k">await</span> client.chats.completions.<span class="f">create</span>(chat.id, {
+  content: <span class="s">"Comment s'appelle mon projet ?"</span>,
+});
+
+<span class="c">// Streaming natif — événements SSE typés</span>
+<span class="k">for await</span> (<span class="k">const</span> ev <span class="k">of</span> client.chats.completions.<span class="f">stream</span>(chat.id, {
+  content: <span class="s">"Résume notre discussion."</span>,
+})) {
+  <span class="k">if</span> (ev.type === <span class="s">"content"</span>) process.<span class="f">stdout</span>.<span class="f">write</span>(ev.delta);
+}</code></pre>
+    <div class="warn">Une conversation sans <strong>projet attaché</strong> ne peut pas exécuter les outils plugin (ils tournent dans le workspace du projet). Attachez un projet via l'UI ou insérez dans <code>conversation_projects</code>.</div>
+
+    <h2>Tools</h2>
+<pre><code><span class="k">const</span> { data: tools } = <span class="k">await</span> client.tools.<span class="f">list</span>();
+<span class="c">// builtins (run_command, read_file…) + plugins + mcp__* — dédupliqués</span>
+
+<span class="k">const</span> def = <span class="k">await</span> client.tools.<span class="f">retrieve</span>(<span class="s">"calc_eval"</span>);
+
+<span class="c">// Exécuter — conversationId optionnel (requis pour les tools à workspace)</span>
+<span class="k">const</span> out = <span class="k">await</span> client.tools.<span class="f">execute</span>(
+  <span class="s">"calc_eval"</span>,
+  { expression: <span class="s">"sqrt(16)+3*4"</span> },
+  <span class="n">123</span>, <span class="c">// conversation_id</span>
+);
+<span class="c">// → { tool, conversation_id, result }</span>
+
+<span class="c">// Enregistrer un tool externe (déclaration — exécuté côté client)</span>
+<span class="k">await</span> client.tools.<span class="f">register</span>({
+  name: <span class="s">"my_external_tool"</span>,
+  description: <span class="s">"…"</span>,
+  parameters: { type: <span class="s">"object"</span>, properties: {} },
+});
+
+<span class="k">const</span> perms = <span class="k">await</span> client.tools.<span class="f">permissions</span>(<span class="s">"run_command"</span>);</code></pre>
+
+    <h2>Plugins unifiés</h2>
+<pre><code><span class="k">const</span> { data: plugins } = <span class="k">await</span> client.plugins.<span class="f">list</span>();
+<span class="c">// Chaque entrée a un `kind` : "tool" | "pack" | "skill" | "mcp"</span>
+
+<span class="k">const</span> p = <span class="k">await</span> client.plugins.<span class="f">retrieve</span>(<span class="s">"pack-security"</span>);
+
+<span class="k">await</span> client.plugins.<span class="f">disable</span>(<span class="s">"pack-security"</span>); <span class="c">// propage aux composants</span>
+<span class="k">await</span> client.plugins.<span class="f">enable</span>(<span class="s">"pack-security"</span>);
+<span class="k">await</span> client.plugins.<span class="f">delete</span>(<span class="s">"pack-security"</span>); <span class="c">// nettoie skills/tools/mcp associés</span>
+
+<span class="c">// Install — dossier ou .zip, kind auto-détecté</span>
+<span class="k">await</span> client.plugins.<span class="f">install</span>(<span class="s">"C:/plugins/mon-pack"</span>, <span class="k">true</span>); <span class="c">// overwrite</span>
+<span class="k">await</span> client.plugins.<span class="f">installTool</span>(<span class="s">"C:/tools/mon-outil"</span>); <span class="c">// alias déprécié</span></code></pre>
+
+    <h2>Skills</h2>
+<pre><code><span class="k">const</span> { data: skills } = <span class="k">await</span> client.skills.<span class="f">list</span>();
+<span class="c">// → SKILL.md builtin (core/*) + customs + ceux des packs installés</span>
+<span class="k">const</span> s = <span class="k">await</span> client.skills.<span class="f">retrieve</span>(<span class="s">"code-review"</span>);</code></pre>
+
+    <h2>Connecteurs MCP</h2>
+<pre><code><span class="k">const</span> { data: mcp } = <span class="k">await</span> client.mcp.<span class="f">list</span>();
+
+<span class="c">// Ajouter un connecteur stdio</span>
+<span class="k">await</span> client.mcp.<span class="f">add</span>({
+  id: <span class="s">"filesystem"</span>,
+  name: <span class="s">"Filesystem MCP"</span>,
+  description: <span class="s">"Accès fichiers via MCP"</span>,
+  enabled: <span class="k">true</span>,
+  config: {
+    command: <span class="s">"npx"</span>,
+    args: [<span class="s">"-y"</span>, <span class="s">"@modelcontextprotocol/server-filesystem"</span>, <span class="s">"C:/data"</span>],
+    env: { NODE_OPTIONS: <span class="s">"--max-old-space-size=512"</span> },
+  },
+});
+
+<span class="c">// Connecteur HTTP (Streamable HTTP)</span>
+<span class="k">await</span> client.mcp.<span class="f">add</span>({
+  id: <span class="s">"remote-api"</span>,
+  name: <span class="s">"Remote API"</span>,
+  enabled: <span class="k">true</span>,
+  config: { transport: <span class="s">"http"</span>, url: <span class="s">"https://mcp.example.com/mcp"</span> },
+});
+
+<span class="c">// Cycle de vie — démarre un vrai process / session HTTP</span>
+<span class="k">await</span> client.mcp.<span class="f">start</span>(<span class="s">"filesystem"</span>);   <span class="c">// → handshake + tools/list</span>
+<span class="k">const</span> st = <span class="k">await</span> client.mcp.<span class="f">status</span>(<span class="s">"filesystem"</span>);
+<span class="c">// → { session: { state:"running", tools:[…], serverInfo:{…} } }</span>
+<span class="k">await</span> client.mcp.<span class="f">stop</span>(<span class="s">"filesystem"</span>);
+<span class="k">await</span> client.mcp.<span class="f">delete</span>(<span class="s">"filesystem"</span>);</code></pre>
+    <div class="note">Les tools MCP sont exposés au modèle sous le nom <code>mcp__&lt;connecteur&gt;__&lt;outil&gt;</code> et exécutables via <code>client.tools.execute()</code>. Voir <a href="mcp-overview.html">Runtime MCP</a>.</div>
+
+    <h2>Marketplace</h2>
+<pre><code><span class="k">const</span> { data: catalog } = <span class="k">await</span> client.marketplace.<span class="f">catalog</span>();
+<span class="c">// → entrées avec installed, installed_version, update_available,
+//   depends_on, origin ("local" ou URL distante)</span>
+
+<span class="k">const</span> { data: updates } = <span class="k">await</span> client.marketplace.<span class="f">updates</span>();
+<span class="k">await</span> client.marketplace.<span class="f">install</span>(<span class="s">"pack-security"</span>); <span class="c">// install ou update</span></code></pre>
+
+    <h2>Developer Platform</h2>
+<pre><code><span class="k">const</span> stats = <span class="k">await</span> client.dev.<span class="f">stats</span>();
+<span class="c">// → uptime, compteurs requêtes/erreurs, clés actives, plugins, engine.busy</span>
+
+<span class="k">const</span> { data: requests } = <span class="k">await</span> client.dev.<span class="f">requests</span>(<span class="n">50</span>);
+<span class="k">const</span> { data: errors }   = <span class="k">await</span> client.dev.<span class="f">errors</span>(<span class="n">50</span>);</code></pre>
+
+    <h2>Gestion des clés API</h2>
+<pre><code><span class="c">// ⚠️ nécessite une clé avec scopes keys:read / keys:manage</span>
+<span class="k">const</span> { data: keys } = <span class="k">await</span> client.keys.<span class="f">list</span>();
+
+<span class="k">const</span> created = <span class="k">await</span> client.keys.<span class="f">create</span>({
+  name: <span class="s">"Mon bot Telegram"</span>,
+  scopes: [<span class="s">"models:read"</span>, <span class="s">"chats:*"</span>, <span class="s">"tools:execute"</span>],
+});
+<span class="c">// → { id, key: "aur_…" } — la clé n'est retournée QU'UNE FOIS</span>
+
+<span class="k">await</span> client.keys.<span class="f">revoke</span>(created.id);  <span class="c">// soft-delete (audit trail)</span></code></pre>
+
+    <h2>Storage par plugin</h2>
+<pre><code><span class="c">// Chaque plugin a un espace JSON privé et persistant</span>
+<span class="k">await</span> client.storage.<span class="f">put</span>(<span class="s">"code-review"</span>, <span class="s">"last_run"</span>, { at: Date.<span class="f">now</span>(), files: <span class="n">12</span> });
+<span class="k">const</span> v = <span class="k">await</span> client.storage.<span class="f">get</span>(<span class="s">"code-review"</span>, <span class="s">"last_run"</span>);
+<span class="k">const</span> { keys } = <span class="k">await</span> client.storage.<span class="f">list</span>(<span class="s">"code-review"</span>);
+<span class="k">await</span> client.storage.<span class="f">delete</span>(<span class="s">"code-review"</span>, <span class="s">"last_run"</span>);</code></pre>
+
+    <h2>Erreurs</h2>
+<pre><code><span class="k">try</span> {
+  <span class="k">await</span> client.chats.<span class="f">retrieve</span>(<span class="n">99999</span>);
+} <span class="k">catch</span> (e) {
+  <span class="k">if</span> (e <span class="k">instanceof</span> AuralyneAPIError) {
+    console.<span class="f">log</span>(e.status);        <span class="c">// 404</span>
+    console.<span class="f">log</span>(e.error.type);    <span class="c">// "not_found"</span>
+    console.<span class="f">log</span>(e.error.code);    <span class="c">// "not_found"</span>
+    console.<span class="f">log</span>(e.error.message); <span class="c">// "chat not found"</span>
+  }
+}</code></pre>
+    <table>
+      <tr><th>Type d'erreur</th><th>HTTP</th><th><code>error.type</code></th></tr>
+      <tr><td>Clé absente/invalide/révoquée</td><td>401</td><td><code>unauthorized</code></td></tr>
+      <tr><td>Scope insuffisant</td><td>403</td><td><code>forbidden</code> (<code>insufficient_scope</code>)</td></tr>
+      <tr><td>Rate limit auth</td><td>429</td><td><code>rate_limited</code></td></tr>
+      <tr><td>Bad request / validation</td><td>400</td><td><code>invalid_request</code></td></tr>
+      <tr><td>Conflit (ex. plugin existe)</td><td>409</td><td><code>conflict</code></td></tr>
+      <tr><td>Introuvable</td><td>404</td><td><code>not_found</code></td></tr>
+      <tr><td>Interne</td><td>500</td><td><code>internal</code></td></tr>
+    </table>
+
+    <footer class="page-foot">← <a href="getting-started.html">Prise en main</a> · <a href="sdk-python.html">SDK Python →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

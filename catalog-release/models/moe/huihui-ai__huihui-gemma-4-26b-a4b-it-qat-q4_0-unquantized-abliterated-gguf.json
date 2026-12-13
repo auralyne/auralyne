@@ -1,0 +1,67 @@
+{
+  "id": "huihui-ai__huihui-gemma-4-26b-a4b-it-qat-q4_0-unquantized-abliterated-gguf",
+  "name": "Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated unquantized-QAT of gemma-4-26B-A4B-it.",
+  "repo_id": "huihui-ai/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "any-to-any",
+    "base_model:google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-bf16.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-GGUF/resolve/main/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-bf16.gguf",
+          "size_bytes": 50505135136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 50505135136
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/huihui-ai/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 52602,
+  "likes": 50,
+  "last_modified": "2026-06-11T15:13:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 52,602 downloads, 50 likes"
+}

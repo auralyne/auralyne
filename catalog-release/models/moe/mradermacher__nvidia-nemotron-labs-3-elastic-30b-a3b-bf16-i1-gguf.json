@@ -1,0 +1,391 @@
+{
+  "id": "mradermacher__nvidia-nemotron-labs-3-elastic-30b-a3b-bf16-i1-gguf",
+  "name": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1",
+  "publisher": "mradermacher",
+  "description": "BF16 i1 Nemotron-Labs-3-Elastic-30B-A3B — elastic MoE, full precision.",
+  "repo_id": "mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "elastic",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "ja",
+    "it",
+    "base_model:nvidia/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q6_K.gguf",
+          "size_bytes": 33508168480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33508168480
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q5_K_M.gguf",
+          "size_bytes": 26040162592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26040162592
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q5_K_S.gguf",
+          "size_bytes": 23810305312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23810305312
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_0.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_0.gguf",
+          "size_bytes": 18058189600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18058189600
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_1.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_1.gguf",
+          "size_bytes": 19928166688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19928166688
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_K_M.gguf",
+          "size_bytes": 24515131168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 24515131168
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q4_K_S.gguf",
+          "size_bytes": 21920544544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21920544544
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q3_K_L.gguf",
+          "size_bytes": 20749436704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20749436704
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q3_K_M.gguf",
+          "size_bytes": 19849236256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19849236256
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q3_K_S.gguf",
+          "size_bytes": 17934713632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17934713632
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ1_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ1_M.gguf",
+          "size_bytes": 17870459680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17870459680
+    },
+    {
+      "name": "IQ1_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ1_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ1_S.gguf",
+          "size_bytes": 17864524576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17864524576
+    },
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ2_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ2_S.gguf",
+          "size_bytes": 17899619104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17899619104
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ2_XS.gguf",
+          "size_bytes": 17890329376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17890329376
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ2_XXS.gguf",
+          "size_bytes": 17880351520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17880351520
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ3_M.gguf",
+          "size_bytes": 18106143520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18106143520
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ3_S.gguf",
+          "size_bytes": 17934713632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17934713632
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-IQ4_XS.gguf",
+          "size_bytes": 17967141664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17967141664
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q2_K.gguf",
+          "size_bytes": 17908994848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17908994848
+    },
+    {
+      "name": "Q2_K_S",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q2_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF/resolve/main/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16.i1-Q2_K_S.gguf",
+          "size_bytes": 18064425760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18064425760
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/mradermacher/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 25593,
+  "likes": 0,
+  "last_modified": "2026-05-10T02:59:42.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 25,593 downloads, 0 likes"
+}

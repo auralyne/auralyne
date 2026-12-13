@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecteurs MCP — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="mcp-connectors.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · MCP · Connecteurs</div>
+    <h1>Gérer les connecteurs MCP</h1>
+    <p class="lead">Un <strong>connecteur</strong> = une entrée dans <code>mcp_connectors.json</code> qui décrit comment joindre un serveur MCP (commande stdio ou URL HTTP) + sa config (env, headers, cwd). Les endpoints <code>/api/v1/mcp/*</code> le gèrent.</p>
+
+    <h2>Le modèle de données</h2>
+<pre><code>{
+  <span class="s">"id"</span>: <span class="s">"filesystem"</span>,          <span class="c">// identifiant unique</span>
+  <span class="s">"name"</span>: <span class="s">"Filesystem Server"</span>,  <span class="c">// affichage</span>
+  <span class="s">"description"</span>: <span class="s">"Read/write files…"</span>,
+  <span class="s">"enabled"</span>: <span class="k">true</span>,                 <span class="c">// auto-start au lancement + expose les tools</span>
+  <span class="s">"config"</span>: {
+    <span class="s">"transport"</span>: <span class="s">"stdio"</span>,            <span class="c">// "stdio" | "http"</span>
+    <span class="s">"command"</span>: <span class="s">"npx"</span>,               <span class="c">// stdio uniquement</span>
+    <span class="s">"args"</span>: [<span class="s">"-y"</span>,<span class="s">"@modelcontextprotocol/server-filesystem"</span>,<span class="s">"C:/data"</span>],
+    <span class="s">"env"</span>: { <span class="s">"API_KEY"</span>: <span class="s">"…"</span> },    <span class="c">// secrets — masqués dans GET</span>
+    <span class="s">"cwd"</span>: <span class="s">"C:/projets"</span>,
+    <span class="c">// http :</span>
+    <span class="s">"url"</span>: <span class="s">"http://localhost:3000/mcp"</span>,
+    <span class="s">"headers"</span>: { <span class="s">"Authorization"</span>: <span class="s">"Bearer …"</span> }
+  }
+}</code></pre>
+    <div class="warn"><strong>Secrets :</strong> <code>GET /mcp</code> et <code>GET /mcp/{id}/status</code> <strong>masquent</strong> les valeurs de <code>env</code>/<code>headers</code> et toute clé contenant key/token/secret/password/credential/authorization → <code>"***"</code>. Les secrets ne quittent jamais l'API en clair.</div>
+
+    <h2>Endpoints</h2>
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/mcp</span><span class="scope">mcp:read</span></div>
+      <div class="body"><p>Liste tous les connecteurs (config rédigée). Chaque entrée : <code>{id,name,description,enabled,config:{transport,…}}</code>.</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/mcp</span><span class="scope">mcp:manage</span></div>
+      <div class="body">
+<pre><code>{"id":"github","name":"GitHub MCP","enabled":true,
+ "config":{"transport":"stdio","command":"npx",
+   "args":["-y","@modelcontextprotocol/server-github"],
+   "env":{"GITHUB_TOKEN":"ghp_…"}}}
+→ {"status":"created","id":"github"}</code></pre>
+        <p>Crée le connecteur. S'il est <code>enabled:true</code>, la session démarre immédiatement.</p>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/mcp/{id}/enable</span> <span class="badge b-post">POST</span><span class="path">/api/v1/mcp/{id}/disable</span><span class="scope">mcp:manage</span></div>
+      <div class="body">
+        <ul>
+          <li><strong>enable</strong> → flag enabled + session démarrée (si pas déjà running) + tools ré-enregistrés.</li>
+          <li><strong>disable</strong> → session stoppée + tools retirés du registry + flag disabled.</li>
+        </ul>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/mcp/{id}/start</span> <span class="badge b-post">POST</span><span class="path">/api/v1/mcp/{id}/stop</span><span class="scope">mcp:manage</span></div>
+      <div class="body">
+        <p>Contrôle <strong>manual</strong> de la session runtime — indépendant du flag enabled. Utile pour déboguer : <code>stop</code> puis regarder les logs, ou <code>start</code> un connecteur disabled pour tester.</p>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/mcp/{id}/status</span><span class="scope">mcp:read</span></div>
+      <div class="body">
+<pre><code>{"id":"github","state":"running","enabled":true,
+ "serverInfo":{"name":"github-mcp-server","version":"0.6.2"},
+ "tools":[{"name":"create_issue","description":"…"},…],
+ "error":null}</code></pre>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/mcp/{id}/tools</span><span class="scope">mcp:read</span></div>
+      <div class="body"><p>Outils découverts par le serveur (session running requise — sinon liste vide ou erreur).</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-del">DELETE</span><span class="path">/api/v1/mcp/{id}</span><span class="scope">mcp:manage</span></div>
+      <div class="body"><p>Session stoppée + entrée supprimée de <code>mcp_connectors.json</code> + tools retirés.</p></div></div>
+
+    <h2>Via les packs</h2>
+    <p>Les connecteurs peuvent aussi venir d'un <a href="plugin-packs.html">pack</a> (fichier <code>mcp.json</code> ou <code>mcp/*.json</code>). Ils sont trackés dans <code>pack.json → installed.mcp</code> et le enable/disable/delete du pack les propage automatiquement.</p>
+
+    <h2>Exemples complets</h2>
+<pre><code><span class="c"># 1. Serveur filesystem local (stdio via npx)</span>
+POST /api/v1/mcp
+{"id":"fs-local","name":"Files","enabled":true,
+ "config":{"transport":"stdio","command":"npx",
+   "args":["-y","@modelcontextprotocol/server-filesystem","C:/data"]}}
+
+<span class="c"># 2. Serveur HTTP distant avec auth</span>
+POST /api/v1/mcp
+{"id":"api-interne","name":"API Interne","enabled":false,
+ "config":{"transport":"http","url":"https://mcp.monentreprise.com/mcp",
+   "headers":{"Authorization":"Bearer …"}}}
+
+<span class="c"># 3. Serveur custom Node local</span>
+POST /api/v1/mcp
+{"id":"mon-utils","name":"Mes utils","enabled":true,
+ "config":{"transport":"stdio","command":"node",
+   "args":["C:/serveurs/mon_mcp.js"],"cwd":"C:/serveurs"}}
+
+<span class="c"># 4. Vérifier puis exécuter</span>
+GET  /api/v1/mcp/mon-utils/status    → state:"running", tools:[…]
+POST /api/v1/tools/mcp__mon-utils__add/execute  {"args":{"a":1,"b":2}}</code></pre>
+
+    <h2>SDK</h2>
+<pre><code><span class="c">// TypeScript</span>
+<span class="k">await</span> client.mcp.<span class="f">add</span>({...});
+<span class="k">await</span> client.mcp.<span class="f">start</span>(<span class="s">"github"</span>);
+<span class="k">const</span> st = <span class="k">await</span> client.mcp.<span class="f">status</span>(<span class="s">"github"</span>);
+
+<span class="c"># Python</span>
+client.mcp.add({...})
+client.mcp.start("github")
+st = client.mcp.status("github")</code></pre>
+
+    <footer class="page-foot">← <a href="mcp-overview.html">Vue d'ensemble</a> · <a href="mcp-authoring.html">Écrire un serveur →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

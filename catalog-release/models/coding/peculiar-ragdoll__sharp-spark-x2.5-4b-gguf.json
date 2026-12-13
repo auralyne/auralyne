@@ -1,0 +1,104 @@
+{
+  "id": "peculiar-ragdoll__sharp-spark-x2.5-4b-gguf",
+  "name": "Sharp-Spark-X2.5-4B",
+  "publisher": "peculiar-ragdoll",
+  "description": "Sharp-Spark-X2.5-4B — small model.",
+  "repo_id": "peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "imatrix",
+    "spark2_5",
+    "long-context",
+    "coding",
+    "sharp-template",
+    "token-efficient",
+    "efficient-thinking",
+    "text-generation",
+    "conversational",
+    "base_model:XHToken/Spark-X2.5-4B"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": 131000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Sharp-Spark-X2.5-4B-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF/resolve/main/Sharp-Spark-X2.5-4B-Q6_K_XL.gguf",
+          "size_bytes": 3612423424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3612423424
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Sharp-Spark-X2.5-4B-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF/resolve/main/Sharp-Spark-X2.5-4B-Q5_K_XL.gguf",
+          "size_bytes": 3246363904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3246363904
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Sharp-Spark-X2.5-4B-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF/resolve/main/Sharp-Spark-X2.5-4B-Q4_K_XL.gguf",
+          "size_bytes": 2677961984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2677961984
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 8,
+  "is_new": true,
+  "downloads": 909939,
+  "likes": 166,
+  "last_modified": "2026-11-04T23:34:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 909,939 downloads, 166 likes"
+}

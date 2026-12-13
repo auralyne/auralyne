@@ -1,0 +1,829 @@
+use super::*;
+
+impl ToolExecutor {
+    /// Queue a question for the user. No UI yet: the question is stored in
+    /// `PENDING_QUESTIONS` (retrievable via the ask_user Tauri commands) and
+    /// the model is told to proceed with a stated assumption.
+    pub(crate) async fn execute_ask_user(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let question = args
+            .get("question")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid question"))?;
+        let options: Vec<String> = args
+            .get("options")
+            .or_else(|| args.get("choices"))
+            .and_then(|v| v.as_array())
+            .map(|arr| {
+                arr.iter()
+                    .filter_map(|v| v.as_str().map(|s| s.to_string()))
+                    .collect()
+            })
+            .unwrap_or_default();
+
+        set_pending_question(conv_id, question, options.clone());
+        println!("[ASK_USER] conv {} queued question: {}", conv_id, question);
+
+        let opts_note = if options.is_empty() {
+            String::new()
+        } else {
+            format!(" Suggested options: {}.", options.join(" / "))
+        };
+        Ok(format!(
+            "Question sent to the user: \"{}\".{} No answer is available yet — proceed with your best reasonable assumption, state it explicitly in your reply, and continue the task. Do not call ask_user again for the same question.",
+            question, opts_note
+        ))
+    }
+
+    /// Run the project's test suite. Auto-detects the runner from project
+    /// files (package.json, Cargo.toml, pyproject, go.mod, pubspec) or uses
+    /// an explicit `command` override.
+    pub(crate) async fn execute_run_tests(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        let root = PathBuf::from(&project.root_path);
+        let command = if let Some(cmd) = args.get("command").and_then(|v| v.as_str()) {
+            cmd.to_string()
+        } else if root.join("package.json").is_file() {
+            "npm test".to_string()
+        } else if root.join("Cargo.toml").is_file() {
+            "cargo test".to_string()
+        } else if root.join("pyproject.toml").is_file()
+            || root.join("pytest.ini").is_file()
+            || root.join("setup.cfg").is_file()
+            || root.join("tests").is_dir()
+        {
+            "python -m pytest".to_string()
+        } else if root.join("go.mod").is_file() {
+            "go test ./...".to_string()
+        } else if root.join("pubspec.yaml").is_file() {
+            "flutter test".to_string()
+        } else {
+            return Err(anyhow::anyhow!(
+                "Could not detect a test runner (no package.json, Cargo.toml, pyproject.toml, go.mod or pubspec.yaml). Pass an explicit 'command' argument instead."
+            ));
+        };
+
+        let mut run_args = serde_json::json!({
+            "command": command,
+            "timeout": args.get("timeout").and_then(|v| v.as_u64()).unwrap_or(120),
+        });
+        if let Some(d) = args.get("working_directory").and_then(|v| v.as_str()) {
+            run_args["working_directory"] = serde_json::json!(d);
+        }
+        if let Some(p) = project_arg {
+            run_args["project"] = serde_json::json!(p);
+        }
+        self.execute_run_command(&run_args, conv_id).await
+    }
+
+    /// Return the top-level symbols (functions, classes, ...) of a file
+    /// without dumping its whole content — cheap exploration of large files.
+    pub(crate) async fn execute_outline_file(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        if let Err(e) =
+            crate::commands::project::ensure_project_indexed(self.db.as_ref(), &project).await
+        {
+            println!("[OUTLINE] Self-heal before outline_file failed: {}", e);
+        }
+
+        let full_path = PathBuf::from(&project.root_path).join(relative_path);
+        let root = PathBuf::from(&project.root_path);
+        let contained = full_path
+            .canonicalize()
+            .ok()
+            .zip(root.canonicalize().ok())
+            .map(|(f, r)| f.starts_with(&r))
+            .unwrap_or(false);
+        if !contained || !full_path.is_file() {
+            return Err(anyhow::anyhow!(
+                "File not found inside project root: {}",
+                relative_path
+            ));
+        }
+        let bytes =
+            fs::read(&full_path).map_err(|e| anyhow::anyhow!("Failed to read file: {}", e))?;
+        if bytes.len() > 2 * 1024 * 1024 {
+            return Err(anyhow::anyhow!("File too large to outline (>2MB)"));
+        }
+        let content = String::from_utf8_lossy(&bytes);
+        let ext = full_path
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("")
+            .to_string();
+        let symbols = extract_symbols(&content, &ext);
+
+        if symbols.is_empty() {
+            return Ok(format!(
+                "No symbols detected in {} ({} lines).",
+                relative_path,
+                content.lines().count()
+            ));
+        }
+        let mut out = format!("Symbols in {} ({} found):\n", relative_path, symbols.len());
+        for (line, kind, name) in symbols.iter().take(300) {
+            out.push_str(&format!("  {}:{} {}\n", line, kind, name));
+        }
+        if symbols.len() > 300 {
+            out.push_str(&format!("... and {} more.\n", symbols.len() - 300));
+        }
+        out.push_str("Use read_file with line_start/line_end around a symbol to inspect it.");
+        Ok(out)
+    }
+
+    /// Perform an HTTP request (GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS).
+    /// Returns status, content-type and a bounded body. For JSON APIs, pass
+    /// a JSON string in `body` plus a Content-Type header.
+    pub(crate) async fn execute_http_request(
+        &self,
+        args: &serde_json::Value,
+        _conv_id: i64,
+    ) -> Result<String> {
+        let url_str = args
+            .get("url")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid url"))?;
+        let parsed = url::Url::parse(url_str)
+            .map_err(|e| anyhow::anyhow!("Invalid URL '{}': {}", url_str, e))?;
+        if !matches!(parsed.scheme(), "http" | "https") {
+            return Err(anyhow::anyhow!(
+                "Only http:// and https:// URLs are allowed"
+            ));
+        }
+
+        let method = args
+            .get("method")
+            .and_then(|v| v.as_str())
+            .unwrap_or("GET")
+            .to_uppercase();
+        let method = match method.as_str() {
+            "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS" => method,
+            other => {
+                return Err(anyhow::anyhow!(
+                    "Unsupported method '{}'. Allowed: GET POST PUT PATCH DELETE HEAD OPTIONS",
+                    other
+                ))
+            }
+        };
+        let timeout = args
+            .get("timeout")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(30)
+            .min(120);
+
+        let client = reqwest::Client::builder()
+            .timeout(std::time::Duration::from_secs(timeout))
+            .user_agent("Auralyne/1.0 (+local assistant)")
+            .build()
+            .map_err(|e| anyhow::anyhow!("Failed to build HTTP client: {}", e))?;
+
+        let mut req = client.request(
+            method
+                .parse::<reqwest::Method>()
+                .map_err(|e| anyhow::anyhow!("Invalid HTTP method: {}", e))?,
+            parsed,
+        );
+
+        if let Some(headers) = args.get("headers").and_then(|v| v.as_object()) {
+            for (k, v) in headers {
+                if let Some(val) = v.as_str() {
+                    req = req.header(k.as_str(), val);
+                }
+            }
+        }
+        if let Some(body) = args.get("body").and_then(|v| v.as_str()) {
+            req = req.body(body.to_string());
+        }
+
+        let resp = req
+            .send()
+            .await
+            .map_err(|e| anyhow::anyhow!("HTTP request failed: {}", e))?;
+        let status = resp.status();
+        let content_type = resp
+            .headers()
+            .get(reqwest::header::CONTENT_TYPE)
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("")
+            .to_string();
+        let body_bytes = resp
+            .bytes()
+            .await
+            .map_err(|e| anyhow::anyhow!("Failed to read response body: {}", e))?;
+        const MAX_BODY: usize = 12_000;
+        let body_text = String::from_utf8_lossy(&body_bytes);
+        let mut body_out = String::new();
+        if body_text.len() > MAX_BODY {
+            let mut end = MAX_BODY;
+            while !body_text.is_char_boundary(end) {
+                end -= 1;
+            }
+            body_out.push_str(&body_text[..end]);
+            body_out.push_str(&format!(
+                "\n[... truncated, {} total bytes ...]",
+                body_bytes.len()
+            ));
+        } else {
+            body_out.push_str(&body_text);
+        }
+
+        Ok(format!(
+            "HTTP {} {}\ncontent-type: {}\nbody:\n{}",
+            status.as_u16(),
+            status.canonical_reason().unwrap_or(""),
+            content_type,
+            body_out
+        ))
+    }
+
+    /// Report machine hardware/software info: OS, CPU, RAM (sticks + total),
+    /// GPUs with VRAM, disks and system language. Read-only, no arguments.
+    pub(crate) async fn execute_get_system_info(
+        &self,
+        _args: &serde_json::Value,
+        _conv_id: i64,
+    ) -> Result<String> {
+        let mut out = String::new();
+
+        // --- OS ---
+        let mut sys = sysinfo::System::new_all();
+        sys.refresh_all();
+        out.push_str("## Operating System\n");
+        out.push_str(&format!("- OS family: {}\n", std::env::consts::OS));
+        if let Some(name) = sysinfo::System::name() {
+            out.push_str(&format!("- Name: {}\n", name));
+        }
+        if let Some(long) = sysinfo::System::long_os_version() {
+            out.push_str(&format!("- Version: {}\n", long));
+        }
+        if let Some(ver) = sysinfo::System::os_version() {
+            out.push_str(&format!("- OS version: {}\n", ver));
+        }
+        if let Some(k) = sysinfo::System::kernel_version() {
+            out.push_str(&format!("- Kernel: {}\n", k));
+        }
+        out.push_str(&format!("- Architecture: {}\n", std::env::consts::ARCH));
+
+        // --- CPU ---
+        out.push_str("\n## CPU\n");
+        if let Some(cpu) = sys.cpus().first() {
+            out.push_str(&format!("- Model: {}\n", cpu.brand()));
+        }
+        out.push_str(&format!("- Logical cores: {}\n", sys.cpus().len()));
+        out.push_str(&format!("- Physical cores (approx): {}\n", num_cpus::get()));
+
+        // --- RAM ---
+        out.push_str("\n## RAM\n");
+        if let Some(mem) = crate::system::system_memory() {
+            out.push_str(&format!(
+                "- Total: {:.1} GB\n",
+                mem.total_phys_bytes as f64 / 1e9
+            ));
+            out.push_str(&format!(
+                "- Available: {:.1} GB\n",
+                mem.avail_phys_bytes as f64 / 1e9
+            ));
+            if let Some(load) = mem.memory_load_percent {
+                out.push_str(&format!("- Usage: {}%\n", load));
+            }
+        } else {
+            out.push_str(&format!(
+                "- Total: {:.1} GB\n",
+                sys.total_memory() as f64 / 1e9
+            ));
+            out.push_str(&format!(
+                "- Available: {:.1} GB\n",
+                sys.available_memory() as f64 / 1e9
+            ));
+        }
+
+        // RAM sticks: Windows via CIM, Linux via dmidecode/sysfs fallback.
+        let sticks = ram_sticks_info();
+        match &sticks {
+            Some(list) if !list.is_empty() => {
+                out.push_str(&format!("- Sticks: {} module(s)\n", list.len()));
+                for s in list {
+                    out.push_str(&format!("  - {}\n", s));
+                }
+            }
+            _ => out.push_str("- Sticks: unknown (not exposed by OS)\n"),
+        }
+
+        // --- GPU ---
+        out.push_str("\n## GPU\n");
+        let gpus = crate::system::detect_gpus();
+        if gpus.is_empty() {
+            out.push_str("- No GPU detected (or detection unsupported on this OS)\n");
+        } else {
+            for g in &gpus {
+                if g.is_software {
+                    continue;
+                }
+                let vram_gb = g.dedicated_memory_bytes as f64 / 1e9;
+                out.push_str(&format!(
+                    "- {} ({}) - {:.1} GB VRAM dedicated",
+                    g.name, g.vendor, vram_gb
+                ));
+                if g.shared_memory_bytes > 0 {
+                    out.push_str(&format!(
+                        ", {:.1} GB shared",
+                        g.shared_memory_bytes as f64 / 1e9
+                    ));
+                }
+                out.push('\n');
+            }
+        }
+
+        // --- Disks ---
+        out.push_str("\n## Disks\n");
+        let disks = sysinfo::Disks::new_with_refreshed_list();
+        for disk in disks.list() {
+            let name = disk.name().to_string_lossy();
+            let mount = disk.mount_point().to_string_lossy();
+            let fs = disk.file_system().to_string_lossy();
+            let total = disk.total_space() as f64 / 1e9;
+            let avail = disk.available_space() as f64 / 1e9;
+            let pct = if total > 0.0 {
+                avail / total * 100.0
+            } else {
+                0.0
+            };
+            out.push_str(&format!(
+                "- {} [{}] at {}: {:.1} GB total, {:.1} GB free ({:.0}% free)\n",
+                name, fs, mount, total, avail, pct
+            ));
+        }
+
+        // --- System language ---
+        out.push_str("\n## System language\n");
+        match system_language() {
+            Some(l) => out.push_str(&format!("- {}\n", l)),
+            None => out.push_str("- unknown\n"),
+        }
+
+        Ok(out)
+    }
+
+    /// Report what Auralyne is (app, creator, stack, modes, tools) plus the
+    /// live session context: current mode, model, thinking state, and what is
+    /// attached to this conversation (files, projects, paste documents).
+    /// Read-only. Optional arg `topic` filters the knowledge base to the
+    /// matching section(s); omitted = full knowledge base.
+    pub(crate) async fn execute_about_auralyne(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let session = self.session.lock().await.clone();
+
+        let attachments = self
+            .db
+            .get_attachments_for_conversation(conv_id)
+            .unwrap_or_default();
+        let projects = self
+            .db
+            .get_conversation_projects(conv_id)
+            .unwrap_or_default();
+        let pastes = crate::paste_vault::PasteVault::global()
+            .list_for_conversation(self.db.as_ref(), Some(conv_id))
+            .unwrap_or_default();
+        let conv = self.db.get_conversation(conv_id).ok().flatten();
+
+        let fmt_size = |bytes: i64| -> String {
+            let b = bytes.max(0) as f64;
+            if b >= 1_048_576.0 {
+                format!("{:.1} MB", b / 1_048_576.0)
+            } else if b >= 1024.0 {
+                format!("{:.1} KB", b / 1024.0)
+            } else {
+                format!("{} B", bytes.max(0))
+            }
+        };
+
+        let mut out = String::new();
+        out.push_str("# About Auralyne — live session context\n\n");
+        out.push_str(&format!("- App: Auralyne v{} (local-first AI chat & coding assistant)\n", env!("CARGO_PKG_VERSION")));
+        out.push_str(&format!(
+            "- Mode: {:?} — {}\n",
+            session.operation_mode,
+            match session.operation_mode {
+                OperationMode::Ask => "read-only: you can inspect and explain but cannot modify files or run commands",
+                OperationMode::Code => "full access: you can read, write, edit, delete files and run commands (still safety-checked)",
+            }
+        ));
+        out.push_str(&format!(
+            "- Model: {}\n",
+            if session.model_name.is_empty() {
+                "default (see model picker)".to_string()
+            } else {
+                session.model_name.clone()
+            }
+        ));
+        out.push_str(&format!(
+            "- Thinking mode: {}\n",
+            if session.thinking_enabled { "enabled" } else { "disabled" }
+        ));
+        if let Some(c) = &conv {
+            out.push_str(&format!(
+                "- Conversation: \"{}\" (id {}, tools {})\n",
+                c.title,
+                c.id,
+                if c.tools_enabled { "enabled" } else { "disabled" }
+            ));
+        }
+
+        out.push_str("\n## Attached to this conversation\n");
+        if attachments.is_empty() && projects.is_empty() && pastes.is_empty() {
+            out.push_str("- Nothing attached: no files, no projects, no paste documents.\n");
+        }
+        if !attachments.is_empty() {
+            out.push_str(&format!("- Files ({}):\n", attachments.len()));
+            for a in &attachments {
+                out.push_str(&format!(
+                    "  - {} ({}, {})\n",
+                    a.original_name,
+                    if a.extension.is_empty() { "file" } else { &a.extension },
+                    fmt_size(a.size_bytes)
+                ));
+            }
+        }
+        if !projects.is_empty() {
+            out.push_str(&format!("- Projects ({}):\n", projects.len()));
+            for p in &projects {
+                out.push_str(&format!("  - {} → {}\n", p.name, p.root_path));
+            }
+        }
+        if !pastes.is_empty() {
+            out.push_str(&format!("- Paste vault documents ({}):\n", pastes.len()));
+            for d in &pastes {
+                let state = if d.pending {
+                    "pending (not yet sent)"
+                } else if d.referenced {
+                    "attached to messages"
+                } else {
+                    "in vault"
+                };
+                out.push_str(&format!(
+                    "  - {} — {} lines, {} chars ({})\n",
+                    d.filename, d.line_count, d.character_count, state
+                ));
+            }
+        }
+
+        // Knowledge base: full by default, or filtered by `topic`.
+        let topic = args
+            .get("topic")
+            .and_then(|t| t.as_str())
+            .map(|s| s.trim().to_lowercase())
+            .filter(|s| !s.is_empty());
+        out.push_str("\n---\n\n# Auralyne knowledge base\n\n");
+        match topic {
+            Some(t) => out.push_str(&knowledge_sections_for_topic(AURALYNE_KNOWLEDGE, &t)),
+            None => out.push_str(AURALYNE_KNOWLEDGE),
+        }
+
+        Ok(out)
+    }
+
+    /// Search file contents: matching lines with numbers and optional context.
+    /// Literal substring by default; regex when `regex`=true. Skips binary
+    /// and oversized files, caps results to protect the context window.
+    pub(crate) async fn execute_search_in_files_v2(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let query = args
+            .get("query")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid query"))?;
+        let path_filter = args.get("path_filter").and_then(|v| v.as_str());
+        let extension_filter = args.get("extension_filter").and_then(|v| v.as_str());
+        let is_regex = args.get("regex").and_then(|v| v.as_bool()).unwrap_or(false);
+        let case_sensitive = args
+            .get("case_sensitive")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+        let context_lines = args
+            .get("context_lines")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(0)
+            .min(5) as usize;
+        let max_results = args
+            .get("max_results")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(50)
+            .min(300) as usize;
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        if let Err(e) =
+            crate::commands::project::ensure_project_indexed(self.db.as_ref(), &project).await
+        {
+            println!("[SEARCH] Self-heal before search failed: {}", e);
+        }
+
+        let re = if is_regex {
+            let pattern = if case_sensitive {
+                query.to_string()
+            } else {
+                format!("(?i){}", query)
+            };
+            Some(regex::Regex::new(&pattern).map_err(|e| anyhow::anyhow!("Invalid regex: {}", e))?)
+        } else {
+            None
+        };
+        let needle = if case_sensitive {
+            query.to_string()
+        } else {
+            query.to_lowercase()
+        };
+
+        let files = self.db.get_project_files(project.id)?;
+        const MAX_FILE_BYTES: u64 = 512 * 1024;
+        const MAX_OUTPUT_CHARS: usize = 40_000;
+
+        let mut out = String::new();
+        let mut match_count = 0usize;
+        let mut files_with_matches = 0usize;
+        let mut truncated = false;
+
+        'files: for file in files {
+            if match_count >= max_results {
+                truncated = true;
+                break;
+            }
+            if let Some(filter) = path_filter {
+                if !filter.is_empty() && !file.relative_path.replace('\\', "/").contains(filter) {
+                    continue;
+                }
+            }
+            if let Some(filter) = extension_filter {
+                if !filter.is_empty() && file.extension.as_deref() != Some(filter) {
+                    continue;
+                }
+            }
+            let rel = file.relative_path.replace('\\', "/");
+
+            // Format-aware search: documents and databases are searched in
+            // their own structure (SQLite columns, spreadsheet cells, extracted
+            // document text) instead of a raw byte grep that always misses on
+            // binary formats.
+            let ext = file
+                .extension
+                .clone()
+                .filter(|e| !e.is_empty())
+                .unwrap_or_else(|| {
+                    std::path::Path::new(&file.relative_path)
+                        .extension()
+                        .and_then(|e| e.to_str())
+                        .unwrap_or("")
+                        .to_string()
+                })
+                .to_lowercase();
+            if crate::documents::is_document_extension(&ext) {
+                // Documents get a larger size budget than the 512 KiB grep
+                // cap: databases and PDFs legitimately exceed it.
+                const MAX_DOC_BYTES: u64 = 512 * 1024 * 1024;
+                if file.size_bytes.map(|s| s as u64).unwrap_or(0) > MAX_DOC_BYTES {
+                    continue;
+                }
+                let full_path = PathBuf::from(&project.root_path).join(&file.relative_path);
+                match crate::documents::universal::search_document_file(
+                    &full_path,
+                    query,
+                    is_regex,
+                    case_sensitive,
+                    max_results.saturating_sub(match_count),
+                ) {
+                    Ok(hits) => {
+                        let mut file_hits = 0usize;
+                        for hit in hits {
+                            if match_count >= max_results {
+                                truncated = true;
+                                break 'files;
+                            }
+                            match_count += 1;
+                            file_hits += 1;
+                            if file_hits == 1 {
+                                out.push_str(&format!("{}\n", rel));
+                            }
+                            out.push_str(&format!("  > {}\n", hit));
+                            if out.len() > MAX_OUTPUT_CHARS {
+                                truncated = true;
+                                break 'files;
+                            }
+                        }
+                        if file_hits > 0 {
+                            files_with_matches += 1;
+                        }
+                    }
+                    Err(e) => {
+                        println!("[SEARCH] Document search skipped {}: {}", rel, e);
+                    }
+                }
+                continue;
+            }
+
+            if file.size_bytes.map(|s| s as u64).unwrap_or(0) > MAX_FILE_BYTES {
+                continue;
+            }
+            let full_path = PathBuf::from(&project.root_path).join(&file.relative_path);
+            let bytes = match fs::read(&full_path) {
+                Ok(b) => b,
+                Err(_) => continue,
+            };
+            // Binary heuristic: NUL byte in the first 8 KiB.
+            if bytes.iter().take(8192).any(|&b| b == 0) {
+                continue;
+            }
+            let content = String::from_utf8_lossy(&bytes);
+            let rel = file.relative_path.replace('\\', "/");
+            let lines: Vec<&str> = content.lines().collect();
+            let mut file_hits = 0usize;
+
+            for (i, line) in lines.iter().enumerate() {
+                let hit = match &re {
+                    Some(re) => re.is_match(line),
+                    None => {
+                        if case_sensitive {
+                            line.contains(query)
+                        } else {
+                            line.to_lowercase().contains(&needle)
+                        }
+                    }
+                };
+                if !hit {
+                    continue;
+                }
+                file_hits += 1;
+                match_count += 1;
+
+                let ctx_start = i.saturating_sub(context_lines);
+                let ctx_end = (i + context_lines).min(lines.len().saturating_sub(1));
+                let mut block = String::new();
+                if file_hits == 1 {
+                    block.push_str(&format!("{}\n", rel));
+                }
+                for ln in ctx_start..=ctx_end {
+                    let marker = if ln == i { ">" } else { " " };
+                    block.push_str(&format!("  {} {} | {}\n", marker, ln + 1, lines[ln]));
+                }
+                if out.len() + block.len() > MAX_OUTPUT_CHARS {
+                    truncated = true;
+                    break 'files;
+                }
+                out.push_str(&block);
+                if match_count >= max_results {
+                    truncated = true;
+                    break 'files;
+                }
+            }
+            if file_hits > 0 {
+                files_with_matches += 1;
+            }
+        }
+
+        if match_count == 0 {
+            return Ok("No matches found".to_string());
+        }
+        let mut header = format!(
+            "{} match(es) in {} file(s){}:\n",
+            match_count,
+            files_with_matches,
+            if truncated { " (truncated)" } else { "" }
+        );
+        header.push_str(&out);
+        Ok(header)
+    }
+
+    /// `search_mcp` — discover MCP connectors (installed + catalog).
+    pub(crate) async fn execute_search_mcp(&self, args: &serde_json::Value) -> Result<String> {
+        let query = args.get("query").and_then(|v| v.as_str());
+        let limit = args.get("limit").and_then(|v| v.as_u64()).map(|v| v as usize);
+        let out = crate::mcp::meta::search(query, limit).await;
+        Ok(serde_json::to_string_pretty(&out).unwrap_or_else(|_| out.to_string()))
+    }
+
+    /// `describe_mcp` — tool list (or one tool's full schema) of a connector.
+    pub(crate) async fn execute_describe_mcp(&self, args: &serde_json::Value) -> Result<String> {
+        let connector = args
+            .get("connector")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid connector"))?;
+        let tool = args.get("tool").and_then(|v| v.as_str());
+        let out = crate::mcp::meta::describe(connector, tool).await?;
+        Ok(serde_json::to_string_pretty(&out).unwrap_or_else(|_| out.to_string()))
+    }
+
+    /// `call_mcp_tool` — execute a connector tool through the shared
+    /// sensitive-operation approval gate.
+    pub(crate) async fn execute_call_mcp_tool(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let connector = args
+            .get("connector")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid connector"))?;
+        let tool = args
+            .get("tool")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid tool"))?;
+        // `arguments` is normally an object; tolerate a JSON-encoded
+        // string since small models sometimes emit it that way.
+        let arguments = match args.get("arguments").cloned().unwrap_or_else(|| serde_json::json!({})) {
+            serde_json::Value::String(s) => {
+                serde_json::from_str(&s).unwrap_or(serde_json::Value::String(s))
+            }
+            v => v,
+        };
+        crate::mcp::meta::call(connector, tool, &arguments, conv_id).await
+    }
+
+    pub async fn execute_by_name(
+        &self,
+        tool_name: &str,
+        arguments: &str,
+        conv_id: i64,
+    ) -> Result<String> {
+        println!("[TOOLS] Executing tool by name: {}", tool_name);
+
+        // Parse arguments
+        let args_json: serde_json::Value = serde_json::from_str(arguments)
+            .unwrap_or_else(|_| serde_json::json!({"raw": arguments}));
+
+        match tool_name {
+            "list_files" => self.execute_list_files(&args_json, conv_id).await,
+            "read_file" => self.execute_read_file(&args_json, conv_id).await,
+            "write_file" => self.execute_write_file(&args_json, conv_id).await,
+            "edit_file" => self.execute_edit_file(&args_json, conv_id).await,
+            "run_command" => self.execute_run_command(&args_json, conv_id).await,
+            "search_in_files" => self.execute_search_in_files_v2(&args_json, conv_id).await,
+            "find_files" => self.execute_find_files(&args_json, conv_id).await,
+            "ask_user" => self.execute_ask_user(&args_json, conv_id).await,
+            "run_tests" => self.execute_run_tests(&args_json, conv_id).await,
+            "outline_file" => self.execute_outline_file(&args_json, conv_id).await,
+            "http_request" => self.execute_http_request(&args_json, conv_id).await,
+            "get_system_info" => self.execute_get_system_info(&args_json, conv_id).await,
+            "about_auralyne" => self.execute_about_auralyne(&args_json, conv_id).await,
+            "create_directory" => self.execute_create_directory(&args_json, conv_id).await,
+            "delete_path" => self.execute_delete_path(&args_json, conv_id).await,
+            "list_file_versions" => self.execute_list_file_versions(&args_json, conv_id).await,
+            "restore_file_version" => self.execute_restore_file_version(&args_json, conv_id).await,
+            "list_deleted_files" => self.execute_list_deleted_files(&args_json, conv_id).await,
+            "restore_deleted_file" => self.execute_restore_deleted_file(&args_json, conv_id).await,
+            "search_mcp" => self.execute_search_mcp(&args_json).await,
+            "describe_mcp" => self.execute_describe_mcp(&args_json).await,
+            "call_mcp_tool" => self.execute_call_mcp_tool(&args_json, conv_id).await,
+            "internet_search" => Ok(format!(
+                "Internet search tool executed with arguments: {}",
+                arguments
+            )),
+            "open_webpage" => Ok(format!(
+                "Open webpage tool executed with arguments: {}",
+                arguments
+            )),
+            // Plugin tools (scripted tools installed from the marketplace),
+            // then MCP tools (mcp__<connector>__<tool>).
+            _ => match crate::plugins::tools::maybe_execute(
+                self.db.as_ref(),
+                conv_id,
+                tool_name,
+                &args_json,
+            )
+            .await
+            {
+                Some(res) => res,
+                None => match crate::mcp::runtime::maybe_execute(tool_name, &args_json, conv_id).await {
+                    Some(res) => res,
+                    None => Err(anyhow::anyhow!(
+                        "Tool '{}' is not registered or has no executor",
+                        tool_name
+                    )),
+                },
+            },
+        }
+    }
+}
+
+impl Default for ToolExecutor {
+    fn default() -> Self {
+        Self::new(
+            Arc::new(Database::new(PathBuf::from(":memory:")).unwrap()),
+            Arc::new(TokioMutex::new(SessionContext::default())),
+        )
+    }
+}

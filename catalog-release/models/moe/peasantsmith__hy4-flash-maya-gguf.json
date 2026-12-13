@@ -1,0 +1,169 @@
+{
+  "id": "peasantsmith__hy4-flash-maya-gguf",
+  "name": "Hy4-Flash-Maya",
+  "publisher": "peasantsmith",
+  "description": "Maya quant of Hy4-Flash.",
+  "repo_id": "peasantsmith/Hy4-Flash-Maya-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "hunyuan",
+    "hy4-flash",
+    "hy_v4_flash",
+    "moe",
+    "mixture-of-experts",
+    "multimodal",
+    "instruct",
+    "project-maya",
+    "image-text-to-text",
+    "base_model:tencent/Hy4-flash",
+    "base_model:quantized:tencent/Hy4-flash"
+  ],
+  "architecture": "aya",
+  "is_moe": false,
+  "total_params_b": 220,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 152872846080,
+      "files": [
+        {
+          "filename": "Maya-L/Hy4-Flash-Maya-L-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-L/Hy4-Flash-Maya-L-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 89512229920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Maya-L/Hy4-Flash-Maya-L-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-L/Hy4-Flash-Maya-L-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 63360616160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 116331372256,
+      "files": [
+        {
+          "filename": "Maya-S/Hy4-Flash-Maya-S-IQ2_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-S/Hy4-Flash-Maya-S-IQ2_S-00001-of-00002.gguf",
+          "size_bytes": 52970756096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Maya-S/Hy4-Flash-Maya-S-IQ2_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-S/Hy4-Flash-Maya-S-IQ2_S-00002-of-00002.gguf",
+          "size_bytes": 63360616160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 108146790144,
+      "files": [
+        {
+          "filename": "Maya-XS/Hy4-Flash-Maya-XS-IQ2_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-XS/Hy4-Flash-Maya-XS-IQ2_XXS-00001-of-00002.gguf",
+          "size_bytes": 44786173984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Maya-XS/Hy4-Flash-Maya-XS-IQ2_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-XS/Hy4-Flash-Maya-XS-IQ2_XXS-00002-of-00002.gguf",
+          "size_bytes": 63360616160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 131752428288,
+      "files": [
+        {
+          "filename": "Maya-M/Hy4-Flash-Maya-M-IQ3_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-M/Hy4-Flash-Maya-M-IQ3_XXS-00001-of-00002.gguf",
+          "size_bytes": 68391812128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Maya-M/Hy4-Flash-Maya-M-IQ3_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF/resolve/main/Maya-M/Hy4-Flash-Maya-M-IQ3_XXS-00002-of-00002.gguf",
+          "size_bytes": 63360616160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ4_XS",
+  "license": "other",
+  "website": "https://huggingface.co/peasantsmith/Hy4-Flash-Maya-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 320955,
+  "likes": 68,
+  "last_modified": "2026-11-19T20:34:17.000Z",
+  "hardware_min_ram_gb": 110,
+  "hardware_rec_vram_gb": 112,
+  "notes": "HF: 320,955 downloads, 68 likes"
+}

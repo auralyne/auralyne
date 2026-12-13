@@ -1,0 +1,264 @@
+{
+  "id": "jayn7__wan2.2-i2v_a14b-distill-lightx2v-4step-gguf",
+  "name": "WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP",
+  "publisher": "jayn7",
+  "description": "LightX2V 4-step distilled Wan2.2-I2V-A14B — much faster video gen, slight quality loss.",
+  "repo_id": "jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "image-to-video",
+    "video-generation",
+    "base_model:lightx2v/Wan2.2-Distill-Models",
+    "base_model:quantized:lightx2v/Wan2.2-Distill-Models"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q8_0.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q8_0.gguf",
+          "size_bytes": 15416449664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15416449664
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q6_K.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q6_K.gguf",
+          "size_bytes": 12013492864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12013492864
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_0.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_0.gguf",
+          "size_bytes": 10324302464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10324302464
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_1.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_1.gguf",
+          "size_bytes": 11025537664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11025537664
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_K_M.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_K_M.gguf",
+          "size_bytes": 10801896064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10801896064
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_K_S.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q5_K_S.gguf",
+          "size_bytes": 10147355264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10147355264
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_0.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_0.gguf",
+          "size_bytes": 8567937664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8567937664
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_1.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_1.gguf",
+          "size_bytes": 9269172864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9269172864
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_K_M.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_K_M.gguf",
+          "size_bytes": 9661569664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9661569664
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_K_S.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q4_K_S.gguf",
+          "size_bytes": 8757992064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8757992064
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q3_K_M.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q3_K_M.gguf",
+          "size_bytes": 7185947264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7185947264
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q3_K_S.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q3_K_S.gguf",
+          "size_bytes": 6524852864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6524852864
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q2_K.gguf",
+          "url": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main/high_noise/wan2.2_i2v_A14b_high_noise_lightx2v_4step-Q2_K.gguf",
+          "size_bytes": 5310798464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5310798464
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 75186,
+  "likes": 59,
+  "last_modified": "2026-04-14T01:09:15.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 75,186 downloads, 59 likes"
+}

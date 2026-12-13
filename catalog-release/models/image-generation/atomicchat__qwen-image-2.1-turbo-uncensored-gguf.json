@@ -1,0 +1,174 @@
+{
+  "id": "atomicchat__qwen-image-2.1-turbo-uncensored-gguf",
+  "name": "Qwen-Image-2.1-Turbo-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored GGUF of Qwen-Image-2.1-Turbo — fast image generation, fewer refusals.",
+  "repo_id": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+  "categories": [
+    "coding",
+    "image-generation",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "qwen",
+    "qwen-image",
+    "qwen3-vl",
+    "text-encoder",
+    "stable-diffusion.cpp",
+    "abliteration",
+    "refusal-direction",
+    "text-to-image",
+    "base_model:Qwen/Qwen3-VL-8B-Instruct",
+    "base_model:finetune:Qwen/Qwen3-VL-8B-Instruct"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-BF16.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-BF16.gguf",
+          "size_bytes": 16388045536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16388045536
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf",
+          "size_bytes": 8709520096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8709520096
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-AD-Q6_K.gguf",
+          "size_bytes": 7490550720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 7490550720
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-AD-Q5_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-AD-Q5_K.gguf",
+          "size_bytes": 6281292736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6281292736
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-AD-Q4_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-AD-Q4_K.gguf",
+          "size_bytes": 5287517120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5287517120
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-AD-Q3_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-AD-Q3_K.gguf",
+          "size_bytes": 4184140736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4184140736
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen-Image-2.1-Turbo-Uncensored-AD-Q2_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF/resolve/main/Qwen-Image-2.1-Turbo-Uncensored-AD-Q2_K.gguf",
+          "size_bytes": 3336289216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3336289216
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 45,
+  "is_new": true,
+  "downloads": 604876,
+  "likes": 902,
+  "last_modified": "2026-10-28T09:59:52.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 604,876 downloads, 902 likes"
+}

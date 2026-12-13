@@ -1,0 +1,318 @@
+{
+  "id": "jinaai__jina-embeddings-v5-text-nano-retrieval",
+  "name": "jina-embeddings-v5-text-nano-retrieval",
+  "publisher": "jinaai",
+  "description": "JinaAI jina-embeddings-v5-text-nano — tiny multilingual retrieval embeddings.",
+  "repo_id": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+  "categories": [
+    "coding",
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "llama.cpp",
+    "onnx",
+    "safetensors",
+    "gguf",
+    "eurobert",
+    "embedding",
+    "llama-cpp",
+    "jina-embeddings-v5",
+    "feature-extraction",
+    "mteb",
+    "vllm",
+    "sentence-transformers"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 431396128,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-F16.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-F16.gguf",
+          "size_bytes": 431396128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 232883776,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q8_0.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q8_0.gguf",
+          "size_bytes": 232883776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 181601344,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q6_K.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q6_K.gguf",
+          "size_bytes": 181601344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 168910912,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q5_K_M.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q5_K_M.gguf",
+          "size_bytes": 168910912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 166560832,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q5_K_S.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q5_K_S.gguf",
+          "size_bytes": 166560832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 156966976,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q4_K_M.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q4_K_M.gguf",
+          "size_bytes": 156966976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 143152192,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q3_K_M.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q3_K_M.gguf",
+          "size_bytes": 143152192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 101703232,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-IQ1_M.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-IQ1_M.gguf",
+          "size_bytes": 101703232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 99436096,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-IQ1_S.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-IQ1_S.gguf",
+          "size_bytes": 99436096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 105481792,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-IQ2_XXS.gguf",
+          "size_bytes": 105481792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 152405056,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-IQ4_NL.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-IQ4_NL.gguf",
+          "size_bytes": 152405056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 148866112,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-IQ4_XS.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-IQ4_XS.gguf",
+          "size_bytes": 148866112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 130176064,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-Q2_K.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-Q2_K.gguf",
+          "size_bytes": 130176064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 113702464,
+      "files": [
+        {
+          "filename": "v5-nano-retrieval-IQ2_M.gguf",
+          "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/main/v5-nano-retrieval-IQ2_M.gguf",
+          "size_bytes": 113702464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 29954,
+  "likes": 19,
+  "last_modified": "2026-04-15T09:36:21.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 29,954 downloads, 19 likes"
+}

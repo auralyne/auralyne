@@ -1,0 +1,63 @@
+{
+  "id": "hyukudan__deepseek-v4.1-flash-gguf-mirror",
+  "name": "deepseek-v4.1-flash-gguf-mirror",
+  "publisher": "hyukudan",
+  "description": "Mirror of DeepSeek-V4.1-Flash GGUF.",
+  "repo_id": "hyukudan/deepseek-v4.1-flash-gguf-mirror",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "deepseek",
+    "mirror",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "imatrix"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "total_bytes": 365713686528,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-Q2.gguf",
+          "url": "https://huggingface.co/hyukudan/deepseek-v4.1-flash-gguf-mirror/resolve/main/DeepSeek-V4.1-Flash-1017-Q2.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "mit",
+  "website": "https://huggingface.co/hyukudan/deepseek-v4.1-flash-gguf-mirror",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 26477,
+  "likes": 0,
+  "last_modified": "2026-10-28T16:33:12.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 26,477 downloads, 0 likes"
+}

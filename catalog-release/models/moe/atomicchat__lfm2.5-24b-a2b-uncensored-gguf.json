@@ -1,0 +1,153 @@
+{
+  "id": "atomicchat__lfm2.5-24b-a2b-uncensored-gguf",
+  "name": "LFM2.5-24B-A2B-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored quant of LiquidAI LFM2.5-24B-A2B — MoE with ~2B active params, very fast; lower quality ceiling than dense 24B.",
+  "repo_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "liquid",
+    "lfm2.5",
+    "lfm2moe",
+    "moe",
+    "imatrix",
+    "llama.cpp",
+    "lora",
+    "abliteration",
+    "refusal-direction",
+    "text-generation"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 24,
+  "active_params_b": 2,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-Uncensored-AD-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/resolve/main/LFM2.5-24B-A2B-Uncensored-AD-Q8_0.gguf",
+          "size_bytes": 25739494112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25739494112
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-Uncensored-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/resolve/main/LFM2.5-24B-A2B-Uncensored-AD-Q6_K.gguf",
+          "size_bytes": 20912374496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20912374496
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-Uncensored-AD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/resolve/main/LFM2.5-24B-A2B-Uncensored-AD-Q5_K_M.gguf",
+          "size_bytes": 17288102624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17288102624
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/resolve/main/LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf",
+          "size_bytes": 15359771360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 15359771360
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-Uncensored-AD-IQ3_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/resolve/main/LFM2.5-24B-A2B-Uncensored-AD-IQ3_M.gguf",
+          "size_bytes": 12108661472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12108661472
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-Uncensored-AD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/resolve/main/LFM2.5-24B-A2B-Uncensored-AD-IQ4_XS.gguf",
+          "size_bytes": 14496269024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14496269024
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 54,
+  "is_new": true,
+  "downloads": 1137878,
+  "likes": 89,
+  "last_modified": "2026-10-28T09:59:33.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,137,878 downloads, 89 likes"
+}

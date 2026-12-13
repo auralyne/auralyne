@@ -1,0 +1,115 @@
+{
+  "id": "axteam__glm-4.7-flash-gguf",
+  "name": "GLM-4.7-Flash",
+  "publisher": "axteam",
+  "description": "GGUF of GLM-4.7-Flash by axteam. Fast Z.ai GLM variant.",
+  "repo_id": "axteam/GLM-4.7-Flash-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "glm",
+    "llama.cpp",
+    "quantized",
+    "text-generation",
+    "base_model:zai-org/GLM-4.7-Flash",
+    "base_model:quantized:zai-org/GLM-4.7-Flash",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-Q8_0.gguf",
+          "url": "https://huggingface.co/axteam/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q8_0.gguf",
+          "size_bytes": 33201195424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33201195424
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-Q6_K.gguf",
+          "url": "https://huggingface.co/axteam/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q6_K.gguf",
+          "size_bytes": 25664154016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25664154016
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-Q5_K_M.gguf",
+          "url": "https://huggingface.co/axteam/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q5_K_M.gguf",
+          "size_bytes": 22170958240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22170958240
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-Q4_K_M.gguf",
+          "url": "https://huggingface.co/axteam/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q4_K_M.gguf",
+          "size_bytes": 18905102752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18905102752
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/axteam/GLM-4.7-Flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 40329,
+  "likes": 5,
+  "last_modified": "2026-11-02T04:38:45.000Z",
+  "hardware_min_ram_gb": 20,
+  "hardware_rec_vram_gb": 22,
+  "notes": "HF: 40,329 downloads, 5 likes"
+}

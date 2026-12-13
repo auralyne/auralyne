@@ -1,0 +1,92 @@
+{
+  "id": "ggml-org__tiny-llamas",
+  "name": "tiny-llamas",
+  "publisher": "ggml-org",
+  "description": "TinyLlama family — tiny test models for llama.cpp.",
+  "repo_id": "ggml-org/tiny-llamas",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "stories15M-q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/tiny-llamas/resolve/main/stories15M-q8_0.gguf",
+          "size_bytes": 26671328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 26671328
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "stories15M-q4_0.gguf",
+          "url": "https://huggingface.co/ggml-org/tiny-llamas/resolve/main/stories15M-q4_0.gguf",
+          "size_bytes": 19077344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19077344
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "stories15M.gguf",
+          "url": "https://huggingface.co/ggml-org/tiny-llamas/resolve/main/stories15M.gguf",
+          "size_bytes": 98357920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 98357920
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/tiny-llamas",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 22739,
+  "likes": 4,
+  "last_modified": "2024-05-22T13:15:20.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 22,739 downloads, 4 likes"
+}

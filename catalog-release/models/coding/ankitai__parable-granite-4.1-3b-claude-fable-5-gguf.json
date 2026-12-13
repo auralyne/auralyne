@@ -1,0 +1,138 @@
+{
+  "id": "ankitai__parable-granite-4.1-3b-claude-fable-5-gguf",
+  "name": "Parable-Granite-4.1-3B-Claude-Fable-5",
+  "publisher": "AnkitAI",
+  "description": "Parable fine-tune of Granite-4.1-3B styled after Claude Fable 5. Small model mimicking frontier style — fun but limited knowledge.",
+  "repo_id": "AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "qlora",
+    "agentic",
+    "agent",
+    "coding",
+    "tool-use",
+    "function-calling",
+    "terminal",
+    "reasoning",
+    "thinking",
+    "claude",
+    "claude-fable-5"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-F16.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-F16.gguf",
+          "size_bytes": 6809655936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6809655936
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q8_0.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q8_0.gguf",
+          "size_bytes": 3619691136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3619691136
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q6_K.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q6_K.gguf",
+          "size_bytes": 2795616896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2795616896
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q5_K_M.gguf",
+          "size_bytes": 2437012096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2437012096
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF/resolve/main/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF-Q4_K_M.gguf",
+          "size_bytes": 2099501696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2099501696
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AnkitAI/Parable-Granite-4.1-3B-Claude-Fable-5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 73481,
+  "likes": 6,
+  "last_modified": "2026-09-22T12:40:41.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 73,481 downloads, 6 likes"
+}

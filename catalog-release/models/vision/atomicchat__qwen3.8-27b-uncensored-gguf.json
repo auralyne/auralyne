@@ -1,0 +1,155 @@
+{
+  "id": "atomicchat__qwen3.8-27b-uncensored-gguf",
+  "name": "Qwen3.8-27B-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored quant of Qwen3.8-27B — dense 27B general model.",
+  "repo_id": "AtomicChat/Qwen3.8-27B-Uncensored-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "qwen",
+    "qwen3.8",
+    "imatrix",
+    "llama.cpp",
+    "mtp",
+    "reasoning",
+    "uncensored",
+    "abliteration",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.8-27B"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "size_bytes": 28887832640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28887832640
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-AD-Q6_K.gguf",
+          "size_bytes": 24926181440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24926181440
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-AD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-AD-Q5_K_M.gguf",
+          "size_bytes": 20204742720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20204742720
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-AD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-AD-Q4_K_M.gguf",
+          "size_bytes": 17134299200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 17134299200
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-AD-IQ3_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-AD-IQ3_S.gguf",
+          "size_bytes": 13893441600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13893441600
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-AD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF/resolve/main/Qwen3.8-27B-Uncensored-AD-IQ4_XS.gguf",
+          "size_bytes": 16533989440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16533989440
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 53364,
+  "likes": 10,
+  "last_modified": "2026-10-28T08:51:55.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 53,364 downloads, 10 likes"
+}
