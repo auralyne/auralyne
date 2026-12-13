@@ -28,8 +28,8 @@ sha2 = "0.10"
 base64 = "0.21"
 # At-rest secret encryption (AES-256-GCM, master key in OS credential store)
 aes-gcm = "0.10"
-rand = "0.8"
-pdf-extract = "0.7"
+rand = "0.9"
+pdf-extract = "0.12"
 
 # Logging
 tracing = "0.1"
@@ -45,7 +45,6 @@ num_cpus = "1.16"
 dirs = "5.0"
 
 # Web tools dependencies
-lru = "0.12"
 url = "2.5"
 urlencoding = "2.1"
 regex = "1.10"

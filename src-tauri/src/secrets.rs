@@ -15,7 +15,7 @@ use aes_gcm::aead::{Aead, KeyInit};
 use aes_gcm::{Aes256Gcm, Key, Nonce};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
-use rand::RngCore;
+use rand::rand_core::TryRngCore;
 use std::sync::{Mutex, OnceLock};
 
 const PREFIX: &str = "enc:v1:";
@@ -32,7 +32,9 @@ pub fn seal(plaintext: &[u8]) -> Result<String> {
     let key = master_key()?;
     let cipher = Aes256Gcm::new(Key::<Aes256Gcm>::from_slice(&key));
     let mut nonce: [u8; NONCE_LEN] = Default::default();
-    rand::rngs::OsRng.fill_bytes(&mut nonce);
+    rand::rngs::OsRng
+        .try_fill_bytes(&mut nonce)
+        .expect("OS RNG unavailable");
     let ct = cipher
         .encrypt(Nonce::from_slice(&nonce), plaintext)
         .map_err(|_| anyhow!("secret encryption failed"))?;
@@ -113,7 +115,9 @@ fn load_or_create_key() -> Result<[u8; KEY_LEN]> {
             }
             Err(keyring::Error::NoEntry) => {
                 let mut k: [u8; KEY_LEN] = Default::default();
-                rand::rngs::OsRng.fill_bytes(&mut k);
+                rand::rngs::OsRng
+                    .try_fill_bytes(&mut k)
+                    .expect("OS RNG unavailable");
                 if entry
                     .set_password(&URL_SAFE_NO_PAD.encode(k))
                     .is_ok()
@@ -134,7 +138,9 @@ fn load_or_create_key() -> Result<[u8; KEY_LEN]> {
         }
     }
     let mut k: [u8; KEY_LEN] = Default::default();
-    rand::rngs::OsRng.fill_bytes(&mut k);
+    rand::rngs::OsRng
+        .try_fill_bytes(&mut k)
+        .expect("OS RNG unavailable");
     if let Some(dir) = path.parent() {
         let _ = std::fs::create_dir_all(dir);
     }
