@@ -24,6 +24,15 @@ jobs:
         working-directory: src-tauri
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # tauri::generate_context!() requires ../dist to exist at compile time
+      - run: npm ci
+        working-directory: .
+      - run: npm run build
+        working-directory: .
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -39,6 +48,15 @@ jobs:
         working-directory: src-tauri
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # tauri::generate_context!() requires ../dist to exist at compile time
+      - run: npm ci
+        working-directory: .
+      - run: npm run build
+        working-directory: .
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
