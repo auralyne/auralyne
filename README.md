@@ -1,7 +1,17 @@
+<h1 align="center" style="margin:0;">
+  <a href="https://github.com/auralyne/auralyne">
+    <img alt="Auralyne" src="docs/assets/header.png" height="140" style="max-width:100%;">
+  </a>
+</h1>
+<h3 align="center" style="margin: 0; margin-top: 8px;">
+Auralyne is your private AI workspace — local models, real tools, zero cloud.
+</h3>
+
 <p align="center">
-  <img alt="Auralyne logo" src="docs/assets/logo.png" height="110" style="vertical-align: middle; border-radius: 22px;">
-  &nbsp;&nbsp;
-  <span style="font-size: 56px; font-weight: 800; vertical-align: middle;">Auralyne</span>
+  <a href="#-features">Features</a> •
+  <a href="#-get-started">Get Started</a> •
+  <a href="docs/ARCHITECTURE.md">Architecture</a> •
+  <a href="SECURITY.md">Security</a>
 </p>
 
 <p align="center">
