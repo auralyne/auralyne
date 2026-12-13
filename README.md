@@ -29,8 +29,6 @@ Download the Auralyne desktop app for your operating system:
   </tr>
 </table>
 
-> **Note:** the app checks for updates automatically on startup and offers to download and install the latest release in one click.
-
 ## ⭐ Features
 
 ### Local AI, private by design
