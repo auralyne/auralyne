@@ -1,0 +1,541 @@
+{
+  "id": "cognitivecomputations__dolphin-2.9.2-qwen2-72b-gguf",
+  "name": "dolphin-2.9.2-qwen2-72b",
+  "publisher": "cognitivecomputations",
+  "description": "GGUF of Dolphin 2.9.2 Qwen2-72B — uncensored, dated vs newer models.",
+  "repo_id": "cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 72,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F32",
+      "total_bytes": 290830802112,
+      "files": [
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00001-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00001-of-00007.gguf",
+          "size_bytes": 42637983616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00002-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00002-of-00007.gguf",
+          "size_bytes": 42795798656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00003-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00003-of-00007.gguf",
+          "size_bytes": 42430902688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00004-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00004-of-00007.gguf",
+          "size_bytes": 42128875712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00005-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00005-of-00007.gguf",
+          "size_bytes": 42128875712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00006-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00006-of-00007.gguf",
+          "size_bytes": 42128875712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-f32.gguf/qwen2-f32-00007-of-00007.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-f32.gguf/qwen2-f32-00007-of-00007.gguf",
+          "size_bytes": 36579490016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 77262609216,
+      "files": [
+        {
+          "filename": "qwen2-Q8_0.gguf/qwen2-Q8_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q8_0.gguf/qwen2-Q8_0-00001-of-00002.gguf",
+          "size_bytes": 42879482464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-Q8_0.gguf/qwen2-Q8_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q8_0.gguf/qwen2-Q8_0-00002-of-00002.gguf",
+          "size_bytes": 34383126752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 64347626304,
+      "files": [
+        {
+          "filename": "qwen2-Q6_K.gguf/qwen2-Q6_K-00001-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q6_K.gguf/qwen2-Q6_K-00001-of-00002.gguf",
+          "size_bytes": 42880168960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-Q6_K.gguf/qwen2-Q6_K-00002-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q6_K.gguf/qwen2-Q6_K-00002-of-00002.gguf",
+          "size_bytes": 21467457344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 54447463232,
+      "files": [
+        {
+          "filename": "qwen2-Q5_K_M.gguf/qwen2-Q5_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q5_K_M.gguf/qwen2-Q5_K_M-00001-of-00002.gguf",
+          "size_bytes": 42876096864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-Q5_K_M.gguf/qwen2-Q5_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q5_K_M.gguf/qwen2-Q5_K_M-00002-of-00002.gguf",
+          "size_bytes": 11571366368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 51375135552,
+      "files": [
+        {
+          "filename": "qwen2-Q5_K_S.gguf/qwen2-Q5_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q5_K_S.gguf/qwen2-Q5_K_S-00001-of-00002.gguf",
+          "size_bytes": 42929633888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "qwen2-Q5_K_S.gguf/qwen2-Q5_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q5_K_S.gguf/qwen2-Q5_K_S-00002-of-00002.gguf",
+          "size_bytes": 8445501664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 47415712384,
+      "files": [
+        {
+          "filename": "qwen2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q4_K_M.gguf",
+          "size_bytes": 47415712384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 43889220224,
+      "files": [
+        {
+          "filename": "qwen2-Q4_K_S.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q4_K_S.gguf",
+          "size_bytes": 43889220224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 39505222272,
+      "files": [
+        {
+          "filename": "qwen2-Q3_K_L.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q3_K_L.gguf",
+          "size_bytes": 39505222272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 37698722432,
+      "files": [
+        {
+          "filename": "qwen2-Q3_K_M.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q3_K_M.gguf",
+          "size_bytes": 37698722432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 34487786112,
+      "files": [
+        {
+          "filename": "qwen2-Q3_K_S.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q3_K_S.gguf",
+          "size_bytes": 34487786112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 23740209792,
+      "files": [
+        {
+          "filename": "qwen2-IQ1_M.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ1_M.gguf",
+          "size_bytes": 23740209792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 22690323072,
+      "files": [
+        {
+          "filename": "qwen2-IQ1_S.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ1_S.gguf",
+          "size_bytes": 22690323072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 27939134080,
+      "files": [
+        {
+          "filename": "qwen2-IQ2_S.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ2_S.gguf",
+          "size_bytes": 27939134080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 27057642112,
+      "files": [
+        {
+          "filename": "qwen2-IQ2_XS.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ2_XS.gguf",
+          "size_bytes": 27057642112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 25490020992,
+      "files": [
+        {
+          "filename": "qwen2-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ2_XXS.gguf",
+          "size_bytes": 25490020992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 35503594112,
+      "files": [
+        {
+          "filename": "qwen2-IQ3_M.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ3_M.gguf",
+          "size_bytes": 35503594112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 34487786112,
+      "files": [
+        {
+          "filename": "qwen2-IQ3_S.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ3_S.gguf",
+          "size_bytes": 34487786112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 41315621504,
+      "files": [
+        {
+          "filename": "qwen2-IQ4_NL.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ4_NL.gguf",
+          "size_bytes": 41315621504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 39709072000,
+      "files": [
+        {
+          "filename": "qwen2-IQ4_XS.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ4_XS.gguf",
+          "size_bytes": 39709072000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 29811759744,
+      "files": [
+        {
+          "filename": "qwen2-Q2_K.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-Q2_K.gguf",
+          "size_bytes": 29811759744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 32842177152,
+      "files": [
+        {
+          "filename": "qwen2-IQ3_XS.gguf",
+          "url": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF/resolve/main/qwen2-IQ3_XS.gguf",
+          "size_bytes": 32842177152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/cognitivecomputations/dolphin-2.9.2-qwen2-72b-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 281,
+  "likes": 19,
+  "last_modified": "2024-05-29T03:31:57.000Z",
+  "hardware_min_ram_gb": 24,
+  "hardware_rec_vram_gb": 26,
+  "notes": "HF: 281 downloads, 19 likes · curated"
+}

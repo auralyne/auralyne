@@ -1,0 +1,122 @@
+{
+  "id": "ggml-org__nvidia-nemotron-3.5-lightning-30b-a3b-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Nemotron-3.5-Lightning-30B-A3B — fast MoE reasoning.",
+  "repo_id": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "text-generation",
+    "base_model:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "base_model:quantized:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 63181504608,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16.gguf",
+          "size_bytes": 63181504608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 33585495648,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf",
+          "size_bytes": 33585495648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 18898091616,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+          "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+          "size_bytes": 18898091616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "NVFP4",
+      "total_bytes": 19789004320,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4.gguf",
+          "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4.gguf",
+          "size_bytes": 19789004320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 212490,
+  "likes": 39,
+  "last_modified": "2026-11-22T16:06:29.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 212,490 downloads, 39 likes"
+}

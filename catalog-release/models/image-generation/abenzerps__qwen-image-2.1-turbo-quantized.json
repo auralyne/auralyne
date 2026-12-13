@@ -1,0 +1,135 @@
+{
+  "id": "abenzerps__qwen-image-2.1-turbo-quantized",
+  "name": "Qwen-Image-2.1-Turbo-Quantized",
+  "publisher": "abenzerps",
+  "description": "Quantized Qwen-Image-2.1-Turbo, a fast image-generation model. Turbo = fewer steps, faster generation, slightly lower fidelity than the full model. Image gen only — not a chat LLM.",
+  "repo_id": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "image-generation",
+    "comfyui",
+    "comfyui-gguf",
+    "mlx",
+    "fp8",
+    "nvfp4",
+    "text-to-image",
+    "base_model:Qwen/Qwen-Image-2.1-Turbo",
+    "base_model:quantized:Qwen/Qwen-Image-2.1-Turbo"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-turbo-Q8_0.gguf",
+          "url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized/resolve/main/qwen-image-2.1-turbo-Q8_0.gguf",
+          "size_bytes": 7687189664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7687189664
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-turbo-Q6_K.gguf",
+          "url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized/resolve/main/qwen-image-2.1-turbo-Q6_K.gguf",
+          "size_bytes": 6291535008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6291535008
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-turbo-Q5_K_M.gguf",
+          "url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized/resolve/main/qwen-image-2.1-turbo-Q5_K_M.gguf",
+          "size_bytes": 5354108064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5354108064
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-turbo-Q4_0.gguf",
+          "url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized/resolve/main/qwen-image-2.1-turbo-Q4_0.gguf",
+          "size_bytes": 4134614176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4134614176
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+          "url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized/resolve/main/qwen-image-2.1-turbo-Q4_K_M.gguf",
+          "size_bytes": 4424021152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4424021152
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 100,
+  "is_new": true,
+  "downloads": 280378,
+  "likes": 5987,
+  "last_modified": "2026-11-15T05:39:24.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 280,378 downloads, 5987 likes"
+}

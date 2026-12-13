@@ -1,0 +1,120 @@
+{
+  "id": "atomicchat__flux-3-image-klein-te-uncensored-gguf",
+  "name": "FLUX-3-Image-Klein-TE-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored text-encoder GGUF for FLUX-3-Image-Klein. Text encoder only — needs the diffusion UNet too.",
+  "repo_id": "AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF",
+  "categories": [
+    "coding",
+    "image-generation",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "flux",
+    "flux-3",
+    "qwen3-vl",
+    "text-encoder",
+    "stable-diffusion.cpp",
+    "abliteration",
+    "refusal-direction",
+    "text-to-image",
+    "base_model:Qwen/Qwen3-VL-4B-Instruct",
+    "base_model:finetune:Qwen/Qwen3-VL-4B-Instruct"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3-VL-4B-Instruct-Uncensored-BF16.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF/resolve/main/Qwen3-VL-4B-Instruct-Uncensored-BF16.gguf",
+          "size_bytes": 8051286688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8051286688
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-VL-4B-Instruct-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF/resolve/main/Qwen3-VL-4B-Instruct-Uncensored-Q8_0.gguf",
+          "size_bytes": 4280406688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4280406688
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-VL-4B-Instruct-Uncensored-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF/resolve/main/Qwen3-VL-4B-Instruct-Uncensored-AD-Q6_K.gguf",
+          "size_bytes": 3677270976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3677270976
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Qwen3-VL-4B-Instruct-Uncensored-AD-Q4_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF/resolve/main/Qwen3-VL-4B-Instruct-Uncensored-AD-Q4_K.gguf",
+          "size_bytes": 2488824256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2488824256
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 59771,
+  "likes": 42,
+  "last_modified": "2026-10-28T09:59:14.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 59,771 downloads, 42 likes"
+}

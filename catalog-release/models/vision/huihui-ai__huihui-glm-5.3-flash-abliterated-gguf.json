@@ -1,0 +1,603 @@
+{
+  "id": "huihui-ai__huihui-glm-5.3-flash-abliterated-gguf",
+  "name": "Huihui-GLM-5.3-Flash-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated GLM-5.3-Flash.",
+  "repo_id": "huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "huihui",
+    "unsloth",
+    "glm5_next",
+    "image-text-to-text",
+    "en",
+    "zh",
+    "base_model:zai-org/GLM-5.3-Flash",
+    "base_model:quantized:zai-org/GLM-5.3-Flash"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 291833112704,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00001-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00001-of-00007.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00002-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00002-of-00007.gguf",
+          "size_bytes": 49354106816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00003-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00003-of-00007.gguf",
+          "size_bytes": 48109732832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00004-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00004-of-00007.gguf",
+          "size_bytes": 49515349120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00005-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00005-of-00007.gguf",
+          "size_bytes": 48930700480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00006-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00006-of-00007.gguf",
+          "size_bytes": 49077752416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00007-of-00007.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q6_K_XL/GLM-5.3-Flash-UD-Q6_K_XL-00007-of-00007.gguf",
+          "size_bytes": 46836040928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 240306087776,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00001-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00001-of-00006.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00002-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00002-of-00006.gguf",
+          "size_bytes": 48806959456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00003-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00003-of-00006.gguf",
+          "size_bytes": 48557435840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00004-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00004-of-00006.gguf",
+          "size_bytes": 49317045248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00005-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00005-of-00006.gguf",
+          "size_bytes": 49317045248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00006-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q5_K_XL/GLM-5.3-Flash-UD-Q5_K_XL-00006-of-00006.gguf",
+          "size_bytes": 44298171872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 199707322304,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00001-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00001-of-00006.gguf",
+          "size_bytes": 9429984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00002-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00002-of-00006.gguf",
+          "size_bytes": 49198039392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00003-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00003-of-00006.gguf",
+          "size_bytes": 49988626464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00004-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00004-of-00006.gguf",
+          "size_bytes": 48700701504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00005-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00005-of-00006.gguf",
+          "size_bytes": 49026026912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00006-of-00006.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q4_K_XL/GLM-5.3-Flash-UD-Q4_K_XL-00006-of-00006.gguf",
+          "size_bytes": 2784498048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 147535922560,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00001-of-00004.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49609243680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49623486144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q3_K_XL/GLM-5.3-Flash-UD-Q3_K_XL-00004-of-00004.gguf",
+          "size_bytes": 48293762624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 97579345056,
+      "files": [
+        {
+          "filename": "UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00001-of-00003.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00002-of-00003.gguf",
+          "size_bytes": 49996246720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00003-of-00003.gguf",
+          "size_bytes": 47573668224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 93087245408,
+      "files": [
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00001-of-00003.gguf",
+          "size_bytes": 9429984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00002-of-00003.gguf",
+          "size_bytes": 49621122656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00003-of-00003.gguf",
+          "size_bytes": 43456692768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 101844952416,
+      "files": [
+        {
+          "filename": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf",
+          "size_bytes": 49896298208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf",
+          "size_bytes": 49248507968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+          "size_bytes": 2690716128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 156822111936,
+      "files": [
+        {
+          "filename": "UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00001-of-00005.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00001-of-00005.gguf",
+          "size_bytes": 9429984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00002-of-00005.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00002-of-00005.gguf",
+          "size_bytes": 49989334368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00003-of-00005.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00003-of-00005.gguf",
+          "size_bytes": 49607025472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00004-of-00005.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00004-of-00005.gguf",
+          "size_bytes": 49486530304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00005-of-00005.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00005-of-00005.gguf",
+          "size_bytes": 7729791808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 108720072064,
+      "files": [
+        {
+          "filename": "UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00001-of-00004.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49294976064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49949266176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00004-of-00004.gguf",
+          "size_bytes": 9466399712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 120367572352,
+      "files": [
+        {
+          "filename": "UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00001-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00001-of-00004.gguf",
+          "size_bytes": 9430112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00002-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00002-of-00004.gguf",
+          "size_bytes": 49261511712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00003-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00003-of-00004.gguf",
+          "size_bytes": 49075832608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00004-of-00004.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF/resolve/main/UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00004-of-00004.gguf",
+          "size_bytes": 22020797920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "mit",
+  "website": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 22,
+  "is_new": true,
+  "downloads": 44012,
+  "likes": 448,
+  "last_modified": "2026-10-09T11:24:45.000Z",
+  "hardware_min_ram_gb": 95,
+  "hardware_rec_vram_gb": 97,
+  "notes": "HF: 44,012 downloads, 448 likes"
+}

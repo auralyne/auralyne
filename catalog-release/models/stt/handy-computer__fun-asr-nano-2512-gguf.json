@@ -1,0 +1,154 @@
+{
+  "id": "handy-computer__fun-asr-nano-2512-gguf",
+  "name": "Fun-ASR-Nano-2512",
+  "publisher": "handy-computer",
+  "description": "Fun-ASR-Nano-2512 — Alibaba ASR nano.",
+  "repo_id": "handy-computer/Fun-ASR-Nano-2512-gguf",
+  "categories": [
+    "coding",
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "fun-asr-nano",
+    "sense-voice-encoder",
+    "qwen3",
+    "audio-llm",
+    "automatic-speech-recognition",
+    "zh",
+    "en",
+    "ja"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Fun-ASR-Nano-2512-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf/resolve/main/Fun-ASR-Nano-2512-BF16.gguf",
+          "size_bytes": 1667504032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1667504032
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Fun-ASR-Nano-2512-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf/resolve/main/Fun-ASR-Nano-2512-F16.gguf",
+          "size_bytes": 1667504032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1667504032
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Fun-ASR-Nano-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf/resolve/main/Fun-ASR-Nano-2512-Q8_0.gguf",
+          "size_bytes": 891271072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 891271072
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Fun-ASR-Nano-2512-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf/resolve/main/Fun-ASR-Nano-2512-Q6_K.gguf",
+          "size_bytes": 690744224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 690744224
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Fun-ASR-Nano-2512-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf/resolve/main/Fun-ASR-Nano-2512-Q5_K_M.gguf",
+          "size_bytes": 631128992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 631128992
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Fun-ASR-Nano-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf/resolve/main/Fun-ASR-Nano-2512-Q4_K_M.gguf",
+          "size_bytes": 556975008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 556975008
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/handy-computer/Fun-ASR-Nano-2512-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 25397,
+  "likes": 0,
+  "last_modified": "2026-10-26T09:20:48.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 25,397 downloads, 0 likes"
+}

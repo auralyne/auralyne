@@ -1,0 +1,169 @@
+{
+  "id": "radixark__daisyrose-27b-gguf",
+  "name": "DaisyRose-27B",
+  "publisher": "RadixArk",
+  "description": "RadixArk DaisyRose-27B — creative writing merge.",
+  "repo_id": "RadixArk/DaisyRose-27B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "ollama",
+    "image-text-to-text",
+    "base_model:RadixArk/DaisyRose-27B",
+    "base_model:quantized:RadixArk/DaisyRose-27B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q8_0.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q8_0.gguf",
+          "size_bytes": 29047084512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047084512
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q6_K.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q6_K.gguf",
+          "size_bytes": 22083659232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22083659232
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q5_K_M.gguf",
+          "size_bytes": 19852199392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19852199392
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q4_K_M.gguf",
+          "size_bytes": 16619308512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16619308512
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q4_K_XL.gguf",
+          "size_bytes": 17685947872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17685947872
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q3_K_XL.gguf",
+          "size_bytes": 13223069152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13223069152
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "DaisyRose-27B-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/resolve/main/DaisyRose-27B-Q2_K_XL.gguf",
+          "size_bytes": 9998554592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9998554592
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 40539,
+  "likes": 23,
+  "last_modified": "2026-11-19T21:09:45.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 40,539 downloads, 23 likes"
+}

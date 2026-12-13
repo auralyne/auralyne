@@ -1,0 +1,68 @@
+{
+  "id": "microsoft__vibevoice-asr-bitnet",
+  "name": "VibeVoice-ASR-BitNet",
+  "publisher": "microsoft",
+  "description": "Microsoft VibeVoice-ASR-BitNet — BitNet speech model, 1-bit weights.",
+  "repo_id": "microsoft/VibeVoice-ASR-BitNet",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "ggml",
+    "safetensors",
+    "gguf",
+    "vibevoice",
+    "ASR",
+    "quantization",
+    "cpu-inference",
+    "bitnet",
+    "multilingual",
+    "automatic-speech-recognition",
+    "en",
+    "zh"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "vibeasr-vae-encoder-i8_s.gguf",
+          "url": "https://huggingface.co/microsoft/VibeVoice-ASR-BitNet/resolve/main/vibeasr-vae-encoder-i8_s.gguf",
+          "size_bytes": 703080064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 703080064
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "mit",
+  "website": "https://huggingface.co/microsoft/VibeVoice-ASR-BitNet",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 107260,
+  "likes": 218,
+  "last_modified": "2026-07-24T06:03:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 107,260 downloads, 218 likes"
+}

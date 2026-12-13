@@ -1,0 +1,412 @@
+{
+  "id": "unsloth__nvidia-nemotron-3-nano-4b-gguf",
+  "name": "NVIDIA-Nemotron-3-Nano-4B",
+  "publisher": "unsloth",
+  "description": "unsloth Nemotron-3-Nano-4B.",
+  "repo_id": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "text-generation",
+    "en",
+    "arxiv:2511.16664",
+    "arxiv:2504.03624",
+    "arxiv:2512.20856",
+    "arxiv:2512.20848",
+    "arxiv:2412.02595",
+    "base_model:nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "base_model:quantized:nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 7957647392,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-BF16.gguf",
+          "size_bytes": 7957647392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 4233679008,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q8_0.gguf",
+          "size_bytes": 4233679008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 4558907296,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-Q6_K_XL.gguf",
+          "size_bytes": 4558907296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 3159586464,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q5_K_M.gguf",
+          "size_bytes": 3159586464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 3110558240,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q5_K_S.gguf",
+          "size_bytes": 3110558240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 3311437856,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-Q5_K_XL.gguf",
+          "size_bytes": 3311437856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 2528598176,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q4_0.gguf",
+          "size_bytes": 2528598176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 2707268640,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q4_1.gguf",
+          "size_bytes": 2707268640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 2900295712,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf",
+          "size_bytes": 2900295712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 2831999904,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+          "size_bytes": 2831999904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 3133118624,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-Q4_K_XL.gguf",
+          "size_bytes": 3133118624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 2464924832,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q3_K_M.gguf",
+          "size_bytes": 2464924832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 2355735584,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q3_K_S.gguf",
+          "size_bytes": 2355735584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 2682625952,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-Q3_K_XL.gguf",
+          "size_bytes": 2682625952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 2567685280,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-IQ4_NL.gguf",
+          "size_bytes": 2567685280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 2544779936,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-IQ4_XS.gguf",
+          "size_bytes": 2544779936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 2182496672,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-IQ2_XXS.gguf",
+          "size_bytes": 2182496672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 2504018208,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-Q2_K_XL.gguf",
+          "size_bytes": 2504018208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 5626063008,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-UD-Q8_K_XL.gguf",
+          "size_bytes": 5626063008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 20851,
+  "likes": 86,
+  "last_modified": "2026-03-17T00:16:31.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 20,851 downloads, 86 likes"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "empero-ai__qwen3.8-4b-distill-gguf",
+  "name": "Qwen3.8-4B-Distill",
+  "publisher": "empero-ai",
+  "description": "Qwen3.8-4B distilled — compact, decent.",
+  "repo_id": "empero-ai/Qwen3.8-4B-Distill-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "empero-ai",
+    "qwen3.5",
+    "qwen3.8",
+    "distillation",
+    "reasoning",
+    "gated-deltanet",
+    "text-generation",
+    "en",
+    "base_model:empero-ai/Qwen3.8-4B-Distill"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3.8-4B-BF16.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/resolve/main/Qwen3.8-4B-BF16.gguf",
+          "size_bytes": 8665619744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8665619744
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-4B-Q8_0.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/resolve/main/Qwen3.8-4B-Q8_0.gguf",
+          "size_bytes": 4610579744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4610579744
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-4B-Q6_K.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/resolve/main/Qwen3.8-4B-Q6_K.gguf",
+          "size_bytes": 3563027744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3563027744
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-4B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/resolve/main/Qwen3.8-4B-Q5_K_M.gguf",
+          "size_bytes": 3161425184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3161425184
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/resolve/main/Qwen3.8-4B-Q4_K_M.gguf",
+          "size_bytes": 2783446304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2783446304
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 564504,
+  "likes": 214,
+  "last_modified": "2026-08-16T01:00:50.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 564,504 downloads, 214 likes"
+}

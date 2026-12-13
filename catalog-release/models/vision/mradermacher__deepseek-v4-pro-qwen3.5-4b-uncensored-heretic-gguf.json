@@ -1,0 +1,258 @@
+{
+  "id": "mradermacher__deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-gguf",
+  "name": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+  "publisher": "mradermacher",
+  "description": "Uncensored-heretic DeepSeek-V4-Pro-Qwen3.5-4B.",
+  "repo_id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "text-generation-inference",
+    "unsloth",
+    "qwen3_5",
+    "reasoning",
+    "distillation",
+    "deepseek",
+    "sft",
+    "mtp",
+    "math",
+    "stem"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.f16.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.f16.gguf",
+          "size_bytes": 8665622592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8665622592
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q8_0.gguf",
+          "size_bytes": 4610582592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4610582592
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q6_K.gguf",
+          "size_bytes": 3563030592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3563030592
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q5_K_M.gguf",
+          "size_bytes": 3161428032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3161428032
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q5_K_S.gguf",
+          "size_bytes": 3072995392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3072995392
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_M.gguf",
+          "size_bytes": 2783449152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2783449152
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_S.gguf",
+          "size_bytes": 2631774272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2631774272
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q3_K_L.gguf",
+          "size_bytes": 2482649152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2482649152
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q3_K_M.gguf",
+          "size_bytes": 2318809152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2318809152
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q3_K_S.gguf",
+          "size_bytes": 2121750592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2121750592
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.IQ4_XS.gguf",
+          "size_bytes": 2593558592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2593558592
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF/resolve/main/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q2_K.gguf",
+          "size_bytes": 1959170112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1959170112
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 157892,
+  "likes": 37,
+  "last_modified": "2026-11-18T19:18:33.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 157,892 downloads, 37 likes"
+}

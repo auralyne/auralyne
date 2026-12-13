@@ -1,0 +1,139 @@
+{
+  "id": "jackrong__qwopus3.6-35b-a3b-coder-mtp-gguf",
+  "name": "Qwopus3.6-35B-A3B-Coder-MTP",
+  "publisher": "Jackrong",
+  "description": "Qwopus3.6-35B-A3B coder MTP — MoE coder.",
+  "repo_id": "Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF",
+  "categories": [
+    "coding",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama.cpp",
+    "image-text-to-text",
+    "vision",
+    "multimodal",
+    "text-generation-inference",
+    "unsloth",
+    "conversational",
+    "qwen3_6",
+    "moe",
+    "coder"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwopus3.6-35B-A3B-Coder-MTP-Q8_0.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF/resolve/main/Qwopus3.6-35B-A3B-Coder-MTP-Q8_0.gguf",
+          "size_bytes": 37802149024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37802149024
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwopus3.6-35B-A3B-Coder-MTP-Q6_K.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF/resolve/main/Qwopus3.6-35B-A3B-Coder-MTP-Q6_K.gguf",
+          "size_bytes": 29208730784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29208730784
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwopus3.6-35B-A3B-Coder-MTP-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF/resolve/main/Qwopus3.6-35B-A3B-Coder-MTP-Q5_K_M.gguf",
+          "size_bytes": 25347531936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25347531936
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF/resolve/main/Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf",
+          "size_bytes": 21713462432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 21713462432
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwopus3.6-35B-A3B-Coder-MTP-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF/resolve/main/Qwopus3.6-35B-A3B-Coder-MTP-Q3_K_M.gguf",
+          "size_bytes": 17166658720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17166658720
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": false,
+  "downloads": 24661,
+  "likes": 259,
+  "last_modified": "2026-07-09T03:36:48.000Z",
+  "hardware_min_ram_gb": 19,
+  "hardware_rec_vram_gb": 21,
+  "notes": "HF: 24,661 downloads, 259 likes"
+}

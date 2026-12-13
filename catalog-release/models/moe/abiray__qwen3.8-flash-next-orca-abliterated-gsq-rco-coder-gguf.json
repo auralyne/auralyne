@@ -1,0 +1,80 @@
+{
+  "id": "abiray__qwen3.8-flash-next-orca-abliterated-gsq-rco-coder-gguf",
+  "name": "Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder",
+  "publisher": "Abiray",
+  "description": "Orca-abliterated GSQ-RCO coder quant of Qwen3.8-Flash-Next. MoE flash variant tuned for code; uncensored.",
+  "repo_id": "Abiray/Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen3.8-flash-next",
+    "abliterated",
+    "uncensored",
+    "coding",
+    "agentic",
+    "moe",
+    "gsq",
+    "rco",
+    "image-text-to-text",
+    "base_model:ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder-GGUF/resolve/main/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "size_bytes": 29854370336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder-GGUF/resolve/main/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf",
+          "size_bytes": 28800138432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 58654508768
+    }
+  ],
+  "recommended_quant": "IQ1_M",
+  "license": null,
+  "website": "https://huggingface.co/Abiray/Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 22497,
+  "likes": 20,
+  "last_modified": "2026-10-23T12:58:48.000Z",
+  "hardware_min_ram_gb": 60,
+  "hardware_rec_vram_gb": 62,
+  "notes": "HF: 22,497 downloads, 20 likes"
+}

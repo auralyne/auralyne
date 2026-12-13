@@ -1,0 +1,67 @@
+{
+  "id": "roadtonowhere__qwen3-32b-abliterated-q4_k_m-gguf",
+  "name": "Qwen3-32B-abliterated-Q4_K_M",
+  "publisher": "RoadToNowhere",
+  "description": "Abliterated Q4_K_M Qwen3-32B.",
+  "repo_id": "RoadToNowhere/Qwen3-32B-abliterated-Q4_K_M-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "chat",
+    "abliterated",
+    "uncensored",
+    "llama-cpp",
+    "gguf-my-repo",
+    "text-generation",
+    "base_model:huihui-ai/Qwen3-32B-abliterated",
+    "base_model:quantized:huihui-ai/Qwen3-32B-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen3-32b-abliterated-q4_k_m.gguf",
+          "url": "https://huggingface.co/RoadToNowhere/Qwen3-32B-abliterated-Q4_K_M-GGUF/resolve/main/qwen3-32b-abliterated-q4_k_m.gguf",
+          "size_bytes": 19762149504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 19762149504
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/RoadToNowhere/Qwen3-32B-abliterated-Q4_K_M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 45943,
+  "likes": 3,
+  "last_modified": "2025-06-07T02:12:18.000Z",
+  "hardware_min_ram_gb": 21,
+  "hardware_rec_vram_gb": 23,
+  "notes": "HF: 45,943 downloads, 3 likes"
+}

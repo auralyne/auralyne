@@ -1,0 +1,80 @@
+{
+  "id": "boldingbuilds__glm-5.3-flash-uncensored-gguf",
+  "name": "GLM-5.3-Flash-Uncensored",
+  "publisher": "BoldingBuilds",
+  "description": "Uncensored GGUF of GLM-5.3-Flash — fast Z.ai GLM, uncensored.",
+  "repo_id": "BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "llama-cpp",
+    "abliteration",
+    "uncensored",
+    "glm",
+    "iq1_s",
+    "moe",
+    "expert-editing",
+    "image-text-to-text",
+    "base_model:zai-org/GLM-5.3-Flash",
+    "base_model:quantized:zai-org/GLM-5.3-Flash"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": 16000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ1_S",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-Uncensored-IQ1S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF/resolve/main/GLM-5.3-Flash-Uncensored-IQ1S-00001-of-00002.gguf",
+          "size_bytes": 44984374336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-Flash-Uncensored-IQ1S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF/resolve/main/GLM-5.3-Flash-Uncensored-IQ1S-00002-of-00002.gguf",
+          "size_bytes": 31810244064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 76794618400
+    }
+  ],
+  "recommended_quant": "IQ1_S",
+  "license": "mit",
+  "website": "https://huggingface.co/BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 194604,
+  "likes": 4,
+  "last_modified": "2026-10-07T22:04:07.000Z",
+  "hardware_min_ram_gb": 78,
+  "hardware_rec_vram_gb": 80,
+  "notes": "HF: 194,604 downloads, 4 likes"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "snowflake__snowflake-arctic-embed-m-v1.5",
+  "name": "snowflake-arctic-embed-m-v1.5",
+  "publisher": "Snowflake",
+  "description": "Snowflake arctic-embed-m-v1.5 — enterprise embeddings.",
+  "repo_id": "Snowflake/snowflake-arctic-embed-m-v1.5",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "sentence-transformers",
+    "onnx",
+    "safetensors",
+    "gguf",
+    "bert",
+    "feature-extraction",
+    "sentence-similarity",
+    "mteb",
+    "arctic",
+    "snowflake-arctic-embed",
+    "transformers.js",
+    "arxiv:2412.04506"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 219454752,
+      "files": [
+        {
+          "filename": "gguf/snowflake-arctic-embed-m-v1.5-bf16.gguf",
+          "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/main/gguf/snowflake-arctic-embed-m-v1.5-bf16.gguf",
+          "size_bytes": 219454752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 219454752,
+      "files": [
+        {
+          "filename": "gguf/snowflake-arctic-embed-m-v1.5-f16.gguf",
+          "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/main/gguf/snowflake-arctic-embed-m-v1.5-f16.gguf",
+          "size_bytes": 219454752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F32",
+      "total_bytes": 436205856,
+      "files": [
+        {
+          "filename": "gguf/snowflake-arctic-embed-m-v1.5-f32.gguf",
+          "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/main/gguf/snowflake-arctic-embed-m-v1.5-f32.gguf",
+          "size_bytes": 436205856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 117852672,
+      "files": [
+        {
+          "filename": "gguf/snowflake-arctic-embed-m-v1.5-q8_0.gguf",
+          "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/main/gguf/snowflake-arctic-embed-m-v1.5-q8_0.gguf",
+          "size_bytes": 117852672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "TQ2_0",
+      "total_bytes": 71482656,
+      "files": [
+        {
+          "filename": "gguf/snowflake-arctic-embed-m-v1.5-tq2_0.gguf",
+          "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/main/gguf/snowflake-arctic-embed-m-v1.5-tq2_0.gguf",
+          "size_bytes": 71482656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 103556,
+  "likes": 72,
+  "last_modified": "2025-04-24T17:36:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 103,556 downloads, 72 likes"
+}

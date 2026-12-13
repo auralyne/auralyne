@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDK Python — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sdk-python.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · SDKs · Python</div>
+    <h1>SDK Python — <code style="font-size:.6em">auralyne</code></h1>
+    <p class="lead">Client Python officiel pour l'API Auralyne. <strong>Stdlib uniquement</strong> (urllib + json) — aucune dépendance à installer. Python ≥ 3.9.</p>
+
+    <h2>Installation</h2>
+<pre><code>pip install auralyne
+<span class="c"># ou depuis les sources : cd sdk-python && pip install -e .</span>
+<span class="c"># le package expose aussi un module CLI : python -m auralyne …</span></code></pre>
+
+    <h2>Initialisation</h2>
+<pre><code><span class="k">from</span> auralyne <span class="k">import</span> AuralyneClient, AuralyneAPIError
+
+client = <span class="f">AuralyneClient</span>(
+    api_key=<span class="s">"aur_xxxxxxxx"</span>,        <span class="c"># ou env AURALYNE_API_KEY</span>
+    base_url=<span class="s">"http://127.0.0.1:8787"</span>, <span class="c"># optionnel — défaut</span>
+)</code></pre>
+
+    <h2>Namespaces</h2>
+    <table>
+      <tr><th>Attribut</th><th>Contenu</th></tr>
+      <tr><td><code>client.openai.*</code></td><td><code>models</code>, <code>chat.completions</code> (create/stream), <code>completions</code></td></tr>
+      <tr><td><code>client.models</code></td><td>list / retrieve / load / unload</td></tr>
+      <tr><td><code>client.runtime</code></td><td>status / hardware</td></tr>
+      <tr><td><code>client.chats</code> <code>.messages</code> <code>.completions</code></td><td>Conversations persistées + génération</td></tr>
+      <tr><td><code>client.tools</code></td><td>list / retrieve / execute / register / permissions</td></tr>
+      <tr><td><code>client.plugins</code></td><td>CRUD plugins unifiés + install(path, overwrite)</td></tr>
+      <tr><td><code>client.skills</code></td><td>list / retrieve</td></tr>
+      <tr><td><code>client.mcp</code></td><td>add / enable / disable / start / stop / status / delete</td></tr>
+      <tr><td><code>client.marketplace</code></td><td>catalog / updates / install</td></tr>
+      <tr><td><code>client.dev</code></td><td>stats / requests / errors</td></tr>
+      <tr><td><code>client.keys</code></td><td>list / create / revoke</td></tr>
+      <tr><td><code>client.storage</code></td><td>get / put / delete / list par plugin</td></tr>
+      <tr><td><code>client.health()</code> <code>client.status()</code></td><td>Health public / statut</td></tr>
+    </table>
+    <p>La surface est <strong>strictement identique</strong> au SDK TypeScript — même noms de méthodes, mêmes payloads, mêmes erreurs. Seule la syntaxe change.</p>
+
+    <h2>Chat OpenAI-compatible</h2>
+<pre><code><span class="c"># Non-stream</span>
+resp = client.openai.chat.completions.<span class="f">create</span>({
+    <span class="s">"model"</span>: <span class="s">"default"</span>,
+    <span class="s">"messages"</span>: [
+        {<span class="s">"role"</span>: <span class="s">"system"</span>, <span class="s">"content"</span>: <span class="s">"Tu es concis."</span>},
+        {<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Dis bonjour."</span>},
+    ],
+    <span class="s">"temperature"</span>: <span class="n">0.7</span>,
+})
+<span class="f">print</span>(resp[<span class="s">"choices"</span>][<span class="n">0</span>][<span class="s">"message"</span>][<span class="s">"content"</span>])
+
+<span class="c"># Streaming — générateur Python</span>
+<span class="k">for</span> chunk <span class="k">in</span> client.openai.chat.completions.<span class="f">stream</span>({
+    <span class="s">"messages"</span>: [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Raconte une histoire."</span>}],
+}):
+    delta = chunk.get(<span class="s">"choices"</span>, [{}])[<span class="n">0</span>].get(<span class="s">"delta"</span>, {}).get(<span class="s">"content"</span>)
+    <span class="k">if</span> delta:
+        <span class="f">print</span>(delta, end=<span class="s">""</span>, flush=<span class="k">True</span>)</code></pre>
+
+    <h2>Chats persistants</h2>
+<pre><code>chat = client.chats.<span class="f">create</span>({<span class="s">"title"</span>: <span class="s">"Mon assistant"</span>})
+chat_id = chat[<span class="s">"id"</span>]
+
+client.chats.messages.<span class="f">add</span>(chat_id, {
+    <span class="s">"role"</span>: <span class="s">"user"</span>,
+    <span class="s">"content"</span>: <span class="s">"Mon nom est Ada."</span>,
+})
+
+<span class="c"># Génération multi-tours : l'historique persisté part au modèle,
+# la réponse assistant est sauvegardée automatiquement.</span>
+reply = client.chats.completions.<span class="f">create</span>(chat_id, {
+    <span class="s">"content"</span>: <span class="s">"Comment je m'appelle ?"</span>,
+})
+<span class="f">print</span>(reply[<span class="s">"choices"</span>][<span class="n">0</span>][<span class="s">"message"</span>][<span class="s">"content"</span>])
+
+<span class="c"># Streaming natif</span>
+<span class="k">for</span> ev <span class="k">in</span> client.chats.completions.<span class="f">stream</span>(chat_id, {
+    <span class="s">"content"</span>: <span class="s">"Résume."</span>,
+}):
+    <span class="k">if</span> ev.get(<span class="s">"type"</span>) == <span class="s">"content"</span>:
+        <span class="f">print</span>(ev.get(<span class="s">"delta"</span>, <span class="s">""</span>), end=<span class="s">""</span>)</code></pre>
+
+    <h2>Tools — exécution directe</h2>
+<pre><code>tools = client.tools.<span class="f">list</span>()[<span class="s">"data"</span>]
+<span class="f">print</span>(<span class="s">f"{len(tools)} tools disponibles"</span>)
+
+<span class="c"># Exécuter un tool plugin (conversation_id requis si workspace)</span>
+out = client.tools.<span class="f">execute</span>(
+    <span class="s">"csv_stats"</span>,
+    {<span class="s">"csv"</span>: <span class="s">"v\n1\n2\n3"</span>, <span class="s">"column"</span>: <span class="s">"v"</span>},
+    conversation_id=<span class="n">123</span>,
+)
+<span class="f">print</span>(out[<span class="s">"result"</span>])</code></pre>
+
+    <h2>Plugins, skills, MCP</h2>
+<pre><code><span class="c"># Plugins unifiés — kind: tool | pack | skill | mcp</span>
+plugins = client.plugins.<span class="f">list</span>()[<span class="s">"data"</span>]
+client.plugins.<span class="f">disable</span>(<span class="s">"pack-security"</span>)
+client.plugins.<span class="f">install</span>(<span class="s">"C:/plugins/mon-pack"</span>, overwrite=<span class="k">True</span>)
+client.plugins.<span class="f">delete</span>(<span class="s">"pack-security"</span>)
+
+<span class="c"># Skills</span>
+skills = client.skills.<span class="f">list</span>()[<span class="s">"data"</span>]
+
+<span class="c"># Connecteurs MCP — cycle de vie complet</span>
+client.mcp.<span class="f">add</span>({
+    <span class="s">"id"</span>: <span class="s">"fs"</span>, <span class="s">"name"</span>: <span class="s">"Filesystem"</span>, <span class="s">"enabled"</span>: <span class="k">True</span>,
+    <span class="s">"config"</span>: {<span class="s">"command"</span>: <span class="s">"npx"</span>, <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"@modelcontextprotocol/server-filesystem"</span>, <span class="s">"."</span>]},
+})
+client.mcp.<span class="f">start</span>(<span class="s">"fs"</span>)
+st = client.mcp.<span class="f">status</span>(<span class="s">"fs"</span>)   <span class="c"># session.state == "running"</span>
+client.mcp.<span class="f">stop</span>(<span class="s">"fs"</span>)</code></pre>
+
+    <h2>Marketplace, dev, clés, storage</h2>
+<pre><code><span class="c"># Marketplace</span>
+catalog = client.marketplace.<span class="f">catalog</span>()[<span class="s">"data"</span>]
+updates = client.marketplace.<span class="f">updates</span>()[<span class="s">"data"</span>]
+client.marketplace.<span class="f">install</span>(<span class="s">"pack-security"</span>)
+
+<span class="c"># Developer platform</span>
+stats = client.dev.<span class="f">stats</span>()
+reqs  = client.dev.<span class="f">requests</span>(<span class="n">50</span>)
+errs  = client.dev.<span class="f">errors</span>(<span class="n">50</span>)
+
+<span class="c"># Clés API (nécessite keys:read / keys:manage)</span>
+keys = client.keys.<span class="f">list</span>()[<span class="s">"data"</span>]
+created = client.keys.<span class="f">create</span>({
+    <span class="s">"name"</span>: <span class="s">"bot"</span>, <span class="s">"scopes"</span>: [<span class="s">"models:read"</span>, <span class="s">"chats:write"</span>],
+})
+client.keys.<span class="f">revoke</span>(created[<span class="s">"id"</span>])
+
+<span class="c"># Storage plugin</span>
+client.storage.<span class="f">put</span>(<span class="s">"code-review"</span>, <span class="s">"last_run"</span>, {<span class="s">"at"</span>: <span class="n">1234</span>})
+val = client.storage.<span class="f">get</span>(<span class="s">"code-review"</span>, <span class="s">"last_run"</span>)</code></pre>
+
+    <h2>Erreurs</h2>
+<pre><code><span class="k">try</span>:
+    client.chats.<span class="f">retrieve</span>(<span class="n">99999</span>)
+<span class="k">except</span> AuralyneAPIError <span class="k">as</span> e:
+    <span class="f">print</span>(e.status)         <span class="c"># 404</span>
+    <span class="f">print</span>(e.error[<span class="s">"type"</span>])   <span class="c"># "not_found"</span>
+    <span class="f">print</span>(e.error[<span class="s">"code"</span>])   <span class="c"># "not_found"</span>
+    <span class="f">print</span>(e.error[<span class="s">"message"</span>])</code></pre>
+
+    <h2>Streaming SSE — détail</h2>
+    <p>Les deux <code>stream()</code> (openai et chats.completions) retournent des générateurs Python qui yield des dicts au fur et à mesure de l'arrivée SSE. Événements natifs : <code>content</code> (delta texte), <code>reasoning</code> (chaîne de pensée), <code>tool_call</code>, <code>done</code> (marqueur terminal <code>auralyne.done</code>).</p>
+
+    <footer class="page-foot">← <a href="sdk-typescript.html">SDK TypeScript</a> · <a href="sdk-examples.html">Exemples complets →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

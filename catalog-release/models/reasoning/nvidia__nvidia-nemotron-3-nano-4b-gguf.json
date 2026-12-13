@@ -1,0 +1,68 @@
+{
+  "id": "nvidia__nvidia-nemotron-3-nano-4b-gguf",
+  "name": "NVIDIA-Nemotron-3-Nano-4B",
+  "publisher": "nvidia",
+  "description": "Nemotron-3-Nano-4B — NVIDIA efficient small.",
+  "repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "text-generation",
+    "en",
+    "dataset:nvidia/Nemotron-CC-v2",
+    "dataset:nvidia/Nemotron-Post-Training-Dataset-v2",
+    "dataset:nvidia/Nemotron-Science-v1",
+    "dataset:nvidia/Nemotron-Instruction-Following-Chat-v1",
+    "dataset:nvidia/Nemotron-Agentic-v1",
+    "dataset:nvidia/Nemotron-Competitive-Programming-v1"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+          "size_bytes": 2837072864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2837072864
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": false,
+  "downloads": 22537,
+  "likes": 227,
+  "last_modified": "2026-03-16T21:10:15.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 22,537 downloads, 227 likes"
+}

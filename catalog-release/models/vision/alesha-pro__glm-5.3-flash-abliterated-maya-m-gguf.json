@@ -1,0 +1,90 @@
+{
+  "id": "alesha-pro__glm-5.3-flash-abliterated-maya-m-gguf",
+  "name": "GLM-5.3-Flash-abliterated-Maya-M",
+  "publisher": "alesha-pro",
+  "description": "Maya-M abliterated quant of GLM-5.3-Flash. Fast GLM variant, uncensored.",
+  "repo_id": "alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "glm",
+    "project-maya",
+    "abliterated",
+    "control-vector",
+    "4x3090",
+    "image-text-to-text",
+    "base_model:peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+    "base_model:quantized:peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "aya",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "Maya-M/GLM-5.3-Flash-Maya-M-IQ2_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF/resolve/main/Maya-M/GLM-5.3-Flash-Maya-M-IQ2_S-00001-of-00003.gguf",
+          "size_bytes": 47678327584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Maya-M/GLM-5.3-Flash-Maya-M-IQ2_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF/resolve/main/Maya-M/GLM-5.3-Flash-Maya-M-IQ2_S-00002-of-00003.gguf",
+          "size_bytes": 47820244896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Maya-M/GLM-5.3-Flash-Maya-M-IQ2_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF/resolve/main/Maya-M/GLM-5.3-Flash-Maya-M-IQ2_S-00003-of-00003.gguf",
+          "size_bytes": 20504990688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 116003563168
+    }
+  ],
+  "recommended_quant": "IQ2_S",
+  "license": "mit",
+  "website": "https://huggingface.co/alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 36341,
+  "likes": 17,
+  "last_modified": "2026-10-10T17:43:00.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 36,341 downloads, 17 likes"
+}

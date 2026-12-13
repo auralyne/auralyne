@@ -1,0 +1,490 @@
+{
+  "id": "mungert__ui-tars-1.5-7b-gguf",
+  "name": "UI-TARS-1.5-7B",
+  "publisher": "Mungert",
+  "description": "UI-TARS-1.5-7B — GUI agent.",
+  "repo_id": "Mungert/UI-TARS-1.5-7B-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "multimodal",
+    "gui",
+    "image-text-to-text",
+    "en",
+    "arxiv:2501.12326",
+    "arxiv:2404.07972",
+    "arxiv:2409.08264",
+    "arxiv:2401.13919",
+    "arxiv:2504.01382",
+    "arxiv:2405.14573"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 15237853248,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-bf16.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-bf16.gguf",
+          "size_bytes": 15237853248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 11287998528,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-f16_q8_0.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-f16_q8_0.gguf",
+          "size_bytes": 11287998528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 6254199168,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q6_k_m.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q6_k_m.gguf",
+          "size_bytes": 6254199168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 5242794368,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q5_0.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q5_0.gguf",
+          "size_bytes": 5242794368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_1",
+      "total_bytes": 5718749568,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q5_1.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q5_1.gguf",
+          "size_bytes": 5718749568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5527449984,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q5_k_m.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q5_k_m.gguf",
+          "size_bytes": 5527449984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5453361536,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q5_k_s.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q5_k_s.gguf",
+          "size_bytes": 5453361536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 4290883968,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q4_0.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q4_0.gguf",
+          "size_bytes": 4290883968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 4766839168,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q4_1.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q4_1.gguf",
+          "size_bytes": 4766839168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4777648512,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q4_k_m.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q4_k_m.gguf",
+          "size_bytes": 4777648512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4634059136,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q4_k_s.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q4_k_s.gguf",
+          "size_bytes": 4634059136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 3996852608,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q3_k_m.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q3_k_m.gguf",
+          "size_bytes": 3996852608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3610812800,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q3_k_s.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q3_k_s.gguf",
+          "size_bytes": 3610812800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 2912964992,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq2_s.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq2_s.gguf",
+          "size_bytes": 2912964992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 2839335296,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq2_xs.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq2_xs.gguf",
+          "size_bytes": 2839335296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 2650902912,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq2_xxs.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq2_xxs.gguf",
+          "size_bytes": 2650902912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 3603386752,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq3_m.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq3_m.gguf",
+          "size_bytes": 3603386752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 3565855104,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq3_s.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq3_s.gguf",
+          "size_bytes": 3565855104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 4437813632,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq4_nl.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq4_nl.gguf",
+          "size_bytes": 4437813632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 4218472832,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq4_xs.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq4_xs.gguf",
+          "size_bytes": 4218472832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3259494784,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q2_k_m.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q2_k_m.gguf",
+          "size_bytes": 3259494784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 2934325632,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-q2_k_s.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-q2_k_s.gguf",
+          "size_bytes": 2934325632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 3412918656,
+      "files": [
+        {
+          "filename": "UI-TARS-1.5-7B-iq3_xs.gguf",
+          "url": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B-iq3_xs.gguf",
+          "size_bytes": 3412918656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Mungert/UI-TARS-1.5-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 101614,
+  "likes": 14,
+  "last_modified": "2025-09-24T15:42:24.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 101,614 downloads, 14 likes"
+}

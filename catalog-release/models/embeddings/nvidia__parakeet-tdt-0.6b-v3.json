@@ -1,0 +1,68 @@
+{
+  "id": "nvidia__parakeet-tdt-0.6b-v3",
+  "name": "parakeet-tdt-0.6b-v3",
+  "publisher": "nvidia",
+  "description": "parakeet-tdt-0.6b-v3 — NVIDIA ASR, excellent.",
+  "repo_id": "nvidia/parakeet-tdt-0.6b-v3",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transformers",
+    "nemo",
+    "safetensors",
+    "gguf",
+    "parakeet_tdt",
+    "feature-extraction",
+    "automatic-speech-recognition",
+    "speech",
+    "audio",
+    "Transducer",
+    "Transformer",
+    "TDT"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3.q8_0.gguf",
+          "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/main/parakeet-tdt-0.6b-v3.q8_0.gguf",
+          "size_bytes": 713975456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 713975456
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "cc-by-4.0",
+  "website": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 64,
+  "is_new": false,
+  "downloads": 565492,
+  "likes": 1299,
+  "last_modified": "2026-08-05T21:46:17.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 565,492 downloads, 1299 likes"
+}

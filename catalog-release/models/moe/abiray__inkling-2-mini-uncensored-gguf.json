@@ -1,0 +1,173 @@
+{
+  "id": "abiray__inkling-2-mini-uncensored-gguf",
+  "name": "Inkling-2-Mini-Uncensored",
+  "publisher": "Abiray",
+  "description": "Uncensored quant of Inkling-2-Mini, a small efficient LLM. Mini = fast/cheap, lower ceiling than large models.",
+  "repo_id": "Abiray/Inkling-2-Mini-Uncensored-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "imatrix",
+    "inkling2",
+    "inkling2_loop",
+    "moe",
+    "multimodal",
+    "vision",
+    "uncensored",
+    "abliterated",
+    "en",
+    "base_model:thinkingmachines/Inkling-2-Mini"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 26.4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-Q8_0.gguf",
+          "size_bytes": 27820099776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27820099776
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-Q6_K.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-Q6_K.gguf",
+          "size_bytes": 23489841792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23489841792
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-Q5_K_M.gguf",
+          "size_bytes": 19906437120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19906437120
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-Q4_K_M.gguf",
+          "size_bytes": 17478094848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 17478094848
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-Q4_K_S.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-Q4_K_S.gguf",
+          "size_bytes": 16070553600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16070553600
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-Q3_K_M.gguf",
+          "size_bytes": 13723199616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13723199616
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Uncensored-IQ4_NL.gguf",
+          "url": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-IQ4_NL.gguf",
+          "size_bytes": 14922756096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14922756096
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Abiray/Inkling-2-Mini-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 132765,
+  "likes": 38,
+  "last_modified": "2026-11-21T10:40:17.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 132,765 downloads, 38 likes"
+}

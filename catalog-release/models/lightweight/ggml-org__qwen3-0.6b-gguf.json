@@ -1,0 +1,114 @@
+{
+  "id": "ggml-org__qwen3-0.6b-gguf",
+  "name": "Qwen3-0.6B",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Qwen3-0.6B — tiny, limited.",
+  "repo_id": "ggml-org/Qwen3-0.6B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "text-generation",
+    "base_model:Qwen/Qwen3-0.6B",
+    "base_model:quantized:Qwen/Qwen3-0.6B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-BF16.gguf",
+          "size_bytes": 1509347552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1509347552
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-f16.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-f16.gguf",
+          "size_bytes": 1509347424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1509347424
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf",
+          "size_bytes": 804753632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 804753632
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Qwen3-0.6B-Q4_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_0.gguf",
+          "size_bytes": 428970080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 428970080
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 77346,
+  "likes": 23,
+  "last_modified": "2026-11-12T11:11:15.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 77,346 downloads, 23 likes · curated"
+}

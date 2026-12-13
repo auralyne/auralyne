@@ -1,0 +1,346 @@
+{
+  "id": "hotocooo__qwen3.8-flash-next-abliterated-uncensored-turbo-brilliance-50x-reasoning-instruct-gsq-rco-dflash",
+  "name": "Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash",
+  "publisher": "hotocooo",
+  "description": "Turbo-Brilliance-50x GSQ-RCO DFlash abliterated/uncensored of Qwen3.8-Flash-Next — DFlash = draft-based fast decoding.",
+  "repo_id": "hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "safetensors",
+    "dflash2",
+    "speculative-decoding",
+    "draft-model",
+    "strata",
+    "metal",
+    "text-generation",
+    "base_model:incoai/Qwen3.8-Flash-Next-DFlash2",
+    "base_model:finetune:incoai/Qwen3.8-Flash-Next-DFlash2",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 1765106912,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-BF16.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-BF16.gguf",
+          "size_bytes": 1765106912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 1765106912,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-F16.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-F16.gguf",
+          "size_bytes": 1765106912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F32",
+      "total_bytes": 3180684512,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-F32.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-F32.gguf",
+          "size_bytes": 3180684512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 2201923456,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q8_0.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q8_0.gguf",
+          "size_bytes": 1101554912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "archive/dflash2-q8-dv.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/archive/dflash2-q8-dv.gguf",
+          "size_bytes": 1100368544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 930137312,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q6_K.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q6_K.gguf",
+          "size_bytes": 930137312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 883811552,
+      "files": [
+        {
+          "filename": "mac/DFlash2-v2-mac-Q5_0.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/mac/DFlash2-v2-mac-Q5_0.gguf",
+          "size_bytes": 883811552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_1",
+      "total_bytes": 887743712,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q5_1.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q5_1.gguf",
+          "size_bytes": 887743712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 855979232,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q5_K_M.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q5_K_M.gguf",
+          "size_bytes": 855979232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 850060512,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q5_K_S.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q5_K_S.gguf",
+          "size_bytes": 850060512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 811230432,
+      "files": [
+        {
+          "filename": "mac/DFlash2-v2-mac-Q4_0.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/mac/DFlash2-v2-mac-Q4_0.gguf",
+          "size_bytes": 811230432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 812377312,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q4_1.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q4_1.gguf",
+          "size_bytes": 812377312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 786183392,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q4_K_M.gguf",
+          "size_bytes": 786183392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 776004832,
+      "files": [
+        {
+          "filename": "gguf/DFlash2-v2-Q4_K_S.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/gguf/DFlash2-v2-Q4_K_S.gguf",
+          "size_bytes": 776004832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 811230432,
+      "files": [
+        {
+          "filename": "mac/DFlash2-v2-mac-IQ4_NL.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/mac/DFlash2-v2-mac-IQ4_NL.gguf",
+          "size_bytes": 811230432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 793085152,
+      "files": [
+        {
+          "filename": "mac/DFlash2-v2-mac-IQ4_XS.gguf",
+          "url": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash/resolve/main/mac/DFlash2-v2-mac-IQ4_XS.gguf",
+          "size_bytes": 793085152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 26571,
+  "likes": 8,
+  "last_modified": "2026-10-22T07:38:04.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 26,571 downloads, 8 likes"
+}

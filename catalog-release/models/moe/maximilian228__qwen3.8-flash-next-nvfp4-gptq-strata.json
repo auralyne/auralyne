@@ -1,0 +1,69 @@
+{
+  "id": "maximilian228__qwen3.8-flash-next-nvfp4-gptq-strata",
+  "name": "Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
+  "publisher": "Maximilian228",
+  "description": "NVFP4 GPTQ Strata of Qwen3.8-Flash-Next — NVIDIA 4-bit + GPTQ.",
+  "repo_id": "Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "strata",
+    "gguf",
+    "nvfp4",
+    "gptq",
+    "moe",
+    "qwen3.8",
+    "flash-next",
+    "mtp",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:Qwen/Qwen3.8-Flash-Next"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 125,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "FP8",
+      "total_bytes": 51200246176,
+      "files": [
+        {
+          "filename": "ple-fp8.gguf",
+          "url": "https://huggingface.co/Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata/resolve/346744eb39b93e3d45b79dfb476a59043504adc6/ple-fp8.gguf",
+          "size_bytes": 51200246176,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "FP8",
+  "license": "other",
+  "website": "https://huggingface.co/Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 841208,
+  "likes": 73,
+  "last_modified": "2026-11-20T17:26:42.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 841,208 downloads, 73 likes"
+}

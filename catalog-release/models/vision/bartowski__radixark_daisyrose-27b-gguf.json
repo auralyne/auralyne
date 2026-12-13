@@ -1,0 +1,460 @@
+{
+  "id": "bartowski__radixark_daisyrose-27b-gguf",
+  "name": "RadixArk_DaisyRose-27B",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of RadixArk DaisyRose-27B.",
+  "repo_id": "bartowski/RadixArk_DaisyRose-27B-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "daisyrose",
+    "qwen3.8",
+    "reinforcement-learning",
+    "image-text-to-text",
+    "base_model:RadixArk/DaisyRose-27B",
+    "base_model:quantized:RadixArk/DaisyRose-27B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 54657729280,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-bf16/RadixArk_DaisyRose-27B-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-bf16/RadixArk_DaisyRose-27B-bf16-00001-of-00002.gguf",
+          "size_bytes": 39855348160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "RadixArk_DaisyRose-27B-bf16/RadixArk_DaisyRose-27B-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-bf16/RadixArk_DaisyRose-27B-bf16-00002-of-00002.gguf",
+          "size_bytes": 14802381120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 29047079744,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q8_0.gguf",
+          "size_bytes": 29047079744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 24876901184,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q6_K_L.gguf",
+          "size_bytes": 24876901184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 20787639104,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q5_K_M.gguf",
+          "size_bytes": 20787639104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 19489739584,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q5_K_S.gguf",
+          "size_bytes": 19489739584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 16267662144,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q4_0.gguf",
+          "size_bytes": 16267662144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 17745826624,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q4_1.gguf",
+          "size_bytes": 17745826624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 18735379264,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q4_K_L.gguf",
+          "size_bytes": 18735379264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17325372224,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q4_K_M.gguf",
+          "size_bytes": 17325372224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16259879744,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q4_K_S.gguf",
+          "size_bytes": 16259879744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 14014677824,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q3_K_L.gguf",
+          "size_bytes": 14014677824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13325853504,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q3_K_M.gguf",
+          "size_bytes": 13325853504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12655215424,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q3_K_S.gguf",
+          "size_bytes": 12655215424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9559356224,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ2_S.gguf",
+          "size_bytes": 9559356224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 9000871744,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ2_XS.gguf",
+          "size_bytes": 9000871744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 8763733824,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ2_XXS.gguf",
+          "size_bytes": 8763733824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 14780588864,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ3_M.gguf",
+          "size_bytes": 14780588864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 17325372224,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ4_NL.gguf",
+          "size_bytes": 17325372224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15373792064,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ4_XS.gguf",
+          "size_bytes": 15373792064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10820596544,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-Q2_K.gguf",
+          "size_bytes": 10820596544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 12715508544,
+      "files": [
+        {
+          "filename": "RadixArk_DaisyRose-27B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF/resolve/main/RadixArk_DaisyRose-27B-IQ3_XS.gguf",
+          "size_bytes": 12715508544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 27507,
+  "likes": 32,
+  "last_modified": "2026-11-18T22:44:40.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 27,507 downloads, 32 likes"
+}

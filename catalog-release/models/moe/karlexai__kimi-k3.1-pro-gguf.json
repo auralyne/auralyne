@@ -1,0 +1,534 @@
+{
+  "id": "karlexai__kimi-k3.1-pro-gguf",
+  "name": "Kimi-K3.1-Pro",
+  "publisher": "KarLexAI",
+  "description": "KarLexAI Kimi-K3.1-Pro — Moonshot Kimi variant.",
+  "repo_id": "KarLexAI/Kimi-K3.1-Pro-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "1-bit",
+    "2-bit",
+    "kimi",
+    "moe",
+    "reasoning",
+    "text-generation",
+    "base_model:moonshotai/Kimi-K3.1-Pro",
+    "base_model:quantized:moonshotai/Kimi-K3.1-Pro",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00001-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00001-of-00015.gguf",
+          "size_bytes": 44322368928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00002-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00002-of-00015.gguf",
+          "size_bytes": 43621811936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00003-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00003-of-00015.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00004-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00004-of-00015.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00005-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00005-of-00015.gguf",
+          "size_bytes": 44932007712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00006-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00006-of-00015.gguf",
+          "size_bytes": 43853022560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00007-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00007-of-00015.gguf",
+          "size_bytes": 43005248960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00008-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00008-of-00015.gguf",
+          "size_bytes": 43159389472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00009-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00009-of-00015.gguf",
+          "size_bytes": 43159389472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00010-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00010-of-00015.gguf",
+          "size_bytes": 43082319072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00011-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00011-of-00015.gguf",
+          "size_bytes": 44469585248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00012-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00012-of-00015.gguf",
+          "size_bytes": 44932007712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00013-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00013-of-00015.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00014-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00014-of-00015.gguf",
+          "size_bytes": 44958435296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00015-of-00015.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00015-of-00015.gguf",
+          "size_bytes": 31427911520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 647869832960
+    },
+    {
+      "name": "IQ1_S",
+      "files": [
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00001-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00001-of-00014.gguf",
+          "size_bytes": 44784790784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00002-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00002-of-00014.gguf",
+          "size_bytes": 44777866880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00003-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00003-of-00014.gguf",
+          "size_bytes": 43544741536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00004-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00004-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00005-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00005-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00006-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00006-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00007-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00007-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00008-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00008-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00009-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00009-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00010-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00010-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00011-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00011-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00012-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00012-of-00014.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00013-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00013-of-00014.gguf",
+          "size_bytes": 44970175904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00014-of-00014.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ1_S/Kimi-K3.1-Pro-KLX-IQ1_S-00014-of-00014.gguf",
+          "size_bytes": 15760763008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 592677343328
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00001-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00001-of-00017.gguf",
+          "size_bytes": 43012173120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00002-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00002-of-00017.gguf",
+          "size_bytes": 44315444640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00003-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00003-of-00017.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00004-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00004-of-00017.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00005-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00005-of-00017.gguf",
+          "size_bytes": 42542827072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00006-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00006-of-00017.gguf",
+          "size_bytes": 43775952160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00007-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00007-of-00017.gguf",
+          "size_bytes": 43005248640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00008-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00008-of-00017.gguf",
+          "size_bytes": 44238374016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00009-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00009-of-00017.gguf",
+          "size_bytes": 42696967296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00010-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00010-of-00017.gguf",
+          "size_bytes": 44623725792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00011-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00011-of-00017.gguf",
+          "size_bytes": 43930092672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00012-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00012-of-00017.gguf",
+          "size_bytes": 42080404608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00013-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00013-of-00017.gguf",
+          "size_bytes": 43313530304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00014-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00014-of-00017.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00015-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00015-of-00017.gguf",
+          "size_bytes": 44315445024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00016-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00016-of-00017.gguf",
+          "size_bytes": 44975831104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00017-of-00017.gguf",
+          "url": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF/resolve/main/KLX-IQ2_XXS/Kimi-K3.1-Pro-KLX-IQ2_XXS-00017-of-00017.gguf",
+          "size_bytes": 10104475520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 709876827040
+    }
+  ],
+  "recommended_quant": "IQ1_M",
+  "license": "other",
+  "website": "https://huggingface.co/KarLexAI/Kimi-K3.1-Pro-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 24419,
+  "likes": 19,
+  "last_modified": "2026-11-10T14:47:16.000Z",
+  "hardware_min_ram_gb": 594,
+  "hardware_rec_vram_gb": 596,
+  "notes": "HF: 24,419 downloads, 19 likes"
+}

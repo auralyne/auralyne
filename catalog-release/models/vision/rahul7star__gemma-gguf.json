@@ -1,0 +1,83 @@
+{
+  "id": "rahul7star__gemma-gguf",
+  "name": "gemma",
+  "publisher": "rahul7star",
+  "description": "Gemma GGUF collection by rahul7star.",
+  "repo_id": "rahul7star/gemma-gguf",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "dataset:rahul7star/gemma4-opus-reasoning-12k",
+    "base_model:google/gemma-4-12B-it",
+    "base_model:quantized:google/gemma-4-12B-it",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "model-gemma-4-12B-it-qat-q4_0-unquantized-heretic-i-quality.gguf",
+          "url": "https://huggingface.co/rahul7star/gemma-gguf/resolve/main/model-gemma-4-12B-it-qat-q4_0-unquantized-heretic-i-quality.gguf",
+          "size_bytes": 9786020832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9786020832
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "model-i-Qwopus3.6-27B-Fusion-i-mini.gguf",
+          "url": "https://huggingface.co/rahul7star/gemma-gguf/resolve/main/model-i-Qwopus3.6-27B-Fusion-i-mini.gguf",
+          "size_bytes": 20754805600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20754805600
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": null,
+  "website": "https://huggingface.co/rahul7star/gemma-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 35137,
+  "likes": 2,
+  "last_modified": "2026-11-09T04:02:03.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 35,137 downloads, 2 likes"
+}

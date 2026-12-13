@@ -1,0 +1,120 @@
+{
+  "id": "scantist__glm-5.3-slim-gguf",
+  "name": "GLM-5.3-SLIM",
+  "publisher": "Scantist",
+  "description": "GLM-5.3-SLIM — pruned GLM-5.3.",
+  "repo_id": "Scantist/GLM-5.3-SLIM-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "glm_moe_dsa",
+    "moe",
+    "neural-architecture-search",
+    "nas",
+    "imatrix",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:zai-org/GLM-5.3",
+    "base_model:quantized:zai-org/GLM-5.3"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 753,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_M",
+      "total_bytes": 179861261600,
+      "files": [
+        {
+          "filename": "GLM-5.3-UD-IQ2_M-E192-00001-of-00006.gguf",
+          "url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF/resolve/main/GLM-5.3-UD-IQ2_M-E192-00001-of-00006.gguf",
+          "size_bytes": 9428704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-UD-IQ2_M-E192-00002-of-00006.gguf",
+          "url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF/resolve/main/GLM-5.3-UD-IQ2_M-E192-00002-of-00006.gguf",
+          "size_bytes": 38127417216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-UD-IQ2_M-E192-00003-of-00006.gguf",
+          "url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF/resolve/main/GLM-5.3-UD-IQ2_M-E192-00003-of-00006.gguf",
+          "size_bytes": 37541727712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-UD-IQ2_M-E192-00004-of-00006.gguf",
+          "url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF/resolve/main/GLM-5.3-UD-IQ2_M-E192-00004-of-00006.gguf",
+          "size_bytes": 37541727712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-UD-IQ2_M-E192-00005-of-00006.gguf",
+          "url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF/resolve/main/GLM-5.3-UD-IQ2_M-E192-00005-of-00006.gguf",
+          "size_bytes": 37541727712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-UD-IQ2_M-E192-00006-of-00006.gguf",
+          "url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF/resolve/main/GLM-5.3-UD-IQ2_M-E192-00006-of-00006.gguf",
+          "size_bytes": 29099232544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ2_M",
+  "license": "other",
+  "website": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 39,
+  "is_new": true,
+  "downloads": 27248,
+  "likes": 794,
+  "last_modified": "2026-11-03T01:48:48.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 27,248 downloads, 794 likes"
+}

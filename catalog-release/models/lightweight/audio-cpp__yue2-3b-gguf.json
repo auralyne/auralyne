@@ -1,0 +1,97 @@
+{
+  "id": "audio-cpp__yue2-3b-gguf",
+  "name": "Yue2-3B",
+  "publisher": "audio-cpp",
+  "description": "GGUF of YuE2-3B — music generation model. Generates songs, not chat.",
+  "repo_id": "audio-cpp/Yue2-3B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "audio.cpp",
+    "gguf",
+    "music-generation",
+    "yue2",
+    "text-to-audio",
+    "base_model:m-a-p/YuE2-3B",
+    "base_model:quantized:m-a-p/YuE2-3B"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "yue2-3b-bf16.gguf",
+          "url": "https://huggingface.co/audio-cpp/Yue2-3B-GGUF/resolve/main/yue2-3b-bf16.gguf",
+          "size_bytes": 7261484576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7261484576
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "yue2-3b-q8_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/Yue2-3B-GGUF/resolve/main/yue2-3b-q8_0.gguf",
+          "size_bytes": 4264195616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4264195616
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "yue2-3b-q4_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/Yue2-3B-GGUF/resolve/main/yue2-3b-q4_0.gguf",
+          "size_bytes": 2665641504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2665641504
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/audio-cpp/Yue2-3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": true,
+  "downloads": 260165,
+  "likes": 106,
+  "last_modified": "2026-10-06T03:22:56.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 260,165 downloads, 106 likes"
+}

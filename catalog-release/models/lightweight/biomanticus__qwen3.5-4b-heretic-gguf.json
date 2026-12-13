@@ -1,0 +1,100 @@
+{
+  "id": "biomanticus__qwen3.5-4b-heretic-gguf",
+  "name": "Qwen3.5-4B-heretic",
+  "publisher": "Biomanticus",
+  "description": "Heretic (uncensored) GGUF of Qwen3.5-4B — compact model, refusal direction removed.",
+  "repo_id": "Biomanticus/Qwen3.5-4B-heretic-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "reproducible",
+    "base_model:p-e-w/Qwen3.5-4B-heretic",
+    "base_model:quantized:p-e-w/Qwen3.5-4B-heretic",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-heretic-f16.gguf",
+          "url": "https://huggingface.co/Biomanticus/Qwen3.5-4B-heretic-gguf/resolve/main/Qwen3.5-4B-heretic-f16.gguf",
+          "size_bytes": 8424393600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8424393600
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-heretic-q8_0.gguf",
+          "url": "https://huggingface.co/Biomanticus/Qwen3.5-4B-heretic-gguf/resolve/main/Qwen3.5-4B-heretic-q8_0.gguf",
+          "size_bytes": 4482403200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4482403200
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-heretic-f16_Q4_K_M.gguf",
+          "url": "https://huggingface.co/Biomanticus/Qwen3.5-4B-heretic-gguf/resolve/main/Qwen3.5-4B-heretic-f16_Q4_K_M.gguf",
+          "size_bytes": 2708804480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2708804480
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Biomanticus/Qwen3.5-4B-heretic-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 21390,
+  "likes": 1,
+  "last_modified": "2026-05-27T11:58:24.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 21,390 downloads, 1 likes"
+}

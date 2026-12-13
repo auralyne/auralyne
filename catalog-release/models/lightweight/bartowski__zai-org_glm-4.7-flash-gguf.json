@@ -1,0 +1,495 @@
+{
+  "id": "bartowski__zai-org_glm-4.7-flash-gguf",
+  "name": "zai-org_GLM-4.7-Flash",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Z.ai GLM-4.7-Flash — fast GLM variant.",
+  "repo_id": "bartowski/zai-org_GLM-4.7-Flash-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "en",
+    "zh",
+    "base_model:zai-org/GLM-4.7-Flash",
+    "base_model:quantized:zai-org/GLM-4.7-Flash",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 59908837184,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-bf16/zai-org_GLM-4.7-Flash-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-bf16/zai-org_GLM-4.7-Flash-bf16-00001-of-00002.gguf",
+          "size_bytes": 39745402368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "zai-org_GLM-4.7-Flash-bf16/zai-org_GLM-4.7-Flash-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-bf16/zai-org_GLM-4.7-Flash-bf16-00002-of-00002.gguf",
+          "size_bytes": 20163434816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 31842799488,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q8_0.gguf",
+          "size_bytes": 31842799488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 24979492736,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q6_K_L.gguf",
+          "size_bytes": 24979492736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 21762021248,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q5_K_L.gguf",
+          "size_bytes": 21762021248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 21566252928,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q5_K_M.gguf",
+          "size_bytes": 21566252928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 20848074624,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q5_K_S.gguf",
+          "size_bytes": 20848074624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 17393999744,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q4_0.gguf",
+          "size_bytes": 17393999744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 18950668160,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q4_1.gguf",
+          "size_bytes": 18950668160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 18710400896,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q4_K_L.gguf",
+          "size_bytes": 18710400896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 18474983296,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q4_K_M.gguf",
+          "size_bytes": 18474983296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 17775705984,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q4_K_S.gguf",
+          "size_bytes": 17775705984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 14499262336,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q3_K_L.gguf",
+          "size_bytes": 14499262336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 14072672128,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q3_K_M.gguf",
+          "size_bytes": 14072672128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 13479014272,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q3_K_S.gguf",
+          "size_bytes": 13479014272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 14776807296,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q3_K_XL.gguf",
+          "size_bytes": 14776807296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 8784471936,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ2_S.gguf",
+          "size_bytes": 8784471936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8671883136,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ2_XS.gguf",
+          "size_bytes": 8671883136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 7622864768,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ2_XXS.gguf",
+          "size_bytes": 7622864768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 13980757888,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ3_M.gguf",
+          "size_bytes": 13980757888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 17149157248,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ4_NL.gguf",
+          "size_bytes": 17149157248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 16250044288,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ4_XS.gguf",
+          "size_bytes": 16250044288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 11352108928,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-Q2_K_L.gguf",
+          "size_bytes": 11352108928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 12710244224,
+      "files": [
+        {
+          "filename": "zai-org_GLM-4.7-Flash-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF/resolve/main/zai-org_GLM-4.7-Flash-IQ3_XS.gguf",
+          "size_bytes": 12710244224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 24021,
+  "likes": 58,
+  "last_modified": "2026-01-21T04:56:34.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 24,021 downloads, 58 likes"
+}

@@ -1,0 +1,215 @@
+{
+  "id": "bullerwins__wan2.2-i2v-a14b-gguf",
+  "name": "Wan2.2-I2V-A14B",
+  "publisher": "bullerwins",
+  "description": "GGUF of Wan2.2-I2V-A14B — image-to-video diffusion, 14B needs strong GPU.",
+  "repo_id": "bullerwins/Wan2.2-I2V-A14B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "image-to-video",
+    "en",
+    "zh",
+    "arxiv:2503.20314",
+    "base_model:Wan-AI/Wan2.2-I2V-A14B",
+    "base_model:quantized:Wan-AI/Wan2.2-I2V-A14B"
+  ],
+  "architecture": "into",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q8_0.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q8_0.gguf",
+          "size_bytes": 15406608896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15406608896
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q6_K.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q6_K.gguf",
+          "size_bytes": 12003652096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12003652096
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q5_K_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q5_K_M.gguf",
+          "size_bytes": 10792055296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10792055296
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q5_K_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q5_K_S.gguf",
+          "size_bytes": 10137514496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10137514496
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q4_K_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q4_K_M.gguf",
+          "size_bytes": 9651728896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9651728896
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q4_K_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q4_K_S.gguf",
+          "size_bytes": 8748151296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8748151296
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q3_K_L.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q3_K_L.gguf",
+          "size_bytes": 7785591296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7785591296
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q3_K_M.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q3_K_M.gguf",
+          "size_bytes": 7176106496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7176106496
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q3_K_S.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q3_K_S.gguf",
+          "size_bytes": 6515012096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6515012096
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "wan2.2_i2v_high_noise_14B_Q2_K.gguf",
+          "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q2_K.gguf",
+          "size_bytes": 5300957696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5300957696
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 15,
+  "is_new": false,
+  "downloads": 113798,
+  "likes": 319,
+  "last_modified": "2025-07-28T18:02:35.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 113,798 downloads, 319 likes"
+}

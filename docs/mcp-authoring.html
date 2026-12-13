@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écrire un serveur MCP — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="mcp-authoring.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · MCP · Authoring</div>
+    <h1>Écrire un serveur MCP</h1>
+    <p class="lead">Un serveur MCP est un programme qui parle <strong>JSON-RPC 2.0</strong> — en <strong>stdio</strong> (messages délimités par newline) ou en <strong>HTTP</strong> (Streamable HTTP / SSE). Voici comment en écrire un minimal, sans SDK, puis avec.</p>
+
+    <h2>Le protocole en bref</h2>
+    <p>MCP = JSON-RPC 2.0 sur un transport. Le client (Auralyne) envoie des requêtes, le serveur répond. Les méthodes clés :</p>
+    <table>
+      <tr><th>Méthode</th><th>Direction</th><th>Rôle</th></tr>
+      <tr><td><code>initialize</code></td><td>client→serveur</td><td>Handshake — échange versions + capacités</td></tr>
+      <tr><td><code>notifications/initialized</code></td><td>client→serveur</td><td>Confirme que le client est prêt</td></tr>
+      <tr><td><code>tools/list</code></td><td>client→serveur</td><td>Découverte des outils exposés</td></tr>
+      <tr><td><code>tools/call</code></td><td>client→serveur</td><td>Exécute un outil avec <code>{name, arguments}</code></td></tr>
+      <tr><td><code>ping</code></td><td>les deux</td><td>Keep-alive</td></tr>
+    </table>
+    <p>Version de protocole utilisée par Auralyne : <code>2024-11-05</code>.</p>
+
+    <h2>Serveur stdio minimal — Node.js pur</h2>
+    <p>Pas de dépendance : on lit stdin ligne par ligne, on répond sur stdout. C'est tout le protocole.</p>
+<pre><code><span class="c">// serveur_mcp.js — Node ≥18, zéro dépendance</span>
+<span class="k">const</span> readline = <span class="f">require</span>(<span class="s">"readline"</span>);
+
+<span class="k">const</span> TOOLS = [
+  { name: <span class="s">"echo"</span>, description: <span class="s">"Echo back the input"</span>,
+    inputSchema: { type: <span class="s">"object"</span>, properties: { text: { type: <span class="s">"string"</span> } } } },
+  { name: <span class="s">"add"</span>, description: <span class="s">"Add two numbers"</span>,
+    inputSchema: { type: <span class="s">"object"</span>,
+      properties: { a: { type: <span class="s">"number"</span> }, b: { type: <span class="s">"number"</span> } },
+      required: [<span class="s">"a"</span>,<span class="s">"b"</span>] } }
+];
+
+<span class="k">function</span> <span class="f">reply</span>(id, result) {
+  process.stdout.<span class="f">write</span>(JSON.<span class="f">stringify</span>({ jsonrpc: <span class="s">"2.0"</span>, id, result }) + <span class="s">"\n"</span>);
+}
+
+<span class="k">const</span> rl = readline.<span class="f">createInterface</span>({ input: process.stdin });
+rl.<span class="f">on</span>(<span class="s">"line"</span>, (line) => {
+  <span class="k">let</span> msg; <span class="k">try</span> { msg = JSON.<span class="f">parse</span>(line); } <span class="k">catch</span> { <span class="k">return</span>; }
+  <span class="k">const</span> { id, method, params } = msg;
+  <span class="k">switch</span> (method) {
+    <span class="k">case</span> <span class="s">"initialize"</span>:
+      <span class="f">reply</span>(id, { protocolVersion: <span class="s">"2024-11-05"</span>,
+        capabilities: { tools: {} },
+        serverInfo: { name: <span class="s">"mon-serveur"</span>, version: <span class="s">"1.0.0"</span> } });
+      <span class="k">break</span>;
+    <span class="k">case</span> <span class="s">"notifications/initialized"</span>:
+      <span class="k">break</span>;  <span class="c">// notification — pas de réponse</span>
+    <span class="k">case</span> <span class="s">"tools/list"</span>:
+      <span class="f">reply</span>(id, { tools: TOOLS }); <span class="k">break</span>;
+    <span class="k">case</span> <span class="s">"tools/call"</span>: {
+      <span class="k">const</span> { name, arguments: args } = params;
+      <span class="k">let</span> out;
+      <span class="k">if</span> (name === <span class="s">"echo"</span>) out = String(args.text ?? <span class="s">""</span>);
+      <span class="k">else if</span> (name === <span class="s">"add"</span>) out = String(Number(args.a) + Number(args.b));
+      <span class="k">else</span> out = <span class="s">"unknown tool"</span>;
+      <span class="f">reply</span>(id, { content: [{ type: <span class="s">"text"</span>, text: out }] });
+      <span class="k">break</span>;
+    }
+    <span class="k">case</span> <span class="s">"ping"</span>:
+      <span class="f">reply</span>(id, {}); <span class="k">break</span>;
+    <span class="k">default</span>:
+      <span class="k">if</span> (id !== <span class="k">undefined</span>)
+        process.stdout.<span class="f">write</span>(JSON.<span class="f">stringify</span>(
+          { jsonrpc:<span class="s">"2.0"</span>, id, error:{code:-<span class="n">32601</span>,message:<span class="s">"method not found"</span>} }) + <span class="s">"\n"</span>);
+  }
+});</code></pre>
+
+    <h2>Points critiques du protocole</h2>
+    <ul>
+      <li><strong>Newline-delimited</strong> : un message JSON = une ligne. Pas de Content-Length (contrairement à LSP).</li>
+      <li><strong>Notifications</strong> (comme <code>notifications/initialized</code>) n'ont <strong>pas d'id</strong> → jamais de réponse.</li>
+      <li><strong>tools/call</strong> retourne <code>{content:[{type:"text",text:"…"}]}</code> — Auralyne concatène les blocs texte pour le modèle.</li>
+      <li><strong>Stderr pour les logs</strong> : stdout est réservé au protocole — loggez sur stderr ou dans un fichier.</li>
+      <li>Répondez <strong>toujours</strong> aux requêtes avec id, même en erreur (<code>error:{code,message}</code>).</li>
+    </ul>
+
+    <h2>Brancher sur Auralyne</h2>
+<pre><code><span class="c"># 1. Enregistrer le connecteur</span>
+POST /api/v1/mcp
+{"id":"mon-utils","name":"Mes utils","enabled":true,
+ "config":{"transport":"stdio","command":"node",
+   "args":["C:/serveurs/serveur_mcp.js"]}}
+
+<span class="c"># 2. Vérifier</span>
+GET /api/v1/mcp/mon-utils/status
+→ {"state":"running","serverInfo":{"name":"mon-serveur"},
+   "tools":[{"name":"echo"},{"name":"add"}]}
+
+<span class="c"># 3. Le modèle peut maintenant appeler mcp__mon-utils__echo et mcp__mon-utils__add</span>
+POST /api/v1/tools/mcp__mon-utils__add/execute
+{"args":{"a":19,"b":23},"conversation_id":585}
+→ {"result":"42"}</code></pre>
+
+    <h2>Serveur HTTP (Streamable)</h2>
+    <p>Pour un serveur HTTP, Auralyne envoie des POST <code>application/json</code> et accepte les réponses <code>application/json</code> <em>ou</em> <code>text/event-stream</code> (SSE — il parse les events <code>data:</code>). Le header de réponse <code>mcp-session-id</code> est capturé et renvoyé aux appels suivants.</p>
+
+    <h2>Avec le SDK officiel</h2>
+<pre><code><span class="c">// TypeScript — @modelcontextprotocol/sdk</span>
+<span class="k">import</span> { McpServer } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/mcp.js"</span>;
+<span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
+<span class="k">import</span> { z } <span class="k">from</span> <span class="s">"zod"</span>;
+
+<span class="k">const</span> server = <span class="k">new</span> <span class="f">McpServer</span>({ name: <span class="s">"mon-serveur"</span>, version: <span class="s">"1.0.0"</span> });
+server.<span class="f">tool</span>(<span class="s">"add"</span>, <span class="s">"Add two numbers"</span>,
+  { a: z.number(), b: z.number() },
+  <span class="k">async</span> ({a,b}) => ({ content: [{ type: <span class="s">"text"</span>, text: String(a+b) }] }));
+
+<span class="k">await</span> server.<span class="f">connect</span>(<span class="k">new</span> <span class="f">StdioServerTransport</span>());</code></pre>
+
+    <h2>Bonnes pratiques</h2>
+    <div class="cards">
+      <div class="card"><h3>Validez les arguments</h3><p>Le <code>inputSchema</code> est une promesse — le modèle peut halluciner. Vérifiez côté serveur.</p></div>
+      <div class="card"><h3>Timeouts</h3><p>Auralyne tue la session si le handshake dépasse son timeout — répondez vite à <code>initialize</code>.</p></div>
+      <div class="card"><h3>Une chose = un serveur</h3><p>Plus simple à déboguer qu'un serveur fourre-tout.</p></div>
+      <div class="card"><h3>Testez standalone</h3><p>Écrivez un client JSON-RPC minimal pour tester sans Auralyne.</p></div>
+    </div>
+
+    <footer class="page-foot">← <a href="mcp-connectors.html">Connecteurs</a> · <a href="mcp-examples.html">Exemples →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

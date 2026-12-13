@@ -1,0 +1,137 @@
+{
+  "id": "jetbrains__mellum2.1-12b-a2.5b-thinking-gguf",
+  "name": "Mellum2.1-12B-A2.5B-Thinking",
+  "publisher": "JetBrains",
+  "description": "JetBrains Mellum2.1-12B-A2.5B thinking — code-specialized MoE, strong on programming.",
+  "repo_id": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "mellum",
+    "llama.cpp",
+    "quantized",
+    "moe",
+    "thinking",
+    "mtp",
+    "speculative-decoding",
+    "text-generation",
+    "en",
+    "base_model:JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+    "base_model:quantized:JetBrains/Mellum2.1-12B-A2.5B-Thinking"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 12,
+  "active_params_b": 2.5,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-BF16.gguf",
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/resolve/main/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-BF16.gguf",
+          "size_bytes": 25169032160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25169032160
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q8_0.gguf",
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/resolve/main/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q8_0.gguf",
+          "size_bytes": 13381030880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13381030880
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q6_K.gguf",
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/resolve/main/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q6_K.gguf",
+          "size_bytes": 11263737824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11263737824
+    },
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/resolve/main/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-MXFP4_MOE.gguf",
+          "size_bytes": 7274583008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7274583008
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q4_K_M.gguf",
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/resolve/main/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q4_K_M.gguf",
+          "size_bytes": 8329317344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8329317344
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 9,
+  "is_new": true,
+  "downloads": 228074,
+  "likes": 193,
+  "last_modified": "2026-10-22T02:35:26.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 228,074 downloads, 193 likes"
+}

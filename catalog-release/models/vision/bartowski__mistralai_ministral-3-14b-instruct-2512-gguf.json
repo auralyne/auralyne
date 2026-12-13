@@ -1,0 +1,452 @@
+{
+  "id": "bartowski__mistralai_ministral-3-14b-instruct-2512-gguf",
+  "name": "mistralai_Ministral-3-14B-Instruct-2512",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Ministral-3-14B-Instruct — efficient Mistral small.",
+  "repo_id": "bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "mistral-common",
+    "image-text-to-text",
+    "en",
+    "fr",
+    "es",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "zh",
+    "ja"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 27020866656,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-bf16.gguf",
+          "size_bytes": 27020866656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 14359311776,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q8_0.gguf",
+          "size_bytes": 14359311776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 11413468576,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q6_K_L.gguf",
+          "size_bytes": 11413468576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 10034754976,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q5_K_L.gguf",
+          "size_bytes": 10034754976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 9620567456,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q5_K_M.gguf",
+          "size_bytes": 9620567456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 9383818656,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q5_K_S.gguf",
+          "size_bytes": 9383818656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 7805711776,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q4_0.gguf",
+          "size_bytes": 7805711776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 8581658016,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q4_1.gguf",
+          "size_bytes": 8581658016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 8737142176,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q4_K_L.gguf",
+          "size_bytes": 8737142176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 8239068576,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+          "size_bytes": 8239068576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 7834547616,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q4_K_S.gguf",
+          "size_bytes": 7834547616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 7210317216,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q3_K_L.gguf",
+          "size_bytes": 7210317216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 6682097056,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q3_K_M.gguf",
+          "size_bytes": 6682097056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 6074906016,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q3_K_S.gguf",
+          "size_bytes": 6074906016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 7797519776,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q3_K_XL.gguf",
+          "size_bytes": 7797519776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 4509578656,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-IQ2_S.gguf",
+          "size_bytes": 4509578656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 6269875616,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-IQ3_M.gguf",
+          "size_bytes": 6269875616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 7805711776,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-IQ4_NL.gguf",
+          "size_bytes": 7805711776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 7411185056,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-IQ4_XS.gguf",
+          "size_bytes": 7411185056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 5901890976,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-Q2_K_L.gguf",
+          "size_bytes": 5901890976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 5817677216,
+      "files": [
+        {
+          "filename": "mistralai_Ministral-3-14B-Instruct-2512-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF/resolve/main/mistralai_Ministral-3-14B-Instruct-2512-IQ3_XS.gguf",
+          "size_bytes": 5817677216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/mistralai_Ministral-3-14B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 8111,
+  "likes": 4,
+  "last_modified": "2025-12-19T19:44:24.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 8,111 downloads, 4 likes · curated"
+}

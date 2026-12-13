@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__parakeet-unified-en-0.6b-gguf",
+  "name": "parakeet-unified-en-0.6b",
+  "publisher": "handy-computer",
+  "description": "parakeet-unified-en-0.6b — NVIDIA English ASR.",
+  "repo_id": "handy-computer/parakeet-unified-en-0.6b-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "parakeet",
+    "conformer",
+    "rnnt",
+    "automatic-speech-recognition",
+    "en",
+    "arxiv:2604.19079",
+    "arxiv:2305.05084",
+    "arxiv:2304.09325"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "parakeet-unified-en-0.6b-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/resolve/main/parakeet-unified-en-0.6b-F16.gguf",
+          "size_bytes": 1239114240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1239114240
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "parakeet-unified-en-0.6b-F32.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/resolve/main/parakeet-unified-en-0.6b-F32.gguf",
+          "size_bytes": 2473323520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2473323520
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "parakeet-unified-en-0.6b-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/resolve/main/parakeet-unified-en-0.6b-Q8_0.gguf",
+          "size_bytes": 731357568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 731357568
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "parakeet-unified-en-0.6b-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/resolve/main/parakeet-unified-en-0.6b-Q6_K.gguf",
+          "size_bytes": 602191232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 602191232
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "parakeet-unified-en-0.6b-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/resolve/main/parakeet-unified-en-0.6b-Q5_K_M.gguf",
+          "size_bytes": 540795264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 540795264
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "parakeet-unified-en-0.6b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/resolve/main/parakeet-unified-en-0.6b-Q4_K_M.gguf",
+          "size_bytes": 477274496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 477274496
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 51,
+  "is_new": true,
+  "downloads": 2353553,
+  "likes": 23,
+  "last_modified": "2026-10-16T08:26:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 2,353,553 downloads, 23 likes"
+}

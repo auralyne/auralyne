@@ -1,0 +1,68 @@
+{
+  "id": "nvidia__nemotron-3.5-asr-streaming-0.6b",
+  "name": "nemotron-3.5-asr-streaming-0.6b",
+  "publisher": "nvidia",
+  "description": "Nemotron-3.5-ASR-streaming-0.6b — NVIDIA streaming ASR.",
+  "repo_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "nemo",
+    "safetensors",
+    "gguf",
+    "nemotron3_5_asr",
+    "feature-extraction",
+    "transformers",
+    "speech-recognition",
+    "cache-aware ASR",
+    "automatic-speech-recognition",
+    "streaming-asr",
+    "multilingual",
+    "speech"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "nemotron-3.5-asr-streaming-0.6b.q8_0.gguf",
+          "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf",
+          "size_bytes": 742090464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 742090464
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 64,
+  "is_new": true,
+  "downloads": 406934,
+  "likes": 1290,
+  "last_modified": "2026-09-10T16:49:07.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 406,934 downloads, 1290 likes"
+}

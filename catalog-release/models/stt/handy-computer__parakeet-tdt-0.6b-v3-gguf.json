@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__parakeet-tdt-0.6b-v3-gguf",
+  "name": "parakeet-tdt-0.6b-v3",
+  "publisher": "handy-computer",
+  "description": "parakeet-tdt-0.6b-v3 — NVIDIA speech recognition, very good.",
+  "repo_id": "handy-computer/parakeet-tdt-0.6b-v3-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "parakeet",
+    "conformer",
+    "rnnt",
+    "tdt",
+    "multilingual",
+    "automatic-speech-recognition",
+    "bg",
+    "hr"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/main/parakeet-tdt-0.6b-v3-F16.gguf",
+          "size_bytes": 1255869856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1255869856
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3-F32.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/main/parakeet-tdt-0.6b-v3-F32.gguf",
+          "size_bytes": 2508435616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2508435616
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/main/parakeet-tdt-0.6b-v3-Q8_0.gguf",
+          "size_bytes": 739508576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 739508576
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/main/parakeet-tdt-0.6b-v3-Q6_K.gguf",
+          "size_bytes": 610342240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 610342240
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/main/parakeet-tdt-0.6b-v3-Q5_K_M.gguf",
+          "size_bytes": 548946272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 548946272
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/main/parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+          "size_bytes": 485425504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 485425504
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-4.0",
+  "website": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": true,
+  "downloads": 1206050,
+  "likes": 12,
+  "last_modified": "2026-10-16T08:29:26.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,206,050 downloads, 12 likes"
+}

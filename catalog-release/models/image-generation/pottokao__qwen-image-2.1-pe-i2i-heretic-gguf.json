@@ -1,0 +1,104 @@
+{
+  "id": "pottokao__qwen-image-2.1-pe-i2i-heretic-gguf",
+  "name": "Qwen-Image-2.1-PE-I2I-Heretic",
+  "publisher": "pottokao",
+  "description": "Heretic Qwen-Image-2.1 PE-I2I — image editing.",
+  "repo_id": "pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF",
+  "categories": [
+    "image-generation",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "heretic",
+    "abliterated",
+    "prompt-rewriting",
+    "image-editing",
+    "qwen-image",
+    "llama-cpp",
+    "multimodal",
+    "base_model:Qwen/Qwen-Image-2.1-PE-I2I",
+    "base_model:quantized:Qwen/Qwen-Image-2.1-PE-I2I",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "pe_i2i_heretic-Q8_0.gguf",
+          "url": "https://huggingface.co/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF/resolve/main/pe_i2i_heretic-Q8_0.gguf",
+          "size_bytes": 9527501376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9527501376
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "pe_i2i_heretic-Q6_K.gguf",
+          "url": "https://huggingface.co/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF/resolve/main/pe_i2i_heretic-Q6_K.gguf",
+          "size_bytes": 7605592640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7605592640
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "pe_i2i_heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF/resolve/main/pe_i2i_heretic-Q4_K_M.gguf",
+          "size_bytes": 5891334720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5891334720
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 43036,
+  "likes": 51,
+  "last_modified": "2026-09-24T05:16:18.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 43,036 downloads, 51 likes"
+}

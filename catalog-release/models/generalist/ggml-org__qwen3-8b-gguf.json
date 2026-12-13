@@ -1,0 +1,79 @@
+{
+  "id": "ggml-org__qwen3-8b-gguf",
+  "name": "Qwen3-8B",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Qwen3-8B — solid mid-size hybrid reasoning.",
+  "repo_id": "ggml-org/Qwen3-8B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "text-generation",
+    "base_model:Qwen/Qwen3-8B",
+    "base_model:quantized:Qwen/Qwen3-8B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3-8B-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-BF16.gguf",
+          "size_bytes": 16388044096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16388044096
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-8B-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q8_0.gguf",
+          "size_bytes": 8709518656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 8709518656
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/Qwen3-8B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 4954,
+  "likes": 11,
+  "last_modified": "2026-10-19T15:35:31.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 4,954 downloads, 11 likes · curated"
+}

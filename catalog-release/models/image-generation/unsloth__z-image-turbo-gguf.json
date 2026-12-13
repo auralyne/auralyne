@@ -1,0 +1,305 @@
+{
+  "id": "unsloth__z-image-turbo-gguf",
+  "name": "Z-Image-Turbo",
+  "publisher": "unsloth",
+  "description": "unsloth Z-Image-Turbo — image generation.",
+  "repo_id": "unsloth/Z-Image-Turbo-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight"
+  ],
+  "tags": [
+    "ggml",
+    "gguf",
+    "quantized",
+    "unsloth",
+    "text-to-image",
+    "en",
+    "arxiv:2511.22699",
+    "arxiv:2511.22677",
+    "arxiv:2511.13649",
+    "base_model:Tongyi-MAI/Z-Image-Turbo",
+    "base_model:quantized:Tongyi-MAI/Z-Image-Turbo"
+  ],
+  "architecture": "yi",
+  "is_moe": false,
+  "total_params_b": 6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "z-image-turbo-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-BF16.gguf",
+          "size_bytes": 12311939136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12311939136
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "z-image-turbo-F16.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-F16.gguf",
+          "size_bytes": 12311939136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12311939136
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q8_0.gguf",
+          "size_bytes": 7224707136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7224707136
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q6_K.gguf",
+          "size_bytes": 5387973696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5387973696
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q5_0.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q5_0.gguf",
+          "size_bytes": 5263542336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5263542336
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q5_1.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q5_1.gguf",
+          "size_bytes": 5528963136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5528963136
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q5_K_M.gguf",
+          "size_bytes": 4619474496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4619474496
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q5_K_S.gguf",
+          "size_bytes": 5239311936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5239311936
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_0.gguf",
+          "size_bytes": 4585244736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4585244736
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_1.gguf",
+          "size_bytes": 4850665536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4850665536
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_K_M.gguf",
+          "size_bytes": 3850130496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3850130496
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_K_S.gguf",
+          "size_bytes": 4712702016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4712702016
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q3_K_M.gguf",
+          "size_bytes": 2696294976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2696294976
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q3_K_S.gguf",
+          "size_bytes": 3953380416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3953380416
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "z-image-turbo-Q2_K.gguf",
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q2_K.gguf",
+          "size_bytes": 2311895616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2311895616
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 65,
+  "is_new": true,
+  "downloads": 1120467,
+  "likes": 305,
+  "last_modified": "2026-10-29T08:24:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 1,120,467 downloads, 305 likes"
+}

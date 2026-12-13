@@ -1,0 +1,170 @@
+{
+  "id": "liquidai__lfm2.5-1.2b-instruct-gguf",
+  "name": "LFM2.5-1.2B-Instruct",
+  "publisher": "LiquidAI",
+  "description": "LiquidAI LFM2.5-1.2B-Instruct — tiny edge model, very fast, limited.",
+  "repo_id": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "liquid",
+    "lfm2.5",
+    "edge",
+    "llama.cpp",
+    "text-generation",
+    "en",
+    "ar",
+    "zh",
+    "fr",
+    "de"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1.2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-BF16.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-BF16.gguf",
+          "size_bytes": 2343326528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2343326528
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-F16.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-F16.gguf",
+          "size_bytes": 2343326528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2343326528
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q8_0.gguf",
+          "size_bytes": 1246253888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1246253888
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-Q6_K.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q6_K.gguf",
+          "size_bytes": 962843456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 962843456
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-Q5_K_M.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q5_K_M.gguf",
+          "size_bytes": 843354944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 843354944
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+          "size_bytes": 695755488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 695755488
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "size_bytes": 730895168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 730895168
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": true,
+  "downloads": 212954,
+  "likes": 244,
+  "last_modified": "2026-09-22T20:41:54.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 212,954 downloads, 244 likes"
+}

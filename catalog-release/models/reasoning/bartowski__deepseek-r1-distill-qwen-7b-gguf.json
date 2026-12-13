@@ -1,0 +1,445 @@
+{
+  "id": "bartowski__deepseek-r1-distill-qwen-7b-gguf",
+  "name": "DeepSeek-R1-Distill-Qwen-7B",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of DeepSeek-R1-Distill-Qwen-7B — entry-level reasoning distill.",
+  "repo_id": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "base_model:deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "base_model:quantized:deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 15237853152,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-f16.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-f16.gguf",
+          "size_bytes": 15237853152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F32",
+      "total_bytes": 30468419264,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-f32.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-f32.gguf",
+          "size_bytes": 30468419264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 8098525152,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf",
+          "size_bytes": 8098525152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 6518181856,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q6_K_L.gguf",
+          "size_bytes": 6518181856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 5781196768,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q5_K_L.gguf",
+          "size_bytes": 5781196768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5444831200,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q5_K_M.gguf",
+          "size_bytes": 5444831200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5315176416,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q5_K_S.gguf",
+          "size_bytes": 5315176416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 4444121056,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q4_0.gguf",
+          "size_bytes": 4444121056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 4873283552,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q4_1.gguf",
+          "size_bytes": 4873283552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 5087563744,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q4_K_L.gguf",
+          "size_bytes": 5087563744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4683073504,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+          "size_bytes": 4683073504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4457768928,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q4_K_S.gguf",
+          "size_bytes": 4457768928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4088459232,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q3_K_L.gguf",
+          "size_bytes": 4088459232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 3808391136,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q3_K_M.gguf",
+          "size_bytes": 3808391136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3492368352,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q3_K_S.gguf",
+          "size_bytes": 3492368352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 4565331936,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q3_K_XL.gguf",
+          "size_bytes": 4565331936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 3574011872,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-IQ3_M.gguf",
+          "size_bytes": 3574011872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 4437813216,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-IQ4_NL.gguf",
+          "size_bytes": 4437813216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 4218472416,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-IQ4_XS.gguf",
+          "size_bytes": 4218472416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3548164064,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-Q2_K_L.gguf",
+          "size_bytes": 3548164064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 3346255840,
+      "files": [
+        {
+          "filename": "DeepSeek-R1-Distill-Qwen-7B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-7B-IQ3_XS.gguf",
+          "size_bytes": 3346255840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": false,
+  "downloads": 105627,
+  "likes": 150,
+  "last_modified": "2025-03-07T19:13:17.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 105,627 downloads, 150 likes"
+}

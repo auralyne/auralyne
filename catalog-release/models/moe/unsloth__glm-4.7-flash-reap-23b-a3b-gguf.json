@@ -1,0 +1,449 @@
+{
+  "id": "unsloth__glm-4.7-flash-reap-23b-a3b-gguf",
+  "name": "GLM-4.7-Flash-REAP-23B-A3B",
+  "publisher": "unsloth",
+  "description": "unsloth REAP-pruned GLM-4.7-Flash-23B-A3B — fewer experts.",
+  "repo_id": "unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "glm",
+    "unsloth",
+    "MOE",
+    "pruning",
+    "compression",
+    "text-generation",
+    "en",
+    "arxiv:2510.13999",
+    "base_model:cerebras/GLM-4.7-Flash-REAP-23B-A3B",
+    "base_model:quantized:cerebras/GLM-4.7-Flash-REAP-23B-A3B"
+  ],
+  "architecture": "glm",
+  "is_moe": true,
+  "total_params_b": 23,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 46011270624,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-BF16.gguf",
+          "size_bytes": 46011270624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 24456890080,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q8_0.gguf",
+          "size_bytes": 24456890080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 20227712736,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-Q6_K_XL.gguf",
+          "size_bytes": 20227712736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 16480540384,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q5_K_M.gguf",
+          "size_bytes": 16480540384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 16036566752,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q5_K_S.gguf",
+          "size_bytes": 16036566752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 16736278240,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-Q5_K_XL.gguf",
+          "size_bytes": 16736278240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 13288609504,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q4_0.gguf",
+          "size_bytes": 13288609504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 14625068768,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q4_1.gguf",
+          "size_bytes": 14625068768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 14113838816,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q4_K_M.gguf",
+          "size_bytes": 14113838816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 13328455392,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q4_K_S.gguf",
+          "size_bytes": 13328455392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 14244202208,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-Q4_K_XL.gguf",
+          "size_bytes": 14244202208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 11273383648,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q3_K_M.gguf",
+          "size_bytes": 11273383648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 10298076896,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-Q3_K_S.gguf",
+          "size_bytes": 10298076896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 11459708640,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-Q3_K_XL.gguf",
+          "size_bytes": 11459708640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 13252007712,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-IQ4_NL.gguf",
+          "size_bytes": 13252007712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 12575389408,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-IQ4_XS.gguf",
+          "size_bytes": 12575389408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 7589308128,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-IQ1_M.gguf",
+          "size_bytes": 7589308128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 7205191392,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-IQ1_S.gguf",
+          "size_bytes": 7205191392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 8238016224,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-IQ2_XXS.gguf",
+          "size_bytes": 8238016224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 9012889312,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-Q2_K_XL.gguf",
+          "size_bytes": 9012889312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 27531224800,
+      "files": [
+        {
+          "filename": "GLM-4.7-Flash-REAP-23B-A3B-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF/resolve/main/GLM-4.7-Flash-REAP-23B-A3B-UD-Q8_K_XL.gguf",
+          "size_bytes": 27531224800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 14,
+  "is_new": false,
+  "downloads": 24523,
+  "likes": 287,
+  "last_modified": "2026-01-28T12:11:14.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 24,523 downloads, 287 likes"
+}

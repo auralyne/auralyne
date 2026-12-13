@@ -1,0 +1,73 @@
+{
+  "id": "agentionai__qwen3.8-flash-next-gyro-abliterated-huihui-gguf",
+  "name": "Qwen3.8-Flash-Next-Gyro-abliterated-Huihui",
+  "publisher": "agentionai",
+  "description": "Abliterated GGUF of Huihui-Qwen3.8-Flash-Next. Fast MoE variant, uncensored.",
+  "repo_id": "agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3.8-flash-next",
+    "qwen4exp",
+    "abliterated",
+    "uncensored",
+    "experimental",
+    "agentionai",
+    "image-text-to-text",
+    "base_model:huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated",
+    "base_model:quantized:huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 125,
+  "active_params_b": null,
+  "context_length": 64000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "TQ3_0",
+      "total_bytes": 108323559904,
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Gyro-L-abliterated-TQ3_0.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF/resolve/main/Qwen3.8-Flash-Next-Gyro-L-abliterated-TQ3_0.gguf",
+          "size_bytes": 108323559904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "TQ3_0",
+  "license": "other",
+  "website": "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 54,
+  "is_new": true,
+  "downloads": 1731386,
+  "likes": 84,
+  "last_modified": "2026-11-21T23:46:38.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 1,731,386 downloads, 84 likes"
+}

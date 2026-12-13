@@ -1,0 +1,64 @@
+{
+  "id": "ente-ai__embeddinggemma-300m-gguf",
+  "name": "embeddinggemma-300m",
+  "publisher": "ente-ai",
+  "description": "embeddinggemma-300M GGUF — tiny Google embeddings model.",
+  "repo_id": "ente-ai/embeddinggemma-300m-gguf",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "embeddings",
+    "on-device",
+    "embeddinggemma",
+    "feature-extraction",
+    "base_model:google/embeddinggemma-300m",
+    "base_model:quantized:google/embeddinggemma-300m",
+    "endpoints_compatible"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 0.3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "embeddinggemma-300M-Q8_0.gguf",
+          "url": "https://huggingface.co/ente-ai/embeddinggemma-300m-gguf/resolve/main/embeddinggemma-300M-Q8_0.gguf",
+          "size_bytes": 333590944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 333590944
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "gemma",
+  "website": "https://huggingface.co/ente-ai/embeddinggemma-300m-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 41301,
+  "likes": 0,
+  "last_modified": "2026-07-15T09:24:04.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 41,301 downloads, 0 likes"
+}

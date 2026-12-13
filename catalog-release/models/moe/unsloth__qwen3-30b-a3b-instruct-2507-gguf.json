@@ -1,0 +1,458 @@
+{
+  "id": "unsloth__qwen3-30b-a3b-instruct-2507-gguf",
+  "name": "Qwen3-30B-A3B-Instruct-2507",
+  "publisher": "unsloth",
+  "description": "unsloth Qwen3-30B-A3B-Instruct-2507 — MoE.",
+  "repo_id": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen",
+    "qwen3",
+    "unsloth",
+    "arxiv:2505.09388",
+    "base_model:Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "base_model:quantized:Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 61095803232,
+      "files": [
+        {
+          "filename": "BF16/Qwen3-30B-A3B-Instruct-2507-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/BF16/Qwen3-30B-A3B-Instruct-2507-BF16-00001-of-00002.gguf",
+          "size_bytes": 49655151200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Qwen3-30B-A3B-Instruct-2507-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/BF16/Qwen3-30B-A3B-Instruct-2507-BF16-00002-of-00002.gguf",
+          "size_bytes": 11440652032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 32483932576,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q8_0.gguf",
+          "size_bytes": 32483932576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 26340325792,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-Q6_K_XL.gguf",
+          "size_bytes": 26340325792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 21725581728,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q5_K_M.gguf",
+          "size_bytes": 21725581728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 21080510880,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q5_K_S.gguf",
+          "size_bytes": 21080510880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 21740302752,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-Q5_K_XL.gguf",
+          "size_bytes": 21740302752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 17379987872,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q4_0.gguf",
+          "size_bytes": 17379987872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 19192500640,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q4_1.gguf",
+          "size_bytes": 19192500640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 18556686752,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+          "size_bytes": 18556686752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 17456009632,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q4_K_S.gguf",
+          "size_bytes": 17456009632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 17690497440,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf",
+          "size_bytes": 17690497440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 14711847328,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q3_K_M.gguf",
+          "size_bytes": 14711847328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 13292468640,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-Q3_K_S.gguf",
+          "size_bytes": 13292468640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 13833048480,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-Q3_K_XL.gguf",
+          "size_bytes": 13833048480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 17310781856,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-IQ4_NL.gguf",
+          "size_bytes": 17310781856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 16378073504,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-IQ4_XS.gguf",
+          "size_bytes": 16378073504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 9685733792,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-IQ1_M.gguf",
+          "size_bytes": 9685733792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 9045725600,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-IQ1_S.gguf",
+          "size_bytes": 9045725600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10341814688,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-IQ2_XXS.gguf",
+          "size_bytes": 10341814688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 11787538848,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-Q2_K_XL.gguf",
+          "size_bytes": 11787538848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 35989944736,
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B-Instruct-2507-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/main/Qwen3-30B-A3B-Instruct-2507-UD-Q8_K_XL.gguf",
+          "size_bytes": 35989944736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 16,
+  "is_new": false,
+  "downloads": 396933,
+  "likes": 327,
+  "last_modified": "2025-07-31T15:52:41.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 396,933 downloads, 327 likes"
+}

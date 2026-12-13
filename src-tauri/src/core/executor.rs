@@ -1,0 +1,725 @@
+use super::*;
+
+mod actions;
+
+pub struct ToolExecutor {
+    pub db: Arc<Database>,
+    pub session: Arc<TokioMutex<SessionContext>>,
+}
+
+impl ToolExecutor {
+    pub fn new(db: Arc<Database>, session: Arc<TokioMutex<SessionContext>>) -> Self {
+        Self { db, session }
+    }
+
+
+    pub(crate) async fn execute_write_file(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+
+        let content = args
+            .get("content")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid content"))?;
+
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        let preview = approval_preview(
+            &project.root_path, relative_path, Some(content),
+        );
+        crate::permissions::authorize_file_tool(
+            self.db.as_ref(), conv_id, "write_file",
+            &format!("write_file {}", relative_path),
+            Some(preview),
+        ).await.map_err(|e| anyhow::anyhow!(e))?;
+
+        // All writes go through the file-safety layer: workspace containment,
+        // mandatory backup, atomic rename, persistent history.
+        let meta = crate::file_safety::FileOpMeta {
+            project_id: project.id,
+            project_root: project.root_path.clone(),
+            conversation_id: Some(conv_id),
+            tool_name: "write_file".to_string(),
+            author: "ai".to_string(),
+            reason: last_user_request(self.db.as_ref(), conv_id),
+        };
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let op_id = safety
+            .write_file(&project.root_path, relative_path, content, &meta, None)
+            .map_err(|e| anyhow::anyhow!("Safe write failed: {}", e))?;
+        let notice = safety.backup_notice(&op_id, relative_path);
+
+        Ok(format!(
+            "File written successfully: {}{}",
+            relative_path, notice
+        ))
+    }
+
+    pub(crate) async fn execute_edit_file(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+        let edits_json = serde_json::to_string_pretty(args)
+            .unwrap_or_else(|_| args.to_string());
+        let preview = approval_preview(&project.root_path, relative_path, Some(&edits_json));
+        crate::permissions::authorize_file_tool(
+            self.db.as_ref(), conv_id, "edit_file",
+            &format!("edit_file {}", relative_path),
+            Some(preview),
+        ).await.map_err(|e| anyhow::anyhow!(e))?;
+
+        crate::edit_engine::apply_edit_for_conversation(
+            self.db.as_ref(),
+            conv_id,
+            relative_path,
+            args,
+        )
+        .await
+        .map_err(|e| anyhow::anyhow!(e))
+    }
+
+    pub(crate) async fn execute_create_directory(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        let preview = approval_preview(&project.root_path, relative_path, None);
+        crate::permissions::authorize_file_tool(
+            self.db.as_ref(), conv_id, "create_directory",
+            &format!("create_directory {}", relative_path),
+            Some(preview),
+        ).await.map_err(|e| anyhow::anyhow!(e))?;
+
+        // Directory creation goes through the safety layer (history + containment).
+        let meta = crate::file_safety::FileOpMeta {
+            project_id: project.id,
+            project_root: project.root_path.clone(),
+            conversation_id: Some(conv_id),
+            tool_name: "create_directory".to_string(),
+            author: "ai".to_string(),
+            reason: last_user_request(self.db.as_ref(), conv_id),
+        };
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        safety
+            .create_dir(&project.root_path, relative_path, &meta)
+            .map_err(|e| anyhow::anyhow!("Safe mkdir failed: {}", e))?;
+
+        Ok(format!("Directory created successfully: {}", relative_path))
+    }
+
+    pub(crate) async fn execute_delete_path(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        let mut preview = approval_preview(&project.root_path, relative_path, None);
+        preview.push_str("
+
+The file or folder will be moved to the internal trash (recoverable).");
+        crate::permissions::authorize_file_tool(
+            self.db.as_ref(), conv_id, "delete_path",
+            &format!("delete_path {}", relative_path),
+            Some(preview),
+        ).await.map_err(|e| anyhow::anyhow!(e))?;
+
+        // Deletion ALWAYS goes to the internal trash — recoverable by the user.
+        let meta = crate::file_safety::FileOpMeta {
+            project_id: project.id,
+            project_root: project.root_path.clone(),
+            conversation_id: Some(conv_id),
+            tool_name: "delete_path".to_string(),
+            author: "ai".to_string(),
+            reason: last_user_request(self.db.as_ref(), conv_id),
+        };
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        safety
+            .delete_path(&project.root_path, relative_path, &meta)
+            .map_err(|e| anyhow::anyhow!("Safe delete failed: {}", e))?;
+
+        Ok(format!(
+            "Moved to Auralyne trash (recoverable): {}",
+            relative_path
+        ))
+    }
+
+    /// List files/folders currently in Auralyne's internal trash (deleted
+    /// via delete_path or the UI). Optional `query` filters on the original
+    /// path; results are newest-first and capped at `limit` (default 30).
+    pub(crate) async fn execute_list_deleted_files(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let query = args
+            .get("query")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_lowercase());
+        let limit = args
+            .get("limit")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(30) as usize;
+
+        // Scope to the conversation's project when one is attached; trash
+        // items carry project_id, everything else is global.
+        let project_id = args
+            .get("project")
+            .and_then(|v| v.as_str())
+            .and_then(|name| {
+                crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, Some(name)).ok()
+            })
+            .map(|p| p.id)
+            .or_else(|| {
+                crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, None)
+                    .ok()
+                    .map(|p| p.id)
+            });
+
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let items = safety
+            .list_trash()
+            .map_err(|e| anyhow::anyhow!("Failed to list trash: {}", e))?;
+
+        let filtered: Vec<_> = items
+            .into_iter()
+            .filter(|t| {
+                project_id.map_or(true, |pid| t.project_id == pid)
+                    && query.as_ref().map_or(true, |q| {
+                        t.rel_path.to_lowercase().contains(q.as_str())
+                            || t.original_abs.to_lowercase().contains(q.as_str())
+                    })
+            })
+            .take(limit)
+            .collect();
+
+        if filtered.is_empty() {
+            return Ok("Trash is empty (no recoverable deleted files).".to_string());
+        }
+        let mut out = format!("Deleted files in trash ({} shown):\n", filtered.len());
+        for t in &filtered {
+            let kind = if t.is_dir { "dir " } else { "file" };
+            let size = if t.is_dir {
+                String::new()
+            } else {
+                format!(" | {} bytes", t.size_bytes)
+            };
+            out.push_str(&format!(
+                "- op_id={} | {} | {} | deleted {}{}\n",
+                t.op_id, t.rel_path, kind, t.deleted_at, size
+            ));
+        }
+        out.push_str("Use restore_deleted_file with op_id (or path) to bring one back.");
+        Ok(out)
+    }
+
+    /// Restore a file/folder from Auralyne's internal trash. Accepts either
+    /// the op_id returned by list_deleted_files or a path fragment matched
+    /// against the most recently deleted item.
+    pub(crate) async fn execute_restore_deleted_file(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let op_id_arg = args
+            .get("op_id")
+            .or_else(|| args.get("version_id"))
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string());
+        let path_arg = args
+            .get("path")
+            .or_else(|| args.get("relative_path"))
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_lowercase());
+
+        if op_id_arg.is_none() && path_arg.is_none() {
+            return Err(anyhow::anyhow!(
+                "Missing op_id or path: call list_deleted_files first"
+            ));
+        }
+
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+
+        // Resolve op_id: explicit, or latest trash item matching the path.
+        let op_id = match op_id_arg {
+            Some(id) => id,
+            None => {
+                let q = path_arg.unwrap();
+                let items = safety
+                    .list_trash()
+                    .map_err(|e| anyhow::anyhow!("Failed to list trash: {}", e))?;
+                items
+                    .iter()
+                    .find(|t| {
+                        t.rel_path.to_lowercase().contains(q.as_str())
+                            || t.original_abs.to_lowercase().contains(q.as_str())
+                    })
+                    .map(|t| t.op_id.clone())
+                    .ok_or_else(|| {
+                        anyhow::anyhow!("No deleted file matching '{}' in trash", q)
+                    })?
+            }
+        };
+
+        // Verify scope when a project is attached: refuse to restore items
+        // belonging to a different project.
+        if let Ok(project) =
+            crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, None)
+        {
+            if let Ok(op) = safety.get_operation(&op_id) {
+                if op.project_id != project.id {
+                    return Err(anyhow::anyhow!(
+                        "That deleted file belongs to a different project"
+                    ));
+                }
+            }
+        }
+
+        safety
+            .restore_trash(&op_id)
+            .map_err(|e| anyhow::anyhow!("Restore failed: {}", e))?;
+
+        Ok(format!(
+            "Restored deleted item {}. The file is back at its original location.",
+            op_id
+        ))
+    }
+
+    /// List restorable versions of a file (backups taken before each
+    /// write/edit), newest first, scoped to this conversation.
+    pub(crate) async fn execute_list_file_versions(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let versions = safety
+            .versions_for_path(&project.root_path, relative_path, Some(conv_id))
+            .map_err(|e| anyhow::anyhow!("Failed to list versions: {}", e))?;
+
+        if versions.is_empty() {
+            return Ok(format!(
+                "No previous versions of {} in this conversation.",
+                relative_path
+            ));
+        }
+        let mut out = format!(
+            "Restorable versions of {} ({} total, newest first):\n",
+            relative_path,
+            versions.len()
+        );
+        for v in versions.iter().take(20) {
+            let reason = v
+                .reason
+                .as_deref()
+                .map(|r| format!(" | request: \"{}\"", r))
+                .unwrap_or_default();
+            out.push_str(&format!(
+                "- version_id={} | {} | via {} | {}{}\n",
+                v.op_id, v.created_at, v.tool_name, v.operation, reason
+            ));
+        }
+        if versions.len() > 20 {
+            out.push_str(&format!("... and {} more.\n", versions.len() - 20));
+        }
+        out.push_str("Use restore_file_version with relative_path and version_id to restore one.");
+        Ok(out)
+    }
+
+    /// Restore a file to a previous backed-up version. Without version_id,
+    /// restores the newest version in this conversation.
+    pub(crate) async fn execute_restore_file_version(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+        let op_id = args
+            .get("version_id")
+            .or_else(|| args.get("op_id"))
+            .and_then(|v| v.as_str());
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        let meta = crate::file_safety::FileOpMeta {
+            project_id: project.id,
+            project_root: project.root_path.clone(),
+            conversation_id: Some(conv_id),
+            tool_name: "restore_file_version".to_string(),
+            author: "ai".to_string(),
+            reason: last_user_request(self.db.as_ref(), conv_id),
+        };
+        let safety = crate::file_safety::FileSafety::global()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let result = safety
+            .restore_version(&project.root_path, relative_path, op_id, &meta)
+            .map_err(|e| anyhow::anyhow!("Restore failed: {}", e))?;
+
+        Ok(format!(
+            "{}\nThe file was restored from a backed-up version; the content it had just before the restore was itself saved as a new version.",
+            result
+        ))
+    }
+
+    pub(crate) async fn execute_run_command(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let command = args
+            .get("command")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid command"))?;
+
+        let working_directory = args.get("working_directory").and_then(|v| v.as_str());
+        let timeout = args.get("timeout").and_then(|v| v.as_u64()).unwrap_or(60);
+
+        // Central permission gate: denylist + Ask/Standard/Bypass modes +
+        // persistent category grants + user approval flow.
+        crate::permissions::authorize_command(self.db.as_ref(), conv_id, command, "")
+            .await
+            .map_err(|e| anyhow::anyhow!(e))?;
+        if let Some(d) = working_directory {
+            crate::edit_engine::validate_relative_path(d).map_err(|e| anyhow::anyhow!(e))?;
+        }
+
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        // Resolve project and working directory — through the safety layer so
+        // symlinks/junctions cannot escape the workspace.
+        let work_dir = {
+            let project =
+                crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+                    .map_err(|e| anyhow::anyhow!(e))?;
+
+            let resolve_dir = |d: &str| -> Result<std::path::PathBuf> {
+                crate::file_safety::FileSafety::resolve_dir_in_workspace(&project.root_path, d)
+                    .map_err(|e| anyhow::anyhow!(e))
+            };
+            match working_directory {
+                Some(d) => match resolve_dir(d) {
+                    Ok(p) => p,
+                    Err(first_err) => {
+                        // Models often prefix the project folder name itself
+                        // (e.g. "MyProject" or "myproject/src"). Strip that
+                        // leading component — case-insensitively — and retry
+                        // once before failing.
+                        let normalized = d.replace('\\', "/");
+                        let normalized = normalized
+                            .trim_start_matches("./")
+                            .trim_start_matches('/');
+                        let root_name = std::path::Path::new(&project.root_path)
+                            .file_name()
+                            .and_then(|n| n.to_str())
+                            .unwrap_or("")
+                            .to_string();
+                        let mut parts = normalized.split('/');
+                        let stripped = if parts
+                            .next()
+                            .map(|p| !p.is_empty() && p.eq_ignore_ascii_case(&root_name))
+                            .unwrap_or(false)
+                        {
+                            let rest = parts.collect::<Vec<_>>().join("/");
+                            if rest.is_empty() { ".".to_string() } else { rest }
+                        } else {
+                            return Err(first_err);
+                        };
+                        resolve_dir(&stripped).map_err(|_| first_err)?
+                    }
+                },
+                None => resolve_dir(".")?,
+            }
+        };
+
+        // Run command with timeout; partial output is kept on timeout.
+        let mut output = run_shell_command(command, &work_dir, timeout)
+            .await
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        // Surface filesystem-risk warnings to the model/user (non-blocking —
+        // the command allowlist already ran above).
+        if let Ok(project) =
+            crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+        {
+            let (risky, warnings) = crate::file_safety::FileSafety::analyze_command_risk(
+                command,
+                &work_dir,
+                &project.root_path,
+            );
+            if risky {
+                output.push_str(&format!(
+                    "\n\n[filesystem-safety] Warnings: {}",
+                    warnings.join("; ")
+                ));
+            }
+        }
+        Ok(output)
+    }
+
+    /// Execute a tool call by name with raw arguments
+    /// Real `list_files` implementation for the by-name fallback path —
+    /// previously returned a placeholder string, so recovery loops saw
+    /// fake output instead of the project tree.
+    pub(crate) async fn execute_list_files(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        if let Err(e) =
+            crate::commands::project::ensure_project_indexed(self.db.as_ref(), &project).await
+        {
+            println!("[TOOLS] Self-heal before list_files failed: {}", e);
+        }
+
+        let mut files = self.db.get_project_files(project.id)?;
+
+        if let Some(filter) = args.get("path_filter").and_then(|v| v.as_str()) {
+            if !filter.is_empty() {
+                let normalized = filter.replace('\\', "/");
+                files.retain(|f| f.relative_path.replace('\\', "/").contains(&normalized));
+            }
+        }
+        if let Some(filter) = args.get("extension_filter").and_then(|v| v.as_str()) {
+            if !filter.is_empty() {
+                files.retain(|f| f.extension.as_deref() == Some(filter));
+            }
+        }
+
+        if files.is_empty() {
+            return Ok("No files found in project index".to_string());
+        }
+        let listing = files
+            .iter()
+            .take(500)
+            .map(|f| f.relative_path.replace('\\', "/"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        Ok(format!("{} file(s):\n{}", files.len(), listing))
+    }
+
+    /// Real `read_file` implementation for the by-name fallback path.
+    pub(crate) async fn execute_read_file(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let relative_path = args
+            .get("relative_path")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| anyhow::anyhow!("Missing or invalid relative_path"))?;
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        if let Err(e) =
+            crate::commands::project::ensure_project_indexed(self.db.as_ref(), &project).await
+        {
+            println!("[TOOLS] Self-heal before read_file failed: {}", e);
+        }
+
+        let line_start = args
+            .get("line_start")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize);
+        let line_end = args
+            .get("line_end")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize);
+
+        let full_path = PathBuf::from(&project.root_path).join(relative_path);
+        // Containment check — never read outside the project root.
+        let root = PathBuf::from(&project.root_path);
+        let contained = full_path
+            .canonicalize()
+            .ok()
+            .zip(root.canonicalize().ok())
+            .map(|(f, r)| f.starts_with(&r))
+            .unwrap_or(false);
+        if !contained {
+            return Err(anyhow::anyhow!(
+                "Path escapes project root or does not exist: {}",
+                relative_path
+            ));
+        }
+
+        // Binary/compound documents (pdf, office, odf, epub, eml, rtf, sqlite)
+        // are extracted to text instead of read as raw bytes — mirrors the
+        // read_file Tauri command in commands/project.rs.
+        let ext = full_path
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("")
+            .to_lowercase();
+        if crate::documents::is_document_extension(&ext) {
+            let extract_path = full_path.clone();
+            let extracted = tokio::time::timeout(
+                std::time::Duration::from_secs(60),
+                tokio::task::spawn_blocking(move || {
+                    crate::documents::extract_document_text(&extract_path)
+                }),
+            )
+            .await
+            .map_err(|_| anyhow::anyhow!("Extraction of '{}' timed out (60s)", relative_path))?
+            .map_err(|e| anyhow::anyhow!("Extraction task failed for '{}': {}", relative_path, e))?
+            .map_err(|e| anyhow::anyhow!("Cannot extract '{}': {}", relative_path, e))?;
+            // Apply the same line-range/numbered-view logic as text files so
+            // large documents can be read progressively instead of flooding
+            // the context with the full extraction on every call.
+            // When the model gives no explicit range on a large document,
+            // return only the first chunk and tell it how to continue.
+            const DOC_CHUNK_LINES: usize = 500;
+            let total_lines = crate::edit_engine::line_count(&extracted);
+            let (eff_start, eff_end, truncated_doc) = match (line_start, line_end) {
+                (None, None) if total_lines > DOC_CHUNK_LINES => {
+                    (Some(1), Some(DOC_CHUNK_LINES), true)
+                }
+                _ => (line_start, line_end, false),
+            };
+            let mut out = format!(
+                "Document: {}\nFormat: .{} (extracted text)\n",
+                relative_path, ext
+            );
+            let view = crate::edit_engine::numbered_view(
+                &extracted,
+                relative_path,
+                eff_start,
+                eff_end,
+            )
+            .map_err(|e| anyhow::anyhow!(e))?;
+            out.push_str(&view);
+            if truncated_doc {
+                out.push_str(&format!(
+                    "\n[Document continues: {} more line(s) not shown. Call read_file again with line_start={} to read the next chunk, or use search_in_files to locate a specific passage first.]\n",
+                    total_lines - DOC_CHUNK_LINES,
+                    DOC_CHUNK_LINES + 1
+                ));
+            }
+            return Ok(out);
+        }
+
+        let content = fs::read_to_string(&full_path)
+            .map_err(|e| anyhow::anyhow!("Failed to read file: {}", e))?;
+        crate::edit_engine::numbered_view(&content, relative_path, line_start, line_end)
+            .map_err(|e| anyhow::anyhow!(e))
+    }
+
+    /// List files matching a glob pattern (`**/*.rs`, `*.test.js`, ...).
+    /// Uses the project index so it stays fast on large trees.
+    pub(crate) async fn execute_find_files(&self, args: &serde_json::Value, conv_id: i64) -> Result<String> {
+        let pattern = args
+            .get("pattern")
+            .and_then(|v| v.as_str())
+            .unwrap_or("**/*");
+        let path_filter = args.get("path_filter").and_then(|v| v.as_str());
+        let limit = args
+            .get("limit")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(200)
+            .min(1000) as usize;
+        let project_arg = args.get("project").and_then(|v| v.as_str());
+
+        let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
+            .map_err(|e| anyhow::anyhow!(e))?;
+
+        if let Err(e) =
+            crate::commands::project::ensure_project_indexed(self.db.as_ref(), &project).await
+        {
+            println!("[FIND] Self-heal before find_files failed: {}", e);
+        }
+
+        let files = self.db.get_project_files(project.id)?;
+        let has_slash = pattern.contains('/');
+
+        let mut matches: Vec<String> = files
+            .iter()
+            .map(|f| f.relative_path.replace('\\', "/"))
+            .filter(|p| {
+                if let Some(filter) = path_filter {
+                    if !filter.is_empty() && !p.contains(filter) {
+                        return false;
+                    }
+                }
+                // Patterns without '/' also match the bare file name.
+                glob_match(pattern, p)
+                    || (!has_slash
+                        && p.rsplit('/')
+                            .next()
+                            .map(|n| glob_match(pattern, n))
+                            .unwrap_or(false))
+            })
+            .collect();
+        matches.sort();
+        matches.dedup();
+
+        let total = matches.len();
+        let mut out = format!("{} file(s) matching '{}':\n", total, pattern);
+        for p in matches.iter().take(limit) {
+            out.push_str(p);
+            out.push('\n');
+        }
+        if total > limit {
+            out.push_str(&format!(
+                "... and {} more (raise 'limit').\n",
+                total - limit
+            ));
+        }
+        Ok(out)
+    }
+}
+
+/// Build the approval preview block for a file-mutating tool call:
+/// absolute path plus a truncated view of what will be written/applied.
+fn approval_preview(project_root: &str, relative_path: &str, body: Option<&str>) -> String {
+    let abs = std::path::Path::new(project_root)
+        .join(relative_path)
+        .display()
+        .to_string();
+    match body {
+        Some(b) if !b.is_empty() => {
+            let truncated: String = b.chars().take(3000).collect();
+            let suffix = if b.chars().count() > 3000 { "
+… (truncated)" } else { "" };
+            format!("{}
+
+{}{}", abs, truncated, suffix)
+        }
+        _ => abs,
+    }
+}

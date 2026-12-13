@@ -1,0 +1,420 @@
+{
+  "id": "unsloth__north-mini-code-1.0-gguf",
+  "name": "North-Mini-Code-1.0",
+  "publisher": "unsloth",
+  "description": "unsloth North-Mini-Code-1.0 — coding model.",
+  "repo_id": "unsloth/North-Mini-Code-1.0-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "conversational",
+    "unsloth",
+    "chat",
+    "code",
+    "agent",
+    "base_model:CohereLabs/North-Mini-Code-1.0",
+    "base_model:quantized:CohereLabs/North-Mini-Code-1.0",
+    "imatrix"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 61004406816,
+      "files": [
+        {
+          "filename": "BF16/North-Mini-Code-1.0-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/BF16/North-Mini-Code-1.0-BF16-00001-of-00002.gguf",
+          "size_bytes": 49783515904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/North-Mini-Code-1.0-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/BF16/North-Mini-Code-1.0-BF16-00002-of-00002.gguf",
+          "size_bytes": 11220890912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 32437264480,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-Q8_0.gguf",
+          "size_bytes": 32437264480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 27853938784,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q6_K_XL.gguf",
+          "size_bytes": 27853938784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "MXFP4",
+      "total_bytes": 18662121568,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-MXFP4_MOE.gguf",
+          "size_bytes": 18662121568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 22946603104,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q5_K_M.gguf",
+          "size_bytes": 22946603104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 21619105888,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q5_K_S.gguf",
+          "size_bytes": 21619105888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 23000080480,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q5_K_XL.gguf",
+          "size_bytes": 23000080480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 19203186784,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf",
+          "size_bytes": 19203186784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 18045558880,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_S.gguf",
+          "size_bytes": 18045558880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 19253518432,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_XL.gguf",
+          "size_bytes": 19253518432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 14213013600,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q3_K_M.gguf",
+          "size_bytes": 14213013600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 14343037024,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q3_K_XL.gguf",
+          "size_bytes": 14343037024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 9379799136,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-IQ1_M.gguf",
+          "size_bytes": 9379799136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 9782452320,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-IQ2_XXS.gguf",
+          "size_bytes": 9782452320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12765339744,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-IQ3_S.gguf",
+          "size_bytes": 12765339744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 15532122208,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-IQ4_NL.gguf",
+          "size_bytes": 15532122208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15230132320,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-IQ4_XS.gguf",
+          "size_bytes": 15230132320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10480001120,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q2_K_XL.gguf",
+          "size_bytes": 10480001120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 33209933920,
+      "files": [
+        {
+          "filename": "North-Mini-Code-1.0-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q8_K_XL.gguf",
+          "size_bytes": 33209933920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": false,
+  "downloads": 116741,
+  "likes": 151,
+  "last_modified": "2026-06-10T12:34:56.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 116,741 downloads, 151 likes"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "ista-daslab__qwen3.8-27b-gsq-rco-gguf",
+  "name": "Qwen3.8-27B-GSQ-RCO",
+  "publisher": "ISTA-DASLab",
+  "description": "GSQ-RCO of Qwen3.8-27B by ISTA-DASLab.",
+  "repo_id": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gsq",
+    "rco",
+    "quantization",
+    "mixed-precision",
+    "ist-daslab",
+    "multimodal",
+    "vision",
+    "image-text-to-text",
+    "arxiv:2604.18556",
+    "arxiv:2605.00649",
+    "base_model:Qwen/Qwen3.8-27B"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9607981120,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-GSQ-RCO-IQ2_S-mtp.gguf",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/resolve/main/Qwen3.8-27B-GSQ-RCO-IQ2_S-mtp.gguf",
+          "size_bytes": 9607981120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8771311680,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-GSQ-RCO-IQ2_XS-mtp.gguf",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/resolve/main/Qwen3.8-27B-GSQ-RCO-IQ2_XS-mtp.gguf",
+          "size_bytes": 8771311680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12120016960,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/resolve/main/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+          "size_bytes": 12120016960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 10442827840,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/resolve/main/Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf",
+          "size_bytes": 10442827840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ3_S",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 100,
+  "is_new": true,
+  "downloads": 1310656,
+  "likes": 2852,
+  "last_modified": "2026-09-02T09:11:34.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,310,656 downloads, 2852 likes"
+}

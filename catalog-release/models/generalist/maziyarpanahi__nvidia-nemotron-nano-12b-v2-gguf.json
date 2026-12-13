@@ -1,0 +1,183 @@
+{
+  "id": "maziyarpanahi__nvidia-nemotron-nano-12b-v2-gguf",
+  "name": "NVIDIA-Nemotron-Nano-12B-v2",
+  "publisher": "MaziyarPanahi",
+  "description": "Nemotron-Nano-12B-v2 — NVIDIA efficient.",
+  "repo_id": "MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 10113377504,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.Q6_K.gguf",
+          "size_bytes": 10113377504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 8764257504,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.Q5_K_M.gguf",
+          "size_bytes": 8764257504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 7494497504,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.Q4_K_M.gguf",
+          "size_bytes": 7494497504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 6373442784,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.Q3_K_L.gguf",
+          "size_bytes": 6373442784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 6023480544,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.Q3_K_M.gguf",
+          "size_bytes": 6023480544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 4703360224,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.Q2_K.gguf",
+          "size_bytes": 4703360224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 24632571104,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-Nano-12B-v2.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF/resolve/main/NVIDIA-Nemotron-Nano-12B-v2.fp16.gguf",
+          "size_bytes": 24632571104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/NVIDIA-Nemotron-Nano-12B-v2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 29778,
+  "likes": 4,
+  "last_modified": "2025-11-28T14:00:40.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 29,778 downloads, 4 likes"
+}

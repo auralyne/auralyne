@@ -1,0 +1,87 @@
+{
+  "id": "turintech__qwen3.5-0.8b-artemis-gguf",
+  "name": "Qwen3.5-0.8B-Artemis",
+  "publisher": "turintech",
+  "description": "Artemis Qwen3.5-0.8B — tiny.",
+  "repo_id": "turintech/Qwen3.5-0.8B-Artemis-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "qwen3.5",
+    "llama.cpp",
+    "function-calling",
+    "vision",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.5-0.8B",
+    "base_model:quantized:Qwen/Qwen3.5-0.8B",
+    "model-index",
+    "endpoints_compatible",
+    "imatrix"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-0.8B-Artemis-Q5_K_M.gguf",
+          "url": "https://huggingface.co/turintech/Qwen3.5-0.8B-Artemis-GGUF/resolve/main/Qwen3.5-0.8B-Artemis-Q5_K_M.gguf",
+          "size_bytes": 569082048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 569082048
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-0.8B-Artemis-Q4_K_M.gguf",
+          "url": "https://huggingface.co/turintech/Qwen3.5-0.8B-Artemis-GGUF/resolve/main/Qwen3.5-0.8B-Artemis-Q4_K_M.gguf",
+          "size_bytes": 532402496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 532402496
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/turintech/Qwen3.5-0.8B-Artemis-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 872277,
+  "likes": 20,
+  "last_modified": "2026-11-16T12:09:00.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 872,277 downloads, 20 likes"
+}

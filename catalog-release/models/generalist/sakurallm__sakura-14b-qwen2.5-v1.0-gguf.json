@@ -1,0 +1,58 @@
+{
+  "id": "sakurallm__sakura-14b-qwen2.5-v1.0-gguf",
+  "name": "Sakura-14B-Qwen2.5-v1.0",
+  "publisher": "SakuraLLM",
+  "description": "SakuraLLM Sakura-14B Qwen2.5 — Japanese LLM.",
+  "repo_id": "SakuraLLM/Sakura-14B-Qwen2.5-v1.0-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "sakura-14b-qwen2.5-v1.0-q6k.gguf",
+          "url": "https://huggingface.co/SakuraLLM/Sakura-14B-Qwen2.5-v1.0-GGUF/resolve/main/sakura-14b-qwen2.5-v1.0-q6k.gguf",
+          "size_bytes": 12124683584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 12124683584
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "cc-by-nc-sa-4.0",
+  "website": "https://huggingface.co/SakuraLLM/Sakura-14B-Qwen2.5-v1.0-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 22718,
+  "likes": 98,
+  "last_modified": "2024-10-15T09:43:35.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 22,718 downloads, 98 likes"
+}

@@ -1,0 +1,84 @@
+{
+  "id": "quiho__krea2-turbo-uncensored-v1.1-backup",
+  "name": "krea2-turbo-uncensored-v1.1-BACKUP",
+  "publisher": "Quiho",
+  "description": "Uncensored-v1.1 backup Krea2-Turbo — image generation.",
+  "repo_id": "Quiho/krea2-turbo-uncensored-v1.1-BACKUP",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "diffusers",
+    "gguf",
+    "not-for-all-audiences",
+    "turbo",
+    "lora-merge",
+    "fp8",
+    "safetensors",
+    "nsfw",
+    "uncensored",
+    "krea2",
+    "en",
+    "zh"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "split/diffusion_models/Krea2_turbo_uncensored_edit-v1.1-Q6_K.gguf",
+          "url": "https://huggingface.co/Quiho/krea2-turbo-uncensored-v1.1-BACKUP/resolve/main/split/diffusion_models/Krea2_turbo_uncensored_edit-v1.1-Q6_K.gguf",
+          "size_bytes": 10521681984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10521681984
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "split/diffusion_models/Krea2_turbo_uncensored_edit_v1.1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Quiho/krea2-turbo-uncensored-v1.1-BACKUP/resolve/main/split/diffusion_models/Krea2_turbo_uncensored_edit_v1.1-Q4_K_M.gguf",
+          "size_bytes": 7216993344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 7216993344
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/Quiho/krea2-turbo-uncensored-v1.1-BACKUP",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 42880,
+  "likes": 10,
+  "last_modified": "2026-09-06T07:17:11.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 42,880 downloads, 10 likes"
+}

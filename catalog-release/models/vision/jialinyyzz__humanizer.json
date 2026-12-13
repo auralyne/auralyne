@@ -1,0 +1,165 @@
+{
+  "id": "jialinyyzz__humanizer",
+  "name": "humanizer",
+  "publisher": "jialinyyzz",
+  "description": "Humanizer — text humanizing model, niche.",
+  "repo_id": "jialinyyzz/humanizer",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "safetensors",
+    "gemma4_unified",
+    "image-text-to-text",
+    "humanizer",
+    "transformers",
+    "text-rewriting",
+    "rewriting",
+    "paraphrase",
+    "style-transfer",
+    "llama.cpp",
+    "gemma4"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 23832049568,
+      "files": [
+        {
+          "filename": "humanizer-12b-bf16.gguf",
+          "url": "https://huggingface.co/jialinyyzz/humanizer/resolve/main/humanizer-12b-bf16.gguf",
+          "size_bytes": 23832049568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 12669630368,
+      "files": [
+        {
+          "filename": "humanizer-12b-Q8_0.gguf",
+          "url": "https://huggingface.co/jialinyyzz/humanizer/resolve/main/humanizer-12b-Q8_0.gguf",
+          "size_bytes": 12669630368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 10029799584,
+      "files": [
+        {
+          "filename": "humanizer-12b-Q6_K.gguf",
+          "url": "https://huggingface.co/jialinyyzz/humanizer/resolve/main/humanizer-12b-Q6_K.gguf",
+          "size_bytes": 10029799584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 7625160864,
+      "files": [
+        {
+          "filename": "humanizer-12b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/jialinyyzz/humanizer/resolve/main/humanizer-12b-Q4_K_M.gguf",
+          "size_bytes": 7625160864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 3893632896,
+      "files": [
+        {
+          "filename": "humanizer-12b-IQ2_XS-QAT.gguf",
+          "url": "https://huggingface.co/jialinyyzz/humanizer/resolve/main/humanizer-12b-IQ2_XS-QAT.gguf",
+          "size_bytes": 3893632896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 5587794816,
+      "files": [
+        {
+          "filename": "humanizer-12b-Q3-QAT.gguf",
+          "url": "https://huggingface.co/jialinyyzz/humanizer/resolve/main/humanizer-12b-Q3-QAT.gguf",
+          "size_bytes": 5587794816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/jialinyyzz/humanizer",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 100,
+  "is_new": true,
+  "downloads": 496383,
+  "likes": 2304,
+  "last_modified": "2026-10-15T02:09:56.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 496,383 downloads, 2304 likes"
+}

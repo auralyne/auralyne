@@ -1,0 +1,155 @@
+{
+  "id": "handy-computer__canary-1b-v2-gguf",
+  "name": "canary-1b-v2",
+  "publisher": "handy-computer",
+  "description": "Canary-1B-v2 GGUF — NVIDIA speech recognition.",
+  "repo_id": "handy-computer/canary-1b-v2-gguf",
+  "categories": [
+    "coding",
+    "lightweight",
+    "stt",
+    "translation"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "canary",
+    "multitask-aed",
+    "encoder-decoder",
+    "multilingual",
+    "translation",
+    "automatic-speech-recognition",
+    "bg",
+    "hr"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "canary-1b-v2-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/canary-1b-v2-gguf/resolve/main/canary-1b-v2-F16.gguf",
+          "size_bytes": 1966111456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1966111456
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "canary-1b-v2-F32.gguf",
+          "url": "https://huggingface.co/handy-computer/canary-1b-v2-gguf/resolve/main/canary-1b-v2-F32.gguf",
+          "size_bytes": 3920657120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3920657120
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "canary-1b-v2-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/canary-1b-v2-gguf/resolve/main/canary-1b-v2-Q8_0.gguf",
+          "size_bytes": 1144290016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1144290016
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "canary-1b-v2-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/canary-1b-v2-gguf/resolve/main/canary-1b-v2-Q6_K.gguf",
+          "size_bytes": 931986144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 931986144
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "canary-1b-v2-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/canary-1b-v2-gguf/resolve/main/canary-1b-v2-Q5_K_M.gguf",
+          "size_bytes": 836664032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 836664032
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "canary-1b-v2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/canary-1b-v2-gguf/resolve/main/canary-1b-v2-Q4_K_M.gguf",
+          "size_bytes": 735476448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 735476448
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-4.0",
+  "website": "https://huggingface.co/handy-computer/canary-1b-v2-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 565668,
+  "likes": 3,
+  "last_modified": "2026-10-16T08:26:25.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 565,668 downloads, 3 likes"
+}

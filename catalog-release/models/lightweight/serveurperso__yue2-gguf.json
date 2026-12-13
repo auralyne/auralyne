@@ -1,0 +1,119 @@
+{
+  "id": "serveurperso__yue2-gguf",
+  "name": "YuE2",
+  "publisher": "Serveurperso",
+  "description": "YuE2 — music generation.",
+  "repo_id": "Serveurperso/YuE2-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "music-generation",
+    "text-to-music",
+    "ggml",
+    "cpp",
+    "yue2",
+    "flow-matching",
+    "abc-notation",
+    "en",
+    "zh",
+    "ja",
+    "ko"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "YuE2-3B-BF16.gguf",
+          "url": "https://huggingface.co/Serveurperso/YuE2-GGUF/resolve/main/YuE2-3B-BF16.gguf",
+          "size_bytes": 7166072352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7166072352
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "YuE2-3B-Q8_0.gguf",
+          "url": "https://huggingface.co/Serveurperso/YuE2-GGUF/resolve/main/YuE2-3B-Q8_0.gguf",
+          "size_bytes": 3810232064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3810232064
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "YuE2-3B-Q6_K.gguf",
+          "url": "https://huggingface.co/Serveurperso/YuE2-GGUF/resolve/main/YuE2-3B-Q6_K.gguf",
+          "size_bytes": 2943331072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2943331072
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "YuE2-3B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Serveurperso/YuE2-GGUF/resolve/main/YuE2-3B-Q5_K_M.gguf",
+          "size_bytes": 2622936832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2622936832
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/Serveurperso/YuE2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 51,
+  "is_new": true,
+  "downloads": 5216198,
+  "likes": 33,
+  "last_modified": "2026-10-08T18:23:23.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 5,216,198 downloads, 33 likes"
+}

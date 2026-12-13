@@ -1,0 +1,79 @@
+{
+  "id": "qwen__qwen3-embedding-0.6b-gguf",
+  "name": "Qwen3-Embedding-0.6B",
+  "publisher": "Qwen",
+  "description": "Official Qwen Qwen3-Embedding-0.6B — tiny embeddings.",
+  "repo_id": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "arxiv:2506.05176",
+    "base_model:Qwen/Qwen3-0.6B-Base",
+    "base_model:quantized:Qwen/Qwen3-0.6B-Base",
+    "endpoints_compatible",
+    "feature-extraction"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-0.6B-f16.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-f16.gguf",
+          "size_bytes": 1197629632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1197629632
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf",
+          "size_bytes": 639150592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 639150592
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 29,
+  "is_new": false,
+  "downloads": 200297,
+  "likes": 595,
+  "last_modified": "2025-07-14T23:19:36.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 200,297 downloads, 595 likes"
+}

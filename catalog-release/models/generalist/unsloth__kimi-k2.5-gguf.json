@@ -1,0 +1,3325 @@
+{
+  "id": "unsloth__kimi-k2.5-gguf",
+  "name": "Kimi-K2.5",
+  "publisher": "unsloth",
+  "description": "unsloth Kimi-K2.5.",
+  "repo_id": "unsloth/Kimi-K2.5-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "unsloth",
+    "kimi_k25",
+    "base_model:moonshotai/Kimi-K2.5",
+    "base_model:quantized:moonshotai/Kimi-K2.5",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 2053155814752,
+      "files": [
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00001-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00001-of-00046.gguf",
+          "size_bytes": 46332327136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00002-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00002-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00003-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00003-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00004-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00004-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00005-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00005-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00006-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00006-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00007-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00007-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00008-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00008-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00009-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00009-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00010-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00010-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00011-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00011-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00012-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00012-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00013-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00013-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00014-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00014-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00015-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00015-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00016-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00016-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00017-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00017-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00018-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00018-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00019-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00019-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00020-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00020-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00021-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00021-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00022-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00022-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00023-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00023-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00024-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00024-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00025-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00025-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00026-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00026-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00027-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00027-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00028-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00028-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00029-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00029-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00030-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00030-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00031-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00031-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00032-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00032-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00033-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00033-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00034-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00034-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00035-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00035-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00036-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00036-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00037-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00037-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00038-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00038-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00039-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00039-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00040-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00040-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00041-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00041-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00042-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00042-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00043-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00043-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00044-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00044-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00045-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00045-of-00046.gguf",
+          "size_bytes": 45097157024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Kimi-K2.5-BF16-00046-of-00046.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/BF16/Kimi-K2.5-BF16-00046-of-00046.gguf",
+          "size_bytes": 22548578560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 1091053888000,
+      "files": [
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00001-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00001-of-00023.gguf",
+          "size_bytes": 48886769152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00002-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00002-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00003-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00003-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00004-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00004-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00005-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00005-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00006-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00006-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00007-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00007-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00008-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00008-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00009-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00009-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00010-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00010-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00011-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00011-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00012-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00012-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00013-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00013-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00014-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00014-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00015-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00015-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00016-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00016-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00017-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00017-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00018-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00018-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00019-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00019-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00020-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00020-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00021-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00021-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00022-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00022-of-00023.gguf",
+          "size_bytes": 47915729600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Kimi-K2.5-Q8_0-00023-of-00023.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q8_0/Kimi-K2.5-Q8_0-00023-of-00023.gguf",
+          "size_bytes": 35936797248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 877644833216,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00001-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00001-of-00019.gguf",
+          "size_bytes": 49817720896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00002-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00002-of-00019.gguf",
+          "size_bytes": 45646507872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00003-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00003-of-00019.gguf",
+          "size_bytes": 47555833856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00004-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00004-of-00019.gguf",
+          "size_bytes": 44825341984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00005-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00005-of-00019.gguf",
+          "size_bytes": 49465159872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00006-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00006-of-00019.gguf",
+          "size_bytes": 48110952768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00007-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00007-of-00019.gguf",
+          "size_bytes": 46835792160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00008-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00008-of-00019.gguf",
+          "size_bytes": 46734667968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00009-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00009-of-00019.gguf",
+          "size_bytes": 46745706816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00010-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00010-of-00019.gguf",
+          "size_bytes": 46835792160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00011-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00011-of-00019.gguf",
+          "size_bytes": 46734667968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00012-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00012-of-00019.gguf",
+          "size_bytes": 46745706816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00013-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00013-of-00019.gguf",
+          "size_bytes": 46835792160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00014-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00014-of-00019.gguf",
+          "size_bytes": 46734667968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00015-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00015-of-00019.gguf",
+          "size_bytes": 46745706816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00016-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00016-of-00019.gguf",
+          "size_bytes": 46835792160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00017-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00017-of-00019.gguf",
+          "size_bytes": 46734667968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00018-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00018-of-00019.gguf",
+          "size_bytes": 47555833888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00019-of-00019.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q6_K_XL/Kimi-K2.5-UD-Q6_K_XL-00019-of-00019.gguf",
+          "size_bytes": 30148521120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 728735735936,
+      "files": [
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00001-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00001-of-00016.gguf",
+          "size_bytes": 48241330528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00002-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00002-of-00016.gguf",
+          "size_bytes": 48489491072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00003-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00003-of-00016.gguf",
+          "size_bytes": 48489491104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00004-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00004-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00005-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00005-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00006-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00006-of-00016.gguf",
+          "size_bytes": 48489491136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00007-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00007-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00008-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00008-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00009-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00009-of-00016.gguf",
+          "size_bytes": 48489491136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00010-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00010-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00011-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00011-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00012-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00012-of-00016.gguf",
+          "size_bytes": 48489491136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00013-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00013-of-00016.gguf",
+          "size_bytes": 47740807872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00014-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00014-of-00016.gguf",
+          "size_bytes": 49986857664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00015-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00015-of-00016.gguf",
+          "size_bytes": 49986857664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Kimi-K2.5-Q5_K_M-00016-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_M/Kimi-K2.5-Q5_K_M-00016-of-00016.gguf",
+          "size_bytes": 3887579392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 707006373920,
+      "files": [
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00001-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00001-of-00015.gguf",
+          "size_bytes": 49190883904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00002-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00002-of-00015.gguf",
+          "size_bytes": 46992124544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00003-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00003-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00004-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00004-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00005-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00005-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00006-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00006-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00007-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00007-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00008-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00008-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00009-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00009-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00010-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00010-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00011-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00011-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00012-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00012-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00013-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00013-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00014-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00014-of-00015.gguf",
+          "size_bytes": 46992124608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Kimi-K2.5-Q5_K_S-00015-of-00015.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q5_K_S/Kimi-K2.5-Q5_K_S-00015-of-00015.gguf",
+          "size_bytes": 46917870176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 731286446240,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00001-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00001-of-00016.gguf",
+          "size_bytes": 48375335264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00002-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00002-of-00016.gguf",
+          "size_bytes": 49908480384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00003-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00003-of-00016.gguf",
+          "size_bytes": 48948829120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00004-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00004-of-00016.gguf",
+          "size_bytes": 48278123456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00005-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00005-of-00016.gguf",
+          "size_bytes": 46415456960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00006-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00006-of-00016.gguf",
+          "size_bytes": 48569871040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00007-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00007-of-00016.gguf",
+          "size_bytes": 47824743104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00008-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00008-of-00016.gguf",
+          "size_bytes": 47824743104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00009-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00009-of-00016.gguf",
+          "size_bytes": 48569871040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00010-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00010-of-00016.gguf",
+          "size_bytes": 47824743104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00011-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00011-of-00016.gguf",
+          "size_bytes": 47824743104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00012-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00012-of-00016.gguf",
+          "size_bytes": 48569871040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00013-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00013-of-00016.gguf",
+          "size_bytes": 47824743104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00014-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00014-of-00016.gguf",
+          "size_bytes": 49983540032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00015-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00015-of-00016.gguf",
+          "size_bytes": 49903534400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00016-of-00016.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q5_K_XL/Kimi-K2.5-UD-Q5_K_XL-00016-of-00016.gguf",
+          "size_bytes": 4639817984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 581169684384,
+      "files": [
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00001-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00001-of-00013.gguf",
+          "size_bytes": 48587260896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00002-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00002-of-00013.gguf",
+          "size_bytes": 48445089024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00003-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00003-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00004-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00004-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00005-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00005-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00006-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00006-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00007-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00007-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00008-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00008-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00009-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00009-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00010-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00010-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00011-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00011-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00012-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00012-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Kimi-K2.5-Q4_0-00013-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_0/Kimi-K2.5-Q4_0-00013-of-00013.gguf",
+          "size_bytes": 3180986624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 642918555392,
+      "files": [
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00001-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00001-of-00013.gguf",
+          "size_bytes": 48351285952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00002-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00002-of-00013.gguf",
+          "size_bytes": 49872888960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00003-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00003-of-00013.gguf",
+          "size_bytes": 49806122080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00004-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00004-of-00013.gguf",
+          "size_bytes": 49863799872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00005-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00005-of-00013.gguf",
+          "size_bytes": 49872889024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00006-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00006-of-00013.gguf",
+          "size_bytes": 49806122080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00007-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00007-of-00013.gguf",
+          "size_bytes": 49863799872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00008-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00008-of-00013.gguf",
+          "size_bytes": 49872889024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00009-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00009-of-00013.gguf",
+          "size_bytes": 49806122080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00010-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00010-of-00013.gguf",
+          "size_bytes": 49863799872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00011-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00011-of-00013.gguf",
+          "size_bytes": 49872889024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00012-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00012-of-00013.gguf",
+          "size_bytes": 49806122080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Kimi-K2.5-Q4_1-00013-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_1/Kimi-K2.5-Q4_1-00013-of-00013.gguf",
+          "size_bytes": 46259825472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 621245226816,
+      "files": [
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00001-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00001-of-00013.gguf",
+          "size_bytes": 46304137792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00002-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00002-of-00013.gguf",
+          "size_bytes": 49211448320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00003-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00003-of-00013.gguf",
+          "size_bytes": 49548961120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00004-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00004-of-00013.gguf",
+          "size_bytes": 47810262080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00005-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00005-of-00013.gguf",
+          "size_bytes": 46366024896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00006-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00006-of-00013.gguf",
+          "size_bytes": 47758122080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00007-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00007-of-00013.gguf",
+          "size_bytes": 47810262080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00008-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00008-of-00013.gguf",
+          "size_bytes": 49548961120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00009-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00009-of-00013.gguf",
+          "size_bytes": 47819351232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00010-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00010-of-00013.gguf",
+          "size_bytes": 49548961120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00011-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00011-of-00013.gguf",
+          "size_bytes": 47758122080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00012-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00012-of-00013.gguf",
+          "size_bytes": 47533978560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Kimi-K2.5-Q4_K_M-00013-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_M/Kimi-K2.5-Q4_K_M-00013-of-00013.gguf",
+          "size_bytes": 44226634336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 583297376128,
+      "files": [
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00001-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00001-of-00013.gguf",
+          "size_bytes": 47169688256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00002-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00002-of-00013.gguf",
+          "size_bytes": 48798328064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00003-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00003-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00004-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00004-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00005-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00005-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00006-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00006-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00007-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00007-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00008-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00008-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00009-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00009-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00010-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00010-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00011-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00011-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00012-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00012-of-00013.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Kimi-K2.5-Q4_K_S-00013-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q4_K_S/Kimi-K2.5-Q4_K_S-00013-of-00013.gguf",
+          "size_bytes": 6373011968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 622005231424,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00001-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00001-of-00013.gguf",
+          "size_bytes": 46407881280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00002-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00002-of-00013.gguf",
+          "size_bytes": 49245543424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00003-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00003-of-00013.gguf",
+          "size_bytes": 49564083552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00004-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00004-of-00013.gguf",
+          "size_bytes": 47808050240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00005-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00005-of-00013.gguf",
+          "size_bytes": 47060739264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00006-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00006-of-00013.gguf",
+          "size_bytes": 47746473056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00007-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00007-of-00013.gguf",
+          "size_bytes": 47798613056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00008-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00008-of-00013.gguf",
+          "size_bytes": 49530611040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00009-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00009-of-00013.gguf",
+          "size_bytes": 47801001152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00010-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00010-of-00013.gguf",
+          "size_bytes": 49530611040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00011-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00011-of-00013.gguf",
+          "size_bytes": 47741607008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00012-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00012-of-00013.gguf",
+          "size_bytes": 47522329536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00013-of-00013.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q4_K_XL/Kimi-K2.5-UD-Q4_K_XL-00013-of-00013.gguf",
+          "size_bytes": 44247687776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 489771716096,
+      "files": [
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00001-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00001-of-00011.gguf",
+          "size_bytes": 49383067232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00002-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00002-of-00011.gguf",
+          "size_bytes": 48662020000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00003-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00003-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00004-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00004-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00005-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00005-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00006-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00006-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00007-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00007-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00008-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00008-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00009-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00009-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00010-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00010-of-00011.gguf",
+          "size_bytes": 48662020064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Kimi-K2.5-Q3_K_M-00011-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_M/Kimi-K2.5-Q3_K_M-00011-of-00011.gguf",
+          "size_bytes": 2430468352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 443155058112,
+      "files": [
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00001-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00001-of-00010.gguf",
+          "size_bytes": 48328198080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00002-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00002-of-00010.gguf",
+          "size_bytes": 49069222336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00003-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00003-of-00010.gguf",
+          "size_bytes": 49021596032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00004-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00004-of-00010.gguf",
+          "size_bytes": 49061968256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00005-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00005-of-00010.gguf",
+          "size_bytes": 49069222368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00006-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00006-of-00010.gguf",
+          "size_bytes": 49021596032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00007-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00007-of-00010.gguf",
+          "size_bytes": 49061968256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00008-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00008-of-00010.gguf",
+          "size_bytes": 49069222368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00009-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00009-of-00010.gguf",
+          "size_bytes": 49021596032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Kimi-K2.5-Q3_K_S-00010-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/Q3_K_S/Kimi-K2.5-Q3_K_S-00010-of-00010.gguf",
+          "size_bytes": 2430468352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 490447478272,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00001-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00001-of-00011.gguf",
+          "size_bytes": 49729322592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00002-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00002-of-00011.gguf",
+          "size_bytes": 48740196256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00003-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00003-of-00011.gguf",
+          "size_bytes": 48709869536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00004-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00004-of-00011.gguf",
+          "size_bytes": 48690700256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00005-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00005-of-00011.gguf",
+          "size_bytes": 48690700256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00006-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00006-of-00011.gguf",
+          "size_bytes": 48690700256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00007-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00007-of-00011.gguf",
+          "size_bytes": 48685834208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00008-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00008-of-00011.gguf",
+          "size_bytes": 48685834208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00009-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00009-of-00011.gguf",
+          "size_bytes": 48685834208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00010-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00010-of-00011.gguf",
+          "size_bytes": 48706183136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00011-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q3_K_XL/Kimi-K2.5-UD-Q3_K_XL-00011-of-00011.gguf",
+          "size_bytes": 2432303360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 579064700704,
+      "files": [
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00001-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00001-of-00012.gguf",
+          "size_bytes": 50002625568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00002-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00002-of-00012.gguf",
+          "size_bytes": 48168906176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00003-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00003-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00004-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00004-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00005-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00005-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00006-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00006-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00007-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00007-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00008-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00008-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00009-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00009-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00010-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00010-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00011-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00011-of-00012.gguf",
+          "size_bytes": 48095634784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Kimi-K2.5-IQ4_NL-00012-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_NL/Kimi-K2.5-IQ4_NL-00012-of-00012.gguf",
+          "size_bytes": 48032455904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 547174473344,
+      "files": [
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00001-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00001-of-00012.gguf",
+          "size_bytes": 47401716928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00002-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00002-of-00012.gguf",
+          "size_bytes": 48446154144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00003-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00003-of-00012.gguf",
+          "size_bytes": 48455243360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00004-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00004-of-00012.gguf",
+          "size_bytes": 48504614464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00005-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00005-of-00012.gguf",
+          "size_bytes": 48446154208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00006-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00006-of-00012.gguf",
+          "size_bytes": 48455243360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00007-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00007-of-00012.gguf",
+          "size_bytes": 48504614464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00008-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00008-of-00012.gguf",
+          "size_bytes": 48446154208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00009-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00009-of-00012.gguf",
+          "size_bytes": 48455243360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00010-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00010-of-00012.gguf",
+          "size_bytes": 48504614464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00011-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00011-of-00012.gguf",
+          "size_bytes": 48446154208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Kimi-K2.5-IQ4_XS-00012-of-00012.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/IQ4_XS/Kimi-K2.5-IQ4_XS-00012-of-00012.gguf",
+          "size_bytes": 15108566176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 300581903456,
+      "files": [
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00001-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00001-of-00007.gguf",
+          "size_bytes": 49210060256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00002-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00002-of-00007.gguf",
+          "size_bytes": 49675782688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00003-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00003-of-00007.gguf",
+          "size_bytes": 49733735200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00004-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00004-of-00007.gguf",
+          "size_bytes": 49239165632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00005-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00005-of-00007.gguf",
+          "size_bytes": 49604150336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00006-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00006-of-00007.gguf",
+          "size_bytes": 47178026912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00007-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00007-of-00007.gguf",
+          "size_bytes": 5940982432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 275914841088,
+      "files": [
+        {
+          "filename": "UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00001-of-00006.gguf",
+          "size_bytes": 48989859296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00002-of-00006.gguf",
+          "size_bytes": 49514124224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00003-of-00006.gguf",
+          "size_bytes": 49064984256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00004-of-00006.gguf",
+          "size_bytes": 49046404960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00005-of-00006.gguf",
+          "size_bytes": 47601616064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ1_S/Kimi-K2.5-UD-IQ1_S-00006-of-00006.gguf",
+          "size_bytes": 31697852288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 326739713088,
+      "files": [
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00001-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00001-of-00007.gguf",
+          "size_bytes": 49101058912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00002-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00002-of-00007.gguf",
+          "size_bytes": 49242511488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00003-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00003-of-00007.gguf",
+          "size_bytes": 47935344544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00004-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00004-of-00007.gguf",
+          "size_bytes": 48906915872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00005-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00005-of-00007.gguf",
+          "size_bytes": 49462167968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00006-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00006-of-00007.gguf",
+          "size_bytes": 48635269152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00007-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-IQ2_XXS/Kimi-K2.5-UD-IQ2_XXS-00007-of-00007.gguf",
+          "size_bytes": 33456445152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 374764330144,
+      "files": [
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00001-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00001-of-00008.gguf",
+          "size_bytes": 49856623456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00002-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00002-of-00008.gguf",
+          "size_bytes": 49743844608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00003-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00003-of-00008.gguf",
+          "size_bytes": 49691497728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00004-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00004-of-00008.gguf",
+          "size_bytes": 49696363776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00005-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00005-of-00008.gguf",
+          "size_bytes": 49686631680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00006-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00006-of-00008.gguf",
+          "size_bytes": 49686631680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00007-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00007-of-00008.gguf",
+          "size_bytes": 49686631680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00008-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q2_K_XL/Kimi-K2.5-UD-Q2_K_XL-00008-of-00008.gguf",
+          "size_bytes": 26716105536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 1189741274336,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00001-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00001-of-00025.gguf",
+          "size_bytes": 47721307584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00002-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00002-of-00025.gguf",
+          "size_bytes": 41613194624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00003-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00003-of-00025.gguf",
+          "size_bytes": 45310733312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00004-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00004-of-00025.gguf",
+          "size_bytes": 45415039968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00005-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00005-of-00025.gguf",
+          "size_bytes": 48345605920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00006-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00006-of-00025.gguf",
+          "size_bytes": 48449912608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00007-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00007-of-00025.gguf",
+          "size_bytes": 48447188896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00008-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00008-of-00025.gguf",
+          "size_bytes": 48345605952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00009-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00009-of-00025.gguf",
+          "size_bytes": 48449912608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00010-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00010-of-00025.gguf",
+          "size_bytes": 48447188896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00011-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00011-of-00025.gguf",
+          "size_bytes": 48345605952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00012-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00012-of-00025.gguf",
+          "size_bytes": 48449912608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00013-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00013-of-00025.gguf",
+          "size_bytes": 48447188896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00014-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00014-of-00025.gguf",
+          "size_bytes": 48345605952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00015-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00015-of-00025.gguf",
+          "size_bytes": 48449912608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00016-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00016-of-00025.gguf",
+          "size_bytes": 48447188896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00017-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00017-of-00025.gguf",
+          "size_bytes": 48345605952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00018-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00018-of-00025.gguf",
+          "size_bytes": 48449912608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00019-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00019-of-00025.gguf",
+          "size_bytes": 48447188896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00020-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00020-of-00025.gguf",
+          "size_bytes": 48345605952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00021-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00021-of-00025.gguf",
+          "size_bytes": 48449912608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00022-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00022-of-00025.gguf",
+          "size_bytes": 48447188896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00023-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00023-of-00025.gguf",
+          "size_bytes": 47614326304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00024-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00024-of-00025.gguf",
+          "size_bytes": 45310733344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00025-of-00025.gguf",
+          "url": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF/resolve/main/UD-Q8_K_XL/Kimi-K2.5-UD-Q8_K_XL-00025-of-00025.gguf",
+          "size_bytes": 45299694496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/Kimi-K2.5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 13,
+  "is_new": false,
+  "downloads": 52258,
+  "likes": 267,
+  "last_modified": "2026-01-28T23:05:21.000Z",
+  "hardware_min_ram_gb": 241,
+  "hardware_rec_vram_gb": 243,
+  "notes": "HF: 52,258 downloads, 267 likes"
+}

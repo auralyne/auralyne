@@ -1,0 +1,99 @@
+{
+  "id": "ttimofeyka__mistralrp-noromaid-nsfw-mistral-7b-gguf",
+  "name": "MistralRP-Noromaid-NSFW-Mistral-7B",
+  "publisher": "Ttimofeyka",
+  "description": "MistralRP Noromaid NSFW Mistral-7B — NSFW roleplay, old.",
+  "repo_id": "Ttimofeyka/MistralRP-Noromaid-NSFW-Mistral-7B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "mistral",
+    "text-generation",
+    "mergekit",
+    "merge",
+    "text-generation-inference",
+    "endpoints_compatible",
+    "not-for-all-audiences"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MistralRP-Noromaid-NSFW-7B-Q8_0.gguf",
+          "url": "https://huggingface.co/Ttimofeyka/MistralRP-Noromaid-NSFW-Mistral-7B-GGUF/resolve/main/MistralRP-Noromaid-NSFW-7B-Q8_0.gguf",
+          "size_bytes": 7695857344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7695857344
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "MistralRP-Noromaid-NSFW-7B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Ttimofeyka/MistralRP-Noromaid-NSFW-Mistral-7B-GGUF/resolve/main/MistralRP-Noromaid-NSFW-7B-Q5_K_M.gguf",
+          "size_bytes": 5131409088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5131409088
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "MistralRP-Noromaid-NSFW-7B-Q4_0.gguf",
+          "url": "https://huggingface.co/Ttimofeyka/MistralRP-Noromaid-NSFW-Mistral-7B-GGUF/resolve/main/MistralRP-Noromaid-NSFW-7B-Q4_0.gguf",
+          "size_bytes": 4140373696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4140373696
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": null,
+  "website": "https://huggingface.co/Ttimofeyka/MistralRP-Noromaid-NSFW-Mistral-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": false,
+  "downloads": 22059,
+  "likes": 150,
+  "last_modified": "2024-02-10T11:41:00.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 22,059 downloads, 150 likes"
+}

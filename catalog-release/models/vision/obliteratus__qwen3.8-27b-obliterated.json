@@ -1,0 +1,172 @@
+{
+  "id": "obliteratus__qwen3.8-27b-obliterated",
+  "name": "Qwen3.8-27B-OBLITERATED",
+  "publisher": "OBLITERATUS",
+  "description": "OBLITERATED Qwen3.8-27B — uncensored build.",
+  "repo_id": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "mlx",
+    "safetensors",
+    "gguf",
+    "qwen3_5",
+    "abliterated",
+    "uncensored",
+    "obliteratus",
+    "qwen3",
+    "qwen3.8",
+    "red-team",
+    "ai-safety-research",
+    "text-generation"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-Q8_0.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-Q8_0.gguf",
+          "size_bytes": 29047075872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047075872
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-Q6_K.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-Q6_K.gguf",
+          "size_bytes": 22430991392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22430991392
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-Q5_K_M.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-Q5_K_M.gguf",
+          "size_bytes": 19535692832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19535692832
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-Q4_K_M.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-Q4_K_M.gguf",
+          "size_bytes": 16810705952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16810705952
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-Q3_K_M.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-Q3_K_M.gguf",
+          "size_bytes": 13500728352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13500728352
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-IQ4_XS.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-IQ4_XS.gguf",
+          "size_bytes": 15420441632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15420441632
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-OBLITERATED-Q2_K.gguf",
+          "url": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED/resolve/main/Qwen3.8-27B-OBLITERATED-Q2_K.gguf",
+          "size_bytes": 10864583712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10864583712
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 87,
+  "is_new": false,
+  "downloads": 632256,
+  "likes": 1747,
+  "last_modified": "2026-08-24T17:47:52.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 632,256 downloads, 1747 likes"
+}

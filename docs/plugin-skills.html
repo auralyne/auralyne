@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authoring : skills — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="plugin-skills.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Plugins · Authoring · Skills</div>
+    <h1>Écrire une skill</h1>
+    <p class="lead">Une <strong>skill</strong> = un fichier <code>SKILL.md</code> — des instructions en markdown que le modèle peut invoquer comme expertise. Pas de code : c'est de la guidance structurée (checklists, méthodes, contraintes) injectée dans le contexte quand la skill est pertinente.</p>
+
+    <h2>Structure minimale</h2>
+<pre><code>ma-skill/
+└── SKILL.md          <span class="c"># un seul fichier suffit</span></code></pre>
+
+    <h2>SKILL.md — format</h2>
+<pre><code>---
+name: code-review                  <span class="c"># id de la skill (slug)</span>
+description: Rigorous code review checklist…  <span class="c"># ← CRITIQUE : c'est ce que le modèle lit pour décider d'utiliser la skill</span>
+version: 1.0.0
+author: Votre nom
+tags: [review, quality]           <span class="c"># optionnel — catégorisation</span>
+---
+
+# Titre affiché
+
+Corps en markdown libre : checklists, règles, exemples, contraintes.
+Le modèle l'utilise comme guide méthodologique.</code></pre>
+    <table>
+      <tr><th>Frontmatter</th><th>Requis</th><th>Notes</th></tr>
+      <tr><td><code>name</code></td><td>recommandé</td><td>Slug — sinon dérivé du dossier</td></tr>
+      <tr><td><code>description</code></td><td><strong>oui, critique</strong></td><td>Une phrase claire de QUAND utiliser la skill — c'est le critère de sélection du modèle</td></tr>
+      <tr><td><code>version</code></td><td>non</td><td>Sémantique</td></tr>
+      <tr><td><code>author</code></td><td>non</td><td></td></tr>
+      <tr><td><code>tags</code></td><td>non</td><td>Liste YAML</td></tr>
+    </table>
+
+    <h2>La description est tout</h2>
+    <p>Le modèle ne lit <strong>pas</strong> le corps de la skill en permanence — il voit la <code>description</code> dans la liste des skills disponibles et décide d'"activer" la skill quand la tâche correspond. Une description vague = skill jamais utilisée. Une description précise = skill invoquée au bon moment.</p>
+    <div class="tip"><strong>Formule gagnante :</strong> "<em>Quoi faire + quand l'utiliser</em>". Ex. <code>"SQL query optimization advisor. Use when writing or tuning database queries."</code> — pas juste "Aide pour le SQL".</div>
+
+    <h2>Exemple complet — revue de code</h2>
+<pre><code>---
+name: code-review
+description: Rigorous code review checklist. Use when reviewing diffs, PRs or auditing code quality.
+version: 1.0.0
+author: Auralyne Test Lab
+tags: [review, quality]
+---
+
+# Code Review
+
+## Posture
+- Sois constructif et précis : chaque finding a un fichier:ligne et une suggestion.
+- Classe par sévérité : 🔴 bloquant · 🟠 important · 🟡 mineur · ⚪ nit.
+
+## Checklist
+
+### Correctness
+- [ ] Edge cases couverts (null, vide, bornes, overflow)
+- [ ] Gestion d'erreurs aux bonnes frontières (pas de try/catch fourre-tout)
+- [ ] Pas de race conditions ni d'états partagés non synchronisés
+
+### Sécurité
+- [ ] Pas d'injection (SQL, XSS, command, path traversal)
+- [ ] Pas de secrets en clair ni de logs de credentials
+- [ ] Validation des entrages à la frontière
+- [ ] AuthN/AuthZ vérifiées sur chaque route sensible
+
+### Performance
+- [ ] Pas de N+1 queries ni de boucles sur données distantes
+- [ ] Allocations inutiles en hot path
+- [ ] Pagination sur les grandes listes
+
+### Lisibilité
+- [ ] Noms explicites, fonctions courtes, une responsabilité par fonction
+- [ ] Commentaires seulement pour le « pourquoi », pas le « quoi »
+
+## Format de sortie
+Pour chaque finding : `fichier:ligne — sévérité — problème — suggestion`.
+Termine par un verdict : ✅ approve / ⚠️ approve with comments / ❌ request changes.</code></pre>
+
+    <h2>Où les skills vivent</h2>
+    <table>
+      <tr><th>Type</th><th>Emplacement</th><th>Comment</th></tr>
+      <tr><td><strong>Builtin core</strong></td><td><code>skills/core/&lt;id&gt;/SKILL.md</code></td><td>Livrées avec l'app (general, coding, reasoning, file-management, tool-usage)</td></tr>
+      <tr><td><strong>Builtin custom</strong></td><td><code>skills/&lt;id&gt;/SKILL.md</code></td><td>Installées via API/UI — persistées en DB pour l'état enabled</td></tr>
+      <tr><td><strong>Via pack</strong></td><td>installées dans <code>skills/</code> par le pack</td><td>trackées dans <code>pack.json → installed.skills</code></td></tr>
+    </table>
+
+    <h2>Activer / désactiver</h2>
+    <p>L'état enabled d'une skill custom est une <strong>préférence utilisateur</strong> en DB (<code>skill_prefs</code>) — pas un flag dans le fichier. Via l'API unifiée :</p>
+<pre><code>POST /api/v1/plugins/code-review/disable   <span class="c"># kind:"skill" routé vers SkillManager</span>
+POST /api/v1/plugins/code-review/enable</code></pre>
+    <p>Les skills builtin core ont leur propre toggle dans l'UI.</p>
+
+    <h2>Bonnes pratiques</h2>
+    <div class="cards">
+      <div class="card"><h3>Description = trigger</h3><p>Écrivez-la pour le modèle : verbes d'action + domaine + moment d'usage.</p></div>
+      <div class="card"><h3>Checklists actionnables</h3><p>Des cases à cocher concrètes > du prose. Le modèle les suit mieux.</p></div>
+      <div class="card"><h3>Un domaine par skill</h3><p>"Security review" et "API design" séparées — pas un fourre-tout "dev help".</p></div>
+      <div class="card"><h3>Format de sortie</h3><p>Spécifiez comment la skill veut ses résultats (tableau, verdict, sévérité).</p></div>
+    </div>
+
+    <h2>Scaffolder</h2>
+<pre><code>$ auralyne plugin init ./plugins/ma-skill --kind skill --name "Ma Skill" --description "…"
+<span class="c"># → crée SKILL.md avec frontmatter</span>
+
+$ auralyne plugins install ./plugins/ma-skill
+<span class="c"># → détecte SKILL.md → kind:"skill" → installée</span></code></pre>
+
+    <footer class="page-foot">← <a href="plugin-tools.html">Outils</a> · <a href="plugin-packs.html">Packs →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "id": "localai-io__llama-3-kimodo-ggml",
+  "name": "Llama-3-Kimodo-GGML",
+  "publisher": "LocalAI-io",
+  "description": "Llama-3-Kimodo GGML — function-calling tuned Llama-3.",
+  "repo_id": "LocalAI-io/Llama-3-Kimodo-GGML",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "ggml",
+    "gguf",
+    "llama-3",
+    "text-embeddings"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Llama-3-Kimodo-BF16.gguf",
+          "url": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML/resolve/main/Llama-3-Kimodo-BF16.gguf",
+          "size_bytes": 15177675936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15177675936
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Llama-3-Kimodo-Q8_0.gguf",
+          "url": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML/resolve/main/Llama-3-Kimodo-Q8_0.gguf",
+          "size_bytes": 8142058752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8142058752
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Llama-3-Kimodo-Q6_K.gguf",
+          "url": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML/resolve/main/Llama-3-Kimodo-Q6_K.gguf",
+          "size_bytes": 6324524288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6324524288
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Llama-3-Kimodo-Q5_K.gguf",
+          "url": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML/resolve/main/Llama-3-Kimodo-Q5_K.gguf",
+          "size_bytes": 5327811840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5327811840
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Llama-3-Kimodo-Q4_K.gguf",
+          "url": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML/resolve/main/Llama-3-Kimodo-Q4_K.gguf",
+          "size_bytes": 4389729536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4389729536
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Llama-3-Kimodo-Q4_K_M.gguf",
+          "url": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML/resolve/main/Llama-3-Kimodo-Q4_K_M.gguf",
+          "size_bytes": 5058327904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5058327904
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 71781,
+  "likes": 8,
+  "last_modified": "2026-10-29T16:23:42.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 71,781 downloads, 8 likes"
+}

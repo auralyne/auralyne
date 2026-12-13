@@ -1,0 +1,1211 @@
+{
+  "id": "unsloth__inkling-small-gguf",
+  "name": "Inkling-Small",
+  "publisher": "unsloth",
+  "description": "unsloth Inkling-Small.",
+  "repo_id": "unsloth/Inkling-Small-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "conversational",
+    "image-text-to-text",
+    "audio-text-to-text",
+    "moe",
+    "unsloth",
+    "inkling_mm_model",
+    "base_model:thinkingmachines/Inkling-Small",
+    "base_model:quantized:thinkingmachines/Inkling-Small",
+    "endpoints_compatible"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 276,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 527412980416,
+      "files": [
+        {
+          "filename": "BF16/Inkling-Small-BF16-00001-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00001-of-00011.gguf",
+          "size_bytes": 47703100768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00002-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00002-of-00011.gguf",
+          "size_bytes": 48038457728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00003-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00003-of-00011.gguf",
+          "size_bytes": 48433149632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00004-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00004-of-00011.gguf",
+          "size_bytes": 48378281088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00005-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00005-of-00011.gguf",
+          "size_bytes": 48121935104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00006-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00006-of-00011.gguf",
+          "size_bytes": 48030055328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00007-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00007-of-00011.gguf",
+          "size_bytes": 49987163584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00008-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00008-of-00011.gguf",
+          "size_bytes": 48009410592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00009-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00009-of-00011.gguf",
+          "size_bytes": 47954375136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00010-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00010-of-00011.gguf",
+          "size_bytes": 49584565664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-Small-BF16-00011-of-00011.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/BF16/Inkling-Small-BF16-00011-of-00011.gguf",
+          "size_bytes": 43172485792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 280278198720,
+      "files": [
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00001-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00001-of-00007.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00002-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00002-of-00007.gguf",
+          "size_bytes": 48620794176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00003-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00003-of-00007.gguf",
+          "size_bytes": 48648872416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00004-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00004-of-00007.gguf",
+          "size_bytes": 48648872448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00005-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00005-of-00007.gguf",
+          "size_bytes": 48648905216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00006-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00006-of-00007.gguf",
+          "size_bytes": 48648872448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Inkling-Small-Q8_0-00007-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/Q8_0/Inkling-Small-Q8_0-00007-of-00007.gguf",
+          "size_bytes": 37048895424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 239710890304,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00001-of-00006.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00002-of-00006.gguf",
+          "size_bytes": 49595665152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00003-of-00006.gguf",
+          "size_bytes": 49576767616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00004-of-00006.gguf",
+          "size_bytes": 49060884832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00005-of-00006.gguf",
+          "size_bytes": 49103682528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q6_K_XL/Inkling-Small-UD-Q6_K_XL-00006-of-00006.gguf",
+          "size_bytes": 42360903584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "MXFP4",
+      "total_bytes": 158039402688,
+      "files": [
+        {
+          "filename": "MXFP4_MOE/Inkling-Small-MXFP4_MOE-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/MXFP4_MOE/Inkling-Small-MXFP4_MOE-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "MXFP4_MOE/Inkling-Small-MXFP4_MOE-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/MXFP4_MOE/Inkling-Small-MXFP4_MOE-00002-of-00005.gguf",
+          "size_bytes": 48672441024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "MXFP4_MOE/Inkling-Small-MXFP4_MOE-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/MXFP4_MOE/Inkling-Small-MXFP4_MOE-00003-of-00005.gguf",
+          "size_bytes": 49011124640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "MXFP4_MOE/Inkling-Small-MXFP4_MOE-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/MXFP4_MOE/Inkling-Small-MXFP4_MOE-00004-of-00005.gguf",
+          "size_bytes": 49053889568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "MXFP4_MOE/Inkling-Small-MXFP4_MOE-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/MXFP4_MOE/Inkling-Small-MXFP4_MOE-00005-of-00005.gguf",
+          "size_bytes": 11288960864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 196090128608,
+      "files": [
+        {
+          "filename": "UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00002-of-00005.gguf",
+          "size_bytes": 48968571648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00003-of-00005.gguf",
+          "size_bytes": 49732540352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00004-of-00005.gguf",
+          "size_bytes": 49970777184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_M/Inkling-Small-UD-Q5_K_M-00005-of-00005.gguf",
+          "size_bytes": 47405252832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 184211859680,
+      "files": [
+        {
+          "filename": "UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00002-of-00005.gguf",
+          "size_bytes": 49151895424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00003-of-00005.gguf",
+          "size_bytes": 49873131968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00004-of-00005.gguf",
+          "size_bytes": 49873099200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_S/Inkling-Small-UD-Q5_K_S-00005-of-00005.gguf",
+          "size_bytes": 35300746496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 196660553952,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00002-of-00005.gguf",
+          "size_bytes": 48968571648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00003-of-00005.gguf",
+          "size_bytes": 49732540352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00004-of-00005.gguf",
+          "size_bytes": 49970777184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q5_K_XL/Inkling-Small-UD-Q5_K_XL-00005-of-00005.gguf",
+          "size_bytes": 47975678176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 162537607392,
+      "files": [
+        {
+          "filename": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00002-of-00005.gguf",
+          "size_bytes": 48810843872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00003-of-00005.gguf",
+          "size_bytes": 49237390240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00004-of-00005.gguf",
+          "size_bytes": 49458817088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00005-of-00005.gguf",
+          "size_bytes": 15017569600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 152337060032,
+      "files": [
+        {
+          "filename": "UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00002-of-00005.gguf",
+          "size_bytes": 49318227136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00003-of-00005.gguf",
+          "size_bytes": 49744773504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00004-of-00005.gguf",
+          "size_bytes": 49025660288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_S/Inkling-Small-UD-Q4_K_S-00005-of-00005.gguf",
+          "size_bytes": 4235412512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 163273894112,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00001-of-00005.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00002-of-00005.gguf",
+          "size_bytes": 49010259680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00003-of-00005.gguf",
+          "size_bytes": 49237390240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00004-of-00005.gguf",
+          "size_bytes": 49458817088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_XL/Inkling-Small-UD-Q4_K_XL-00005-of-00005.gguf",
+          "size_bytes": 15554440512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 119354964032,
+      "files": [
+        {
+          "filename": "UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00001-of-00004.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00002-of-00004.gguf",
+          "size_bytes": 49314368288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00003-of-00004.gguf",
+          "size_bytes": 49969966752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_M/Inkling-Small-UD-Q3_K_M-00004-of-00004.gguf",
+          "size_bytes": 20057642400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 119554379840,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00001-of-00004.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00002-of-00004.gguf",
+          "size_bytes": 49513784096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00003-of-00004.gguf",
+          "size_bytes": 49969966752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q3_K_XL/Inkling-Small-UD-Q3_K_XL-00004-of-00004.gguf",
+          "size_bytes": 20057642400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 78830168032,
+      "files": [
+        {
+          "filename": "UD-IQ1_M/Inkling-Small-UD-IQ1_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ1_M/Inkling-Small-UD-IQ1_M-00001-of-00003.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Inkling-Small-UD-IQ1_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ1_M/Inkling-Small-UD-IQ1_M-00002-of-00003.gguf",
+          "size_bytes": 49677482112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Inkling-Small-UD-IQ1_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ1_M/Inkling-Small-UD-IQ1_M-00003-of-00003.gguf",
+          "size_bytes": 29139699328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 74770081728,
+      "files": [
+        {
+          "filename": "UD-IQ1_S/Inkling-Small-UD-IQ1_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ1_S/Inkling-Small-UD-IQ1_S-00001-of-00003.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Inkling-Small-UD-IQ1_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ1_S/Inkling-Small-UD-IQ1_S-00002-of-00003.gguf",
+          "size_bytes": 49664952256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Inkling-Small-UD-IQ1_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ1_S/Inkling-Small-UD-IQ1_S-00003-of-00003.gguf",
+          "size_bytes": 25092142880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 82286274496,
+      "files": [
+        {
+          "filename": "UD-IQ2_XXS/Inkling-Small-UD-IQ2_XXS-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ2_XXS/Inkling-Small-UD-IQ2_XXS-00001-of-00003.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Inkling-Small-UD-IQ2_XXS-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ2_XXS/Inkling-Small-UD-IQ2_XXS-00002-of-00003.gguf",
+          "size_bytes": 49356483040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Inkling-Small-UD-IQ2_XXS-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ2_XXS/Inkling-Small-UD-IQ2_XXS-00003-of-00003.gguf",
+          "size_bytes": 32916804864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 107460376672,
+      "files": [
+        {
+          "filename": "UD-IQ3_S/Inkling-Small-UD-IQ3_S-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ3_S/Inkling-Small-UD-IQ3_S-00001-of-00004.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_S/Inkling-Small-UD-IQ3_S-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ3_S/Inkling-Small-UD-IQ3_S-00002-of-00004.gguf",
+          "size_bytes": 49727710976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_S/Inkling-Small-UD-IQ3_S-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ3_S/Inkling-Small-UD-IQ3_S-00003-of-00004.gguf",
+          "size_bytes": 49380428064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_S/Inkling-Small-UD-IQ3_S-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ3_S/Inkling-Small-UD-IQ3_S-00004-of-00004.gguf",
+          "size_bytes": 8339251040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 130090471520,
+      "files": [
+        {
+          "filename": "UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00001-of-00004.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00002-of-00004.gguf",
+          "size_bytes": 49491891360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00003-of-00004.gguf",
+          "size_bytes": 49543418720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_NL/Inkling-Small-UD-IQ4_NL-00004-of-00004.gguf",
+          "size_bytes": 31042174848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 127406116928,
+      "files": [
+        {
+          "filename": "UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00001-of-00004.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00002-of-00004.gguf",
+          "size_bytes": 49643935008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00003-of-00004.gguf",
+          "size_bytes": 49457258336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-IQ4_XS/Inkling-Small-UD-IQ4_XS-00004-of-00004.gguf",
+          "size_bytes": 28291936992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 87939835872,
+      "files": [
+        {
+          "filename": "UD-Q2_K_XL/Inkling-Small-UD-Q2_K_XL-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q2_K_XL/Inkling-Small-UD-Q2_K_XL-00001-of-00003.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Inkling-Small-UD-Q2_K_XL-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q2_K_XL/Inkling-Small-UD-Q2_K_XL-00002-of-00003.gguf",
+          "size_bytes": 49908961312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Inkling-Small-UD-Q2_K_XL-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q2_K_XL/Inkling-Small-UD-Q2_K_XL-00003-of-00003.gguf",
+          "size_bytes": 38017887968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 288419736000,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00001-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00001-of-00007.gguf",
+          "size_bytes": 12986592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00002-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00002-of-00007.gguf",
+          "size_bytes": 48620794176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00003-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00003-of-00007.gguf",
+          "size_bytes": 48648872416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00004-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00004-of-00007.gguf",
+          "size_bytes": 48648872448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00005-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00005-of-00007.gguf",
+          "size_bytes": 48648905216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00006-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00006-of-00007.gguf",
+          "size_bytes": 48648872448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00007-of-00007.gguf",
+          "url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q8_K_XL/Inkling-Small-UD-Q8_K_XL-00007-of-00007.gguf",
+          "size_bytes": 45190432704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Inkling-Small-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": false,
+  "downloads": 24002,
+  "likes": 101,
+  "last_modified": "2026-07-31T03:56:12.000Z",
+  "hardware_min_ram_gb": 76,
+  "hardware_rec_vram_gb": 78,
+  "notes": "HF: 24,002 downloads, 101 likes"
+}

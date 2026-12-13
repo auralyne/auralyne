@@ -1,0 +1,97 @@
+{
+  "id": "ggml-org__qwen3-omni-30b-a3b-instruct-gguf",
+  "name": "Qwen3-Omni-30B-A3B-Instruct",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Qwen3-Omni-30B-A3B-Instruct — omnimodal (text/image/audio/video).",
+  "repo_id": "ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:Qwen/Qwen3-Omni-30B-A3B-Instruct",
+    "base_model:quantized:Qwen/Qwen3-Omni-30B-A3B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3-Omni-30B-A3B-Instruct-bf16.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Omni-30B-A3B-Instruct-bf16.gguf",
+          "size_bytes": 61096856576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 61096856576
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-Omni-30B-A3B-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Omni-30B-A3B-Instruct-Q8_0.gguf",
+          "size_bytes": 32484494336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32484494336
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Omni-30B-A3B-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Omni-30B-A3B-Instruct-Q4_K_M.gguf",
+          "size_bytes": 18557053952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18557053952
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 122440,
+  "likes": 23,
+  "last_modified": "2026-04-13T00:07:43.000Z",
+  "hardware_min_ram_gb": 20,
+  "hardware_rec_vram_gb": 22,
+  "notes": "HF: 122,440 downloads, 23 likes"
+}

@@ -1,0 +1,452 @@
+{
+  "id": "unsloth__devstral-small-2-24b-instruct-2512-gguf",
+  "name": "Devstral-Small-2-24B-Instruct-2512",
+  "publisher": "unsloth",
+  "description": "unsloth Devstral-Small-2-24B — Mistral agentic coder.",
+  "repo_id": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "mistral3",
+    "mistral-common",
+    "unsloth",
+    "mistral",
+    "arxiv:2501.19399",
+    "base_model:mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "base_model:quantized:mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "endpoints_compatible",
+    "fp8",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 47154056032,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-BF16.gguf",
+          "size_bytes": 47154056032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 25055317152,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf",
+          "size_bytes": 25055317152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 20788923552,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
+          "size_bytes": 20788923552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 16764521632,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q5_K_M.gguf",
+          "size_bytes": 16764521632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 16304950432,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q5_K_S.gguf",
+          "size_bytes": 16304950432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 16766364832,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-Q5_K_XL.gguf",
+          "size_bytes": 16766364832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 13494766752,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_0.gguf",
+          "size_bytes": 13494766752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 14873644192,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_1.gguf",
+          "size_bytes": 14873644192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 14334446752,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+          "size_bytes": 14334446752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 13549816992,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+          "size_bytes": 13549816992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 14506151072,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-Q4_K_XL.gguf",
+          "size_bytes": 14506151072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 11474619552,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q3_K_M.gguf",
+          "size_bytes": 11474619552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 10400812192,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q3_K_S.gguf",
+          "size_bytes": 10400812192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 11851410592,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-Q3_K_XL.gguf",
+          "size_bytes": 11851410592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 13468552352,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-IQ4_NL.gguf",
+          "size_bytes": 13468552352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 12780424352,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-IQ4_XS.gguf",
+          "size_bytes": 12780424352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 6017846432,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-IQ1_M.gguf",
+          "size_bytes": 6017846432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 5559094432,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-IQ1_S.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-IQ1_S.gguf",
+          "size_bytes": 5559094432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 6751440032,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-IQ2_XXS.gguf",
+          "size_bytes": 6751440032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 9292680352,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-Q2_K_XL.gguf",
+          "size_bytes": 9292680352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 28992392352,
+      "files": [
+        {
+          "filename": "Devstral-Small-2-24B-Instruct-2512-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-UD-Q8_K_XL.gguf",
+          "size_bytes": 28992392352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": false,
+  "downloads": 150923,
+  "likes": 206,
+  "last_modified": "2025-12-15T10:16:01.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 150,923 downloads, 206 likes"
+}

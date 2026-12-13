@@ -1,0 +1,396 @@
+{
+  "id": "bartowski__mimo-v2.6-distill-qwen-9b-gguf",
+  "name": "MiMo-V2.6-Distill-Qwen-9B",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of MiMo-V2.6-Distill-Qwen-9B — Xiaomi MiMo distilled on Qwen, strong 9B.",
+  "repo_id": "bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "mimo_v2",
+    "agentic",
+    "distillation",
+    "supervised-fine-tuning",
+    "code",
+    "tool-use",
+    "image-text-to-text",
+    "base_model:XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "base_model:quantized:XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 17920693440,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-bf16.gguf",
+          "size_bytes": 17920693440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 9545979424,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q8_0.gguf",
+          "size_bytes": 9545979424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 8106579488,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q6_K_L.gguf",
+          "size_bytes": 8106579488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 6876124704,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q5_K_M.gguf",
+          "size_bytes": 6876124704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 6496015904,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q5_K_S.gguf",
+          "size_bytes": 6496015904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 5482829344,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q4_0.gguf",
+          "size_bytes": 5482829344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 5944858144,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q4_1.gguf",
+          "size_bytes": 5944858144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 6202021408,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q4_K_L.gguf",
+          "size_bytes": 6202021408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 5841049120,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q4_K_M.gguf",
+          "size_bytes": 5841049120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 5483255328,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q4_K_S.gguf",
+          "size_bytes": 5483255328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4659156512,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q3_K_L.gguf",
+          "size_bytes": 4659156512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4479948320,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q3_K_M.gguf",
+          "size_bytes": 4479948320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 4260304416,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q3_K_S.gguf",
+          "size_bytes": 4260304416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 4846458400,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-IQ3_M.gguf",
+          "size_bytes": 4846458400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 5825058336,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-IQ4_NL.gguf",
+          "size_bytes": 5825058336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 5227304480,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-IQ4_XS.gguf",
+          "size_bytes": 5227304480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3644380704,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-Q2_K.gguf",
+          "size_bytes": 3644380704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 4268037664,
+      "files": [
+        {
+          "filename": "MiMo-V2.6-Distill-Qwen-9B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/resolve/main/MiMo-V2.6-Distill-Qwen-9B-IQ3_XS.gguf",
+          "size_bytes": 4268037664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": true,
+  "downloads": 991748,
+  "likes": 204,
+  "last_modified": "2026-09-21T22:44:19.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 991,748 downloads, 204 likes"
+}

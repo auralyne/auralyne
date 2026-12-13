@@ -1,0 +1,100 @@
+{
+  "id": "ggml-org__inkling-2-mini-gguf",
+  "name": "Inkling-2-Mini",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Inkling-2-Mini — small efficient model.",
+  "repo_id": "ggml-org/Inkling-2-Mini-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "image-text-to-text",
+    "base_model:thinkingmachines/Inkling-2-Mini",
+    "base_model:quantized:thinkingmachines/Inkling-2-Mini",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-BF16.gguf",
+          "size_bytes": 52226509504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 52226509504
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q8_0.gguf",
+          "size_bytes": 27820099264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 27820099264
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-IQ4_NL.gguf",
+          "url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ4_NL.gguf",
+          "size_bytes": 17627940768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17627940768
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 762906,
+  "likes": 88,
+  "last_modified": "2026-11-21T15:47:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 762,906 downloads, 88 likes"
+}

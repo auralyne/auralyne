@@ -1,0 +1,237 @@
+{
+  "id": "mradermacher__huihui-qwen3.6-35b-a3b-abliterated-gguf",
+  "name": "Huihui-Qwen3.6-35B-A3B-abliterated",
+  "publisher": "mradermacher",
+  "description": "Abliterated Huihui-Qwen3.6-35B-A3B.",
+  "repo_id": "mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "en",
+    "base_model:huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated",
+    "base_model:quantized:huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q8_0.gguf",
+          "size_bytes": 36903140224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 36903140224
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q6_K.gguf",
+          "size_bytes": 28514153344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28514153344
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q5_K_M.gguf",
+          "size_bytes": 24729131904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24729131904
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q5_K_S.gguf",
+          "size_bytes": 23981284224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23981284224
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q4_K_M.gguf",
+          "size_bytes": 21166758784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 21166758784
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q4_K_S.gguf",
+          "size_bytes": 19889904512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19889904512
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q3_K_L.gguf",
+          "size_bytes": 18115330944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18115330944
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q3_K_M.gguf",
+          "size_bytes": 16764765056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16764765056
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q3_K_S.gguf",
+          "size_bytes": 15182185344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15182185344
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.IQ4_XS.gguf",
+          "size_bytes": 18939313024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18939313024
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.Q2_K.gguf",
+          "size_bytes": 12939594624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12939594624
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 86665,
+  "likes": 18,
+  "last_modified": "2026-10-09T20:19:12.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 86,665 downloads, 18 likes"
+}

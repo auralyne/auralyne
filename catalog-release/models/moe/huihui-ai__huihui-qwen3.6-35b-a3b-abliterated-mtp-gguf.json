@@ -1,0 +1,188 @@
+{
+  "id": "huihui-ai__huihui-qwen3.6-35b-a3b-abliterated-mtp-gguf",
+  "name": "Huihui-Qwen3.6-35B-A3B-abliterated-MTP",
+  "publisher": "huihui-ai",
+  "description": "Abliterated MTP of Qwen3.6-35B-A3B.",
+  "repo_id": "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "GGUF",
+    "MTP",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.6-35B-A3B",
+    "base_model:quantized:Qwen/Qwen3.6-35B-A3B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-f16.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-f16.gguf",
+          "size_bytes": 71065941536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 71065941536
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q8_0.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q8_0.gguf",
+          "size_bytes": 37801096416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37801096416
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q6_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q6_K.gguf",
+          "size_bytes": 29207678176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 29207678176
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf",
+          "size_bytes": 25346479328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25346479328
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf",
+          "size_bytes": 21712409824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21712409824
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q3_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q3_K.gguf",
+          "size_bytes": 17165606112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17165606112
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q2_K.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q2_K.gguf",
+          "size_bytes": 13246129376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13246129376
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "patch-unsloth/patch-unsloth-all/Huihui-Qwen3.6-35B-A3B-abliterated-patch-all-0.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/main/patch-unsloth/patch-unsloth-all/Huihui-Qwen3.6-35B-A3B-abliterated-patch-all-0.gguf",
+          "size_bytes": 19928268384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19928268384
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 57,
+  "is_new": true,
+  "downloads": 4250081,
+  "likes": 148,
+  "last_modified": "2026-11-10T02:07:36.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 4,250,081 downloads, 148 likes"
+}

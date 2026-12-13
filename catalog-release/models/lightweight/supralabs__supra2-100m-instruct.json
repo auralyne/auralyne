@@ -1,0 +1,68 @@
+{
+  "id": "supralabs__supra2-100m-instruct",
+  "name": "Supra2-100M-Instruct",
+  "publisher": "SupraLabs",
+  "description": "SupraLabs Supra2-100M — tiny instruct, demo-grade.",
+  "repo_id": "SupraLabs/Supra2-100M-Instruct",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "qwen3",
+    "text-generation",
+    "small",
+    "supra",
+    "supra2",
+    "sota",
+    "instruct",
+    "chat",
+    "chatml"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Supra2-100M-SFT-F16.gguf",
+          "url": "https://huggingface.co/SupraLabs/Supra2-100M-Instruct/resolve/main/Supra2-100M-SFT-F16.gguf",
+          "size_bytes": 202580384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 202580384
+    }
+  ],
+  "recommended_quant": "F16",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/SupraLabs/Supra2-100M-Instruct",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 97998,
+  "likes": 64,
+  "last_modified": "2026-08-05T10:34:14.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 97,998 downloads, 64 likes"
+}

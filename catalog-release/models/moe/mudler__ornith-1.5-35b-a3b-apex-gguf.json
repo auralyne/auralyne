@@ -1,0 +1,70 @@
+{
+  "id": "mudler__ornith-1.5-35b-a3b-apex-gguf",
+  "name": "Ornith-1.5-35B-A3B-APEX",
+  "publisher": "mudler",
+  "description": "APEX quant of Ornith-1.5-35B-A3B.",
+  "repo_id": "mudler/Ornith-1.5-35B-A3B-APEX-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "apex",
+    "moe",
+    "mixture-of-experts",
+    "qwen3",
+    "vlm",
+    "vision",
+    "base_model:ornith-ai/Ornith-1.5-35B-A3B",
+    "base_model:quantized:ornith-ai/Ornith-1.5-35B-A3B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "APEX-I",
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-APEX-I-Balanced.gguf",
+          "url": "https://huggingface.co/mudler/Ornith-1.5-35B-A3B-APEX-GGUF/resolve/main/Ornith-1.5-35B-A3B-APEX-I-Balanced.gguf",
+          "size_bytes": 25268441312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 25268441312
+    }
+  ],
+  "recommended_quant": "APEX-I",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mudler/Ornith-1.5-35B-A3B-APEX-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 311993,
+  "likes": 42,
+  "last_modified": "2026-08-20T12:43:36.000Z",
+  "hardware_min_ram_gb": 15,
+  "hardware_rec_vram_gb": 17,
+  "notes": "HF: 311,993 downloads, 42 likes"
+}

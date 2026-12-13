@@ -1,0 +1,68 @@
+{
+  "id": "hugging-quants__llama-3.2-1b-instruct-q4_k_m-gguf",
+  "name": "Llama-3.2-1B-Instruct-Q4_K_M",
+  "publisher": "hugging-quants",
+  "description": "Q4_K_M of Llama-3.2-1B — tiny, dated.",
+  "repo_id": "hugging-quants/Llama-3.2-1B-Instruct-Q4_K_M-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "facebook",
+    "meta",
+    "pytorch",
+    "llama",
+    "llama-3",
+    "llama-cpp",
+    "gguf-my-repo",
+    "text-generation",
+    "en",
+    "de",
+    "fr"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "llama-3.2-1b-instruct-q4_k_m.gguf",
+          "url": "https://huggingface.co/hugging-quants/Llama-3.2-1B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-1b-instruct-q4_k_m.gguf",
+          "size_bytes": 807690656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 807690656
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/hugging-quants/Llama-3.2-1B-Instruct-Q4_K_M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 44417,
+  "likes": 36,
+  "last_modified": "2024-09-25T16:15:26.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 44,417 downloads, 36 likes"
+}

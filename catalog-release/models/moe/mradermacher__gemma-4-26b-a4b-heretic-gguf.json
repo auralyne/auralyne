@@ -1,0 +1,349 @@
+{
+  "id": "mradermacher__gemma-4-26b-a4b-heretic-gguf",
+  "name": "gemma-4-26b-a4b-heretic",
+  "publisher": "mradermacher",
+  "description": "Heretic gemma-4-26B-A4B.",
+  "repo_id": "mradermacher/gemma-4-26b-a4b-heretic-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "en",
+    "base_model:wraith-painter/gemma-4-26b-a4b-heretic",
+    "base_model:quantized:wraith-painter/gemma-4-26b-a4b-heretic",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q8_0.gguf",
+          "size_bytes": 26859859584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q8_0.gguf",
+          "size_bytes": 26859861600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 53719721184
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q6_K.gguf",
+          "size_bytes": 22638399616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q6_K.gguf",
+          "size_bytes": 22638401632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 45276801248
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q5_K_M.gguf",
+          "size_bytes": 19132890752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q5_K_M.gguf",
+          "size_bytes": 19132892768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 38265783520
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q5_K_S.gguf",
+          "size_bytes": 17986733696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q5_K_S.gguf",
+          "size_bytes": 17986735712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 35973469408
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q4_K_M.gguf",
+          "size_bytes": 16796016256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q4_K_M.gguf",
+          "size_bytes": 16796018272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 33592034528
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q4_K_S.gguf",
+          "size_bytes": 15464825472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q4_K_S.gguf",
+          "size_bytes": 15464827488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 30929652960
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q3_K_L.gguf",
+          "size_bytes": 13824488576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q3_K_L.gguf",
+          "size_bytes": 13824490592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27648979168
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q3_K_M.gguf",
+          "size_bytes": 13286733952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q3_K_M.gguf",
+          "size_bytes": 13286735968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26573469920
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q3_K_S.gguf",
+          "size_bytes": 12222409856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q3_K_S.gguf",
+          "size_bytes": 12222411872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24444821728
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.IQ4_XS.gguf",
+          "size_bytes": 14063809152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.IQ4_XS.gguf",
+          "size_bytes": 14063811168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28127620320
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "gemma-4-26b-a4b-heretic.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/gemma-4-26b-a4b-heretic.Q2_K.gguf",
+          "size_bytes": 10582737536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Gemma-4-26B-A4B-Heretic.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF/resolve/main/Gemma-4-26B-A4B-Heretic.Q2_K.gguf",
+          "size_bytes": 10582739552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21165477088
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/gemma-4-26b-a4b-heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 29212,
+  "likes": 1,
+  "last_modified": "2026-11-13T22:02:44.000Z",
+  "hardware_min_ram_gb": 23,
+  "hardware_rec_vram_gb": 25,
+  "notes": "HF: 29,212 downloads, 1 likes"
+}

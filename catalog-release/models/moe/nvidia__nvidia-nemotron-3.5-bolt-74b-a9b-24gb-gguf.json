@@ -1,0 +1,70 @@
+{
+  "id": "nvidia__nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "publisher": "nvidia",
+  "description": "Nemotron-3.5-Bolt-74B-A9B 24GB — MoE tuned for 24GB VRAM.",
+  "repo_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "nemotron-3.5",
+    "image-text-to-text",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "ja"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 74,
+  "active_params_b": 9,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+          "size_bytes": 22018326528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 22018326528
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": true,
+  "downloads": 188328,
+  "likes": 153,
+  "last_modified": "2026-10-15T18:10:28.000Z",
+  "hardware_min_ram_gb": 24,
+  "hardware_rec_vram_gb": 26,
+  "notes": "HF: 188,328 downloads, 153 likes"
+}

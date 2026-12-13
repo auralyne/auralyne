@@ -1,0 +1,433 @@
+// Auralyne GPU Fit engine — replaces llama.cpp's own --fit for models the
+// user has not manually configured.
+//
+// Given the model file (+ optional mmproj), the requested context and the
+// VRAM reservable RIGHT NOW, it computes:
+//   1. the largest context (never below MIN_FIT_CTX) at which weights +
+//      mmproj + KV + compute buffers still fit on the GPUs,
+//   2. otherwise the maximum layer offload (rest stays on CPU — the GPU
+//      still does all the work it can).
+//
+// Estimates are conservative and labelled as such; they mirror
+// allocation::estimate_model but are evaluated per candidate context.
+use crate::gpu::allocation;
+use crate::gpu::compatibility;
+use crate::gpu::types::GpuDevice;
+use serde::Serialize;
+use std::path::PathBuf;
+
+/// Hard floor for context auto-reduction, per product requirement: coding
+/// sessions need enough room for the system prompt, all tool definitions
+/// and a working history — below ~12k the model starts hallucinating tool
+/// calls, so the engine prefers partial/MoE offload over a smaller ctx.
+pub const MIN_FIT_CTX: usize = 12_000;
+
+/// VRAM kept free on top of the per-device estimate: a percentage plus a
+/// fixed margin for OS/desktop peaks and allocator overhead.
+const RESERVE_PCT: f64 = 0.03;
+const RESERVE_FIXED: u64 = 256 * 1024 * 1024;
+/// Conservative KV bytes/token when GGUF metadata is unreadable.
+const KV_FALLBACK_BYTES_PER_TOKEN: u64 = 20_000;
+
+#[derive(Debug, Clone)]
+pub struct FitRequest {
+    pub model_path: PathBuf,
+    pub mmproj_path: Option<PathBuf>,
+    pub requested_ctx: usize,
+    pub cache_type_k: String,
+    pub cache_type_v: String,
+    /// GPUs currently visible (already probed by the caller).
+    pub devices: Vec<GpuDevice>,
+    /// True when the user pinned a custom context — preferred, but the
+    /// engine may still reduce it when no GPU offload plan fits at the
+    /// requested size.
+    pub ctx_locked: bool,
+    /// Manual --n-gpu-layers (>= 0). None = let the engine decide.
+    pub ngl_locked: Option<i32>,
+    /// Budget scale in per-mille (1000 = full). Reduced automatically
+    /// when llama-server hits a GPU allocation failure and retries.
+    pub budget_milli: u32,
+}
+
+/// Result of the fit computation. Serialized to the frontend for the
+/// "model too big" confirmation popup.
+#[derive(Debug, Clone, Serialize)]
+pub struct FitComputation {
+    /// Context size to spawn with (<= requested_ctx).
+    pub ctx_size: usize,
+    /// Context the user/config asked for, before any reduction.
+    pub requested_ctx: usize,
+    /// --n-gpu-layers to spawn with: -1 = all layers, N = partial offload.
+    pub gpu_layers: i32,
+    /// llama.cpp device names to pass via --device (empty = llama default).
+    pub device_names: Vec<String>,
+    /// Capacity-proportional fractions aligned with device_names.
+    pub tensor_split: Vec<f64>,
+    pub weights_bytes: u64,
+    pub mmproj_bytes: u64,
+    pub kv_bytes: u64,
+    pub compute_bytes: u64,
+    pub budget_bytes: u64,
+    pub total_layers: Option<u64>,
+    /// Context had to be reduced below the request.
+    pub ctx_reduced: bool,
+    /// Some layers stay on CPU (weights do not fully fit).
+    pub partial_offload: bool,
+    /// MoE plan: number of leading layers whose expert weights stay in
+    /// CPU RAM (--n-cpu-moe N). -1 = no MoE offload. All other tensors —
+    /// including the remaining layers' experts — go to the GPU.
+    pub n_cpu_moe: i32,
+    /// True when anything differs from "all layers + requested ctx on GPU".
+    pub needs_fit: bool,
+    /// Everything (weights + mmproj + KV + buffers) fits on the GPUs.
+    pub fits_on_gpu: bool,
+    /// No usable GPU — inference stays on CPU.
+    pub cpu_only: bool,
+}
+
+/// Usable GPUs with a llama.cpp backend, in priority order.
+fn usable_gpus(devices: &[GpuDevice]) -> Vec<(&GpuDevice, String)> {
+    devices
+        .iter()
+        .filter(|d| !d.is_software)
+        .filter_map(|d| compatibility::preferred_device_name(d).map(|n| (d, n)))
+        .collect()
+}
+
+/// Context candidates, largest first: the request, then stepped reductions
+/// down to MIN_FIT_CTX. Locked or already-small contexts yield a single entry.
+fn ctx_candidates(requested: usize, locked: bool) -> Vec<usize> {
+    if locked || requested <= MIN_FIT_CTX {
+        // Even a small/locked request is floored at MIN_FIT_CTX: the
+        // product minimum context is 12k, not the configured value.
+        return vec![requested.max(MIN_FIT_CTX).max(1)];
+    }
+    let mut v: Vec<usize> = vec![requested];
+    for c in [
+        requested * 3 / 4,
+        requested / 2,
+        12_000,
+        8_192,
+        6_144,
+        MIN_FIT_CTX,
+    ] {
+        if c >= MIN_FIT_CTX && c < requested {
+            v.push(c);
+        }
+    }
+    v.sort_unstable_by(|a, b| b.cmp(a));
+    v.dedup();
+    v
+}
+
+/// GPU-resident weight bytes for a MoE model under `--cpu-moe`: expert
+/// tensors stay in CPU RAM, everything else (attention, routers, dense or
+/// shared FFN, embeddings, output head) still lands on the GPU.
+/// Returns None for dense models or missing geometry. The dense share is
+/// deliberately overestimated — undercharging the GPU budget would produce
+/// a spawn that OOMs instead of falling back to layer offload.
+fn moe_gpu_weights_bytes(
+    dims: &crate::models::gguf_meta::GgufDims,
+    weights_bytes: u64,
+) -> Option<u64> {
+    let layers = dims.block_count?;
+    let embd = dims.embedding_length?;
+    let experts = dims.expert_count.filter(|e| *e > 1)?;
+    let d_ff_exp = dims.expert_feed_forward_length?;
+    if layers == 0 || embd == 0 || d_ff_exp == 0 {
+        return None;
+    }
+
+    // Params per expert per layer ≈ gate/up/down × embd × d_ff_exp.
+    let expert_params =
+        layers as f64 * experts as f64 * 3.0 * embd as f64 * d_ff_exp as f64;
+
+    // Dense side per layer: attention projections (q+o at full width, k/v
+    // scaled by the GQA ratio) + dense/shared FFN when declared.
+    let heads = dims.head_count.unwrap_or(0);
+    let kv_heads = dims.head_count_kv.unwrap_or(heads);
+    let kv_ratio = if heads > 0 {
+        (kv_heads as f64 / heads as f64).min(1.0)
+    } else {
+        1.0
+    };
+    let attn = embd as f64 * embd as f64 * (2.0 + 2.0 * kv_ratio);
+    let dense_ffn = dims
+        .feed_forward_length
+        .map(|f| embd as f64 * f as f64 * 3.0)
+        .unwrap_or(0.0);
+    // +25% margin on the dense estimate plus a flat allowance for
+    // embeddings/output head — keeps the GPU charge conservative.
+    let dense_params = layers as f64 * (attn + dense_ffn) * 1.25 + embd as f64 * 262_144.0;
+
+    let total = expert_params + dense_params;
+    if total <= 0.0 {
+        return None;
+    }
+    let dense_share = dense_params / total;
+    // Sanity clamp: experts must dominate a real MoE; if the geometry
+    // says otherwise the dims are probably misread — don't trust it.
+    if dense_share > 0.6 {
+        return None;
+    }
+    Some((weights_bytes as f64 * dense_share) as u64)
+}
+
+pub fn compute(req: &FitRequest) -> FitComputation {
+    let model_path = req.model_path.clone();
+    let weights_bytes = allocation::model_total_bytes(&model_path);
+    let mmproj_bytes = req
+        .mmproj_path
+        .as_ref()
+        .and_then(|p| std::fs::metadata(crate::paths::fs_friendly(p)).ok())
+        .map(|m| m.len())
+        .unwrap_or(0);
+    let dims = crate::models::gguf_meta::read_dims(&model_path);
+    let total_layers = dims.as_ref().and_then(|d| d.block_count);
+    // Compute/graph buffers scale with the batch, not the weights: on a
+    // 27B model ~0.5 GiB is realistic, weights/12 (~1.1 GiB) was ~2x over.
+    let compute_bytes = (weights_bytes / 24).clamp(256 * 1024 * 1024, 512 * 1024 * 1024);
+
+    let kv_at = |ctx: usize| -> u64 {
+        dims.as_ref()
+            .and_then(|d| allocation::estimate_kv_bytes(d, ctx, &req.cache_type_k, &req.cache_type_v))
+            .unwrap_or((ctx as u64).saturating_mul(KV_FALLBACK_BYTES_PER_TOKEN))
+    };
+
+    // ---- GPU budget: sum of per-device usable capacity minus reserve ----
+    let gpus = usable_gpus(&req.devices);
+    let mut budget = 0u64;
+    let mut device_names = Vec::new();
+    let mut fractions = Vec::new();
+    for (gpu, name) in &gpus {
+        let cap = allocation::usable_capacity(gpu).unwrap_or(0);
+        let usable = cap.saturating_sub((cap as f64 * RESERVE_PCT) as u64 + RESERVE_FIXED);
+        if usable == 0 {
+            continue;
+        }
+        budget += usable;
+        device_names.push(name.clone());
+        fractions.push(usable as f64);
+    }
+    let total_cap: f64 = fractions.iter().sum();
+    if total_cap > 0.0 {
+        fractions = fractions.iter().map(|f| f / total_cap).collect();
+    }
+    // OOM-retry hook: a previous spawn may have failed on VRAM allocation,
+    // in which case the caller shrinks the budget and recomputes.
+    let budget = budget
+        .saturating_mul(req.budget_milli.max(1) as u64)
+        / 1000;
+
+    if gpus.is_empty() || budget == 0 {
+        // No usable GPU: nothing to fit — llama.cpp runs on CPU anyway.
+        return FitComputation {
+            ctx_size: req.requested_ctx.max(1),
+            requested_ctx: req.requested_ctx,
+            gpu_layers: -1,
+            device_names: Vec::new(),
+            tensor_split: Vec::new(),
+            weights_bytes,
+            mmproj_bytes,
+            kv_bytes: kv_at(req.requested_ctx),
+            compute_bytes,
+            budget_bytes: 0,
+            total_layers,
+            ctx_reduced: false,
+            partial_offload: false,
+            n_cpu_moe: -1,
+            needs_fit: false,
+            fits_on_gpu: false,
+            cpu_only: true,
+        };
+    }
+
+    // Phase solver over a context-candidate ladder (largest first):
+    // A = everything on GPU, A2 = MoE expert offload, B = partial layer
+    // offload at the smallest candidate.
+    let solve = |candidates: &[usize]| -> FitComputation {
+    // ---- Phase A: everything on GPU, largest fitting context first ----
+    // With a manually pinned layer count only that fraction of the weights
+    // actually lands on the GPU — budget accordingly.
+    let gpu_weights = match (req.ngl_locked, total_layers) {
+        (Some(n), Some(tl)) if tl > 0 && n >= 0 => {
+            weights_bytes.saturating_mul(n as u64) / tl as u64
+        }
+        _ => weights_bytes,
+    };
+    for &ctx in candidates {
+        let need = gpu_weights
+            .saturating_add(mmproj_bytes)
+            .saturating_add(kv_at(ctx))
+            .saturating_add(compute_bytes);
+        if need <= budget {
+            return FitComputation {
+                ctx_size: ctx,
+                requested_ctx: req.requested_ctx,
+                gpu_layers: req.ngl_locked.unwrap_or(-1),
+                device_names: device_names.clone(),
+                tensor_split: fractions.clone(),
+                weights_bytes,
+                mmproj_bytes,
+                kv_bytes: kv_at(ctx),
+                compute_bytes,
+                budget_bytes: budget,
+                total_layers,
+                ctx_reduced: ctx < req.requested_ctx,
+                partial_offload: false,
+                n_cpu_moe: -1,
+                needs_fit: ctx < req.requested_ctx,
+                fits_on_gpu: true,
+                cpu_only: false,
+            };
+        }
+    }
+
+    // ---- Phase A2: MoE models — fill VRAM with expert layers ----
+    // When no context fits ALL weights, --n-cpu-moe beats layer-splitting
+    // for MoE: every layer's attention/router/dense FFN still runs on the
+    // GPU, and only a PREFIX of layers keeps its expert FFN weights in CPU
+    // RAM. We size N so the GPU-resident share (dense + remaining experts
+    // + mmproj + KV + buffers) fits the budget — the larger the requested
+    // context, the fewer expert layers fit, but the plan adapts.
+    if req.ngl_locked.is_none() {
+        if let Some(dense_gpu) =
+            dims.as_ref().and_then(|d| moe_gpu_weights_bytes(d, weights_bytes))
+        {
+            if let (Some(layers), Some(expert_total)) = (
+                total_layers,
+                weights_bytes.checked_sub(dense_gpu),
+            ) {
+                if layers > 0 && expert_total > 0 {
+                    // Per-layer expert bytes: embeddings/output head live in
+                    // the dense estimate, so this slightly overstates each
+                    // layer's experts — conservative for VRAM sizing.
+                    let per_layer_expert = expert_total / layers;
+                    for &ctx in candidates {
+                        let fixed = dense_gpu
+                            .saturating_add(mmproj_bytes)
+                            .saturating_add(kv_at(ctx))
+                            .saturating_add(compute_bytes);
+                        if fixed > budget {
+                            continue; // even the dense stack doesn't fit — Phase B
+                        }
+                        // 10% safety margin on the expert share: estimates
+                        // are best-effort and an OOM retry is costly.
+                        let avail = budget.saturating_sub(fixed) * 9 / 10;
+                        let gpu_expert_layers = (avail / per_layer_expert).min(layers);
+                        let n_cpu = layers.saturating_sub(gpu_expert_layers) as i32;
+                        println!(
+                            "[FIT] MoE plan: {:.1}GiB dense + {} expert layers on GPU, {} layers' experts on CPU",
+                            dense_gpu as f64 / 1073741824.0,
+                            gpu_expert_layers,
+                            n_cpu,
+                        );
+                        return FitComputation {
+                            ctx_size: ctx,
+                            requested_ctx: req.requested_ctx,
+                            gpu_layers: -1,
+                            device_names: device_names.clone(),
+                            tensor_split: fractions.clone(),
+                            weights_bytes,
+                            mmproj_bytes,
+                            kv_bytes: kv_at(ctx),
+                            compute_bytes,
+                            budget_bytes: budget,
+                            total_layers,
+                            ctx_reduced: ctx < req.requested_ctx,
+                            partial_offload: false,
+                            n_cpu_moe: n_cpu,
+                            needs_fit: true,
+                            fits_on_gpu: false,
+                            cpu_only: false,
+                        };
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- Phase B: smallest allowed context + max layer offload ----
+    let ctx_final = *candidates.last().unwrap_or(&req.requested_ctx.max(1));
+    let kv_final = kv_at(ctx_final);
+    let avail_for_weights = budget.saturating_sub(
+        mmproj_bytes.saturating_add(kv_final).saturating_add(compute_bytes),
+    );
+
+    // Borderline case: the estimates say "almost fits" (deficit < ~3% of
+    // the weights). Partial offload is drastically slower than full
+    // offload on Vulkan (per-token CPU<->GPU sync), so prefer a real
+    // attempt at full residency: if VRAM truly runs out, the spawn fails
+    // and the caller retries automatically with a reduced budget.
+    if req.ngl_locked.is_none()
+        && weights_bytes.saturating_sub(avail_for_weights) <= weights_bytes / 33
+    {
+        return FitComputation {
+            ctx_size: ctx_final,
+            requested_ctx: req.requested_ctx,
+            gpu_layers: -1,
+            device_names: device_names.clone(),
+            tensor_split: fractions.clone(),
+            weights_bytes,
+            mmproj_bytes,
+            kv_bytes: kv_final,
+            compute_bytes,
+            budget_bytes: budget,
+            total_layers,
+            ctx_reduced: ctx_final < req.requested_ctx,
+            partial_offload: false,
+            n_cpu_moe: -1,
+            needs_fit: ctx_final < req.requested_ctx,
+            fits_on_gpu: false,
+            cpu_only: false,
+        };
+    }
+
+    let computed_ngl = match (total_layers, weights_bytes.checked_div(total_layers.unwrap_or(1))) {
+        (Some(tl), Some(per_layer)) if tl > 0 && per_layer > 0 => {
+            let layers = (avail_for_weights / per_layer) as i64;
+            layers.clamp(0, tl as i64) as i32
+        }
+        _ => -1, // unknown layer count: let llama.cpp distribute
+    };
+    let gpu_layers = req.ngl_locked.unwrap_or(computed_ngl);
+    let partial = gpu_layers >= 0
+        && total_layers.map(|tl| gpu_layers < tl as i32).unwrap_or(true);
+    let ctx_reduced = ctx_final < req.requested_ctx;
+
+    FitComputation {
+        ctx_size: ctx_final,
+        requested_ctx: req.requested_ctx,
+        gpu_layers,
+        device_names: device_names.clone(),
+        tensor_split: fractions.clone(),
+        weights_bytes,
+        mmproj_bytes,
+        kv_bytes: kv_final,
+        compute_bytes,
+        budget_bytes: budget,
+        total_layers,
+        ctx_reduced,
+        partial_offload: partial,
+        n_cpu_moe: -1,
+        needs_fit: ctx_reduced || partial,
+        fits_on_gpu: false,
+        cpu_only: false,
+    }
+    };
+
+    let locked_candidates = ctx_candidates(req.requested_ctx, req.ctx_locked);
+    let mut out = solve(&locked_candidates);
+
+    // A pinned context is a preference, not a hard floor: it is only kept
+    // while some GPU offload plan still works at the requested size. When
+    // the locked plan leaves zero layers on the GPU the model does not
+    // fit there at all — retry with the full reduction ladder so the
+    // context can shrink (down to MIN_FIT_CTX) instead of falling back to
+    // pure CPU inference.
+    if req.ctx_locked && out.gpu_layers == 0 {
+        let open_candidates = ctx_candidates(req.requested_ctx, false);
+        out = solve(&open_candidates);
+    }
+    out
+}

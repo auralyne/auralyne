@@ -1,0 +1,95 @@
+{
+  "id": "tencent__hy-mt2-7b-gguf",
+  "name": "Hy-MT2-7B",
+  "publisher": "tencent",
+  "description": "Tencent Hy-MT2-7B — translation.",
+  "repo_id": "tencent/Hy-MT2-7B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "arxiv:2605.22064",
+    "base_model:tencent/Hy-MT2-7B",
+    "base_model:quantized:tencent/Hy-MT2-7B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "HY-MT2-7B-Q8_0.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT2-7B-GGUF/resolve/main/HY-MT2-7B-Q8_0.gguf",
+          "size_bytes": 7981928896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7981928896
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "HY-MT2-7B-Q6_K.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT2-7B-GGUF/resolve/main/HY-MT2-7B-Q6_K.gguf",
+          "size_bytes": 6164482720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6164482720
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Hy-MT2-7B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT2-7B-GGUF/resolve/main/Hy-MT2-7B-Q4_K_M.gguf",
+          "size_bytes": 4624648896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4624648896
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/tencent/Hy-MT2-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 55,
+  "is_new": false,
+  "downloads": 1237634,
+  "likes": 107,
+  "last_modified": "2026-05-26T09:06:21.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 1,237,634 downloads, 107 likes"
+}

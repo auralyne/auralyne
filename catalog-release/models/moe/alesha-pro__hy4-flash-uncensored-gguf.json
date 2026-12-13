@@ -1,0 +1,107 @@
+{
+  "id": "alesha-pro__hy4-flash-uncensored-gguf",
+  "name": "Hy4-flash-Uncensored",
+  "publisher": "alesha-pro",
+  "description": "Uncensored quant of Hy4-Flash, a large MoE model. Heavy — needs serious VRAM or offload.",
+  "repo_id": "alesha-pro/Hy4-flash-Uncensored-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "hunyuan",
+    "hy4-flash",
+    "moe",
+    "uncensored",
+    "abliterated",
+    "project-maya",
+    "rtx3090",
+    "vision",
+    "image-text-to-text",
+    "base_model:tencent/Hy4-flash",
+    "base_model:quantized:tencent/Hy4-flash"
+  ],
+  "architecture": "aya",
+  "is_moe": false,
+  "total_params_b": 220,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Hy4-flash-Q3_K-00001-of-00002.gguf",
+          "url": "https://huggingface.co/alesha-pro/Hy4-flash-Uncensored-GGUF/resolve/main/Hy4-flash-Q3_K-00001-of-00002.gguf",
+          "size_bytes": 86211147776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hy4-flash-Q3_K-00002-of-00002.gguf",
+          "url": "https://huggingface.co/alesha-pro/Hy4-flash-Uncensored-GGUF/resolve/main/Hy4-flash-Q3_K-00002-of-00002.gguf",
+          "size_bytes": 63360616128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 149571763904
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Hy4-flash-IQ2_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/alesha-pro/Hy4-flash-Uncensored-GGUF/resolve/main/Hy4-flash-IQ2_XXS-00001-of-00002.gguf",
+          "size_bytes": 51095386112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hy4-flash-IQ2_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/alesha-pro/Hy4-flash-Uncensored-GGUF/resolve/main/Hy4-flash-IQ2_XXS-00002-of-00002.gguf",
+          "size_bytes": 63360616128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 114456002240
+    }
+  ],
+  "recommended_quant": "Q3_K",
+  "license": "other",
+  "website": "https://huggingface.co/alesha-pro/Hy4-flash-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 119133,
+  "likes": 25,
+  "last_modified": "2026-11-19T21:08:56.000Z",
+  "hardware_min_ram_gb": 116,
+  "hardware_rec_vram_gb": 118,
+  "notes": "HF: 119,133 downloads, 25 likes"
+}

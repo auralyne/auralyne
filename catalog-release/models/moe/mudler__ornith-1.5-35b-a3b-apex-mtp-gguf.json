@@ -1,0 +1,70 @@
+{
+  "id": "mudler__ornith-1.5-35b-a3b-apex-mtp-gguf",
+  "name": "Ornith-1.5-35B-A3B-APEX-MTP",
+  "publisher": "mudler",
+  "description": "APEX-MTP of Ornith-1.5-35B-A3B.",
+  "repo_id": "mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "apex",
+    "apex-mtp",
+    "moe",
+    "mixture-of-experts",
+    "qwen3",
+    "vlm",
+    "vision",
+    "speculative-decoding",
+    "self-speculative",
+    "mtp"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-APEX-MTP-I-Balanced.gguf",
+          "url": "https://huggingface.co/mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF/resolve/main/Ornith-1.5-35B-A3B-APEX-MTP-I-Balanced.gguf",
+          "size_bytes": 26167451168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 26167451168
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": false,
+  "downloads": 464930,
+  "likes": 106,
+  "last_modified": "2026-08-20T12:43:39.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 464,930 downloads, 106 likes"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "isvalorum__qwen3.8-35b-a3b-distill-mtp-apex-i-miniplus-v2.1-abliterated-gguf",
+  "name": "Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated",
+  "publisher": "IsValorum",
+  "description": "Abliterated APEX-I-MiniPlus-V2.1 MTP distill of Qwen3.8-35B-A3B.",
+  "repo_id": "IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3.8",
+    "abliterated",
+    "uncensored",
+    "alignment",
+    "heretic",
+    "quantized",
+    "quantization",
+    "apex",
+    "apex-quant",
+    "custom-quantization",
+    "unsloth-studio"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "APEX-I-MINIPLUS",
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Distill.APEX-I-MiniPlus-V2.1-Abliterated.gguf",
+          "url": "https://huggingface.co/IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF/resolve/main/Qwen3.8-35B-A3B-Distill.APEX-I-MiniPlus-V2.1-Abliterated.gguf",
+          "size_bytes": 14658690144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14658690144
+    }
+  ],
+  "recommended_quant": "APEX-I-MINIPLUS",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/IsValorum/Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 122476,
+  "likes": 84,
+  "last_modified": "2026-11-11T21:17:16.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 122,476 downloads, 84 likes"
+}

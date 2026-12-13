@@ -1,0 +1,102 @@
+{
+  "id": "openbmb__minicpm5-1b-gguf",
+  "name": "MiniCPM5-1B",
+  "publisher": "openbmb",
+  "description": "openbmb MiniCPM5-1B — tiny.",
+  "repo_id": "openbmb/MiniCPM5-1B-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "minicpm",
+    "minicpm5",
+    "llama",
+    "text-generation",
+    "long-context",
+    "tool-calling",
+    "on-device",
+    "edge-ai",
+    "en",
+    "zh"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "MiniCPM5-1B-F16.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF/resolve/main/MiniCPM5-1B-F16.gguf",
+          "size_bytes": 2166551936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2166551936
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MiniCPM5-1B-Q8_0.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF/resolve/main/MiniCPM5-1B-Q8_0.gguf",
+          "size_bytes": 1153529216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1153529216
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "MiniCPM5-1B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF/resolve/main/MiniCPM5-1B-Q4_K_M.gguf",
+          "size_bytes": 688065920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 688065920
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 14,
+  "is_new": true,
+  "downloads": 35933,
+  "likes": 280,
+  "last_modified": "2026-11-11T03:36:26.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 35,933 downloads, 280 likes"
+}

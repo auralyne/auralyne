@@ -1,0 +1,83 @@
+{
+  "id": "ggml-org__embeddinggemma-2-gguf",
+  "name": "embeddinggemma-2",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org embeddinggemma-2 — Google's latest embeddings.",
+  "repo_id": "ggml-org/embeddinggemma-2-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "embedding",
+    "feature-extraction",
+    "base_model:google/embeddinggemma-2",
+    "base_model:quantized:google/embeddinggemma-2",
+    "endpoints_compatible"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 0.3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-BF16.gguf",
+          "size_bytes": 557950176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 557950176
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "embeddinggemma-2-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-Q8_0.gguf",
+          "size_bytes": 309855456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 309855456
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 110732,
+  "likes": 62,
+  "last_modified": "2026-11-01T03:50:22.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 110,732 downloads, 62 likes"
+}

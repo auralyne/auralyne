@@ -1,0 +1,112 @@
+{
+  "id": "nerkyor__qwen3.8-27b-efficientthink-uncensored-k3-opus5-grok4.6-gpt5.6sol-sft-simpo-dflash2-gguf",
+  "name": "Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2",
+  "publisher": "nerkyor",
+  "description": "Uncensored SFT-SimPO DFlash2 of Qwen3.8-27B.",
+  "repo_id": "nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3.8",
+    "efficient-thinking",
+    "dflash2",
+    "speculative-decoding",
+    "mtp",
+    "llama.cpp",
+    "q2-lynnstyle",
+    "mixed-precision",
+    "gsq-rco",
+    "gsq",
+    "iq"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 28595763552,
+      "files": [
+        {
+          "filename": "Q8_0/Qwen3.8-27B-EfficientThink-SimPO-Q8_0.gguf",
+          "url": "https://huggingface.co/nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2-GGUF/resolve/main/Q8_0/Qwen3.8-27B-EfficientThink-SimPO-Q8_0.gguf",
+          "size_bytes": 28595763552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 22082530048,
+      "files": [
+        {
+          "filename": "Q6_K/Qwen3.8-27B-EfficientThink-SimPO-Q6_K.gguf",
+          "url": "https://huggingface.co/nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2-GGUF/resolve/main/Q6_K/Qwen3.8-27B-EfficientThink-SimPO-Q6_K.gguf",
+          "size_bytes": 22082530048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 22412452608,
+      "files": [
+        {
+          "filename": "Q5-LynnStyle/Qwen3.8-27B-EfficientThink-SimPO-Q5-LynnStyle.gguf",
+          "url": "https://huggingface.co/nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2-GGUF/resolve/main/Q5-LynnStyle/Qwen3.8-27B-EfficientThink-SimPO-Q5-LynnStyle.gguf",
+          "size_bytes": 22412452608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": true,
+  "downloads": 50214,
+  "likes": 125,
+  "last_modified": "2026-09-08T18:29:37.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 50,214 downloads, 125 likes"
+}

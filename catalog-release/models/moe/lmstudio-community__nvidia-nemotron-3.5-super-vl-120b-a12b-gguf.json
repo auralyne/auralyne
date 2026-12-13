@@ -1,0 +1,104 @@
+{
+  "id": "lmstudio-community__nvidia-nemotron-3.5-super-vl-120b-a12b-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Nemotron-3.5-Super-VL-120B-A12B — huge vision MoE.",
+  "repo_id": "lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "nvidia",
+    "multimodal",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 120,
+  "active_params_b": 12,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 70103292320,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 39730340416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 30372951904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "NVFP4",
+      "total_bytes": 75244173600,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00001-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00001-of-00002.gguf",
+          "size_bytes": 39446088416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00002-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-00002-of-00002.gguf",
+          "size_bytes": 35798085184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 78694,
+  "likes": 3,
+  "last_modified": "2026-10-14T16:14:20.000Z",
+  "hardware_min_ram_gb": 72,
+  "hardware_rec_vram_gb": 74,
+  "notes": "HF: 78,694 downloads, 3 likes"
+}

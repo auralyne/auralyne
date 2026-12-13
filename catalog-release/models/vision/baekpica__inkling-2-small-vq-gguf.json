@@ -1,0 +1,89 @@
+{
+  "id": "baekpica__inkling-2-small-vq-gguf",
+  "name": "Inkling-2-Small-VQ",
+  "publisher": "Baekpica",
+  "description": "GGUF of Inkling-2-Small-VQ — vector-quantized variant, even smaller footprint.",
+  "repo_id": "Baekpica/Inkling-2-Small-VQ-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "inkling",
+    "inkling-2",
+    "vector-quantization",
+    "vq",
+    "hvq",
+    "gptq",
+    "gptvq",
+    "hessian",
+    "error-feedback",
+    "imatrix",
+    "calibration"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 594,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "embed-tokens-bf16.gguf",
+          "url": "https://huggingface.co/Baekpica/Inkling-2-Small-VQ-GGUF/resolve/main/embed-tokens-bf16.gguf",
+          "size_bytes": 1852638208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1852638208
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "body-nonexpert.gguf",
+          "url": "https://huggingface.co/Baekpica/Inkling-2-Small-VQ-GGUF/resolve/main/body-nonexpert.gguf",
+          "size_bytes": 3370296576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3370296576
+    }
+  ],
+  "recommended_quant": "BF16",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Baekpica/Inkling-2-Small-VQ-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 21083,
+  "likes": 2,
+  "last_modified": "2026-11-14T18:13:08.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 21,083 downloads, 2 likes"
+}

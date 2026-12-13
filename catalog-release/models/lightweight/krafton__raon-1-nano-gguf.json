@@ -1,0 +1,115 @@
+{
+  "id": "krafton__raon-1-nano-gguf",
+  "name": "Raon-1-nano",
+  "publisher": "KRAFTON",
+  "description": "KRAFTON Raon-1-nano — Korean LLM, tiny.",
+  "repo_id": "KRAFTON/Raon-1-nano-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "raon",
+    "llama.cpp",
+    "text-generation",
+    "base_model:KRAFTON/Raon-1-nano",
+    "base_model:quantized:KRAFTON/Raon-1-nano",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 3.2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "raon-1-nano-F16_MTP.gguf",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf/resolve/main/raon-1-nano-F16_MTP.gguf",
+          "size_bytes": 6384592256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6384592256
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "raon-1-nano-Q8_0_MTP.gguf",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf/resolve/main/raon-1-nano-Q8_0_MTP.gguf",
+          "size_bytes": 3454272896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3454272896
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "raon-1-nano-Q6_K_MTP.gguf",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf/resolve/main/raon-1-nano-Q6_K_MTP.gguf",
+          "size_bytes": 2709272960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2709272960
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "raon-1-nano-Q4_K_M_MTP.gguf",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf/resolve/main/raon-1-nano-Q4_K_M_MTP.gguf",
+          "size_bytes": 2145934208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2145934208
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 23935,
+  "likes": 57,
+  "last_modified": "2026-11-24T15:41:22.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 23,935 downloads, 57 likes"
+}

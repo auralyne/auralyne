@@ -1,0 +1,205 @@
+{
+  "id": "dima6312__flint-40b-a2.5b-abliterated-gguf",
+  "name": "Flint-40B-A2.5B-abliterated",
+  "publisher": "dima6312",
+  "description": "Abliterated GGUF of Flint-40B-A2.5B — MoE with ~2.5B active, fast.",
+  "repo_id": "dima6312/Flint-40B-A2.5B-abliterated-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "specialized"
+  ],
+  "tags": [
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "cybersecurity",
+    "code",
+    "moe",
+    "text-generation",
+    "en",
+    "dataset:mlabonne/harmful_behaviors",
+    "dataset:mlabonne/harmless_alpaca",
+    "arxiv:2406.11717",
+    "base_model:dima6312/Flint-40B-A2.5B-abliterated"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 40,
+  "active_params_b": 2.5,
+  "context_length": 26000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-BF16.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-BF16.gguf",
+          "size_bytes": 79625762528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 79625762528
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-Q8_0.gguf",
+          "size_bytes": 42350359360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42350359360
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-Q6_K.gguf",
+          "size_bytes": 32720881568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32720881568
+    },
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-MXFP4_MOE.gguf",
+          "size_bytes": 22242867104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22242867104
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-Q5_K_M.gguf",
+          "size_bytes": 28314255264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28314255264
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-Q4_1.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-Q4_1.gguf",
+          "size_bytes": 25015230368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25015230368
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-Q4_K_M.gguf",
+          "size_bytes": 24166842272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 24166842272
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-Q3_K_M.gguf",
+          "size_bytes": 19100276640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19100276640
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Flint-40B-A2.5B-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF/resolve/main/Flint-40B-A2.5B-abliterated-IQ4_XS.gguf",
+          "size_bytes": 21324545952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21324545952
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/dima6312/Flint-40B-A2.5B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 34757,
+  "likes": 8,
+  "last_modified": "2026-11-01T11:26:45.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 34,757 downloads, 8 likes"
+}

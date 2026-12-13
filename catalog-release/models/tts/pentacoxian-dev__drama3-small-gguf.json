@@ -1,0 +1,70 @@
+{
+  "id": "pentacoxian-dev__drama3-small-gguf",
+  "name": "drama3-small",
+  "publisher": "pentacoxian-dev",
+  "description": "Drama3-small — drama/roleplay model.",
+  "repo_id": "pentacoxian-dev/drama3-small-GGUF",
+  "categories": [
+    "generalist",
+    "tts"
+  ],
+  "tags": [
+    "gguf",
+    "text-to-speech",
+    "voice-cloning",
+    "moe",
+    "pruning",
+    "quantization",
+    "japanese",
+    "audio.cpp",
+    "ja",
+    "en",
+    "base_model:fishaudio/drama-3",
+    "base_model:quantized:fishaudio/drama-3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 35,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 10460748576,
+      "files": [
+        {
+          "filename": "drama3-small-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/pentacoxian-dev/drama3-small-GGUF/resolve/main/drama3-small-IQ3_XXS.gguf",
+          "size_bytes": 10460748576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ3_XXS",
+  "license": "other",
+  "website": "https://huggingface.co/pentacoxian-dev/drama3-small-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 76242,
+  "likes": 13,
+  "last_modified": "2026-10-15T14:47:17.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 76,242 downloads, 13 likes"
+}

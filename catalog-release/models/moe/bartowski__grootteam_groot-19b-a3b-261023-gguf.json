@@ -1,0 +1,408 @@
+{
+  "id": "bartowski__grootteam_groot-19b-a3b-261023-gguf",
+  "name": "GrootTeam_Groot-19B-A3B-261023",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of GrootTeam Groot-19B-A3B — MoE with ~3B active params.",
+  "repo_id": "bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:GrootTeam/Groot-19B-A3B-261023",
+    "base_model:quantized:GrootTeam/Groot-19B-A3B-261023",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 19,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 38006441856,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-bf16.gguf",
+          "size_bytes": 38006441856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 20230129536,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q8_0.gguf",
+          "size_bytes": 20230129536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 17603970944,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q6_K_L.gguf",
+          "size_bytes": 17603970944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 14719903616,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q5_K_M.gguf",
+          "size_bytes": 14719903616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 13758359424,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q5_K_S.gguf",
+          "size_bytes": 13758359424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 11044120448,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q4_0.gguf",
+          "size_bytes": 11044120448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 12111636352,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q4_1.gguf",
+          "size_bytes": 12111636352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 13347317632,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q4_K_L.gguf",
+          "size_bytes": 13347317632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 12484339584,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+          "size_bytes": 12484339584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 11534591872,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q4_K_S.gguf",
+          "size_bytes": 11534591872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 10094397312,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q3_K_L.gguf",
+          "size_bytes": 10094397312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 9616312192,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q3_K_M.gguf",
+          "size_bytes": 9616312192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 9018566528,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q3_K_S.gguf",
+          "size_bytes": 9018566528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 6710667136,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-IQ2_S.gguf",
+          "size_bytes": 6710667136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 10670393216,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-IQ3_M.gguf",
+          "size_bytes": 10670393216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 12484339584,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-IQ4_NL.gguf",
+          "size_bytes": 12484339584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 10939524992,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-IQ4_XS.gguf",
+          "size_bytes": 10939524992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 7881901952,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-Q2_K.gguf",
+          "size_bytes": 7881901952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 9042732928,
+      "files": [
+        {
+          "filename": "GrootTeam_Groot-19B-A3B-261023-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF/resolve/main/GrootTeam_Groot-19B-A3B-261023-IQ3_XS.gguf",
+          "size_bytes": 9042732928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 33114,
+  "likes": 20,
+  "last_modified": "2026-10-25T06:53:53.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 33,114 downloads, 20 likes"
+}

@@ -1,0 +1,359 @@
+// Settings commands - Tauri command handlers for settings operations
+use crate::core::{AppState, ModelSettings, UserSettings};
+use tauri::State;
+
+#[tauri::command]
+pub async fn get_user_settings(state: State<'_, AppState>) -> Result<UserSettings, String> {
+    println!("[Settings] get_user_settings called");
+    let db = &state.db;
+    let result = db.get_user_settings().map_err(|e| {
+        println!("[Settings] Error getting user settings: {}", e);
+        e.to_string()
+    });
+    println!("[Settings] User settings retrieved: {:?}", result);
+    result
+}
+
+#[tauri::command]
+pub async fn update_user_settings(
+    settings: UserSettings,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    println!(
+        "[Settings] update_user_settings called with: {:?}",
+        settings
+    );
+    let db = &state.db;
+    let result = db.update_user_settings(&settings).map_err(|e| {
+        println!("[Settings] Error updating user settings: {}", e);
+        e.to_string()
+    });
+    result?;
+    println!("[Settings] User settings updated successfully");
+
+    // Hot-apply the inference profile when the loaded model has no custom
+    // settings (priority: model settings > profile > defaults).
+    let model_name = state.current_model.lock().await.clone();
+    let model_settings = db.get_model_settings(&model_name).unwrap_or(None);
+    let has_custom = model_settings.is_some();
+    // context_size = 0 in model_settings means "inherit global default"
+    let has_custom_ctx = model_settings
+        .as_ref()
+        .map(|s| s.context_size > 0)
+        .unwrap_or(false);
+    if !has_custom {
+        let profile = settings.inference_profile.clone();
+        let mut effective = crate::core::InferenceParams::default();
+        effective.apply_inference_profile(&profile);
+
+        let mut llama = state.llama.lock().await;
+        effective.enable_thinking = llama.params.enable_thinking;
+        effective.reasoning_effort = llama.params.reasoning_effort.clone();
+        // Log old -> new for every sampling param changed by the profile switch
+        macro_rules! pdiff {
+            ($name:literal, $f:ident) => {
+                if llama.params.$f != effective.$f {
+                    println!(
+                        "[SETTINGS] inference_profile '{}' applied: {}: {:?} -> {:?}",
+                        profile, $name, llama.params.$f, effective.$f
+                    );
+                }
+            };
+        }
+        pdiff!("temperature", temperature);
+        pdiff!("top_p", top_p);
+        pdiff!("top_k", top_k);
+        pdiff!("min_p", min_p);
+        pdiff!("presence_penalty", presence_penalty);
+        pdiff!("repeat_penalty", repeat_penalty);
+        pdiff!("repeat_last_n", repeat_last_n);
+        pdiff!("max_tokens", max_tokens);
+        pdiff!("seed", seed);
+        pdiff!("stop_sequences", stop_sequences);
+        llama.params = effective.clone();
+        drop(llama);
+
+        let mut current_params = state.current_params.lock().await;
+        *current_params = effective;
+    }
+
+    // Hot-apply the global default context when the loaded model has no
+    // custom settings (per-model context_size always takes priority).
+    let new_ctx = if settings.default_context_size > 0 {
+        settings.default_context_size as usize
+    } else {
+        crate::core::DEFAULT_CONTEXT_SIZE as usize
+    };
+    if !has_custom_ctx {
+        let current_ctx = state.current_config.lock().await.context_length;
+        if current_ctx != new_ctx {
+            let mut config = state.current_config.lock().await;
+            config.context_length = new_ctx;
+            drop(config);
+
+            let mut llama = state.llama.lock().await;
+            match llama.apply_context_length(new_ctx).await {
+                Ok(reloaded) => println!(
+                    "[SETTINGS] default_context_size applied: {} -> {} (server reloaded: {})",
+                    current_ctx, new_ctx, reloaded
+                ),
+                Err(e) => println!(
+                    "[SETTINGS] Failed to apply default_context_size {}: {}",
+                    new_ctx, e
+                ),
+            }
+        }
+    }
+
+    // Enabling "Start llama.cpp at launch" boots the server immediately so
+    // the toggle has a visible effect without waiting for a restart.
+    // ensure_server_running is a no-op when a compatible server is already up.
+    if settings.llama_autostart {
+        let llama = state.llama.clone();
+        tauri::async_runtime::spawn(async move {
+            let client = llama.lock().await;
+            if let Err(e) = client.ensure_server_running().await {
+                println!("[SETTINGS] llama_autostart failed: {}", e);
+            }
+        });
+    }
+
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn get_model_settings(
+    model_name: String,
+    state: State<'_, AppState>,
+) -> Result<Option<ModelSettings>, String> {
+    println!("[Settings] get_model_settings called for: {}", model_name);
+    let db = &state.db;
+    let result = db.get_model_settings(&model_name).map_err(|e| {
+        println!("[Settings] Error getting model settings: {}", e);
+        e.to_string()
+    });
+    if let Ok(Some(ref settings)) = &result {
+        println!(
+            "[Settings] Model settings from DB: temp={}, context={}",
+            settings.temperature, settings.context_size
+        );
+    } else {
+        println!(
+            "[Settings] No custom settings found in DB for model: {}",
+            model_name
+        );
+    }
+    result
+}
+
+#[tauri::command]
+pub async fn save_model_settings(
+    settings: ModelSettings,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    println!(
+        "[Settings] save_model_settings called for: {} with temp: {}, context: {}",
+        settings.model_name, settings.temperature, settings.context_size
+    );
+    let db = &state.db;
+    let result = db.save_model_settings(&settings).map_err(|e| {
+        println!("[Settings] Error saving model settings: {}", e);
+        e.to_string()
+    });
+    println!("[Settings] Model settings saved successfully to database");
+    result
+}
+
+#[tauri::command]
+pub async fn get_all_model_settings(
+    state: State<'_, AppState>,
+) -> Result<Vec<ModelSettings>, String> {
+    println!("[Settings] get_all_model_settings called");
+    let db = &state.db;
+    let result = db.get_all_model_settings().map_err(|e| {
+        println!("[Settings] Error getting all model settings: {}", e);
+        e.to_string()
+    });
+    println!(
+        "[Settings] All model settings retrieved: {} settings",
+        result.as_ref().map(|s| s.len()).unwrap_or(0)
+    );
+    result
+}
+
+#[tauri::command]
+pub async fn delete_model_settings(
+    model_name: String,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    println!(
+        "[Settings] delete_model_settings called for: {}",
+        model_name
+    );
+    let db = &state.db;
+    let result = db.delete_model_settings(&model_name).map_err(|e| {
+        println!("[Settings] Error deleting model settings: {}", e);
+        e.to_string()
+    });
+    println!("[Settings] Model settings deleted successfully");
+    result
+}
+
+#[tauri::command]
+pub async fn reset_model_settings(
+    model_name: String,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    println!("[Settings] reset_model_settings called for: {}", model_name);
+    let db = &state.db;
+
+    // Delete current settings to fall back to defaults
+    db.delete_model_settings(&model_name).map_err(|e| {
+        println!("[Settings] Error resetting model settings: {}", e);
+        e.to_string()
+    })?;
+
+    println!("[Settings] Model settings reset to defaults");
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn get_inference_profiles(
+) -> Result<Vec<crate::core::InferenceProfileDef>, String> {
+    Ok(crate::core::inference_profile_definitions())
+}
+
+#[tauri::command]
+pub async fn get_model_inference_stats(
+    state: State<'_, AppState>,
+) -> Result<Vec<crate::core::ModelUsageStats>, String> {
+    let mut stats = state
+        .db
+        .get_model_usage_stats()
+        .map_err(|e| e.to_string())?;
+
+    // Resolve is_installed against the models directory (handles renamed/deleted files)
+    let models_dir = state.models_dir.lock().await.clone();
+    let installed: std::collections::HashSet<String> =
+        crate::core::discover_local_models(&models_dir)
+            .into_iter()
+            .map(|m| m.name)
+            .collect();
+    for s in &mut stats {
+        s.is_installed = installed.contains(&s.model_name);
+    }
+
+    Ok(stats)
+}
+
+#[tauri::command]
+pub async fn apply_model_settings(
+    model_name: String,
+    state: State<'_, AppState>,
+) -> Result<bool, String> {
+    println!("[Settings] apply_model_settings called for: {}", model_name);
+
+    let db = &state.db;
+    let current_settings = db.get_model_settings(&model_name).map_err(|e| {
+        println!("[Settings] Error getting model settings for apply: {}", e);
+        e.to_string()
+    })?;
+
+    if let Some(settings) = current_settings {
+        println!(
+            "[Settings] Applying custom settings: temp={}, context={}",
+            settings.temperature, settings.context_size
+        );
+
+        let resolved_ctx = if settings.context_size > 0 {
+            settings.context_size as usize
+        } else {
+            // context_size = 0: inherit the global default context
+            db.get_user_settings()
+                .ok()
+                .map(|s| s.default_context_size)
+                .filter(|&c| c > 0)
+                .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize
+        };
+
+        let requires_reload = {
+            let mut llama = state.llama.lock().await;
+            llama
+                .update_runtime_settings(&settings, Some(resolved_ctx))
+                .await
+                .map_err(|e| {
+                    println!("[Settings] Error applying runtime settings: {}", e);
+                    e.to_string()
+                })?
+        };
+        {
+            let mut config = state.current_config.lock().await;
+            config.context_length = resolved_ctx;
+            drop(config);
+        }
+
+        let mut params = state.current_params.lock().await;
+        params.apply_model_settings(&settings);
+        drop(params);
+
+        println!(
+            "[Settings] Settings applied, reload required: {}",
+            requires_reload
+        );
+        Ok(requires_reload)
+    } else {
+        // No custom settings, use defaults
+        println!("[Settings] No custom settings, using defaults");
+        Ok(false)
+    }
+}
+
+/// Model-picker "Vision" toggle: persisted in user_settings and applied
+/// to the live client. When the loaded model actually has an mmproj
+/// candidate and the server is running, llama-server is restarted right
+/// away so the change takes effect immediately (attach or detach
+/// --mmproj) instead of waiting for the next model switch.
+#[tauri::command]
+pub async fn set_vision_enabled(
+    enabled: bool,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    if let Ok(mut settings) = state.db.get_user_settings() {
+        settings.vision_enabled = enabled;
+        let _ = state.db.update_user_settings(&settings);
+    }
+
+    let mut llama = state.llama.lock().await;
+    llama.vision_enabled = enabled;
+
+    // Only restart when an external mmproj exists for the loaded model:
+    // without one the toggle changes nothing at spawn, and models with an
+    // embedded projector cannot lose vision anyway.
+    let has_mmproj = crate::vision::mmproj::select_mmproj(
+        llama.current_model_path(),
+        None,
+    )
+    .is_some();
+    let running = llama.health_check().await.unwrap_or(false);
+    if has_mmproj && running {
+        let model_name = llama
+            .current_model_path()
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("unknown")
+            .to_string();
+        println!(
+            "[Settings] vision_enabled = {} - restarting llama-server (mmproj {})",
+            enabled,
+            if enabled { "attach" } else { "detach" }
+        );
+        let _ = llama.stop_server().await;
+        llama
+            .start_server_monitored(&model_name)
+            .await
+            .map_err(|e| format!("Vision toggled but server reload failed: {}", e))?;
+    } else {
+        println!("[Settings] vision_enabled = {}", enabled);
+    }
+    Ok(())
+}

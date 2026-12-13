@@ -1,0 +1,172 @@
+{
+  "id": "douganger__dolphin-mistral-24b-venice-edition-1.2-gguf",
+  "name": "Dolphin-Mistral-24B-Venice-Edition-1.2",
+  "publisher": "douganger",
+  "description": "Dolphin-Mistral-24B Venice Edition 1.2 — uncensored Mistral, good general.",
+  "repo_id": "douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "imatrix",
+    "vision",
+    "mistral3",
+    "image-text-to-text",
+    "base_model:dphn/Dolphin-Mistral-24B-Venice-Edition",
+    "base_model:quantized:dphn/Dolphin-Mistral-24B-Venice-Edition",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": 131000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-BF16.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-BF16.gguf",
+          "size_bytes": 47153532448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47153532448
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-Q8_0.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-Q8_0.gguf",
+          "size_bytes": 25054793504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25054793504
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-Q6_K.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-Q6_K.gguf",
+          "size_bytes": 19345952544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19345952544
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-Q5_K_M.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-Q5_K_M.gguf",
+          "size_bytes": 16763997984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16763997984
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-Q4_K_M.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-Q4_K_M.gguf",
+          "size_bytes": 14333923104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14333923104
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-Q3_K_M.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-Q3_K_M.gguf",
+          "size_bytes": 11474095904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11474095904
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Dolphin-Mistral-24B-Venice-Edition-IQ4_XS.gguf",
+          "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF/resolve/main/Dolphin-Mistral-24B-Venice-Edition-IQ4_XS.gguf",
+          "size_bytes": 12758929184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12758929184
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 24689,
+  "likes": 2,
+  "last_modified": "2026-09-01T21:05:58.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 24,689 downloads, 2 likes"
+}

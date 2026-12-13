@@ -1,0 +1,183 @@
+{
+  "id": "agentionai__qwen3.8-27b-ap-gguf",
+  "name": "Qwen3.8-27B-AP",
+  "publisher": "agentionai",
+  "description": "AP-quant of Qwen3.8-27B by AgentionAI. Dense 27B general model.",
+  "repo_id": "agentionai/Qwen3.8-27B-AP-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3.8-27b",
+    "imatrix",
+    "agentionai",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.8-27B",
+    "base_model:quantized:Qwen/Qwen3.8-27B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16464439200,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-Q4_K_M.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-Q4_K_M.gguf",
+          "size_bytes": 16464439200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 17559177120,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-Q4_K_XL.gguf",
+          "size_bytes": 17559177120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 13146392416,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-Q3_K_XL.gguf",
+          "size_bytes": 13146392416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9607980896,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-IQ2_S.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-IQ2_S.gguf",
+          "size_bytes": 9607980896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12040882016,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-IQ3_S.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-IQ3_S.gguf",
+          "size_bytes": 12040882016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 14252844960,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-IQ4_XS.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-IQ4_XS.gguf",
+          "size_bytes": 14252844960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 11489008096,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-AP-IQ3_XS.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF/resolve/main/Qwen3.8-27B-AP-IQ3_XS.gguf",
+          "size_bytes": 11489008096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/agentionai/Qwen3.8-27B-AP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": true,
+  "downloads": 853220,
+  "likes": 105,
+  "last_modified": "2026-11-21T23:55:22.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 853,220 downloads, 105 likes"
+}

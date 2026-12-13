@@ -1,0 +1,445 @@
+{
+  "id": "bartowski__mlabonne_qwen3-14b-abliterated-gguf",
+  "name": "mlabonne_Qwen3-14B-abliterated",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of mlabonne Qwen3-14B abliterated.",
+  "repo_id": "bartowski/mlabonne_Qwen3-14B-abliterated-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "abliteration",
+    "abliterated",
+    "text-generation",
+    "base_model:mlabonne/Qwen3-14B-abliterated",
+    "base_model:quantized:mlabonne/Qwen3-14B-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 29543423808,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-bf16.gguf",
+          "size_bytes": 29543423808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 15698534496,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q8_0.gguf",
+          "size_bytes": 15698534496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 12498739296,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q6_K_L.gguf",
+          "size_bytes": 12498739296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 10994688096,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q5_K_L.gguf",
+          "size_bytes": 10994688096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 10514570336,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q5_K_M.gguf",
+          "size_bytes": 10514570336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 10263895136,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q5_K_S.gguf",
+          "size_bytes": 10263895136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 8543001696,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q4_0.gguf",
+          "size_bytes": 8543001696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 9389522016,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q4_1.gguf",
+          "size_bytes": 9389522016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 9579110496,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q4_K_L.gguf",
+          "size_bytes": 9579110496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 9001753696,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q4_K_M.gguf",
+          "size_bytes": 9001753696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 8573475936,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q4_K_S.gguf",
+          "size_bytes": 8573475936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 7900651616,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q3_K_L.gguf",
+          "size_bytes": 7900651616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 7321313376,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q3_K_M.gguf",
+          "size_bytes": 7321313376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 6657106016,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q3_K_S.gguf",
+          "size_bytes": 6657106016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 8581324896,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q3_K_XL.gguf",
+          "size_bytes": 8581324896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 4963312736,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-IQ2_S.gguf",
+          "size_bytes": 4963312736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 6883410016,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-IQ3_M.gguf",
+          "size_bytes": 6883410016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 8541363296,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-IQ4_NL.gguf",
+          "size_bytes": 8541363296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 8110730336,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-IQ4_XS.gguf",
+          "size_bytes": 8110730336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 6513664096,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-Q2_K_L.gguf",
+          "size_bytes": 6513664096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 6375301216,
+      "files": [
+        {
+          "filename": "mlabonne_Qwen3-14B-abliterated-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-14B-abliterated-IQ3_XS.gguf",
+          "size_bytes": 6375301216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/mlabonne_Qwen3-14B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 50439,
+  "likes": 56,
+  "last_modified": "2025-05-20T13:29:07.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 50,439 downloads, 56 likes"
+}

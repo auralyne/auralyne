@@ -1,0 +1,352 @@
+{
+  "id": "bartowski__l3-8b-stheno-v3.2-gguf",
+  "name": "L3-8B-Stheno-v3.2",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of L3-8B-Stheno-v3.2 — roleplay/creative writing fine-tune.",
+  "repo_id": "bartowski/L3-8B-Stheno-v3.2-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "en",
+    "dataset:Gryphe/Opus-WritingPrompts",
+    "dataset:Sao10K/Claude-3-Opus-Instruct-15K",
+    "dataset:Sao10K/Short-Storygen-v2",
+    "dataset:Sao10K/c2-Logs-Filtered",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F32",
+      "total_bytes": 32128880928,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-f32.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-f32.gguf",
+          "size_bytes": 32128880928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 8540770848,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q8_0.gguf",
+          "size_bytes": 8540770848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 6596006432,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q6_K.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q6_K.gguf",
+          "size_bytes": 6596006432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5732987424,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q5_K_M.gguf",
+          "size_bytes": 5732987424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5599293984,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q5_K_S.gguf",
+          "size_bytes": 5599293984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4920734240,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+          "size_bytes": 4920734240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4692668960,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q4_K_S.gguf",
+          "size_bytes": 4692668960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4321956384,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q3_K_L.gguf",
+          "size_bytes": 4321956384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4018917920,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q3_K_M.gguf",
+          "size_bytes": 4018917920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3664499232,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q3_K_S.gguf",
+          "size_bytes": 3664499232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 2758488608,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-IQ2_S.gguf",
+          "size_bytes": 2758488608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 2605781536,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-IQ2_XS.gguf",
+          "size_bytes": 2605781536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 3784823328,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-IQ3_M.gguf",
+          "size_bytes": 3784823328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 4447662624,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-IQ4_XS.gguf",
+          "size_bytes": 4447662624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3179131424,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q2_K.gguf",
+          "size_bytes": 3179131424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 3518747168,
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-IQ3_XS.gguf",
+          "size_bytes": 3518747168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 63694,
+  "likes": 86,
+  "last_modified": "2024-06-12T01:21:33.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 63,694 downloads, 86 likes"
+}

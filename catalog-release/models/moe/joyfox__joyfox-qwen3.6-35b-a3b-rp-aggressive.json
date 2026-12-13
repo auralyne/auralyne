@@ -1,0 +1,223 @@
+{
+  "id": "joyfox__joyfox-qwen3.6-35b-a3b-rp-aggressive",
+  "name": "JoyFox-Qwen3.6-35B-A3B-RP-Aggressive",
+  "publisher": "joyfox",
+  "description": "JoyFox aggressive roleplay of Qwen3.6-35B-A3B — RP-focused, weak technical.",
+  "repo_id": "joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "qwen3_5_moe",
+    "image-text-to-text",
+    "qwen3.6",
+    "roleplay",
+    "conversational",
+    "mixture-of-experts",
+    "multimodal",
+    "mtp",
+    "abliterated"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q8_0.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q8_0.gguf",
+          "size_bytes": 37802149056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37802149056
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q6_K.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q6_K.gguf",
+          "size_bytes": 29208730816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29208730816
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_0.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_0.gguf",
+          "size_bytes": 24563754176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24563754176
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_1.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_1.gguf",
+          "size_bytes": 26749625536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26749625536
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_K_M.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_K_M.gguf",
+          "size_bytes": 25347531968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25347531968
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_K_S.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q5_K_S.gguf",
+          "size_bytes": 24563754176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24563754176
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_0.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_0.gguf",
+          "size_bytes": 20192011456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20192011456
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_1.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_1.gguf",
+          "size_bytes": 22377882816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22377882816
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_K_M.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_K_M.gguf",
+          "size_bytes": 21713462464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 21713462464
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_K_S.gguf",
+          "url": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive/resolve/main/GGUF/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive-Q4_K_S.gguf",
+          "size_bytes": 20366861504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20366861504
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/joyfox/JoyFox-Qwen3.6-35B-A3B-RP-Aggressive",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 39551,
+  "likes": 12,
+  "last_modified": "2026-08-04T01:21:45.000Z",
+  "hardware_min_ram_gb": 22,
+  "hardware_rec_vram_gb": 24,
+  "notes": "HF: 39,551 downloads, 12 likes"
+}

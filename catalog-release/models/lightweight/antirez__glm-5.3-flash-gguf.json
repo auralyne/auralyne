@@ -1,0 +1,80 @@
+{
+  "id": "antirez__glm-5.3-flash-gguf",
+  "name": "glm-5.3-flash",
+  "publisher": "antirez",
+  "description": "GGUF of GLM-5.3-Flash by antirez. Fast GLM variant.",
+  "repo_id": "antirez/glm-5.3-flash-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "glm",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K",
+      "total_bytes": 190875526464,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-Q4_K.gguf",
+          "url": "https://huggingface.co/antirez/glm-5.3-flash-gguf/resolve/main/GLM-5.3-Flash-Q4_K.gguf",
+          "size_bytes": 190875526464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "FP8",
+      "total_bytes": 327209059584,
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-FP8.gguf",
+          "url": "https://huggingface.co/antirez/glm-5.3-flash-gguf/resolve/main/GLM-5.3-Flash-FP8.gguf",
+          "size_bytes": 327209059584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K",
+  "license": null,
+  "website": "https://huggingface.co/antirez/glm-5.3-flash-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 64448,
+  "likes": 40,
+  "last_modified": "2026-08-28T21:49:06.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 64,448 downloads, 40 likes"
+}

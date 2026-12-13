@@ -1,0 +1,70 @@
+{
+  "id": "nazeshinjite__deepseek-v4-flash-0731-ds4-gguf",
+  "name": "DeepSeek-V4-Flash-0731-ds4",
+  "publisher": "nazeshinjite",
+  "description": "DS4 DeepSeek-V4-Flash-0731.",
+  "repo_id": "nazeshinjite/DeepSeek-V4-Flash-0731-ds4-GGUF",
+  "categories": [
+    "generalist",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "dwarfstar",
+    "ds4",
+    "deepseek",
+    "deepseek-v4",
+    "moe",
+    "quantized",
+    "imatrix",
+    "text-generation",
+    "arxiv:2606.19348",
+    "base_model:deepseek-ai/DeepSeek-V4-Flash-0731",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4-Flash-0731"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 284,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 164633502592,
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-0731-Q4KExperts-F16HC-F16Compressor-F16Indexer-Q8Attn-Q8Shared-Q8Out-chat-v2-imatrix.gguf",
+          "url": "https://huggingface.co/nazeshinjite/DeepSeek-V4-Flash-0731-ds4-GGUF/resolve/main/DeepSeek-V4-Flash-0731-Q4KExperts-F16HC-F16Compressor-F16Indexer-Q8Attn-Q8Shared-Q8Out-chat-v2-imatrix.gguf",
+          "size_bytes": 164633502592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "F16",
+  "license": "mit",
+  "website": "https://huggingface.co/nazeshinjite/DeepSeek-V4-Flash-0731-ds4-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 22123,
+  "likes": 22,
+  "last_modified": "2026-08-02T21:23:37.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 22,123 downloads, 22 likes"
+}

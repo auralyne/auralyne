@@ -1,0 +1,240 @@
+{
+  "id": "mradermacher__simplicio-27b-gguf",
+  "name": "Simplicio-27B",
+  "publisher": "mradermacher",
+  "description": "Simplicio-27B — niche model.",
+  "repo_id": "mradermacher/Simplicio-27B-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen",
+    "unsloth",
+    "lora",
+    "code-generation",
+    "simplicio-loop",
+    "software-engineering",
+    "surgical-diff",
+    "agentic-coding",
+    "en",
+    "pt"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q8_0.gguf",
+          "size_bytes": 29047086464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047086464
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q6_K.gguf",
+          "size_bytes": 22431001984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22431001984
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q5_K_M.gguf",
+          "size_bytes": 19535703424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19535703424
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q5_K_S.gguf",
+          "size_bytes": 18971684224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18971684224
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q4_K_M.gguf",
+          "size_bytes": 16810716544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16810716544
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q4_K_S.gguf",
+          "size_bytes": 15825300864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15825300864
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q3_K_L.gguf",
+          "size_bytes": 14559800704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14559800704
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q3_K_M.gguf",
+          "size_bytes": 13500738944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13500738944
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q3_K_S.gguf",
+          "size_bytes": 12256537984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12256537984
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Simplicio-27B.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.IQ4_XS.gguf",
+          "size_bytes": 15420452224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15420452224
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Simplicio-27B.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF/resolve/main/Simplicio-27B.Q2_K.gguf",
+          "size_bytes": 10864594304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10864594304
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Simplicio-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 896618,
+  "likes": 7,
+  "last_modified": "2026-10-06T15:28:32.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 896,618 downloads, 7 likes"
+}

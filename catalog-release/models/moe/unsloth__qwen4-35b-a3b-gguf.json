@@ -1,0 +1,248 @@
+{
+  "id": "unsloth__qwen4-35b-a3b-gguf",
+  "name": "Qwen4-35B-A3B",
+  "publisher": "Unsloth",
+  "description": "GGUF of Qwen4-35B-A3B — Alibaba's first open Qwen4: 35B MoE with ~3.8B active parameters, 1M-token context, vision input, and a built-in MTP draft head for faster generation. Its 20B-parameter n-gram table (engram) streams from the SSD on demand, so a 4-bit build runs in ~21-25 GB of memory.",
+  "repo_id": "unsloth/Qwen4-35B-A3B-GGUF",
+  "categories": [
+    "generalist",
+    "coding",
+    "vision",
+    "reasoning",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "unsloth",
+    "qwen",
+    "qwen4",
+    "qwen4exp",
+    "moe",
+    "multimodal",
+    "imatrix",
+    "quantized",
+    "llama.cpp",
+    "text-generation",
+    "mtp",
+    "agentic",
+    "base_model:Qwen/Qwen4-35B-A3B"
+  ],
+  "architecture": "qwen4exp",
+  "is_moe": true,
+  "total_params_b": 57,
+  "active_params_b": 3.8,
+  "context_length": 1048576,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools",
+    "reasoning"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+          "size_bytes": 11876524128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+          "size_bytes": 11520258240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "name": "IQ3_XXS",
+      "files": [
+        {
+          "filename": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "size_bytes": 17214963808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+          "size_bytes": 11520258240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 20516282464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 11520258240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 23664328800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 11520258240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "name": "Q4_K_XL",
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "size_bytes": 24719106144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+          "size_bytes": 11520258240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": true
+    },
+    {
+      "name": "Q6_K_XL",
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+          "size_bytes": 30450999392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+          "size_bytes": 21760487616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": false
+    },
+    {
+      "name": "Q8_K_XL",
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+          "size_bytes": 40530169952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+          "size_bytes": 21760487616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false,
+          "is_engram": true
+        }
+      ],
+      "recommended": false
+    }
+  ],
+  "recommended_quant": "Q4_K_XL",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "documentation": "https://unsloth.ai/docs/models/qwen4",
+  "benchmarks": [],
+  "priority": 100,
+  "is_new": true,
+  "downloads": null,
+  "likes": null,
+  "last_modified": "2026-12-04",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 24,
+  "notes": "Requires llama.cpp >= b13077 (Qwen4 support + draft-mtp). Shard 2 is the 20B-parameter engram table: streamed lazily from disk by llama.cpp (--lazy-mode); Auralyne pins it to CPU RAM when >=24 GB RAM is available. Vision needs the auto-downloaded mmproj projector. Thinking is on by default (reasoning_effort)."
+}

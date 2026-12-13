@@ -1,0 +1,393 @@
+{
+  "id": "mannix-ita__qwen3.6-27b-a3b-coderx-mtp-gguf",
+  "name": "Qwen3.6-27B-A3B-CoderX-MTP-GGUF",
+  "publisher": "ManniX-ITA",
+  "description": "Qwen3.6-27B-A3B CoderX MTP — MoE coder.",
+  "repo_id": "ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "code",
+    "expert-pruning",
+    "imatrix",
+    "moe",
+    "qwen3.6",
+    "text-generation",
+    "en",
+    "base_model:ManniX-ITA/Qwen3.6-27B-A3B-CoderX",
+    "base_model:quantized:ManniX-ITA/Qwen3.6-27B-A3B-CoderX",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 27,
+  "active_params_b": 3,
+  "context_length": 64000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 52470433280,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-F16.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-F16.gguf",
+          "size_bytes": 52470433280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 27911390400,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q8_0.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q8_0.gguf",
+          "size_bytes": 27911390400,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 21813304800,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q6_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q6_K_L.gguf",
+          "size_bytes": 21813304800,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 19042403808,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q5_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q5_K_L.gguf",
+          "size_bytes": 19042403808,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 18728527328,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q5_K_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q5_K_M.gguf",
+          "size_bytes": 18728527328,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 18155316704,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q5_K_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q5_K_S.gguf",
+          "size_bytes": 18155316704,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 16434496992,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q4_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q4_K_L.gguf",
+          "size_bytes": 16434496992,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16057050592,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q4_K_M.gguf",
+          "size_bytes": 16057050592,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 15072011744,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q4_K_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q4_K_S.gguf",
+          "size_bytes": 15072011744,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 13739716064,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q3_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q3_K_L.gguf",
+          "size_bytes": 13739716064,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 12722335200,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q3_K_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q3_K_M.gguf",
+          "size_bytes": 12722335200,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 11532692960,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q3_K_S.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q3_K_S.gguf",
+          "size_bytes": 11532692960,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 13167324640,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q3_K_XL.gguf",
+          "size_bytes": 13167324640,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8204738016,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-IQ2_XS.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-IQ2_XS.gguf",
+          "size_bytes": 8204738016,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 11742146016,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-IQ3_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-IQ3_M.gguf",
+          "size_bytes": 11742146016,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 15008703968,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-IQ4_NL.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-IQ4_NL.gguf",
+          "size_bytes": 15008703968,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 14222050784,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-IQ4_XS.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-IQ4_XS.gguf",
+          "size_bytes": 14222050784,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10358232544,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-Q2_K_L.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-Q2_K_L.gguf",
+          "size_bytes": 10358232544,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 9057902048,
+      "files": [
+        {
+          "filename": "Qwen3.6-27B-A3B-CoderX-IQ2_M.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF/resolve/1c9fd51aa361f094640377ae70a924dbe7098bbd/Qwen3.6-27B-A3B-CoderX-IQ2_M.gguf",
+          "size_bytes": 9057902048,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ManniX-ITA/Qwen3.6-27B-A3B-CoderX-MTP-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 29216,
+  "likes": 12,
+  "last_modified": "2026-09-16T10:44:20.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 29,216 downloads, 12 likes"
+}

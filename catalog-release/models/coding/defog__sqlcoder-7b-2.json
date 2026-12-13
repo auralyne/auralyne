@@ -1,0 +1,64 @@
+{
+  "id": "defog__sqlcoder-7b-2",
+  "name": "sqlcoder-7b-2",
+  "publisher": "defog",
+  "description": "SQLCoder-7B-2 — text-to-SQL specialist, narrow use case only.",
+  "repo_id": "defog/sqlcoder-7b-2",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "llama",
+    "text-generation",
+    "text-generation-inference",
+    "endpoints_compatible",
+    "deploy:azure"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "sqlcoder-7b-q5_k_m.gguf",
+          "url": "https://huggingface.co/defog/sqlcoder-7b-2/resolve/main/sqlcoder-7b-q5_k_m.gguf",
+          "size_bytes": 4783256288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4783256288
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "cc-by-sa-4.0",
+  "website": "https://huggingface.co/defog/sqlcoder-7b-2",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 22,
+  "is_new": false,
+  "downloads": 160985,
+  "likes": 454,
+  "last_modified": "2024-02-12T14:06:11.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 160,985 downloads, 454 likes"
+}

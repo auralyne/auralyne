@@ -1,0 +1,66 @@
+{
+  "id": "sulphurai__sulphur-2-base",
+  "name": "Sulphur-2-base",
+  "publisher": "SulphurAI",
+  "description": "Sulphur-2-base — SulphurAI base model.",
+  "repo_id": "SulphurAI/Sulphur-2-base",
+  "categories": [
+    "image-generation",
+    "vision"
+  ],
+  "tags": [
+    "diffusers",
+    "safetensors",
+    "gguf",
+    "text-to-video",
+    "base_model:Lightricks/LTX-2.3",
+    "base_model:quantized:Lightricks/LTX-2.3",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "prompt_enhancer_uncensored/prompt_enhancer_uncensored-q8_0.gguf",
+          "url": "https://huggingface.co/SulphurAI/Sulphur-2-base/resolve/main/prompt_enhancer_uncensored/prompt_enhancer_uncensored-q8_0.gguf",
+          "size_bytes": 9786060096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9786060096
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/SulphurAI/Sulphur-2-base",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 100,
+  "is_new": false,
+  "downloads": 91525,
+  "likes": 2236,
+  "last_modified": "2026-08-05T20:28:53.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 91,525 downloads, 2236 likes"
+}

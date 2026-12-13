@@ -1,0 +1,262 @@
+{
+  "id": "os-software__qwen3.8-27b-uncensored-heretic-v3-gguf",
+  "name": "Qwen3.8-27B-Uncensored-Heretic-v3",
+  "publisher": "OS-Software",
+  "description": "Uncensored-heretic v3 Qwen3.8-27B by OS-Software.",
+  "repo_id": "OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "ara-lora",
+    "image-text-to-image",
+    "base_model:Qwen/Qwen3.8-27B",
+    "base_model:quantized:Qwen/Qwen3.8-27B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 24948050656,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q6_K_XL.gguf",
+          "size_bytes": 24948050656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19420498656,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q5_K_M.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q5_K_M.gguf",
+          "size_bytes": 19420498656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 20525927136,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q5_K_XL.gguf",
+          "size_bytes": 20525927136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16113429216,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q4_K_M.gguf",
+          "size_bytes": 16113429216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 17208167136,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q4_K_XL.gguf",
+          "size_bytes": 17208167136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 12795382496,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q3_K_XL.gguf",
+          "size_bytes": 12795382496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 8371968736,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-IQ2_S.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-IQ2_S.gguf",
+          "size_bytes": 8371968736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 11689872096,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-IQ3_S.gguf",
+          "size_bytes": 11689872096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 13901834976,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-IQ4_XS.gguf",
+          "size_bytes": 13901834976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 9477970656,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q2_K_XL.gguf",
+          "size_bytes": 9477970656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 30888704736,
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Heretic-v3-UD-Q8_K_XL.gguf",
+          "size_bytes": 30888704736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/OS-Software/Qwen3.8-27B-Uncensored-Heretic-v3-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 26229,
+  "likes": 26,
+  "last_modified": "2026-09-11T18:19:11.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 26,229 downloads, 26 likes"
+}

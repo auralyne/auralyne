@@ -1,0 +1,66 @@
+{
+  "id": "pottokao__minimax-h3-textencoder-16gb-abliterated-gguf",
+  "name": "MiniMax-H3-TextEncoder-16GB-abliterated",
+  "publisher": "pottokao",
+  "description": "16GB-tuned abliterated text-encoder for MiniMax-H3 — component, not standalone.",
+  "repo_id": "pottokao/MiniMax-H3-TextEncoder-16GB-abliterated-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "minimax-h3",
+    "text-encoder",
+    "abliterated",
+    "comfyui",
+    "base_model:Qwen/Qwen3-VL-32B-Instruct",
+    "base_model:quantized:Qwen/Qwen3-VL-32B-Instruct",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-13.6G_vis.gguf",
+          "url": "https://huggingface.co/pottokao/MiniMax-H3-TextEncoder-16GB-abliterated-GGUF/resolve/main/MiniMax-H3-TextEncoder-Qwen3VL-32B-abliterated-13.6G_vis.gguf",
+          "size_bytes": 14798019264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14798019264
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/pottokao/MiniMax-H3-TextEncoder-16GB-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 45773,
+  "likes": 3,
+  "last_modified": "2026-10-21T02:27:38.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 45,773 downloads, 3 likes"
+}

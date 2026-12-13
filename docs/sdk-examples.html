@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemples SDK complets — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sdk-examples.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · SDKs · Exemples</div>
+    <h1>Exemples SDK complets</h1>
+    <p class="lead">Des programmes réels et fonctionnels — pas des extraits. Chaque exemple est testable tel quel contre <code>http://127.0.0.1:8787</code>.</p>
+
+    <h2>Exemple 1 — Bot Telegram-like minimal (TypeScript)</h2>
+    <p>Une boucle qui lit des messages utilisateur, envoie au modèle, et exécute les tool_calls demandés :</p>
+<pre><code><span class="c">// bot.ts — agent minimal avec tool calling</span>
+<span class="k">import</span> { AuralyneClient } <span class="k">from</span> <span class="s">"@auralyne/sdk"</span>;
+
+<span class="k">const</span> auralyne = <span class="k">new</span> <span class="f">AuralyneClient</span>({ apiKey: process.env.AURALYNE_API_KEY! });
+
+<span class="k">const</span> TOOLS = [{
+  type: <span class="s">"function"</span>,
+  function: {
+    name: <span class="s">"calc_eval"</span>,
+    description: <span class="s">"Évalue une expression mathématique"</span>,
+    parameters: {
+      type: <span class="s">"object"</span>,
+      properties: { expression: { type: <span class="s">"string"</span> } },
+      required: [<span class="s">"expression"</span>],
+    },
+  },
+}];
+
+<span class="k">async function</span> <span class="f">answer</span>(userText: string): Promise&lt;string&gt; {
+  <span class="c">// 1. Le modèle décide s'il appelle un outil</span>
+  <span class="k">const</span> r1 = <span class="k">await</span> auralyne.openai.chat.completions.<span class="f">create</span>({
+    model: <span class="s">"default"</span>,
+    messages: [{ role: <span class="s">"user"</span>, content: userText }],
+    tools: TOOLS,
+    tool_choice: <span class="s">"auto"</span>,
+  });
+  <span class="k">const</span> m = r1.choices[<span class="n">0</span>].message;
+
+  <span class="k">if</span> (!m.tool_calls?.length) <span class="k">return</span> m.content ?? <span class="s">""</span>;
+
+  <span class="c">// 2. Exécuter chaque tool_call via l'API native</span>
+  <span class="k">const</span> toolMsgs = <span class="k">await</span> Promise.<span class="f">all</span>(m.tool_calls.<span class="f">map</span>(<span class="k">async</span> (tc) =&gt; {
+    <span class="k">const</span> args = JSON.<span class="f">parse</span>(tc.function.arguments);
+    <span class="k">const</span> out = <span class="k">await</span> auralyne.tools.<span class="f">execute</span>(tc.function.name, args, <span class="n">1</span>);
+    <span class="k">return</span> { role: <span class="s">"tool"</span> <span class="k">as const</span>, tool_call_id: tc.id, content: out.result };
+  }));
+
+  <span class="c">// 3. Renvoyer au modèle avec les résultats</span>
+  <span class="k">const</span> r2 = <span class="k">await</span> auralyne.openai.chat.completions.<span class="f">create</span>({
+    model: <span class="s">"default"</span>,
+    messages: [
+      { role: <span class="s">"user"</span>, content: userText },
+      { role: <span class="s">"assistant"</span>, content: m.content, tool_calls: m.tool_calls },
+      ...toolMsgs,
+    ],
+  });
+  <span class="k">return</span> r2.choices[<span class="n">0</span>].message.content ?? <span class="s">""</span>;
+}
+
+<span class="c">// REPL minimal</span>
+<span class="k">const</span> readline = <span class="f">require</span>(<span class="s">"readline"</span>).<span class="f">createInterface</span>({ input: process.stdin });
+readline.<span class="f">on</span>(<span class="s">"line"</span>, <span class="k">async</span> (line) =&gt; {
+  <span class="k">if</span> (line === <span class="s">"exit"</span>) <span class="k">return</span> readline.<span class="f">close</span>();
+  console.<span class="f">log</span>(<span class="s">"IA&gt;"</span>, <span class="k">await</span> <span class="f">answer</span>(line));
+});</code></pre>
+    <div class="note">Le <code>conversation_id</code> passé à <code>tools.execute</code> doit pointer vers une conversation ayant un <strong>projet attaché</strong> — c'est là que les outils plugin s'exécutent. Créez-la via l'UI ou <code>POST /api/v1/chats</code> puis attachez un projet.</div>
+
+    <h2>Exemple 2 — Dashboard de monitoring (Python)</h2>
+<pre><code><span class="c"># dashboard.py — stats API + logs + santé, en une boucle</span>
+<span class="k">import</span> time
+<span class="k">from</span> auralyne <span class="k">import</span> AuralyneClient
+
+client = <span class="f">AuralyneClient</span>()
+
+<span class="k">while</span> <span class="k">True</span>:
+    stats  = client.dev.<span class="f">stats</span>()
+    status = client.status()
+    models = client.models.<span class="f">list</span>()
+
+    <span class="f">print</span>(<span class="s">f"""</span>
+<span class="s">┌─ Auralyne @ {status['server']['host']}:{status['server']['port']}</span>
+<span class="s">│  uptime      : {stats['uptime_secs']}s</span>
+<span class="s">│  requêtes    : {stats['requests_total']} ({stats['errors_total']} erreurs)</span>
+<span class="s">│  modèle      : {status['model_loaded']}</span>
+<span class="s">│  modèles     : {len(models['data'])} sur disque</span>
+<span class="s">│  plugins     : {stats['plugins']}   mcp sessions: {stats.get('mcp_sessions','?')}</span>
+<span class="s">└──────────────────────────────</span>
+<span class="s">"""</span>)
+    time.<span class="f">sleep</span>(<span class="n">5</span>)</code></pre>
+
+    <h2>Exemple 3 — Installer et gérer des plugins (TypeScript)</h2>
+<pre><code><span class="c">// manage-plugins.ts — scanner un dossier et installer chaque plugin</span>
+<span class="k">import</span> { AuralyneClient } <span class="k">from</span> <span class="s">"@auralyne/sdk"</span>;
+<span class="k">import</span> { readdirSync, statSync } <span class="k">from</span> <span class="s">"node:fs"</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> <span class="f">AuralyneClient</span>({ apiKey: process.env.AURALYNE_API_KEY! });
+
+<span class="k">const</span> DIR = <span class="s">"./my-plugins"</span>;
+<span class="k">for</span> (<span class="k">const</span> entry <span class="k">of</span> <span class="f">readdirSync</span>(DIR)) {
+  <span class="k">const</span> p = <span class="s">`${DIR}/${entry}`</span>;
+  <span class="k">if</span> (!<span class="f">statSync</span>(p).<span class="f">isDirectory</span>()) <span class="k">continue</span>;
+  <span class="k">try</span> {
+    <span class="k">const</span> res = <span class="k">await</span> client.plugins.<span class="f">install</span>(p, <span class="k">true</span>);
+    console.<span class="f">log</span>(<span class="s">`✔ ${entry} → ${JSON.stringify(res)}`</span>);
+  } <span class="k">catch</span> (e) {
+    console.<span class="f">error</span>(<span class="s">`✘ ${entry}: ${(e as Error).message}`</span>);
+  }
+}
+
+<span class="c">// Lister avec kind + état</span>
+<span class="k">const</span> { data } = <span class="k">await</span> client.plugins.<span class="f">list</span>();
+<span class="k">for</span> (<span class="k">const</span> p <span class="k">of</span> data) {
+  console.<span class="f">log</span>(<span class="s">`[${p.kind}] ${p.id} — ${p.enabled ? "on" : "off"}`</span>);
+}</code></pre>
+
+    <h2>Exemple 4 — Connecteur MCP de bout en bout (Python)</h2>
+<pre><code><span class="c"># mcp_demo.py — ajouter, démarrer, lister les tools, exécuter, stopper</span>
+<span class="k">from</span> auralyne <span class="k">import</span> AuralyneClient
+
+client = <span class="f">AuralyneClient</span>()
+
+<span class="c"># 1. Ajouter un serveur MCP stdio (ici un serveur Node local)</span>
+client.mcp.<span class="f">add</span>({
+    <span class="s">"id"</span>: <span class="s">"my-tools"</span>,
+    <span class="s">"name"</span>: <span class="s">"Mes outils MCP"</span>,
+    <span class="s">"enabled"</span>: <span class="k">True</span>,
+    <span class="s">"config"</span>: {
+        <span class="s">"command"</span>: <span class="s">"node"</span>,
+        <span class="s">"args"</span>: [<span class="s">"C:/serveurs/mcp_server.js"</span>],
+    },
+})
+
+<span class="c"># 2. Démarrer → handshake initialize + tools/list</span>
+started = client.mcp.<span class="f">start</span>(<span class="s">"my-tools"</span>)
+<span class="f">print</span>(<span class="s">"tools découverts:"</span>, [t[<span class="s">"name"</span>] <span class="k">for</span> t <span class="k">in</span> started.get(<span class="s">"tools"</span>, [])])
+
+<span class="c"># 3. Exécuter un tool MCP via le dispatcher unifié</span>
+out = client.tools.<span class="f">execute</span>(<span class="s">"mcp__my-tools__add"</span>, {<span class="s">"a"</span>: <span class="n">40</span>, <span class="s">"b"</span>: <span class="n">2</span>})
+<span class="f">print</span>(out[<span class="s">"result"</span>])   <span class="c"># "result: 42"</span>
+
+<span class="c"># 4. Nettoyer</span>
+client.mcp.<span class="f">stop</span>(<span class="s">"my-tools"</span>)
+client.mcp.<span class="f">delete</span>(<span class="s">"my-tools"</span>)</code></pre>
+
+    <h2>Exemple 5 — Backup des conversations (TypeScript)</h2>
+<pre><code><span class="c">// backup.ts — exporte toutes les conversations en JSON</span>
+<span class="k">import</span> { AuralyneClient } <span class="k">from</span> <span class="s">"@auralyne/sdk"</span>;
+<span class="k">import</span> { writeFileSync } <span class="k">from</span> <span class="s">"node:fs"</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> <span class="f">AuralyneClient</span>({ apiKey: process.env.AURALYNE_API_KEY! });
+
+<span class="k">const</span> { data: chats } = <span class="k">await</span> client.chats.<span class="f">list</span>();
+<span class="k">const</span> backup: unknown[] = [];
+
+<span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> chats) {
+  <span class="k">const</span> messages = <span class="k">await</span> client.chats.messages.<span class="f">list</span>(c.id);
+  backup.<span class="f">push</span>({ ...c, messages: messages.data ?? messages });
+}
+
+<span class="f">writeFileSync</span>(<span class="s">`backup-${Date.now()}.json`</span>, JSON.<span class="f">stringify</span>(backup, <span class="k">null</span>, <span class="n">2</span>));
+console.<span class="f">log</span>(<span class="s">`${chats.length} conversations exportées`</span>);</code></pre>
+
+    <h2>Exemple 6 — Healthcheck pour monitoring externe</h2>
+<pre><code><span class="c"># healthcheck.sh — pour uptime-kuma / cron / systemd</span>
+<span class="c">#!/usr/bin/env bash</span>
+STATUS=$(curl -sf http://127.0.0.1:8787/health | grep -o <span class="s">'"status":"ok"'</span>)
+<span class="k">if</span> [ <span class="s">"$STATUS"</span> = <span class="s">'"status":"ok"'</span> ]; then
+  <span class="f">echo</span> <span class="s">"auralyne-api OK"</span>; <span class="k">exit</span> <span class="n">0</span>
+<span class="k">else</span>
+  <span class="f">echo</span> <span class="s">"auralyne-api DOWN"</span>; <span class="k">exit</span> <span class="n">1</span>
+<span class="k">fi</span></code></pre>
+
+    <footer class="page-foot">← <a href="sdk-python.html">SDK Python</a> · <a href="cli-reference.html">CLI →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

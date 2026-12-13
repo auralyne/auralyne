@@ -1,0 +1,70 @@
+{
+  "id": "kujira__underdog-saluki-27b-1.0-mtp-abliterated-gguf",
+  "name": "Underdog-Saluki-27B-1.0-MTP-Abliterated",
+  "publisher": "Kujira",
+  "description": "Abliterated MTP of Underdog-Saluki-27B-1.0.",
+  "repo_id": "Kujira/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "2-bit",
+    "mtp",
+    "speculative-decoding",
+    "abliterated",
+    "uncensored",
+    "tool-calling",
+    "agents",
+    "qwen3.8",
+    "text-generation",
+    "en"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 40000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 8349689920,
+      "files": [
+        {
+          "filename": "Underdog-Saluki-27B-1.0-IQ2-mix-MTP-abliterated.gguf",
+          "url": "https://huggingface.co/Kujira/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF/resolve/main/Underdog-Saluki-27B-1.0-IQ2-mix-MTP-abliterated.gguf",
+          "size_bytes": 8349689920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ2_XS",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Kujira/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 579511,
+  "likes": 70,
+  "last_modified": "2026-10-09T19:21:42.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 579,511 downloads, 70 likes"
+}

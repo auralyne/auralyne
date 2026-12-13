@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__parakeet-ultra-gguf",
+  "name": "parakeet-ultra",
+  "publisher": "handy-computer",
+  "description": "parakeet-ultra — NVIDIA large speech model.",
+  "repo_id": "handy-computer/parakeet-ultra-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "parakeet",
+    "conformer",
+    "tdt",
+    "multilingual",
+    "long-form",
+    "automatic-speech-recognition",
+    "en",
+    "de"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "parakeet-ultra-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-F16.gguf",
+          "size_bytes": 1256724448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1256724448
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "parakeet-ultra-F32.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-F32.gguf",
+          "size_bytes": 2509290240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2509290240
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "parakeet-ultra-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-Q8_0.gguf",
+          "size_bytes": 740363168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 740363168
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "parakeet-ultra-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-Q6_K.gguf",
+          "size_bytes": 611196832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 611196832
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "parakeet-ultra-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-Q5_K_M.gguf",
+          "size_bytes": 549800864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 549800864
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "parakeet-ultra-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/main/parakeet-ultra-Q4_K_M.gguf",
+          "size_bytes": 486280096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 486280096
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-4.0",
+  "website": "https://huggingface.co/handy-computer/parakeet-ultra-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": true,
+  "downloads": 3009942,
+  "likes": 13,
+  "last_modified": "2026-10-16T08:29:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 3,009,942 downloads, 13 likes"
+}

@@ -1,0 +1,409 @@
+{
+  "id": "noctrex__huihui-qwen3-vl-30b-a3b-instruct-abliterated-gguf",
+  "name": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated",
+  "publisher": "noctrex",
+  "description": "Abliterated Huihui-Qwen3-VL-30B-A3B — vision MoE.",
+  "repo_id": "noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:huihui-ai/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated",
+    "base_model:quantized:huihui-ai/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 32483933440,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q8_0.gguf",
+          "size_bytes": 32483933440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 25092533760,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q6_K.gguf",
+          "size_bytes": 25092533760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "MXFP4",
+      "total_bytes": 17082449408,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-MXFP4_MOE.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-MXFP4_MOE.gguf",
+          "size_bytes": 17082449408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 21725582848,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q5_K_M.gguf",
+          "size_bytes": 21725582848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 21080512000,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q5_K_S.gguf",
+          "size_bytes": 21080512000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 18556687872,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q4_K_M.gguf",
+          "size_bytes": 18556687872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 17456010752,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q4_K_S.gguf",
+          "size_bytes": 17456010752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 15900671488,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q3_K_L.gguf",
+          "size_bytes": 15900671488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 14711848448,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q3_K_M.gguf",
+          "size_bytes": 14711848448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 13292469760,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q3_K_S.gguf",
+          "size_bytes": 13292469760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9287132672,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ2_S.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ2_S.gguf",
+          "size_bytes": 9287132672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 9076223488,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ2_XS.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ2_XS.gguf",
+          "size_bytes": 9076223488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 13513063936,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ3_M.gguf",
+          "size_bytes": 13513063936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 13299154432,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ3_S.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ3_S.gguf",
+          "size_bytes": 13299154432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 17310782976,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ4_NL.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ4_NL.gguf",
+          "size_bytes": 17310782976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 16368350720,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ4_XS.gguf",
+          "size_bytes": 16368350720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 11258611200,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q2_K.gguf",
+          "size_bytes": 11258611200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 10519365120,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q2_K_S.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-Q2_K_S.gguf",
+          "size_bytes": 10519365120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 12598443520,
+      "files": [
+        {
+          "filename": "Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ3_XS.gguf",
+          "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-IQ3_XS.gguf",
+          "size_bytes": 12598443520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-30B-A3B-Instruct-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 29872,
+  "likes": 33,
+  "last_modified": "2025-11-07T13:26:52.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 29,872 downloads, 33 likes"
+}

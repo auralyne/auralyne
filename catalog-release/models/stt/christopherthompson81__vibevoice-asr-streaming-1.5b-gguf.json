@@ -1,0 +1,102 @@
+{
+  "id": "christopherthompson81__vibevoice-asr-streaming-1.5b-gguf",
+  "name": "VibeVoice-ASR-Streaming-1.5B",
+  "publisher": "christopherthompson81",
+  "description": "GGUF of VibeVoice-ASR-Streaming-1.5B — lightweight streaming speech recognition.",
+  "repo_id": "christopherthompson81/VibeVoice-ASR-Streaming-1.5B-GGUF",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "gguf",
+    "audio.cpp",
+    "asr",
+    "streaming",
+    "speaker-attributed-transcription",
+    "automatic-speech-recognition",
+    "en",
+    "zh",
+    "es",
+    "pt",
+    "de",
+    "ja"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 1.5,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "vibevoice-asr-streaming-1.5b-bf16.gguf",
+          "url": "https://huggingface.co/christopherthompson81/VibeVoice-ASR-Streaming-1.5B-GGUF/resolve/main/vibevoice-asr-streaming-1.5b-bf16.gguf",
+          "size_bytes": 5644319488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5644319488
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "vibevoice-asr-streaming-1.5b-q8_0.gguf",
+          "url": "https://huggingface.co/christopherthompson81/VibeVoice-ASR-Streaming-1.5B-GGUF/resolve/main/vibevoice-asr-streaming-1.5b-q8_0.gguf",
+          "size_bytes": 3343199488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3343199488
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "vibevoice-asr-streaming-1.5b-q4_k.gguf",
+          "url": "https://huggingface.co/christopherthompson81/VibeVoice-ASR-Streaming-1.5B-GGUF/resolve/main/vibevoice-asr-streaming-1.5b-q4_k.gguf",
+          "size_bytes": 2117525248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2117525248
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/christopherthompson81/VibeVoice-ASR-Streaming-1.5B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 122995,
+  "likes": 0,
+  "last_modified": "2026-09-20T00:43:17.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 122,995 downloads, 0 likes"
+}

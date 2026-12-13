@@ -1,0 +1,149 @@
+{
+  "id": "kasugaisakura__qwen-image-2.1-uncensored-abenzerps-gguf",
+  "name": "Qwen-Image-2.1-Uncensored-Abenzerps",
+  "publisher": "KasugaiSakura",
+  "description": "Uncensored Qwen-Image-2.1 (Abenzerps build) — image gen.",
+  "repo_id": "KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "image-generation",
+    "comfyui",
+    "comfyui-gguf",
+    "text-to-image",
+    "base_model:Qwen/Qwen-Image-2.1",
+    "base_model:quantized:Qwen/Qwen-Image-2.1"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-UC-BF16.gguf",
+          "url": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-BF16.gguf",
+          "size_bytes": 14230272800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14230272800
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-UC-Q8_0.gguf",
+          "url": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-Q8_0.gguf",
+          "size_bytes": 7591557920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7591557920
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-UC-Q6_K.gguf",
+          "url": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-Q6_K.gguf",
+          "size_bytes": 5876556576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5876556576
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-UC-Q5_K_M.gguf",
+          "url": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-Q5_K_M.gguf",
+          "size_bytes": 5221284640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5221284640
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-UC-Q4_0.gguf",
+          "url": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-Q4_0.gguf",
+          "size_bytes": 4151573280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4151573280
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-UC-Q4_K_M.gguf",
+          "url": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-Q4_K_M.gguf",
+          "size_bytes": 4604558112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4604558112
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 15,
+  "is_new": true,
+  "downloads": 123061,
+  "likes": 311,
+  "last_modified": "2026-09-29T20:01:31.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 123,061 downloads, 311 likes"
+}

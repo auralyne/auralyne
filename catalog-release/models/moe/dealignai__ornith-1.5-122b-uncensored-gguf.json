@@ -1,0 +1,87 @@
+{
+  "id": "dealignai__ornith-1.5-122b-uncensored-gguf",
+  "name": "Ornith-1.5-122B-UNCENSORED",
+  "publisher": "dealignai",
+  "description": "Uncensored GGUF of Ornith-1.5-122B — large MoE, needs serious VRAM.",
+  "repo_id": "dealignai/Ornith-1.5-122B-UNCENSORED-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "ornith",
+    "ornith-1.5",
+    "qwen3.5",
+    "qwen3_5_moe",
+    "moe",
+    "hybrid",
+    "gated-delta-net",
+    "mamba",
+    "vl",
+    "vision",
+    "abliteration"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 122,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Ornith-1.5-122B-Q4_K_M-UNCENSORED.gguf",
+          "url": "https://huggingface.co/dealignai/Ornith-1.5-122B-UNCENSORED-GGUF/resolve/main/Ornith-1.5-122B-Q4_K_M-UNCENSORED.gguf",
+          "size_bytes": 79371735200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 79371735200
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Ornith-1.5-122B-IQ2_XXS-UNCENSORED.gguf",
+          "url": "https://huggingface.co/dealignai/Ornith-1.5-122B-UNCENSORED-GGUF/resolve/main/Ornith-1.5-122B-IQ2_XXS-UNCENSORED.gguf",
+          "size_bytes": 44072673440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 44072673440
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/dealignai/Ornith-1.5-122B-UNCENSORED-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 44477,
+  "likes": 28,
+  "last_modified": "2026-10-21T00:53:43.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 44,477 downloads, 28 likes"
+}

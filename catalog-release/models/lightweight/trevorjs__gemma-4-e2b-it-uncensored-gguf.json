@@ -1,0 +1,83 @@
+{
+  "id": "trevorjs__gemma-4-e2b-it-uncensored-gguf",
+  "name": "gemma-4-E2B-it-uncensored",
+  "publisher": "TrevorJS",
+  "description": "Uncensored gemma-4-E2B-it.",
+  "repo_id": "TrevorJS/gemma-4-E2B-it-uncensored-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "abliteration",
+    "uncensored",
+    "gemma-4",
+    "text-generation",
+    "en",
+    "base_model:TrevorJS/gemma-4-E2B-it-uncensored",
+    "base_model:quantized:TrevorJS/gemma-4-E2B-it-uncensored",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/TrevorJS/gemma-4-E2B-it-uncensored-GGUF/resolve/main/gemma-4-E2B-it-uncensored-Q8_0.gguf",
+          "size_bytes": 4967490080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4967490080
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-E2B-it-uncensored-Q4_K_M.gguf",
+          "url": "https://huggingface.co/TrevorJS/gemma-4-E2B-it-uncensored-GGUF/resolve/main/gemma-4-E2B-it-uncensored-Q4_K_M.gguf",
+          "size_bytes": 3427873312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3427873312
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/TrevorJS/gemma-4-E2B-it-uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 21117,
+  "likes": 75,
+  "last_modified": "2026-04-05T16:05:18.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 21,117 downloads, 75 likes"
+}

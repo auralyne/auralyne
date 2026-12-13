@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authoring : outils plugin — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="plugin-tools.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Plugins · Authoring · Outils</div>
+    <h1>Écrire un outil plugin</h1>
+    <p class="lead">Un <strong>tool plugin</strong> = un dossier avec un <code>tool.json</code> (manifest) + vos scripts/fichiers. L'outil devient une fonction que le modèle peut appeler — comme les tools builtin, mais scriptée par vous.</p>
+
+    <h2>Structure minimale</h2>
+<pre><code>mon-outil/
+├── tool.json          <span class="c"># manifest obligatoire</span>
+└── run.cjs            <span class="c"># votre script (recommandé .cjs pour require())</span></code></pre>
+
+    <h2>tool.json — référence complète</h2>
+<pre><code>{
+  <span class="s">"id"</span>: <span class="s">"calc_eval"</span>,                    <span class="c">// snake_case, exposé au modèle — sinon = nom du dossier</span>
+  <span class="s">"name"</span>: <span class="s">"Calculator"</span>,               <span class="c">// nom affiché</span>
+  <span class="s">"description"</span>: <span class="s">"Evaluate a math expression…"</span>,  <span class="c">// envoyé au modèle</span>
+  <span class="s">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="s">"author"</span>: <span class="s">"Votre nom"</span>,
+  <span class="s">"enabled"</span>: <span class="k">true</span>,
+  <span class="s">"ask_safe"</span>: <span class="k">true</span>,                   <span class="c">// true = dispo en mode Ask (lecture seule)</span>
+  <span class="s">"timeout_ms"</span>: <span class="n">30000</span>,                  <span class="c">// 1s–300s</span>
+  <span class="s">"parameters"</span>: {                        <span class="c">// JSON Schema OpenAI</span>
+    <span class="s">"type"</span>: <span class="s">"object"</span>,
+    <span class="s">"properties"</span>: {
+      <span class="s">"expression"</span>: { <span class="s">"type"</span>: <span class="s">"string"</span>, <span class="s">"description"</span>: <span class="s">"expression à évaluer"</span> }
+    },
+    <span class="s">"required"</span>: [<span class="s">"expression"</span>]
+  },
+  <span class="s">"command"</span>: <span class="s">"node \"%AURALYNE_TOOL_DIR%\\run.cjs\""</span>
+}</code></pre>
+    <table>
+      <tr><th>Champ</th><th>Requis</th><th>Contraintes</th></tr>
+      <tr><td><code>id</code></td><td>non (défaut = dossier)</td><td><code>^[a-z][a-z0-9_]{1,47}$</code> — snake_case, c'est le nom de tool exposé au modèle</td></tr>
+      <tr><td><code>command</code></td><td><strong>oui</strong></td><td>Template shell — voir placeholders ci-dessous</td></tr>
+      <tr><td><code>parameters</code></td><td>non</td><td>JSON Schema — le modèle s'en sert pour générer les arguments</td></tr>
+      <tr><td><code>ask_safe</code></td><td>non (false)</td><td><code>true</code> → l'outil reste disponible en mode Ask (classé Read)</td></tr>
+      <tr><td><code>timeout_ms</code></td><td>non (30000)</td><td>Clampé 1000–300000</td></tr>
+    </table>
+
+    <h2>Le contrat d'exécution</h2>
+    <p>Quand le modèle appelle votre tool, Auralyne :</p>
+    <ol>
+      <li>Charge le manifest, vérifie <code>enabled</code>.</li>
+      <li>Résout le <strong>workspace</strong> via <code>conversation_id</code> → <code>project.root_path</code>.</li>
+      <li>Substitue les placeholders dans <code>command</code>.</li>
+      <li>Passe par le gate de permissions (<code>authorize_command</code> — denylist cmd/powershell/curl…).</li>
+      <li>Exécute via <code>cmd /C</code> (Windows) ou <code>/bin/sh -c</code> (Unix), <code>cwd</code> = project root.</li>
+      <li>Capture stdout+stderr, timeout, retourne comme string au modèle.</li>
+    </ol>
+
+    <h3>Placeholders dans <code>command</code></h3>
+    <table>
+      <tr><th>Placeholder</th><th>Remplacé par</th><th>Notes</th></tr>
+      <tr><td><code>{tool_dir}</code></td><td>Chemin <strong>canonicalisé</strong> quoté du dossier du plugin</td><td>Contient <code>\\?\</code> sous Windows — <strong>évitez-le si le chemin a des espaces</strong></td></tr>
+      <tr><td><code>{project_dir}</code></td><td>Chemin quoté du workspace projet</td><td></td></tr>
+    </table>
+
+    <h3>Variables d'environnement injectées</h3>
+    <table>
+      <tr><th>Variable</th><th>Contenu</th></tr>
+      <tr><td><code>AURALYNE_TOOL_ARGS</code></td><td>Arguments JSON compacts passés par le modèle — <strong>jamais</strong> interpolés dans la commande (anti-injection)</td></tr>
+      <tr><td><code>AURALYNE_TOOL_DIR</code></td><td>Chemin du dossier du plugin (non-canonicalisé)</td></tr>
+      <tr><td><code>AURALYNE_PROJECT_DIR</code></td><td>Chemin du workspace projet</td></tr>
+    </table>
+
+    <div class="warn"><strong>Important Windows :</strong> <code>{tool_dir}</code> est canonicalisé → préfixe <code>\\?\</code> + guillemets imbriqués qui cassent <code>cmd /C</code> si le chemin contient des espaces (ex. <code>C:\Users\…\Auralyne tchat\…</code>). <strong>Utilisez <code>%AURALYNE_TOOL_DIR%</code></strong> à la place — chemin propre, quotez-le vous-même : <code>node "%AURALYNE_TOOL_DIR%\run.cjs"</code>.</div>
+
+    <h3>Lisibilité du script</h3>
+    <p>Node traite <code>.js</code> en ESM si un <code>package.json</code> parent a <code>"type":"module"</code> — utilisez <strong><code>.cjs</code></strong> pour <code>require()</code>, ou <code>.mjs</code>/<code>import</code> sinon.</p>
+
+    <h2>Exemple complet — outil calculatrice</h2>
+<pre><code><span class="c">// tool.json</span>
+{
+  <span class="s">"id"</span>: <span class="s">"calc_eval"</span>,
+  <span class="s">"name"</span>: <span class="s">"Calculator"</span>,
+  <span class="s">"description"</span>: <span class="s">"Evaluate a math expression (+ - * / % ^, sqrt/sin/cos/log/abs)."</span>,
+  <span class="s">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="s">"enabled"</span>: <span class="k">true</span>,
+  <span class="s">"ask_safe"</span>: <span class="k">true</span>,
+  <span class="s">"timeout_ms"</span>: <span class="n">30000</span>,
+  <span class="s">"parameters"</span>: {
+    <span class="s">"type"</span>: <span class="s">"object"</span>,
+    <span class="s">"properties"</span>: { <span class="s">"expression"</span>: { <span class="s">"type"</span>: <span class="s">"string"</span> } },
+    <span class="s">"required"</span>: [<span class="s">"expression"</span>]
+  },
+  <span class="s">"command"</span>: <span class="s">"node \"%AURALYNE_TOOL_DIR%\\run.cjs\""</span>
+}</code></pre>
+<pre><code><span class="c">// run.cjs — args via env, jamais via argv</span>
+<span class="k">const</span> a = JSON.<span class="f">parse</span>(process.env.AURALYNE_TOOL_ARGS || <span class="s">"{}"</span>);
+<span class="k">const</span> expr = String(a.expression || <span class="s">""</span>).<span class="f">trim</span>();
+<span class="k">if</span> (!/^[<span class="n">0</span>-<span class="n">9</span>+\-*/().,%\s^a-zA-Z_]+$/.<span class="f">test</span>(expr)) {
+  console.<span class="f">log</span>(JSON.<span class="f">stringify</span>({ error: <span class="s">"illegal characters"</span> }));
+  process.<span class="f">exit</span>(<span class="n">0</span>);
+}
+<span class="k">const</span> fn = <span class="k">new</span> <span class="f">Function</span>(<span class="s">"sqrt","sin","cos","abs","return ("</span> + expr + <span class="s">")"</span>);
+<span class="k">try</span> {
+  <span class="k">const</span> r = <span class="f">fn</span>(Math.sqrt, Math.sin, Math.cos, Math.abs);
+  console.<span class="f">log</span>(JSON.<span class="f">stringify</span>({ result: r }));
+} <span class="k">catch</span> (e) {
+  console.<span class="f">log</span>(JSON.<span class="f">stringify</span>({ error: String(e.message || e) }));
+}</code></pre>
+
+    <h2>Exemple — outil PowerShell (Windows)</h2>
+<pre><code><span class="c">// tool.json</span>
+{ <span class="s">"id"</span>:<span class="s">"sys_info"</span>, <span class="s">"command"</span>:<span class="s">"powershell -NoProfile -File \"%AURALYNE_TOOL_DIR%\\info.ps1\""</span>, … }
+
+<span class="c">// info.ps1 — args dans $env:AURALYNE_TOOL_ARGS</span>
+$args = $env:AURALYNE_TOOL_ARGS | ConvertFrom-Json
+[PSCustomObject]@{ os = $env:OS; cpu = (Get-CimInstance Win32_Processor).Name } |
+  ConvertTo-Json</code></pre>
+
+    <h2>Scaffolder automatiquement</h2>
+<pre><code>$ auralyne plugin init ./plugins/mon-outil --kind tool --name "Mon Outil"
+<span class="c"># → crée tool.json + scripts/run.ps1</span></code></pre>
+
+    <h2>Bonnes pratiques</h2>
+    <div class="cards">
+      <div class="card"><h3>Sortie JSON</h3><p>Retournez <code>JSON.stringify({result:…})</code> — le modèle parse plus facilement qu'un texte libre.</p></div>
+      <div class="card"><h3>Ne jamais evaluer l'input</h3><p><code>AURALYNE_TOOL_ARGS</code> vient du modèle — traitez-le comme donnée non fiable (validation, denylist).</p></div>
+      <div class="card"><h3>ask_safe = lecture seule</h3><p>Marquez <code>true</code> seulement si l'outil ne modifie rien — sinon il n'est dispo qu'en mode Code.</p></div>
+      <div class="card"><h3>Timeout raisonnable</h3><p>30s par défaut ; les scans lourds → 120s+.</p></div>
+    </div>
+
+    <footer class="page-foot">← <a href="plugins-api.html">API plugins</a> · <a href="plugin-skills.html">Skills →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

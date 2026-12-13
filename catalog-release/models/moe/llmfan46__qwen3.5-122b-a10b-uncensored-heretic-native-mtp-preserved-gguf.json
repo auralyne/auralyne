@@ -1,0 +1,250 @@
+{
+  "id": "llmfan46__qwen3.5-122b-a10b-uncensored-heretic-native-mtp-preserved-gguf",
+  "name": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved",
+  "publisher": "llmfan46",
+  "description": "Uncensored-heretic native-MTP of Qwen3.5-122B-A10B — huge MoE.",
+  "repo_id": "llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen3_5_moe",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "mtp",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.5-122B-A10B",
+    "base_model:finetune:Qwen/Qwen3.5-122B-A10B",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 122,
+  "active_params_b": 10,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "BF16/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-BF16.gguf-00001-of-00002.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/BF16/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-BF16.gguf-00001-of-00002.gguf",
+          "size_bytes": 199433983552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-BF16.gguf-00002-of-00002.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/BF16/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-BF16.gguf-00002-of-00002.gguf",
+          "size_bytes": 49928997216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 249362980768
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q8_0.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q8_0.gguf",
+          "size_bytes": 135783521984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 135783521984
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q6_K.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q6_K.gguf",
+          "size_bytes": 105333268160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 105333268160
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q5_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q5_K_M.gguf",
+          "size_bytes": 92498697920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 92498697920
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q5_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q5_K_S.gguf",
+          "size_bytes": 89931783872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 89931783872
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q4_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q4_K_M.gguf",
+          "size_bytes": 85282201280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 85282201280
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q4_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q4_K_S.gguf",
+          "size_bytes": 80903347904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 80903347904
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q3_K_L.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q3_K_L.gguf",
+          "size_bytes": 70000451520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 70000451520
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q3_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q3_K_M.gguf",
+          "size_bytes": 65470603200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 65470603200
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q3_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q3_K_S.gguf",
+          "size_bytes": 60034785216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 60034785216
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q2_K.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF/resolve/main/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-Q2_K.gguf",
+          "size_bytes": 52183048128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 52183048128
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/llmfan46/Qwen3.5-122B-A10B-Uncensored-Heretic-Native-MTP-Preserved-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 46629,
+  "likes": 12,
+  "last_modified": "2026-08-30T09:54:19.000Z",
+  "hardware_min_ram_gb": 54,
+  "hardware_rec_vram_gb": 56,
+  "notes": "HF: 46,629 downloads, 12 likes"
+}

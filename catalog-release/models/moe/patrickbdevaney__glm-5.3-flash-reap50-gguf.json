@@ -1,0 +1,138 @@
+{
+  "id": "patrickbdevaney__glm-5.3-flash-reap50-gguf",
+  "name": "GLM-5.3-Flash-REAP50",
+  "publisher": "patrickbdevaney",
+  "description": "REAP50 50%-pruned GLM-5.3-Flash — half the experts, faster, some quality loss.",
+  "repo_id": "patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "glm5_next",
+    "moe",
+    "reap",
+    "expert-pruning",
+    "imatrix",
+    "mtp",
+    "jetson-thor",
+    "image-text-to-text",
+    "arxiv:2510.13999",
+    "base_model:zai-org/GLM-5.3-Flash"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-REAP50-Q4_K_M.gguf",
+          "url": "https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF/resolve/main/GLM-5.3-Flash-REAP50-Q4_K_M.gguf",
+          "size_bytes": 99330938048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 99330938048
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-REAP50-Q4_K_S.gguf",
+          "url": "https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF/resolve/main/GLM-5.3-Flash-REAP50-Q4_K_S.gguf",
+          "size_bytes": 93526480064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 93526480064
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-REAP50-Q3_K_M.gguf",
+          "url": "https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF/resolve/main/GLM-5.3-Flash-REAP50-Q3_K_M.gguf",
+          "size_bytes": 78776759712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 78776759712
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-REAP50-IQ3_M.gguf",
+          "url": "https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF/resolve/main/GLM-5.3-Flash-REAP50-IQ3_M.gguf",
+          "size_bytes": 72132392352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 72132392352
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-REAP50-IQ4_XS.gguf",
+          "url": "https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF/resolve/main/GLM-5.3-Flash-REAP50-IQ4_XS.gguf",
+          "size_bytes": 88048752032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 88048752032
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 36726,
+  "likes": 28,
+  "last_modified": "2026-11-23T22:11:57.000Z",
+  "hardware_min_ram_gb": 74,
+  "hardware_rec_vram_gb": 76,
+  "notes": "HF: 36,726 downloads, 28 likes"
+}

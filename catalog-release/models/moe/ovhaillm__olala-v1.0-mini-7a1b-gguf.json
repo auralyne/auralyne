@@ -1,0 +1,119 @@
+{
+  "id": "ovhaillm__olala-v1.0-mini-7a1b-gguf",
+  "name": "Olala-v1.0-mini-7A1B",
+  "publisher": "OVHaiLLM",
+  "description": "Olala-v1.0-mini-7A1B — MoE ~1B active.",
+  "repo_id": "OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "olala",
+    "ovhai-llm",
+    "mamba",
+    "hybrid",
+    "moe",
+    "reasoning",
+    "tool-calling",
+    "llama.cpp",
+    "conversational",
+    "text-generation",
+    "en"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Olala-v1.0-mini-7A1B-bf16.gguf",
+          "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/resolve/main/Olala-v1.0-mini-7A1B-bf16.gguf",
+          "size_bytes": 13594188096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13594188096
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Olala-v1.0-mini-7A1B-q8_0-safe2.gguf",
+          "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/resolve/main/Olala-v1.0-mini-7A1B-q8_0-safe2.gguf",
+          "size_bytes": 6876038592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6876038592
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Olala-v1.0-mini-7A1B-q6_k.gguf",
+          "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/resolve/main/Olala-v1.0-mini-7A1B-q6_k.gguf",
+          "size_bytes": 6306979040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6306979040
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Olala-v1.0-mini-7A1B-q5_k_m.gguf",
+          "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/resolve/main/Olala-v1.0-mini-7A1B-q5_k_m.gguf",
+          "size_bytes": 5990551040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5990551040
+    }
+  ],
+  "recommended_quant": "Q5_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 21696,
+  "likes": 93,
+  "last_modified": "2026-11-23T08:55:56.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 21,696 downloads, 93 likes"
+}

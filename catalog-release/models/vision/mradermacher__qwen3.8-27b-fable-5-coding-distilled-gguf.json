@@ -1,0 +1,241 @@
+{
+  "id": "mradermacher__qwen3.8-27b-fable-5-coding-distilled-gguf",
+  "name": "Qwen3.8-27B-Fable-5-Coding-Distilled",
+  "publisher": "mradermacher",
+  "description": "Fable-5 coding-distilled Qwen3.8-27B.",
+  "repo_id": "mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF",
+  "categories": [
+    "coding",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "coding",
+    "agentic-coding",
+    "reasoning",
+    "distilled",
+    "unsloth",
+    "en",
+    "dataset:DSFFGFG456/fable-5-coding-and-debugging-traces",
+    "base_model:khazarai/Qwen3.8-27B-Fable-5-Coding-Distilled",
+    "base_model:quantized:khazarai/Qwen3.8-27B-Fable-5-Coding-Distilled",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q8_0.gguf",
+          "size_bytes": 29047086624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047086624
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q6_K.gguf",
+          "size_bytes": 22431002144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22431002144
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q5_K_M.gguf",
+          "size_bytes": 19535703584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19535703584
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q5_K_S.gguf",
+          "size_bytes": 18971684384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18971684384
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q4_K_M.gguf",
+          "size_bytes": 16810716704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16810716704
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q4_K_S.gguf",
+          "size_bytes": 15825301024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15825301024
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q3_K_L.gguf",
+          "size_bytes": 14559800864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14559800864
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q3_K_M.gguf",
+          "size_bytes": 13500739104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13500739104
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q3_K_S.gguf",
+          "size_bytes": 12256538144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12256538144
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.IQ4_XS.gguf",
+          "size_bytes": 15420452384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15420452384
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Fable-5-Coding-Distilled.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF/resolve/main/Qwen3.8-27B-Fable-5-Coding-Distilled.Q2_K.gguf",
+          "size_bytes": 10864594464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10864594464
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 915329,
+  "likes": 41,
+  "last_modified": "2026-10-07T18:24:17.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 915,329 downloads, 41 likes"
+}

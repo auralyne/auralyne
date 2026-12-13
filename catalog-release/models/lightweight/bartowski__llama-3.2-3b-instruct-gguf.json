@@ -1,0 +1,289 @@
+{
+  "id": "bartowski__llama-3.2-3b-instruct-gguf",
+  "name": "Llama-3.2-3B-Instruct",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of Llama-3.2-3B-Instruct — compact, decent.",
+  "repo_id": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "facebook",
+    "meta",
+    "llama",
+    "llama-3",
+    "text-generation",
+    "en",
+    "de",
+    "fr",
+    "it",
+    "pt",
+    "hi"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-f16.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-f16.gguf",
+          "size_bytes": 6433687840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6433687840
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf",
+          "size_bytes": 3421899296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3421899296
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q6_K_L.gguf",
+          "size_bytes": 2739276320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2739276320
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_L.gguf",
+          "size_bytes": 2417576480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2417576480
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_M.gguf",
+          "size_bytes": 2322154016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2322154016
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_S.gguf",
+          "size_bytes": 2269512224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2269512224
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_0.gguf",
+          "size_bytes": 1921909280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1921909280
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_L.gguf",
+          "size_bytes": 2114800160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2114800160
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+          "size_bytes": 2019377696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2019377696
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_S.gguf",
+          "size_bytes": 1928200736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1928200736
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q3_K_L.gguf",
+          "size_bytes": 1815347744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1815347744
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q3_K_XL.gguf",
+          "size_bytes": 1910770208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1910770208
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ3_M.gguf",
+          "size_bytes": 1599668768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1599668768
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ4_XS.gguf",
+          "size_bytes": 1829110304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1829110304
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3.2",
+  "website": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 13,
+  "is_new": false,
+  "downloads": 199706,
+  "likes": 267,
+  "last_modified": "2024-10-08T14:01:10.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 199,706 downloads, 267 likes"
+}

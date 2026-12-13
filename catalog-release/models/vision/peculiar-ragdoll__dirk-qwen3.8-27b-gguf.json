@@ -1,0 +1,282 @@
+{
+  "id": "peculiar-ragdoll__dirk-qwen3.8-27b-gguf",
+  "name": "Dirk-Qwen3.8-27B",
+  "publisher": "peculiar-ragdoll",
+  "description": "Dirk fine-tune of Qwen3.8-27B.",
+  "repo_id": "peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF",
+  "categories": [
+    "coding",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "qwen3_5",
+    "qwen3.8",
+    "mtp",
+    "speculative-decoding",
+    "token-efficient",
+    "agentic-coding",
+    "vision",
+    "image-text-to-text",
+    "en",
+    "zh"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 25299082080,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q6_K_XL.gguf",
+          "size_bytes": 25299082080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 20976982880,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q5_K_XL.gguf",
+          "size_bytes": 20976982880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 16564280160,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "size_bytes": 16564280160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 15358233440,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q4_K_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q4_K_S.gguf",
+          "size_bytes": 15358233440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 17659427680,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q4_K_XL.gguf",
+          "size_bytes": 17659427680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 13146413920,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q3_K_XL.gguf",
+          "size_bytes": 13146413920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 8422739904,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-IQ2_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-IQ2_S.gguf",
+          "size_bytes": 8422739904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 7625904064,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-IQ2_XS.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-IQ2_XS.gguf",
+          "size_bytes": 7625904064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12040903520,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-IQ3_S.gguf",
+          "size_bytes": 12040903520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 14352931680,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-IQ4_XS.gguf",
+          "size_bytes": 14352931680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 9948687200,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q2_K_XL.gguf",
+          "size_bytes": 9948687200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 31458012128,
+      "files": [
+        {
+          "filename": "Dirk-Qwen3.8-27B-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF/resolve/main/Dirk-Qwen3.8-27B-UD-Q8_K_XL.gguf",
+          "size_bytes": 31458012128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 63,
+  "is_new": true,
+  "downloads": 1419205,
+  "likes": 278,
+  "last_modified": "2026-11-11T19:35:13.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 1,419,205 downloads, 278 likes"
+}

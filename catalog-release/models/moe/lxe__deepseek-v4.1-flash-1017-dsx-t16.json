@@ -1,0 +1,68 @@
+{
+  "id": "lxe__deepseek-v4.1-flash-1017-dsx-t16",
+  "name": "DeepSeek-V4.1-Flash-1017-dsx-t16",
+  "publisher": "lxe",
+  "description": "DSX T16 of DeepSeek-V4.1-Flash-1017 — ternary 16-level.",
+  "repo_id": "lxe/DeepSeek-V4.1-Flash-1017-dsx-t16",
+  "categories": [
+    "generalist",
+    "long-context"
+  ],
+  "tags": [
+    "dsx",
+    "gguf",
+    "deepseek",
+    "deepseek-v4.1",
+    "moe",
+    "quantized",
+    "trellis",
+    "exl3",
+    "consumer-gpu",
+    "rtx-3090",
+    "rtx-4090",
+    "rtx-5090"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 552,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-dsx-t16.gguf",
+          "url": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-t16/resolve/main/DeepSeek-V4.1-Flash-1017-dsx-t16.gguf",
+          "size_bytes": 251592261632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 251592261632
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "mit",
+  "website": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-t16",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 128822,
+  "likes": 6,
+  "last_modified": "2026-10-25T14:03:45.000Z",
+  "hardware_min_ram_gb": 253,
+  "hardware_rec_vram_gb": 255,
+  "notes": "HF: 128,822 downloads, 6 likes"
+}

@@ -1,0 +1,187 @@
+{
+  "id": "bennydaball__qwen3-4b-z-image-turbo-abliteratedv1",
+  "name": "Qwen3-4b-Z-Image-Turbo-AbliteratedV1",
+  "publisher": "BennyDaBall",
+  "description": "Abliterated Qwen3-4B fine-tuned for Z-Image-Turbo — image generation tuned, limited chat ability.",
+  "repo_id": "BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "qwen3",
+    "abliterated",
+    "heretic",
+    "z-image",
+    "qwen",
+    "censorship-removal",
+    "base_model:Tongyi-MAI/Z-Image-Turbo",
+    "base_model:quantized:Tongyi-MAI/Z-Image-Turbo",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.f16.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.f16.gguf",
+          "size_bytes": 8051285248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8051285248
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q8_0.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q8_0.gguf",
+          "size_bytes": 4280405248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4280405248
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q6_K.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q6_K.gguf",
+          "size_bytes": 3306261248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3306261248
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q5_K_M.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q5_K_M.gguf",
+          "size_bytes": 2889513728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2889513728
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q4_K_M.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q4_K_M.gguf",
+          "size_bytes": 2497280768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2497280768
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q4_K_S.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q4_K_S.gguf",
+          "size_bytes": 2383309568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2383309568
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q3_K_M.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q3_K_M.gguf",
+          "size_bytes": 2075618048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2075618048
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Z-Image-AbliteratedV1.Q2_K.gguf",
+          "url": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1/resolve/main/Z-Image-AbliteratedV1.Q2_K.gguf",
+          "size_bytes": 1669499648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1669499648
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": true,
+  "downloads": 76107,
+  "likes": 156,
+  "last_modified": "2026-11-09T17:56:18.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 76,107 downloads, 156 likes"
+}

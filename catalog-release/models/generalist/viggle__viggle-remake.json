@@ -1,0 +1,97 @@
+{
+  "id": "viggle__viggle-remake",
+  "name": "Viggle-Remake",
+  "publisher": "Viggle",
+  "description": "Viggle Remake — video restoration.",
+  "repo_id": "Viggle/Viggle-Remake",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "minimax-h3",
+    "gguf",
+    "video-editing",
+    "character-replacement",
+    "video-to-video",
+    "lora",
+    "base_model:MiniMaxAI/MiniMax-H3",
+    "base_model:adapter:MiniMaxAI/MiniMax-H3"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gguf/viggle_remake_edit-Q8_0.gguf",
+          "url": "https://huggingface.co/Viggle/Viggle-Remake/resolve/main/gguf/viggle_remake_edit-Q8_0.gguf",
+          "size_bytes": 22250803936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22250803936
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gguf/viggle_remake_edit-Q6_K.gguf",
+          "url": "https://huggingface.co/Viggle/Viggle-Remake/resolve/main/gguf/viggle_remake_edit-Q6_K.gguf",
+          "size_bytes": 17584435936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17584435936
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gguf/viggle_remake_edit-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Viggle/Viggle-Remake/resolve/main/gguf/viggle_remake_edit-Q4_K_M.gguf",
+          "size_bytes": 14333031136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14333031136
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/Viggle/Viggle-Remake",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 26,
+  "is_new": true,
+  "downloads": 328016,
+  "likes": 524,
+  "last_modified": "2026-11-07T23:58:56.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 328,016 downloads, 524 likes"
+}

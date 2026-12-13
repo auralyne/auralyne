@@ -1,0 +1,283 @@
+{
+  "id": "nomic-ai__nomic-embed-text-v1.5-gguf",
+  "name": "nomic-embed-text-v1.5",
+  "publisher": "nomic-ai",
+  "description": "Official Nomic nomic-embed-text-v1.5 — 768-dim embeddings.",
+  "repo_id": "nomic-ai/nomic-embed-text-v1.5-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "feature-extraction",
+    "sentence-similarity",
+    "en",
+    "base_model:nomic-ai/nomic-embed-text-v1.5",
+    "base_model:quantized:nomic-ai/nomic-embed-text-v1.5"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.f16.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.f16.gguf",
+          "size_bytes": 274290560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 274290560
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.f32.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.f32.gguf",
+          "size_bytes": 547664768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 547664768
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q8_0.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q8_0.gguf",
+          "size_bytes": 146146432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 146146432
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q6_K.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q6_K.gguf",
+          "size_bytes": 113042528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 113042528
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q5_0.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q5_0.gguf",
+          "size_bytes": 94888768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 94888768
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q5_K_M.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q5_K_M.gguf",
+          "size_bytes": 99588928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 99588928
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q5_K_S.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q5_K_S.gguf",
+          "size_bytes": 94888768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 94888768
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q4_0.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_0.gguf",
+          "size_bytes": 77802880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 77802880
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q4_K_M.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_M.gguf",
+          "size_bytes": 84106624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 84106624
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q4_K_S.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_S.gguf",
+          "size_bytes": 78097792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 78097792
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q3_K_L.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q3_K_L.gguf",
+          "size_bytes": 71593088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 71593088
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q3_K_M.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q3_K_M.gguf",
+          "size_bytes": 67169408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 67169408
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q3_K_S.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q3_K_S.gguf",
+          "size_bytes": 59649152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 59649152
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "nomic-embed-text-v1.5.Q2_K.gguf",
+          "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q2_K.gguf",
+          "size_bytes": 49361088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 49361088
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": false,
+  "downloads": 355365,
+  "likes": 143,
+  "last_modified": "2025-04-28T20:14:53.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 355,365 downloads, 143 likes"
+}

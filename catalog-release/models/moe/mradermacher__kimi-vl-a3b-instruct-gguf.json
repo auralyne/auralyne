@@ -1,0 +1,239 @@
+{
+  "id": "mradermacher__kimi-vl-a3b-instruct-gguf",
+  "name": "Kimi-VL-A3B-Instruct",
+  "publisher": "mradermacher",
+  "description": "Kimi-VL-A3B-Instruct — Moonshot vision MoE.",
+  "repo_id": "mradermacher/Kimi-VL-A3B-Instruct-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "agent",
+    "video",
+    "screenspot",
+    "long-context",
+    "en",
+    "base_model:moonshotai/Kimi-VL-A3B-Instruct",
+    "base_model:quantized:moonshotai/Kimi-VL-A3B-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q8_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q8_0.gguf",
+          "size_bytes": 16974941728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16974941728
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q6_K.gguf",
+          "size_bytes": 14279399968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14279399968
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q5_K_M.gguf",
+          "size_bytes": 12041768480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12041768480
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q5_K_S.gguf",
+          "size_bytes": 11337453088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11337453088
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q4_K_M.gguf",
+          "size_bytes": 10540748320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 10540748320
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q4_K_S.gguf",
+          "size_bytes": 9713880608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9713880608
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q3_K_L.gguf",
+          "size_bytes": 8623006240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8623006240
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q3_K_M.gguf",
+          "size_bytes": 8290214432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8290214432
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q3_K_S.gguf",
+          "size_bytes": 7649526304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7649526304
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.IQ4_XS.gguf",
+          "size_bytes": 8820448800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8820448800
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Kimi-VL-A3B-Instruct.Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF/resolve/main/Kimi-VL-A3B-Instruct.Q2_K.gguf",
+          "size_bytes": 6582289952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6582289952
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/mradermacher/Kimi-VL-A3B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 30971,
+  "likes": 11,
+  "last_modified": "2026-11-21T01:06:09.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 30,971 downloads, 11 likes"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "lxe__deepseek-v4.1-flash-1017-dsx-2bit",
+  "name": "DeepSeek-V4.1-Flash-1017-dsx-2bit",
+  "publisher": "lxe",
+  "description": "DSX 2-bit of DeepSeek-V4.1-Flash-1017 — extreme low-bit.",
+  "repo_id": "lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "dsx",
+    "gguf",
+    "deepseek",
+    "deepseek-v4.1",
+    "moe",
+    "quantized",
+    "2-bit",
+    "mixed-precision",
+    "gptq",
+    "consumer-gpu",
+    "rtx-3090",
+    "rtx-4090"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 552,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "total_bytes": 148090896384,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-dsx-2bit-00001-of-00004.gguf",
+          "url": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit/resolve/main/DeepSeek-V4.1-Flash-1017-dsx-2bit-00001-of-00004.gguf",
+          "size_bytes": 37054251008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-dsx-2bit-00002-of-00004.gguf",
+          "url": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit/resolve/main/DeepSeek-V4.1-Flash-1017-dsx-2bit-00002-of-00004.gguf",
+          "size_bytes": 37169430528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-dsx-2bit-00003-of-00004.gguf",
+          "url": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit/resolve/main/DeepSeek-V4.1-Flash-1017-dsx-2bit-00003-of-00004.gguf",
+          "size_bytes": 37259853824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-dsx-2bit-00004-of-00004.gguf",
+          "url": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit/resolve/main/DeepSeek-V4.1-Flash-1017-dsx-2bit-00004-of-00004.gguf",
+          "size_bytes": 36607361024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "mit",
+  "website": "https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 22626,
+  "likes": 4,
+  "last_modified": "2026-10-22T20:40:52.000Z",
+  "hardware_min_ram_gb": 150,
+  "hardware_rec_vram_gb": 152,
+  "notes": "HF: 22,626 downloads, 4 likes"
+}

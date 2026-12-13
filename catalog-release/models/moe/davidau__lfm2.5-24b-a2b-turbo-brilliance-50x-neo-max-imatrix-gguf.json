@@ -1,0 +1,119 @@
+{
+  "id": "davidau__lfm2.5-24b-a2b-turbo-brilliance-50x-neo-max-imatrix-gguf",
+  "name": "LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix",
+  "publisher": "DavidAU",
+  "description": "DavidAU Turbo-Brilliance NEO-MAX imatrix of LFM2.5-24B-A2B — fast MoE, uncensored.",
+  "repo_id": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+  "categories": [
+    "coding",
+    "reasoning"
+  ],
+  "tags": [
+    "gguf",
+    "liquid",
+    "lfm2.5",
+    "edge",
+    "moe",
+    "27 reasoning modes",
+    "15 AI Constructs",
+    "5 Super AI Constructs",
+    "Brainstorm AI Construct",
+    "Brainstorm Business AI Construct",
+    "Universal Teacher AI Construct",
+    "Agent AI Construct"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 24,
+  "active_params_b": 2,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-TBrill-MAX-NEO-Q8_0.gguf",
+          "url": "https://huggingface.co/DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF/resolve/main/LFM2.5-24B-A2B-TBrill-MAX-NEO-Q8_0.gguf",
+          "size_bytes": 25739716160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25739716160
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-TBrill-MAX-NEO-Q6_K.gguf",
+          "url": "https://huggingface.co/DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF/resolve/main/LFM2.5-24B-A2B-TBrill-MAX-NEO-Q6_K.gguf",
+          "size_bytes": 19998877248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 19998877248
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-TBrill-NEO-IQ3_M.gguf",
+          "url": "https://huggingface.co/DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF/resolve/main/LFM2.5-24B-A2B-TBrill-NEO-IQ3_M.gguf",
+          "size_bytes": 10523797056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10523797056
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "LFM2.5-24B-A2B-TBrill-NEO-IQ4_XS.gguf",
+          "url": "https://huggingface.co/DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF/resolve/main/LFM2.5-24B-A2B-TBrill-NEO-IQ4_XS.gguf",
+          "size_bytes": 12837660224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12837660224
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "other",
+  "website": "https://huggingface.co/DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 53,
+  "is_new": true,
+  "downloads": 1301222,
+  "likes": 66,
+  "last_modified": "2026-11-09T05:13:08.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 1,301,222 downloads, 66 likes"
+}

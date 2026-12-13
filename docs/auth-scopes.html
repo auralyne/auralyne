@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentification & scopes — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="auth-scopes.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · API HTTP · Auth</div>
+    <h1>Authentification &amp; Scopes</h1>
+    <p class="lead">Toutes les routes sauf <code>/health</code> et <code>/playground</code> exigent une clé API. Les clés sont hashées (SHA-256) au repos, affichées une seule fois à la création, révocables, et dotées de <strong>scopes</strong> — des permissions fines par domaine.</p>
+
+    <h2>Envoyer la clé</h2>
+<pre><code><span class="c"># Header Authorization (recommandé)</span>
+Authorization: Bearer aur_VOTRE_CLE
+
+<span class="c"># ou header dédié</span>
+X-API-Key: aur_VOTRE_CLE</code></pre>
+
+    <h2>Format des clés</h2>
+    <ul>
+      <li>Préfixe <code>aur_</code> + ~43 caractères aléatoires.</li>
+      <li>Seul le <strong>hash SHA-256</strong> est stocké (<code>data/api/keys.json</code>) — la clé en clair n'existe qu'à la création.</li>
+      <li>Champs : <code>id</code>, <code>name</code>, <code>scopes[]</code>, <code>created_at</code>, <code>last_used_at</code>, <code>expires_at</code> (optionnel), <code>revoked_at</code>.</li>
+    </ul>
+
+    <h2>Liste des scopes</h2>
+    <table>
+      <tr><th>Scope</th><th>Donne accès à</th></tr>
+      <tr><td><code>models:read</code></td><td>GET /v1/models, /api/v1/models*, /api/v1/runtime/*</td></tr>
+      <tr><td><code>models:manage</code></td><td>POST models/{id}/load|unload (implique models:read)</td></tr>
+      <tr><td><code>chat:write</code></td><td>POST /v1/chat/completions, /v1/completions, /v1/embeddings</td></tr>
+      <tr><td><code>chats:read</code></td><td>GET /api/v1/chats*, messages</td></tr>
+      <tr><td><code>chats:write</code></td><td>POST/PATCH/DELETE chats, messages, completions</td></tr>
+      <tr><td><code>tools:read</code></td><td>GET /api/v1/tools*</td></tr>
+      <tr><td><code>tools:execute</code></td><td>POST /api/v1/tools/{name}/execute</td></tr>
+      <tr><td><code>tools:manage</code></td><td>POST /api/v1/tools/register</td></tr>
+      <tr><td><code>plugins:read</code></td><td>GET /api/v1/plugins*, /marketplace/catalog|updates, storage GET</td></tr>
+      <tr><td><code>plugins:manage</code></td><td>POST/DELETE plugins, install, storage PUT/DELETE, marketplace install (implique plugins:read)</td></tr>
+      <tr><td><code>skills:read</code></td><td>GET /api/v1/skills*</td></tr>
+      <tr><td><code>mcp:read</code></td><td>GET /api/v1/mcp* (config rédigée)</td></tr>
+      <tr><td><code>mcp:manage</code></td><td>POST/DELETE /api/v1/mcp*, start/stop/enable/disable</td></tr>
+      <tr><td><code>files:read</code> / <code>files:write</code></td><td>Outils fichiers (selon endpoints concernés)</td></tr>
+      <tr><td><code>database:read</code> / <code>database:write</code></td><td>Accès données (selon endpoints concernés)</td></tr>
+      <tr><td><code>keys:read</code></td><td>GET /api/v1/keys</td></tr>
+      <tr><td><code>keys:manage</code></td><td>POST /api/v1/keys, DELETE /api/v1/keys/{id}</td></tr>
+      <tr><td><code>api:status</code></td><td>GET /api/v1/status, /api/v1/dev/*</td></tr>
+    </table>
+    <div class="note"><strong>Règle d'implication :</strong> <code>x:manage</code> implique toujours <code>x:read</code> pour le même domaine. Une clé avec <code>plugins:manage</code> peut donc lire les plugins.</div>
+
+    <h2>Erreurs d'authentification</h2>
+<pre><code><span class="c"># Pas de clé / clé invalide / révoquée / expirée → 401</span>
+{"error":{"type":"unauthorized","code":"invalid_api_key",
+          "message":"Unknown, revoked or expired API key"}}
+
+<span class="c"># Clé valide mais scope manquant → 403</span>
+{"error":{"type":"forbidden","code":"insufficient_scope",
+          "message":"Missing required scope: plugins:manage"}}
+
+<span class="c"># Trop d'échecs d'auth depuis la même IP → 429</span>
+{"error":{"type":"rate_limited","code":"rate_limited",
+          "message":"Too many failed authentications"}}</code></pre>
+
+    <h2>Rate limiting</h2>
+    <ul>
+      <li><strong>Échecs d'authentification</strong> : 30 échecs / 60 s par IP → 429. Le compteur se réinitialise au premier succès. <strong>Loopback (127.0.0.1) est exempté</strong> — c'est l'utilisateur local.</li>
+      <li><strong>Body limit</strong> : 8 MiB max par requête (toutes routes).</li>
+      <li>Pas de rate limit sur les requêtes authentifiées elles-mêmes (usage local).</li>
+    </ul>
+
+    <h2>Créer et gérer les clés</h2>
+    <p><strong>Via l'UI</strong> : Settings → Auralyne API → Create API key (cochez les scopes dans la liste — inclut <code>keys:read</code>/<code>keys:manage</code>).</p>
+    <p><strong>Via l'API</strong> (nécessite une clé avec <code>keys:manage</code>) :</p>
+<pre><code><span class="c"># Créer — la clé n'est retournée QU'UNE FOIS</span>
+POST /api/v1/keys
+{"name":"Mon bot","scopes":["models:read","chats:write","tools:execute"]}
+
+→ {"id":"key_abc","name":"Mon bot","key":"aur_xxxx…","scopes":[…],"created_at":"…"}
+
+<span class="c"># Lister (la clé en clair n'apparaît JAMAIS)</span>
+GET /api/v1/keys          <span class="c"># keys:read</span>
+→ {"object":"list","data":[{"id","name","scopes","last_used_at",…}]}
+
+<span class="c"># Révoquer (soft-delete — la ligne reste pour l'audit)</span>
+DELETE /api/v1/keys/key_abc   <span class="c"># keys:manage</span></code></pre>
+    <div class="warn">La clé affichée à la création est <strong>irrécupérable</strong> — seul le hash est stocké. Si vous la perdez, révoquez et recréez.</div>
+
+    <h2>Bonnes pratiques</h2>
+    <div class="cards">
+      <div class="card"><h3>Une clé par usage</h3><p>Bot Telegram, script CI, plugin — chacun sa clé avec les scopes minimaux. Révocation granulaire.</p></div>
+      <div class="card"><h3>Scopes minimaux</h3><p>N'accordez que ce qui est nécessaire. Un bot de chat n'a pas besoin de <code>plugins:manage</code>.</p></div>
+      <div class="card"><h3>Jamais côté client</h3><p>La clé donne accès à votre instance locale — ne la shippez jamais dans du JS navigateur public ou du code partagé.</p></div>
+      <div class="card"><h3>Le playground</h3><p>Pour tester à la main, utilisez <code>/playground</code> — la clé reste dans <code>sessionStorage</code>, jamais envoyée ailleurs.</p></div>
+    </div>
+
+    <footer class="page-foot">← <a href="api-overview.html">Référence API</a> · <a href="openai-compat.html">Compatibilité OpenAI →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

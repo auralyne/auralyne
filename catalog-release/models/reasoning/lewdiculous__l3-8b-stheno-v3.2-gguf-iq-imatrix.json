@@ -1,0 +1,236 @@
+{
+  "id": "lewdiculous__l3-8b-stheno-v3.2-gguf-iq-imatrix",
+  "name": "L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix",
+  "publisher": "Lewdiculous",
+  "description": "IQ-imatrix of L3-8B-Stheno-v3.2 — roleplay fine-tune.",
+  "repo_id": "Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "roleplay",
+    "llama3",
+    "sillytavern",
+    "en",
+    "base_model:Sao10K/L3-8B-Stheno-v3.2",
+    "base_model:quantized:Sao10K/L3-8B-Stheno-v3.2",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q8_0-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-Q8_0-imat.gguf",
+          "size_bytes": 8540770912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8540770912
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q6_K-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-Q6_K-imat.gguf",
+          "size_bytes": 6596006496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6596006496
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q5_K_M-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-Q5_K_M-imat.gguf",
+          "size_bytes": 5732987488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5732987488
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q5_K_S-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-Q5_K_S-imat.gguf",
+          "size_bytes": 5599294048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5599294048
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf",
+          "size_bytes": 4920734304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4920734304
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-Q4_K_S-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-Q4_K_S-imat.gguf",
+          "size_bytes": 4692669024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4692669024
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "[ARM-Friendly]-L3-8B-Stheno-v3.2-Q4_0-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/%5BARM-Friendly%5D-L3-8B-Stheno-v3.2-Q4_0-imat.gguf",
+          "size_bytes": 4675893056,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4675893056
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ3_M-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-IQ3_M-imat.gguf",
+          "size_bytes": 3784823392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3784823392
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ3_S-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-IQ3_S-imat.gguf",
+          "size_bytes": 3682325088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3682325088
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "L3-8B-Stheno-v3.2-IQ4_XS-imat.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/L3-8B-Stheno-v3.2-IQ4_XS-imat.gguf",
+          "size_bytes": 4447662688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4447662688
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "test.gguf",
+          "url": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix/resolve/main/test.gguf",
+          "size_bytes": 4920734240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4920734240
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 15,
+  "is_new": false,
+  "downloads": 21800,
+  "likes": 301,
+  "last_modified": "2025-02-02T19:20:00.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 21,800 downloads, 301 likes"
+}

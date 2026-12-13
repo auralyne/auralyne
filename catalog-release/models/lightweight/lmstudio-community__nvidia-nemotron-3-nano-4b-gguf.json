@@ -1,0 +1,95 @@
+{
+  "id": "lmstudio-community__nvidia-nemotron-3-nano-4b-gguf",
+  "name": "NVIDIA-Nemotron-3-Nano-4B",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Nemotron-3-Nano-4B.",
+  "repo_id": "lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "base_model:quantized:nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q8_0.gguf",
+          "size_bytes": 4233677952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4233677952
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q6_K.gguf",
+          "size_bytes": 3933669376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3933669376
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf",
+          "size_bytes": 2837072896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2837072896
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 59058,
+  "likes": 10,
+  "last_modified": "2026-03-15T18:28:49.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 59,058 downloads, 10 likes"
+}

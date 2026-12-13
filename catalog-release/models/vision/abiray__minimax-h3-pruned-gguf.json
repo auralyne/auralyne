@@ -1,0 +1,169 @@
+{
+  "id": "abiray__minimax-h3-pruned-gguf",
+  "name": "MiniMax-H3-Pruned",
+  "publisher": "Abiray",
+  "description": "Pruned GGUF of MiniMax-H3 — layers/weights removed to shrink size. Cheaper to run but some quality loss vs the full model.",
+  "repo_id": "Abiray/MiniMax-H3-Pruned-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "comfyui",
+    "text-to-video",
+    "image-to-video",
+    "image-text-to-video",
+    "video-to-video",
+    "text-to-audio-video",
+    "image-to-audio-video",
+    "synchronized-audio-video",
+    "reference-to-audio-video",
+    "multimodal",
+    "base_model:MiniMaxAI/MiniMax-H3"
+  ],
+  "architecture": "compressed",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q8_0.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q8_0.gguf",
+          "size_bytes": 21583324256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21583324256
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q6_K.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q6_K.gguf",
+          "size_bytes": 16730301536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16730301536
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+          "size_bytes": 14068966496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14068966496
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q5_K_S.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q5_K_S.gguf",
+          "size_bytes": 14068966496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14068966496
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q4_K_M.gguf",
+          "size_bytes": 11564180576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 11564180576
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q4_K_S.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q4_K_S.gguf",
+          "size_bytes": 11564180576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11564180576
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "MiniMax-H3-FL2VA-Pruned-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/resolve/main/MiniMax-H3-FL2VA-Pruned-Q3_K_M.gguf",
+          "size_bytes": 8902845536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8902845536
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 944647,
+  "likes": 97,
+  "last_modified": "2026-08-07T19:16:23.000Z",
+  "hardware_min_ram_gb": 10,
+  "hardware_rec_vram_gb": 12,
+  "notes": "HF: 944,647 downloads, 97 likes"
+}

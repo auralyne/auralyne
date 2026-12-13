@@ -1,0 +1,85 @@
+{
+  "id": "antirez__deepseek-v4-gguf",
+  "name": "deepseek-v4",
+  "publisher": "antirez",
+  "description": "GGUF of DeepSeek-V4 by antirez (Salvatore Sanfilippo). Huge MoE — reference build, not for consumer hardware.",
+  "repo_id": "antirez/deepseek-v4-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "deepseek",
+    "deepseek-v4",
+    "deepseek-v4-flash",
+    "moe",
+    "mixture-of-experts",
+    "2-bit",
+    "4-bit",
+    "iq2_xxs",
+    "q2_k",
+    "q4_k"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Flash-MXFP4Experts-F16HC-F16Compressor-F16Indexer-Q8Attn-Q8Shared-Q8Out-chat-v2-mxfp4-0731.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4-gguf/resolve/main/DeepSeek-V4-Flash-MXFP4Experts-F16HC-F16Compressor-F16Indexer-Q8Attn-Q8Shared-Q8Out-chat-v2-mxfp4-0731.gguf",
+          "size_bytes": 155976458848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 155976458848
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "DeepSeek-V4-Pro-IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-Instruct-imatrix-0813.gguf",
+          "url": "https://huggingface.co/antirez/deepseek-v4-gguf/resolve/main/DeepSeek-V4-Pro-IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-Instruct-imatrix-0813.gguf",
+          "size_bytes": 464627334560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 464627334560
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "mit",
+  "website": "https://huggingface.co/antirez/deepseek-v4-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 24,
+  "is_new": true,
+  "downloads": 365079,
+  "likes": 496,
+  "last_modified": "2026-08-31T18:47:37.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 365,079 downloads, 496 likes"
+}

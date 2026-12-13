@@ -1,0 +1,336 @@
+{
+  "id": "maziyarpanahi__mathstral-7b-v0.1-gguf",
+  "name": "mathstral-7B-v0.1",
+  "publisher": "MaziyarPanahi",
+  "description": "mathstral-7B-v0.1 — Mistral math specialist.",
+  "repo_id": "MaziyarPanahi/mathstral-7B-v0.1-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 7702564672,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q8_0.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q8_0.gguf",
+          "size_bytes": 7702564672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 5947248448,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q6_K.gguf",
+          "size_bytes": 5947248448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5136174912,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q5_K_M.gguf",
+          "size_bytes": 5136174912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 5002481472,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q5_K_S.gguf",
+          "size_bytes": 5002481472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 4372811584,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q4_K_M.gguf",
+          "size_bytes": 4372811584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 4144746304,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q4_K_S.gguf",
+          "size_bytes": 4144746304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 3825979200,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q3_K_L.gguf",
+          "size_bytes": 3825979200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 3522940736,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q3_K_M.gguf",
+          "size_bytes": 3522940736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 3168522048,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q3_K_S.gguf",
+          "size_bytes": 3168522048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 1757663040,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.IQ1_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.IQ1_M.gguf",
+          "size_bytes": 1757663040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 1615318848,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.IQ1_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.IQ1_S.gguf",
+          "size_bytes": 1615318848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 2201472832,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.IQ2_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.IQ2_XS.gguf",
+          "size_bytes": 2201472832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 3911962432,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.IQ4_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.IQ4_XS.gguf",
+          "size_bytes": 3911962432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 2722877248,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.Q2_K.gguf",
+          "size_bytes": 2722877248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 14497336928,
+      "files": [
+        {
+          "filename": "mathstral-7B-v0.1.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF/resolve/main/mathstral-7B-v0.1.fp16.gguf",
+          "size_bytes": 14497336928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/mathstral-7B-v0.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 60633,
+  "likes": 8,
+  "last_modified": "2024-07-16T16:54:49.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 60,633 downloads, 8 likes"
+}

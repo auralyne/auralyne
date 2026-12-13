@@ -1,0 +1,70 @@
+{
+  "id": "prism-ml__bonsai-8b-gguf",
+  "name": "Bonsai-8B",
+  "publisher": "prism-ml",
+  "description": "Bonsai-8B — prism-ml ternary, extreme compression.",
+  "repo_id": "prism-ml/Bonsai-8B-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "1-bit",
+    "llama-cpp",
+    "cuda",
+    "metal",
+    "on-device",
+    "prismml",
+    "bonsai",
+    "text-generation",
+    "base_model:prism-ml/Bonsai-8B-unpacked",
+    "base_model:quantized:prism-ml/Bonsai-8B-unpacked"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q1_0",
+      "total_bytes": 1158654496,
+      "files": [
+        {
+          "filename": "Bonsai-8B-Q1_0.gguf",
+          "url": "https://huggingface.co/prism-ml/Bonsai-8B-gguf/resolve/main/Bonsai-8B-Q1_0.gguf",
+          "size_bytes": 1158654496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q1_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/prism-ml/Bonsai-8B-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 40,
+  "is_new": false,
+  "downloads": 56004,
+  "likes": 802,
+  "last_modified": "2026-04-18T20:45:02.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 56,004 downloads, 802 likes"
+}

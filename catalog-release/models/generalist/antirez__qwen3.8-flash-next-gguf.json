@@ -1,0 +1,64 @@
+{
+  "id": "antirez__qwen3.8-flash-next-gguf",
+  "name": "qwen3.8-flash-next",
+  "publisher": "antirez",
+  "description": "GGUF of Qwen3.8-Flash-Next by antirez. Fast MoE Qwen variant.",
+  "repo_id": "antirez/qwen3.8-flash-next-gguf",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "qwen4exp",
+    "text-generation",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 177280286720,
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Q4.gguf",
+          "url": "https://huggingface.co/antirez/qwen3.8-flash-next-gguf/resolve/main/Qwen3.8-Flash-Next-Q4.gguf",
+          "size_bytes": 177280286720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/antirez/qwen3.8-flash-next-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 343754,
+  "likes": 16,
+  "last_modified": "2026-09-14T11:53:57.000Z",
+  "hardware_min_ram_gb": 149,
+  "hardware_rec_vram_gb": 151,
+  "notes": "HF: 343,754 downloads, 16 likes"
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Platform — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="dev-platform.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Developer Platform</div>
+    <h1>Developer Platform</h1>
+    <p class="lead">Les outils pour <strong>développer avec</strong> l'API : statistiques d'usage, logs de requêtes, gestion des clés API par API, et un playground web public.</p>
+
+    <h2>Endpoints dev</h2>
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/dev/stats</span><span class="scope">api:status</span></div>
+      <div class="body">
+        <p>Vue d'ensemble de l'instance :</p>
+<pre><code>{"uptime_secs":3600,"requests_total":1523,"errors_total":12,
+ "keys_active":2,"engine":{"busy":false,"model_loaded":true},
+ "plugins":{"tools":26,"packs":10,"skills":28,"mcp":4}}</code></pre>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/dev/requests?limit=N</span><span class="scope">api:status</span></div>
+      <div class="body">
+        <p>Ring buffer des dernières requêtes API :</p>
+<pre><code>[{"ts":"2025-…","method":"POST","path":"/api/v1/tools/calc_eval/execute",
+  "status":200,"duration_ms":45,"key_id":"k_abc123"},…]</code></pre>
+        <p><code>?limit=N</code> — défaut ~100, max borné.</p>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/dev/errors?limit=N</span><span class="scope">api:status</span></div>
+      <div class="body"><p>Idem mais filtré sur les réponses ≥400 — débogage rapide.</p></div></div>
+
+    <h2>Gestion des clés API</h2>
+    <p>Les clés peuvent être gérées <strong>par l'API elle-même</strong> — pratique pour l'automatisation (créer une clé par projet, rotation…). Scopes dédiés : <code>keys:read</code> (lister) et <code>keys:manage</code> (créer/révoquer).</p>
+
+    <div class="endpoint"><div class="head"><span class="badge b-get">GET</span><span class="path">/api/v1/keys</span><span class="scope">keys:read</span></div>
+      <div class="body"><p>Liste les clés (id, nom, scopes, created, last_used — <strong>jamais la clé en clair</strong>).</p></div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-post">POST</span><span class="path">/api/v1/keys</span><span class="scope">keys:manage</span></div>
+      <div class="body">
+<pre><code>{"name":"mon-app","scopes":["chat:write","tools:read"]}
+→ {"id":"k_xyz","key":"aur_…","warning":"clé affichée UNE SEULE FOIS"}</code></pre>
+        <p>La clé complète n'est retournée <strong>qu'à la création</strong> — stockez-la immédiatement. Ensuite seul son hash est conservé.</p>
+      </div></div>
+
+    <div class="endpoint"><div class="head"><span class="badge b-del">DELETE</span><span class="path">/api/v1/keys/{id}</span><span class="scope">keys:manage</span></div>
+      <div class="body"><p><strong>Révoque</strong> (pas de delete physique — audit trail). La clé devient inutilisable immédiatement.</p></div></div>
+
+    <div class="warn"><strong>Attention bootstrap :</strong> il faut une clé avec <code>keys:manage</code> pour en créer d'autres. Créez la première via l'UI (Settings → Auralyne API) en cochant ces scopes, ou donnez-les à votre clé admin.</div>
+
+    <h2>Playground</h2>
+    <p><code>GET /playground</code> — <strong>page publique</strong> (pas d'auth requise pour charger la page ; la clé API est demandée dans l'UI et gardée en <code>sessionStorage</code>).</p>
+    <ul>
+      <li>Console chat native + format OpenAI.</li>
+      <li>Streaming SSE supporté.</li>
+      <li>Parfait pour tester sans écrire de code ni installer le SDK.</li>
+    </ul>
+<pre><code>→ http://127.0.0.1:8787/playground</code></pre>
+
+    <h2>Cas d'usage</h2>
+    <div class="cards">
+      <div class="card"><h3>Monitoring</h3><p>Scrapez <code>/dev/stats</code> pour un dashboard (uptime, requêtes, erreurs, plugins actifs).</p></div>
+      <div class="card"><h3>Debug</h3><p><code>/dev/requests</code> + <code>/dev/errors</code> montrent qui appelle quoi et ce qui échoue.</p></div>
+      <div class="card"><h3>Provisioning</h3><p>Un script crée une clé par environnement (dev/staging/prod) avec les bons scopes.</p></div>
+      <div class="card"><h3>Rotation</h3><p>Créez une nouvelle clé → mettez à jour vos apps → révoquez l'ancienne.</p></div>
+    </div>
+
+    <h2>SDK</h2>
+<pre><code><span class="c">// TypeScript</span>
+<span class="k">const</span> stats = <span class="k">await</span> client.dev.<span class="f">stats</span>();
+<span class="k">const</span> reqs  = <span class="k">await</span> client.dev.<span class="f">requests</span>(<span class="n">50</span>);
+<span class="k">const</span> keys  = <span class="k">await</span> client.keys.<span class="f">list</span>();
+<span class="k">const</span> k     = <span class="k">await</span> client.keys.<span class="f">create</span>({name:<span class="s">"ci"</span>,scopes:[<span class="s">"chat:write"</span>]});
+<span class="k">await</span> client.keys.<span class="f">revoke</span>(k.id);
+
+<span class="c"># Python — identique</span>
+stats = client.dev.stats()
+reqs  = client.dev.requests(50)
+keys  = client.keys.list()
+k     = client.keys.create(name=<span class="s">"ci"</span>, scopes=[<span class="s">"chat:write"</span>])
+client.keys.revoke(k.id)</code></pre>
+
+    <footer class="page-foot">← <a href="marketplace.html">Marketplace</a> · <a href="security.html">Sécurité →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

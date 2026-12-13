@@ -1,0 +1,232 @@
+{
+  "id": "city96__flux.1-dev-gguf",
+  "name": "FLUX.1-dev",
+  "publisher": "city96",
+  "description": "GGUF of FLUX.1-dev — top-tier open image generation; needs ~12GB+ VRAM at good quants.",
+  "repo_id": "city96/FLUX.1-dev-gguf",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "text-to-image",
+    "image-generation",
+    "flux",
+    "base_model:black-forest-labs/FLUX.1-dev",
+    "base_model:quantized:black-forest-labs/FLUX.1-dev"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "flux1-dev-F16.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-F16.gguf",
+          "size_bytes": 23802870944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23802870944
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "flux1-dev-Q8_0.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q8_0.gguf",
+          "size_bytes": 12708281504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12708281504
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "flux1-dev-Q6_K.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q6_K.gguf",
+          "size_bytes": 9857000736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9857000736
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "flux1-dev-Q5_0.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q5_0.gguf",
+          "size_bytes": 8270445728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8270445728
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "flux1-dev-Q5_1.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q5_1.gguf",
+          "size_bytes": 9010085024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9010085024
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "flux1-dev-Q5_K_S.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q5_K_S.gguf",
+          "size_bytes": 8285267232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8285267232
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "flux1-dev-Q4_0.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q4_0.gguf",
+          "size_bytes": 6791167136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6791167136
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "flux1-dev-Q4_1.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q4_1.gguf",
+          "size_bytes": 7530806432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7530806432
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "flux1-dev-Q4_K_S.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q4_K_S.gguf",
+          "size_bytes": 6805988640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6805988640
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "flux1-dev-Q3_K_S.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q3_K_S.gguf",
+          "size_bytes": 5234255136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5234255136
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "flux1-dev-Q2_K.gguf",
+          "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q2_K.gguf",
+          "size_bytes": 4032341280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4032341280
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "other",
+  "website": "https://huggingface.co/city96/FLUX.1-dev-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 76,
+  "is_new": false,
+  "downloads": 277758,
+  "likes": 1528,
+  "last_modified": "2024-08-18T08:14:09.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 277,758 downloads, 1528 likes"
+}

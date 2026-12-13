@@ -1,0 +1,148 @@
+{
+  "id": "qwen__qwen3-embedding-4b-gguf",
+  "name": "Qwen3-Embedding-4B",
+  "publisher": "Qwen",
+  "description": "Official Qwen Qwen3-Embedding-4B — strong embeddings.",
+  "repo_id": "Qwen/Qwen3-Embedding-4B-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "arxiv:2506.05176",
+    "base_model:Qwen/Qwen3-4B-Base",
+    "base_model:quantized:Qwen/Qwen3-4B-Base",
+    "endpoints_compatible",
+    "feature-extraction"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-4B-f16.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-f16.gguf",
+          "size_bytes": 8049889824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8049889824
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-4B-Q8_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-Q8_0.gguf",
+          "size_bytes": 4279660224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4279660224
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-4B-Q6_K.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-Q6_K.gguf",
+          "size_bytes": 3305684256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3305684256
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-4B-Q5_0.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-Q5_0.gguf",
+          "size_bytes": 2823134496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2823134496
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-4B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-Q5_K_M.gguf",
+          "size_bytes": 2888936736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2888936736
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Embedding-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-Q4_K_M.gguf",
+          "size_bytes": 2496703776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2496703776
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 7,
+  "is_new": false,
+  "downloads": 56599,
+  "likes": 148,
+  "last_modified": "2025-08-03T14:37:22.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 56,599 downloads, 148 likes"
+}

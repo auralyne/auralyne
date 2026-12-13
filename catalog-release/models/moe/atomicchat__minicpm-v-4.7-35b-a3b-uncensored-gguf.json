@@ -1,0 +1,104 @@
+{
+  "id": "atomicchat__minicpm-v-4.7-35b-a3b-uncensored-gguf",
+  "name": "MiniCPM-V-4.7-35B-A3B-Uncensored",
+  "publisher": "AtomicChat",
+  "description": "Uncensored quant of MiniCPM-V-4.7-35B-A3B — vision MoE, good OCR/UI understanding, ~3B active params.",
+  "repo_id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "minicpm",
+    "minicpm-v",
+    "openbmb",
+    "moe",
+    "imatrix",
+    "llama.cpp",
+    "lora",
+    "abliteration",
+    "refusal-direction",
+    "image-text-to-text"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF/resolve/main/MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q6_K.gguf",
+          "size_bytes": 29100964352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 29100964352
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q5_K-Q4_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF/resolve/main/MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q5_K-Q4_K.gguf",
+          "size_bytes": 22138419712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22138419712
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q4_K-IQ4_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF/resolve/main/MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q4_K-IQ4_XS.gguf",
+          "size_bytes": 20125153792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20125153792
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 596274,
+  "likes": 54,
+  "last_modified": "2026-10-28T10:33:51.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 596,274 downloads, 54 likes"
+}

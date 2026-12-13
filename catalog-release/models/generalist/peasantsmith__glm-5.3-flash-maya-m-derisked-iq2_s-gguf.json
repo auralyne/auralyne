@@ -1,0 +1,87 @@
+{
+  "id": "peasantsmith__glm-5.3-flash-maya-m-derisked-iq2_s-gguf",
+  "name": "GLM-5.3-Flash-Maya-M-Derisked-IQ2_S",
+  "publisher": "peasantsmith",
+  "description": "Maya-M derisked IQ2_S of GLM-5.3-Flash — low-bit.",
+  "repo_id": "peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "glm",
+    "glm-5",
+    "mixture-of-experts",
+    "iq2_s",
+    "dwm",
+    "text-generation",
+    "en",
+    "base_model:peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+    "base_model:quantized:peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "aya",
+  "is_moe": false,
+  "total_params_b": 321,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF/resolve/main/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-00001-of-00003.gguf",
+          "size_bytes": 47678327584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF/resolve/main/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-00002-of-00003.gguf",
+          "size_bytes": 47820244896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF/resolve/main/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-00003-of-00003.gguf",
+          "size_bytes": 20504990688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 116003563168
+    }
+  ],
+  "recommended_quant": "IQ2_S",
+  "license": "mit",
+  "website": "https://huggingface.co/peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 28744,
+  "likes": 14,
+  "last_modified": "2026-10-10T16:30:27.000Z",
+  "hardware_min_ram_gb": 118,
+  "hardware_rec_vram_gb": 120,
+  "notes": "HF: 28,744 downloads, 14 likes"
+}

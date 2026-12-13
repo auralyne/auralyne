@@ -1,0 +1,240 @@
+{
+  "id": "hauhaucs__gemma4-26b-a4b-uncensored-hauhaucs-balanced",
+  "name": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced",
+  "publisher": "HauhauCS",
+  "description": "HauhauCS balanced uncensored of Gemma4-26B-A4B.",
+  "repo_id": "HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "uncensored",
+    "gemma4",
+    "moe",
+    "vision",
+    "multimodal",
+    "agentic",
+    "coding",
+    "image-text-to-text",
+    "en",
+    "base_model:google/gemma-4-26B-A4B-it",
+    "base_model:quantized:google/gemma-4-26B-A4B-it"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q6_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q6_K_P.gguf",
+          "size_bytes": 22758955104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22758955104
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q5_K_M.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q5_K_M.gguf",
+          "size_bytes": 19132890464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19132890464
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q5_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q5_K_P.gguf",
+          "size_bytes": 19317146976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19317146976
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+          "size_bytes": 16796015968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16796015968
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q4_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q4_K_P.gguf",
+          "size_bytes": 16916915296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16916915296
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q3_K_M.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q3_K_M.gguf",
+          "size_bytes": 13286733664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13286733664
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q3_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q3_K_P.gguf",
+          "size_bytes": 13405785696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13405785696
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ3_M.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ3_M.gguf",
+          "size_bytes": 12392563552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12392563552
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf",
+          "size_bytes": 13917726048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13917726048
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q2_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q2_K_P.gguf",
+          "size_bytes": 10696723296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10696723296
+    },
+    {
+      "name": "Q8_K",
+      "files": [
+        {
+          "filename": "Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q8_K_P.gguf",
+          "url": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q8_K_P.gguf",
+          "size_bytes": 27275669856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27275669856
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 16,
+  "is_new": false,
+  "downloads": 114048,
+  "likes": 325,
+  "last_modified": "2026-05-14T17:07:52.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 114,048 downloads, 325 likes"
+}

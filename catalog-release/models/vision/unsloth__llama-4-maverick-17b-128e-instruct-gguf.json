@@ -1,0 +1,1482 @@
+{
+  "id": "unsloth__llama-4-maverick-17b-128e-instruct-gguf",
+  "name": "Llama-4-Maverick-17B-128E-Instruct",
+  "publisher": "unsloth",
+  "description": "unsloth Llama-4-Maverick-17B-128E — Meta MoE ~17B active.",
+  "repo_id": "unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama4",
+    "image-text-to-text",
+    "facebook",
+    "unsloth",
+    "meta",
+    "pytorch",
+    "llama",
+    "llama-4",
+    "ar",
+    "de"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 17,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 801469242368,
+      "files": [
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00001-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00001-of-00018.gguf",
+          "size_bytes": 46166870240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00002-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00002-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00003-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00003-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00004-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00004-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00005-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00005-of-00018.gguf",
+          "size_bytes": 47943931840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00006-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00006-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00007-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00007-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00008-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00008-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00009-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00009-of-00018.gguf",
+          "size_bytes": 47922960288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00010-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00010-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00011-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00011-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00012-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00012-of-00018.gguf",
+          "size_bytes": 47912433568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00013-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00013-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00014-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00014-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00015-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00015-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00016-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00016-of-00018.gguf",
+          "size_bytes": 47912474624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00017-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00017-of-00018.gguf",
+          "size_bytes": 42949673376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00018-of-00018.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/BF16/Llama-4-Maverick-17B-128E-Instruct-BF16-00018-of-00018.gguf",
+          "size_bytes": 48214491296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 425817094048,
+      "files": [
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00001-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00001-of-00009.gguf",
+          "size_bytes": 47350553088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00002-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00002-of-00009.gguf",
+          "size_bytes": 45634028224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00003-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00003-of-00009.gguf",
+          "size_bytes": 48293566688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00004-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00004-of-00009.gguf",
+          "size_bytes": 45634028224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00005-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00005-of-00009.gguf",
+          "size_bytes": 48282425536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00006-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00006-of-00009.gguf",
+          "size_bytes": 48276814016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00007-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00007-of-00009.gguf",
+          "size_bytes": 45634028224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00008-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00008-of-00009.gguf",
+          "size_bytes": 48276855104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00009-of-00009.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00009-of-00009.gguf",
+          "size_bytes": 48434794944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 341078390912,
+      "files": [
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00001-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00001-of-00008.gguf",
+          "size_bytes": 47609444128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00002-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00002-of-00008.gguf",
+          "size_bytes": 48117354784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00003-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00003-of-00008.gguf",
+          "size_bytes": 49987998560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00004-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00004-of-00008.gguf",
+          "size_bytes": 45743231840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00005-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00005-of-00008.gguf",
+          "size_bytes": 49987998560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00006-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00006-of-00008.gguf",
+          "size_bytes": 45743231840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00007-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00007-of-00008.gguf",
+          "size_bytes": 48140313024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00008-of-00008.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q6_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q6_K_XL-00008-of-00008.gguf",
+          "size_bytes": 5748818176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 284467259776,
+      "files": [
+        {
+          "filename": "Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00001-of-00006.gguf",
+          "size_bytes": 49724509792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00002-of-00006.gguf",
+          "size_bytes": 46418621952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00003-of-00006.gguf",
+          "size_bytes": 47136527904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00004-of-00006.gguf",
+          "size_bytes": 46429763104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00005-of-00006.gguf",
+          "size_bytes": 46418621984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00006-of-00006.gguf",
+          "size_bytes": 48339215040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 275693627776,
+      "files": [
+        {
+          "filename": "Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00001-of-00006.gguf",
+          "size_bytes": 47519264352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00002-of-00006.gguf",
+          "size_bytes": 49406613152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00003-of-00006.gguf",
+          "size_bytes": 49409255200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00004-of-00006.gguf",
+          "size_bytes": 49666197984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00005-of-00006.gguf",
+          "size_bytes": 49406613152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q5_K_S/Llama-4-Maverick-17B-128E-Instruct-Q5_K_S-00006-of-00006.gguf",
+          "size_bytes": 30285683936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 287011613056,
+      "files": [
+        {
+          "filename": "UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00001-of-00006.gguf",
+          "size_bytes": 47974431392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00002-of-00006.gguf",
+          "size_bytes": 48534800832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00003-of-00006.gguf",
+          "size_bytes": 47318308384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00004-of-00006.gguf",
+          "size_bytes": 46616417824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00005-of-00006.gguf",
+          "size_bytes": 46605276704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q5_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q5_K_XL-00006-of-00006.gguf",
+          "size_bytes": 49962377920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 226766211296,
+      "files": [
+        {
+          "filename": "Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00001-of-00005.gguf",
+          "size_bytes": 49413788608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00002-of-00005.gguf",
+          "size_bytes": 49771076608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00003-of-00005.gguf",
+          "size_bytes": 49773718656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00004-of-00005.gguf",
+          "size_bytes": 49983475520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_0/Llama-4-Maverick-17B-128E-Instruct-Q4_0-00005-of-00005.gguf",
+          "size_bytes": 27824151904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 250714806624,
+      "files": [
+        {
+          "filename": "Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00001-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00001-of-00006.gguf",
+          "size_bytes": 46660312800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00002-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00002-of-00006.gguf",
+          "size_bytes": 48536378080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00003-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00003-of-00006.gguf",
+          "size_bytes": 48300386208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00004-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00004-of-00006.gguf",
+          "size_bytes": 48533736064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00005-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00005-of-00006.gguf",
+          "size_bytes": 48536378080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00006-of-00006.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_1/Llama-4-Maverick-17B-128E-Instruct-Q4_1-00006-of-00006.gguf",
+          "size_bytes": 10147615392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 242767153440,
+      "files": [
+        {
+          "filename": "Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00001-of-00005.gguf",
+          "size_bytes": 49408442368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00002-of-00005.gguf",
+          "size_bytes": 49543134080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00003-of-00005.gguf",
+          "size_bytes": 49566112640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00004-of-00005.gguf",
+          "size_bytes": 48169827200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00005-of-00005.gguf",
+          "size_bytes": 46079637152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 227799058688,
+      "files": [
+        {
+          "filename": "Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00001-of-00005.gguf",
+          "size_bytes": 47190745088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00002-of-00005.gguf",
+          "size_bytes": 49983475520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00003-of-00005.gguf",
+          "size_bytes": 49771076608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00004-of-00005.gguf",
+          "size_bytes": 49773718656,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q4_K_S/Llama-4-Maverick-17B-128E-Instruct-Q4_K_S-00005-of-00005.gguf",
+          "size_bytes": 31080042816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 232134674688,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00001-of-00005.gguf",
+          "size_bytes": 49807659968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00002-of-00005.gguf",
+          "size_bytes": 49830263808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00003-of-00005.gguf",
+          "size_bytes": 49832905856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00004-of-00005.gguf",
+          "size_bytes": 49508645760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q4_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q4_K_XL-00005-of-00005.gguf",
+          "size_bytes": 33155199296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 191068984960,
+      "files": [
+        {
+          "filename": "Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00001-of-00004.gguf",
+          "size_bytes": 49452607264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00002-of-00004.gguf",
+          "size_bytes": 47266046176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00003-of-00004.gguf",
+          "size_bytes": 47266046176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00004-of-00004.gguf",
+          "size_bytes": 47084285344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 172655990400,
+      "files": [
+        {
+          "filename": "Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00001-of-00004.gguf",
+          "size_bytes": 48958322880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00002-of-00004.gguf",
+          "size_bytes": 49977026112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00003-of-00004.gguf",
+          "size_bytes": 49977026112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/Q3_K_S/Llama-4-Maverick-17B-128E-Instruct-Q3_K_S-00004-of-00004.gguf",
+          "size_bytes": 23743615296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 179554486432,
+      "files": [
+        {
+          "filename": "UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00001-of-00004.gguf",
+          "size_bytes": 48701495744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00002-of-00004.gguf",
+          "size_bytes": 48121251264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00003-of-00004.gguf",
+          "size_bytes": 48647402112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q3_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q3_K_XL-00004-of-00004.gguf",
+          "size_bytes": 34084337312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 225767442656,
+      "files": [
+        {
+          "filename": "IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00001-of-00005.gguf",
+          "size_bytes": 48391427008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00002-of-00005.gguf",
+          "size_bytes": 49777630208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00003-of-00005.gguf",
+          "size_bytes": 49780272256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00004-of-00005.gguf",
+          "size_bytes": 49991339840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_NL/Llama-4-Maverick-17B-128E-Instruct-IQ4_NL-00005-of-00005.gguf",
+          "size_bytes": 27826773344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 214324857120,
+      "files": [
+        {
+          "filename": "IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00001-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00001-of-00005.gguf",
+          "size_bytes": 49164096608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00002-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00002-of-00005.gguf",
+          "size_bytes": 49970839168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00003-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00003-of-00005.gguf",
+          "size_bytes": 49993121408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00004-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00004-of-00005.gguf",
+          "size_bytes": 47239503808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00005-of-00005.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/IQ4_XS/Llama-4-Maverick-17B-128E-Instruct-IQ4_XS-00005-of-00005.gguf",
+          "size_bytes": 17957296128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 127539546144,
+      "files": [
+        {
+          "filename": "UD-IQ1_M/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ1_M/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_M-00001-of-00003.gguf",
+          "size_bytes": 49888315872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ1_M/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_M-00002-of-00003.gguf",
+          "size_bytes": 47930095104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_M/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ1_M/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_M-00003-of-00003.gguf",
+          "size_bytes": 29721135168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 120769472544,
+      "files": [
+        {
+          "filename": "UD-IQ1_S/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ1_S/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_S-00001-of-00003.gguf",
+          "size_bytes": 49474416480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ1_S/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_S-00002-of-00003.gguf",
+          "size_bytes": 49823512192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ1_S/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ1_S/Llama-4-Maverick-17B-128E-Instruct-UD-IQ1_S-00003-of-00003.gguf",
+          "size_bytes": 21471543872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 135196116992,
+      "files": [
+        {
+          "filename": "UD-IQ2_XXS/Llama-4-Maverick-17B-128E-Instruct-UD-IQ2_XXS-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ2_XXS/Llama-4-Maverick-17B-128E-Instruct-UD-IQ2_XXS-00001-of-00003.gguf",
+          "size_bytes": 49379038592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Llama-4-Maverick-17B-128E-Instruct-UD-IQ2_XXS-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ2_XXS/Llama-4-Maverick-17B-128E-Instruct-UD-IQ2_XXS-00002-of-00003.gguf",
+          "size_bytes": 48051234016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-IQ2_XXS/Llama-4-Maverick-17B-128E-Instruct-UD-IQ2_XXS-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-IQ2_XXS/Llama-4-Maverick-17B-128E-Instruct-UD-IQ2_XXS-00003-of-00003.gguf",
+          "size_bytes": 37765844384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 152655890592,
+      "files": [
+        {
+          "filename": "UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00001-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00001-of-00004.gguf",
+          "size_bytes": 48273178400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00002-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00002-of-00004.gguf",
+          "size_bytes": 48933981120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00003-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00003-of-00004.gguf",
+          "size_bytes": 48821381920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00004-of-00004.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q2_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q2_K_XL-00004-of-00004.gguf",
+          "size_bytes": 6627349152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 459990636896,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00001-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00001-of-00010.gguf",
+          "size_bytes": 44427648512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00002-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00002-of-00010.gguf",
+          "size_bytes": 46591737568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00003-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00003-of-00010.gguf",
+          "size_bytes": 46938381536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00004-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00004-of-00010.gguf",
+          "size_bytes": 47346712480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00005-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00005-of-00010.gguf",
+          "size_bytes": 47310032928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00006-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00006-of-00010.gguf",
+          "size_bytes": 46938381536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00007-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00007-of-00010.gguf",
+          "size_bytes": 47346712480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00008-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00008-of-00010.gguf",
+          "size_bytes": 47310032928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00009-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00009-of-00010.gguf",
+          "size_bytes": 46938381536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00010-of-00010.gguf",
+          "url": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF/resolve/main/UD-Q8_K_XL/Llama-4-Maverick-17B-128E-Instruct-UD-Q8_K_XL-00010-of-00010.gguf",
+          "size_bytes": 38842615392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 28483,
+  "likes": 53,
+  "last_modified": "2025-06-18T00:37:35.000Z",
+  "hardware_min_ram_gb": 107,
+  "hardware_rec_vram_gb": 109,
+  "notes": "HF: 28,483 downloads, 53 likes"
+}

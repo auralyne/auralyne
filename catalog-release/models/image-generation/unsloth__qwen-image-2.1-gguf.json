@@ -1,0 +1,236 @@
+{
+  "id": "unsloth__qwen-image-2.1-gguf",
+  "name": "Qwen-Image-2.1",
+  "publisher": "unsloth",
+  "description": "unsloth Qwen-Image-2.1 — image generation.",
+  "repo_id": "unsloth/Qwen-Image-2.1-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "unsloth",
+    "qwen",
+    "image-generation",
+    "text-to-image",
+    "en",
+    "zh",
+    "base_model:Qwen/Qwen-Image-2.1",
+    "base_model:quantized:Qwen/Qwen-Image-2.1"
+  ],
+  "architecture": "qwen",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-F16.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-F16.gguf",
+          "size_bytes": 14230275808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14230275808
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q8_0.gguf",
+          "size_bytes": 7640860384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7640860384
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q6_K_XL.gguf",
+          "size_bytes": 6718506720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6718506720
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q5_K_M.gguf",
+          "size_bytes": 5390223072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5390223072
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q5_K_S.gguf",
+          "size_bytes": 4501948128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4501948128
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q4_K_M.gguf",
+          "size_bytes": 4199565024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4199565024
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q4_K_S.gguf",
+          "size_bytes": 3906356960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3906356960
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q3_K_M.gguf",
+          "size_bytes": 3168290528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3168290528
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q3_K_S.gguf",
+          "size_bytes": 2724742880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2724742880
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q3_K_XL.gguf",
+          "size_bytes": 3612493536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3612493536
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "qwen-image-2.1-Q2_K.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q2_K.gguf",
+          "size_bytes": 2466137824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2466137824
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 74,
+  "is_new": true,
+  "downloads": 1458783,
+  "likes": 485,
+  "last_modified": "2026-09-22T22:34:12.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 1,458,783 downloads, 485 likes"
+}

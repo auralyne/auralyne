@@ -1,0 +1,65 @@
+{
+  "id": "ggml-org__qwen3-reranker-0.6b-q8_0-gguf",
+  "name": "Qwen3-Reranker-0.6B-Q8_0",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org Qwen3-Reranker-0.6B Q8_0 — reranking model for search, not chat.",
+  "repo_id": "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF",
+  "categories": [
+    "lightweight",
+    "reranking"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama-cpp",
+    "gguf-my-repo",
+    "text-ranking",
+    "base_model:Qwen/Qwen3-Reranker-0.6B",
+    "base_model:quantized:Qwen/Qwen3-Reranker-0.6B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "qwen3-reranker-0.6b-q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/resolve/main/qwen3-reranker-0.6b-q8_0.gguf",
+          "size_bytes": 639153184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 639153184
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 118036,
+  "likes": 34,
+  "last_modified": "2025-10-03T10:19:38.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 118,036 downloads, 34 likes"
+}

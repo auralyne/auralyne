@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__whisper-medium-gguf",
+  "name": "whisper-medium",
+  "publisher": "handy-computer",
+  "description": "whisper-medium — OpenAI ASR, mid-size.",
+  "repo_id": "handy-computer/whisper-medium-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "whisper",
+    "openai",
+    "automatic-speech-recognition",
+    "af",
+    "am",
+    "ar",
+    "as",
+    "az"
+  ],
+  "architecture": "yi",
+  "is_moe": false,
+  "total_params_b": 0.77,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "whisper-medium-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-medium-gguf/resolve/main/whisper-medium-F16.gguf",
+          "size_bytes": 1541931424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1541931424
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "whisper-medium-F32.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-medium-gguf/resolve/main/whisper-medium-F32.gguf",
+          "size_bytes": 3057437088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3057437088
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "whisper-medium-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-medium-gguf/resolve/main/whisper-medium-Q8_0.gguf",
+          "size_bytes": 831538144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 831538144
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "whisper-medium-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-medium-gguf/resolve/main/whisper-medium-Q6_K.gguf",
+          "size_bytes": 648019904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 648019904
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "whisper-medium-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-medium-gguf/resolve/main/whisper-medium-Q5_K_M.gguf",
+          "size_bytes": 582746048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 582746048
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "whisper-medium-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/whisper-medium-gguf/resolve/main/whisper-medium-Q4_K_M.gguf",
+          "size_bytes": 504102848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 504102848
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/handy-computer/whisper-medium-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 358232,
+  "likes": 0,
+  "last_modified": "2026-10-16T08:30:38.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 358,232 downloads, 0 likes"
+}

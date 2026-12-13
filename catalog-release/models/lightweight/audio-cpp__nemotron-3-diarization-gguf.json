@@ -1,0 +1,82 @@
+{
+  "id": "audio-cpp__nemotron-3-diarization-gguf",
+  "name": "Nemotron-3-Diarization",
+  "publisher": "audio-cpp",
+  "description": "GGUF of Nemotron-3-Diarization — speaker diarization (who spoke when). Not a chat model.",
+  "repo_id": "audio-cpp/Nemotron-3-Diarization-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "audio.cpp",
+    "speaker-diarization",
+    "streaming-sortformer",
+    "speaker-tagging",
+    "audio",
+    "voice-activity-detection",
+    "base_model:nvidia/Nemotron-3-Diarization",
+    "base_model:quantized:nvidia/Nemotron-3-Diarization"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "nemotron-3-diarization-bf16.gguf",
+          "url": "https://huggingface.co/audio-cpp/Nemotron-3-Diarization-GGUF/resolve/main/nemotron-3-diarization-bf16.gguf",
+          "size_bytes": 198720928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 198720928
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "nemotron-3-diarization-q8_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/Nemotron-3-Diarization-GGUF/resolve/main/nemotron-3-diarization-q8_0.gguf",
+          "size_bytes": 106675136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 106675136
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "openmdw-1.1",
+  "website": "https://huggingface.co/audio-cpp/Nemotron-3-Diarization-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 94963,
+  "likes": 21,
+  "last_modified": "2026-09-26T18:17:19.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 94,963 downloads, 21 likes"
+}

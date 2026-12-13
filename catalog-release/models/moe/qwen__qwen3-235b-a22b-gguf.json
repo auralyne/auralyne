@@ -1,0 +1,411 @@
+{
+  "id": "qwen__qwen3-235b-a22b-gguf",
+  "name": "Qwen3-235B-A22B",
+  "publisher": "Qwen",
+  "description": "Official Qwen Qwen3-235B-A22B — massive MoE, datacenter.",
+  "repo_id": "Qwen/Qwen3-235B-A22B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "text-generation",
+    "arxiv:2309.00071",
+    "arxiv:2505.09388",
+    "base_model:Qwen/Qwen3-235B-A22B",
+    "base_model:quantized:Qwen/Qwen3-235B-A22B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 235,
+  "active_params_b": 22,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00001-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00001-of-00009.gguf",
+          "size_bytes": 29565621408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00002-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00002-of-00009.gguf",
+          "size_bytes": 29986394176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00003-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00003-of-00009.gguf",
+          "size_bytes": 29986377728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00004-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00004-of-00009.gguf",
+          "size_bytes": 29950610880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00005-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00005-of-00009.gguf",
+          "size_bytes": 29986394176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00006-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00006-of-00009.gguf",
+          "size_bytes": 29986377728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00007-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00007-of-00009.gguf",
+          "size_bytes": 29950610880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00008-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00008-of-00009.gguf",
+          "size_bytes": 29986394176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q8_0/Qwen3-235B-A22B-Q8_0-00009-of-00009.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q8_0/Qwen3-235B-A22B-Q8_0-00009-of-00009.gguf",
+          "size_bytes": 10541324640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 249940105792
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00001-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00001-of-00007.gguf",
+          "size_bytes": 29679505248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00002-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00002-of-00007.gguf",
+          "size_bytes": 29917356768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00003-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00003-of-00007.gguf",
+          "size_bytes": 29973751840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00004-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00004-of-00007.gguf",
+          "size_bytes": 29975865472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00005-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00005-of-00007.gguf",
+          "size_bytes": 29917356768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00006-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00006-of-00007.gguf",
+          "size_bytes": 29973751840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q6_K/Qwen3-235B-A22B-Q6_K-00007-of-00007.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q6_K/Qwen3-235B-A22B-Q6_K-00007-of-00007.gguf",
+          "size_bytes": 13577907008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 193015494944
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Q5_0/Qwen3-235B-A22B-Q5_0-00001-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_0/Qwen3-235B-A22B-Q5_0-00001-of-00006.gguf",
+          "size_bytes": 29496307296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_0/Qwen3-235B-A22B-Q5_0-00002-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_0/Qwen3-235B-A22B-Q5_0-00002-of-00006.gguf",
+          "size_bytes": 29708336288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_0/Qwen3-235B-A22B-Q5_0-00003-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_0/Qwen3-235B-A22B-Q5_0-00003-of-00006.gguf",
+          "size_bytes": 29659297536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_0/Qwen3-235B-A22B-Q5_0-00004-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_0/Qwen3-235B-A22B-Q5_0-00004-of-00006.gguf",
+          "size_bytes": 29661411200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_0/Qwen3-235B-A22B-Q5_0-00005-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_0/Qwen3-235B-A22B-Q5_0-00005-of-00006.gguf",
+          "size_bytes": 29708336288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_0/Qwen3-235B-A22B-Q5_0-00006-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_0/Qwen3-235B-A22B-Q5_0-00006-of-00006.gguf",
+          "size_bytes": 13647737472,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 161881426080
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00001-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00001-of-00006.gguf",
+          "size_bytes": 29673975136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00002-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00002-of-00006.gguf",
+          "size_bytes": 29748770496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00003-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00003-of-00006.gguf",
+          "size_bytes": 29749049024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00004-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00004-of-00006.gguf",
+          "size_bytes": 29642094272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00005-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00005-of-00006.gguf",
+          "size_bytes": 29856282304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00006-of-00006.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00006-of-00006.gguf",
+          "size_bytes": 18143985760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 166814156992
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00001-of-00005.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00001-of-00005.gguf",
+          "size_bytes": 29742283872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00002-of-00005.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00002-of-00005.gguf",
+          "size_bytes": 29974106496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00003-of-00005.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00003-of-00005.gguf",
+          "size_bytes": 29933980640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00004-of-00005.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00004-of-00005.gguf",
+          "size_bytes": 29936094304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00005-of-00005.gguf",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF/resolve/main/Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00005-of-00005.gguf",
+          "size_bytes": 22567608864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 142154074176
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 8939,
+  "likes": 18,
+  "last_modified": "2025-05-21T06:27:12.000Z",
+  "hardware_min_ram_gb": 144,
+  "hardware_rec_vram_gb": 146,
+  "notes": "HF: 8,939 downloads, 18 likes · curated"
+}

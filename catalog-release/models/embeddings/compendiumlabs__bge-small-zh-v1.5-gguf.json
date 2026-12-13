@@ -1,0 +1,110 @@
+{
+  "id": "compendiumlabs__bge-small-zh-v1.5-gguf",
+  "name": "bge-small-zh-v1.5",
+  "publisher": "CompendiumLabs",
+  "description": "GGUF of bge-small-zh-v1.5 — tiny Chinese embeddings.",
+  "repo_id": "CompendiumLabs/bge-small-zh-v1.5-gguf",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "endpoints_compatible",
+    "feature-extraction"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.03,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "bge-small-zh-v1.5-f16.gguf",
+          "url": "https://huggingface.co/CompendiumLabs/bge-small-zh-v1.5-gguf/resolve/main/bge-small-zh-v1.5-f16.gguf",
+          "size_bytes": 47886240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47886240
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "bge-small-zh-v1.5-f32.gguf",
+          "url": "https://huggingface.co/CompendiumLabs/bge-small-zh-v1.5-gguf/resolve/main/bge-small-zh-v1.5-f32.gguf",
+          "size_bytes": 95211424,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 95211424
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "bge-small-zh-v1.5-q8_0.gguf",
+          "url": "https://huggingface.co/CompendiumLabs/bge-small-zh-v1.5-gguf/resolve/main/bge-small-zh-v1.5-q8_0.gguf",
+          "size_bytes": 26472640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26472640
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "bge-small-zh-v1.5-q4_k_m.gguf",
+          "url": "https://huggingface.co/CompendiumLabs/bge-small-zh-v1.5-gguf/resolve/main/bge-small-zh-v1.5-q4_k_m.gguf",
+          "size_bytes": 15448256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 15448256
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/CompendiumLabs/bge-small-zh-v1.5-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 52070,
+  "likes": 3,
+  "last_modified": "2024-02-17T21:58:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 52,070 downloads, 3 likes"
+}

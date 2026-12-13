@@ -1,0 +1,87 @@
+{
+  "id": "hcompany__holo-3.1-35b-a3b-gguf",
+  "name": "Holo-3.1-35B-A3B",
+  "publisher": "Hcompany",
+  "description": "Hcompany Holo-3.1-35B-A3B — MoE ~3B active.",
+  "repo_id": "Hcompany/Holo-3.1-35B-A3B-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "multimodal",
+    "action",
+    "agent",
+    "pytorch",
+    "computer use",
+    "gui agents",
+    "moe",
+    "image-text-to-text",
+    "conversational",
+    "en"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "main.bf16.gguf",
+          "url": "https://huggingface.co/Hcompany/Holo-3.1-35B-A3B-GGUF/resolve/main/main.bf16.gguf",
+          "size_bytes": 69376637024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 69376637024
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "q4_k_m.gguf",
+          "url": "https://huggingface.co/Hcompany/Holo-3.1-35B-A3B-GGUF/resolve/main/q4_k_m.gguf",
+          "size_bytes": 21297870912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 21297870912
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Hcompany/Holo-3.1-35B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 117576,
+  "likes": 54,
+  "last_modified": "2026-06-02T14:19:38.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 117,576 downloads, 54 likes"
+}

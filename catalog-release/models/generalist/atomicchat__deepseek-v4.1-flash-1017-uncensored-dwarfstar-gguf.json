@@ -1,0 +1,67 @@
+{
+  "id": "atomicchat__deepseek-v4.1-flash-1017-uncensored-dwarfstar-gguf",
+  "name": "DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar",
+  "publisher": "AtomicChat",
+  "description": "Uncensored DwarfStar quant of DeepSeek-V4.1-Flash-1017. DwarfStar = ultra-low-bit scheme; small footprint, some quality loss.",
+  "repo_id": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "deepseek",
+    "deepseek41",
+    "dwarfstar",
+    "ds4",
+    "abliteration",
+    "refusal-direction",
+    "text-generation",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "base_model:finetune:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "imatrix"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1017-Uncensored-IQ2_XXS-Q2_K-imatrix.gguf",
+          "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar-GGUF/resolve/main/DeepSeek-V4.1-Flash-1017-Uncensored-IQ2_XXS-Q2_K-imatrix.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 365713686528
+    }
+  ],
+  "recommended_quant": "IQ2_XXS",
+  "license": "mit",
+  "website": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 48438,
+  "likes": 11,
+  "last_modified": "2026-10-28T09:59:10.000Z",
+  "hardware_min_ram_gb": 367,
+  "hardware_rec_vram_gb": 369,
+  "notes": "HF: 48,438 downloads, 11 likes"
+}

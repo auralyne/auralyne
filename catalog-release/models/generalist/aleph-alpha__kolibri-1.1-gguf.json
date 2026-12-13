@@ -1,0 +1,218 @@
+{
+  "id": "aleph-alpha__kolibri-1.1-gguf",
+  "name": "Kolibri-1.1",
+  "publisher": "Aleph-Alpha",
+  "description": "Official Aleph Alpha Kolibri-1.1 GGUF — efficient European LLM, good multilingual (esp. German), Apache-licensed.",
+  "repo_id": "Aleph-Alpha/Kolibri-1.1-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "text-generation",
+    "de",
+    "en",
+    "base_model:Aleph-Alpha/Kolibri-1.1",
+    "base_model:quantized:Aleph-Alpha/Kolibri-1.1",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-Q8_0.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-Q8_0.gguf",
+          "size_bytes": 79952302528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 79952302528
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-Q6_K.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-Q6_K.gguf",
+          "size_bytes": 61772513728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 61772513728
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-Q5_K_M.gguf",
+          "size_bytes": 53394217408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 53394217408
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-Q4_0.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-Q4_0.gguf",
+          "size_bytes": 42631619008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42631619008
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-Q4_K_M.gguf",
+          "size_bytes": 45508762048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 45508762048
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-Q3_K_M.gguf",
+          "size_bytes": 35975516608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 35975516608
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-IQ1_M-GSQ-RCO-1.75bpw.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-IQ1_M-GSQ-RCO-1.75bpw.gguf",
+          "size_bytes": 16576614848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16576614848
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-IQ2_XS-GSQ-RCO-2.25bpw.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-IQ2_XS-GSQ-RCO-2.25bpw.gguf",
+          "size_bytes": 21336904128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21336904128
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-IQ2_XXS-GSQ-RCO-2.00bpw.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-IQ2_XXS-GSQ-RCO-2.00bpw.gguf",
+          "size_bytes": 18941665728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18941665728
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Kolibri-1.1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF/resolve/main/Kolibri-1.1-IQ4_XS.gguf",
+          "size_bytes": 40177787328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 40177787328
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 34469,
+  "likes": 29,
+  "last_modified": "2026-11-23T15:23:15.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 34,469 downloads, 29 likes"
+}

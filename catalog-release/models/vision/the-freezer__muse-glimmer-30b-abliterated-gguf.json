@@ -1,0 +1,206 @@
+{
+  "id": "the-freezer__muse-glimmer-30b-abliterated-gguf",
+  "name": "Muse-Glimmer-30B-Abliterated",
+  "publisher": "The-freezer",
+  "description": "Abliterated Muse-Glimmer-30B.",
+  "repo_id": "The-freezer/Muse-Glimmer-30B-Abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "muse-glimmer",
+    "abliterated",
+    "quantized",
+    "agentic",
+    "multimodal",
+    "llama.cpp",
+    "dflash",
+    "experimental",
+    "image-text-to-text",
+    "conversational",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 30,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q8_0.gguf",
+          "size_bytes": 29612963456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29612963456
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q6_K.gguf",
+          "size_bytes": 22867220608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22867220608
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q5_K_M.gguf",
+          "size_bytes": 19811381120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19811381120
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q5_K_S.gguf",
+          "size_bytes": 19346552704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19346552704
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q4_K_M.gguf",
+          "size_bytes": 16935296896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16935296896
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q4_K_S.gguf",
+          "size_bytes": 16133515136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16133515136
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q3_K_M.gguf",
+          "size_bytes": 13680522880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13680522880
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q3_K_S.gguf",
+          "size_bytes": 12512315008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12512315008
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-30B-Abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF/resolve/main/Muse-Glimmer-30B-Abliterated-Q2_K.gguf",
+          "size_bytes": 10686704000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10686704000
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/The-freezer/Muse-Glimmer-30B-Abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 46081,
+  "likes": 65,
+  "last_modified": "2026-08-15T06:43:12.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 46,081 downloads, 65 likes"
+}

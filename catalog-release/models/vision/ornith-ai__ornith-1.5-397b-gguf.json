@@ -1,0 +1,115 @@
+{
+  "id": "ornith-ai__ornith-1.5-397b-gguf",
+  "name": "Ornith-1.5-397B",
+  "publisher": "ornith-ai",
+  "description": "Ornith-ai Ornith-1.5-397B — massive MoE, datacenter only.",
+  "repo_id": "ornith-ai/Ornith-1.5-397B-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "text-generation",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 397,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Ornith-1.5-397B-Q8_0.gguf",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-GGUF/resolve/main/Ornith-1.5-397B-Q8_0.gguf",
+          "size_bytes": 428521390560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 428521390560
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Ornith-1.5-397B-Q6_K.gguf",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-GGUF/resolve/main/Ornith-1.5-397B-Q6_K.gguf",
+          "size_bytes": 330965603104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 330965603104
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Ornith-1.5-397B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-GGUF/resolve/main/Ornith-1.5-397B-Q5_K_M.gguf",
+          "size_bytes": 286324736800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 286324736800
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Ornith-1.5-397B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-GGUF/resolve/main/Ornith-1.5-397B-Q4_K_M.gguf",
+          "size_bytes": 244309803808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 244309803808
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/ornith-ai/Ornith-1.5-397B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 56,
+  "is_new": false,
+  "downloads": 1154000,
+  "likes": 130,
+  "last_modified": "2026-08-24T05:54:49.000Z",
+  "hardware_min_ram_gb": 246,
+  "hardware_rec_vram_gb": 248,
+  "notes": "HF: 1,154,000 downloads, 130 likes"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "jegreene__swift-1.5-qwen3.8-27b-heretic-gsq-rco-gguf",
+  "name": "Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO",
+  "publisher": "jegreene",
+  "description": "Heretic GSQ-RCO of Swift-1.5-Qwen3.8-27B — uncensored.",
+  "repo_id": "jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+  "categories": [
+    "long-context",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "heretic",
+    "abliterated",
+    "uncensored",
+    "decensored",
+    "qwen3_8",
+    "swift",
+    "gsq-rco",
+    "mtp",
+    "vision",
+    "reasoning"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 65000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_S",
+      "total_bytes": 9607980640,
+      "files": [
+        {
+          "filename": "Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ2_S-mtp.gguf",
+          "url": "https://huggingface.co/jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF/resolve/main/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ2_S-mtp.gguf",
+          "size_bytes": 9607980640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12120016480,
+      "files": [
+        {
+          "filename": "Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_S-mtp.gguf",
+          "url": "https://huggingface.co/jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF/resolve/main/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_S-mtp.gguf",
+          "size_bytes": 12120016480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 10442827360,
+      "files": [
+        {
+          "filename": "Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_XXS-mtp.gguf",
+          "url": "https://huggingface.co/jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF/resolve/main/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_XXS-mtp.gguf",
+          "size_bytes": 10442827360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "IQ3_S",
+  "license": "other",
+  "website": "https://huggingface.co/jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 51,
+  "is_new": true,
+  "downloads": 1226122,
+  "likes": 37,
+  "last_modified": "2026-10-27T22:16:19.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 1,226,122 downloads, 37 likes"
+}

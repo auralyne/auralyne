@@ -1,0 +1,259 @@
+{
+  "id": "maziyarpanahi__phi-4-gguf",
+  "name": "phi-4",
+  "publisher": "MaziyarPanahi",
+  "description": "phi-4 — Microsoft strong small model.",
+  "repo_id": "MaziyarPanahi/phi-4-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:microsoft/phi-4"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 15580500064,
+      "files": [
+        {
+          "filename": "phi-4.Q8_0.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q8_0.gguf",
+          "size_bytes": 15580500064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 12030251104,
+      "files": [
+        {
+          "filename": "phi-4.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q6_K.gguf",
+          "size_bytes": 12030251104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 10604187744,
+      "files": [
+        {
+          "filename": "phi-4.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q5_K_M.gguf",
+          "size_bytes": 10604187744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 10151579744,
+      "files": [
+        {
+          "filename": "phi-4.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q5_K_S.gguf",
+          "size_bytes": 10151579744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 9053114464,
+      "files": [
+        {
+          "filename": "phi-4.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q4_K_M.gguf",
+          "size_bytes": 9053114464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 8440762464,
+      "files": [
+        {
+          "filename": "phi-4.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q4_K_S.gguf",
+          "size_bytes": 8440762464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 7930155104,
+      "files": [
+        {
+          "filename": "phi-4.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q3_K_L.gguf",
+          "size_bytes": 7930155104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 7363268704,
+      "files": [
+        {
+          "filename": "phi-4.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q3_K_M.gguf",
+          "size_bytes": 7363268704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 6504747104,
+      "files": [
+        {
+          "filename": "phi-4.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q3_K_S.gguf",
+          "size_bytes": 6504747104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 5547348064,
+      "files": [
+        {
+          "filename": "phi-4.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.Q2_K.gguf",
+          "size_bytes": 5547348064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 29323399264,
+      "files": [
+        {
+          "filename": "phi-4.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF/resolve/main/phi-4.fp16.gguf",
+          "size_bytes": 29323399264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/phi-4-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 61450,
+  "likes": 10,
+  "last_modified": "2025-01-08T19:32:08.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 61,450 downloads, 10 likes"
+}

@@ -1,0 +1,343 @@
+{
+  "id": "taronaeo__gemma-4-e4b-it-be-gguf",
+  "name": "Gemma-4-E4B-IT-BE",
+  "publisher": "taronaeo",
+  "description": "BE (Bulgarian) Gemma-4-E4B-it — language-specific fine-tune.",
+  "repo_id": "taronaeo/Gemma-4-E4B-IT-BE-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "mainframe",
+    "s390x",
+    "z15",
+    "z16",
+    "z17",
+    "big-endian",
+    "any-to-any",
+    "arxiv:2607.02770",
+    "base_model:google/gemma-4-E4B-it",
+    "base_model:quantized:google/gemma-4-E4B-it",
+    "endpoints_compatible"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-BF16.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-BF16.gguf",
+          "size_bytes": 15053092064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15053092064
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q8_0.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q8_0.gguf",
+          "size_bytes": 8031237344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8031237344
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q6_K.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q6_K.gguf",
+          "size_bytes": 6217258208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6217258208
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q5_0.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q5_0.gguf",
+          "size_bytes": 5685966048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5685966048
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q5_1.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q5_1.gguf",
+          "size_bytes": 5935985888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5935985888
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q5_K_M.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q5_K_M.gguf",
+          "size_bytes": 5762909408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5762909408
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q5_K_S.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q5_K_S.gguf",
+          "size_bytes": 5685966048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5685966048
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q4_0.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q4_0.gguf",
+          "size_bytes": 5185926368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5185926368
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q4_1.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q4_1.gguf",
+          "size_bytes": 5435946208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5435946208
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q4_K_M.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q4_K_M.gguf",
+          "size_bytes": 5335287008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5335287008
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q4_K_S.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q4_K_S.gguf",
+          "size_bytes": 5202965728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5202965728
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q3_K_L.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q3_K_L.gguf",
+          "size_bytes": 5021277408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5021277408
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q3_K_M.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q3_K_M.gguf",
+          "size_bytes": 4850392288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4850392288
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q3_K_S.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q3_K_S.gguf",
+          "size_bytes": 4654634208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4654634208
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-IQ4_NL.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-IQ4_NL.gguf",
+          "size_bytes": 5210338528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5210338528
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-IQ4_XS.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-IQ4_XS.gguf",
+          "size_bytes": 5091431648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5091431648
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Gemma-4-E4B-IT-BE-Q2_K.gguf",
+          "url": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF/resolve/main/Gemma-4-E4B-IT-BE-Q2_K.gguf",
+          "size_bytes": 4401317088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4401317088
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/taronaeo/Gemma-4-E4B-IT-BE-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 97712,
+  "likes": 0,
+  "last_modified": "2026-11-21T05:58:45.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 97,712 downloads, 0 likes"
+}

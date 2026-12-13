@@ -1,0 +1,102 @@
+{
+  "id": "webai-official__twil-8b",
+  "name": "TwIL-8B",
+  "publisher": "webAI-Official",
+  "description": "webAI-Official TwIL-8B.",
+  "repo_id": "webAI-Official/TwIL-8B",
+  "categories": [
+    "coding",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "granite",
+    "text-generation",
+    "granite-4.2",
+    "twil",
+    "reasoning",
+    "math",
+    "code",
+    "instruction-following",
+    "reinforcement-learning"
+  ],
+  "architecture": "granite",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "TwIL-8B-F16-verbose.gguf",
+          "url": "https://huggingface.co/webAI-Official/TwIL-8B/resolve/main/TwIL-8B-F16-verbose.gguf",
+          "size_bytes": 17587420608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17587420608
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "TwIL-8B-Q8_0-verbose.gguf",
+          "url": "https://huggingface.co/webAI-Official/TwIL-8B/resolve/main/TwIL-8B-Q8_0-verbose.gguf",
+          "size_bytes": 9345613248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9345613248
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "TwIL-8B-Q4_K_M-balanced.gguf",
+          "url": "https://huggingface.co/webAI-Official/TwIL-8B/resolve/main/TwIL-8B-Q4_K_M-balanced.gguf",
+          "size_bytes": 5347917568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5347917568
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/webAI-Official/TwIL-8B",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 20,
+  "is_new": true,
+  "downloads": 82541,
+  "likes": 412,
+  "last_modified": "2026-11-08T09:57:35.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 82,541 downloads, 412 likes"
+}

@@ -1,0 +1,204 @@
+{
+  "id": "maziyarpanahi__yi-1.5-6b-chat-gguf",
+  "name": "Yi-1.5-6B-Chat",
+  "publisher": "MaziyarPanahi",
+  "description": "Yi-1.5-6B — old.",
+  "repo_id": "MaziyarPanahi/Yi-1.5-6B-Chat-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "safetensors"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q6_K.gguf",
+          "size_bytes": 4974284672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4974284672
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q5_K_M.gguf",
+          "size_bytes": 4304424832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4304424832
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q5_K_S.gguf",
+          "size_bytes": 4204154752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4204154752
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q4_K_M.gguf",
+          "size_bytes": 3673968512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3673968512
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q4_K_S.gguf",
+          "size_bytes": 3502919552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3502919552
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q3_K_L.gguf",
+          "size_bytes": 3236892544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3236892544
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q3_K_M.gguf",
+          "size_bytes": 2992836480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2992836480
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q3_K_S.gguf",
+          "size_bytes": 2709196672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2709196672
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Yi-1.5-6B-Chat.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF/resolve/main/Yi-1.5-6B-Chat.Q2_K.gguf",
+          "size_bytes": 2337066880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2337066880
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/MaziyarPanahi/Yi-1.5-6B-Chat-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 60665,
+  "likes": 9,
+  "last_modified": "2024-05-12T20:34:51.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 60,665 downloads, 9 likes"
+}

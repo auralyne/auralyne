@@ -1,0 +1,85 @@
+{
+  "id": "tencent__hy-mt2-30b-a3b-gguf",
+  "name": "Hy-MT2-30B-A3B",
+  "publisher": "tencent",
+  "description": "Tencent Hy-MT2-30B-A3B — MoE translation.",
+  "repo_id": "tencent/Hy-MT2-30B-A3B-GGUF",
+  "categories": [
+    "generalist",
+    "translation"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "translation",
+    "zh",
+    "en",
+    "fr",
+    "pt",
+    "es",
+    "ja",
+    "tr",
+    "ru",
+    "ar"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Hy-MT2-30B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT2-30B-A3B-GGUF/resolve/main/Hy-MT2-30B-A3B-Q8_0.gguf",
+          "size_bytes": 31985729376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 31985729376
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Hy-MT2-30B-A3B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT2-30B-A3B-GGUF/resolve/main/Hy-MT2-30B-A3B-Q4_K_M.gguf",
+          "size_bytes": 18236702880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18236702880
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/tencent/Hy-MT2-30B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 98848,
+  "likes": 28,
+  "last_modified": "2026-07-23T11:47:14.000Z",
+  "hardware_min_ram_gb": 20,
+  "hardware_rec_vram_gb": 22,
+  "notes": "HF: 98,848 downloads, 28 likes"
+}

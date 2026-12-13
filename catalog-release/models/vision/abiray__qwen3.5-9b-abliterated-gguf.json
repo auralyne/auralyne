@@ -1,0 +1,188 @@
+{
+  "id": "abiray__qwen3.5-9b-abliterated-gguf",
+  "name": "Qwen3.5-9B-abliterated",
+  "publisher": "Abiray",
+  "description": "Abliterated (uncensored) quant of Qwen3.5-9B. Solid mid-size general model; uncensored edition trades safety for fewer refusals.",
+  "repo_id": "Abiray/Qwen3.5-9B-abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen",
+    "qwen3.5",
+    "uncensored",
+    "abliterated",
+    "vision",
+    "multimodal",
+    "base_model:lukey03/Qwen3.5-9B-abliterated",
+    "base_model:quantized:lukey03/Qwen3.5-9B-abliterated",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q8_0.gguf",
+          "size_bytes": 9527501664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9527501664
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q6_K.gguf",
+          "size_bytes": 7359259488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7359259488
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q5_K_M.gguf",
+          "size_bytes": 6522004320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6522004320
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q5_K_S.gguf",
+          "size_bytes": 6305309536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6305309536
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q4_K_M.gguf",
+          "size_bytes": 5627044704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5627044704
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q4_K_S.gguf",
+          "size_bytes": 5340619616,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5340619616
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q3_K_L.gguf",
+          "size_bytes": 4824851296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4824851296
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF/resolve/main/Qwen3.5-9B-abliterated-Q3_K_M.gguf",
+          "size_bytes": 4616184672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4616184672
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Abiray/Qwen3.5-9B-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 41484,
+  "likes": 27,
+  "last_modified": "2026-03-10T05:30:00.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 41,484 downloads, 27 likes"
+}

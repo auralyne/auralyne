@@ -1,0 +1,68 @@
+{
+  "id": "mannix-ita__jackod-9b-coder-mtp-dflash-gguf",
+  "name": "JackOD-9B-Coder-MTP-DFlash",
+  "publisher": "ManniX-ITA",
+  "description": "JackOD-9B coder MTP-DFlash — coder with fast decoding.",
+  "repo_id": "ManniX-ITA/JackOD-9B-Coder-MTP-DFlash-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "agentic",
+    "code",
+    "dflash",
+    "imatrix",
+    "merge",
+    "qwen3.5",
+    "speculative-decoding",
+    "tool-calling",
+    "text-generation",
+    "en",
+    "base_model:ManniX-ITA/JackOD-9B-Coder"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-9B-DFlash.Q8_0.gguf",
+          "url": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-DFlash-GGUF/resolve/main/Qwen3.5-9B-DFlash.Q8_0.gguf",
+          "size_bytes": 1383768224,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1383768224
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ManniX-ITA/JackOD-9B-Coder-MTP-DFlash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 20167,
+  "likes": 0,
+  "last_modified": "2026-10-25T07:25:50.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 20,167 downloads, 0 likes"
+}

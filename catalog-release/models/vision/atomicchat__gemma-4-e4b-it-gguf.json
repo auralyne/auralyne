@@ -1,0 +1,257 @@
+{
+  "id": "atomicchat__gemma-4-e4b-it-gguf",
+  "name": "gemma-4-E4B-it",
+  "publisher": "AtomicChat",
+  "description": "GGUF of Gemma 4 E4B instruct — Google's efficient 4B-class model, good quality/size.",
+  "repo_id": "AtomicChat/gemma-4-E4B-it-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "gemma",
+    "gemma4",
+    "google",
+    "llama.cpp",
+    "imatrix",
+    "quantized",
+    "image-text-to-text",
+    "base_model:google/gemma-4-E4B-it",
+    "base_model:quantized:google/gemma-4-E4B-it",
+    "endpoints_compatible"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q8_0.gguf",
+          "size_bytes": 8031242688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8031242688
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q6_K.gguf",
+          "size_bytes": 6217263808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6217263808
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q5_K_M.gguf",
+          "size_bytes": 5762915008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5762915008
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q5_K_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q5_K_S.gguf",
+          "size_bytes": 5685971648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5685971648
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf",
+          "size_bytes": 5335292608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 5335292608
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q4_K_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_S.gguf",
+          "size_bytes": 5202971328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5202971328
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+          "size_bytes": 6180444864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6180444864
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q3_K_L.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q3_K_L.gguf",
+          "size_bytes": 5021283008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5021283008
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q3_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q3_K_M.gguf",
+          "size_bytes": 4850397888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4850397888
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-IQ3_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-IQ3_M.gguf",
+          "size_bytes": 4714697408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4714697408
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-IQ4_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-IQ4_XS.gguf",
+          "size_bytes": 5070957248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5070957248
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "gemma-4-E4B-it-Q2_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q2_K.gguf",
+          "size_bytes": 4401322688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4401322688
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/gemma-4-E4B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 30342,
+  "likes": 2,
+  "last_modified": "2026-10-28T08:57:41.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 30,342 downloads, 2 likes"
+}

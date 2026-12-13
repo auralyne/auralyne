@@ -1,0 +1,172 @@
+{
+  "id": "unsloth__phi-4-mini-instruct-gguf",
+  "name": "Phi-4-mini-instruct",
+  "publisher": "unsloth",
+  "description": "unsloth Phi-4-mini-instruct — Microsoft efficient.",
+  "repo_id": "unsloth/Phi-4-mini-instruct-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "phi3",
+    "text-generation",
+    "phi",
+    "phi4",
+    "unsloth",
+    "nlp",
+    "code",
+    "microsoft",
+    "math",
+    "chat"
+  ],
+  "architecture": "phi",
+  "is_moe": false,
+  "total_params_b": 3.8,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct.BF16.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct.BF16.gguf",
+          "size_bytes": 7680694240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7680694240
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct.Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct.Q8_0.gguf",
+          "size_bytes": 4084611040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4084611040
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q6_K.gguf",
+          "size_bytes": 3155622880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3155622880
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q5_K_M.gguf",
+          "size_bytes": 2848127968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2848127968
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q4_K_M.gguf",
+          "size_bytes": 2491874272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2491874272
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q3_K_M.gguf",
+          "size_bytes": 2117532640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2117532640
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Phi-4-mini-instruct-Q2_K.gguf",
+          "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q2_K.gguf",
+          "size_bytes": 1682635744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1682635744
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 8,
+  "is_new": false,
+  "downloads": 113814,
+  "likes": 164,
+  "last_modified": "2025-03-03T00:53:59.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 113,814 downloads, 164 likes"
+}

@@ -1,0 +1,167 @@
+{
+  "id": "unsloth__smollm2-135m-instruct-gguf",
+  "name": "SmolLM2-135M-Instruct",
+  "publisher": "unsloth",
+  "description": "unsloth SmolLM2-135M — demo-grade tiny.",
+  "repo_id": "unsloth/SmolLM2-135M-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "llama",
+    "unsloth",
+    "en",
+    "base_model:HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_model:quantized:HuggingFaceTB/SmolLM2-135M-Instruct",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 0.135,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-F16.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-F16.gguf",
+          "size_bytes": 270885952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 270885952
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q8_0.gguf",
+          "size_bytes": 144811072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 144811072
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q6_K.gguf",
+          "size_bytes": 138382912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 138382912
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q5_K_M.gguf",
+          "size_bytes": 112103488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 112103488
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+          "size_bytes": 105454144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 105454144
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q3_K_M.gguf",
+          "size_bytes": 93510208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 93510208
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "SmolLM2-135M-Instruct-Q2_K.gguf",
+          "url": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q2_K.gguf",
+          "size_bytes": 88201792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 88201792
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 62501,
+  "likes": 28,
+  "last_modified": "2024-10-31T20:42:55.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 62,501 downloads, 28 likes"
+}

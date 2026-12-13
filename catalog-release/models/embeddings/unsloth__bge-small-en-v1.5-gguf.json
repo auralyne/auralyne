@@ -1,0 +1,68 @@
+{
+  "id": "unsloth__bge-small-en-v1.5-gguf",
+  "name": "bge-small-en-v1.5",
+  "publisher": "unsloth",
+  "description": "unsloth bge-small-en-v1.5 — tiny embeddings.",
+  "repo_id": "unsloth/bge-small-en-v1.5-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "sentence-transformers",
+    "gguf",
+    "feature-extraction",
+    "sentence-similarity",
+    "transformers",
+    "mteb",
+    "en",
+    "arxiv:2401.03462",
+    "arxiv:2312.15503",
+    "arxiv:2311.13534",
+    "arxiv:2310.07554",
+    "arxiv:2309.07597"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.03,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "bge-small-en-v1.5-f16.gguf",
+          "url": "https://huggingface.co/unsloth/bge-small-en-v1.5-GGUF/resolve/main/bge-small-en-v1.5-f16.gguf",
+          "size_bytes": 67582560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 67582560
+    }
+  ],
+  "recommended_quant": "F16",
+  "license": "mit",
+  "website": "https://huggingface.co/unsloth/bge-small-en-v1.5-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 43476,
+  "likes": 10,
+  "last_modified": "2026-06-09T11:00:55.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 43,476 downloads, 10 likes"
+}

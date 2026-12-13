@@ -1,0 +1,152 @@
+{
+  "id": "maziyarpanahi__qwen3-30b-a3b-gguf",
+  "name": "Qwen3-30B-A3B",
+  "publisher": "MaziyarPanahi",
+  "description": "Qwen3-30B-A3B — MoE.",
+  "repo_id": "MaziyarPanahi/Qwen3-30B-A3B-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:Qwen/Qwen3-30B-A3B",
+    "base_model:quantized:Qwen/Qwen3-30B-A3B"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B.Q6_K.gguf",
+          "size_bytes": 25092532160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25092532160
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B.Q5_K_M.gguf",
+          "size_bytes": 21725581248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21725581248
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B.Q4_K_M.gguf",
+          "size_bytes": 18556686272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18556686272
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B.Q3_K_L.gguf",
+          "size_bytes": 15900669888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15900669888
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B.Q3_K_M.gguf",
+          "size_bytes": 14711846848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14711846848
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen3-30B-A3B.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B.Q2_K.gguf",
+          "size_bytes": 11258609600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11258609600
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/Qwen3-30B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 97477,
+  "likes": 6,
+  "last_modified": "2025-04-29T19:59:26.000Z",
+  "hardware_min_ram_gb": 13,
+  "hardware_rec_vram_gb": 15,
+  "notes": "HF: 97,477 downloads, 6 likes"
+}

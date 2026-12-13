@@ -1,0 +1,450 @@
+{
+  "id": "mradermacher__gemma-4-26b-a4b-styletune-v2-i1-gguf",
+  "name": "Gemma-4-26B-A4B-StyleTune-V2-i1",
+  "publisher": "mradermacher",
+  "description": "StyleTune-V2 i1 Gemma-4-26B-A4B.",
+  "repo_id": "mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "gemma4",
+    "conversational",
+    "instruct",
+    "finetune",
+    "roleplay",
+    "creative-writing",
+    "style-tune",
+    "en",
+    "base_model:Gryphe/Gemma-4-26B-A4B-StyleTune-V2",
+    "base_model:quantized:Gryphe/Gemma-4-26B-A4B-StyleTune-V2"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 23243952480,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q6_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q6_K.gguf",
+          "size_bytes": 23243952480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19640401760,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q5_K_M.gguf",
+          "size_bytes": 19640401760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 18494244704,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q5_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q5_K_S.gguf",
+          "size_bytes": 18494244704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 14903292768,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_0.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_0.gguf",
+          "size_bytes": 14903292768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 16430950240,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_1.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_1.gguf",
+          "size_bytes": 16430950240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17211252576,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_K_M.gguf",
+          "size_bytes": 17211252576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 15880061792,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q4_K_S.gguf",
+          "size_bytes": 15880061792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 14141683040,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q3_K_L.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q3_K_L.gguf",
+          "size_bytes": 14141683040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 13603928416,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q3_K_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q3_K_M.gguf",
+          "size_bytes": 13603928416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 12539604320,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q3_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q3_K_S.gguf",
+          "size_bytes": 12539604320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 8910878560,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ1_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ1_M.gguf",
+          "size_bytes": 8910878560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 8532492640,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ1_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ1_S.gguf",
+          "size_bytes": 8532492640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 10190395744,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ2_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ2_S.gguf",
+          "size_bytes": 10190395744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 10058652000,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ2_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ2_XS.gguf",
+          "size_bytes": 10058652000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 9541521760,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ2_XXS.gguf",
+          "size_bytes": 9541521760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 12709758304,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ3_M.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ3_M.gguf",
+          "size_bytes": 12709758304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 12539604320,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ3_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ3_S.gguf",
+          "size_bytes": 12539604320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 14309893984,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ4_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ4_XS.gguf",
+          "size_bytes": 14309893984,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 10824958816,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q2_K.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q2_K.gguf",
+          "size_bytes": 10824958816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K_S",
+      "total_bytes": 10866703200,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-Q2_K_S.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-Q2_K_S.gguf",
+          "size_bytes": 10866703200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 11953262432,
+      "files": [
+        {
+          "filename": "Gemma-4-26B-A4B-StyleTune-V2.i1-IQ3_XS.gguf",
+          "url": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF/resolve/main/Gemma-4-26B-A4B-StyleTune-V2.i1-IQ3_XS.gguf",
+          "size_bytes": 11953262432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mradermacher/Gemma-4-26B-A4B-StyleTune-V2-i1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 24297,
+  "likes": 25,
+  "last_modified": "2026-07-03T12:19:01.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 24,297 downloads, 25 likes"
+}

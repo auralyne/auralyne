@@ -1,0 +1,99 @@
+{
+  "id": "lmstudio-community__nemotron-3-nano-omni-30b-a3b-reasoning-gguf",
+  "name": "Nemotron-3-Nano-Omni-30B-A3B-Reasoning",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Nemotron-3-Nano-Omni-30B-A3B-Reasoning — MoE reasoning.",
+  "repo_id": "lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "nvidia",
+    "multimodal",
+    "base_model:nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+    "base_model:quantized:nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF/resolve/main/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0.gguf",
+          "size_bytes": 33585495232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33585495232
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF/resolve/main/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q6_K.gguf",
+          "size_bytes": 33508166848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33508166848
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF/resolve/main/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M.gguf",
+          "size_bytes": 24515129536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 24515129536
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 44010,
+  "likes": 12,
+  "last_modified": "2026-04-28T17:04:25.000Z",
+  "hardware_min_ram_gb": 26,
+  "hardware_rec_vram_gb": 28,
+  "notes": "HF: 44,010 downloads, 12 likes"
+}

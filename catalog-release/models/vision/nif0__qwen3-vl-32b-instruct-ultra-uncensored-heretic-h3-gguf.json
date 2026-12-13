@@ -1,0 +1,142 @@
+{
+  "id": "nif0__qwen3-vl-32b-instruct-ultra-uncensored-heretic-h3-gguf",
+  "name": "Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3",
+  "publisher": "nif0",
+  "description": "Ultra-uncensored-heretic H3 of Qwen3-VL-32B.",
+  "repo_id": "nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:mradermacher/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-i1-GGUF",
+    "base_model:quantized:mradermacher/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-i1-GGUF",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 32,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 14932212000,
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-Q4_K_M.gguf",
+          "url": "https://huggingface.co/nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF/resolve/main/Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-Q4_K_M.gguf",
+          "size_bytes": 14932212000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 7423127840,
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ2_XS.gguf",
+          "url": "https://huggingface.co/nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF/resolve/main/Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ2_XS.gguf",
+          "size_bytes": 7423127840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 6702231840,
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF/resolve/main/Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ2_XXS.gguf",
+          "size_bytes": 6702231840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 13413845280,
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ4_XS.gguf",
+          "url": "https://huggingface.co/nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF/resolve/main/Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ4_XS.gguf",
+          "size_bytes": 13413845280,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 10225974560,
+      "files": [
+        {
+          "filename": "Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ3_XS.gguf",
+          "url": "https://huggingface.co/nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF/resolve/main/Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ3_XS.gguf",
+          "size_bytes": 10225974560,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 28104,
+  "likes": 46,
+  "last_modified": "2026-08-05T11:47:08.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 28,104 downloads, 46 likes"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "huihui-ai__qwen2.5-vl-3b-instruct-abliterated",
+  "name": "Qwen2.5-VL-3B-Instruct-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated Qwen2.5-VL-3B — vision model.",
+  "repo_id": "huihui-ai/Qwen2.5-VL-3B-Instruct-abliterated",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "qwen2_5_vl",
+    "image-text-to-text",
+    "multimodal",
+    "abliterated",
+    "uncensored",
+    "conversational",
+    "en",
+    "base_model:Qwen/Qwen2.5-VL-3B-Instruct",
+    "base_model:quantized:Qwen/Qwen2.5-VL-3B-Instruct"
+  ],
+  "architecture": "qwen2.5",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "GGUF/ggml-model-f16.gguf",
+          "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-3B-Instruct-abliterated/resolve/main/GGUF/ggml-model-f16.gguf",
+          "size_bytes": 6178316672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6178316672
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "GGUF/ggml-model-q8_0.gguf",
+          "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-3B-Instruct-abliterated/resolve/main/GGUF/ggml-model-q8_0.gguf",
+          "size_bytes": 3285475712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3285475712
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "GGUF/ggml-model-Q4_K_M.gguf",
+          "url": "https://huggingface.co/huihui-ai/Qwen2.5-VL-3B-Instruct-abliterated/resolve/main/GGUF/ggml-model-Q4_K_M.gguf",
+          "size_bytes": 1929902464,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1929902464
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/huihui-ai/Qwen2.5-VL-3B-Instruct-abliterated",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 22580,
+  "likes": 40,
+  "last_modified": "2025-11-07T23:35:58.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 22,580 downloads, 40 likes"
+}

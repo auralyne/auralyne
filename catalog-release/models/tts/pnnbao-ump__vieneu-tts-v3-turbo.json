@@ -1,0 +1,86 @@
+{
+  "id": "pnnbao-ump__vieneu-tts-v3-turbo",
+  "name": "VieNeu-TTS-v3-Turbo",
+  "publisher": "pnnbao-ump",
+  "description": "VieNeu-TTS-v3-Turbo — Vietnamese TTS.",
+  "repo_id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "categories": [
+    "coding",
+    "lightweight",
+    "tts"
+  ],
+  "tags": [
+    "onnx",
+    "safetensors",
+    "gguf",
+    "vieneu_v3_turbo",
+    "voice-cloning",
+    "code-switching",
+    "podcast",
+    "emotion-control",
+    "48khz",
+    "text-to-speech",
+    "vi",
+    "en"
+  ],
+  "architecture": "is",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "gguf/vieneu-v3-turbo-bf16.gguf",
+          "url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/resolve/main/gguf/vieneu-v3-turbo-bf16.gguf",
+          "size_bytes": 292024704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 292024704
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gguf/vieneu-v3-turbo-q8_0.gguf",
+          "url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/resolve/main/gguf/vieneu-v3-turbo-q8_0.gguf",
+          "size_bytes": 187917664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 187917664
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 55,
+  "is_new": true,
+  "downloads": 2381848,
+  "likes": 118,
+  "last_modified": "2026-09-23T03:54:31.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 2,381,848 downloads, 118 likes"
+}

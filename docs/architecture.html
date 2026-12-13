@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="architecture.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Architecture</div>
+    <h1>Architecture</h1>
+    <p class="lead">Vue d'ensemble du système : une app Tauri desktop (React + Rust) avec un serveur HTTP embarqué, un moteur llama.cpp local, et une couche plugins/MCP unifiée.</p>
+
+    <h2>Schéma global</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                        Auralyne App (Tauri)                       │
+│  ┌──────────────┐   ┌──────────────────┐   ┌───────────────────┐  │
+│  │  Frontend    │   │   Tauri Backend  │   │   HTTP API Server │  │
+│  │  React/Vite  │◄─►│   Rust core      │◄─►│   Axum :8787      │  │
+│  └──────────────┘   │                  │   └────────┬──────────┘  │
+│                     │  ┌────────────┐  │            │              │
+│                     │  │ LlamaClient│  │            │ plugins/     │
+│                     │  └─────┬──────┘  │            │ mcp/ storage │
+│                     │        │         │            │ auth/ keys   │
+│                     └────────┼─────────┘            ▼              │
+│                              ▼               ┌──────────────┐      │
+│                     ┌────────────────┐       │  Plugins FS  │      │
+│                     │  llama.cpp     │       │ tools/packs/ │      │
+│                     │  (in-process)  │       │ skills/mcp   │      │
+│                     └────────────────┘       └──────────────┘      │
+└─────────────────────────────────────────────────────────────────┘
+         ▲                                    ▲
+         │ HTTP :8787 + X-API-Key             │ spawn/stdio
+   Apps externes, SDKs, CLI             Serveurs MCP (node/py/…)</code></pre>
+
+    <h2>Composants</h2>
+    <table>
+      <tr><th>Couche</th><th>Technologie</th><th>Rôle</th></tr>
+      <tr><td>UI</td><td>React + Vite</td><td>Chat, settings, marketplace, playground interne</td></tr>
+      <tr><td>Core</td><td>Rust (Tauri)</td><td>Commands Tauri, état app, DB SQLite</td></tr>
+      <tr><td>API</td><td>Axum (Rust)</td><td>Serveur HTTP sur 127.0.0.1:8787 — routes /v1 et /api/v1</td></tr>
+      <tr><td>Inférence</td><td>llama.cpp (via LlamaClient)</td><td>Modèles GGUF locaux — chat, completion, tool-calling</td></tr>
+      <tr><td>Plugins</td><td>Filesystem + JSON</td><td>tools/, packs/, skills/, mcp_connectors.json</td></tr>
+      <tr><td>DB</td><td>SQLite (<code>data/auralyne.db</code>)</td><td>Conversations, projets, clés API, prefs skills</td></tr>
+      <tr><td>SDKs</td><td>TypeScript / Python</td><td>Clients HTTP fins pour les apps externes</td></tr>
+      <tr><td>CLI</td><td>Node / Python</td><td>Interface en ligne de commande complète</td></tr>
+    </table>
+
+    <h2>Flux d'une requête chat</h2>
+    <ol>
+      <li>Client → <code>POST /v1/chat/completions</code> (ou <code>/api/v1/chat/completions</code>) avec <code>X-API-Key</code>.</li>
+      <li>Auth middleware → clé hashée lookup → scopes vérifiés pour la route.</li>
+      <li>Route handler → résout conversation/projet → construit le prompt (system + historique + skills actives + tools dispo).</li>
+      <li><code>LlamaClient</code> → inférence → réponse ou <code>tool_calls</code>.</li>
+      <li>Si tool_calls : l'API retourne les appels au client (format OpenAI) — <strong>l'exécution est à la charge du client</strong> via <code>/tools/{name}/execute</code>, puis renvoyée dans un second tour.</li>
+      <li>Réponse finale persistée en DB + retournée (JSON ou SSE stream).</li>
+    </ol>
+
+    <h2>Registry d'outils unifié</h2>
+    <p>Tous les outils — builtin llama, plugins <code>tool</code>, MCP <code>mcp__*</code> — convergent dans <strong>un seul registry</strong> exposé au modèle :</p>
+<pre><code>ToolExecutor::execute_by_name(name, args, ctx)
+  ├── builtin   → handler interne
+  ├── plugin    → tool.json command + AURALYNE_TOOL_ARGS
+  └── mcp__*    → McpManager::call_tool → JSON-RPC tools/call</code></pre>
+    <p><code>sync_registry</code> re-scanne et ré-enregistre après chaque install/enable/delete — le modèle voit toujours l'état actuel.</p>
+
+    <h2>Persistance</h2>
+    <table>
+      <tr><th>Quoi</th><th>Où</th></tr>
+      <tr><td>Conversations, messages, projets, liens conv↔projet</td><td><code>data/auralyne.db</code> (SQLite)</td></tr>
+      <tr><td>Clés API (hashées), prefs skills</td><td>même DB</td></tr>
+      <tr><td>Outils plugin</td><td><code>plugins/tools/&lt;id&gt;/</code> (tool.json + scripts)</td></tr>
+      <tr><td>Packs</td><td><code>plugins/packs/&lt;id&gt;/</code> (pack.json + composants)</td></tr>
+      <tr><td>Skills</td><td><code>skills/&lt;id&gt;/SKILL.md</code> (+ core builtin)</td></tr>
+      <tr><td>Connecteurs MCP</td><td><code>mcp_connectors.json</code></td></tr>
+      <tr><td>Storage plugin</td><td><code>data/plugin_storage/&lt;kind&gt;/&lt;id&gt;/…</code></td></tr>
+      <tr><td>Sessions MCP runtime</td><td>en mémoire (process/connexion vivante)</td></tr>
+    </table>
+
+    <h2>Deux API, une surface</h2>
+    <ul>
+      <li><code>/v1/*</code> — format <strong>OpenAI</strong> : <code>/v1/models</code>, <code>/v1/chat/completions</code>. Compatible avec les SDK OpenAI.</li>
+      <li><code>/api/v1/*</code> — format <strong>natif</strong> : chats, tools, plugins, skills, mcp, marketplace, storage, dev, keys.</li>
+      <li>Auth commune : <code>Authorization: Bearer aur_…</code> ou <code>X-API-Key</code>, scopes par route.</li>
+    </ul>
+
+    <h2>Pour aller plus loin</h2>
+    <p>La référence interne complète (modules Rust, tables DB, flux détaillés) est dans <a href="../ARCHITECTURE.md">ARCHITECTURE.md</a> à la racine du repo. La spec HTTP exhaustive dans <a href="../AURALYNE_API.md">AURALYNE_API.md</a>.</p>
+
+    <footer class="page-foot">← <a href="getting-started.html">Prise en main</a> · <a href="sdk-typescript.html">SDK TypeScript →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+{
+  "id": "bartowski__liquidai_lfm2.5-1.2b-instruct-gguf",
+  "name": "LiquidAI_LFM2.5-1.2B-Instruct",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of LFM2.5-1.2B-Instruct — tiny edge model, very fast, limited.",
+  "repo_id": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "liquid",
+    "lfm2.5",
+    "edge",
+    "text-generation",
+    "en",
+    "ar",
+    "zh",
+    "fr",
+    "de",
+    "ja",
+    "ko"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 1.2,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 2343326784,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-bf16.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-bf16.gguf",
+          "size_bytes": 2343326784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 1246254432,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q8_0.gguf",
+          "size_bytes": 1246254432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 995349856,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q6_K_L.gguf",
+          "size_bytes": 995349856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 875861344,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q5_K_L.gguf",
+          "size_bytes": 875861344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 843355488,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q5_K_M.gguf",
+          "size_bytes": 843355488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 825251168,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q5_K_S.gguf",
+          "size_bytes": 825251168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 697849184,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q4_0.gguf",
+          "size_bytes": 697849184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 760501600,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q4_1.gguf",
+          "size_bytes": 760501600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 763401568,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_L.gguf",
+          "size_bytes": 763401568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 730895712,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "size_bytes": 730895712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 700470624,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_S.gguf",
+          "size_bytes": 700470624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 635475296,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_L.gguf",
+          "size_bytes": 635475296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 600348000,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_M.gguf",
+          "size_bytes": 600348000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 558159200,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_S.gguf",
+          "size_bytes": 558159200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 667981152,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q3_K_XL.gguf",
+          "size_bytes": 667981152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 566793568,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-IQ3_M.gguf",
+          "size_bytes": 566793568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 695752032,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-IQ4_NL.gguf",
+          "size_bytes": 695752032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 663377248,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-IQ4_XS.gguf",
+          "size_bytes": 663377248,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 515904864,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-Q2_K_L.gguf",
+          "size_bytes": 515904864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 537810272,
+      "files": [
+        {
+          "filename": "LiquidAI_LFM2.5-1.2B-Instruct-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/resolve/main/LiquidAI_LFM2.5-1.2B-Instruct-IQ3_XS.gguf",
+          "size_bytes": 537810272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 135614,
+  "likes": 6,
+  "last_modified": "2026-01-06T03:51:43.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 135,614 downloads, 6 likes"
+}

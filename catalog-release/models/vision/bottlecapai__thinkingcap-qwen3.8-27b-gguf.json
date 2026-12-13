@@ -1,0 +1,136 @@
+{
+  "id": "bottlecapai__thinkingcap-qwen3.8-27b-gguf",
+  "name": "ThinkingCap-Qwen3.8-27B",
+  "publisher": "bottlecapai",
+  "description": "ThinkingCap-extended-reasoning fine-tune of Qwen3.8-27B GGUF.",
+  "repo_id": "bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3_8",
+    "llama.cpp",
+    "token-efficient",
+    "efficient-thinking",
+    "image-text-to-text",
+    "base_model:bottlecapai/ThinkingCap-Qwen3.8-27B",
+    "base_model:quantized:bottlecapai/ThinkingCap-Qwen3.8-27B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "ThinkingCap-Qwen3.8-27B-f16.gguf",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF/resolve/main/ThinkingCap-Qwen3.8-27B-f16.gguf",
+          "size_bytes": 54657734368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 54657734368
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "ThinkingCap-Qwen3.8-27B-Q8_0.gguf",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF/resolve/main/ThinkingCap-Qwen3.8-27B-Q8_0.gguf",
+          "size_bytes": 29047085152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29047085152
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "ThinkingCap-Qwen3.8-27B-Q6_K.gguf",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF/resolve/main/ThinkingCap-Qwen3.8-27B-Q6_K.gguf",
+          "size_bytes": 23860566112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23860566112
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "ThinkingCap-Qwen3.8-27B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF/resolve/main/ThinkingCap-Qwen3.8-27B-Q4_K_M.gguf",
+          "size_bytes": 17442400352,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 17442400352
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "ThinkingCap-Qwen3.8-27B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF/resolve/main/ThinkingCap-Qwen3.8-27B-IQ4_XS.gguf",
+          "size_bytes": 15475951712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15475951712
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": true,
+  "downloads": 897878,
+  "likes": 106,
+  "last_modified": "2026-10-07T12:31:52.000Z",
+  "hardware_min_ram_gb": 17,
+  "hardware_rec_vram_gb": 19,
+  "notes": "HF: 897,878 downloads, 106 likes"
+}

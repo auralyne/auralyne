@@ -1,0 +1,89 @@
+{
+  "id": "ccore__qwen3.5-4b-3d-coder",
+  "name": "Qwen3.5-4B-3D-Coder",
+  "publisher": "ccore",
+  "description": "Qwen3.5-4B fine-tuned to generate 3D code/scenes — narrow specialist, weak general chat.",
+  "repo_id": "ccore/Qwen3.5-4B-3D-Coder",
+  "categories": [
+    "coding",
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "qwen3_5",
+    "code",
+    "threejs",
+    "3d",
+    "preview",
+    "dataset:ccore/ThreeJS-3D-Scenes",
+    "base_model:Qwen/Qwen3.5-4B",
+    "base_model:finetune:Qwen/Qwen3.5-4B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 4,
+  "active_params_b": null,
+  "context_length": 64000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-3D-Coder-Q8_0.gguf",
+          "url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder/resolve/main/Qwen3.5-4B-3D-Coder-Q8_0.gguf",
+          "size_bytes": 4482402816,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4482402816
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.5-4B-3D-Coder-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder/resolve/main/Qwen3.5-4B-3D-Coder-Q4_K_M.gguf",
+          "size_bytes": 2708804096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2708804096
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 59,
+  "is_new": true,
+  "downloads": 636513,
+  "likes": 1192,
+  "last_modified": "2026-11-06T01:12:46.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 636,513 downloads, 1192 likes"
+}

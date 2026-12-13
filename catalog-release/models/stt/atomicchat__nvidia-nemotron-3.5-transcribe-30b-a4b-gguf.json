@@ -1,0 +1,128 @@
+{
+  "id": "atomicchat__nvidia-nemotron-3.5-transcribe-30b-a4b-gguf",
+  "name": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+  "publisher": "AtomicChat",
+  "description": "GGUF of Nemotron-3.5-Transcribe-30B-A4B — speech transcription MoE, not a chat model.",
+  "repo_id": "AtomicChat/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+  "categories": [
+    "lightweight",
+    "stt",
+    "translation"
+  ],
+  "tags": [
+    "gguf",
+    "nemotron-3.5",
+    "nemo-speech-cpp",
+    "speech-to-text",
+    "asr",
+    "transcription",
+    "speaker-diarization",
+    "speech-translation",
+    "nvfp4",
+    "automatic-speech-recognition",
+    "en",
+    "de"
+  ],
+  "architecture": "nemotron",
+  "is_moe": true,
+  "total_params_b": 30,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "total_bytes": 35004643232,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-Q8_0.gguf",
+          "size_bytes": 35004643232,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 29257398432,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-AD-Q5_0_XL.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-AD-Q5_0_XL.gguf",
+          "size_bytes": 29257398432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 22552279200,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-AD-IQ4_NL_L.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-AD-IQ4_NL_L.gguf",
+          "size_bytes": 22552279200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "NVFP4",
+      "total_bytes": 19678656416,
+      "files": [
+        {
+          "filename": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-AD-NVFP4.gguf",
+          "url": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-AD-NVFP4.gguf",
+          "size_bytes": 19678656416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 146186,
+  "likes": 43,
+  "last_modified": "2026-10-28T21:27:22.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 146,186 downloads, 43 likes"
+}

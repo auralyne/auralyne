@@ -1,0 +1,68 @@
+{
+  "id": "zenmagnets__nemotron-3-embed-1b-q4_k_m-gguf",
+  "name": "Nemotron-3-Embed-1B-Q4_K_M",
+  "publisher": "zenmagnets",
+  "description": "Q4_K_M Nemotron-3-Embed-1B — embeddings.",
+  "repo_id": "zenmagnets/Nemotron-3-Embed-1B-Q4_K_M-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "Q4_K_M",
+    "text-embeddings",
+    "feature-extraction",
+    "retrieval",
+    "semantic-search",
+    "rag",
+    "lm-studio",
+    "llama-cpp",
+    "arxiv:2407.14679",
+    "arxiv:2502.13595",
+    "sentence-similarity"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "nemotron-3-embed-1b-q4_k_m.gguf",
+          "url": "https://huggingface.co/zenmagnets/Nemotron-3-Embed-1B-Q4_K_M-GGUF/resolve/main/nemotron-3-embed-1b-q4_k_m.gguf",
+          "size_bytes": 749352096,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 749352096
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "openmdw-1.1",
+  "website": "https://huggingface.co/zenmagnets/Nemotron-3-Embed-1B-Q4_K_M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 51500,
+  "likes": 8,
+  "last_modified": "2026-07-17T05:15:42.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 51,500 downloads, 8 likes"
+}

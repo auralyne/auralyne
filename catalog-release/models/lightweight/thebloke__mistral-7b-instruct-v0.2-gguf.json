@@ -1,0 +1,252 @@
+{
+  "id": "thebloke__mistral-7b-instruct-v0.2-gguf",
+  "name": "Mistral-7B-Instruct-v0.2",
+  "publisher": "TheBloke",
+  "description": "TheBloke Mistral-7B-v0.2 — old.",
+  "repo_id": "TheBloke/Mistral-7B-Instruct-v0.2-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "mistral",
+    "finetuned",
+    "text-generation",
+    "arxiv:2310.06825",
+    "base_model:mistralai/Mistral-7B-Instruct-v0.2",
+    "base_model:quantized:mistralai/Mistral-7B-Instruct-v0.2",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q8_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q8_0.gguf",
+          "size_bytes": 7695857952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 7695857952
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q6_K.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q6_K.gguf",
+          "size_bytes": 5942065440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5942065440
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q5_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q5_0.gguf",
+          "size_bytes": 4997716256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4997716256
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q5_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q5_K_M.gguf",
+          "size_bytes": 5131409696,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5131409696
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q5_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q5_K_S.gguf",
+          "size_bytes": 4997716256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4997716256
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q4_0.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q4_0.gguf",
+          "size_bytes": 4108917024,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4108917024
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q4_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q4_K_M.gguf",
+          "size_bytes": 4368439584,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4368439584
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q4_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q4_K_S.gguf",
+          "size_bytes": 4140374304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4140374304
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q3_K_L.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q3_K_L.gguf",
+          "size_bytes": 3822024992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3822024992
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q3_K_M.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q3_K_M.gguf",
+          "size_bytes": 3518986528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3518986528
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q3_K_S.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q3_K_S.gguf",
+          "size_bytes": 3164567840,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3164567840
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "mistral-7b-instruct-v0.2.Q2_K.gguf",
+          "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q2_K.gguf",
+          "size_bytes": 3083098400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3083098400
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 26,
+  "is_new": false,
+  "downloads": 64749,
+  "likes": 523,
+  "last_modified": "2023-12-11T22:23:10.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 64,749 downloads, 523 likes · curated"
+}

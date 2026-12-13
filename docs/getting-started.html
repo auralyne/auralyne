@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prise en main — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="getting-started.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · Prise en main</div>
+    <h1>Prise en main</h1>
+    <p class="lead">De zéro à un premier appel API fonctionnel en moins de 5 minutes.</p>
+
+    <h2>1. Prérequis</h2>
+    <ul>
+      <li>Auralyne installé et lancé (l'app Tauri — le backend doit tourner).</li>
+      <li>Un modèle GGUF chargé (via l'UI ou <code>POST /api/v1/models/{id}/load</code>).</li>
+      <li>Node.js ≥ 18 <em>ou</em> Python ≥ 3.9 <em>ou</em> simplement <code>curl</code>.</li>
+    </ul>
+
+    <h2>2. Activer l'API et créer une clé</h2>
+    <div class="steps">
+      <div class="step"><h4>Ouvrir les réglages API</h4><p>Dans l'app : <strong>Settings → Auralyne API</strong>. Activez le serveur si ce n'est pas déjà fait (port par défaut <code>8787</code>, bind <code>127.0.0.1</code> — jamais exposé au LAN sauf option explicite).</p></div>
+      <div class="step"><h4>Créer une clé API</h4><p>Cliquez <strong>Create API key</strong>, donnez un nom, cochez les scopes nécessaires (voir <a href="auth-scopes.html">Auth &amp; scopes</a>). La clé <code>aur_…</code> n'est affichée <strong>qu'une seule fois</strong> — copiez-la immédiatement.</p></div>
+      <div class="step"><h4>Vérifier que ça répond</h4><p><code>GET /health</code> est public, pas besoin de clé :</p>
+<pre><code>curl http://127.0.0.1:8787/health
+<span class="c"># {"status":"ok","service":"auralyne-api","version":"0.1.0","uptime_secs":42}</span></code></pre></div>
+    </div>
+
+    <h2>3. Premier appel — compatibilité OpenAI</h2>
+    <p>Le plus simple : l'endpoint <code>/v1/chat/completions</code> est du OpenAI pur. N'importe quel client OpenAI fonctionne en changeant juste l'URL et la clé :</p>
+<pre><code><span class="c"># curl</span>
+curl http://127.0.0.1:8787/v1/chat/completions \
+  -H "Authorization: Bearer aur_VOTRE_CLE" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "default",
+    "messages": [{"role":"user","content":"Dis bonjour en une phrase."}]
+  }'</code></pre>
+<pre><code><span class="c"># Python — client OpenAI officiel, zéro modif</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(base_url=<span class="s">"http://127.0.0.1:8787/v1"</span>, api_key=<span class="s">"aur_VOTRE_CLE"</span>)
+resp = client.chat.completions.create(
+    model=<span class="s">"default"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Dis bonjour."</span>}],
+)
+<span class="f">print</span>(resp.choices[<span class="n">0</span>].message.content)</code></pre>
+<pre><code><span class="c">// Node.js — idem</span>
+<span class="k">const</span> OpenAI = <span class="f">require</span>(<span class="s">"openai"</span>);
+<span class="k">const</span> client = <span class="k">new</span> <span class="f">OpenAI</span>({ baseURL: <span class="s">"http://127.0.0.1:8787/v1"</span>, apiKey: <span class="s">"aur_VOTRE_CLE"</span> });
+<span class="k">const</span> r = <span class="k">await</span> client.chat.completions.<span class="f">create</span>({
+  model: <span class="s">"default"</span>,
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Dis bonjour."</span> }],
+});
+console.<span class="f">log</span>(r.choices[<span class="n">0</span>].message.content);</code></pre>
+
+    <h2>4. Ou avec le SDK natif</h2>
+<pre><code><span class="c"># TypeScript</span>
+npm install @auralyne/sdk
+<span class="k">import</span> { AuralyneClient } <span class="k">from</span> <span class="s">"@auralyne/sdk"</span>;
+
+<span class="k">const</span> auralyne = <span class="k">new</span> <span class="f">AuralyneClient</span>({
+  apiKey: <span class="s">"aur_VOTRE_CLE"</span>,           <span class="c">// optionnel si AURALYNE_API_KEY est défini</span>
+  baseUrl: <span class="s">"http://127.0.0.1:8787"</span>, <span class="c">// optionnel, c'est le défaut</span>
+});
+
+<span class="k">const</span> r = <span class="k">await</span> auralyne.openai.chat.completions.<span class="f">create</span>({
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Dis bonjour."</span> }],
+});</code></pre>
+<pre><code><span class="c"># Python</span>
+pip install auralyne
+<span class="k">from</span> auralyne <span class="k">import</span> AuralyneClient
+
+client = <span class="f">AuralyneClient</span>(api_key=<span class="s">"aur_VOTRE_CLE"</span>)
+r = client.openai.chat.completions.<span class="f">create</span>({
+    <span class="s">"messages"</span>: [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Dis bonjour."</span>}],
+})</code></pre>
+
+    <h2>5. Ou avec le CLI</h2>
+<pre><code><span class="k">export</span> AURALYNE_API_KEY=aur_VOTRE_CLE
+auralyne status
+auralyne chat <span class="s">"Dis bonjour"</span>
+auralyne models list
+auralyne tools list</code></pre>
+
+    <h2>6. Tester sans code — le Playground</h2>
+    <p>Ouvrez <code>http://127.0.0.1:8787/playground</code> dans votre navigateur : une console de chat complète (mode natif et mode OpenAI), la clé reste dans <code>sessionStorage</code>, rien n'est envoyé ailleurs. Parfait pour explorer avant d'écrire du code.</p>
+
+    <div class="tip">La clé API n'est jamais nécessaire pour <code>/health</code> et <code>/playground</code> — tout le reste exige une clé valide avec les bons scopes.</div>
+
+    <h2>Prochaines étapes</h2>
+    <div class="cards">
+      <a class="card" href="auth-scopes.html"><span class="ico">🔑</span><h3>Scopes</h3><p>Quelle clé pour quelle permission.</p></a>
+      <a class="card" href="sdk-typescript.html"><span class="ico">📘</span><h3>SDK TypeScript</h3><p>Référence complète + exemples.</p></a>
+      <a class="card" href="agent-loop.html"><span class="ico">🤖</span><h3>Agent + tools</h3><p>Faire appeler des outils au modèle.</p></a>
+      <a class="card" href="tutorials.html"><span class="ico">📖</span><h3>Tutoriels</h3><p>3 projets complets pas à pas.</p></a>
+    </div>
+
+    <footer class="page-foot">← <a href="index.html">Vue d'ensemble</a> · <a href="sdk-typescript.html">SDK TypeScript →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

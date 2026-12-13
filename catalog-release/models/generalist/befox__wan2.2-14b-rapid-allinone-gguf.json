@@ -1,0 +1,143 @@
+{
+  "id": "befox__wan2.2-14b-rapid-allinone-gguf",
+  "name": "WAN2.2-14B-Rapid-AllInOne",
+  "publisher": "befox",
+  "description": "All-in-one Wan2.2-14B video model GGUF — T2V/I2V/VACE in one; 14B needs strong VRAM. Video gen, not chat.",
+  "repo_id": "befox/WAN2.2-14B-Rapid-AllInOne-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:Phr00t/WAN2.2-14B-Rapid-AllInOne",
+    "base_model:quantized:Phr00t/WAN2.2-14B-Rapid-AllInOne"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q8_0.gguf",
+          "url": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF/resolve/main/Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q8_0.gguf",
+          "size_bytes": 18651410208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18651410208
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q6_K.gguf",
+          "url": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF/resolve/main/Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q6_K.gguf",
+          "size_bytes": 14510722848,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14510722848
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q5_K.gguf",
+          "url": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF/resolve/main/Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q5_K.gguf",
+          "size_bytes": 13025472288,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13025472288
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q4_K.gguf",
+          "url": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF/resolve/main/Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q4_K.gguf",
+          "size_bytes": 11627589408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11627589408
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q3_K.gguf",
+          "url": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF/resolve/main/Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q3_K.gguf",
+          "size_bytes": 8624197408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8624197408
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q2_K.gguf",
+          "url": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF/resolve/main/Mega-v1/wan2.2-rapid-mega-aio-nsfw-v1-Q2_K.gguf",
+          "size_bytes": 6696415008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6696415008
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": null,
+  "website": "https://huggingface.co/befox/WAN2.2-14B-Rapid-AllInOne-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": false,
+  "downloads": 47204,
+  "likes": 237,
+  "last_modified": "2025-11-24T16:59:16.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 47,204 downloads, 237 likes"
+}

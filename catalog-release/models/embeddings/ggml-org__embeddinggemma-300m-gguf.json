@@ -1,0 +1,61 @@
+{
+  "id": "ggml-org__embeddinggemma-300m-gguf",
+  "name": "embeddinggemma-300M",
+  "publisher": "ggml-org",
+  "description": "Official ggml-org embeddinggemma-300M — small embeddings.",
+  "repo_id": "ggml-org/embeddinggemma-300M-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:google/embeddinggemma-300m",
+    "base_model:quantized:google/embeddinggemma-300m",
+    "endpoints_compatible",
+    "feature-extraction"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 0.3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "embeddinggemma-300M-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/main/embeddinggemma-300M-Q8_0.gguf",
+          "size_bytes": 333590944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 333590944
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 269502,
+  "likes": 57,
+  "last_modified": "2026-04-29T11:39:35.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 269,502 downloads, 57 likes"
+}

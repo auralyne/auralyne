@@ -1,0 +1,243 @@
+{
+  "id": "empero-ai__qwen3.8-35b-a3b-distill-gguf",
+  "name": "Qwen3.8-35B-A3B-Distill",
+  "publisher": "empero-ai",
+  "description": "Qwen3.8-35B-A3B distilled — MoE, ~3B active.",
+  "repo_id": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "quantized",
+    "empero-ai",
+    "qwen3.6",
+    "qwen3.8",
+    "distillation",
+    "reasoning",
+    "moe",
+    "gated-deltanet",
+    "text-generation",
+    "en"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 71066994688,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-BF16.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-BF16.gguf",
+          "size_bytes": 71066994688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 37802149536,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-Q8_0.gguf",
+          "size_bytes": 37802149536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 29208731296,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Q6_K.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-Q6_K.gguf",
+          "size_bytes": 29208731296,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 25347532448,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-Q5_K_M.gguf",
+          "size_bytes": 25347532448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 21713462944,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-Q4_K_M.gguf",
+          "size_bytes": 21713462944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 17663774592,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-Q3_K_M.gguf",
+          "size_bytes": 17663774592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 16339529600,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-IQ3_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-IQ3_M.gguf",
+          "size_bytes": 16339529600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 19627788160,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-IQ4_XS.gguf",
+          "size_bytes": 19627788160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 13838604160,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-Q2_K.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-Q2_K.gguf",
+          "size_bytes": 13838604160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_M",
+      "total_bytes": 12558245760,
+      "files": [
+        {
+          "filename": "Qwen3.8-35B-A3B-IQ2_M.gguf",
+          "url": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF/resolve/main/Qwen3.8-35B-A3B-IQ2_M.gguf",
+          "size_bytes": 12558245760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 64,
+  "is_new": true,
+  "downloads": 1285670,
+  "likes": 298,
+  "last_modified": "2026-09-16T21:28:58.000Z",
+  "hardware_min_ram_gb": 14,
+  "hardware_rec_vram_gb": 16,
+  "notes": "HF: 1,285,670 downloads, 298 likes"
+}

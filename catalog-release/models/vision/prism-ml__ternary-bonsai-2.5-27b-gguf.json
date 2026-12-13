@@ -1,0 +1,72 @@
+{
+  "id": "prism-ml__ternary-bonsai-2.5-27b-gguf",
+  "name": "Ternary-Bonsai-2.5-27B",
+  "publisher": "prism-ml",
+  "description": "Ternary-Bonsai-2.5-27B — improved ternary.",
+  "repo_id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "categories": [
+    "coding",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "ternary",
+    "2-bit",
+    "llama-cpp",
+    "cuda",
+    "metal",
+    "on-device",
+    "hybrid-attention",
+    "agentic",
+    "tool-calling",
+    "speculative-decoding"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_0",
+      "total_bytes": 7912178944,
+      "files": [
+        {
+          "filename": "Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf",
+          "size_bytes": 7912178944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q2_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": true,
+  "downloads": 59366,
+  "likes": 254,
+  "last_modified": "2026-11-24T21:12:50.000Z",
+  "hardware_min_ram_gb": 7,
+  "hardware_rec_vram_gb": 9,
+  "notes": "HF: 59,366 downloads, 254 likes"
+}

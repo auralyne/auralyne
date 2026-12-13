@@ -1,0 +1,152 @@
+{
+  "id": "handy-computer__granite-speech-5.0-470m-turboctc-gguf",
+  "name": "granite-speech-5.0-470m-turboctc",
+  "publisher": "handy-computer",
+  "description": "granite-speech-5.0-470m-turboctc — IBM tiny speech model.",
+  "repo_id": "handy-computer/granite-speech-5.0-470m-turboctc-gguf",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "granite",
+    "conformer",
+    "ctc",
+    "automatic-speech-recognition",
+    "en",
+    "base_model:ibm-granite/granite-speech-5.0-470m-turboctc",
+    "base_model:quantized:ibm-granite/granite-speech-5.0-470m-turboctc"
+  ],
+  "architecture": "granite",
+  "is_moe": false,
+  "total_params_b": 0.47,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "granite-speech-5.0-470m-turboctc-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf/resolve/main/granite-speech-5.0-470m-turboctc-BF16.gguf",
+          "size_bytes": 947824480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 947824480
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "granite-speech-5.0-470m-turboctc-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf/resolve/main/granite-speech-5.0-470m-turboctc-F16.gguf",
+          "size_bytes": 947824480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 947824480
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "granite-speech-5.0-470m-turboctc-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf/resolve/main/granite-speech-5.0-470m-turboctc-Q8_0.gguf",
+          "size_bytes": 505606496,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 505606496
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "granite-speech-5.0-470m-turboctc-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf/resolve/main/granite-speech-5.0-470m-turboctc-Q6_K.gguf",
+          "size_bytes": 391836000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 391836000
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "granite-speech-5.0-470m-turboctc-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf/resolve/main/granite-speech-5.0-470m-turboctc-Q5_K_M.gguf",
+          "size_bytes": 335737184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 335737184
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "granite-speech-5.0-470m-turboctc-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf/resolve/main/granite-speech-5.0-470m-turboctc-Q4_K_M.gguf",
+          "size_bytes": 279114080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 279114080
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/handy-computer/granite-speech-5.0-470m-turboctc-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 44509,
+  "likes": 4,
+  "last_modified": "2026-10-16T08:27:30.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 44,509 downloads, 4 likes"
+}

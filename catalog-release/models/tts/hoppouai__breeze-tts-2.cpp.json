@@ -1,0 +1,118 @@
+{
+  "id": "hoppouai__breeze-tts-2.cpp",
+  "name": "Breeze-TTS-2.cpp",
+  "publisher": "HoppouAI",
+  "description": "Breeze-TTS-2 — MediaTek TTS model.",
+  "repo_id": "HoppouAI/Breeze-TTS-2.cpp",
+  "categories": [
+    "lightweight",
+    "tts"
+  ],
+  "tags": [
+    "gguf",
+    "text-to-speech",
+    "tts",
+    "ggml",
+    "vulkan",
+    "voice-cloning",
+    "voice-conversion",
+    "en",
+    "zh",
+    "base_model:BreezeBlue/Breeze-TTS-2",
+    "base_model:quantized:BreezeBlue/Breeze-TTS-2"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "breeze-tts-2-f16.gguf",
+          "url": "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/breeze-tts-2-f16.gguf",
+          "size_bytes": 6279630784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6279630784
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "breeze-tts-2-q8_0.gguf",
+          "url": "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/breeze-tts-2-q8_0.gguf",
+          "size_bytes": 3568844480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3568844480
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "breeze-tts-2-q6_k.gguf",
+          "url": "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/breeze-tts-2-q6_k.gguf",
+          "size_bytes": 3069969664,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 3069969664
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "breeze-tts-2-q4_k.gguf",
+          "url": "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/breeze-tts-2-q4_k.gguf",
+          "size_bytes": 2538909376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2538909376
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "other",
+  "website": "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 52,
+  "is_new": true,
+  "downloads": 1120256,
+  "likes": 49,
+  "last_modified": "2026-11-08T08:19:30.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 1,120,256 downloads, 49 likes"
+}

@@ -1,0 +1,327 @@
+{
+  "id": "atomicchat__inkling-2-mini-gguf",
+  "name": "Inkling-2-Mini",
+  "publisher": "AtomicChat",
+  "description": "GGUF of Inkling-2-Mini — small efficient model.",
+  "repo_id": "AtomicChat/Inkling-2-Mini-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "inkling2",
+    "moe",
+    "image-text-to-text",
+    "base_model:thinkingmachines/Inkling-2-Mini",
+    "base_model:quantized:thinkingmachines/Inkling-2-Mini",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 52226509760,
+      "files": [
+        {
+          "filename": "BF16/Inkling-2-Mini-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/BF16/Inkling-2-Mini-BF16-00001-of-00002.gguf",
+          "size_bytes": 45009715968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/Inkling-2-Mini-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/BF16/Inkling-2-Mini-BF16-00002-of-00002.gguf",
+          "size_bytes": 7216793792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 27736934144,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q8_0.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q8_0.gguf",
+          "size_bytes": 27736934144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 23787472864,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-Q6_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-Q6_K.gguf",
+          "size_bytes": 23787472864,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 19073599456,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-Q5_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-Q5_K.gguf",
+          "size_bytes": 19073599456,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 19813537920,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q5_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q5_K_M.gguf",
+          "size_bytes": 19813537920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 16525559776,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-Q4_K.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-Q4_K.gguf",
+          "size_bytes": 16525559776,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17382541440,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-Q4_K_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q4_K_M.gguf",
+          "size_bytes": 17382541440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 7263669856,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ1_M.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ1_M.gguf",
+          "size_bytes": 7263669856,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 6881463904,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ1_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ1_S.gguf",
+          "size_bytes": 6881463904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 11556882400,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ2_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ2_S.gguf",
+          "size_bytes": 11556882400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 10425495136,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ2_XXS.gguf",
+          "size_bytes": 10425495136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 13340510176,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ3_S.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ3_S.gguf",
+          "size_bytes": 13340510176,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 14996735968,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ4_XS.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ4_XS.gguf",
+          "size_bytes": 14996735968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XXS",
+      "total_bytes": 12576098272,
+      "files": [
+        {
+          "filename": "Inkling-2-Mini-AD-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-AD-IQ3_XXS.gguf",
+          "size_bytes": 12576098272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": true,
+  "downloads": 177045,
+  "likes": 137,
+  "last_modified": "2026-11-22T21:39:53.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 177,045 downloads, 137 likes"
+}

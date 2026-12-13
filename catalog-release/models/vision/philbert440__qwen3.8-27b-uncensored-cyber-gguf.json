@@ -1,0 +1,121 @@
+{
+  "id": "philbert440__qwen3.8-27b-uncensored-cyber-gguf",
+  "name": "Qwen3.8-27B-Uncensored-Cyber",
+  "publisher": "philbert440",
+  "description": "Uncensored cyber of Qwen3.8-27B.",
+  "repo_id": "philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF",
+  "categories": [
+    "lightweight",
+    "specialized",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "uncensored",
+    "abliterated",
+    "qwen3",
+    "cyber",
+    "llama.cpp",
+    "image-text-to-text",
+    "base_model:philbert440/Qwen3.8-27B-Uncensored-Cyber",
+    "base_model:quantized:philbert440/Qwen3.8-27B-Uncensored-Cyber",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Cyber-Q8_0.gguf",
+          "url": "https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Cyber-Q8_0.gguf",
+          "size_bytes": 28595763904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28595763904
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Cyber-Q6_K.gguf",
+          "url": "https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Cyber-Q6_K.gguf",
+          "size_bytes": 23713536704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23713536704
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Cyber-Q5_K_M.gguf",
+          "url": "https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Cyber-Q5_K_M.gguf",
+          "size_bytes": 21271890624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21271890624
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-27B-Uncensored-Cyber-Q4_K_M.gguf",
+          "url": "https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF/resolve/main/Qwen3.8-27B-Uncensored-Cyber-Q4_K_M.gguf",
+          "size_bytes": 18973870784,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 18973870784
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 576743,
+  "likes": 83,
+  "last_modified": "2026-08-19T15:17:34.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 576,743 downloads, 83 likes"
+}

@@ -1,0 +1,501 @@
+{
+  "id": "bartowski__orcarouter_qwen3.8-27b-uncensored-gguf",
+  "name": "orcarouter_Qwen3.8-27B-Uncensored",
+  "publisher": "bartowski",
+  "description": "bartowski GGUF of OrcaRouter Qwen3.8-27B uncensored.",
+  "repo_id": "bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF",
+  "categories": [
+    "lightweight",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "abliterated",
+    "qwen",
+    "qwen3",
+    "qwen3.8",
+    "uncensored",
+    "ai-red-team",
+    "red-teaming",
+    "bf16",
+    "post-training",
+    "fine-tuning",
+    "vision-language"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 54657734752,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-bf16/orcarouter_Qwen3.8-27B-Uncensored-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-bf16/orcarouter_Qwen3.8-27B-Uncensored-bf16-00001-of-00002.gguf",
+          "size_bytes": 39960210080,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-bf16/orcarouter_Qwen3.8-27B-Uncensored-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-bf16/orcarouter_Qwen3.8-27B-Uncensored-bf16-00002-of-00002.gguf",
+          "size_bytes": 14697524672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 29116389632,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "size_bytes": 29116389632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 24078964992,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q6_K_L.gguf",
+          "size_bytes": 24078964992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K",
+      "total_bytes": 21537478912,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q5_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q5_K_L.gguf",
+          "size_bytes": 21537478912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 20752787712,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q5_K_M.gguf",
+          "size_bytes": 20752787712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 19680946432,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q5_K_S.gguf",
+          "size_bytes": 19680946432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 16348768512,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q4_0.gguf",
+          "size_bytes": 16348768512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 17825458432,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q4_1.gguf",
+          "size_bytes": 17825458432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 18716154112,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q4_K_L.gguf",
+          "size_bytes": 18716154112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 17772538112,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q4_K_M.gguf",
+          "size_bytes": 17772538112,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 16713148672,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q4_K_S.gguf",
+          "size_bytes": 16713148672,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 15279446272,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q3_K_L.gguf",
+          "size_bytes": 15279446272,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 14605736192,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q3_K_M.gguf",
+          "size_bytes": 14605736192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 13720344832,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q3_K_S.gguf",
+          "size_bytes": 13720344832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K",
+      "total_bytes": 16391919872,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q3_K_XL.gguf",
+          "size_bytes": 16391919872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_S",
+      "total_bytes": 10295331072,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ2_S.gguf",
+          "size_bytes": 10295331072,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 9986799872,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ2_XS.gguf",
+          "size_bytes": 9986799872,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XXS",
+      "total_bytes": 9393043712,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ2_XXS.gguf",
+          "size_bytes": 9393043712,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 13903517952,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ3_M.gguf",
+          "size_bytes": 13903517952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 16325830912,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ4_NL.gguf",
+          "size_bytes": 16325830912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 15567825152,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ4_XS.gguf",
+          "size_bytes": 15567825152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 13081041152,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-Q2_K_L.gguf",
+          "size_bytes": 13081041152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 13330405632,
+      "files": [
+        {
+          "filename": "orcarouter_Qwen3.8-27B-Uncensored-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF/resolve/main/orcarouter_Qwen3.8-27B-Uncensored-IQ3_XS.gguf",
+          "size_bytes": 13330405632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 224175,
+  "likes": 77,
+  "last_modified": "2026-08-27T02:34:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 224,175 downloads, 77 likes"
+}

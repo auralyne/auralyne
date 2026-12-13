@@ -1,0 +1,368 @@
+{
+  "id": "unsloth__gpt-oss-120b-gguf",
+  "name": "gpt-oss-120b",
+  "publisher": "unsloth",
+  "description": "unsloth gpt-oss-120b — huge MoE.",
+  "repo_id": "unsloth/gpt-oss-120b-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "gpt_oss",
+    "text-generation",
+    "openai",
+    "unsloth",
+    "base_model:openai/gpt-oss-120b",
+    "base_model:quantized:openai/gpt-oss-120b",
+    "endpoints_compatible",
+    "mxfp4",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 120,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 62889522272,
+      "files": [
+        {
+          "filename": "Q5_K_M/gpt-oss-120b-Q5_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q5_K_M/gpt-oss-120b-Q5_K_M-00001-of-00002.gguf",
+          "size_bytes": 49735482752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_M/gpt-oss-120b-Q5_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q5_K_M/gpt-oss-120b-Q5_K_M-00002-of-00002.gguf",
+          "size_bytes": 13154039520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 62881227872,
+      "files": [
+        {
+          "filename": "Q5_K_S/gpt-oss-120b-Q5_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q5_K_S/gpt-oss-120b-Q5_K_S-00001-of-00002.gguf",
+          "size_bytes": 49729953152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q5_K_S/gpt-oss-120b-Q5_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q5_K_S/gpt-oss-120b-Q5_K_S-00002-of-00002.gguf",
+          "size_bytes": 13151274720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 62620023392,
+      "files": [
+        {
+          "filename": "Q4_0/gpt-oss-120b-Q4_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_0/gpt-oss-120b-Q4_0-00001-of-00002.gguf",
+          "size_bytes": 49498424192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_0/gpt-oss-120b-Q4_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_0/gpt-oss-120b-Q4_0-00002-of-00002.gguf",
+          "size_bytes": 13121599200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 62715938912,
+      "files": [
+        {
+          "filename": "Q4_1/gpt-oss-120b-Q4_1-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_1/gpt-oss-120b-Q4_1-00001-of-00002.gguf",
+          "size_bytes": 49582727552,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_1/gpt-oss-120b-Q4_1-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_1/gpt-oss-120b-Q4_1-00002-of-00002.gguf",
+          "size_bytes": 13133211360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 62768723552,
+      "files": [
+        {
+          "filename": "Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 49630904192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_M/gpt-oss-120b-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 13137819360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 62759138912,
+      "files": [
+        {
+          "filename": "Q4_K_S/gpt-oss-120b-Q4_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_S/gpt-oss-120b-Q4_K_S-00001-of-00002.gguf",
+          "size_bytes": 49624637312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q4_K_S/gpt-oss-120b-Q4_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_S/gpt-oss-120b-Q4_K_S-00002-of-00002.gguf",
+          "size_bytes": 13134501600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K",
+      "total_bytes": 63016311392,
+      "files": [
+        {
+          "filename": "UD-Q4_K_XL/gpt-oss-120b-UD-Q4_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/UD-Q4_K_XL/gpt-oss-120b-UD-Q4_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49866326912,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q4_K_XL/gpt-oss-120b-UD-Q4_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/UD-Q4_K_XL/gpt-oss-120b-UD-Q4_K_XL-00002-of-00002.gguf",
+          "size_bytes": 13149984480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 62626843232,
+      "files": [
+        {
+          "filename": "Q3_K_M/gpt-oss-120b-Q3_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q3_K_M/gpt-oss-120b-Q3_K_M-00001-of-00002.gguf",
+          "size_bytes": 49503953792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_M/gpt-oss-120b-Q3_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q3_K_M/gpt-oss-120b-Q3_K_M-00002-of-00002.gguf",
+          "size_bytes": 13122889440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 62563621472,
+      "files": [
+        {
+          "filename": "Q3_K_S/gpt-oss-120b-Q3_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q3_K_S/gpt-oss-120b-Q3_K_S-00001-of-00002.gguf",
+          "size_bytes": 49452989312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q3_K_S/gpt-oss-120b-Q3_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q3_K_S/gpt-oss-120b-Q3_K_S-00002-of-00002.gguf",
+          "size_bytes": 13110632160,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 62859823712,
+      "files": [
+        {
+          "filename": "Q2_K_L/gpt-oss-120b-Q2_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q2_K_L/gpt-oss-120b-Q2_K_L-00001-of-00002.gguf",
+          "size_bytes": 49747901312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Q2_K_L/gpt-oss-120b-Q2_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q2_K_L/gpt-oss-120b-Q2_K_L-00002-of-00002.gguf",
+          "size_bytes": 13111922400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_K_XL",
+      "total_bytes": 64473222720,
+      "files": [
+        {
+          "filename": "UD-Q8_K_XL/gpt-oss-120b-UD-Q8_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/UD-Q8_K_XL/gpt-oss-120b-UD-Q8_K_XL-00001-of-00002.gguf",
+          "size_bytes": 49532512480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "UD-Q8_K_XL/gpt-oss-120b-UD-Q8_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/UD-Q8_K_XL/gpt-oss-120b-UD-Q8_K_XL-00002-of-00002.gguf",
+          "size_bytes": 14940710240,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 15,
+  "is_new": false,
+  "downloads": 130278,
+  "likes": 305,
+  "last_modified": "2025-08-25T02:27:41.000Z",
+  "hardware_min_ram_gb": 64,
+  "hardware_rec_vram_gb": 66,
+  "notes": "HF: 130,278 downloads, 305 likes · curated"
+}

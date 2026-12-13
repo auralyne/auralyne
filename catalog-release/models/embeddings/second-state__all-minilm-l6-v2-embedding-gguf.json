@@ -1,0 +1,271 @@
+{
+  "id": "second-state__all-minilm-l6-v2-embedding-gguf",
+  "name": "All-MiniLM-L6-v2-Embedding",
+  "publisher": "second-state",
+  "description": "Official second-state All-MiniLM-L6-v2 — tiny embeddings.",
+  "repo_id": "second-state/All-MiniLM-L6-v2-Embedding-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight"
+  ],
+  "tags": [
+    "sentence-transformers",
+    "gguf",
+    "bert",
+    "feature-extraction",
+    "sentence-similarity",
+    "transformers",
+    "en",
+    "base_model:sentence-transformers/all-MiniLM-L6-v2",
+    "base_model:quantized:sentence-transformers/all-MiniLM-L6-v2",
+    "endpoints_compatible",
+    "deploy:azure"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.022,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-ggml-model-f16.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-ggml-model-f16.gguf",
+          "size_bytes": 45949216,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 45949216
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q8_0.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q8_0.gguf",
+          "size_bytes": 25008064,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25008064
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q6_K.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q6_K.gguf",
+          "size_bytes": 24150976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24150976
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q5_0.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q5_0.gguf",
+          "size_bytes": 21026752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21026752
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q5_K_M.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q5_K_M.gguf",
+          "size_bytes": 21717952,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21717952
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q5_K_S.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q5_K_S.gguf",
+          "size_bytes": 21469120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21469120
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q4_0.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q4_0.gguf",
+          "size_bytes": 19699648,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19699648
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q4_K_M.gguf",
+          "size_bytes": 20999104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 20999104
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q4_K_S.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q4_K_S.gguf",
+          "size_bytes": 20694976,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20694976
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q3_K_L.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q3_K_L.gguf",
+          "size_bytes": 20473792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20473792
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q3_K_M.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q3_K_M.gguf",
+          "size_bytes": 19939264,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19939264
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q3_K_S.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q3_K_S.gguf",
+          "size_bytes": 19229632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19229632
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "all-MiniLM-L6-v2-Q2_K.gguf",
+          "url": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q2_K.gguf",
+          "size_bytes": 19229632,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19229632
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 170957,
+  "likes": 26,
+  "last_modified": "2024-05-01T04:35:19.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 170,957 downloads, 26 likes"
+}

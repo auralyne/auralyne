@@ -1,0 +1,85 @@
+{
+  "id": "kblueleaf__tipo-v2.1-1b-a200m",
+  "name": "TIPO-v2.1-1B-A200M",
+  "publisher": "KBlueLeaf",
+  "description": "TIPO-v2.1-1B-A200M — voice/intent model, niche.",
+  "repo_id": "KBlueLeaf/TIPO-v2.1-1B-A200M",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "kohaku",
+    "text-generation",
+    "text-generation-inference",
+    "mixture-of-experts",
+    "tipo",
+    "custom_code",
+    "en",
+    "dataset:KBlueLeaf/danbooru2023-metadata-database",
+    "dataset:KBlueLeaf/danbooru-8M-qwen3.5-caption"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 1,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "TIPO-v2.1-1B-A200M-f16.gguf",
+          "url": "https://huggingface.co/KBlueLeaf/TIPO-v2.1-1B-A200M/resolve/main/TIPO-v2.1-1B-A200M-f16.gguf",
+          "size_bytes": 2015578528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2015578528
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gguf/TIPO-v2.1-1B-A200M-Q8_0.gguf",
+          "url": "https://huggingface.co/KBlueLeaf/TIPO-v2.1-1B-A200M/resolve/main/gguf/TIPO-v2.1-1B-A200M-Q8_0.gguf",
+          "size_bytes": 1072689600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1072689600
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/KBlueLeaf/TIPO-v2.1-1B-A200M",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 40845,
+  "likes": 34,
+  "last_modified": "2026-08-22T19:13:43.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 40,845 downloads, 34 likes"
+}

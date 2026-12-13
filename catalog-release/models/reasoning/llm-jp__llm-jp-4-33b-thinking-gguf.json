@@ -1,0 +1,79 @@
+{
+  "id": "llm-jp__llm-jp-4-33b-thinking-gguf",
+  "name": "llm-jp-4-33b-thinking",
+  "publisher": "llm-jp",
+  "description": "llm-jp LLM-jp-4-33B thinking — Japanese LLM, strong Japanese, thinking mode.",
+  "repo_id": "llm-jp/llm-jp-4-33b-thinking-gguf",
+  "categories": [
+    "generalist",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "text-generation",
+    "en",
+    "ja",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 33,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "llm-jp-4-33b-thinking-BF16.gguf",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4-33b-thinking-gguf/resolve/main/llm-jp-4-33b-thinking-BF16.gguf",
+          "size_bytes": 66445272576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 66445272576
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "llm-jp-4-33b-thinking-Q4_K_M.gguf",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4-33b-thinking-gguf/resolve/main/llm-jp-4-33b-thinking-Q4_K_M.gguf",
+          "size_bytes": 20163749728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 20163749728
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/llm-jp/llm-jp-4-33b-thinking-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 270524,
+  "likes": 11,
+  "last_modified": "2026-10-07T11:33:11.000Z",
+  "hardware_min_ram_gb": 22,
+  "hardware_rec_vram_gb": 24,
+  "notes": "HF: 270,524 downloads, 11 likes"
+}

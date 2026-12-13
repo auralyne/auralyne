@@ -1,0 +1,154 @@
+{
+  "id": "handy-computer__granite-speech-4.1-2b-gguf",
+  "name": "granite-speech-4.1-2b",
+  "publisher": "handy-computer",
+  "description": "granite-speech-4.1-2b GGUF — IBM speech model.",
+  "repo_id": "handy-computer/granite-speech-4.1-2b-gguf",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "granite",
+    "granite-speech",
+    "audio-llm",
+    "multilingual",
+    "automatic-speech-recognition",
+    "en",
+    "fr",
+    "de"
+  ],
+  "architecture": "granite",
+  "is_moe": false,
+  "total_params_b": 2,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "granite-speech-4.1-2b-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf/resolve/main/granite-speech-4.1-2b-BF16.gguf",
+          "size_bytes": 4631640192,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4631640192
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "granite-speech-4.1-2b-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf/resolve/main/granite-speech-4.1-2b-F16.gguf",
+          "size_bytes": 4632623200,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4632623200
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "granite-speech-4.1-2b-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf/resolve/main/granite-speech-4.1-2b-Q8_0.gguf",
+          "size_bytes": 2559878944,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2559878944
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "granite-speech-4.1-2b-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf/resolve/main/granite-speech-4.1-2b-Q6_K.gguf",
+          "size_bytes": 2024968032,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2024968032
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "granite-speech-4.1-2b-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf/resolve/main/granite-speech-4.1-2b-Q5_K_M.gguf",
+          "size_bytes": 1829704640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1829704640
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "granite-speech-4.1-2b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf/resolve/main/granite-speech-4.1-2b-Q4_K_M.gguf",
+          "size_bytes": 1602904896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1602904896
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/handy-computer/granite-speech-4.1-2b-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 38527,
+  "likes": 0,
+  "last_modified": "2026-10-26T09:20:35.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 38,527 downloads, 0 likes"
+}

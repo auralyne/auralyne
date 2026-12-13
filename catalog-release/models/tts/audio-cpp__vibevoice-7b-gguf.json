@@ -1,0 +1,63 @@
+{
+  "id": "audio-cpp__vibevoice-7b-gguf",
+  "name": "VibeVoice-7B",
+  "publisher": "audio-cpp",
+  "description": "GGUF of VibeVoice-7B — Microsoft text-to-speech model. Generates speech, not text.",
+  "repo_id": "audio-cpp/VibeVoice-7B-GGUF",
+  "categories": [
+    "generalist",
+    "tts"
+  ],
+  "tags": [
+    "audio.cpp",
+    "gguf",
+    "text-to-speech",
+    "multi-speaker",
+    "long-form",
+    "base_model:vibevoice/VibeVoice-7B",
+    "base_model:quantized:vibevoice/VibeVoice-7B"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "vibevoice-7b-q8_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/VibeVoice-7B-GGUF/resolve/main/vibevoice-7b-q8_0.gguf",
+          "size_bytes": 10581659618,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 10581659618
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/audio-cpp/VibeVoice-7B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 63750,
+  "likes": 3,
+  "last_modified": "2026-08-28T07:16:18.000Z",
+  "hardware_min_ram_gb": 12,
+  "hardware_rec_vram_gb": 14,
+  "notes": "HF: 63,750 downloads, 3 likes"
+}

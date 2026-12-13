@@ -1,0 +1,184 @@
+{
+  "id": "maziyarpanahi__qwen3-coder-next-gguf",
+  "name": "Qwen3-Coder-Next",
+  "publisher": "MaziyarPanahi",
+  "description": "Qwen3-Coder-Next.",
+  "repo_id": "MaziyarPanahi/Qwen3-Coder-Next-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:Qwen/Qwen3-Coder-Next"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 65528464448,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.Q6_K.gguf",
+          "size_bytes": 65528464448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 56710372416,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.Q5_K_M.gguf",
+          "size_bytes": 56710372416,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 48410991680,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.Q4_K_M.gguf",
+          "size_bytes": 48410991680,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 41233396800,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.Q3_K_L.gguf",
+          "size_bytes": 41233396800,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 38193706048,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.Q3_K_M.gguf",
+          "size_bytes": 38193706048,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 29127912512,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.Q2_K.gguf",
+          "size_bytes": 29127912512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 159458215360,
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next.fp16.gguf",
+          "size_bytes": 159458215360,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/Qwen3-Coder-Next-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 32877,
+  "likes": 3,
+  "last_modified": "2026-02-10T18:04:23.000Z",
+  "hardware_min_ram_gb": 31,
+  "hardware_rec_vram_gb": 33,
+  "notes": "HF: 32,877 downloads, 3 likes"
+}

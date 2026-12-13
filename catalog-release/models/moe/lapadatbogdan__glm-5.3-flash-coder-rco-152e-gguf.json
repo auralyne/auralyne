@@ -1,0 +1,78 @@
+{
+  "id": "lapadatbogdan__glm-5.3-flash-coder-rco-152e-gguf",
+  "name": "GLM-5.3-Flash-Coder-RCO-152E",
+  "publisher": "lapadatbogdan",
+  "description": "Coder RCO-152E of GLM-5.3-Flash — code-focused quant.",
+  "repo_id": "lapadatbogdan/GLM-5.3-Flash-Coder-RCO-152E-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "moe",
+    "expert-pruning",
+    "rco",
+    "code",
+    "agentic",
+    "llama.cpp",
+    "text-generation",
+    "base_model:zai-org/GLM-5.3-Flash",
+    "base_model:quantized:zai-org/GLM-5.3-Flash",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 321,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "GLM-5.3-Flash-Coder-RCO-152E-IQ2_XXS-downIQ2_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/lapadatbogdan/GLM-5.3-Flash-Coder-RCO-152E-GGUF/resolve/main/GLM-5.3-Flash-Coder-RCO-152E-IQ2_XXS-downIQ2_S-00001-of-00002.gguf",
+          "size_bytes": 47752733440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "GLM-5.3-Flash-Coder-RCO-152E-IQ2_XXS-downIQ2_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/lapadatbogdan/GLM-5.3-Flash-Coder-RCO-152E-GGUF/resolve/main/GLM-5.3-Flash-Coder-RCO-152E-IQ2_XXS-downIQ2_S-00002-of-00002.gguf",
+          "size_bytes": 3041627968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 50794361408
+    }
+  ],
+  "recommended_quant": "IQ2_XXS",
+  "license": "mit",
+  "website": "https://huggingface.co/lapadatbogdan/GLM-5.3-Flash-Coder-RCO-152E-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 23279,
+  "likes": 39,
+  "last_modified": "2026-10-31T10:17:56.000Z",
+  "hardware_min_ram_gb": 49,
+  "hardware_rec_vram_gb": 51,
+  "notes": "HF: 23,279 downloads, 39 likes"
+}

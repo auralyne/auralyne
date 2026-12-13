@@ -1,0 +1,298 @@
+{
+  "id": "maziyarpanahi__yi-coder-1.5b-chat-gguf",
+  "name": "Yi-Coder-1.5B-Chat",
+  "publisher": "MaziyarPanahi",
+  "description": "Yi-Coder-1.5B — tiny old coder.",
+  "repo_id": "MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:01-ai/Yi-Coder-1.5B-Chat"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 1.5,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 1100185792,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q5_K_M.gguf",
+          "size_bytes": 1100185792,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 1051230400,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q5_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q5_K_S.gguf",
+          "size_bytes": 1051230400,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 963674304,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q4_K_M.gguf",
+          "size_bytes": 963674304,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 904184000,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q4_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q4_K_S.gguf",
+          "size_bytes": 904184000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 826040512,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q3_K_L.gguf",
+          "size_bytes": 826040512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 785719488,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q3_K_M.gguf",
+          "size_bytes": 785719488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 723411136,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q3_K_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q3_K_S.gguf",
+          "size_bytes": 723411136,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_M",
+      "total_bytes": 508567744,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.IQ1_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.IQ1_M.gguf",
+          "size_bytes": 508567744,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ1_S",
+      "total_bytes": 491167936,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.IQ1_S.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.IQ1_S.gguf",
+          "size_bytes": 491167936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ2_XS",
+      "total_bytes": 563912896,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.IQ2_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.IQ2_XS.gguf",
+          "size_bytes": 563912896,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 832569536,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.IQ4_XS.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.IQ4_XS.gguf",
+          "size_bytes": 832569536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 634699968,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.Q2_K.gguf",
+          "size_bytes": 634699968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 2954682336,
+      "files": [
+        {
+          "filename": "Yi-Coder-1.5B-Chat.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF/resolve/main/Yi-Coder-1.5B-Chat.fp16.gguf",
+          "size_bytes": 2954682336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 61595,
+  "likes": 20,
+  "last_modified": "2024-09-04T14:38:02.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 61,595 downloads, 20 likes"
+}

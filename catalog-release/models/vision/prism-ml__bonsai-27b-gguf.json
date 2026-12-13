@@ -1,0 +1,92 @@
+{
+  "id": "prism-ml__bonsai-27b-gguf",
+  "name": "Bonsai-27B",
+  "publisher": "prism-ml",
+  "description": "Bonsai-27B — prism-ml ternary quantization, extreme compression.",
+  "repo_id": "prism-ml/Bonsai-27B-gguf",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "conversational",
+    "1-bit",
+    "llama-cpp",
+    "cuda",
+    "metal",
+    "on-device",
+    "hybrid-attention",
+    "prismml",
+    "bonsai",
+    "text-generation"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27,
+  "active_params_b": null,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "total_bytes": 53808280640,
+      "files": [
+        {
+          "filename": "Bonsai-27B-F16.gguf",
+          "url": "https://huggingface.co/prism-ml/Bonsai-27B-gguf/resolve/main/Bonsai-27B-F16.gguf",
+          "size_bytes": 53808280640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q1_0",
+      "total_bytes": 3803452480,
+      "files": [
+        {
+          "filename": "Bonsai-27B-Q1_0.gguf",
+          "url": "https://huggingface.co/prism-ml/Bonsai-27B-gguf/resolve/main/Bonsai-27B-Q1_0.gguf",
+          "size_bytes": 3803452480,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "F16",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/prism-ml/Bonsai-27B-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 47,
+  "is_new": false,
+  "downloads": 98759,
+  "likes": 956,
+  "last_modified": "2026-07-17T16:05:42.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 98,759 downloads, 956 likes"
+}

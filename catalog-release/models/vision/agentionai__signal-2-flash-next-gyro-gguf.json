@@ -1,0 +1,73 @@
+{
+  "id": "agentionai__signal-2-flash-next-gyro-gguf",
+  "name": "Signal-2-Flash-Next-Gyro",
+  "publisher": "agentionai",
+  "description": "Signal-2-Flash-Next Gyro build by AgentionAI. MoE flash model tuned for signal/agentic tasks.",
+  "repo_id": "agentionai/Signal-2-Flash-Next-Gyro-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "token-efficient",
+    "agentic",
+    "coding-agent",
+    "qwen3.8-flash-next",
+    "qwen4exp",
+    "gyro",
+    "agentionai",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:finetune:Qwen/Qwen3.8-Flash-Next",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "TQ1_0",
+      "total_bytes": 59548699008,
+      "files": [
+        {
+          "filename": "Signal-2-Flash-Next-Gyro-S-TQ1_0.gguf",
+          "url": "https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF/resolve/main/Signal-2-Flash-Next-Gyro-S-TQ1_0.gguf",
+          "size_bytes": 59548699008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "TQ1_0",
+  "license": "other",
+  "website": "https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 22005,
+  "likes": 29,
+  "last_modified": "2026-11-23T17:17:54.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 22,005 downloads, 29 likes"
+}

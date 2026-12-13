@@ -1,0 +1,68 @@
+{
+  "id": "nvidia__nemotron-speech-streaming-en-0.6b",
+  "name": "nemotron-speech-streaming-en-0.6b",
+  "publisher": "nvidia",
+  "description": "nemotron-speech-streaming-en-0.6b — NVIDIA English ASR.",
+  "repo_id": "nvidia/nemotron-speech-streaming-en-0.6b",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "nemo",
+    "safetensors",
+    "gguf",
+    "nemotron_asr_streaming",
+    "feature-extraction",
+    "transformers",
+    "speech-recognition",
+    "cache-aware ASR",
+    "automatic-speech-recognition",
+    "streaming-asr",
+    "speech",
+    "audio"
+  ],
+  "architecture": "command",
+  "is_moe": false,
+  "total_params_b": 0.6,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "nemotron-speech-streaming-en-0.6b.q8_0.gguf",
+          "url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b/resolve/main/nemotron-speech-streaming-en-0.6b.q8_0.gguf",
+          "size_bytes": 699872960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 699872960
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 32,
+  "is_new": false,
+  "downloads": 106110,
+  "likes": 656,
+  "last_modified": "2026-08-05T21:45:11.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 106,110 downloads, 656 likes"
+}

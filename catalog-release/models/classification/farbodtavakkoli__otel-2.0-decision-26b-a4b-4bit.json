@@ -1,0 +1,85 @@
+{
+  "id": "farbodtavakkoli__otel-2.0-decision-26b-a4b-4bit",
+  "name": "OTel-2.0-Decision-26B-A4B-4bit",
+  "publisher": "farbodtavakkoli",
+  "description": "OTel-2.0 Decision 26B-A4B 4-bit — decision-making model, niche.",
+  "repo_id": "farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+  "categories": [
+    "classification",
+    "generalist"
+  ],
+  "tags": [
+    "safetensors",
+    "gguf",
+    "gemma4",
+    "telecom",
+    "telecommunications",
+    "open-telco-ai",
+    "classification",
+    "typed-decisions",
+    "decision-engine",
+    "system-one",
+    "mixture-of-experts",
+    "awq"
+  ],
+  "architecture": "llama",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "gguf/OTel-2.0-Decision-26B-A4B-Q8_0_systemone.gguf",
+          "url": "https://huggingface.co/farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit/resolve/main/gguf/OTel-2.0-Decision-26B-A4B-Q8_0_systemone.gguf",
+          "size_bytes": 26859862016,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26859862016
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "gguf/OTel-2.0-Decision-26B-A4B-Q4_K_M_systemone.gguf",
+          "url": "https://huggingface.co/farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit/resolve/main/gguf/OTel-2.0-Decision-26B-A4B-Q4_K_M_systemone.gguf",
+          "size_bytes": 16796018688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16796018688
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 50,
+  "is_new": true,
+  "downloads": 3193842,
+  "likes": 9,
+  "last_modified": "2026-11-09T16:29:02.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 3,193,842 downloads, 9 likes"
+}

@@ -1,0 +1,265 @@
+{
+  "id": "quantstack__wan2.2-s2v-14b-gguf",
+  "name": "Wan2.2-S2V-14B",
+  "publisher": "QuantStack",
+  "description": "Wan2.2-S2V-14B — speech-to-video.",
+  "repo_id": "QuantStack/Wan2.2-S2V-14B-GGUF",
+  "categories": [
+    "generalist",
+    "image-generation"
+  ],
+  "tags": [
+    "gguf",
+    "s2v",
+    "text-to-video",
+    "base_model:Wan-AI/Wan2.2-S2V-14B",
+    "base_model:quantized:Wan-AI/Wan2.2-S2V-14B"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 14,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q8_0.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q8_0.gguf",
+          "size_bytes": 19616577120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19616577120
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q6_K.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q6_K.gguf",
+          "size_bytes": 16213620320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16213620320
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q5_0.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q5_0.gguf",
+          "size_bytes": 14524429920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14524429920
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q5_1.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q5_1.gguf",
+          "size_bytes": 15225665120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15225665120
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q5_K_M.gguf",
+          "size_bytes": 15002023520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15002023520
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q5_K_S.gguf",
+          "size_bytes": 14347482720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14347482720
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q4_0.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q4_0.gguf",
+          "size_bytes": 12768065120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12768065120
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q4_1.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q4_1.gguf",
+          "size_bytes": 13469300320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13469300320
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q4_K_M.gguf",
+          "size_bytes": 13861697120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 13861697120
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q4_K_S.gguf",
+          "size_bytes": 12958119520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12958119520
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q3_K_M.gguf",
+          "size_bytes": 11386074720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11386074720
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q3_K_S.gguf",
+          "size_bytes": 10724980320,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10724980320
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Wan2.2-S2V-14B-Q2_K.gguf",
+          "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q2_K.gguf",
+          "size_bytes": 9510925920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9510925920
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 77935,
+  "likes": 89,
+  "last_modified": "2025-08-29T08:07:49.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 77,935 downloads, 89 likes"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "agentionai__qwen3.8-flash-next-gyro-coder-gguf",
+  "name": "Qwen3.8-Flash-Next-Gyro-Coder",
+  "publisher": "agentionai",
+  "description": "Coder-tuned Gyro quant of Qwen3.8-Flash-Next by AgentionAI.",
+  "repo_id": "agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3.8-flash-next",
+    "qwen4exp",
+    "code",
+    "experimental",
+    "agentionai",
+    "text-generation",
+    "base_model:Qwen/Qwen3.8-Flash-Next",
+    "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 65,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "TQ3_0",
+      "total_bytes": 83975625408,
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Gyro-Coder-L-TQ3_0.gguf",
+          "url": "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF/resolve/main/Qwen3.8-Flash-Next-Gyro-Coder-L-TQ3_0.gguf",
+          "size_bytes": 83975625408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "TQ3_0",
+  "license": "other",
+  "website": "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 54775,
+  "likes": 90,
+  "last_modified": "2026-11-21T23:59:11.000Z",
+  "hardware_min_ram_gb": 23,
+  "hardware_rec_vram_gb": 25,
+  "notes": "HF: 54,775 downloads, 90 likes"
+}

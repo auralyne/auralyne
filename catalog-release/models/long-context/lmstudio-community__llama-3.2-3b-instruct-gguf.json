@@ -1,0 +1,119 @@
+{
+  "id": "lmstudio-community__llama-3.2-3b-instruct-gguf",
+  "name": "Llama-3.2-3B-Instruct",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Llama-3.2-3B — dated.",
+  "repo_id": "lmstudio-community/Llama-3.2-3B-Instruct-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "facebook",
+    "meta",
+    "pytorch",
+    "llama",
+    "llama-3",
+    "text-generation",
+    "en",
+    "de",
+    "fr",
+    "it"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf",
+          "size_bytes": 3421899040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3421899040
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q6_K.gguf",
+          "size_bytes": 2643853600,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2643853600
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+          "size_bytes": 2019377440,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2019377440
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Llama-3.2-3B-Instruct-Q3_K_L.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q3_K_L.gguf",
+          "size_bytes": 1815347488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1815347488
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "llama3.2",
+  "website": "https://huggingface.co/lmstudio-community/Llama-3.2-3B-Instruct-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": false,
+  "downloads": 45858,
+  "likes": 48,
+  "last_modified": "2025-01-14T18:09:55.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 45,858 downloads, 48 likes"
+}

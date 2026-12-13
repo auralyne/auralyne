@@ -1,0 +1,184 @@
+{
+  "id": "maziyarpanahi__nemotron-orchestrator-8b-gguf",
+  "name": "Nemotron-Orchestrator-8B",
+  "publisher": "MaziyarPanahi",
+  "description": "Nemotron-Orchestrator-8B — NVIDIA orchestrator model.",
+  "repo_id": "MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "mistral",
+    "quantized",
+    "2-bit",
+    "3-bit",
+    "4-bit",
+    "5-bit",
+    "6-bit",
+    "8-bit",
+    "GGUF",
+    "text-generation",
+    "base_model:nvidia/Nemotron-Orchestrator-8B"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 6725899392,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.Q6_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.Q6_K.gguf",
+          "size_bytes": 6725899392,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 5851112576,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.Q5_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.Q5_K_M.gguf",
+          "size_bytes": 5851112576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 5027783808,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.Q4_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.Q4_K_M.gguf",
+          "size_bytes": 5027783808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 4431393920,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.Q3_K_L.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.Q3_K_L.gguf",
+          "size_bytes": 4431393920,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 4124161152,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.Q3_K_M.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.Q3_K_M.gguf",
+          "size_bytes": 4124161152,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 3281732736,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.Q2_K.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.Q2_K.gguf",
+          "size_bytes": 3281732736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 16388043904,
+      "files": [
+        {
+          "filename": "Nemotron-Orchestrator-8B.fp16.gguf",
+          "url": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF/resolve/main/Nemotron-Orchestrator-8B.fp16.gguf",
+          "size_bytes": 16388043904,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": null,
+  "website": "https://huggingface.co/MaziyarPanahi/Nemotron-Orchestrator-8B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 32429,
+  "likes": 6,
+  "last_modified": "2025-12-06T16:10:56.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 32,429 downloads, 6 likes"
+}

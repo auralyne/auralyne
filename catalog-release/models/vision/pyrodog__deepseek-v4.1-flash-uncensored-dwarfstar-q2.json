@@ -1,0 +1,73 @@
+{
+  "id": "pyrodog__deepseek-v4.1-flash-uncensored-dwarfstar-q2",
+  "name": "DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2",
+  "publisher": "pyrodog",
+  "description": "Uncensored DwarfStar Q2 of DeepSeek-V4.1-Flash — bootstrap quant, extreme low-bit.",
+  "repo_id": "pyrodog/DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "dwarfstar",
+    "deepseek-v4.1",
+    "quantized",
+    "q2",
+    "apple-silicon",
+    "abliterated",
+    "vision",
+    "multimodal",
+    "text-generation",
+    "base_model:dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "base_model:quantized:dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8"
+  ],
+  "architecture": "deepseek",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": 262000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "total_bytes": 365713686528,
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-UNCENSORED-Q2-bootstrap.gguf",
+          "url": "https://huggingface.co/pyrodog/DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2/resolve/main/DeepSeek-V4.1-Flash-UNCENSORED-Q2-bootstrap.gguf",
+          "size_bytes": 365713686528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "mit",
+  "website": "https://huggingface.co/pyrodog/DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 84747,
+  "likes": 21,
+  "last_modified": "2026-09-27T00:45:57.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 84,747 downloads, 21 likes"
+}

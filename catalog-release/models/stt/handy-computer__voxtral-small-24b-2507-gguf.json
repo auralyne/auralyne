@@ -1,0 +1,153 @@
+{
+  "id": "handy-computer__voxtral-small-24b-2507-gguf",
+  "name": "Voxtral-Small-24B-2507",
+  "publisher": "handy-computer",
+  "description": "Voxtral-Small-24B-2507 — Mistral large speech model.",
+  "repo_id": "handy-computer/Voxtral-Small-24B-2507-gguf",
+  "categories": [
+    "generalist",
+    "stt"
+  ],
+  "tags": [
+    "transcribe.cpp",
+    "gguf",
+    "asr",
+    "speech-to-text",
+    "voxtral",
+    "audio-llm",
+    "multilingual",
+    "automatic-speech-recognition",
+    "en",
+    "fr",
+    "de",
+    "es"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Voxtral-Small-24B-2507-BF16.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf/resolve/main/Voxtral-Small-24B-2507-BF16.gguf",
+          "size_bytes": 48537285088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 48537285088
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Voxtral-Small-24B-2507-F16.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf/resolve/main/Voxtral-Small-24B-2507-F16.gguf",
+          "size_bytes": 48548098528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 48548098528
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Voxtral-Small-24B-2507-Q8_0.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf/resolve/main/Voxtral-Small-24B-2507-Q8_0.gguf",
+          "size_bytes": 25810383328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25810383328
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Voxtral-Small-24B-2507-Q6_K.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf/resolve/main/Voxtral-Small-24B-2507-Q6_K.gguf",
+          "size_bytes": 19936473568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19936473568
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Voxtral-Small-24B-2507-Q5_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf/resolve/main/Voxtral-Small-24B-2507-Q5_K_M.gguf",
+          "size_bytes": 17138659808,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17138659808
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Voxtral-Small-24B-2507-Q4_K_M.gguf",
+          "url": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf/resolve/main/Voxtral-Small-24B-2507-Q4_K_M.gguf",
+          "size_bytes": 14302261728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14302261728
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/handy-computer/Voxtral-Small-24B-2507-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 61827,
+  "likes": 1,
+  "last_modified": "2026-10-16T08:30:04.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 61,827 downloads, 1 likes"
+}

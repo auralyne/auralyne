@@ -1,0 +1,121 @@
+{
+  "id": "lmstudio-community__mistral-small-3.2-24b-instruct-2506-gguf",
+  "name": "Mistral-Small-3.2-24B-Instruct-2506",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Mistral-Small-3.2-24B — strong 24B.",
+  "repo_id": "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt",
+    "it",
+    "ja",
+    "ko",
+    "ru",
+    "zh"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "Mistral-Small-3.2-24B-Instruct-2506-F16.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF/resolve/main/Mistral-Small-3.2-24B-Instruct-2506-F16.gguf",
+          "size_bytes": 47153519328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47153519328
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Mistral-Small-3.2-24B-Instruct-2506-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF/resolve/main/Mistral-Small-3.2-24B-Instruct-2506-Q8_0.gguf",
+          "size_bytes": 25054780128,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25054780128
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Mistral-Small-3.2-24B-Instruct-2506-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF/resolve/main/Mistral-Small-3.2-24B-Instruct-2506-Q6_K.gguf",
+          "size_bytes": 19345939168,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19345939168
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF/resolve/main/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf",
+          "size_bytes": 14333909728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14333909728
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 26278,
+  "likes": 8,
+  "last_modified": "2025-06-20T21:31:00.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 26,278 downloads, 8 likes"
+}

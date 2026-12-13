@@ -1,0 +1,81 @@
+{
+  "id": "funaudiollm__fun-asr-nano-2512-gguf",
+  "name": "Fun-ASR-Nano-2512",
+  "publisher": "FunAudioLLM",
+  "description": "Fun-ASR-Nano-2512 — Alibaba speech recognition, nano size.",
+  "repo_id": "FunAudioLLM/Fun-ASR-Nano-2512-GGUF",
+  "categories": [
+    "lightweight",
+    "stt"
+  ],
+  "tags": [
+    "audio.cpp",
+    "gguf",
+    "speech-recognition",
+    "multilingual",
+    "funasr",
+    "automatic-speech-recognition",
+    "base_model:FunAudioLLM/Fun-ASR-Nano-2512-hf",
+    "base_model:quantized:FunAudioLLM/Fun-ASR-Nano-2512-hf"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "fun-asr-nano-2512-f16.gguf",
+          "url": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512-GGUF/resolve/main/fun-asr-nano-2512-f16.gguf",
+          "size_bytes": 1675708832,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1675708832
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "fun-asr-nano-2512-q8_0.gguf",
+          "url": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512-GGUF/resolve/main/fun-asr-nano-2512-q8_0.gguf",
+          "size_bytes": 1045334432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 1045334432
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 112237,
+  "likes": 10,
+  "last_modified": "2026-07-29T17:35:39.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 5,
+  "notes": "HF: 112,237 downloads, 10 likes"
+}

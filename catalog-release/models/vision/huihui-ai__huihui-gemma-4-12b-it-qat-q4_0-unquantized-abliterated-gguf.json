@@ -1,0 +1,69 @@
+{
+  "id": "huihui-ai__huihui-gemma-4-12b-it-qat-q4_0-unquantized-abliterated-gguf",
+  "name": "Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated",
+  "publisher": "huihui-ai",
+  "description": "Abliterated unquantized-QAT of gemma-4-12B-it — higher precision, bigger files.",
+  "repo_id": "huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "abliterated",
+    "uncensored",
+    "GGUF",
+    "MTP",
+    "any-to-any",
+    "base_model:google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 12,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-bf16.gguf",
+          "url": "https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF/resolve/main/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-bf16.gguf",
+          "size_bytes": 23832065120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 23832065120
+    }
+  ],
+  "recommended_quant": "Q4_0",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": false,
+  "downloads": 43337,
+  "likes": 89,
+  "last_modified": "2026-06-08T10:45:24.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 43,337 downloads, 89 likes"
+}

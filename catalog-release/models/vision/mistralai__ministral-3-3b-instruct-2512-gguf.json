@@ -1,0 +1,122 @@
+{
+  "id": "mistralai__ministral-3-3b-instruct-2512-gguf",
+  "name": "Ministral-3-3B-Instruct-2512",
+  "publisher": "mistralai",
+  "description": "Official Mistral Ministral-3-3B — tiny.",
+  "repo_id": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "vllm",
+    "gguf",
+    "mistral-common",
+    "en",
+    "fr",
+    "es",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "zh",
+    "ja"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 3,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Ministral-3-3B-Instruct-2512-BF16.gguf",
+          "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-BF16.gguf",
+          "size_bytes": 6866745504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6866745504
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Ministral-3-3B-Instruct-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q8_0.gguf",
+          "size_bytes": 3652204704,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3652204704
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Ministral-3-3B-Instruct-2512-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q5_K_M.gguf",
+          "size_bytes": 2474178720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2474178720
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          "size_bytes": 2147023008,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2147023008
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": false,
+  "downloads": 59914,
+  "likes": 114,
+  "last_modified": "2026-01-15T11:18:21.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 59,914 downloads, 114 likes"
+}

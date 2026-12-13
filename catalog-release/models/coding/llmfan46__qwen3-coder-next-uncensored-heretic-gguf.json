@@ -1,0 +1,221 @@
+{
+  "id": "llmfan46__qwen3-coder-next-uncensored-heretic-gguf",
+  "name": "Qwen3-Coder-Next-Uncensored-Heretic",
+  "publisher": "llmfan46",
+  "description": "Uncensored-heretic of Qwen3-Coder-Next.",
+  "repo_id": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+  "categories": [
+    "coding",
+    "long-context"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "qwen3_next",
+    "heretic",
+    "uncensored",
+    "decensored",
+    "abliterated",
+    "text-generation",
+    "base_model:llmfan46/Qwen3-Coder-Next-Uncensored-Heretic",
+    "base_model:quantized:llmfan46/Qwen3-Coder-Next-Uncensored-Heretic",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 24,
+  "active_params_b": null,
+  "context_length": 256000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-BF16.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-BF16.gguf",
+          "size_bytes": 159458414368,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 159458414368
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q8_0.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q8_0.gguf",
+          "size_bytes": 85099793824,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 85099793824
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q6_K.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q6_K.gguf",
+          "size_bytes": 66376420768,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 66376420768
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q5_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q5_K_M.gguf",
+          "size_bytes": 57820040608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 57820040608
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q5_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q5_K_S.gguf",
+          "size_bytes": 56108764576,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 56108764576
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf",
+          "size_bytes": 49766976928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 49766976928
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_S.gguf",
+          "size_bytes": 46847741344,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 46847741344
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q3_K_L.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q3_K_L.gguf",
+          "size_bytes": 42821209504,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42821209504
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q3_K_M.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q3_K_M.gguf",
+          "size_bytes": 39801310624,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 39801310624
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Uncensored-Heretic-Q3_K_S.gguf",
+          "url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q3_K_S.gguf",
+          "size_bytes": 36177431968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 36177431968
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 607818,
+  "likes": 6,
+  "last_modified": "2026-08-30T05:27:30.000Z",
+  "hardware_min_ram_gb": 38,
+  "hardware_rec_vram_gb": 40,
+  "notes": "HF: 607,818 downloads, 6 likes"
+}

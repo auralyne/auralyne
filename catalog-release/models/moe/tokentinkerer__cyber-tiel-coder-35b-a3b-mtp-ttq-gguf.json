@@ -1,0 +1,222 @@
+{
+  "id": "tokentinkerer__cyber-tiel-coder-35b-a3b-mtp-ttq-gguf",
+  "name": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ",
+  "publisher": "TokenTinkerer",
+  "description": "Cyber-Tiel-Coder-35B-A3B MTP TTQ — cyber coder MoE.",
+  "repo_id": "TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF",
+  "categories": [
+    "coding",
+    "specialized"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "quantized",
+    "imatrix",
+    "moe",
+    "mtp",
+    "speculative-decoding",
+    "qwen35moe",
+    "uncensored",
+    "abliterated",
+    "custom-quants",
+    "ttq"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q6_K",
+      "total_bytes": 29491159328,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-6.64bpw-Q6_K.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-6.64bpw-Q6_K.gguf",
+          "size_bytes": 29491159328,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 24592212256,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-5.54bpw-Q5_K_S.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-5.54bpw-Q5_K_S.gguf",
+          "size_bytes": 24592212256,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 26639032608,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-6.00bpw-Q5_K_M.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-6.00bpw-Q5_K_M.gguf",
+          "size_bytes": 26639032608,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 21608653088,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-4.87bpw-Q4_K_M.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-4.87bpw-Q4_K_M.gguf",
+          "size_bytes": 21608653088,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 16320665888,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-3.67bpw-Q3_K_S.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-3.67bpw-Q3_K_S.gguf",
+          "size_bytes": 16320665888,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 17411184928,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-3.92bpw-Q3_K_M.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-3.92bpw-Q3_K_M.gguf",
+          "size_bytes": 17411184928,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 18532178208,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-4.17bpw-IQ4_XS.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-4.17bpw-IQ4_XS.gguf",
+          "size_bytes": 18532178208,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 19930931488,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-4.49bpw-IQ4_NL.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-4.49bpw-IQ4_NL.gguf",
+          "size_bytes": 19930931488,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_XS",
+      "total_bytes": 15596165408,
+      "files": [
+        {
+          "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-3.51bpw-IQ3_XS.gguf",
+          "url": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF/resolve/main/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-3.51bpw-IQ3_XS.gguf",
+          "size_bytes": 15596165408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "mit",
+  "website": "https://huggingface.co/TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 121413,
+  "likes": 5,
+  "last_modified": "2026-11-20T01:24:32.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 121,413 downloads, 5 likes"
+}

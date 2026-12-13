@@ -1,0 +1,71 @@
+{
+  "id": "sc117__ornith-1.5-35b-a3b-heretic-mtp-apex-gguf",
+  "name": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX",
+  "publisher": "SC117",
+  "description": "Heretic MTP APEX Ornith-1.5-35B-A3B.",
+  "repo_id": "SC117/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF",
+  "categories": [
+    "coding",
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "qwen3_5_moe",
+    "reasoning",
+    "agentic-coding",
+    "heretic",
+    "mtp",
+    "apex",
+    "quantization",
+    "multimodal",
+    "text-generation"
+  ],
+  "architecture": "qwen3",
+  "is_moe": true,
+  "total_params_b": 35,
+  "active_params_b": 3,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "APEX-I",
+      "files": [
+        {
+          "filename": "Ornith-1.5-35B-A3B-Heretic-MTP-APEX-I-Balanced.gguf",
+          "url": "https://huggingface.co/SC117/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF/resolve/main/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-I-Balanced.gguf",
+          "size_bytes": 26060496544,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 26060496544
+    }
+  ],
+  "recommended_quant": "APEX-I",
+  "license": "mit",
+  "website": "https://huggingface.co/SC117/Ornith-1.5-35B-A3B-Heretic-MTP-APEX-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 22715,
+  "likes": 53,
+  "last_modified": "2026-11-20T02:52:16.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 22,715 downloads, 53 likes"
+}

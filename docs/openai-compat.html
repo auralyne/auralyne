@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibilité OpenAI — Auralyne Docs</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="openai-compat.html">
+<div class="layout">
+  <div id="sidebar"></div>
+  <main><div class="page">
+    <div class="crumbs"><a href="index.html">Accueil</a> · API HTTP · OpenAI</div>
+    <h1>Compatibilité OpenAI</h1>
+    <p class="lead">Auralyne expose une surface <strong>compatible OpenAI</strong> sous <code>/v1/*</code>. Toute application écrite pour l'API OpenAI fonctionne en changeant uniquement <code>base_url</code> et <code>api_key</code> — le client officiel <code>openai</code> (Python et Node) est supporté tel quel.</p>
+
+    <h2>Configuration client</h2>
+<pre><code><span class="c"># Python — client officiel openai</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(
+    base_url=<span class="s">"http://127.0.0.1:8787/v1"</span>,
+    api_key=<span class="s">"aur_VOTRE_CLE"</span>,
+)
+
+<span class="c"># Node.js — client officiel openai</span>
+<span class="k">import</span> OpenAI <span class="k">from</span> <span class="s">"openai"</span>;
+<span class="k">const</span> client = <span class="k">new</span> <span class="f">OpenAI</span>({
+  baseURL: <span class="s">"http://127.0.0.1:8787/v1"</span>,
+  apiKey: <span class="s">"aur_VOTRE_CLE"</span>,
+});</code></pre>
+    <div class="note">Le préfixe <code>/v1</code> est <strong>requis</strong> dans <code>base_url</code>/<code>baseURL</code>. L'authentification utilise <code>Authorization: Bearer</code> comme OpenAI — aucune config spéciale.</div>
+
+    <h2>Endpoints supportés</h2>
+    <table>
+      <tr><th>Endpoint OpenAI</th><th>Auralyne</th><th>Notes</th></tr>
+      <tr><td><code>GET /v1/models</code></td><td>✅</td><td>Modèles GGUF découverts, format OpenAI</td></tr>
+      <tr><td><code>GET /v1/models/{id}</code></td><td>✅</td><td>Détail</td></tr>
+      <tr><td><code>POST /v1/chat/completions</code></td><td>✅</td><td>Stream SSE, tool_calls, response_format</td></tr>
+      <tr><td><code>POST /v1/completions</code></td><td>✅</td><td>Text completion (legacy)</td></tr>
+      <tr><td><code>POST /v1/embeddings</code></td><td>✅</td><td>Si le modèle chargé supporte les embeddings</td></tr>
+      <tr><td><code>/v1/audio/*</code>, <code>/v1/images/*</code>, <code>/v1/moderations</code></td><td>❌</td><td>Non implémenté — pas de modèle audio/image côté llama.cpp</td></tr>
+    </table>
+
+    <h2>chat.completions — ce qui marche</h2>
+    <table>
+      <tr><th>Paramètre</th><th>Support</th><th>Notes</th></tr>
+      <tr><td><code>model</code></td><td>✅</td><td><code>"default"</code> = modèle actuellement chargé ; ou un id de modèle découvert</td></tr>
+      <tr><td><code>messages</code></td><td>✅</td><td>system / user / assistant / tool — historique complet</td></tr>
+      <tr><td><code>stream</code></td><td>✅</td><td>SSE <code>chat.completion.chunk</code> + <code>[DONE]</code></td></tr>
+      <tr><td><code>tools</code> + <code>tool_choice</code></td><td>✅</td><td>Function calling — voir <a href="agent-loop.html">boucle agentique</a></td></tr>
+      <tr><td><code>temperature</code>, <code>top_p</code>, <code>max_tokens</code>, <code>stop</code></td><td>✅</td><td>Passés au sampling llama.cpp</td></tr>
+      <tr><td><code>response_format</code> (<code>{"type":"json_object"}</code>)</td><td>✅</td><td>JSON mode</td></tr>
+      <tr><td><code>presence_penalty</code>, <code>frequency_penalty</code></td><td>✅</td><td></td></tr>
+      <tr><td><code>n</code> &gt; 1</td><td>⚠️</td><td>Selon le backend — une seule completion retournée</td></tr>
+      <tr><td><code>logprobs</code>, <code>top_logprobs</code></td><td>⚠️</td><td>Support partiel llama.cpp</td></tr>
+    </table>
+
+    <h2>Exemple — function calling OpenAI pur</h2>
+    <p>Le modèle émet des <code>tool_calls</code> au format OpenAI standard quand on passe <code>tools</code> — testé en live :</p>
+<pre><code><span class="c"># Le modèle répond avec tool_calls, pas de texte :</span>
+{
+  "choices": [{
+    "finish_reason": "tool_calls",
+    "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [{
+        "id": "KkyIrDLRBDjHYadNuINYL6obTWDcYXD3",
+        "type": "function",
+        "function": {
+          "name": "calc_eval",
+          "arguments": "{\"expression\":\"sqrt(16) + 3 * 4\"}"
+        }
+      }]
+    }
+  }]
+}</code></pre>
+    <p>Vous exécutez le tool (via <code>/api/v1/tools/{name}/execute</code> ou en local), puis vous renvoyez le résultat dans un message <code>role:"tool"</code> avec le même <code>tool_call_id</code> — le modèle produit la réponse finale. Boucle complète documentée dans <a href="agent-loop.html">Agent loop</a>.</p>
+
+    <h2>Streaming</h2>
+<pre><code><span class="c"># SSE standard OpenAI</span>
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> client.openai.chat.completions.<span class="f">stream</span>({
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Bonjour"</span> }],
+})) {
+  process.<span class="f">stdout</span>.<span class="f">write</span>(chunk.choices[<span class="n">0</span>]?.delta?.content ?? <span class="s">""</span>);
+}
+<span class="c">// chunks: {id, object:"chat.completion.chunk", choices:[{delta:{content}}]}</span>
+<span class="c">// fin: data: [DONE]</span></code></pre>
+
+    <h2>Différences avec OpenAI à connaître</h2>
+    <div class="warn"><strong>Pas de mémoire côté serveur</strong> sur <code>/v1/*</code> : chaque appel est stateless — vous renvoyez tout l'historique dans <code>messages</code>. Pour des conversations persistées avec mémoire gérée par Auralyne, utilisez <code>/api/v1/chats/{id}/completions</code> (voir <a href="chats-api.html">Chats API</a>).</div>
+    <ul>
+      <li><code>model: "default"</code> cible le modèle actuellement chargé ; les ids de <code>/api/v1/models</code> fonctionnent aussi.</li>
+      <li>Pas de <code>organization</code>, <code>user</code> tracké, ni facturation — c'est local.</li>
+      <li>Les erreurs suivent le format OpenAI <code>{"error":{"message","type","code"}}</code> avec les codes HTTP usuels.</li>
+      <li>Le contexte est celui du modèle chargé (ex. 16k–32k tokens) — les requêtes trop grosses renvoient <code>exceed_context_size_error</code> avec <code>n_prompt_tokens</code> et <code>n_ctx</code>.</li>
+    </ul>
+
+    <h2>Quand utiliser /v1 vs /api/v1 ?</h2>
+    <table>
+      <tr><th>Besoin</th><th>Endpoint</th></tr>
+      <tr><td>App existante OpenAI (LangChain, etc.)</td><td><code>/v1/*</code></td></tr>
+      <tr><td>Chat simple one-shot</td><td><code>/v1/chat/completions</code></td></tr>
+      <tr><td>Conversation persistée + historique auto</td><td><code>/api/v1/chats/{id}/completions</code></td></tr>
+      <tr><td>Tool calling agentique</td><td><code>/v1/chat/completions</code> avec <code>tools</code></td></tr>
+      <tr><td>Exécuter un tool directement</td><td><code>/api/v1/tools/{name}/execute</code></td></tr>
+      <tr><td>Gérer plugins/skills/MCP/marketplace</td><td><code>/api/v1/*</code></td></tr>
+    </table>
+
+    <footer class="page-foot">← <a href="auth-scopes.html">Auth &amp; scopes</a> · <a href="chats-api.html">Chats API →</a></footer>
+  </div></main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+{
+  "id": "vortecks__lfm3-1.7b-heretic-abliterated-gguf",
+  "name": "LFM3-1.7B-Heretic-Abliterated",
+  "publisher": "Vortecks",
+  "description": "Heretic-abliterated LFM3-1.7B — tiny uncensored.",
+  "repo_id": "Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF",
+  "categories": [
+    "generalist",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "liquid",
+    "lfm3",
+    "edge",
+    "conversational",
+    "heretic",
+    "abliterated",
+    "uncensored",
+    "llama.cpp",
+    "text-generation",
+    "en",
+    "ar"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 1.7,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "total_bytes": 3466625568,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-BF16.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-BF16.gguf",
+          "size_bytes": 3466625568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F16",
+      "total_bytes": 3466625568,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-F16.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-F16.gguf",
+          "size_bytes": 3466625568,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "F32",
+      "total_bytes": 6923452960,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-F32.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-F32.gguf",
+          "size_bytes": 6923452960,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q8_0",
+      "total_bytes": 1846237728,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q8_0.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q8_0.gguf",
+          "size_bytes": 1846237728,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q6_K",
+      "total_bytes": 1427637536,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q6_K.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q6_K.gguf",
+          "size_bytes": 1427637536,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_0",
+      "total_bytes": 1232898592,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q5_0.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q5_0.gguf",
+          "size_bytes": 1232898592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_1",
+      "total_bytes": 1324540448,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q5_1.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q5_1.gguf",
+          "size_bytes": 1324540448,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_M",
+      "total_bytes": 1258662432,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q5_K_M.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q5_K_M.gguf",
+          "size_bytes": 1258662432,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q5_K_S",
+      "total_bytes": 1232898592,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q5_K_S.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q5_K_S.gguf",
+          "size_bytes": 1232898592,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_0",
+      "total_bytes": 1049614880,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q4_0.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q4_0.gguf",
+          "size_bytes": 1049614880,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_1",
+      "total_bytes": 1141256736,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q4_1.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q4_1.gguf",
+          "size_bytes": 1141256736,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_M",
+      "total_bytes": 1099627040,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q4_K_M.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q4_K_M.gguf",
+          "size_bytes": 1099627040,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q4_K_S",
+      "total_bytes": 1056037408,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q4_K_S.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q4_K_S.gguf",
+          "size_bytes": 1056037408,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_L",
+      "total_bytes": 967065376,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q3_K_L.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q3_K_L.gguf",
+          "size_bytes": 967065376,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_M",
+      "total_bytes": 914898720,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q3_K_M.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q3_K_M.gguf",
+          "size_bytes": 914898720,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q3_K_S",
+      "total_bytes": 854875936,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q3_K_S.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q3_K_S.gguf",
+          "size_bytes": 854875936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_M",
+      "total_bytes": 868802336,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-IQ3_M.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-IQ3_M.gguf",
+          "size_bytes": 868802336,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ3_S",
+      "total_bytes": 854875936,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-IQ3_S.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-IQ3_S.gguf",
+          "size_bytes": 854875936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_NL",
+      "total_bytes": 1055513120,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-IQ4_NL.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-IQ4_NL.gguf",
+          "size_bytes": 1055513120,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "IQ4_XS",
+      "total_bytes": 1011166752,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-IQ4_XS.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-IQ4_XS.gguf",
+          "size_bytes": 1011166752,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_K",
+      "total_bytes": 750153760,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q2_K.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q2_K.gguf",
+          "size_bytes": 750153760,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    },
+    {
+      "name": "Q2_0",
+      "total_bytes": 637226528,
+      "files": [
+        {
+          "filename": "LFM3-1.7B-Heretic-Abliterated-Q2_0.gguf",
+          "url": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/main/LFM3-1.7B-Heretic-Abliterated-Q2_0.gguf",
+          "size_bytes": 637226528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "sha256": null,
+      "compatibility": null
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 25336,
+  "likes": 23,
+  "last_modified": "2026-11-02T07:55:11.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 25,336 downloads, 23 likes"
+}

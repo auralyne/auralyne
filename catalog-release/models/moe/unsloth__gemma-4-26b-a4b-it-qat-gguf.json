@@ -1,0 +1,70 @@
+{
+  "id": "unsloth__gemma-4-26b-a4b-it-qat-gguf",
+  "name": "gemma-4-26B-A4B-it-qat",
+  "publisher": "unsloth",
+  "description": "unsloth QAT gemma-4-26B-A4B-it.",
+  "repo_id": "unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "gemma4",
+    "image-text-to-text",
+    "unsloth",
+    "gemma",
+    "google",
+    "base_model:google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26,
+  "active_params_b": 4,
+  "context_length": 256000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF/resolve/main/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+          "size_bytes": 14249047104,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14249047104
+    }
+  ],
+  "recommended_quant": "Q4_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 26,
+  "is_new": false,
+  "downloads": 246963,
+  "likes": 524,
+  "last_modified": "2026-07-17T12:43:18.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 246,963 downloads, 524 likes"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "lmstudio-community__qwen3-coder-next-gguf",
+  "name": "Qwen3-Coder-Next",
+  "publisher": "lmstudio-community",
+  "description": "LM Studio community Qwen3-Coder-Next.",
+  "repo_id": "lmstudio-community/Qwen3-Coder-Next-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:Qwen/Qwen3-Coder-Next",
+    "base_model:quantized:Qwen/Qwen3-Coder-Next",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 39835340000,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3-Coder-Next-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 39746147936,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3-Coder-Next-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 5230570144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 84812058080
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q6_K-00001-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q6_K-00001-of-00002.gguf",
+          "size_bytes": 39816544640,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3-Coder-Next-Q6_K-00002-of-00002.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q6_K-00002-of-00002.gguf",
+          "size_bytes": 25711922144,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 65528466784
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3-Coder-Next-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-Q4_K_M.gguf",
+          "size_bytes": 48487031968,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 48487031968
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/Qwen3-Coder-Next-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 39794,
+  "likes": 10,
+  "last_modified": "2026-02-04T21:39:48.000Z",
+  "hardware_min_ram_gb": 50,
+  "hardware_rec_vram_gb": 52,
+  "notes": "HF: 39,794 downloads, 10 likes"
+}

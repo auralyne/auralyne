@@ -1,0 +1,80 @@
+{
+  "id": "atomicchat__hy4-flash-gguf",
+  "name": "Hy4-flash",
+  "publisher": "AtomicChat",
+  "description": "GGUF of Hy4-Flash by AtomicChat. Large MoE — heavy hardware needed.",
+  "repo_id": "AtomicChat/Hy4-flash-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "hunyuan",
+    "hy4-flash",
+    "moe",
+    "quantized",
+    "conversational",
+    "vision",
+    "atomic-chat",
+    "image-text-to-text",
+    "base_model:tencent/Hy4-flash",
+    "base_model:quantized:tencent/Hy4-flash"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 220,
+  "active_params_b": null,
+  "context_length": 32000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Hy4-flash-AD-IQ2_S-IQ2_XXS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/AtomicChat/Hy4-flash-GGUF/resolve/main/Hy4-flash-AD-IQ2_S-IQ2_XXS-00001-of-00002.gguf",
+          "size_bytes": 49060453184,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Hy4-flash-AD-IQ2_S-IQ2_XXS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/AtomicChat/Hy4-flash-GGUF/resolve/main/Hy4-flash-AD-IQ2_S-IQ2_XXS-00002-of-00002.gguf",
+          "size_bytes": 35640346688,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 84700799872
+    }
+  ],
+  "recommended_quant": "IQ2_XXS",
+  "license": "other",
+  "website": "https://huggingface.co/AtomicChat/Hy4-flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": true,
+  "downloads": 44747,
+  "likes": 65,
+  "last_modified": "2026-11-18T15:04:36.000Z",
+  "hardware_min_ram_gb": 86,
+  "hardware_rec_vram_gb": 88,
+  "notes": "HF: 44,747 downloads, 65 likes"
+}

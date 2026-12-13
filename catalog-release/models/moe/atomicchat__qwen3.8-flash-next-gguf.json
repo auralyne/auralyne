@@ -1,0 +1,164 @@
+{
+  "id": "atomicchat__qwen3.8-flash-next-gguf",
+  "name": "Qwen3.8-Flash-Next",
+  "publisher": "AtomicChat",
+  "description": "GGUF of Qwen3.8-Flash-Next — fast MoE Qwen variant.",
+  "repo_id": "AtomicChat/Qwen3.8-Flash-Next-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "atomic-chat",
+    "qwen",
+    "qwen3.8",
+    "flash-next",
+    "moe",
+    "multimodal",
+    "imatrix",
+    "quantized",
+    "llama.cpp",
+    "text-generation",
+    "base_model:Qwen/Qwen3.8-Flash-Next"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 177,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00001-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00001-of-00003.gguf",
+          "size_bytes": 44866868384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00002-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00002-of-00003.gguf",
+          "size_bytes": 11258338528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00003-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00003-of-00003.gguf",
+          "size_bytes": 54400261312,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 110525468224
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00001-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00001-of-00003.gguf",
+          "size_bytes": 44866868384,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00002-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00002-of-00003.gguf",
+          "size_bytes": 11258338528,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00003-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00003-of-00003.gguf",
+          "size_bytes": 38400184512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 94525391424
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00001-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00001-of-00003.gguf",
+          "size_bytes": 44889559520,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00002-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00002-of-00003.gguf",
+          "size_bytes": 1641176992,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00003-of-00003.gguf",
+          "url": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF/resolve/main/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00003-of-00003.gguf",
+          "size_bytes": 38400184512,
+          "revision": "main",
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 84930921024
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 10,
+  "is_new": true,
+  "downloads": 527835,
+  "likes": 217,
+  "last_modified": "2026-10-29T16:48:51.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 527,835 downloads, 217 likes"
+}
