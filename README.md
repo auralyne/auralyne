@@ -1,16 +1,7 @@
-<h1 align="center" style="margin:0;">
-  <img alt="Auralyne logo" src="docs/assets/logo.png" height="120" style="max-width:100%; border-radius: 24px;">
-</h1>
-<h3 align="center" style="margin: 0; margin-top: 8px;">
-Auralyne — Your private AI workspace. Local models, real tools, zero cloud.
-</h3>
-
 <p align="center">
-  <a href="#-features">Features</a> •
-  <a href="#-get-started">Get Started</a> •
-  <a href="#-development">Development</a> •
-  <a href="docs/ARCHITECTURE.md">Architecture</a> •
-  <a href="SECURITY.md">Security</a>
+  <img alt="Auralyne logo" src="docs/assets/logo.png" height="110" style="vertical-align: middle; border-radius: 22px;">
+  &nbsp;&nbsp;
+  <span style="font-size: 56px; font-weight: 800; vertical-align: middle;">Auralyne</span>
 </p>
 
 <p align="center">
@@ -37,10 +28,6 @@ Download the Auralyne desktop app for your operating system:
     <td><a href='https://github.com/auralyne/auralyne/releases/latest/download/auralyne.deb'>Download</a></td>
   </tr>
 </table>
-
-Or browse all releases on [GitHub Releases](https://github.com/auralyne/auralyne/releases).
-
-> **Note:** release asset names are versioned (e.g. `Auralyne_0.1.30_x64-setup.exe`). The `releases/latest/download/` links above resolve to the newest release — make sure each release also ships assets under the stable names used here (`Auralyne-Setup.exe`, `auralyne.AppImage`, `auralyne.deb`), or update these links per release.
 
 > **Note:** the app checks for updates automatically on startup and offers to download and install the latest release in one click.
 
