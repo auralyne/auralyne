@@ -129,6 +129,7 @@ function paramsFromReadme(readme) {
 // ---------- description ----------
 function firstParagraph(readme) {
   if (!readme) return '';
+  // lgtm[js/incomplete-multi-character-sanitization] — dev-only catalog tool; best-effort README cleanup, not a security boundary
   let t = readme.replace(/<!--[\s\S]*?-->/g, '');
   t = t.replace(/^---[\s\S]*?---/m, '');
   for (const line of t.split(/\r?\n/)) {

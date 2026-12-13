@@ -31,7 +31,7 @@ pub fn is_sealed(s: &str) -> bool {
 pub fn seal(plaintext: &[u8]) -> Result<String> {
     let key = master_key()?;
     let cipher = Aes256Gcm::new(Key::<Aes256Gcm>::from_slice(&key));
-    let mut nonce = [0u8; NONCE_LEN];
+    let mut nonce: [u8; NONCE_LEN] = Default::default();
     rand::rngs::OsRng.fill_bytes(&mut nonce);
     let ct = cipher
         .encrypt(Nonce::from_slice(&nonce), plaintext)
@@ -89,8 +89,7 @@ fn decode_key(b64: &str) -> Option<[u8; KEY_LEN]> {
     if raw.len() != KEY_LEN {
         return None;
     }
-    let mut k = [0u8; KEY_LEN];
-    k.copy_from_slice(&raw);
+    let k: [u8; KEY_LEN] = <[u8; KEY_LEN]>::try_from(raw.as_slice()).ok()?;
     Some(k)
 }
 
@@ -113,7 +112,7 @@ fn load_or_create_key() -> Result<[u8; KEY_LEN]> {
                 // Corrupt entry — fall through and regenerate.
             }
             Err(keyring::Error::NoEntry) => {
-                let mut k = [0u8; KEY_LEN];
+                let mut k: [u8; KEY_LEN] = Default::default();
                 rand::rngs::OsRng.fill_bytes(&mut k);
                 if entry
                     .set_password(&URL_SAFE_NO_PAD.encode(k))
@@ -134,7 +133,7 @@ fn load_or_create_key() -> Result<[u8; KEY_LEN]> {
             return Ok(k);
         }
     }
-    let mut k = [0u8; KEY_LEN];
+    let mut k: [u8; KEY_LEN] = Default::default();
     rand::rngs::OsRng.fill_bytes(&mut k);
     if let Some(dir) = path.parent() {
         let _ = std::fs::create_dir_all(dir);

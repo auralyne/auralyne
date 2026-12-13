@@ -233,7 +233,9 @@ export class AuralyneClient {
   };
 
   constructor(options: AuralyneClientOptions) {
-    this.baseUrl = (options.baseUrl ?? "http://127.0.0.1:8787").replace(/\/+$/, "");
+    let baseUrl = options.baseUrl ?? "http://127.0.0.1:8787";
+    while (baseUrl.endsWith("/")) baseUrl = baseUrl.slice(0, -1);
+    this.baseUrl = baseUrl;
     this.apiKey = options.apiKey;
     this.fetchImpl = options.fetch ?? globalThis.fetch;
     if (!this.fetchImpl) {
