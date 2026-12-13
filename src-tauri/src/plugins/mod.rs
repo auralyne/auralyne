@@ -158,6 +158,12 @@ pub(crate) fn sanitize_rel_path(rel: &str) -> Option<PathBuf> {
     if rel.is_empty() || rel.starts_with('/') || rel.contains('\0') {
         return None;
     }
+    // Reject drive-letter paths ("C:/x", "c:x") — on Unix they would
+    // otherwise parse as ordinary relative components.
+    let b = rel.as_bytes();
+    if b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':' {
+        return None;
+    }
     let mut out = PathBuf::new();
     for comp in Path::new(&rel).components() {
         match comp {

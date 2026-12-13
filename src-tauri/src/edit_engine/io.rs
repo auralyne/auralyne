@@ -66,6 +66,15 @@ pub fn validate_relative_path(relative_path: &str) -> Result<(), String> {
     if relative_path.trim().is_empty() {
         return Err("Empty file path".to_string());
     }
+    // Reject drive-letter/UNC paths on every OS: `C:\x` or `\\srv\x`
+    // is only "absolute" on Windows, but must never be treated as
+    // relative elsewhere either.
+    let b = relative_path.as_bytes();
+    if relative_path.starts_with('\\')
+        || (b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':')
+    {
+        return Err(format!("Absolute paths are not allowed: {}", relative_path));
+    }
     let path = Path::new(relative_path);
     if path.is_absolute() {
         return Err(format!("Absolute paths are not allowed: {}", relative_path));
