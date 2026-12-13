@@ -1,253 +1,204 @@
-<h1 align="center" style="margin:0;">
+<p align="center">
   <a href="https://github.com/auralyne/auralyne">
     <img alt="Auralyne" src="docs/assets/header.png" height="140" style="max-width:100%;">
   </a>
-</h1>
-<h3 align="center" style="margin: 0; margin-top: 8px;">
-Auralyne is your private AI workspace — local models, real tools, zero cloud.
-</h3>
+</p>
 
 <p align="center">
-  <a href="#-features">Features</a> •
-  <a href="#-get-started">Get Started</a> •
-  <a href="docs/ARCHITECTURE.md">Architecture</a> •
-  <a href="SECURITY.md">Security</a>
+  <b>Auralyne is a local AI workspace for your machine.</b><br>
+  Run open-weight models on your own hardware, give the assistant real tools,
+  and keep your data yours — no mandatory cloud, no subscription.
+</p>
+
+<p align="center">
+  <a href="https://github.com/auralyne/auralyne/releases"><img alt="Release" src="https://img.shields.io/github/v/release/auralyne/auralyne?label=release"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <a href="https://github.com/auralyne/auralyne/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/auralyne/auralyne/ci.yml?label=CI"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows%20x64-lightgrey">
+  <img alt="Linux" src="https://img.shields.io/badge/platform-Linux%20x86_64-lightgrey">
 </p>
 
 <p align="center">
   <img width="100%" alt="Auralyne screenshot" src="docs/assets/screenshot.png" />
 </p>
 
-## ⚡ Get started
-Download the Auralyne desktop app for your operating system:
-<table>
-  <tr>
-    <td><b>Platform</b></td>
-    <td><b>Link</b></td>
-  </tr>
-  <tr>
-    <td><b>Windows</b></td>
-    <td><a href='https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe'>Download</a></td>
-  </tr>
-  <tr>
-    <td><b>Linux (AppImage)</b></td>
-    <td><a href='https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage'>Download</a></td>
-  </tr>
-  <tr>
-    <td><b>Linux (deb)</b></td>
-    <td><a href='https://github.com/auralyne/auralyne/releases/latest/download/auralyne.deb'>Download</a></td>
-  </tr>
-</table>
+## Get started
 
-## ⭐ Features
+Download the latest Auralyne desktop app:
 
-### Local AI, private by design
-* **Fully local inference** via llama.cpp — your conversations and documents never leave your machine.
-* **GGUF model support** — download models from the built-in marketplace or import your own.
-* **Hardware aware** — detects your GPU (NVIDIA / AMD / Intel) and system RAM to recommend compatible models and quantizations.
-* **Thinking mode** — extended reasoning for complex problems.
-
-### A real workspace, not just a chat
-* **Workspaces & projects** — organize conversations around the files and folders you actually work on.
-* **File tools** — the agent can read, search, create and edit files in your projects, with backups and version history.
-* **Documents** — attach and extract text from PDF, DOCX, ODT, EPUB, PPTX, RTF, EML, SQLite and more.
-* **Conversations** — create, search and manage full chat histories stored locally in SQLite.
-
-### Extensible
-* **MCP servers** — connect external tools (filesystem, GitHub, Google Workspace…) via the Model Context Protocol, with OAuth support.
-* **Skills** — install reusable capability packs that teach the model new workflows.
-* **Plugins** — extend Auralyne with community plugins.
-
-### Built for long sessions
-* **Context management** — automatic compaction and conversation cycling keep long chats coherent.
-* **Professional UI** — clean dark interface with a VS Code-inspired layout.
-* **Permissions** — granular control over which commands the agent can run (ask / allow / deny).
-
-## 🛠 Tech stack
-
-| Layer | Technology |
+| Platform | Link |
 | --- | --- |
-| Desktop shell | [Tauri](https://tauri.app) (Rust) |
-| Frontend | Vanilla JS + Vite, custom CSS |
-| Database | SQLite |
-| Inference | llama.cpp (`llama-server`) |
-| Extensibility | MCP, skills & plugin system |
+| **Windows** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe) — NSIS installer (recommended) or [MSI](https://github.com/auralyne/auralyne/releases/latest) |
+| **Linux (AppImage)** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage) |
+| **Linux (deb)** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.deb) |
 
-## 📦 Repository layout
+All releases: [GitHub Releases](https://github.com/auralyne/auralyne/releases)
 
-```
-├── src/               # Frontend (app core, UI, services)
-├── src-tauri/         # Rust backend (commands, DB, inference, MCP)
-├── sdk/               # TypeScript SDK
-├── sdk-python/        # Python SDK
-├── skills-src/        # Skill definitions
-├── docs/              # Documentation & assets
-└── catalog-release/   # Model/MCP/skills catalog data
-```
+After installing, launch Auralyne, pick a model from the built-in Marketplace (it downloads and verifies the files automatically), and start chatting. The app manages its own `llama-server` runtime — the right llama.cpp build for your hardware is fetched on first launch, no manual setup required.
 
-## 📋 Prerequisites
+## Why local AI
 
-### Required
-- **Node.js** 18 or higher
-- **Rust** toolchain (stable)
-- **Tauri CLI**
-- **Visual Studio Build Tools** (Windows) — required for Rust compilation
+Cloud assistants are convenient, but they come with trade-offs: your prompts, files and conversations live on someone else's servers, usage is metered, and the model is whatever the provider chose to serve that week.
 
-### Optional
-- **GGUF models** — local AI model files
-- **Git** — for version control
+Auralyne takes the opposite approach. Models run on **your** CPU or GPU through llama.cpp, conversations are stored in a local SQLite database, and the app works fully offline once a model is installed. You choose the model, the quantization, the context size — and you can still plug in remote providers or external tools whenever you want to.
 
-## 🚀 Installation
+**Local AI. Real hardware. Your ideas.**
 
-### 1. Clone the repository
+## Features
+
+### Local inference
+- GGUF model execution via llama.cpp, with automatic runtime selection (CPU, CUDA, Vulkan on Windows/Linux)
+- Built-in Marketplace to browse, download and verify models, with hardware-aware recommendations based on your GPU and RAM
+- Model profiles (Fast / Balanced / Code) and thinking mode for extended reasoning
+- Import your own GGUF files — anything llama.cpp supports
+
+### A workspace, not just a chat window
+- Workspaces and projects to organize conversations around the folders you work in
+- File tools: the agent can read, search, create and edit files in your projects, with backups and version history
+- Document attachments with text extraction (PDF, DOCX, ODT, EPUB, PPTX, RTF, EML, SQLite, …)
+- Conversation management: search, organization and long-context handling via automatic compaction
+
+### Extensible by design
+- **MCP servers** — connect external tools through the Model Context Protocol (GitHub, Filesystem, Google Workspace, Notion, Docker, databases, Arduino & ESP32, and more), with OAuth support for remote connectors
+- **Skills** — installable capability packs that teach the agent new workflows
+- **Plugins** — extend the app with community packages
+
+### Built for real use
+- Granular permission system: the agent asks before running sensitive commands
+- Clean, dark, keyboard-friendly interface
+- Local-first: no account required, no telemetry
+
+## Extending Auralyne
+
+Auralyne is designed as a platform, not a fixed product:
+
+- **MCP (Model Context Protocol)** gives the model access to external tools and data sources. Connectors are browsable from the built-in catalog and authenticated individually — filesystem, Git, GitHub, Google Drive/Gmail/Calendar, Notion, Docker, databases, and hardware-oriented connectors such as **Arduino & ESP32** for embedded development.
+- **Skills** are packaged instructions and resources that specialize the agent for a domain (engineering, research, writing, security review…).
+- **Plugins** bundle tools and UI extensions distributed as packages.
+
+All three are opt-in: nothing is loaded or sent anywhere unless you install and enable it.
+
+## Tech stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Desktop shell | [Tauri](https://tauri.app) | Native window, system integration, auto-updater |
+| Backend | Rust | Commands, SQLite storage, inference orchestration, MCP runtime |
+| Frontend | Vanilla JS + Vite | UI, state management, services |
+| Database | SQLite | Conversations, settings, workspace data |
+| Inference | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local GGUF model serving |
+| Extensibility | MCP · Skills · Plugins | Tools, workflows, ecosystem |
+
+The backend/frontend split keeps the UI responsive while Rust handles model processes, file operations and protocol runtimes.
+
+## Privacy & data
+
+- Local models: prompts and files never leave your machine.
+- Conversations and settings are stored locally (SQLite in the app data directory).
+- Remote model providers and MCP connectors are **optional** — if you configure one, your data goes to that provider under its own policy.
+- Catalog sync only downloads public metadata from this repository's releases.
+- No telemetry, no analytics, no account.
+
+Full details: [PRIVACY.md](PRIVACY.md)
+
+## Installation & first run
+
+1. **Download** the installer for your platform (table above).
+2. **Install** — on Windows run `Auralyne-Setup.exe`; on Linux use the `.deb` (`sudo apt install ./auralyne_*.deb`) or make the AppImage executable (`chmod +x` then run it).
+3. **Launch** — on first start Auralyne detects your hardware and offers compatible models.
+4. **Pick a model** in the Marketplace; it downloads in the background.
+5. **Chat** — create a workspace, attach files, connect MCP servers from Settings if needed.
+
+Requirements: a 64-bit Windows 10/11 or Linux x86_64 machine. Local models need RAM/VRAM proportional to the model size — the app's compatibility engine warns you before you download something your hardware can't run. Integrated GPUs work; discrete GPUs are faster.
+
+## Development
+
+### Prerequisites
+
+- Node.js 18+
+- Rust (stable toolchain)
+- Tauri CLI (`npm i -g @tauri-apps/cli` or use `npx tauri`)
+- Windows: Visual Studio Build Tools with "Desktop development with C++"
+- Linux: WebKitGTK dev packages (see platform notes below)
+
+### Run from source
 
 ```bash
 git clone https://github.com/auralyne/auralyne.git
 cd auralyne
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
-cd src-tauri && cargo fetch && cd ..
-```
-
-### 3. Add GGUF models
-
-Install models from the built-in Marketplace once the app is running — they are downloaded and verified automatically. You can also drop GGUF files into the app's models directory manually.
-
-### 4. Platform notes
-
-- **Windows**: `npm run tauri` needs the MSVC environment (`cl.exe`). The included `dev-tauri.bat` wrapper loads it automatically if you have Visual Studio Build Tools installed.
-- **Linux**: building the app requires WebKitGTK and its dev packages (e.g. `libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libsoup2.4-dev libappindicator3-dev librsvg2-dev patchelf` on Debian/Ubuntu). `cargo check`/`cargo test` in `src-tauri/` works without them.
-
-## 💻 Development
-
-### Start development server
-
-```bash
 npm run tauri dev
 ```
 
-This will:
-1. Start the Vite dev server
-2. Launch the Tauri application
-3. Enable hot-reloading for frontend changes
+`dev` starts the Vite dev server and launches the app with hot reload.
 
-### Build for production
+### Build
 
 ```bash
 npm run tauri build
 ```
 
-The built application will be in `src-tauri/target/release/bundle/`
+Output: `src-tauri/target/release/bundle/`
 
-## 🎯 Usage
+Platform notes:
+- **Windows**: `npm run tauri` needs the MSVC environment; `dev-tauri.bat` loads it automatically.
+- **Linux**: install `libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libsoup2.4-dev libappindicator3-dev librsvg2-dev patchelf` (Debian/Ubuntu). `cargo check`/`cargo test` in `src-tauri/` works without them.
 
-### Model profiles
+### Project structure
 
-- **Fast**: Lightweight models for quick responses
-- **Balanced**: Mid-sized models for quality and speed balance
-- **Code**: Larger models optimized for code generation
+```
+src/               Frontend — app core, UI components, services
+src-tauri/         Rust backend — commands, database, inference, MCP runtime
+src-tauri/src/     commands/ · core/ · database via commands · runtime/ (llama.cpp) · mcp/ · skills/ · marketplace/ · plugins/ · permissions/ · documents/ · edit_engine/ · file_safety/
+sdk/               TypeScript SDK
+sdk-python/        Python SDK
+skills-src/        Skill definitions
+release-content/   Catalog data shipped to the Marketplace
+```
 
-### Thinking mode
+### Verify
 
-Enable "Thinking mode" in the model selector for extended reasoning on complex queries.
+```bash
+npm run build          # frontend production build
+cd src-tauri && cargo test   # Rust test suite
+```
 
-### File attachments
+## Roadmap
 
-Click the attachment button to add files to your conversation. Supported formats include text documents and PDFs.
+Directions the project is exploring — not committed features:
 
-## ⚙️ Configuration
+- **Hardware compatibility**: broader GPU/backend coverage and better low-end guidance
+- **Models & engines**: more architectures, vision/multimodal models, alternative inference engines
+- **Agents**: deeper tool-use loops, planning, and multi-step autonomy
+- **Ecosystem**: more MCP connectors, skills and plugins; a possible public plugin registry
+- **Embedded development**: richer Arduino/ESP32 workflows via MCP tooling
+- **Platforms**: macOS build, ARM64 Linux, package-manager distribution
 
-### Inference configuration
+## Contributing
 
-Auralyne manages its own `llama-server` runtime: on first launch it picks the best official llama.cpp release for your hardware (CPU, CUDA or Vulkan on Windows/Linux, Metal on macOS) and downloads it automatically — no manual build required. Inference parameters (context size, threads, GPU layers) are configured in the application settings and persisted in the database.
+Contributions are welcome — bug reports, documentation, skills, MCP connectors and code.
 
-### Model configuration
+1. Open an issue for larger changes first
+2. Fork, branch, implement
+3. Verify with `npm run build` and `cargo test`
+4. Submit a pull request
 
-Models are installed from the built-in Marketplace or placed manually in the app's models directory; both are discovered automatically.
+Code style: match existing conventions; Rust should stay `cargo fmt`/`clippy` clean.
 
-## 📊 Logging
+## License
 
-Logs are stored in:
-- **Frontend**: browser console and localStorage
-- **Backend**: console output
+[MIT](LICENSE) — see the license file for details. Third-party components (llama.cpp, Tauri, etc.) keep their own licenses.
 
-To view detailed logs, open the browser DevTools (F12) while running in development mode.
+## Security
 
-## 🐛 Troubleshooting
+Auralyne is local-first, but it executes agent commands and connects to external services — review [SECURITY.md](SECURITY.md) for the security model and how to report vulnerabilities responsibly.
 
-### MSVC toolchain error (Windows)
-
-**Error**: `failed to find tool "cl"`
-
-**Solution**: Install Visual Studio Build Tools 2019 or later with the "Desktop development with C++" workload.
-
-### Inference server failed to start
-
-**Error**: Cannot connect to llama-server / model not responding
-
-**Solution**:
-1. Install a GGUF model from the Marketplace or place one in the app's models directory
-2. Check that the managed runtime downloaded correctly (Settings → Runtime); it is fetched automatically on first launch
-3. Verify your GPU/CPU drivers support the selected model's quantization
-
-### Build errors
-
-**Error**: Compilation errors in Rust code
-
-**Solution**:
-1. Ensure Rust is up to date: `rustup update`
-2. Clean build artifacts: `cargo clean`
-3. Rebuild: `npm run tauri build`
-
-### Port already in use
-
-**Error**: Port 1420 already in use
-
-**Solution**: Change the dev port in `vite.config.js` or stop the process using the port.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please open an issue first for larger changes.
-
-### Development setup
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Verify: `npm run build` and `cargo check` in `src-tauri/` (with the MSVC environment loaded on Windows — `dev-tauri.bat` handles this)
-5. Submit a pull request
-
-### Code style
-
-- Follow existing code style
-- Use meaningful variable names
-- Keep functions focused and small
-- Rust: `cargo fmt` + `cargo clippy` clean
-- JS: ES modules, no frameworks beyond what's already in `package.json`
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
-## 🔐 Security
-
-Auralyne is local-first: prompts, files and model weights stay on your device. For security guidelines and vulnerability reporting, see [SECURITY.md](SECURITY.md).
-
-## 🙏 Acknowledgments
-
-- [Tauri](https://tauri.app/) — desktop application framework
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) — local model inference
-- [Vite](https://vitejs.dev/) — frontend build tool
-
-## 📞 Support
+## Support
 
 - **Issues**: [GitHub Issues](https://github.com/auralyne/auralyne/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/auralyne/auralyne/discussions)
+- **Architecture**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ---
 
-**Auralyne** — Professional Local AI Workspace
+**Auralyne** — Local AI. Real hardware. Your ideas.
