@@ -113,16 +113,11 @@ export function initUpdatePrompt() {
             case 'dismissed':
                 if (s.stage !== 'available') remove();
                 break;
-            case 'downloading': {
-                const pct = s.total ? Math.round((s.downloaded / s.total) * 100) : 0;
-                showCard(`
-                    <h2 class="auralyne-update-title">${t('Auralyne update available')}</h2>
-                    <p class="auralyne-update-sub">${t('Downloading version')} ${cleanVer} — ${fmtSize(s.total)}</p>
-                    <div class="auralyne-update-bar"><div style="width:${pct}%"></div></div>
-                    <div class="auralyne-update-pct">${pct}%</div>
-                `);
+            case 'downloading':
+                // Silent: the update downloads in the background with no
+                // popup — the user is only prompted once it is ready.
+                remove();
                 break;
-            }
             case 'ready':
                 showCard(`
                     <h2 class="auralyne-update-title">${t('Auralyne update ready')}</h2>

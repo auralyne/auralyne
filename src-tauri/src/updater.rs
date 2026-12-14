@@ -446,8 +446,32 @@ fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
     Ok(())
 }
 
-/// Copy the running install's top-level binaries into a dated backup dir
-/// before an update overwrites them. Data dirs are never copied.
+/// Recursively copy `src` into `dest` — the update fallback must be a
+/// complete restore point, not just the top-level binaries. `skip` is
+/// never copied (the backup dir itself can live inside the install dir
+/// for per-user installs — recursing into it would never terminate).
+#[cfg(not(target_os = "linux"))]
+fn copy_dir_all(src: &std::path::Path, dest: &std::path::Path, skip: Option<&std::path::Path>) {
+    let _ = std::fs::create_dir_all(dest);
+    let Ok(entries) = std::fs::read_dir(src) else { return };
+    for e in entries.flatten() {
+        let p = e.path();
+        if skip.map(|s| p == s).unwrap_or(false) {
+            continue;
+        }
+        let target = dest.join(e.file_name());
+        if p.is_dir() {
+            copy_dir_all(&p, &target, skip);
+        } else if p.is_file() {
+            let _ = std::fs::copy(&p, &target);
+        }
+    }
+}
+
+/// Copy the running install's whole directory into a dated backup dir
+/// before an update overwrites it — a complete fallback the user can
+/// restore by hand if the new version fails. Data dirs are never
+/// copied (they live outside the install dir).
 #[cfg(not(target_os = "linux"))]
 fn backup_install() {
     let Ok(exe) = std::env::current_exe() else { return };
@@ -458,21 +482,7 @@ fn backup_install() {
     if backup.exists() {
         return;
     }
-    let _ = std::fs::create_dir_all(&backup);
-    if let Ok(entries) = std::fs::read_dir(install_dir) {
-        for e in entries.flatten() {
-            let p = e.path();
-            if !p.is_file() {
-                continue;
-            }
-            let name = e.file_name().to_string_lossy().to_lowercase();
-            // Only binaries we ship — skip logs, data, update payloads.
-            if !(name.ends_with(".exe") || name.ends_with(".dll")) {
-                continue;
-            }
-            let _ = std::fs::copy(&p, backup.join(e.file_name()));
-        }
-    }
+    copy_dir_all(install_dir, &backup, Some(&backup));
     crate::logging::log_info_backend(&format!(
         "[UPDATER] Backed up {} install to {:?}",
         version, backup
