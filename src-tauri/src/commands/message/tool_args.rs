@@ -66,6 +66,65 @@ pub(crate) fn sanitize_tool_arguments(tool_name: &str, args: Option<&serde_json:
             }
         }
     }
+    // Degenerate newline injection: small/local models sometimes emit stray
+    // '\n' escapes inside file contents, splitting tokens mid-word
+    // ("#0a0a0\nf", "rgba(255\n,", "2re\nm", "0.\n35s"). A clean write never
+    // breaks a line inside a token: after the break comes closing
+    // punctuation that cannot start a line, a ".5"-style number fragment,
+    // or a <=4 char word fragment glued to an alphanumeric/hex/./%/- char.
+    // Several hits are required so legitimate short lines ("};", "else\nif")
+    // don't trip the detector — real degeneration produces dozens.
+    const MAX_TOKEN_SPLIT_BREAKS: usize = 4;
+    let token_split_breaks = |s: &str| -> usize {
+        let b = s.as_bytes();
+        let mut count = 0usize;
+        for i in 0..b.len() {
+            if b[i] != b'\n' || i + 1 >= b.len() {
+                continue;
+            }
+            let prev = if i > 0 { b[i - 1] } else { 0 };
+            let next = b[i + 1];
+            // Punctuation that essentially never begins a line (')', ']',
+            // '}', ':' and '.' are excluded: they legitimately start wrapped
+            // expressions, method chains and CSS pseudo-classes).
+            if matches!(next, b',' | b';' | b'?' | b'!' | b'\'') {
+                count += 1;
+                continue;
+            }
+            // ".5" number continuation after a break.
+            if next == b'.' && i + 2 < b.len() && b[i + 2].is_ascii_digit() {
+                count += 1;
+                continue;
+            }
+            // Token split: token-ish char before, alnum after, and the word
+            // starting after the break is a <=4 char fragment.
+            let prev_ok = prev.is_ascii_alphanumeric()
+                || matches!(prev, b'#' | b'.' | b'_' | b'%' | b'-');
+            if prev_ok && next.is_ascii_alphanumeric() {
+                let word_len = b[i + 1..]
+                    .iter()
+                    .take_while(|c| c.is_ascii_alphanumeric())
+                    .count();
+                if (1..=4).contains(&word_len) {
+                    count += 1;
+                }
+            }
+        }
+        count
+    };
+    if let Some(obj) = args.as_object() {
+        for (key, value) in obj {
+            let Some(s) = value.as_str() else { continue };
+            if TEXT_KEYS.contains(&key.as_str())
+                && token_split_breaks(s) > MAX_TOKEN_SPLIT_BREAKS
+            {
+                return Some(format!(
+                    "Error: the '{}' argument contains stray line breaks injected inside tokens (e.g. '#0a0a0\\nf', 'rgba(255\\n,'). This is degenerate output - do NOT write the file like this. Rewrite the content with clean, normal line breaks: only break lines at statement/property boundaries, never inside a word, number, color or unit. Resend ONE clean tool call.",
+                    key
+                ));
+            }
+        }
+    }
     if tool_name == "open_webpage" {
         if let Some(urls) = args.get("urls").and_then(|v| v.as_array()) {
             for u in urls.iter().filter_map(|u| u.as_str()) {

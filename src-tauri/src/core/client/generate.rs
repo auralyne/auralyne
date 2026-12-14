@@ -694,6 +694,13 @@ impl LlamaClient {
         // gets one explicit signal when argument streaming begins.
         let mut tool_call_stream_announced = false;
 
+        // SSE `data:` lines can span arbitrary TCP chunk boundaries. Buffer
+        // raw bytes and only process complete '\n'-terminated lines: parsing
+        // per-chunk dropped both halves of a split event (truncated JSON
+        // fails to parse, the continuation doesn't start with "data: "),
+        // silently losing argument deltas mid-tool-call.
+        let mut sse_buf: Vec<u8> = Vec::new();
+
         // Repetition-loop guard: small models can degenerate into emitting
         // the same sentence forever (observed: thousands of tokens of
         // "Wait, I'll do: ..."). Detect the cycle, truncate at its start and
@@ -712,11 +719,19 @@ impl LlamaClient {
 
             let chunk = chunk_result.map_err(|e| anyhow::anyhow!("Failed to read chunk: {}", e))?;
 
-            let chunk_str = String::from_utf8_lossy(&chunk);
             chunk_count += 1;
 
+            sse_buf.extend_from_slice(&chunk);
+            let mut lines_batch: Vec<String> = Vec::new();
+            while let Some(nl) = sse_buf.iter().position(|&b| b == b'\n') {
+                let raw: Vec<u8> = sse_buf.drain(..=nl).collect();
+                let line = String::from_utf8_lossy(&raw);
+                lines_batch.push(line.trim_end().to_string());
+            }
+
             // Parse SSE format (data: {...})
-            for line in chunk_str.lines() {
+            for line in &lines_batch {
+                let line = line.as_str();
                 if line.starts_with("data: ") {
                     let json_str = line.trim_start_matches("data: ");
                     if json_str == "[DONE]" {
