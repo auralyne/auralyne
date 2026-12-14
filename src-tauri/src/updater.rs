@@ -552,12 +552,27 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result
     }
     // /S = silent NSIS. After it exits, relaunch the app unless the
     // installer already started it (tasklist check prevents a double window).
+    //
+    // The script MUST live in a .bat file: passing it inline via
+    // `cmd /c <script>` lets Rust escape the inner quotes as `\"`, but
+    // cmd.exe does not understand `\"` — it sees a literal backslash
+    // plus a quote that toggles quoting mode. The quote pairing then
+    // shifts, paths come out mangled (e.g. a trailing `\`), and the
+    // relaunch fails with "cannot find '\\'". A script file keeps every
+    // quote literal.
     let script = format!(
-        "timeout /t 2 /nobreak >nul & \"{}\" /S & timeout /t 4 /nobreak >nul & (tasklist /FI \"IMAGENAME eq {}\" | find /I \"{}\" >nul || start \"\" \"{}\")",
+        "@echo off\r\n\
+         timeout /t 2 /nobreak >nul\r\n\
+         \"{}\" /S\r\n\
+         timeout /t 4 /nobreak >nul\r\n\
+         (tasklist /FI \"IMAGENAME eq {}\" | find /I \"{}\" >nul || start \"\" \"{}\")\r\n\
+         del /f /q \"%~f0\"\r\n",
         setup, exe_name, exe_name, exe
     );
+    let bat = std::env::temp_dir().join(format!("auralyne-update-{}.bat", std::process::id()));
+    std::fs::write(&bat, script).map_err(|e| format!("failed to write update helper: {}", e))?;
     std::process::Command::new("cmd")
-        .args(["/c", &script])
+        .args(["/c", &bat.display().to_string()])
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
