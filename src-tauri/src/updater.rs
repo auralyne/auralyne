@@ -479,16 +479,59 @@ fn backup_install() {
     ));
 }
 
+/// `current_exe()` can return a `\\?\` verbatim path that `cmd start`
+/// and ShellExecute cannot parse (surfaces as a "cannot find //"
+/// dialog). Strip the prefix — safe for ordinary local paths.
+#[cfg(not(target_os = "linux"))]
+fn display_path(p: &std::path::Path) -> String {
+    let s = p.display().to_string();
+    if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
+        format!(r"\\{}", unc)
+    } else {
+        s.strip_prefix(r"\\?\").map(str::to_string).unwrap_or(s)
+    }
+}
+
+/// Per-machine installs live under Program Files — the NSIS installer
+/// needs elevation to overwrite binaries there, otherwise /S uninstalls
+/// the old version and then fails to write the new one.
+#[cfg(not(target_os = "linux"))]
+fn is_per_machine_install(exe: &str) -> bool {
+    let l = exe.to_lowercase().replace('/', "\\");
+    l.starts_with(r"c:\program files\") || l.starts_with(r"c:\program files (x86)\")
+}
+
 /// Detached helper: wait for this process to die, run the NSIS installer
 /// silently, then relaunch the app if the installer did not already.
 #[cfg(not(target_os = "linux"))]
 fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) {
-    let setup = setup.display().to_string().replace('"', "");
-    let exe = exe.display().to_string().replace('"', "");
+    let setup = display_path(setup).replace('"', "");
+    let exe = display_path(exe).replace('"', "");
     let exe_name = std::path::Path::new(&exe)
         .file_name()
         .map(|n| n.to_string_lossy().to_string())
         .unwrap_or_else(|| "auralyne-chatbot.exe".to_string());
+    if is_per_machine_install(&exe) {
+        // Elevated silent install via UAC prompt, then relaunch unless
+        // the installer already started the app. If the user declines
+        // UAC the old install is still on disk — relaunch it anyway.
+        let ps_setup = setup.replace('\'', "''");
+        let ps_exe = exe.replace('\'', "''");
+        let proc = exe_name.trim_end_matches(".exe");
+        let script = format!(
+            "Start-Sleep -Seconds 2; \
+             try {{ Start-Process -FilePath '{}' -ArgumentList '/S' -Verb RunAs -Wait }} catch {{}}; \
+             if (-not (Get-Process -Name '{}' -ErrorAction SilentlyContinue)) {{ Start-Process '{}' }}",
+            ps_setup, proc, ps_exe
+        );
+        let _ = std::process::Command::new("powershell")
+            .args(["-NoProfile", "-Command", &script])
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn();
+        return;
+    }
     // /S = silent NSIS. After it exits, relaunch the app unless the
     // installer already started it (tasklist check prevents a double window).
     let script = format!(
