@@ -442,7 +442,14 @@ fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
 fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
     backup_install();
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    spawn_update_helper(&pending.setup_path, &exe);
+    spawn_update_helper(&pending.setup_path, &exe)?;
+    // Consume the marker: the detached helper owns the install now.
+    // Leaving it re-triggers this handoff on EVERY launch — the app
+    // exits, the helper relaunches it, pending is seen again, exit…
+    // an infinite update loop that looks like a crash.
+    if let Some(pp) = pending_path() {
+        let _ = std::fs::remove_file(pp);
+    }
     Ok(())
 }
 
@@ -514,7 +521,7 @@ fn is_per_machine_install(exe: &str) -> bool {
 /// Detached helper: wait for this process to die, run the NSIS installer
 /// silently, then relaunch the app if the installer did not already.
 #[cfg(not(target_os = "linux"))]
-fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) {
+fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result<(), String> {
     let setup = display_path(setup).replace('"', "");
     let exe = display_path(exe).replace('"', "");
     let exe_name = std::path::Path::new(&exe)
@@ -534,13 +541,14 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) {
              if (-not (Get-Process -Name '{}' -ErrorAction SilentlyContinue)) {{ Start-Process '{}' }}",
             ps_setup, proc, ps_exe
         );
-        let _ = std::process::Command::new("powershell")
+        std::process::Command::new("powershell")
             .args(["-NoProfile", "-Command", &script])
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
-            .spawn();
-        return;
+            .spawn()
+            .map_err(|e| format!("failed to spawn update helper: {}", e))?;
+        return Ok(());
     }
     // /S = silent NSIS. After it exits, relaunch the app unless the
     // installer already started it (tasklist check prevents a double window).
@@ -548,12 +556,14 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) {
         "timeout /t 2 /nobreak >nul & \"{}\" /S & timeout /t 4 /nobreak >nul & (tasklist /FI \"IMAGENAME eq {}\" | find /I \"{}\" >nul || start \"\" \"{}\")",
         setup, exe_name, exe_name, exe
     );
-    let _ = std::process::Command::new("cmd")
+    std::process::Command::new("cmd")
         .args(["/c", &script])
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
-        .spawn();
+        .spawn()
+        .map_err(|e| format!("failed to spawn update helper: {}", e))?;
+    Ok(())
 }
 
 /// Called at the very top of main(): if a downloaded update is pending,
