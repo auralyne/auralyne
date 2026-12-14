@@ -926,5 +926,10 @@ export default {
     "Install failed": "Échec de l'installation",
     "Loading catalog…": "Chargement du catalogue…",
     "No skill in the catalog.": "Aucune compétence dans le catalogue.",
-    "Search…": "Rechercher…"
+    "Search…": "Rechercher…",
+    "Getting started": "Pour commencer",
+    "Dismiss": "Fermer",
+    "Download local AI models from the marketplace.": "Téléchargez des modèles d'IA locaux depuis la marketplace.",
+    "MCP servers, skills and plugins extend what Auralyne can do.": "Les serveurs MCP, skills et plugins étendent les capacités d'Auralyne.",
+    "Group chats and files around a project.": "Regroupez chats et fichiers autour d'un projet.",
 };

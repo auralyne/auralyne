@@ -1035,6 +1035,51 @@ html, body {
     transform:scale(.97);
 }
 
+/* Getting-started cards on the welcome screen */
+.welcome-cards {
+    width:100%; max-width:640px; margin:26px auto 0;
+    padding-top:18px; border-top:1px solid rgba(139,193,118,.14);
+}
+.welcome-cards-head {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:12px;
+}
+.welcome-cards-title {
+    font-size:11px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--text-secondary); opacity:.75;
+}
+.welcome-cards-dismiss {
+    border:none; background:none; padding:2px 6px; cursor:pointer;
+    color:var(--text-secondary); font-family:inherit; font-size:11px;
+    opacity:.6; transition:opacity .2s ease,color .2s ease;
+}
+.welcome-cards-dismiss:hover { opacity:1; color:var(--text-primary); }
+.welcome-cards-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+}
+.welcome-card {
+    display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+    padding:14px 14px 12px; border-radius:12px; text-align:left;
+    border:1px solid rgba(139,193,118,.22); background:rgba(139,193,118,.05);
+    color:var(--text-primary); font-family:inherit; cursor:pointer;
+    transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.welcome-card svg { color:#8bc176; opacity:.9; }
+.welcome-card-title { font-size:13px; font-weight:600; line-height:1.3; }
+.welcome-card-desc {
+    font-size:11.5px; line-height:1.45; color:var(--text-secondary);
+}
+.welcome-card:hover {
+    border-color:#8bc17673; background:#8bc17614;
+    box-shadow:0 0 16px #8bc1761f; transform:translateY(-2px);
+}
+.welcome-card:hover svg { opacity:1; }
+.welcome-card:active { transform:scale(.98); }
+.welcome-cards.hidden { display:none; }
+@media (max-width:720px) {
+    .welcome-cards-grid { grid-template-columns:1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .welcome-halo,.leaf-halo,
     .mote,.botanical-img,.scene-backdrop {

@@ -899,5 +899,10 @@ export default {
     "Downloading version": "Version wird heruntergeladen",
     "Auralyne update ready": "Auralyne-Update bereit",
     "is downloaded. Restart Auralyne to install it — your chats, settings and models are kept.": "ist heruntergeladen. Starte Auralyne neu, um es zu installieren — Chats, Einstellungen und Modelle bleiben erhalten.",
-    "Restart to install": "Zum Installieren neu starten"
+    "Restart to install": "Zum Installieren neu starten",
+    "Getting started": "Erste Schritte",
+    "Dismiss": "Schließen",
+    "Download local AI models from the marketplace.": "Lade lokale KI-Modelle aus dem Marktplatz herunter.",
+    "MCP servers, skills and plugins extend what Auralyne can do.": "MCP-Server, Skills und Plugins erweitern, was Auralyne kann.",
+    "Group chats and files around a project.": "Bündele Chats und Dateien rund um ein Projekt.",
 };

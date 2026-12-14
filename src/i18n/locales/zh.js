@@ -899,5 +899,10 @@ export default {
     "Downloading version": "正在下载版本",
     "Auralyne update ready": "Auralyne 更新已就绪",
     "is downloaded. Restart Auralyne to install it — your chats, settings and models are kept.": "已下载。重启 Auralyne 进行安装——您的聊天、设置和模型都会保留。",
-    "Restart to install": "重启以安装"
+    "Restart to install": "重启以安装",
+    "Getting started": "开始使用",
+    "Dismiss": "关闭",
+    "Download local AI models from the marketplace.": "从市场下载本地 AI 模型。",
+    "MCP servers, skills and plugins extend what Auralyne can do.": "MCP 服务器、技能和插件扩展 Auralyne 的能力。",
+    "Group chats and files around a project.": "围绕项目分组聊天和文件。",
 };

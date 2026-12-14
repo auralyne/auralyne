@@ -895,5 +895,10 @@ export default {
     "Downloading version": "वर्शन डाउनलोड हो रहा है",
     "Auralyne update ready": "Auralyne अपडेट तैयार है",
     "is downloaded. Restart Auralyne to install it — your chats, settings and models are kept.": "डाउनलोड हो गया है। इसे इंस्टॉल करने के लिए Auralyne को पुनः प्रारंभ करें — आपकी चैट, सेटिंग्स और मॉडल बने रहते हैं।",
-    "Restart to install": "इंस्टॉल करने के लिए पुनः प्रारंभ करें"
+    "Restart to install": "इंस्टॉल करने के लिए पुनः प्रारंभ करें",
+    "Getting started": "शुरुआत करें",
+    "Dismiss": "खारिज करें",
+    "Download local AI models from the marketplace.": "मार्केटप्लेस से लोकल AI मॉडल डाउनलोड करें।",
+    "MCP servers, skills and plugins extend what Auralyne can do.": "MCP सर्वर, स्किल्स और प्लगइन Auralyne की क्षमताएँ बढ़ाते हैं।",
+    "Group chats and files around a project.": "किसी प्रोजेक्ट के आसपास चैट और फ़ाइलें समूहित करें।",
 };
