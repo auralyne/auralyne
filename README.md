@@ -28,7 +28,7 @@ Download the latest Auralyne desktop app:
 
 | Platform | Link |
 | --- | --- |
-| **Windows** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe) — NSIS installer (recommended) or [MSI](https://github.com/auralyne/auralyne/releases/latest) |
+| **Windows** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe) |
 | **Linux (AppImage)** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage) |
 | **Linux (deb)** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.deb) |
 
