@@ -162,10 +162,14 @@ impl LlamaClient {
     /// Get model capabilities from llama.cpp /props endpoint
     /// This provides authoritative capability data from the actually-loaded model
     pub async fn get_server_capabilities(&self) -> Result<Option<ModelCapabilitiesDetailed>> {
+        // Bounded wait: while llama-server is still loading a large model
+        // /props can stall for minutes — the file-based fallback in
+        // get_model_capabilities answers instantly, so don't block on it.
         let response = self
             .client
             .get(&format!("{}/props", self.base_url))
             .header("Authorization", &format!("Bearer {}", self.api_key))
+            .timeout(std::time::Duration::from_secs(4))
             .send()
             .await;
 
@@ -268,6 +272,7 @@ impl LlamaClient {
                             status,
                             enabled_by_default: false,
                             controllable,
+                            has_enable_thinking: template_has_enable_thinking,
                             // Effort levels come from the chat template
                             // itself: Qwen4 enumerates ('xhigh','high',
                             // 'low','off'), gpt-oss takes free-form
@@ -286,6 +291,7 @@ impl LlamaClient {
                             status: CapabilityStatus::Unsupported,
                             enabled_by_default: false,
                             controllable: false,
+                            has_enable_thinking: false,
                             effort_levels: vec![],
                             reason: "Template does not contain enable_thinking, <think|>, or thought channel".to_string(),
                         }

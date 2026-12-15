@@ -930,6 +930,31 @@ fn main() {
                 let db = app.state::<AppState>().db.clone();
                 let llama = app.state::<AppState>().llama.clone();
                 tauri::async_runtime::spawn(async move {
+                    // Grace period + runtime settle: the startup runtime
+                    // update check runs concurrently — spawning llama-server
+                    // while a runtime download/swap is in flight picks the
+                    // wrong binaries. Wait for active runtime work to drain
+                    // (bounded), then honor the autostart setting.
+                    tokio::time::sleep(std::time::Duration::from_secs(10)).await;
+                    for _ in 0..120 {
+                        let busy = runtime::manager()
+                            .map(|m| {
+                                matches!(
+                                    m.status().state,
+                                    runtime::RuntimeState::Downloading
+                                        | runtime::RuntimeState::Verifying
+                                        | runtime::RuntimeState::Extracting
+                                        | runtime::RuntimeState::PendingActivation
+                                        | runtime::RuntimeState::Activating
+                                        | runtime::RuntimeState::Cleaning
+                                )
+                            })
+                            .unwrap_or(false);
+                        if !busy {
+                            break;
+                        }
+                        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+                    }
                     let autostart = db
                         .get_user_settings()
                         .map(|s| s.llama_autostart)

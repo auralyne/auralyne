@@ -570,13 +570,30 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result
             .map_err(|e| format!("failed to spawn update helper: {}", e))?;
         return Ok(());
     }
-    std::process::Command::new(setup.as_str())
-        .args(["/S", "/R"])
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
+    // Visible handoff: a small console window tells the user an update is
+    // running while the app exits — previously the silent /S /R handoff
+    // looked like a crash (frozen window, then nothing). The installer is
+    // launched DETACHED via `start`, so closing this window early cannot
+    // kill the install; /S still kills Auralyne.exe itself and /R
+    // relaunches the new binary once done.
+    let bat = std::env::temp_dir().join(format!("auralyne-update-{}.bat", std::process::id()));
+    let script = format!(
+        "@echo off\r\n\
+         title Auralyne - mise a jour\r\n\
+         echo Installation de la mise a jour Auralyne...\r\n\
+         echo L'application va redemarrer automatiquement une fois terminee.\r\n\
+         start \"\" \"{}\" /S /R\r\n\
+         ping -n 21 127.0.0.1 >nul\r\n\
+         del \"%~f0\"\r\n",
+        setup
+    );
+    if let Err(e) = std::fs::write(&bat, script) {
+        return Err(format!("failed to write update helper script: {}", e));
+    }
+    std::process::Command::new("cmd")
+        .args(["/c", &display_path(&bat)])
         .spawn()
-        .map_err(|e| format!("failed to spawn update installer: {}", e))?;
+        .map_err(|e| format!("failed to spawn update helper: {}", e))?;
     Ok(())
 }
 

@@ -21,6 +21,10 @@ pub struct ThinkingCapability {
     pub status: CapabilityStatus,
     pub enabled_by_default: bool,
     pub controllable: bool,
+    /// Template reads an `enable_thinking` boolean kwarg (Qwen-style
+    /// on/off). False for effort-only templates like gpt-oss harmony,
+    /// where reasoning cannot be disabled — only its effort tuned.
+    pub has_enable_thinking: bool,
     pub effort_levels: Vec<String>,
     pub reason: String,
 }
@@ -56,6 +60,7 @@ impl Default for ThinkingCapability {
             status: CapabilityStatus::Unknown,
             enabled_by_default: false,
             controllable: false,
+            has_enable_thinking: false,
             effort_levels: Vec::new(),
             reason: "Not detected".to_string(),
         }
@@ -169,6 +174,7 @@ fn detect_thinking_capability(model_path: &std::path::Path) -> ThinkingCapabilit
             status: CapabilityStatus::Unknown,
             enabled_by_default: false,
             controllable: false,
+            has_enable_thinking: false,
             effort_levels: vec![],
             reason: "Chat template declares no thinking controls".to_string(),
         };
@@ -177,6 +183,7 @@ fn detect_thinking_capability(model_path: &std::path::Path) -> ThinkingCapabilit
         status: CapabilityStatus::Supported,
         enabled_by_default: false,
         controllable: true,
+        has_enable_thinking: info.has_enable_thinking,
         effort_levels: info.effort_levels.clone(),
         reason: format!(
             "Chat template: enable_thinking={}, reasoning_effort={}",

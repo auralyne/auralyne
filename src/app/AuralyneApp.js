@@ -58,6 +58,10 @@ class AuralyneApp {
         // kwarg and the chat template applies its own default.
         this.thinkingEffort = 'auto';
         this.thinkingEffortLevels = [];
+        // False for effort-only templates (gpt-oss harmony): reasoning
+        // cannot be toggled off, only its effort tuned — the effort picker
+        // must stay visible even when thinkingMode is off.
+        this.modelHasEnableThinking = true;
         // Picker "Vision" toggle: when false, models spawn without --mmproj
         // (text-only). Default on; persisted backend-side in user_settings.
         this.visionEnabled = localStorage.getItem('visionEnabled') !== 'false';
@@ -3991,6 +3995,7 @@ class AuralyneApp {
             this.thinkingEffortLevels = Array.isArray(capabilities?.thinking?.effort_levels)
                 ? capabilities.thinking.effort_levels.filter(l => typeof l === 'string' && l)
                 : [];
+            this.modelHasEnableThinking = capabilities?.thinking?.has_enable_thinking !== false;
             const savedEffort = localStorage.getItem(`thinkingEffort_${this.currentModel}`)
                 ?? localStorage.getItem('thinkingEffort');
             const effortValid = v => v === 'auto' || this.thinkingEffortLevels.includes(v);
@@ -4018,6 +4023,7 @@ class AuralyneApp {
             // On error, default to disabled
             this.thinkingMode = false;
             this.thinkingEffortLevels = [];
+            this.modelHasEnableThinking = true;
             this.updateThinkingEffortUI();
             const thinkingToggle = document.getElementById('thinking-mode-toggle');
             if (thinkingToggle) {
@@ -4035,7 +4041,11 @@ class AuralyneApp {
         const list = document.getElementById('thinking-effort-list');
         if (!trigger || !list) return;
         const levels = this.thinkingEffortLevels || [];
-        const show = this.thinkingMode && levels.length > 0;
+        // Effort-only models (no enable_thinking kwarg, e.g. gpt-oss
+        // harmony) always reason — the picker is their ONLY knob, so it
+        // stays visible regardless of the thinking toggle.
+        const show = levels.length > 0
+            && (this.thinkingMode || this.modelHasEnableThinking === false);
         trigger.classList.toggle('hidden', !show);
         if (!show) {
             if (this._composerKind === 'thinking') this.closeUserSheet();

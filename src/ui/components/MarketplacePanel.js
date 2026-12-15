@@ -331,10 +331,18 @@ export class MarketplacePanel {
         console.log('[Marketplace] open() called');
         this.isOpen = true;
         // Coming from the Extensions screen must land on the model
-        // library, not stay stuck on the plugins page.
+        // library, not stay stuck on the plugins page — and not on
+        // whatever view tab was last active either (view/detail can be
+        // stale from browsing before opening extensions).
         if (this.libraryPage === 'plugins') {
             this.libraryPage = 'home';
             this.plugins.kind = null;
+            this.view = 'discover';
+            this.detail = null;
+            this.categoryId = null;
+            // In-panel "back" must not resurrect the extensions page the
+            // user just left via the sidebar.
+            this.navHistory = [];
         }
         try {
             const chatContainer = document.querySelector('.chat-container');

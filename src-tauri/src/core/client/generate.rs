@@ -188,7 +188,21 @@ impl LlamaClient {
                     template_kwargs["reasoning_effort"] = serde_json::json!(effort);
                 }
             } else if !tpl_thinking.has_enable_thinking {
-                template_kwargs["reasoning_effort"] = serde_json::json!("low");
+                // Effort-only template (gpt-oss harmony): the effort picker
+                // is the user's only knob — honor an explicit selection
+                // instead of forcing "low". "auto"/unset keeps the minimal
+                // default.
+                let sel = self.params.reasoning_effort.as_str();
+                if !sel.is_empty() && sel != "auto" {
+                    let effort = if tpl_thinking.effort_levels.iter().any(|l| l == sel) {
+                        sel.to_string()
+                    } else {
+                        "low".to_string()
+                    };
+                    template_kwargs["reasoning_effort"] = serde_json::json!(effort);
+                } else {
+                    template_kwargs["reasoning_effort"] = serde_json::json!("low");
+                }
             }
         }
         request_body["chat_template_kwargs"] = template_kwargs;

@@ -569,7 +569,13 @@ impl LlamaClient {
 /// spawn (~100 ms) — cheap next to a multi-GB model load, and prevents
 /// passing an unknown flag that would abort startup on old runtimes.
 fn server_supports_media_path(server_path: &std::path::Path) -> bool {
-    match std::process::Command::new(server_path).arg("--help").output() {
+    let mut probe = std::process::Command::new(server_path);
+    probe.arg("--help");
+    // llama-server.exe is a console-subsystem binary: without this flag
+    // Windows pops a console window on EVERY server spawn — most visible
+    // as a flashing cmd right after the idle watchdog restarts the server.
+    crate::core::shell::no_console(&mut probe);
+    match probe.output() {
         Ok(out) => {
             let text = format!(
                 "{}{}",

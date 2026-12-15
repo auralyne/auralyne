@@ -88,27 +88,37 @@ pub async fn get_tool_calls_for_conversation(
 pub async fn get_model_capabilities(
     state: State<'_, AppState>,
 ) -> Result<ModelCapabilitiesDetailed, String> {
-    let llama = state.llama.lock().await;
-
-    // First try to get capabilities from the running server via /props
-    if let Ok(Some(server_caps)) = llama.get_server_capabilities().await {
-        println!("[CAPABILITY] Using server-reported capabilities from /props");
-        return Ok(server_caps);
-    }
-
-    // Fallback to file-based detection if server is not running or /props fails
-    println!("[CAPABILITY] Server not available or /props failed, using file-based detection");
-    drop(llama);
-
+    // File-based detection first: it reads the GGUF chat template and is
+    // effectively instant. Going through /props first made the thinking
+    // picker wait on a possibly-still-loading llama-server (no client
+    // timeout → minutes of "nothing displayed").
     let current_model = state.current_model.lock().await.clone();
     let models_dir = state.model_downloader.models_dir.clone();
-    let Some(model_path) =
-        crate::core::resolve_model_file(&models_dir, &current_model)
-    else {
-        return Err("Model file not found".to_string());
-    };
+    let model_path =
+        crate::core::resolve_model_file(&models_dir, &current_model);
 
-    let capabilities = crate::core::detect_model_capabilities(&model_path);
+    let mut capabilities = model_path
+        .as_deref()
+        .map(crate::core::detect_model_capabilities)
+        .unwrap_or_default();
+
+    // Enrich with the running server's /props where file-based detection
+    // is inconclusive (bounded 4s wait inside get_server_capabilities).
+    if capabilities.thinking.status == crate::core::CapabilityStatus::Unknown
+        || capabilities.vision.status == crate::core::CapabilityStatus::Unknown
+    {
+        let llama = state.llama.lock().await;
+        if let Ok(Some(server_caps)) = llama.get_server_capabilities().await {
+            println!("[CAPABILITY] Merging server-reported capabilities from /props");
+            if capabilities.thinking.status == crate::core::CapabilityStatus::Unknown {
+                capabilities.thinking = server_caps.thinking;
+            }
+            if capabilities.vision.status == crate::core::CapabilityStatus::Unknown {
+                capabilities.vision = server_caps.vision;
+            }
+        }
+    }
+
     Ok(capabilities)
 }
 

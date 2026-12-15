@@ -60,8 +60,11 @@ html[data-theme="light-plain"] {
     --text-primary: #23251e;
     --text-secondary: rgba(32,34,26,0.68);
     --text-tertiary: rgba(32,34,26,0.48);
-    --border: #c5ccbb;
-    --border-hover: #a9b394;
+    /* Borders must read against #e7e9de surfaces: the old #c5ccbb sat at
+       nearly the same luminance as card backgrounds, making settings
+       frames invisible in light themes. */
+    --border: #a9b394;
+    --border-hover: #8a967e;
     --accent: #8bc176;
     --accent-subtle: rgba(139,193,118,0.20);
     --bubble-bg: #e7e9de;
@@ -412,6 +415,80 @@ html[data-theme="light-plain"] .input-wrapper:has(.composer-panel:not(.hidden)):
 html[data-theme="light-nature"] .input-wrapper:has(.composer-panel:not(.hidden)):focus-within .composer-panel,
 html[data-theme="light-plain"] .input-wrapper:has(.composer-panel:not(.hidden)):focus-within .composer-panel {
     border-color: var(--border);
+}
+
+/* Remaining literal hairlines (white-alpha / #4a4a4a) on settings, GPU
+   and workspace surfaces are invisible on the sage paper background —
+   remap them to the semantic border token. */
+html[data-theme="light-nature"] .gpu-alloc-idle,
+html[data-theme="light-plain"] .gpu-alloc-idle,
+html[data-theme="light-nature"] .gpu-alloc-row,
+html[data-theme="light-plain"] .gpu-alloc-row,
+html[data-theme="light-nature"] .gpu-card,
+html[data-theme="light-plain"] .gpu-card,
+html[data-theme="light-nature"] .gpu-device-option,
+html[data-theme="light-plain"] .gpu-device-option,
+html[data-theme="light-nature"] .gpu-metric,
+html[data-theme="light-plain"] .gpu-metric,
+html[data-theme="light-nature"] .gpu-report,
+html[data-theme="light-plain"] .gpu-report,
+html[data-theme="light-nature"] .gpu-runtime-chip-off,
+html[data-theme="light-plain"] .gpu-runtime-chip-off,
+html[data-theme="light-nature"] .gpu-runtimes,
+html[data-theme="light-plain"] .gpu-runtimes,
+html[data-theme="light-nature"] .gpu-status-badge,
+html[data-theme="light-plain"] .gpu-status-badge,
+html[data-theme="light-nature"] .settings-back-btn,
+html[data-theme="light-plain"] .settings-back-btn,
+html[data-theme="light-nature"] .settings-badge-muted,
+html[data-theme="light-plain"] .settings-badge-muted,
+html[data-theme="light-nature"] .settings-btn-secondary,
+html[data-theme="light-plain"] .settings-btn-secondary,
+html[data-theme="light-nature"] .settings-danger-zone,
+html[data-theme="light-plain"] .settings-danger-zone,
+html[data-theme="light-nature"] .settings-global-context,
+html[data-theme="light-plain"] .settings-global-context,
+html[data-theme="light-nature"] .settings-model-card-meta,
+html[data-theme="light-plain"] .settings-model-card-meta,
+html[data-theme="light-nature"] .settings-profile-params,
+html[data-theme="light-plain"] .settings-profile-params,
+html[data-theme="light-nature"] .settings-textarea,
+html[data-theme="light-plain"] .settings-textarea,
+html[data-theme="light-nature"] .thinking-effort-trigger,
+html[data-theme="light-plain"] .thinking-effort-trigger,
+html[data-theme="light-nature"] .mode-picker-trigger,
+html[data-theme="light-plain"] .mode-picker-trigger,
+html[data-theme="light-nature"] .model-picker-trigger,
+html[data-theme="light-plain"] .model-picker-trigger,
+html[data-theme="light-nature"] .model-picker-footer,
+html[data-theme="light-plain"] .model-picker-footer,
+html[data-theme="light-nature"] .paste-preview-header,
+html[data-theme="light-plain"] .paste-preview-header,
+html[data-theme="light-nature"] .workspace-chats,
+html[data-theme="light-plain"] .workspace-chats,
+html[data-theme="light-nature"] .ws-field textarea,
+html[data-theme="light-plain"] .ws-field textarea,
+html[data-theme="light-nature"] .ws-folder-add,
+html[data-theme="light-plain"] .ws-folder-add,
+html[data-theme="light-nature"] .ws-modal-danger,
+html[data-theme="light-plain"] .ws-modal-danger {
+    border-color: var(--border);
+}
+html[data-theme="light-nature"] .settings-btn-secondary:hover,
+html[data-theme="light-plain"] .settings-btn-secondary:hover,
+html[data-theme="light-nature"] .thinking-effort-trigger:hover,
+html[data-theme="light-plain"] .thinking-effort-trigger:hover,
+html[data-theme="light-nature"] .mode-picker-trigger:hover,
+html[data-theme="light-plain"] .mode-picker-trigger:hover,
+html[data-theme="light-nature"] .model-picker-trigger:hover,
+html[data-theme="light-plain"] .model-picker-trigger:hover,
+html[data-theme="light-nature"] .ws-folder-add:hover,
+html[data-theme="light-plain"] .ws-folder-add:hover,
+html[data-theme="light-nature"] .settings-textarea:hover,
+html[data-theme="light-plain"] .settings-textarea:hover,
+html[data-theme="light-nature"] .ws-field textarea:hover,
+html[data-theme="light-plain"] .ws-field textarea:hover {
+    border-color: var(--border-hover);
 }
 
 /* Composer focus ring: dark halo -> light-appropriate ring */
