@@ -357,6 +357,19 @@ pub fn detect_devices(llama_dir: Option<&Path>) -> Vec<GpuDevice> {
     let nvidia_by_dxgi = match_nvidia_rows(&gpus, &nvidia_rows);
 
     gpus.iter()
+        .filter(|gpu| {
+            // Software rasterizers (Microsoft Basic Render Driver / WARP)
+            // and zero-memory virtual adapters ("CPU" entries exposed by
+            // some virtual-display drivers) are never usable inference
+            // targets — listing them as GPU cards is just noise.
+            if gpu.is_software {
+                return false;
+            }
+            let total = gpu.dedicated_memory_bytes
+                + gpu.dedicated_system_memory_bytes
+                + gpu.shared_memory_bytes;
+            total > 0
+        })
         .map(|gpu| {
             let mem = mem_by_index.get(&gpu.index);
             let nvidia = nvidia_by_dxgi.get(&gpu.index);

@@ -503,6 +503,24 @@ export class MarketplacePanel {
 
     closeDetail() { this.detail = null; this.render(); }
 
+    // Tab switch inside the model detail overlay: patch ONLY the tab
+    // body + active states in place. A full render() rebuilt the whole
+    // marketplace DOM and flashed the entire page for a tab change.
+    setDetailTab(tab) {
+        if (!this.detail || this.detail.tab === tab) return;
+        this.detail.tab = tab;
+        const detail = document.querySelector('.mp-overlay .mp-detail');
+        if (!detail) { this.render(); return; }
+        detail.querySelectorAll('.mp-tab').forEach(b => {
+            b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        const body = detail.querySelector('.mp-detail-body');
+        if (body) {
+            body.innerHTML = this.detailTabHTML(this.detail.model, tab);
+            this.resolveMediaImages(body);
+        }
+    }
+
     // Compatibility of the quant the user would actually install
     // (recommended_quant first). More honest than the best quant —
     // nearly every multi-quant repo has *some* tiny quant that fits.
@@ -2790,7 +2808,7 @@ export class MarketplacePanel {
                     break;
                 case 'detail': { const m = findModel(); if (m) this.openDetail(m); break; }
                 case 'detail-close': this.closeDetail(); break;
-                case 'detail-tab': if (this.detail) { this.detail.tab = el.dataset.tab; this.render(); } break;
+                case 'detail-tab': if (this.detail) this.setDetailTab(el.dataset.tab); break;
                 case 'overlay-close': if (e.target.classList.contains('mp-overlay')) this.closeDetail(); break;
                 case 'fav': { const m = findModel(); if (m) this.toggleFavorite(m); break; }
                 case 'fav-open': {

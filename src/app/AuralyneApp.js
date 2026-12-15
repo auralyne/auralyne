@@ -10,6 +10,7 @@ import { skillsPanel } from '../ui/components/SkillsPanel.js';
 import { onboardingPanel } from '../ui/components/OnboardingPanel.js';
 import { initWindowChrome, syncThemeWithOs } from '../ui/windowChrome.js';
 import { initUpdatePrompt } from '../ui/components/UpdatePrompt.js';
+import { initWhatsNew } from '../ui/components/WhatsNew.js';
 import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
 import tauriClient from '../backend/TauriClient.js';
 import auralyneLogo from '../assets/auralyne-logo.png';
@@ -282,6 +283,7 @@ class AuralyneApp {
         // (WebView2's prefers-color-scheme can disagree with the OS).
         initWindowChrome();
         initUpdatePrompt();
+        initWhatsNew();
         await Promise.race([
             syncThemeWithOs(),
             new Promise(r => setTimeout(r, 3000)),
@@ -649,43 +651,6 @@ class AuralyneApp {
     initWelcomeScreen() {
         this.updateWelcomeGreeting();
         this.initWelcomeChips();
-        this.initWelcomeCards();
-    }
-
-    // "Getting started" cards under the welcome input: shortcuts into the
-    // three places a new user most often needs (models, extensions,
-    // workspaces). Dismissible — the choice persists.
-    initWelcomeCards() {
-        const wrap = document.getElementById('welcome-cards');
-        if (!wrap) return;
-        if (localStorage.getItem('auralyne_welcome_cards') === 'dismissed') {
-            wrap.classList.add('hidden');
-            return;
-        }
-        wrap.querySelectorAll('.welcome-card').forEach(card => {
-            card.addEventListener('click', () => {
-                switch (card.dataset.action) {
-                    case 'marketplace':
-                        this.enterOverlayNavMode();
-                        marketplacePanel.open();
-                        break;
-                    case 'extensions':
-                        this.enterOverlayNavMode();
-                        marketplacePanel.openPlugins();
-                        break;
-                    case 'workspace':
-                        this.openWorkspaceModal(null);
-                        break;
-                }
-            });
-        });
-        const dismiss = document.getElementById('welcome-cards-dismiss');
-        if (dismiss) {
-            dismiss.addEventListener('click', () => {
-                wrap.classList.add('hidden');
-                localStorage.setItem('auralyne_welcome_cards', 'dismissed');
-            });
-        }
     }
 
     updateWelcomeGreeting() {
@@ -959,6 +924,19 @@ class AuralyneApp {
                 this.updateWelcomeScreen();
                 this.updateWelcomeGreeting();
             }
+            this.renderConversationList();
+        });
+
+        // Settings danger zone: bulk model/workspace deletion refreshes
+        // the model picker and the workspace sidebar.
+        window.addEventListener('auralyne:models-changed', async () => {
+            modelService.discover()
+                .then(ms => { this.availableModels = ms || []; })
+                .catch(() => {});
+            await this.loadModelsForPicker();
+        });
+        window.addEventListener('auralyne:workspaces-changed', async () => {
+            await this.loadWorkspaces();
             this.renderConversationList();
         });
 

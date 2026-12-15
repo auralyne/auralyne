@@ -331,6 +331,14 @@ pub fn init_app_handle(app: &tauri::AppHandle) {
     }
 }
 
+/// Emit an event on the main window from deep code paths that have no
+/// AppHandle (e.g. LlamaClient::stop_server). No-op before setup.
+pub fn emit_main_event(event: &str, payload: &str) {
+    if let Some(win) = main_window() {
+        let _ = win.emit(event, payload);
+    }
+}
+
 /// Tauri command: frontend submits the user's approval decision.
 #[tauri::command]
 pub fn submit_approval_response(

@@ -498,6 +498,102 @@ html[data-theme="light-plain"] .input-wrapper:focus-within {
     box-shadow: 0 0 0 3px rgba(139,193,118,0.14);
 }
 
+/* Light theme: pastel-on-pastel accents used across Settings cards were
+   unreadable (light green #a9d394, amber #fbbf24, red #ff8a80 on the sage
+   surfaces). Deepen them to ink-toned variants that keep the hue. */
+html[data-theme="light-nature"] .settings-badge,
+html[data-theme="light-plain"] .settings-badge {
+    background: rgba(74, 110, 52, 0.10);
+    color: #3f6b2e;
+    border-color: rgba(74, 110, 52, 0.28);
+}
+html[data-theme="light-nature"] .settings-badge-warn,
+html[data-theme="light-plain"] .settings-badge-warn {
+    background: rgba(150, 100, 20, 0.10);
+    color: #8a5f10;
+    border-color: rgba(150, 100, 20, 0.30);
+}
+html[data-theme="light-nature"] .settings-back-link,
+html[data-theme="light-plain"] .settings-back-link,
+html[data-theme="light-nature"] .settings-link-btn,
+html[data-theme="light-plain"] .settings-link-btn {
+    background: rgba(74, 110, 52, 0.08);
+    border-color: rgba(74, 110, 52, 0.25);
+    color: #3f6b2e;
+}
+html[data-theme="light-nature"] .settings-back-link:hover,
+html[data-theme="light-plain"] .settings-back-link:hover,
+html[data-theme="light-nature"] .settings-link-btn:hover,
+html[data-theme="light-plain"] .settings-link-btn:hover {
+    border-color: rgba(74, 110, 52, 0.5);
+    background: rgba(74, 110, 52, 0.14);
+    color: #2c4f20;
+}
+html[data-theme="light-nature"] .settings-btn-danger,
+html[data-theme="light-plain"] .settings-btn-danger {
+    background: rgba(178, 60, 52, 0.08);
+    color: #a83a30;
+    border-color: rgba(178, 60, 52, 0.32);
+}
+html[data-theme="light-nature"] .settings-btn-danger:hover,
+html[data-theme="light-plain"] .settings-btn-danger:hover {
+    background: rgba(178, 60, 52, 0.16);
+    border-color: rgba(178, 60, 52, 0.5);
+    color: #8f2f26;
+}
+html[data-theme="light-nature"] .settings-danger-title,
+html[data-theme="light-plain"] .settings-danger-title {
+    color: #a83a30;
+}
+html[data-theme="light-nature"] .settings-danger-row,
+html[data-theme="light-plain"] .settings-danger-row {
+    border-top-color: rgba(30, 30, 26, 0.08);
+}
+html[data-theme="light-nature"] .settings-danger-section,
+html[data-theme="light-plain"] .settings-danger-section {
+    border-color: rgba(178, 60, 52, 0.28);
+}
+html[data-theme="light-nature"] .settings-config-footer,
+html[data-theme="light-plain"] .settings-config-footer {
+    background: linear-gradient(to bottom, transparent, var(--bg-primary, #e7e9de) 30%);
+}
+/* GPU cards / alloc rows / device options: same white-alpha problem. */
+html[data-theme="light-nature"] .gpu-card,
+html[data-theme="light-plain"] .gpu-card,
+html[data-theme="light-nature"] .gpu-alloc,
+html[data-theme="light-plain"] .gpu-alloc,
+html[data-theme="light-nature"] .gpu-alloc-row,
+html[data-theme="light-plain"] .gpu-alloc-row,
+html[data-theme="light-nature"] .gpu-device-option,
+html[data-theme="light-plain"] .gpu-device-option,
+html[data-theme="light-nature"] .gpu-metric,
+html[data-theme="light-plain"] .gpu-metric {
+    background: rgba(30, 30, 26, 0.045);
+    border-color: var(--border);
+}
+html[data-theme="light-nature"] .gpu-status-badge.gpu-status-ready,
+html[data-theme="light-plain"] .gpu-status-badge.gpu-status-ready {
+    color: #3f7d33;
+    border-color: rgba(63, 125, 51, 0.35);
+    background: rgba(63, 125, 51, 0.10);
+}
+html[data-theme="light-nature"] .gpu-status-badge.gpu-status-busy,
+html[data-theme="light-plain"] .gpu-status-badge.gpu-status-busy {
+    color: #8a5f10;
+    border-color: rgba(150, 100, 20, 0.35);
+    background: rgba(150, 100, 20, 0.10);
+}
+html[data-theme="light-nature"] .gpu-status-badge.gpu-status-unavailable,
+html[data-theme="light-plain"] .gpu-status-badge.gpu-status-unavailable {
+    color: #a83a30;
+    border-color: rgba(178, 60, 52, 0.35);
+    background: rgba(178, 60, 52, 0.10);
+}
+html[data-theme="light-nature"] .gpu-vram-bar,
+html[data-theme="light-plain"] .gpu-vram-bar {
+    background: rgba(30, 30, 26, 0.12);
+}
+
 /* Theme picker in Settings */
 .theme-picker {
     display: flex; flex-direction: column; gap: 8px;
@@ -6658,6 +6754,8 @@ mark {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 8px;
     gap: 12px;
     margin-bottom: 16px;
 }
@@ -6690,14 +6788,32 @@ mark {
 }
 
 .settings-config-footer {
+    position: sticky;
+    bottom: 0;
     display: flex;
     justify-content: flex-end;
-    padding-top: 8px;
+    gap: 10px;
+    padding: 14px 0 18px;
+    margin-top: 6px;
+    background: linear-gradient(to bottom, transparent, var(--bg-primary, #141613) 30%);
 }
 
 .settings-config-actions {
     display: flex;
     gap: 10px;
+}
+
+.settings-config-head .settings-back-link {
+    font-size: 13.5px;
+    padding: 9px 18px;
+    align-self: center;
+}
+
+.settings-config-head-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 /* ===== Buttons ===== */
@@ -6755,6 +6871,51 @@ mark {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     padding-top: 14px;
     margin-top: 4px;
+}
+
+/* ===== Danger zone (bottom of Settings) ===== */
+.settings-danger-section {
+    border-color: rgba(229, 83, 75, 0.22);
+}
+
+.settings-danger-title {
+    color: #ff8a80;
+}
+
+.settings-danger-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-danger-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.settings-danger-row:first-child {
+    border-top: none;
+    padding-top: 2px;
+}
+
+.settings-danger-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settings-danger-info .settings-param-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.settings-danger-row .settings-btn {
+    flex-shrink: 0;
 }
 
 /* ===== Toast ===== */
@@ -6836,6 +6997,33 @@ mark {
     line-height: 1.6;
     color: var(--text-secondary);
     margin: 0 0 22px;
+}
+
+.settings-modal-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    margin: -4px 0 6px;
+}
+
+.settings-modal-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-primary, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: 9px;
+    outline: none;
+}
+
+.settings-modal-input:focus {
+    border-color: var(--accent-primary, #8fbf6f);
+    box-shadow: 0 0 0 3px rgba(143, 191, 111, 0.15);
 }
 
 .settings-modal-actions {
@@ -8843,7 +9031,7 @@ mark {
 
 .gpu-metrics {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
     gap: 8px;
 }
 
@@ -8864,6 +9052,9 @@ mark {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--text-tertiary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .gpu-metric-value {

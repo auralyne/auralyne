@@ -4,6 +4,13 @@ impl LlamaClient {
     pub async fn stop_server(&self) -> Result<()> {
         let mut process = self.server_process.lock().await;
         if let Some(mut child) = process.take() {
+            // Tell the frontend BEFORE the port dies: every stop_server
+            // call is intentional (idle watchdog, model switch, vision /
+            // placement / context reloads), so the health check must not
+            // raise "llama.cpp unreachable" for the coming gap. Emitting
+            // here — not after the kill — closes the race where a 2s
+            // health poll observes the dead port before the event lands.
+            crate::permissions::emit_main_event("llama_server_stopped", "stop");
             let pid = child.id().unwrap_or(0);
             println!("[LLAMA] Instantly killing PID: {}", pid);
             let _ = child.kill().await;

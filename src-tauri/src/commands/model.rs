@@ -842,3 +842,298 @@ pub async fn delete_model(model_id: String, state: State<'_, AppState>) -> Resul
     println!("[MARKETPLACE] Delete completed");
     Ok(())
 }
+
+// ---------- rename / bulk delete / factory reset ----------
+
+/// Sanitize a user-chosen model base name (the part before ".gguf" and
+/// before any "-00001-of-00002" shard suffix).
+fn sanitize_model_base_name(raw: &str) -> Result<String, String> {
+    let mut s = raw.trim().to_string();
+    if s.len() >= 5 && s[s.len() - 5..].eq_ignore_ascii_case(".gguf") {
+        s.truncate(s.len() - 5);
+    }
+    // A pasted full filename may still carry the "-00001-of-00002" shard
+    // suffix — the shard suffix is re-appended per file, so strip it here
+    // or the rename would produce "-of-00002-of-00002" doubled names.
+    if let Some((base, _)) = shard_split(s.trim_end()) {
+        s = base.to_string();
+    }
+    let s = s.trim().to_string();
+    if s.is_empty() {
+        return Err("Model name cannot be empty".to_string());
+    }
+    if s.chars().any(|c| {
+        matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') || c.is_control()
+    }) {
+        return Err("Model name contains invalid characters".to_string());
+    }
+    if s.len() > 120 {
+        return Err("Model name is too long (max 120 chars)".to_string());
+    }
+    Ok(s)
+}
+
+/// Split a GGUF stem into (model prefix, shard suffix).
+/// "Qwen-00001-of-00002" -> Some(("Qwen", "-00001-of-00002")).
+/// Returns None for non-sharded names.
+fn shard_split(stem: &str) -> Option<(&str, &str)> {
+    let (prefix, suffix) = stem.rsplit_once("-of-")?;
+    let (name_part, num) = prefix.rsplit_once('-')?;
+    if !num.is_empty()
+        && num.chars().all(|c| c.is_ascii_digit())
+        && !suffix.is_empty()
+        && suffix.chars().all(|c| c.is_ascii_digit())
+    {
+        Some((name_part, &stem[name_part.len()..]))
+    } else {
+        None
+    }
+}
+
+fn gguf_stem(file_name: &str) -> Option<&str> {
+    file_name
+        .strip_suffix(".gguf")
+        .or_else(|| file_name.strip_suffix(".GGUF"))
+}
+
+/// Rename a model: every shard of a sharded GGUF is renamed consistently
+/// (llama.cpp requires the `-0000N-of-0000M` pattern), the mmproj and any
+/// other sidecar files keep their names. All DB references keyed by the
+/// old file name (settings, GPU placement, inference stats, conversation
+/// model) are updated to the new primary file name.
+#[tauri::command]
+pub async fn rename_model(
+    old_name: String,
+    new_name: String,
+    state: State<'_, AppState>,
+) -> Result<String, String> {
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(old_path) = crate::core::resolve_model_file(&models_dir, &old_name) else {
+        return Err(format!("Model file not found: {}", old_name));
+    };
+    let new_base = sanitize_model_base_name(&new_name)?;
+
+    let dir = old_path
+        .parent()
+        .map(|p| p.to_path_buf())
+        .unwrap_or_else(|| models_dir.clone());
+    let old_file = old_path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| "Invalid model file name".to_string())?
+        .to_string();
+    let old_stem = gguf_stem(&old_file)
+        .ok_or_else(|| format!("Not a GGUF file: {}", old_file))?
+        .to_string();
+
+    // Renaming the loaded model: stop the server first — Windows keeps
+    // file handles on mmap'd weights and the rename would fail anyway.
+    let current = state.current_model.lock().await.clone();
+    let is_current = current == old_name;
+    if is_current {
+        let llama = state.llama.lock().await;
+        let _ = llama.stop_server().await;
+    }
+
+    // Collect (src, dst) pairs first so a name collision aborts BEFORE
+    // anything is moved.
+    let mut moves: Vec<(std::path::PathBuf, String)> = Vec::new();
+    if let Some((prefix, _)) = shard_split(&old_stem) {
+        let prefix = prefix.to_string();
+        let rd = std::fs::read_dir(&dir)
+            .map_err(|e| format!("Cannot list model directory: {}", e))?;
+        for entry in rd.flatten() {
+            let p = entry.path();
+            if !p.is_file() {
+                continue;
+            }
+            let Some(fname) = p.file_name().and_then(|n| n.to_str()) else { continue };
+            let Some(stem) = gguf_stem(fname) else { continue };
+            let Some((pfx, shard_suffix)) = shard_split(stem) else { continue };
+            if pfx == prefix {
+                moves.push((p.clone(), format!("{}{}.gguf", new_base, shard_suffix)));
+            }
+        }
+        if moves.is_empty() {
+            return Err("No shard files found for this model".to_string());
+        }
+    } else {
+        moves.push((old_path.clone(), format!("{}.gguf", new_base)));
+    }
+
+    for (_, dst) in &moves {
+        if dir.join(dst).exists() {
+            return Err(format!("A model named \"{}\" already exists", new_base));
+        }
+    }
+
+    let mut new_primary_name: Option<String> = None;
+    for (src, dst) in &moves {
+        let dst_path = dir.join(dst);
+        std::fs::rename(src, &dst_path)
+            .map_err(|e| format!("Failed to rename {}: {}", src.display(), e))?;
+        if src == &old_path {
+            new_primary_name = Some(dst.clone());
+        }
+    }
+    let new_model_name = new_primary_name.unwrap_or_else(|| moves[0].1.clone());
+
+    // Update every DB reference keyed by the old file name.
+    {
+        let conn = state.db.conn.lock().unwrap();
+        for sql in [
+            "UPDATE model_settings SET model_name = ?2 WHERE model_name = ?1",
+            "UPDATE model_gpu_placement SET model_name = ?2 WHERE model_name = ?1",
+            "UPDATE inference_metrics SET model_name = ?2 WHERE model_name = ?1",
+            "UPDATE conversations SET model = ?2 WHERE model = ?1",
+        ] {
+            let _ = conn.execute(sql, rusqlite::params![old_name, new_model_name]);
+        }
+    }
+
+    if is_current {
+        *state.current_model.lock().await = new_model_name.clone();
+    }
+    *state.discovered_models.lock().await = None;
+
+    println!(
+        "[MARKETPLACE] Renamed model {} -> {}",
+        old_name, new_model_name
+    );
+    Ok(new_model_name)
+}
+
+/// Delete EVERY downloaded model: stops llama-server first (open file
+/// handles would block deletion on Windows), removes all GGUF files and
+/// per-model directories under the models dir, and clears the settings /
+/// GPU-placement rows. Inference history is kept.
+#[tauri::command]
+pub async fn delete_all_models(state: State<'_, AppState>) -> Result<usize, String> {
+    {
+        let llama = state.llama.lock().await;
+        let _ = llama.stop_server().await;
+    }
+
+    let models_dir = state.model_downloader.models_dir.clone();
+    let mut deleted = 0usize;
+    let mut first_err: Option<String> = None;
+
+    if let Ok(rd) = std::fs::read_dir(&models_dir) {
+        for entry in rd.flatten() {
+            let p = entry.path();
+            let is_gguf = p
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(|e| e.eq_ignore_ascii_case("gguf"))
+                .unwrap_or(false);
+            let res = if p.is_dir() {
+                std::fs::remove_dir_all(&p)
+            } else if is_gguf {
+                std::fs::remove_file(&p)
+            } else {
+                continue;
+            };
+            match res {
+                Ok(()) => deleted += 1,
+                Err(e) => {
+                    if first_err.is_none() {
+                        first_err = Some(format!("{}: {}", p.display(), e));
+                    }
+                }
+            }
+        }
+    }
+
+    {
+        let conn = state.db.conn.lock().unwrap();
+        let _ = conn.execute("DELETE FROM model_settings", []);
+        let _ = conn.execute("DELETE FROM model_gpu_placement", []);
+    }
+    *state.current_model.lock().await = String::new();
+    *state.discovered_models.lock().await = None;
+
+    if let Some(e) = first_err {
+        println!("[MARKETPLACE] delete_all_models partial failure: {}", e);
+    }
+    println!("[MARKETPLACE] delete_all_models removed {} entries", deleted);
+    Ok(deleted)
+}
+
+/// Factory reset: wipes every user table, restores default settings,
+/// deletes every file under the data dir EXCEPT the llama.cpp runtime
+/// and the bundled ffmpeg (both are re-downloadable but huge), then the
+/// frontend relaunches the app so nothing stale survives in memory.
+#[tauri::command]
+pub async fn factory_reset(state: State<'_, AppState>) -> Result<(), String> {
+    {
+        let llama = state.llama.lock().await;
+        let _ = llama.stop_server().await;
+    }
+
+    // 1. Empty every user table, then restore the settings row to
+    //    factory defaults (the row must exist for UPDATEs to land).
+    {
+        let conn = state.db.conn.lock().unwrap();
+        let tables: Vec<String> = {
+            let mut stmt = conn
+                .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
+                .map_err(|e| e.to_string())?;
+            let rows = stmt
+                .query_map([], |r| r.get::<_, String>(0))
+                .map_err(|e| e.to_string())?;
+            rows.flatten().collect()
+        };
+        for table in &tables {
+            if table == "user_settings" {
+                continue;
+            }
+            conn.execute(&format!("DELETE FROM \"{}\"", table), [])
+                .map_err(|e| format!("Failed to clear {}: {}", table, e))?;
+        }
+        conn.execute("DELETE FROM user_settings", [])
+            .map_err(|e| e.to_string())?;
+        conn.execute(
+            "INSERT INTO user_settings (id, custom_instructions, use_default_instructions, developer_mode, inference_profile, updated_at)
+             VALUES (1, '', 1, 0, 'custom', ?1)",
+            [chrono::Utc::now().to_rfc3339()],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+
+    // 2. Clear in-memory MCP connectors so nothing keeps running with
+    //    wiped credentials until the relaunch.
+    {
+        let mut connectors = state.mcp_manager.connectors.lock().await;
+        connectors.clear();
+    }
+    *state.current_model.lock().await = String::new();
+    *state.discovered_models.lock().await = None;
+
+    // 3. Delete every file/dir under the data dir except runtime/ and
+    //    ffmpeg/ (re-downloadable but heavy) and the live SQLite files
+    //    (still open — the tables are already empty).
+    let models_dir = state.model_downloader.models_dir.clone();
+    let Some(data_dir) = models_dir.parent().map(|p| p.to_path_buf()) else {
+        return Err("Cannot resolve data directory".to_string());
+    };
+    if let Ok(rd) = std::fs::read_dir(&data_dir) {
+        for entry in rd.flatten() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            if name == "runtime" || name == "ffmpeg" || name.starts_with("auralyne.db") {
+                continue;
+            }
+            let p = entry.path();
+            let res = if p.is_dir() {
+                std::fs::remove_dir_all(&p)
+            } else {
+                std::fs::remove_file(&p)
+            };
+            if let Err(e) = res {
+                println!("[FACTORY-RESET] could not remove {}: {}", p.display(), e);
+            }
+        }
+    }
+
+    println!("[FACTORY-RESET] complete — frontend will relaunch");
+    Ok(())
+}

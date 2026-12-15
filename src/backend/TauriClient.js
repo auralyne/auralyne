@@ -347,6 +347,21 @@ class TauriClient {
         return await this.__TAURI__.invoke('delete_model', { modelId });
     }
 
+    async renameModel(oldName, newName) {
+        console.log('[TauriClient] Calling renameModel:', oldName, '->', newName);
+        return await this.__TAURI__.invoke('rename_model', { oldName, newName });
+    }
+
+    async deleteAllModels() {
+        console.log('[TauriClient] Calling deleteAllModels');
+        return await this.__TAURI__.invoke('delete_all_models');
+    }
+
+    async factoryReset() {
+        console.log('[TauriClient] Calling factoryReset');
+        return await this.__TAURI__.invoke('factory_reset');
+    }
+
     async cancelGeneration() {
         console.log('[TauriClient] Calling cancelGeneration');
         return await this.__TAURI__.invoke('cancel_generation');

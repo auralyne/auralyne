@@ -465,6 +465,47 @@ export class SettingsPanel {
         });
     }
 
+    // window.prompt() is unreliable in the WebView2 shell — use a real
+    // modal with a text input instead.
+    showInputModal({ title, label, initialValue, confirmLabel }) {
+        return new Promise((resolve) => {
+            const overlay = document.createElement('div');
+            overlay.className = 'settings-modal-overlay';
+            overlay.innerHTML = `
+                <div class="settings-modal" role="dialog" aria-modal="true">
+                    <h3 class="settings-modal-title"></h3>
+                    <label class="settings-modal-label"></label>
+                    <input type="text" class="settings-modal-input" />
+                    <div class="settings-modal-actions"></div>
+                </div>`;
+            overlay.querySelector('.settings-modal-title').textContent = title;
+            overlay.querySelector('.settings-modal-label').textContent = label;
+            const input = overlay.querySelector('.settings-modal-input');
+            input.value = initialValue || '';
+            const box = overlay.querySelector('.settings-modal-actions');
+            const done = (value) => { overlay.remove(); resolve(value); };
+            const mk = (text, value, primary) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `settings-btn ${primary ? 'settings-btn-primary' : 'settings-btn-secondary'}`;
+                btn.textContent = text;
+                btn.addEventListener('click', () => done(value === 'confirm' ? input.value : value));
+                box.appendChild(btn);
+                return btn;
+            };
+            mk(t('Cancel'), null);
+            const okBtn = mk(confirmLabel || t('Save'), 'confirm', true);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); done(input.value); }
+                if (e.key === 'Escape') done(null);
+            });
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) done(null); });
+            document.body.appendChild(overlay);
+            input.focus();
+            input.select();
+        });
+    }
+
     async guardUnsavedChanges(navigate) {
         if (!this.configDirty) { navigate(); return; }
         const choice = await this.showModal({
@@ -774,15 +815,6 @@ export class SettingsPanel {
                         value="${this.clampChatRetention(this.userSettings?.chat_retention_days)}" />
                     <p class="settings-hint">${t('Based on the last activity in each chat. The chat currently open is never deleted.')}</p>
                 </div>
-                <div class="settings-global-context settings-danger-zone">
-                    <div class="settings-param-head">
-                        <span class="settings-param-name">
-                            <span class="settings-param-label">${t('Delete all chats')}</span>
-                            ${this.infoIcon(t('Permanently deletes every conversation and its messages. Workspaces are kept but become empty.'))}
-                        </span>
-                        <button type="button" class="settings-btn settings-btn-danger" id="settings-delete-all-chats">${t('Delete all')}</button>
-                    </div>
-                </div>
             </div>
 
             <div class="settings-section">
@@ -819,6 +851,48 @@ export class SettingsPanel {
                         ${t('Re-run first-time setup')}
                     </button>
                     <p class="settings-hint">${t('Restarts the installation wizard (runtime check, model download). Your chats, settings and installed models are kept.')}</p>
+                </div>
+            </div>
+
+            <div class="settings-section settings-danger-section">
+                <h2 class="settings-section-title settings-danger-title">${t('Danger zone')}</h2>
+                <p class="settings-section-desc">${t('Irreversible actions — every button asks for confirmation and cannot be undone.')}</p>
+                <div class="settings-danger-list">
+                    <div class="settings-danger-row">
+                        <div class="settings-danger-info">
+                            <span class="settings-param-label">${t('Reset the entire app')}</span>
+                            ${this.infoIcon(t('Factory reset: wipes every chat, model, setting, MCP connection and workspace, then restarts the app like a fresh install. The llama.cpp runtime is kept.'))}
+                        </div>
+                        <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-reset">${t('Reset app')}</button>
+                    </div>
+                    <div class="settings-danger-row">
+                        <div class="settings-danger-info">
+                            <span class="settings-param-label">${t('Delete all chats')}</span>
+                            ${this.infoIcon(t('Permanently deletes every conversation and its messages. Workspaces are kept but become empty.'))}
+                        </div>
+                        <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-chats">${t('Delete all')}</button>
+                    </div>
+                    <div class="settings-danger-row">
+                        <div class="settings-danger-info">
+                            <span class="settings-param-label">${t('Delete all models')}</span>
+                            ${this.infoIcon(t('Permanently deletes every downloaded model file (several GB). They can be re-downloaded from the marketplace later.'))}
+                        </div>
+                        <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-models">${t('Delete all')}</button>
+                    </div>
+                    <div class="settings-danger-row">
+                        <div class="settings-danger-info">
+                            <span class="settings-param-label">${t('Delete all MCP connections')}</span>
+                            ${this.infoIcon(t('Removes every configured MCP server (Outlook, Drive, Discord…). Their tools disappear from chats immediately.'))}
+                        </div>
+                        <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-mcp">${t('Delete all')}</button>
+                    </div>
+                    <div class="settings-danger-row">
+                        <div class="settings-danger-info">
+                            <span class="settings-param-label">${t('Delete all workspaces')}</span>
+                            ${this.infoIcon(t('Permanently deletes every workspace and its files/instructions. Chats inside them are removed too.'))}
+                        </div>
+                        <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-workspaces">${t('Delete all')}</button>
+                    </div>
                 </div>
             </div>
         `;
@@ -1025,7 +1099,12 @@ export class SettingsPanel {
                         <h2 class="settings-config-name">${this.escapeHtml(name)}</h2>
                         <p class="settings-config-sub">${family ? `${this.escapeHtml(family)} · ` : ''}${t('Settings specific to this model — they take priority over the global profile.')}</p>
                     </div>
-                    ${installed ? '' : `<span class="settings-badge settings-badge-muted">${t('model removed')}</span>`}
+                    ${installed
+                        ? `<div class="settings-config-head-actions">
+                            <button class="settings-btn settings-btn-secondary" id="settings-config-rename" type="button">${t('Rename')}</button>
+                            <button class="settings-btn settings-btn-danger" id="settings-config-delete" type="button">${t('Delete')}</button>
+                        </div>`
+                        : `<span class="settings-badge settings-badge-muted">${t('model removed')}</span>`}
                 </div>
 
                 <div class="settings-config-grid">
@@ -1395,19 +1474,28 @@ export class SettingsPanel {
             });
         }
 
-        // Chats: delete every conversation at once
-        const deleteAllBtn = document.getElementById('settings-delete-all-chats');
-        if (deleteAllBtn) {
-            deleteAllBtn.addEventListener('click', async () => {
-                const ok = await this.showModal({
+        // Danger zone: five irreversible bulk actions, each behind a
+        // confirmation modal that spells out what will be lost.
+        const dangerConfirm = async ({ title, message, confirmLabel }) => {
+            const ok = await this.showModal({
+                title,
+                message: `${message} ${t('This action is irreversible.')}`,
+                actions: [
+                    { label: t('Cancel'), value: null },
+                    { label: confirmLabel, value: 'confirm', primary: true },
+                ],
+            });
+            return ok === 'confirm';
+        };
+
+        const dangerChats = document.getElementById('settings-danger-chats');
+        if (dangerChats) {
+            dangerChats.addEventListener('click', async () => {
+                if (!await dangerConfirm({
                     title: t('Delete all chats?'),
-                    message: t('Every conversation and its messages will be permanently deleted. Workspaces are kept but become empty. This cannot be undone.'),
-                    actions: [
-                        { label: t('Cancel'), value: null },
-                        { label: t('Delete all'), value: 'delete', primary: true },
-                    ],
-                });
-                if (ok !== 'delete') return;
+                    message: t('Every conversation and its messages will be permanently deleted. Workspaces are kept but become empty.'),
+                    confirmLabel: t('Delete all'),
+                })) return;
                 try {
                     const count = await settingsService.deleteAllChats();
                     this.showToast(`${count} ${t('chat(s) deleted')}`);
@@ -1415,6 +1503,106 @@ export class SettingsPanel {
                 } catch (e) {
                     console.error('[Settings] delete all chats failed:', e);
                     this.showToast(t('Failed to delete chats'));
+                }
+            });
+        }
+
+        const dangerModels = document.getElementById('settings-danger-models');
+        if (dangerModels) {
+            dangerModels.addEventListener('click', async () => {
+                if (!await dangerConfirm({
+                    title: t('Delete all models?'),
+                    message: t('Every downloaded model file will be permanently deleted (several GB). llama-server is stopped first. You can re-download models from the marketplace later.'),
+                    confirmLabel: t('Delete all'),
+                })) return;
+                dangerModels.disabled = true;
+                try {
+                    const n = await tauriClient.deleteAllModels();
+                    this.showToast(`${n} ${t('model(s) deleted')}`);
+                    this.installedModels = [];
+                    this.modelStats = [];
+                    window.dispatchEvent(new CustomEvent('auralyne:models-changed'));
+                    this.render();
+                } catch (e) {
+                    console.error('[Settings] delete all models failed:', e);
+                    this.showToast(t('Failed to delete models: ') + e);
+                } finally {
+                    dangerModels.disabled = false;
+                }
+            });
+        }
+
+        const dangerMcp = document.getElementById('settings-danger-mcp');
+        if (dangerMcp) {
+            dangerMcp.addEventListener('click', async () => {
+                if (!await dangerConfirm({
+                    title: t('Delete all MCP connections?'),
+                    message: t('Every configured MCP server will be removed, including their stored credentials and OAuth tokens. Their tools disappear from chats immediately.'),
+                    confirmLabel: t('Delete all'),
+                })) return;
+                dangerMcp.disabled = true;
+                try {
+                    const connectors = await tauriClient.getMcpConnectors();
+                    let removed = 0;
+                    for (const c of connectors || []) {
+                        try { await tauriClient.removeMcpConnector(c.id); removed++; }
+                        catch (e) { console.error('[Settings] remove connector failed:', c.id, e); }
+                    }
+                    this.showToast(`${removed} ${t('MCP connection(s) deleted')}`);
+                } catch (e) {
+                    console.error('[Settings] delete MCP connections failed:', e);
+                    this.showToast(t('Failed to delete MCP connections'));
+                } finally {
+                    dangerMcp.disabled = false;
+                }
+            });
+        }
+
+        const dangerWorkspaces = document.getElementById('settings-danger-workspaces');
+        if (dangerWorkspaces) {
+            dangerWorkspaces.addEventListener('click', async () => {
+                if (!await dangerConfirm({
+                    title: t('Delete all workspaces?'),
+                    message: t('Every workspace and its files, instructions and chats will be permanently deleted.'),
+                    confirmLabel: t('Delete all'),
+                })) return;
+                dangerWorkspaces.disabled = true;
+                try {
+                    const workspaces = await tauriClient.getAllWorkspaces(true);
+                    let removed = 0;
+                    for (const w of workspaces || []) {
+                        try { await tauriClient.deleteWorkspace(w.id); removed++; }
+                        catch (e) { console.error('[Settings] delete workspace failed:', w.id, e); }
+                    }
+                    this.showToast(`${removed} ${t('workspace(s) deleted')}`);
+                    window.dispatchEvent(new CustomEvent('auralyne:workspaces-changed'));
+                } catch (e) {
+                    console.error('[Settings] delete workspaces failed:', e);
+                    this.showToast(t('Failed to delete workspaces'));
+                } finally {
+                    dangerWorkspaces.disabled = false;
+                }
+            });
+        }
+
+        const dangerReset = document.getElementById('settings-danger-reset');
+        if (dangerReset) {
+            dangerReset.addEventListener('click', async () => {
+                if (!await dangerConfirm({
+                    title: t('Reset the entire app?'),
+                    message: t('This wipes EVERYTHING: all chats, all downloaded models, all settings, all MCP connections and all workspaces — like a fresh install. The app will restart immediately.'),
+                    confirmLabel: t('Reset everything'),
+                })) return;
+                dangerReset.disabled = true;
+                try {
+                    await tauriClient.factoryReset();
+                    localStorage.setItem('auralyne_onboarding_force', '1');
+                    const { relaunch } = await import('@tauri-apps/api/process');
+                    await relaunch();
+                } catch (e) {
+                    console.error('[Settings] factory reset failed:', e);
+                    this.showToast(t('Reset failed: ') + e);
+                    dangerReset.disabled = false;
                 }
             });
         }
@@ -1499,6 +1687,75 @@ export class SettingsPanel {
 
         const reset = document.getElementById('settings-config-reset');
         if (reset) reset.addEventListener('click', () => this.resetModelConfig());
+
+        const renameBtn = document.getElementById('settings-config-rename');
+        if (renameBtn) renameBtn.addEventListener('click', () => this.renameModelPrompt());
+
+        const deleteBtn = document.getElementById('settings-config-delete');
+        if (deleteBtn) deleteBtn.addEventListener('click', () => this.deleteModelPrompt());
+    }
+
+    async renameModelPrompt() {
+        const current = this.configModel;
+        // Suggest the real file stem (minus .gguf and the -0000N-of-0000M
+        // shard suffix) — the display name loses info like the quant tag.
+        const base = String(current).split(/[\\/]/).pop()
+            .replace(/\.gguf$/i, '')
+            .replace(/-\d{5}-of-\d{5}$/, '');
+        const name = await this.showInputModal({
+            title: t('Rename model'),
+            label: t('New name'),
+            initialValue: base,
+            confirmLabel: t('Rename'),
+        });
+        if (name == null) return;
+        const trimmed = String(name).trim();
+        if (!trimmed || trimmed === base) return;
+        try {
+            const newName = await tauriClient.renameModel(current, trimmed);
+            this.showToast(t('Model renamed'));
+            // The model key changed — drop cached settings and reload the
+            // config page under the new name when it still resolves.
+            this.configSettings = null;
+            this.configDirty = false;
+            const wasCurrent = this.gpuAllocation?.model_name === current;
+            this.configModel = newName;
+            this.installedModels = (this.installedModels || []).map(m =>
+                m.name === current ? { ...m, name: newName } : m);
+            if (wasCurrent && this.gpuAllocation) this.gpuAllocation.model_name = newName;
+            window.dispatchEvent(new CustomEvent('auralyne:models-changed'));
+            this.openModelConfig(newName);
+        } catch (e) {
+            console.error('[Settings] rename model failed:', e);
+            this.showToast(t('Rename failed: ') + e, true);
+        }
+    }
+
+    async deleteModelPrompt() {
+        const name = this.configModel;
+        const ok = await this.showModal({
+            title: t('Delete this model?'),
+            message: t('"{model}" and its files will be permanently deleted. This cannot be undone.', { model: this.displayModelName(name) }),
+            actions: [
+                { label: t('Cancel'), value: null },
+                { label: t('Delete'), value: 'delete', primary: true },
+            ],
+        });
+        if (ok !== 'delete') return;
+        try {
+            await tauriClient.deleteModel(name);
+            this.showToast(t('Model deleted'));
+            window.dispatchEvent(new CustomEvent('auralyne:models-changed'));
+            this.view = VIEW_ALL_MODELS;
+            this.configModel = null;
+            this.configDirty = false;
+            this.configSettings = null;
+            this.installedModels = (this.installedModels || []).filter(m => m.name !== name);
+            this.render();
+        } catch (e) {
+            console.error('[Settings] delete model failed:', e);
+            this.showToast(t('Delete failed: ') + e, true);
+        }
     }
 
     collectConfigSettings() {

@@ -491,6 +491,12 @@ impl RuntimeManager {
                     Some(&app),
                 );
                 self.emit_status(&app);
+
+                // Auto-activate instead of waiting for the next launch:
+                // the user would otherwise keep inference on the previous
+                // (possibly CPU-only) backend until they restart the app.
+                // mark_activated inside refreshes the status to ACTIVE.
+                self.try_activate_now(&app).await;
             }
             Err(e) => {
                 // Clean partial download on hard failure.
@@ -572,6 +578,50 @@ impl RuntimeManager {
         }
         if let Some(h) = app {
             self.emit_status(h);
+        }
+    }
+
+    /// Activate a freshly staged runtime immediately instead of waiting
+    /// for the next launch. Repoints llama_path and stops any running
+    /// llama-server so the next model load spawns the new backend
+    /// (e.g. Vulkan instead of the CPU-only build installed at startup).
+    async fn try_activate_now(&self, app: &AppHandle) {
+        match activate::activate_pending(&self.paths) {
+            Ok(true) => {
+                crate::logging::log_info_backend(
+                    "[Runtime] staged runtime activated mid-session",
+                );
+                let active = self.paths.active.clone();
+                let state = app.state::<crate::core::AppState>();
+                *state.llama_path.lock().await = active;
+                // A running server still executes the OLD runtime binary —
+                // stop it so the next message cold-starts on the new one.
+                let running = {
+                    let llama = state.llama.lock().await;
+                    matches!(llama.health_check().await, Ok(true))
+                };
+                if running {
+                    let llama = state.llama.lock().await;
+                    if let Err(e) = llama.stop_server().await {
+                        crate::logging::log_info_backend(&format!(
+                            "[Runtime] failed to stop llama-server for runtime swap: {}",
+                            e
+                        ));
+                    } else {
+                        crate::logging::log_info_backend(
+                            "[Runtime] stopped llama-server — it will respawn on the new runtime",
+                        );
+                    }
+                }
+                self.mark_activated(Some(app));
+            }
+            Ok(false) => {}
+            Err(e) => {
+                crate::logging::log_info_backend(&format!(
+                    "[Runtime] mid-session activation failed: {}",
+                    e
+                ));
+            }
         }
     }
 
