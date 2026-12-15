@@ -91,6 +91,7 @@ enum GgufVal {
     Str(String),
     U32(u32),
     U64(u64),
+    Bool(bool),
 }
 
 /// Read one GGUF value; arrays and exotic types are skipped.
@@ -99,6 +100,7 @@ fn read_val(b: &[u8], o: &mut usize, vtype: u32) -> Option<GgufVal> {
         8 => rd_str(b, o).map(|s| GgufVal::Str(s.to_string())),
         4 => rd_u32(b, o).map(GgufVal::U32),
         10 => rd_u64(b, o).map(GgufVal::U64),
+        7 => b.get(*o).map(|v| { *o += 1; GgufVal::Bool(*v != 0) }),
         _ => { skip_value(b, o, vtype)?; None }
     }
 }
@@ -314,6 +316,38 @@ pub fn read_chat_template(path: &std::path::Path) -> Option<String> {
         skip_value_r(&mut r, vtype)?;
     }
     None
+}
+
+/// Which encoders an mmproj (multimodal projector) GGUF carries.
+/// mtmd writes `clip.has_vision_encoder` / `clip.has_audio_encoder`
+/// ONLY when true — a missing key means the encoder is absent, but a
+/// truncated header read could hide it, so `complete` reports whether
+/// the whole KV section fit in the buffer.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ClipEncoders {
+    pub vision: bool,
+    pub audio: bool,
+    pub complete: bool,
+}
+
+/// Read `clip.has_vision_encoder` / `clip.has_audio_encoder` from a
+/// local GGUF (typically an mmproj file). Works on any GGUF: the keys
+/// simply won't exist on text-only models.
+pub fn read_clip_encoders(path: &std::path::Path) -> Option<ClipEncoders> {
+    let f = std::fs::File::open(crate::paths::fs_friendly(path)).ok()?;
+    let mut buf = Vec::new();
+    f.take(MAX_HEADER_BYTES).read_to_end(&mut buf).ok()?;
+    // A full buffer may mean the KV section was cut off — encoder keys
+    // could be hiding past the cap. Projector headers are tiny, so this
+    // is only a guard for pathological files.
+    let complete = (buf.len() as u64) < MAX_HEADER_BYTES;
+    let map = metadata_map(&buf)?;
+    let has = |k: &str| matches!(map.get(k), Some(GgufVal::Bool(true)));
+    Some(ClipEncoders {
+        vision: has("clip.has_vision_encoder"),
+        audio: has("clip.has_audio_encoder"),
+        complete,
+    })
 }
 
 /// GGUF `general.file_type` → human quant label (llama_ftype enum).

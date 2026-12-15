@@ -901,4 +901,8 @@ export default {
     "Download local AI models from the marketplace.": "मार्केटप्लेस से लोकल AI मॉडल डाउनलोड करें।",
     "MCP servers, skills and plugins extend what Auralyne can do.": "MCP सर्वर, स्किल्स और प्लगइन Auralyne की क्षमताएँ बढ़ाते हैं।",
     "Group chats and files around a project.": "किसी प्रोजेक्ट के आसपास चैट और फ़ाइलें समूहित करें।",
+    "This model supports multimodal input but it is disabled. Enable it to send images, videos and audio.": "यह मॉडल मल्टीमॉडल इनपुट सपोर्ट करता है लेकिन यह डिसेबल है। इमेज, वीडियो और ऑडियो भेजने के लिए इसे एनेबल करें।",
+    "Multimodal not supported": "मल्टीमॉडल सपोर्टेड नहीं है",
+    "The current model does not support {kind} analysis.": "वर्तमान मॉडल {kind} एनालिसिस सपोर्ट नहीं करता।",
+    "Select a multimodal model (e.g. Qwen2.5-VL, Qwen3-Omni, Voxtral) to attach media files.": "मीडिया फ़ाइलें जोड़ने के लिए एक मल्टीमॉडल मॉडल चुनें (जैसे Qwen2.5-VL, Qwen3-Omni, Voxtral)।",
 };

@@ -139,102 +139,155 @@ pub async fn send_message(
         attachment_paths.retain(|p| seen.insert(p.clone()));
     }
 
-    // --- Vision: image/video attachments take the mtmd path -------------
+    // --- Multimodal: image/video/audio attachments take the mtmd path -
     // Media files are validated (extension + magic bytes + size), encoded
     // as base64 and attached to the CURRENT user message as `image_url` /
-    // `input_video` content parts. Documents keep the text-extraction path.
-    let has_media = attachment_paths.iter().any(|p| {
-        std::path::Path::new(p)
+    // `input_video` / `input_audio` content parts. Documents keep the
+    // text-extraction path.
+    let media_kind_of = |p: &str| -> Option<&'static str> {
+        let ext = std::path::Path::new(p)
             .extension()
             .and_then(|e| e.to_str())
-            .map(|ext| {
-                crate::vision::is_image_extension(ext) || crate::vision::is_video_extension(ext)
-            })
-            .unwrap_or(false)
-    });
+            .unwrap_or("");
+        if crate::vision::is_image_extension(ext) {
+            Some("image")
+        } else if crate::vision::is_video_extension(ext) {
+            Some("video")
+        } else if crate::vision::is_audio_extension(ext) {
+            Some("audio")
+        } else {
+            None
+        }
+    };
+    let has_media = attachment_paths.iter().any(|p| media_kind_of(p).is_some());
     let mut prepared_images: Vec<crate::vision::PreparedImage> = Vec::new();
     let mut prepared_videos: Vec<crate::vision::PreparedVideo> = Vec::new();
+    let mut prepared_audios: Vec<crate::vision::PreparedAudio> = Vec::new();
     let mut document_paths: Vec<String> = Vec::new();
     if has_media {
-        // Gate on the loaded model's GGUF-detected vision capability.
-        let detection = {
+        // Per-modality gate on the loaded model's GGUF-detected
+        // capabilities: the mmproj's clip.has_*_encoder keys decide,
+        // with architecture families as fallback.
+        let media_caps = {
             let llama = state.llama.lock().await;
-            llama.vision_detection()
+            crate::vision::detect_media_capabilities(llama.current_model_path())
         };
-        use crate::vision::VisionState as VS;
-        match detection.state {
-            VS::VisionExternal => {}
-            VS::VisionExternalMissing => {
-                return Err(crate::vision::error::component_missing(
-                    &current_model,
-                    "model directory",
-                )
-                .to_string());
+        use crate::core::CapabilityStatus as CS;
+        let mut need = [false; 3]; // image, video, audio
+        for p in &attachment_paths {
+            match media_kind_of(p) {
+                Some("image") => need[0] = true,
+                Some("video") => need[1] = true,
+                Some("audio") => need[2] = true,
+                _ => {}
             }
-            _ => {
-                return Err(crate::vision::error::not_supported(
-                    &current_model,
-                    &detection.reason,
-                )
-                .to_string());
+        }
+        // No projector at all is a different failure than "wrong
+        // modality": surface the missing-component error for it.
+        if media_caps.image == CS::Unsupported
+            && media_caps.video == CS::Unsupported
+            && media_caps.audio == CS::Unsupported
+            && media_caps.reason.contains("no mmproj")
+        {
+            return Err(crate::vision::error::component_missing(
+                &current_model,
+                "mmproj projector",
+            )
+            .to_string());
+        }
+        for (flag, status, label) in [
+            (need[0], &media_caps.image, "image"),
+            (need[1], &media_caps.video, "video"),
+            (need[2], &media_caps.audio, "audio"),
+        ] {
+            if !flag {
+                continue;
+            }
+            if *status != CS::Supported {
+                let detail = if *status == CS::Unknown {
+                    format!("{} capability could not be verified ({})", label, media_caps.reason)
+                } else {
+                    format!("{} input requires a model whose projector supports {} ({})", label, label, media_caps.reason)
+                };
+                return Err(crate::vision::error::not_supported(&current_model, &detail).to_string());
             }
         }
 
         let mut image_count = 0usize;
         let mut video_count = 0usize;
+        let mut audio_count = 0usize;
         for p in &attachment_paths {
-            let ext = std::path::Path::new(p)
-                .extension()
-                .and_then(|e| e.to_str())
-                .unwrap_or("");
-            if crate::vision::is_video_extension(ext) {
-                video_count += 1;
-                if video_count > crate::vision::video::MAX_VIDEOS_PER_MESSAGE {
-                    return Err(crate::vision::error::image_invalid(
-                        "(message)",
-                        &format!(
-                            "too many videos: max {} per message",
-                            crate::vision::video::MAX_VIDEOS_PER_MESSAGE
-                        ),
-                    )
-                    .to_string());
-                }
-                match crate::vision::prepare_video(std::path::Path::new(p)) {
-                    Ok(vid) => {
-                        println!(
-                            "[VISION] prepared video '{}' ({} bytes, {})",
-                            vid.file_name, vid.size_bytes, vid.mime
-                        );
-                        prepared_videos.push(vid);
+            match media_kind_of(p) {
+                Some("video") => {
+                    video_count += 1;
+                    if video_count > crate::vision::video::MAX_VIDEOS_PER_MESSAGE {
+                        return Err(crate::vision::error::image_invalid(
+                            "(message)",
+                            &format!(
+                                "too many videos: max {} per message",
+                                crate::vision::video::MAX_VIDEOS_PER_MESSAGE
+                            ),
+                        )
+                        .to_string());
                     }
-                    Err(e) => return Err(e.to_string()),
+                    match crate::vision::prepare_video(std::path::Path::new(p)) {
+                        Ok(vid) => {
+                            println!(
+                                "[VISION] prepared video '{}' ({} bytes, {})",
+                                vid.file_name, vid.size_bytes, vid.mime
+                            );
+                            prepared_videos.push(vid);
+                        }
+                        Err(e) => return Err(e.to_string()),
+                    }
                 }
-                continue;
-            }
-            if !crate::vision::is_image_extension(ext) {
-                document_paths.push(p.clone());
-                continue;
-            }
-            image_count += 1;
-            if image_count > crate::vision::image::MAX_IMAGES_PER_MESSAGE {
-                return Err(crate::vision::error::image_invalid(
-                    "(message)",
-                    &format!(
-                        "too many images: max {} per message",
-                        crate::vision::image::MAX_IMAGES_PER_MESSAGE
-                    ),
-                )
-                .to_string());
-            }
-            match crate::vision::prepare_image(std::path::Path::new(p), max_image_dimension) {
-                Ok(img) => {
-                    println!(
-                        "[VISION] prepared image '{}' ({} bytes, {})",
-                        img.file_name, img.size_bytes, img.mime
-                    );
-                    prepared_images.push(img);
+                Some("audio") => {
+                    audio_count += 1;
+                    if audio_count > crate::vision::audio::MAX_AUDIOS_PER_MESSAGE {
+                        return Err(crate::vision::error::image_invalid(
+                            "(message)",
+                            &format!(
+                                "too many audio files: max {} per message",
+                                crate::vision::audio::MAX_AUDIOS_PER_MESSAGE
+                            ),
+                        )
+                        .to_string());
+                    }
+                    match crate::vision::prepare_audio(std::path::Path::new(p)) {
+                        Ok(aud) => {
+                            println!(
+                                "[VISION] prepared audio '{}' ({} bytes, {})",
+                                aud.file_name, aud.size_bytes, aud.mime
+                            );
+                            prepared_audios.push(aud);
+                        }
+                        Err(e) => return Err(e.to_string()),
+                    }
                 }
-                Err(e) => return Err(e.to_string()),
+                Some("image") => {
+                    image_count += 1;
+                    if image_count > crate::vision::image::MAX_IMAGES_PER_MESSAGE {
+                        return Err(crate::vision::error::image_invalid(
+                            "(message)",
+                            &format!(
+                                "too many images: max {} per message",
+                                crate::vision::image::MAX_IMAGES_PER_MESSAGE
+                            ),
+                        )
+                        .to_string());
+                    }
+                    match crate::vision::prepare_image(std::path::Path::new(p), max_image_dimension) {
+                        Ok(img) => {
+                            println!(
+                                "[VISION] prepared image '{}' ({} bytes, {})",
+                                img.file_name, img.size_bytes, img.mime
+                            );
+                            prepared_images.push(img);
+                        }
+                        Err(e) => return Err(e.to_string()),
+                    }
+                }
+                _ => document_paths.push(p.clone()),
             }
         }
     } else {
@@ -318,6 +371,7 @@ pub async fn send_message(
         || !paste_block.is_empty()
         || !prepared_images.is_empty()
         || !prepared_videos.is_empty()
+        || !prepared_audios.is_empty()
     {
         let mut enhanced = content.clone();
         for att_content in &attachment_contents {
@@ -335,6 +389,9 @@ pub async fn send_message(
         }
         for vid in &prepared_videos {
             enhanced.push_str(&crate::vision::video::history_marker(vid));
+        }
+        for aud in &prepared_audios {
+            enhanced.push_str(&crate::vision::audio::history_marker(aud));
         }
         enhanced.push_str(&paste_block);
         enhanced
@@ -899,7 +956,7 @@ Current mode: Code — full development access.
             .find(|(_, m)| m.get("role").and_then(|r| r.as_str()) == Some("user"))
             .map(|(i, _)| i)
         {
-            if !prepared_images.is_empty() || !prepared_videos.is_empty() {
+            if !prepared_images.is_empty() || !prepared_videos.is_empty() || !prepared_audios.is_empty() {
                 let msg = &mut chat_messages[last_user_idx];
                 let text = msg
                     .get("content")
@@ -916,11 +973,17 @@ Current mode: Code — full development access.
                         .iter()
                         .map(crate::vision::video::video_content_part),
                 );
+                parts.extend(
+                    prepared_audios
+                        .iter()
+                        .map(crate::vision::audio::audio_content_part),
+                );
                 msg["content"] = serde_json::json!(parts);
                 println!(
-                    "[VISION] attached {} image(s) + {} video(s) to current turn",
+                    "[VISION] attached {} image(s) + {} video(s) + {} audio(s) to current turn",
                     prepared_images.len(),
-                    prepared_videos.len()
+                    prepared_videos.len(),
+                    prepared_audios.len()
                 );
             }
         }

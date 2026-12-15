@@ -26,6 +26,8 @@ const MAX_TOTAL_SIZE: u64 = 200 * 1024 * 1024; // 200 MB (videos are heavy)
 fn max_size_for(extension: &str) -> u64 {
     if crate::vision::is_video_extension(extension) {
         crate::vision::video::MAX_VIDEO_BYTES
+    } else if crate::vision::is_audio_extension(extension) {
+        crate::vision::audio::MAX_AUDIO_BYTES
     } else {
         MAX_FILE_SIZE
     }
@@ -86,14 +88,16 @@ fn validate_file(path: &PathBuf) -> Result<SelectedFile, String> {
     let mime_type = detect_mime_type(&extension);
 
     // Check if format is supported: text/code + universal documents +
-    // mtmd-decodable images (png/jpg/webp/gif/bmp) and ffmpeg-decodable
-    // videos. Media support is gated again at send time by the loaded
-    // model's vision capability.
+    // mtmd-decodable media (images, ffmpeg videos, miniaudio audio).
+    // Media support is gated again at send time by the loaded model's
+    // per-modality capabilities.
     let ext = extension.as_str();
     let is_image = crate::vision::is_image_extension(ext);
     let is_video = crate::vision::is_video_extension(ext);
+    let is_audio = crate::vision::is_audio_extension(ext);
     if !is_image
         && !is_video
+        && !is_audio
         && !TEXT_EXTENSIONS.contains(&ext)
         && !PDF_EXTENSIONS.contains(&ext)
         && !crate::documents::is_document_extension(ext)
@@ -101,7 +105,7 @@ fn validate_file(path: &PathBuf) -> Result<SelectedFile, String> {
         return Err(format!(
             "File type '.{}' is not supported. Supported: text, code, PDF, Office \
              (docx/pptx/xlsx), LibreOffice (odt/ods/odp), EPUB, EML, RTF, SQLite, \
-             images and videos (mp4/mov/mkv/webm/...)",
+             images, videos (mp4/mov/mkv/webm/...) and audio (mp3/wav/flac/ogg)",
             ext
         ));
     }
@@ -174,6 +178,10 @@ fn detect_mime_type(extension: &str) -> Option<String> {
         "mpg" | "mpeg" => Some("video/mpeg".to_string()),
         "3gp" | "3g2" => Some("video/3gpp".to_string()),
         "mts" | "m2ts" => Some("video/mp2t".to_string()),
+        "mp3" => Some("audio/mpeg".to_string()),
+        "wav" => Some("audio/wav".to_string()),
+        "flac" => Some("audio/flac".to_string()),
+        "ogg" | "oga" => Some("audio/ogg".to_string()),
         _ => Some("text/plain".to_string()),
     }
 }

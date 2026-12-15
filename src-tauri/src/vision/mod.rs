@@ -13,13 +13,17 @@
 // models that ship one" — the cost (~1-2 GB) is only paid by models the
 // user actually downloaded for vision.
 
+pub mod audio;
 pub mod detector;
 pub mod error;
 pub mod image;
 pub mod mmproj;
 pub mod video;
 
-pub use detector::{detect_vision, VisionDetection, VisionState};
+pub use audio::{is_audio_extension, prepare_audio, PreparedAudio};
+pub use detector::{
+    detect_media_capabilities, detect_vision, MediaCapabilities, VisionDetection, VisionState,
+};
 pub use error::{
     VisionError, VISION_COMPONENT_MISSING, VISION_IMAGE_FORMAT_UNSUPPORTED,
     VISION_IMAGE_INVALID, VISION_IMAGE_TOO_LARGE, VISION_NOT_SUPPORTED,

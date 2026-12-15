@@ -228,10 +228,23 @@ pub async fn get_model_vision_capability(
         return Ok(serde_json::json!({ "status": "Unknown" }));
     };
     let caps = crate::core::detect_vision_capability(&model_path);
+    // Per-modality media capabilities (image/video/audio) from the
+    // selected mmproj's clip.has_*_encoder keys + arch fallback — the
+    // attach gate needs these independently of the running server.
+    let media = crate::vision::detect_media_capabilities(&model_path);
+    let status_str = |s: &crate::core::CapabilityStatus| {
+        format!("{:?}", s)
+    };
     Ok(serde_json::json!({
         "status": format!("{:?}", caps.status),
         "requires_mmproj": caps.requires_mmproj,
         "mmproj_available": caps.mmproj_available,
+        "modalities": {
+            "image": status_str(&media.image),
+            "video": status_str(&media.video),
+            "audio": status_str(&media.audio),
+        },
+        "media_reason": media.reason,
     }))
 }
 

@@ -1438,19 +1438,20 @@ class AuralyneApp {
     }
 
     async handleFileAttachment(file) {
-        const isMedia = this.isImageFile(file) || this.isVideoFile(file);
-        const mediaKind = this.isVideoFile(file) ? 'video' : 'image';
+        const mediaKind = this.mediaKindOfFile(file);
+        const isMedia = mediaKind !== null;
+        const mediaNoun = { image: 'an image', video: 'a video', audio: 'an audio file' }[mediaKind] || 'media';
 
         if (isMedia) {
-            // Media goes through the mtmd vision path — only when the loaded
-            // model's GGUF metadata confirms (or leaves open) vision support
-            // AND the picker Vision toggle is on.
-            const refusal = await this.visionRefusalKind();
+            // Media goes through the mtmd path — only when the loaded
+            // model's GGUF metadata confirms (or leaves open) support for
+            // THIS modality AND the picker Vision toggle is on.
+            const refusal = await this.mediaRefusalKind(mediaKind);
             if (refusal) {
                 if (refusal === 'disabled') {
                     notifications.warning({
                         title: t('Vision disabled'),
-                        description: t('This model supports vision but it is disabled. Enable it to send images and videos.'),
+                        description: t('This model supports multimodal input but it is disabled. Enable it to send images, videos and audio.'),
                         duration: 0,
                         persistent: true,
                         actions: [
@@ -1458,10 +1459,10 @@ class AuralyneApp {
                         ],
                     });
                 } else {
-                    this.showImageRefusedMessage();
+                    this.showMediaRefusedMessage(mediaKind);
                     notifications.warning({
-                        title: t('Vision not supported'),
-                        description: `${file.name || 'This file'} is ${mediaKind === 'video' ? 'a video' : 'an image'} — the current model does not support ${mediaKind} analysis.`,
+                        title: t('Multimodal not supported'),
+                        description: `${file.name || 'This file'} is ${mediaNoun} — the current model does not support ${mediaKind} analysis.`,
                         duration: 6000,
                     });
                 }
@@ -1566,6 +1567,21 @@ class AuralyneApp {
         return videoExtensions.includes(extension);
     }
 
+    isAudioFile(file) {
+        // Mirrors vision/audio.rs — miniaudio-decodable containers only.
+        const audioExtensions = ['mp3', 'wav', 'flac', 'ogg', 'oga'];
+        const extension = (file.name || '').split('.').pop().toLowerCase();
+        return audioExtensions.includes(extension);
+    }
+
+    // 'image' | 'video' | 'audio' | null — the mtmd modality a file maps to.
+    mediaKindOfFile(file) {
+        if (this.isImageFile(file)) return 'image';
+        if (this.isVideoFile(file)) return 'video';
+        if (this.isAudioFile(file)) return 'audio';
+        return null;
+    }
+
     // Whether the loaded model's GGUF metadata confirms (or leaves open)
     // vision support — INDEPENDENT of the picker Vision toggle. Cached
     // per model name; 'Unknown' counts as capable because the backend
@@ -1592,6 +1608,34 @@ class AuralyneApp {
         return ok;
     }
 
+    // Per-modality media capability of the loaded model, from the
+    // backend's GGUF/mmproj detection (clip.has_*_encoder keys).
+    // 'Supported' and 'Unknown' both count as capable — the backend
+    // re-validates authoritatively at send time. Cached per model.
+    async modelSupportsMedia(kind) {
+        const model = this.currentModel || 'default';
+        if (!this._mediaCaps || this._mediaCaps.model !== model) {
+            let modalities = null;
+            try {
+                const caps = await tauriClient.getModelVisionCapability();
+                modalities = caps?.modalities || null;
+                console.log('[MEDIA] file capabilities:', caps);
+            } catch (e) {
+                console.warn('[MEDIA] capability check failed:', e);
+            }
+            this._mediaCaps = { model, modalities };
+        }
+        const m = this._mediaCaps.modalities;
+        if (!m) {
+            // Older backend without per-modality fields: image/video
+            // fall back to the legacy vision verdict, audio is unknown.
+            if (kind === 'audio') return false;
+            return this.modelSupportsVision();
+        }
+        const s = m[kind];
+        return s === 'Supported' || s === 'Unknown';
+    }
+
     // Image attach gate: model must support vision AND the picker Vision
     // toggle must be on (otherwise the server spawns without --mmproj).
     async isVisionCapable() {
@@ -1606,6 +1650,7 @@ class AuralyneApp {
         const toggle = document.getElementById('vision-mode-toggle-picker');
         if (toggle) toggle.checked = true;
         this._visionCapable = null;
+        this._mediaCaps = null;
         try {
             await tauriClient.setVisionEnabled(true);
         } catch (error) {
@@ -1617,9 +1662,13 @@ class AuralyneApp {
     // model supports vision but the toggle is off (recoverable), 'unsupported'
     // when the model itself cannot do vision, null when attach may proceed.
     async visionRefusalKind() {
-        if (await this.isVisionCapable()) return null;
-        if (!this.visionEnabled && (await this.modelSupportsVision())) {
-            return 'disabled';
+        return this.mediaRefusalKind('image');
+    }
+
+    // Same gate per modality: 'image' | 'video' | 'audio'.
+    async mediaRefusalKind(kind) {
+        if (await this.modelSupportsMedia(kind)) {
+            return this.visionEnabled ? null : 'disabled';
         }
         return 'unsupported';
     }
@@ -1661,17 +1710,18 @@ class AuralyneApp {
         return supportedExtensions.includes(extension);
     }
 
-    showImageRefusedMessage() {
+    showMediaRefusedMessage(kind) {
         const messagesContent = document.getElementById('messages-content');
         const messagesContainer = document.getElementById('messages-container');
         if (!messagesContent || !messagesContainer) return;
-        
+        const noun = { image: 'image', video: 'video', audio: 'audio' }[kind] || 'media';
+
         const errorMessage = document.createElement('div');
         errorMessage.className = 'error-message attachment-error';
         errorMessage.innerHTML = `
             <div class="error-icon">⚠️</div>
-            <div class="error-text">${t('The current model does not support image or video analysis.')}</div>
-            <div class="error-subtext">${t('Select a multimodal model (e.g. Qwen2.5-VL) to attach images and videos.')}</div>
+            <div class="error-text">${t('The current model does not support {kind} analysis.', { kind: noun })}</div>
+            <div class="error-subtext">${t('Select a multimodal model (e.g. Qwen2.5-VL, Qwen3-Omni, Voxtral) to attach media files.')}</div>
         `;
         messagesContent.appendChild(errorMessage);
         this.scrollToBottom();
@@ -3019,16 +3069,17 @@ class AuralyneApp {
                     if (this.attachedFiles.some(f => normPath(f.path) === normPath(file.path))) {
                         continue;
                     }
-                    // Same vision gate as drag & drop: images and videos
-                    // require a multimodal model with Vision on.
-                    if (this.isImageFile(file) || this.isVideoFile(file)) {
-                        const refusal = await this.visionRefusalKind();
+                    // Same media gate as drag & drop: images, videos and
+                    // audio require a multimodal model with Vision on.
+                    const fileMediaKind = this.mediaKindOfFile(file);
+                    if (fileMediaKind) {
+                        const refusal = await this.mediaRefusalKind(fileMediaKind);
                         if (refusal) {
-                            const isVid = this.isVideoFile(file);
+                            const noun = { image: 'an image', video: 'a video', audio: 'an audio file' }[fileMediaKind] || 'media';
                             if (refusal === 'disabled') {
                                 notifications.warning({
                                     title: t('Vision disabled'),
-                                    description: t('This model supports vision but it is disabled. Enable it to send images and videos.'),
+                                    description: t('This model supports multimodal input but it is disabled. Enable it to send images, videos and audio.'),
                                     duration: 0,
                                     persistent: true,
                                     actions: [
@@ -3037,8 +3088,8 @@ class AuralyneApp {
                                 });
                             } else {
                                 notifications.warning({
-                                    title: t('Vision not supported'),
-                                    description: `${file.name || 'This file'} is ${isVid ? 'a video' : 'an image'} — the current model does not support ${isVid ? 'video' : 'image'} analysis.`,
+                                    title: t('Multimodal not supported'),
+                                    description: `${file.name || 'This file'} is ${noun} — the current model does not support ${fileMediaKind} analysis.`,
                                     duration: 6000,
                                 });
                             }

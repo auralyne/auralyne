@@ -94,6 +94,105 @@ pub fn is_vision_arch(arch: &str) -> bool {
     arch_matches(arch, VISION_LLM_ARCH_PREFIXES)
 }
 
+/// LLM architectures whose mtmd projector carries an AUDIO encoder.
+/// Prefix match on the normalized GGUF `general.architecture`. Used only
+/// as a fallback when the mmproj's `clip.has_audio_encoder` key is
+/// absent (older converters did not write encoder keys at all).
+const AUDIO_LLM_ARCH_PREFIXES: &[&str] = &[
+    "qwen2audio", "qwen2omni", "qwen25omni", "qwen3omni", "qwen3asr",
+    "ultravox", "voxtral", "gemma4", "mimo", "step3",
+];
+
+/// Per-modality media capability of a model+mmproj pair.
+/// llama.cpp reports these authoritatively via /props `modalities`
+/// when the server runs; this file-based detection mirrors it so the
+/// attach gate works even while the server spawned without --mmproj.
+#[derive(Debug, Clone)]
+pub struct MediaCapabilities {
+    /// Still-image understanding (vision encoder).
+    pub image: crate::core::CapabilityStatus,
+    /// Video understanding — mtmd decodes containers to frames through
+    /// the vision encoder, so it tracks image support.
+    pub video: crate::core::CapabilityStatus,
+    /// Audio understanding (audio encoder).
+    pub audio: crate::core::CapabilityStatus,
+    pub reason: String,
+}
+
+/// Detect image/video/audio capability from GGUF metadata.
+///
+/// The mmproj file is authoritative: `clip.has_vision_encoder` /
+/// `clip.has_audio_encoder` are written by the converter only when the
+/// encoder exists. When BOTH keys are absent (pre-keys converters) or
+/// the header is unreadable, fall back to LLM-architecture families.
+/// No mmproj at all → every modality Unsupported (mtmd always needs
+/// the external projector).
+pub fn detect_media_capabilities(model_path: &Path) -> MediaCapabilities {
+    use crate::core::CapabilityStatus as CS;
+    let det = detect_vision(model_path);
+
+    let mut caps = MediaCapabilities {
+        image: CS::Unsupported,
+        video: CS::Unsupported,
+        audio: CS::Unsupported,
+        reason: String::new(),
+    };
+
+    let Some(mm) = &det.mmproj else {
+        caps.reason = if det.candidates.is_empty() {
+            "no mmproj projector found".to_string()
+        } else {
+            "mmproj candidates exist but none selected".to_string()
+        };
+        return caps;
+    };
+
+    // Encoder flags from the projector's own GGUF metadata.
+    let enc = crate::models::gguf_meta::read_clip_encoders(&mm.path);
+    let (mut vision_enc, mut audio_enc) = enc.map(|e| (e.vision, e.audio)).unwrap_or((false, false));
+
+    // Arch fallback applies only when the encoder keys give NO signal:
+    // unreadable header, or a complete read containing neither key
+    // (pre-keys converters never wrote them). A present flag — even a
+    // lone audio encoder — is authoritative and blocks guessing.
+    let arch_fallback = match enc {
+        None => true,
+        Some(e) => e.complete && !e.vision && !e.audio,
+    };
+    if arch_fallback {
+        let arch = det.architecture.as_deref().unwrap_or("");
+        if is_vision_arch(arch) {
+            vision_enc = true;
+        }
+        if arch_matches(arch, AUDIO_LLM_ARCH_PREFIXES) {
+            audio_enc = true;
+        }
+    }
+
+    if vision_enc {
+        caps.image = CS::Supported;
+        caps.video = CS::Supported;
+    }
+    if audio_enc {
+        caps.audio = CS::Supported;
+    }
+
+    // Unverified projector (arch unreadable): never claim hard support.
+    if !mm.verified {
+        for s in [&mut caps.image, &mut caps.video, &mut caps.audio] {
+            if *s == CS::Supported {
+                *s = CS::Unknown;
+            }
+        }
+    }
+
+    caps.reason = format!(
+        "mmproj '{}' (arch {:?}, verified={}): vision_enc={}, audio_enc={}",
+        mm.file_name, mm.arch, mm.verified, vision_enc, audio_enc
+    );
+    caps
+}
+
 /// Run full detection for a model file.
 pub fn detect_vision(model_path: &Path) -> VisionDetection {
     let arch = gguf_meta::read_architecture(model_path);
