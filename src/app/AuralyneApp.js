@@ -4231,7 +4231,7 @@ class AuralyneApp {
             const models = this.availableModels || [];
             modelSelect.innerHTML =
                 '<option value="">— Per-chat (no default) —</option>' +
-                models.map(m => `<option value="${this.escapeHtml(m.name)}">${this.escapeHtml(m.name)}</option>`).join('');
+                models.map(m => `<option value="${this.escapeHtml(m.name)}">${this.escapeHtml(formatModelDisplayName(m.name))}</option>`).join('');
             modelSelect.value = ws?.default_model || '';
         }
 

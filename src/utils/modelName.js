@@ -4,6 +4,9 @@
 
 export function formatModelDisplayName(filename) {
     let name = String(filename || '').replace(/\.gguf$/i, '');
+    // Sharded GGUFs carry "-00001-of-00002" at the end — drop it first so
+    // the quant-stripping loop below can still see the real suffix.
+    name = name.replace(/[-_]\d+-of-\d+$/i, '');
     let prev;
     do {
         prev = name;
