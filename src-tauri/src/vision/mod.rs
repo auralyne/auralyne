@@ -16,6 +16,7 @@
 pub mod audio;
 pub mod detector;
 pub mod error;
+pub mod ffmpeg;
 pub mod image;
 pub mod mmproj;
 pub mod stage;

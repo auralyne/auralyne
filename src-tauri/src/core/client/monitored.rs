@@ -156,6 +156,7 @@ impl LlamaClient {
         // present and verified. llama-server has no runtime projector
         // loading — it must be passed at spawn. --no-mmproj-auto keeps
         // the server offline-deterministic (no surprise HF downloads).
+        let has_mmproj = mmproj_sel.is_some();
         match mmproj_sel {
             Some(mm) => {
                 println!(
@@ -255,6 +256,25 @@ impl LlamaClient {
         // No console window for the inference server — pipes carry
         // stdout/stderr, a visible shell would just be noise.
         crate::core::shell::no_console(cmd.as_std_mut());
+
+        // mtmd video decode shells out to ffprobe/ffmpeg resolved through
+        // the child's PATH. A missing or ancient ffmpeg (e.g. a 2013 build
+        // shipped by an old Python package) makes every video request fail
+        // with an opaque 400 — prepend our bundled build when a projector
+        // is attached so the pair is always compatible.
+        if has_mmproj {
+            if let Some(ffmpeg_dir) = crate::vision::ffmpeg::ensure_ffmpeg_dir().await {
+                let current_path = std::env::vars()
+                    .find(|(k, _)| k.eq_ignore_ascii_case("path"))
+                    .map(|(_, v)| v)
+                    .unwrap_or_default();
+                cmd.env(
+                    "PATH",
+                    format!("{};{}", ffmpeg_dir.display(), current_path),
+                );
+            }
+        }
+
         let mut child = cmd.spawn()?;
 
         let pid = child.id().unwrap_or(0);
