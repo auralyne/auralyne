@@ -131,8 +131,13 @@ pub fn resolve_project(
     }
 
     if projects.is_empty() {
+        // Wording matters: weak models read "conversation" here as
+        // "no chat context" and hallucinate that they lost the thread.
+        // Make explicit that only project files are missing.
         return Err(
-            "No project is currently linked to this conversation or its workspace. Please attach a project first."
+            "No project is attached to this chat, so file tools have nothing to work on. \
+             The conversation history is intact — you can still chat, answer questions \
+             and use non-file tools. To use file tools, attach a project first."
                 .to_string(),
         );
     }
