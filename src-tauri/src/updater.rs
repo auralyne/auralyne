@@ -475,12 +475,20 @@ fn copy_dir_all(src: &std::path::Path, dest: &std::path::Path, skip: Option<&std
     }
 }
 
-/// Copy the running install's whole directory into a dated backup dir
-/// before an update overwrites it — a complete fallback the user can
-/// restore by hand if the new version fails. Data dirs are never
-/// copied (they live outside the install dir).
+/// Copy the running install's payload into a dated backup dir before an
+/// update overwrites it — a fallback the user can restore by hand.
+///
+/// CRITICAL: only the installer payload is copied. For packaged builds
+/// the install dir IS %LOCALAPPDATA%\Auralyne — it contains `data/`
+/// (models, runtime, database — hundreds of GB), `update/` and `backup/`
+/// itself. Recursing into those copied the user's entire model library
+/// on every update (~100 GB, minutes of dead time that looked like a
+/// crash) and nested old backups inside new ones.
 #[cfg(not(target_os = "linux"))]
 fn backup_install() {
+    /// Top-level dirs that are NOT install payload.
+    const SKIP_DIRS: [&str; 3] = ["data", "update", "backup"];
+
     let Ok(exe) = std::env::current_exe() else { return };
     let Some(install_dir) = exe.parent() else { return };
     let Some(local) = dirs::data_local_dir() else { return };
@@ -489,7 +497,21 @@ fn backup_install() {
     if backup.exists() {
         return;
     }
-    copy_dir_all(install_dir, &backup, Some(&backup));
+    let _ = std::fs::create_dir_all(&backup);
+    let Ok(entries) = std::fs::read_dir(install_dir) else { return };
+    for e in entries.flatten() {
+        let p = e.path();
+        let name = e.file_name().to_string_lossy().to_lowercase();
+        let target = backup.join(e.file_name());
+        if p.is_dir() {
+            if SKIP_DIRS.contains(&name.as_str()) {
+                continue;
+            }
+            copy_dir_all(&p, &target, None);
+        } else if p.is_file() {
+            let _ = std::fs::copy(&p, &target);
+        }
+    }
     crate::logging::log_info_backend(&format!(
         "[UPDATER] Backed up {} install to {:?}",
         version, backup
