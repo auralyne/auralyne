@@ -240,6 +240,8 @@ fn main() {
     // Materialize bundled core skills and sweep stale import staging dirs.
     crate::skills::SkillManager::global().cleanup_staging();
     crate::plugins::PluginManager::global().cleanup_staging();
+    // Staged media (file:// attachments) is transient — wipe leftovers.
+    crate::vision::cleanup_media_staging();
 
     // Resolve the application data directory. The project root is located by
     // walking up from the executable and the working directory looking for the

@@ -343,15 +343,26 @@ pub async fn set_vision_enabled(
             .unwrap_or("unknown")
             .to_string();
         println!(
-            "[Settings] vision_enabled = {} - restarting llama-server (mmproj {})",
+            "[Settings] vision_enabled = {} - restarting llama-server in background (mmproj {})",
             enabled,
             if enabled { "attach" } else { "detach" }
         );
-        let _ = llama.stop_server().await;
-        llama
-            .start_server_monitored(&model_name)
-            .await
-            .map_err(|e| format!("Vision toggled but server reload failed: {}", e))?;
+        // Reloading a multi-GB model takes minutes — do NOT make the UI
+        // wait. The toggle is persisted + applied to the client flag
+        // immediately; the server restart runs in the background and any
+        // send that arrives meanwhile simply waits on the server spawn.
+        let llama_arc = state.llama.clone();
+        drop(llama);
+        tauri::async_runtime::spawn(async move {
+            let llama = llama_arc.lock().await;
+            let _ = llama.stop_server().await;
+            if let Err(e) = llama.start_server_monitored(&model_name).await {
+                crate::logging::log_error_backend(&format!(
+                    "[Settings] vision toggle server reload failed: {}",
+                    e
+                ));
+            }
+        });
     } else {
         println!("[Settings] vision_enabled = {}", enabled);
     }

@@ -1,26 +1,26 @@
-// Video attachment validation and encoding for mtmd.
+// Video attachment validation and staging for mtmd.
 //
 // llama.cpp decodes video through an ffmpeg subprocess (libmtmd) and
 // samples frames at --video-fps. The server accepts an `input_video`
-// content part whose `data` field is RAW base64 (no `data:` URI prefix —
-// those are rejected for video, unlike image_url).
+// content part whose `url` field is a `file://<name>` URL resolved
+// against --media-path (raw base64 in `data` also works but inflates the
+// request body ~33% and caps file size — file:// has neither limit).
 //
-// We validate extension + size, then hand llama-server the base64 blob.
-// Container probing is left to ffmpeg server-side; a cheap magic sniff
-// only rejects obviously-wrong files before the round-trip.
+// We validate extension + size + container sniff, then stage the file
+// into the media dir (hardlink) and hand llama-server the file:// URL.
 
 use std::path::Path;
-
-use base64::Engine;
 
 use crate::vision::error::{
     image_invalid, image_too_large, VisionError, VISION_IMAGE_TOO_LARGE,
 };
+use crate::vision::stage::stage_media;
 
-/// Hard cap per video. Frames are sampled at ~4 fps server-side; 100 MiB
-/// covers typical phone/desktop clips while keeping the JSON request body
-/// (base64 ≈ +33%) and ffmpeg decode time sane.
-pub const MAX_VIDEO_BYTES: u64 = 100 * 1024 * 1024;
+/// Hard cap per video. The file is streamed from disk by the server, so
+/// the ceiling only guards against absurd inputs — ffmpeg decode time
+/// and the sampled-frame token count are the real costs. 512 MiB covers
+/// long screen recordings while staying sane on 16 GB machines.
+pub const MAX_VIDEO_BYTES: u64 = 512 * 1024 * 1024;
 /// Videos are far heavier than images (each yields dozens-hundreds of
 /// visual tokens). One per message keeps the context budget predictable.
 pub const MAX_VIDEOS_PER_MESSAGE: usize = 1;
@@ -30,8 +30,8 @@ pub struct PreparedVideo {
     pub file_name: String,
     /// e.g. "video/mp4"
     pub mime: &'static str,
-    /// Raw base64 payload (NO `data:` prefix) for `input_video.data`.
-    pub data_b64: String,
+    /// `file://<staged-name>` URL for `input_video.url` (--media-path).
+    pub url: String,
     pub size_bytes: u64,
 }
 
@@ -140,23 +140,21 @@ pub fn prepare_video(path: &Path) -> Result<PreparedVideo, VisionError> {
         ));
     }
 
-    let bytes = std::fs::read(path)
-        .map_err(|e| image_invalid(&file_name, &format!("read failed: {e}")))?;
-    let data_b64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
+    let url = stage_media(path, &file_name, ext)?;
     Ok(PreparedVideo {
         file_name,
         mime: declared_mime,
-        data_b64,
+        url,
         size_bytes: meta.len(),
     })
 }
 
-/// Build the OpenAI-style content part llama-server expects.
-/// NOTE: raw base64 in `data` — `data:` URIs are rejected for input_video.
+/// Build the content part llama-server expects.
+/// `url` is a `file://` URL resolved against the server's --media-path.
 pub fn video_content_part(vid: &PreparedVideo) -> serde_json::Value {
     serde_json::json!({
         "type": "input_video",
-        "input_video": { "data": vid.data_b64 }
+        "input_video": { "url": vid.url }
     })
 }
 

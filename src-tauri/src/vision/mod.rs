@@ -18,6 +18,7 @@ pub mod detector;
 pub mod error;
 pub mod image;
 pub mod mmproj;
+pub mod stage;
 pub mod video;
 
 pub use audio::{is_audio_extension, prepare_audio, PreparedAudio};
@@ -30,4 +31,5 @@ pub use error::{
 };
 pub use image::{is_image_extension, prepare_image, PreparedImage};
 pub use mmproj::{select_mmproj, MmprojCandidate};
+pub use stage::{cleanup_staging as cleanup_media_staging, media_dir, stage_media};
 pub use video::{is_video_extension, prepare_video, PreparedVideo};

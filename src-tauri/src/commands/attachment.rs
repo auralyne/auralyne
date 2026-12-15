@@ -19,7 +19,7 @@ pub struct SelectedFile {
 // File validation configuration
 const MAX_FILE_SIZE: u64 = 50 * 1024 * 1024; // 50 MB
 const MAX_FILES_PER_MESSAGE: usize = 10;
-const MAX_TOTAL_SIZE: u64 = 200 * 1024 * 1024; // 200 MB (videos are heavy)
+const MAX_TOTAL_SIZE: u64 = 1024 * 1024 * 1024; // 1 GiB (videos stream via file://)
 
 /// Per-extension size ceiling: videos get the mtmd budget, everything
 /// else keeps the classic 50 MB document cap.
@@ -204,6 +204,7 @@ pub async fn open_file_dialog() -> Result<Vec<SelectedFile>, String> {
     match file_paths {
         Some(paths) => {
             let mut selected_files = Vec::new();
+            let mut rejected: Vec<String> = Vec::new();
             let mut total_size: u64 = 0;
 
             for path in paths {
@@ -214,37 +215,43 @@ pub async fn open_file_dialog() -> Result<Vec<SelectedFile>, String> {
                     Ok(file) => {
                         // Check file count limit
                         if selected_files.len() >= MAX_FILES_PER_MESSAGE {
-                            eprintln!(
-                                "[Attachment] Warning: Maximum number of files ({}) reached",
-                                MAX_FILES_PER_MESSAGE
-                            );
-                            break;
+                            rejected.push(format!(
+                                "{}: maximum {} files per message reached",
+                                file.name, MAX_FILES_PER_MESSAGE
+                            ));
+                            continue;
                         }
 
                         // Check total size limit
-                        total_size += file.size;
-                        if total_size > MAX_TOTAL_SIZE {
-                            eprintln!(
-                                "[Attachment] Warning: Total size exceeds maximum of {} MB",
+                        if total_size + file.size > MAX_TOTAL_SIZE {
+                            rejected.push(format!(
+                                "{}: total attachment size exceeds {} MB",
+                                file.name,
                                 MAX_TOTAL_SIZE / 1024 / 1024
-                            );
-                            break;
+                            ));
+                            continue;
                         }
+                        total_size += file.size;
 
                         selected_files.push(file);
                     }
                     Err(e) => {
-                        eprintln!(
-                            "[Attachment] Validation failed for {}: {}",
-                            path.display(),
-                            e
-                        );
-                        // Continue with other files instead of failing completely
+                        let name = path_buf
+                            .file_name()
+                            .and_then(|n| n.to_str())
+                            .unwrap_or("file");
+                        rejected.push(format!("{}: {}", name, e));
                     }
                 }
             }
 
             if selected_files.is_empty() {
+                if !rejected.is_empty() {
+                    return Err(format!(
+                        "No valid files selected — {}",
+                        rejected.join("; ")
+                    ));
+                }
                 return Err(
                     "No valid files selected. Supported formats: text, code, PDF".to_string(),
                 );

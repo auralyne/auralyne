@@ -1,8 +1,9 @@
-// Audio attachment validation and encoding for mtmd.
+// Audio attachment validation and staging for mtmd.
 //
 // llama.cpp decodes audio through miniaudio inside libmtmd and the
-// server accepts an `input_audio` content part whose `data` field is
-// RAW base64 (no `data:` URI prefix — same rule as input_video).
+// server accepts an `input_audio` content part whose `url` field is a
+// `file://<name>` URL resolved against --media-path (raw base64 in
+// `data` also works but inflates the request body ~33%).
 // `input_audio.format` is ignored server-side: the container is sniffed
 // from the bytes, so we validate extension + magic ourselves.
 //
@@ -12,15 +13,15 @@
 
 use std::path::Path;
 
-use base64::Engine;
-
 use crate::vision::error::{
     image_invalid, image_too_large, VisionError, VISION_IMAGE_TOO_LARGE,
 };
+use crate::vision::stage::stage_media;
 
-/// Hard cap per audio file. Speech/music clips rarely exceed a few
-/// tens of MB; the base64 JSON body stays ~1.33x the file size.
-pub const MAX_AUDIO_BYTES: u64 = 50 * 1024 * 1024;
+/// Hard cap per audio file. The file is streamed from disk, so the
+/// ceiling only guards against absurd inputs — decode time and the
+/// resulting encoder-token count are the real costs.
+pub const MAX_AUDIO_BYTES: u64 = 200 * 1024 * 1024;
 /// Audio turns into a large number of encoder tokens — keep the bound
 /// tighter than images so one message cannot flood the context.
 pub const MAX_AUDIOS_PER_MESSAGE: usize = 4;
@@ -30,8 +31,8 @@ pub struct PreparedAudio {
     pub file_name: String,
     /// e.g. "audio/mpeg"
     pub mime: &'static str,
-    /// Raw base64 payload (NO `data:` prefix) for `input_audio.data`.
-    pub data_b64: String,
+    /// `file://<staged-name>` URL for `input_audio.url` (--media-path).
+    pub url: String,
     pub size_bytes: u64,
 }
 
@@ -113,9 +114,18 @@ pub fn prepare_audio(path: &Path) -> Result<PreparedAudio, VisionError> {
         ));
     }
 
-    let bytes = std::fs::read(path)
-        .map_err(|e| image_invalid(&file_name, &format!("read failed: {e}")))?;
-    let sniffed = sniff_container(&bytes)
+    // Header-only sniff: read the first 4 KiB — every supported
+    // container signature lives in the header, no need for the whole
+    // file now that the payload travels via file://.
+    let head = {
+        use std::io::Read;
+        let mut f = std::fs::File::open(path)
+            .map_err(|e| image_invalid(&file_name, &format!("read failed: {e}")))?;
+        let mut buf = [0u8; 4096];
+        let n = f.read(&mut buf).map_err(|e| image_invalid(&file_name, &format!("read failed: {e}")))?;
+        buf[..n].to_vec()
+    };
+    let sniffed = sniff_container(&head)
         .ok_or_else(|| {
             image_invalid(
                 &file_name,
@@ -131,21 +141,21 @@ pub fn prepare_audio(path: &Path) -> Result<PreparedAudio, VisionError> {
         ));
     }
 
-    let data_b64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
+    let url = stage_media(path, &file_name, ext)?;
     Ok(PreparedAudio {
         file_name,
         mime: declared_mime,
-        data_b64,
+        url,
         size_bytes: meta.len(),
     })
 }
 
 /// Build the content part llama-server expects.
-/// NOTE: raw base64 in `data` — `data:` URIs are rejected for input_audio.
+/// `url` is a `file://` URL resolved against the server's --media-path.
 pub fn audio_content_part(aud: &PreparedAudio) -> serde_json::Value {
     serde_json::json!({
         "type": "input_audio",
-        "input_audio": { "data": aud.data_b64 }
+        "input_audio": { "url": aud.url }
     })
 }
 

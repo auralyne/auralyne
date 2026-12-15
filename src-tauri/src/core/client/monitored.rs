@@ -170,6 +170,21 @@ impl LlamaClient {
             }
         }
 
+        // Media staging dir for input_video/input_audio `file://` URLs.
+        // --media-path only exists on recent llama.cpp builds — an
+        // unknown flag would abort startup entirely, so probe --help
+        // (fast, local) and omit it on older runtimes. file:// parts
+        // then fail server-side with a clear error instead of breaking
+        // the whole server.
+        if server_supports_media_path(&server_path) {
+            let media_dir = crate::vision::media_dir();
+            let _ = std::fs::create_dir_all(&media_dir);
+            args.push("--media-path".to_string());
+            args.push(media_dir.display().to_string());
+        } else {
+            println!("[VISION] llama-server lacks --media-path; file:// media disabled");
+        }
+
         // Qwen4 family (GGUF arch "qwen4exp" — Qwen4-35B-A3B,
         // Qwen3.8-Flash-Next): ships a giant PLE n-gram embedding table
         // ("engram") plus an embedded MTP draft head.
@@ -527,5 +542,22 @@ impl LlamaClient {
             return name;
         }
         "CPU".to_string()
+    }
+}
+
+/// Probe `llama-server --help` for --media-path support. Runs once per
+/// spawn (~100 ms) — cheap next to a multi-GB model load, and prevents
+/// passing an unknown flag that would abort startup on old runtimes.
+fn server_supports_media_path(server_path: &std::path::Path) -> bool {
+    match std::process::Command::new(server_path).arg("--help").output() {
+        Ok(out) => {
+            let text = format!(
+                "{}{}",
+                String::from_utf8_lossy(&out.stdout),
+                String::from_utf8_lossy(&out.stderr)
+            );
+            text.contains("--media-path")
+        }
+        Err(_) => false,
     }
 }
