@@ -161,10 +161,20 @@ fn pick_windows_asset<'a>(
         let l = n.to_lowercase();
         l.ends_with(".exe") && !is_linux_or_mac(&l)
     };
-    // Prefer the NSIS setup bundle ("Auralyne_0.1.20_x64-setup.exe").
+    // Prefer the NSIS setup bundle ("Auralyne_0.1.20_x64-setup.exe"),
+    // and among setup candidates prefer the VERSIONED name over the
+    // evergreen alias ("Auralyne-Setup.exe"): the versioned name feeds
+    // parse_version fallbacks and — more importantly — gives each
+    // release a unique download dest, so a stale .part can never be
+    // resumed into a different build's installer.
+    let is_setup = |a: &&crate::runtime::github::GithubAsset| {
+        is_win(&a.name) && a.name.to_lowercase().contains("setup")
+    };
     assets
         .iter()
-        .find(|a| is_win(&a.name) && a.name.to_lowercase().contains("setup"))
+        .filter(is_setup)
+        .find(|a| parse_version(&a.name).is_some())
+        .or_else(|| assets.iter().find(is_setup))
         .or_else(|| assets.iter().find(|a| is_win(&a.name) && a.name.to_lowercase().contains("x64")))
         .or_else(|| assets.iter().find(|a| is_win(&a.name)))
 }
@@ -572,9 +582,11 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result
     }
     // Visible handoff: a small console window tells the user an update is
     // running while the app exits — previously the silent /S /R handoff
-    // looked like a crash (frozen window, then nothing). The installer is
-    // launched DETACHED via `start`, so closing this window early cannot
-    // kill the install; /S still kills Auralyne.exe itself and /R
+    // looked like a crash (frozen window, then nothing). `start /wait`
+    // keeps the window open until the installer actually exits, so the
+    // user sees the real end of the install; the setup process itself is
+    // GUI-subsystem and detached, so closing this window early cannot
+    // kill the install. /S still kills Auralyne.exe itself and /R
     // relaunches the new binary once done.
     let bat = std::env::temp_dir().join(format!("auralyne-update-{}.bat", std::process::id()));
     let script = format!(
@@ -582,9 +594,8 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result
          title Auralyne - mise a jour\r\n\
          echo Installation de la mise a jour Auralyne...\r\n\
          echo L'application va redemarrer automatiquement une fois terminee.\r\n\
-         start \"\" \"{}\" /S /R\r\n\
-         ping -n 21 127.0.0.1 >nul\r\n\
-         del \"%~f0\"\r\n",
+         start \"\" /wait \"{}\" /S /R\r\n\
+         (goto) 2>nul & del \"%~f0\"\r\n",
         setup
     );
     if let Err(e) = std::fs::write(&bat, script) {
@@ -807,9 +818,19 @@ pub fn start_update_check(app: AppHandle) {
                 },
             );
 
-            let dest = dir.join(&asset.name);
+            // Versioned dest name: a leftover `.part` from a previous
+            // release can never be Range-resumed into THIS build's
+            // installer (the old shared "Auralyne-Setup.exe" name made
+            // that corruption possible — size check alone wouldn't
+            // catch a mid-file splice).
+            let dest = dir.join(format!(
+                "{}-{}",
+                version_label.trim_start_matches('v'),
+                asset.name
+            ));
             let asset_url = asset.browser_download_url.clone();
             let asset_size = asset.size;
+            let asset_digest = asset.digest.clone();
             let app_dl = app.clone();
             let tag_name = release.tag_name.clone();
             let dl_version = version_label.clone();
@@ -837,12 +858,36 @@ pub fn start_update_check(app: AppHandle) {
 
             match result {
                 Ok(outcome) => {
+                    // Cryptographic check when GitHub publishes a digest —
+                    // the size check inside download_archive cannot detect
+                    // a spliced/corrupt payload.
+                    if let Err(e) =
+                        crate::runtime::download::verify_digest(&outcome.path, asset_digest.as_deref())
+                    {
+                        let _ = std::fs::remove_file(&outcome.path);
+                        emit(&app, UpdateState { stage: "error", version: None, tag: None, size: None, downloaded: None, total: None, error: Some(format!("integrity: {}", e)) });
+                        return;
+                    }
                     crate::logging::log_info_backend(&format!(
                         "[UPDATER] downloaded {} -> {} bytes, sha256 {}",
                         outcome.path.display(),
                         outcome.bytes,
                         outcome.sha256
                     ));
+                    // Drop installers/partials left by previous releases —
+                    // each version now owns a unique dest name.
+                    if let Ok(rd) = std::fs::read_dir(&dir) {
+                        for e in rd.flatten() {
+                            let p = e.path();
+                            if p == dest {
+                                continue;
+                            }
+                            let ext = p.extension().map(|x| x.to_string_lossy().to_lowercase());
+                            if matches!(ext.as_deref(), Some("exe") | Some("part") | Some("msi")) {
+                                let _ = std::fs::remove_file(&p);
+                            }
+                        }
+                    }
                     // Persist the pending marker: next launch installs even
                     // if the user dismisses the popup.
                     if let Some(pp) = pending_path() {
