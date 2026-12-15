@@ -518,28 +518,26 @@ fn is_per_machine_install(exe: &str) -> bool {
     l.starts_with(r"c:\program files\") || l.starts_with(r"c:\program files (x86)\")
 }
 
-/// Detached helper: wait for this process to die, run the NSIS installer
-/// silently, then relaunch the app if the installer did not already.
+/// Launch the NSIS installer and get out of the way. The installer owns
+/// the whole handoff: in silent mode it finds and kills a still-running
+/// Auralyne.exe itself (CheckIfAppIsRunning → KillProcessCurrentUser),
+/// installs, then .onInstSuccess sees /R and RunAsUser-relaunches the
+/// NEW binary. Same contract as tauri-plugin-updater — no helper
+/// script, no sleeps, no tasklist races (the old .bat failed because
+/// `timeout` does not wait without a console and fixed delays race
+/// process teardown).
 #[cfg(not(target_os = "linux"))]
 fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result<(), String> {
     let setup = display_path(setup).replace('"', "");
     let exe = display_path(exe).replace('"', "");
-    let exe_name = std::path::Path::new(&exe)
-        .file_name()
-        .map(|n| n.to_string_lossy().to_string())
-        .unwrap_or_else(|| "auralyne-chatbot.exe".to_string());
     if is_per_machine_install(&exe) {
-        // Elevated silent install via UAC prompt, then relaunch unless
-        // the installer already started the app. If the user declines
-        // UAC the old install is still on disk — relaunch it anyway.
+        // Elevated silent install via UAC prompt; /R relaunches the app.
+        // If the user declines UAC the installer never runs and the old
+        // install stays on disk.
         let ps_setup = setup.replace('\'', "''");
-        let ps_exe = exe.replace('\'', "''");
-        let proc = exe_name.trim_end_matches(".exe");
         let script = format!(
-            "Start-Sleep -Seconds 2; \
-             try {{ Start-Process -FilePath '{}' -ArgumentList '/S' -Verb RunAs -Wait }} catch {{}}; \
-             if (-not (Get-Process -Name '{}' -ErrorAction SilentlyContinue)) {{ Start-Process '{}' }}",
-            ps_setup, proc, ps_exe
+            "Start-Process -FilePath '{}' -ArgumentList '/S','/R' -Verb RunAs",
+            ps_setup
         );
         std::process::Command::new("powershell")
             .args(["-NoProfile", "-Command", &script])
@@ -550,34 +548,13 @@ fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result
             .map_err(|e| format!("failed to spawn update helper: {}", e))?;
         return Ok(());
     }
-    // /S = silent NSIS. After it exits, relaunch the app unless the
-    // installer already started it (tasklist check prevents a double window).
-    //
-    // The script MUST live in a .bat file: passing it inline via
-    // `cmd /c <script>` lets Rust escape the inner quotes as `\"`, but
-    // cmd.exe does not understand `\"` — it sees a literal backslash
-    // plus a quote that toggles quoting mode. The quote pairing then
-    // shifts, paths come out mangled (e.g. a trailing `\`), and the
-    // relaunch fails with "cannot find '\\'". A script file keeps every
-    // quote literal.
-    let script = format!(
-        "@echo off\r\n\
-         timeout /t 2 /nobreak >nul\r\n\
-         \"{}\" /S\r\n\
-         timeout /t 4 /nobreak >nul\r\n\
-         (tasklist /FI \"IMAGENAME eq {}\" | find /I \"{}\" >nul || start \"\" \"{}\")\r\n\
-         del /f /q \"%~f0\"\r\n",
-        setup, exe_name, exe_name, exe
-    );
-    let bat = std::env::temp_dir().join(format!("auralyne-update-{}.bat", std::process::id()));
-    std::fs::write(&bat, script).map_err(|e| format!("failed to write update helper: {}", e))?;
-    std::process::Command::new("cmd")
-        .args(["/c", &bat.display().to_string()])
+    std::process::Command::new(setup.as_str())
+        .args(["/S", "/R"])
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
         .spawn()
-        .map_err(|e| format!("failed to spawn update helper: {}", e))?;
+        .map_err(|e| format!("failed to spawn update installer: {}", e))?;
     Ok(())
 }
 
