@@ -72,3 +72,9 @@ keyring = { version = "3", default-features = false, features = ["sync-secret-se
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
+
+# screenshots 0.8.10 fails to compile on recent rustc (type-inference
+# regression, rust-lang/rust#148922) on Linux Wayland paths. Vendored
+# with the two `proxy.method_call` sites annotated to return `()`.
+[patch.crates-io]
+screenshots = { path = "../vendor/screenshots" }
