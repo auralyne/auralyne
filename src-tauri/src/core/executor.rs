@@ -427,48 +427,86 @@ The file or folder will be moved to the internal trash (recoverable).");
 
         let project_arg = args.get("project").and_then(|v| v.as_str());
         // Resolve project and working directory — through the safety layer so
-        // symlinks/junctions cannot escape the workspace.
-        let work_dir = {
-            let project =
-                crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
-                    .map_err(|e| anyhow::anyhow!(e))?;
-
-            let resolve_dir = |d: &str| -> Result<std::path::PathBuf> {
-                crate::file_safety::FileSafety::resolve_dir_in_workspace(&project.root_path, d)
+        // symlinks/junctions cannot escape the workspace. A shell command
+        // does not inherently need a project (`which blender`, `git
+        // --version`, system checks): when none is attached and none was
+        // requested, run it in the user's home directory instead of
+        // erroring out. The permission gate above still applies.
+        let project = match crate::edit_engine::resolve_project(
+            self.db.as_ref(),
+            conv_id,
+            project_arg,
+        ) {
+            Ok(p) => Some(p),
+            Err(e) => {
+                if project_arg.map(|s| !s.trim().is_empty()).unwrap_or(false) {
+                    return Err(anyhow::anyhow!(e));
+                }
+                None
+            }
+        };
+        let work_dir = match &project {
+            Some(project) => {
+                let resolve_dir = |d: &str| -> Result<std::path::PathBuf> {
+                    crate::file_safety::FileSafety::resolve_dir_in_workspace(
+                        &project.root_path,
+                        d,
+                    )
                     .map_err(|e| anyhow::anyhow!(e))
-            };
-            match working_directory {
-                Some(d) => match resolve_dir(d) {
-                    Ok(p) => p,
-                    Err(first_err) => {
-                        // Models often prefix the project folder name itself
-                        // (e.g. "MyProject" or "myproject/src"). Strip that
-                        // leading component — case-insensitively — and retry
-                        // once before failing.
-                        let normalized = d.replace('\\', "/");
-                        let normalized = normalized
-                            .trim_start_matches("./")
-                            .trim_start_matches('/');
-                        let root_name = std::path::Path::new(&project.root_path)
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .unwrap_or("")
-                            .to_string();
-                        let mut parts = normalized.split('/');
-                        let stripped = if parts
-                            .next()
-                            .map(|p| !p.is_empty() && p.eq_ignore_ascii_case(&root_name))
-                            .unwrap_or(false)
-                        {
-                            let rest = parts.collect::<Vec<_>>().join("/");
-                            if rest.is_empty() { ".".to_string() } else { rest }
-                        } else {
-                            return Err(first_err);
-                        };
-                        resolve_dir(&stripped).map_err(|_| first_err)?
+                };
+                match working_directory {
+                    Some(d) => match resolve_dir(d) {
+                        Ok(p) => p,
+                        Err(first_err) => {
+                            // Models often prefix the project folder name itself
+                            // (e.g. "MyProject" or "myproject/src"). Strip that
+                            // leading component — case-insensitively — and retry
+                            // once before failing.
+                            let normalized = d.replace('\\', "/");
+                            let normalized = normalized
+                                .trim_start_matches("./")
+                                .trim_start_matches('/');
+                            let root_name = std::path::Path::new(&project.root_path)
+                                .file_name()
+                                .and_then(|n| n.to_str())
+                                .unwrap_or("")
+                                .to_string();
+                            let mut parts = normalized.split('/');
+                            let stripped = if parts
+                                .next()
+                                .map(|p| {
+                                    !p.is_empty() && p.eq_ignore_ascii_case(&root_name)
+                                })
+                                .unwrap_or(false)
+                            {
+                                let rest = parts.collect::<Vec<_>>().join("/");
+                                if rest.is_empty() {
+                                    ".".to_string()
+                                } else {
+                                    rest
+                                }
+                            } else {
+                                return Err(first_err);
+                            };
+                            resolve_dir(&stripped).map_err(|_| first_err)?
+                        }
+                    },
+                    None => resolve_dir(".")?,
+                }
+            }
+            None => {
+                // No project attached: run under the user's home directory.
+                // `working_directory` was already validated as a relative
+                // path (no "..", no absolute), so joining it under home is
+                // contained; canonicalize falls back to home on failure.
+                let home = dirs::home_dir().unwrap_or_else(std::env::temp_dir);
+                match working_directory {
+                    Some(d) => {
+                        let candidate = home.join(d);
+                        std::fs::canonicalize(&candidate).unwrap_or(home)
                     }
-                },
-                None => resolve_dir(".")?,
+                    None => home,
+                }
             }
         };
 

@@ -855,6 +855,13 @@ You have full agent access on the user's machine: read, create, modify and delet
         .context_block(state.db.as_ref(), conv_id);
     let system_prompt = format!("{}{}", system_prompt, skills_ctx);
 
+    // MCP connector directory: one line per installed connector so the
+    // model sees which external services exist without a search_mcp call.
+    // Read-only (live session statuses only, nothing is spawned). Appended
+    // last for the same KV-cache-prefix reason as skills_ctx.
+    let mcp_ctx = crate::mcp::meta::connector_directory().await;
+    let system_prompt = format!("{}{}", system_prompt, mcp_ctx);
+
     // Add reasoning instruction for models that use reasoning levels (Low/Medium/High)
     // This is for models like gpt-oss that use "Reasoning: high" in system prompts
     // Note: We only add "Reasoning: high" for models that support native preserve_reasoning

@@ -596,3 +596,63 @@ pub async fn call(
     let display = runtime::qualified_name(&conn.id, &found.name);
     runtime::execute_mcp_call(&conn.id, &found.name, &display, arguments, conv_id).await
 }
+
+/// Compact per-connector directory for the system prompt: one line per
+/// installed connector (id, name, status, tool count, what it does) so
+/// the model sees at a glance which external capabilities exist instead
+/// of discovering them only after a search_mcp call — or worse, claiming
+/// they don't exist. Read-only: statuses come from live sessions, no
+/// connection is spawned.
+pub async fn connector_directory() -> String {
+    let connectors = runtime::installed_connectors().await;
+    if connectors.is_empty() {
+        return String::new();
+    }
+    let statuses = runtime::statuses(&connectors).await;
+    let by_id: HashMap<String, &runtime::McpSessionStatus> =
+        statuses.iter().map(|s| (s.connector_id.clone(), s)).collect();
+
+    let mut out = String::from(
+        "\n\n**CONNECTED SERVICES (MCP connectors installed on this machine)**\n\
+         These capabilities ALREADY EXIST — never say you cannot do something \
+         listed here; drive them with search_mcp → describe_mcp → call_mcp_tool. \
+         Check this list BEFORE claiming a service is unavailable.\n",
+    );
+    for c in &connectors {
+        let st = by_id.get(&c.id);
+        let status = status_label(
+            true,
+            c.enabled,
+            st.map(|s| s.state.as_str()),
+            st.map(|s| s.needs_auth).unwrap_or(false),
+        );
+        let tools = st.map(|s| s.tools.len()).unwrap_or(0);
+        let name = if c.name.is_empty() { c.id.as_str() } else { c.name.as_str() };
+        let desc = truncate(c.description.trim(), 120);
+        out.push_str(&format!(
+            "- `{}` ({}) — {} — {} tool(s). {}\n",
+            c.id, name, status, tools, desc
+        ));
+    }
+    out.push_str(
+        "Concrete examples: 'check my mail' → connector `gmail` → describe_mcp → \
+         call_mcp_tool; 'create a 3D object' → `creative-blender` (read_skill \
+         `blender-mcp` first); 'files in my Drive' → `gdrive`. Connector not \
+         listed? It may exist in the catalog — search_mcp finds it.\n",
+    );
+    // Catalog connectors not installed yet: count only — the full list is
+    // what search_mcp is for, and injecting hundreds of lines would drown
+    // the prompt.
+    let catalog_extra = crate::plugins::catalog::local_mcp_entries()
+        .iter()
+        .filter(|(id, _, _)| !connectors.iter().any(|c| &c.id == id))
+        .count();
+    if catalog_extra > 0 {
+        out.push_str(&format!(
+            "{} more connector(s) exist in the catalog but are NOT installed — \
+             search_mcp lists them; the user installs them from Extensions.\n",
+            catalog_extra
+        ));
+    }
+    out
+}

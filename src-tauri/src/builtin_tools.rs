@@ -157,7 +157,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let run_command_tool = crate::core::ToolDefinition {
             name: "run_command".to_string(),
-            description: "Execute allowed commands in the project: compilation, tests, dependency checks, and error analysis.".to_string(),
+            description: "Execute allowed commands: compilation, tests, dependency checks, error analysis — and general shell/system commands (which, --version, environment checks). Works WITHOUT an attached project (runs in the user's home directory); with a project, commands run at the project root by default.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -167,7 +167,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
                     },
                     "working_directory": {
                         "type": "string",
-                        "description": "Optional subdirectory RELATIVE to the project root (e.g. 'src' or 'apps/web'). Omit it to run at the project root - do NOT pass '.', the project folder name, or an absolute path."
+                        "description": "Optional subdirectory RELATIVE to the project root (e.g. 'src' or 'apps/web'). Omit it to run at the project root - do NOT pass '.', the project folder name, or an absolute path. Without a project, it is resolved under the user's home directory instead."
                     },
                     "timeout": {
                         "type": "number",
