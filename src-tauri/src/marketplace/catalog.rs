@@ -22,7 +22,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 /// Default catalog repository — the main app repo hosts the model
-/// catalog under `catalog-release/` at `models-*` tags. Override with
+/// catalog under `catalog/` at `models-*` tags. Override with
 /// env AURALYNE_CATALOG_REPO ("owner/name") for a dedicated repo, and
 /// AURALYNE_CATALOG_PATH_PREFIX="" when its files sit at the root.
 pub const DEFAULT_CATALOG_REPO: &str = "auralyne/auralyne";
@@ -57,7 +57,7 @@ pub struct CatalogManager {
     cache_dir: PathBuf,
     repo: String,
     /// Repo-relative prefix prepended to every catalog path at fetch
-    /// time ("catalog-release/" for the single-repo layout, "" for a
+    /// time ("catalog/" for the single-repo layout, "" for a
     /// dedicated catalog repo with files at the root).
     path_prefix: String,
     /// Optional local catalog directory (env AURALYNE_CATALOG_DIR) —
@@ -221,10 +221,10 @@ impl CatalogManager {
             .ok()
             .map(PathBuf::from)
             .filter(|p| p.join("catalog-index.json").is_file());
-        // Single-repo layout: catalog files live under catalog-release/
+        // Single-repo layout: catalog files live under catalog/
         // at the tag. An explicitly empty env var selects root layout.
         let path_prefix = std::env::var("AURALYNE_CATALOG_PATH_PREFIX")
-            .unwrap_or_else(|_| "catalog-release/".to_string());
+            .unwrap_or_else(|_| "catalog/".to_string());
         Self {
             client, cache_dir, repo, path_prefix, local_dir,
             mem: std::sync::Arc::new(tokio::sync::RwLock::new(None)),
@@ -1171,15 +1171,15 @@ fn fallback_catalog() -> Vec<MarketplaceModel> {
 mod catalog_release_tests {
     use super::*;
 
-    /// Simulate a fresh catalog download: parse catalog-release/ exactly
+    /// Simulate a fresh catalog download: parse catalog/ exactly
     /// as sync() would (index → per-model JSONs → entry_to_marketplace)
     /// and verify logos resolve against the media manifest.
     #[test]
     fn catalog_release_files_parse_and_logos_resolve() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .parent().unwrap().join("catalog-release");
+            .parent().unwrap().join("catalog");
         if !root.exists() {
-            eprintln!("catalog-release/ not found — skipping");
+            eprintln!("catalog/ not found — skipping");
             return;
         }
         let index_bytes = std::fs::read(root.join("catalog-index.json")).unwrap();
@@ -1231,7 +1231,7 @@ mod catalog_release_tests {
     #[test]
     fn catalog_release_media_files_exist() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .parent().unwrap().join("catalog-release");
+            .parent().unwrap().join("catalog");
         let Ok(bytes) = std::fs::read(root.join("catalog-index.json")) else { return };
         let index: CatalogIndex = serde_json::from_slice(&bytes).unwrap();
         for rel in &index.media {
@@ -1239,13 +1239,13 @@ mod catalog_release_tests {
         }
     }
 
-    /// The packaged release asset (release-content/models/model-catalog.zip)
+    /// The packaged release asset (release/content/models/model-catalog.zip)
     /// must contain the index, categories and every file the index
     /// references — same contract sync() relies on.
     #[test]
     fn model_catalog_zip_is_complete() {
         let zip_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .parent().unwrap().join("release-content/models/model-catalog.zip");
+            .parent().unwrap().join("release/content/models/model-catalog.zip");
         let Ok(bytes) = std::fs::read(&zip_path) else {
             eprintln!("model-catalog.zip not built — skipping");
             return;

@@ -28,8 +28,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "skills-src"
-OUT = ROOT / "release-content" / "skills-catalog"
+SRC = ROOT / "internal" / "skills-src"
+OUT = ROOT / "release" / "content" / "skills-catalog"
 STAGE = OUT / "_stage"
 CATALOG_ZIP = OUT / "skills-catalog.zip"
 
@@ -87,7 +87,7 @@ def _write_skill_md(directory: Path, skill: Skill | Sub, version: str = "1.0.0")
 
 
 def write_source(skill: Skill) -> Path:
-    """Materialize skills-src/<slug>/ with SKILL.md + nested sub-skill dirs."""
+    """Materialize internal/skills-src/<slug>/ with SKILL.md + nested sub-skill dirs."""
     base = SRC / skill.slug
     _write_skill_md(base, skill, skill.version)
     for sub in skill.subs:

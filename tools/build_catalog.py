@@ -13,7 +13,7 @@ import json, re, sys, time, urllib.request, urllib.parse, os
 from pathlib import Path
 
 HF = "https://huggingface.co"
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "catalog-release")
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "catalog")
 MIN_DOWNLOADS = int(os.environ.get("CATALOG_MIN_DL", "10000"))
 MIN_DOWNLOADS_KEEP = int(os.environ.get("CATALOG_KEEP_DL", "20000"))
 MAX_MODELS = int(os.environ.get("CATALOG_MAX", "1000"))

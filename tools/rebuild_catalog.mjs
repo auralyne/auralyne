@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // rebuild_catalog.mjs — authoritative catalog repair.
 //
-// For every catalog-release/models/*.json entry:
+// For every catalog/models/*.json entry:
 //   1. Fetch the repo's real file tree from the Hugging Face API
 //   2. Rebuild GGUF quantization groups from ACTUAL file sizes
 //      (shard merging, mmproj/aux exclusion, quant detection)
@@ -13,12 +13,12 @@
 //
 // Entries whose repo cannot be fetched are left untouched.
 //
-// Usage: node tools/rebuild_catalog.mjs [catalog-release-dir]
+// Usage: node tools/rebuild_catalog.mjs [catalog-dir]
 
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SRC = process.argv[2] || 'catalog-release';
+const SRC = process.argv[2] || 'catalog';
 const MODELS = join(SRC, 'models');
 const HF = 'https://huggingface.co';
 const CONCURRENCY = 4;

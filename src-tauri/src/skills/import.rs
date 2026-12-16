@@ -674,7 +674,8 @@ mod generated_catalog_tests {
     fn generated_catalog_zips_preview_and_install() {
         let catalog_zip = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("..")
-            .join("release-content")
+            .join("release")
+            .join("content")
             .join("skills-catalog")
             .join("skills-catalog.zip");
         assert!(catalog_zip.is_file(), "missing {}", catalog_zip.display());

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Inject a built catalog-release/ into the app's local catalog cache.
+"""Inject a built catalog/ into the app's local catalog cache.
 
 The Rust CatalogManager serves cache > fallback. Its cache lives at
 %APPDATA%/auralyne/marketplace/catalog and stores *normalized*
 MarketplaceModel JSON (not CatalogModelEntry). This script converts
-each catalog-release/models/*.json into that shape and writes
+each catalog/models/*.json into that shape and writes
 meta.json with source="remote" so load_cached() accepts it.
 
-Usage: python tools/catalog_to_cache.py [catalog-release-dir]
+Usage: python tools/catalog_to_cache.py [catalog-dir]
 """
 import json, os, sys, time
 from pathlib import Path
 
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "catalog-release")
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "catalog")
 CACHE = Path(os.environ.get("APPDATA", "")) / "auralyne" / "marketplace" / "catalog"
 if not str(CACHE).endswith("catalog") or "auralyne" not in str(CACHE):
     raise SystemExit(f"Refusing suspicious cache path: {CACHE}")

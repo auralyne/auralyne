@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repair catalog-release/models/*.json entries corrupted by auxiliary
+"""Repair catalog/models/*.json entries corrupted by auxiliary
 GGUF files (MTP/EAGLE/draft heads, vision towers) that were grouped
 as standalone quantizations, plus impossible size-vs-params quants.
 
@@ -13,12 +13,12 @@ For every model file:
   - recompute total_bytes from remaining files
   - recompute `recommended` flag + top-level recommended_quant
 
-Usage: python tools/repair_catalog_aux.py [catalog-release-dir]
+Usage: python tools/repair_catalog_aux.py [catalog-dir]
 """
 import json, re, sys
 from pathlib import Path
 
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "catalog-release")
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "catalog")
 MODELS = SRC / "models"
 if not MODELS.is_dir():
     raise SystemExit(f"No models dir at {MODELS}")

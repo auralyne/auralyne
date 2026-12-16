@@ -141,7 +141,7 @@ npm run tauri build
 Output: `src-tauri/target/release/bundle/`
 
 Platform notes:
-- **Windows**: `npm run tauri` needs the MSVC environment; `dev-tauri.bat` loads it automatically.
+- **Windows**: `npm run tauri` needs the MSVC environment; `scripts/windows/dev-tauri.bat` loads it automatically.
 - **Linux**: install `libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libsoup2.4-dev libappindicator3-dev librsvg2-dev patchelf` (Debian/Ubuntu). `cargo check`/`cargo test` in `src-tauri/` works without them.
 
 ### Project structure
@@ -152,8 +152,12 @@ src-tauri/         Rust backend — commands, database, inference, MCP runtime
 src-tauri/src/     commands/ · core/ · database via commands · runtime/ (llama.cpp) · mcp/ · skills/ · marketplace/ · plugins/ · permissions/ · documents/ · edit_engine/ · file_safety/
 sdk/               TypeScript SDK
 sdk-python/        Python SDK
-skills-src/        Skill definitions
-release-content/   Catalog data shipped to the Marketplace
+catalog/           Marketplace catalog source (models, media, categories)
+release/content/   Built catalog payloads shipped to the Marketplace
+tools/             Catalog & skills build pipeline
+scripts/           Dev tooling (Windows launcher, i18n sync, icons)
+internal/          Internal one-off patches and skill sources
+assets/            Branding assets
 ```
 
 ### Verify

@@ -11,7 +11,7 @@ const args = process.argv.slice(2);
 const isWin = process.platform === 'win32';
 const cmd = isWin ? 'cmd.exe' : 'npx';
 const cmdArgs = isWin
-  ? ['/d', '/s', '/c', 'dev-tauri.bat', ...args]
+  ? ['/d', '/s', '/c', 'scripts\\windows\\dev-tauri.bat', ...args]
   : ['tauri', ...args];
 
 const child = spawn(cmd, cmdArgs, { cwd: root, stdio: 'inherit', shell: false });

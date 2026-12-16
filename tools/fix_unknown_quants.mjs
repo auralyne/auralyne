@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DIR = 'catalog-release/models';
+const DIR = 'catalog/models';
 
 // Ordered: first match wins. Returns canonical quant name or null.
 const PATTERNS = [

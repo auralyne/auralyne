@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Split catalog-release/models/*.json into per-family folders and
+"""Split catalog/models/*.json into per-family folders and
 build the media/families logo set + index media manifest.
 
 Family assignment mirrors how Auralyne recommends models
@@ -20,7 +20,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAT = os.path.join(ROOT, "catalog-release")
+CAT = os.path.join(ROOT, "catalog")
 MODELS = os.path.join(CAT, "models")
 MEDIA_FAM = os.path.join(CAT, "media", "families")
 INDEX = os.path.join(CAT, "catalog-index.json")
@@ -228,7 +228,7 @@ def svg_for(slug):
 def main():
     files = sorted(f for f in os.listdir(MODELS) if f.endswith(".json"))
     if not files:
-        sys.exit("no model files in catalog-release/models")
+        sys.exit("no model files in catalog/models")
 
     index = json.load(open(INDEX, encoding="utf-8"))
     index_models = index.get("models", [])

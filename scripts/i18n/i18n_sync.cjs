@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, 'src');
+const ROOT = path.join(__dirname, '..', '..', 'src');
 const LOC_DIR = path.join(ROOT, 'i18n', 'locales');
 const LANGS = ['fr', 'es', 'de', 'hi', 'zh', 'ja'];
 

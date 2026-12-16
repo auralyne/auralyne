@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path');
-const CAT = 'catalog-release';
+const CAT = 'catalog';
 const media = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d)) {

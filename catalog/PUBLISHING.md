@@ -5,22 +5,22 @@ réelle (`tools/build_catalog.py` + `tools/split_catalog_families.py`).
 
 > **Repo unique (0.1.30+)** : tout le catalogue est publié comme **UN SEUL
 > asset** `model-catalog.zip` dans une release taguée `models` sur
-> `auralyne/auralyne`. Le zip contient `catalog-release/` tel quel
+> `auralyne/auralyne`. Le zip contient `catalog/` tel quel
 > (index + catégories + media + `models/<cat>/*.json`) — plus aucun
 > fichier n'est lu en raw sur le repo, et rien ne doit être commité au
-> tag. Voir `release-content/PUBLISH.md` (canal « model catalog ») pour
+> tag. Voir `release/content/PUBLISH.md` (canal « model catalog ») pour
 > la procédure complète. La procédure ci-dessous est **obsolète**.
 
 ## Format attendu par l'app (historique — ne plus suivre)
 
 - `catalog-index.json` → asset de la GitHub Release.
-- `models/*.json` → autrefois lus en raw à `{tag}/catalog-release/models/*.json`.
+- `models/*.json` → autrefois lus en raw à `{tag}/catalog/models/*.json`.
 
 Le client lit désormais tout depuis `model-catalog.zip` extrait dans le
 cache (`src/`). Régénérer le zip après toute modification :
 
 ```bash
-py -3 tools/pack_model_catalog.py   # catalog-release/ → release-content/models/model-catalog.zip
+py -3 tools/pack_model_catalog.py   # catalog/ → release/content/models/model-catalog.zip
 ```
 
 ## Vérifier dans l'app

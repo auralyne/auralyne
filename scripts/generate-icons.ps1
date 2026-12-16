@@ -2,8 +2,9 @@ Add-Type -AssemblyName System.Drawing
 
 $sizes = @(32, 128)
 $squareSizes = @(30, 44, 71, 89, 107, 142, 150, 284, 310)
-$sourcePath = "C:\Users\Admin\Desktop\auralyne tchat\logo.png"
-$iconsDir = "c:\Users\Admin\Desktop\auralyne tchat\src-tauri\icons"
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$sourcePath = Join-Path $repoRoot "assets\branding\logo.png"
+$iconsDir = Join-Path $repoRoot "src-tauri\icons"
 
 $img = [System.Drawing.Image]::FromFile($sourcePath)
 
