@@ -104,6 +104,11 @@ impl McpManager {
             }
         }
 
+        // Installed connectors keep the config they were created with —
+        // a fixed catalog entry never reaches existing installs. Heal
+        // configs that exactly match a known-bad legacy signature.
+        Self::heal_legacy_configs(&mut connectors);
+
         // Re-save once at startup: configs written before secret sealing
         // existed are plaintext in the DB — this rewrites them sealed
         // (and refreshes the encrypted JSON export) without waiting for
@@ -120,6 +125,51 @@ impl McpManager {
         // call_mcp_tool) can enumerate connectors without AppState.
         crate::mcp::runtime::set_connector_source(mgr.connectors.clone());
         mgr
+    }
+
+    /// Legacy (command, args) signatures known to be broken, mapped to
+    /// the replacement config per connector id. `npx -y blender-mcp`
+    /// shipped an npm package whose bin (`dist/index.js`) has no
+    /// shebang — the generated .cmd shim executes the .js directly and
+    /// Windows opens it in the associated app instead of running node.
+    /// The fixed config matches the current catalog entry
+    /// (`uvx mcp-for-blender` + Blender auto-provisioning). Only exact
+    /// legacy matches are touched — user edits are preserved.
+    fn heal_legacy_configs(connectors: &mut [McpConnector]) {
+        for c in connectors.iter_mut() {
+            let replacement: Option<serde_json::Value> = match c.id.as_str() {
+                "creative-blender"
+                    if c.config.get("command").and_then(|v| v.as_str()) == Some("npx")
+                        && c.config
+                            .get("args")
+                            .and_then(|v| v.as_array())
+                            .map(|a| {
+                                a.iter()
+                                    .filter_map(|x| x.as_str())
+                                    .collect::<Vec<_>>()
+                                    == vec!["-y", "blender-mcp"]
+                            })
+                            .unwrap_or(false) =>
+                {
+                    Some(serde_json::json!({
+                        "transport": "stdio",
+                        "command": "uvx",
+                        "args": ["mcp-for-blender"],
+                        "autostart_blender": true,
+                        "auth_subcommand": false
+                    }))
+                }
+                _ => None,
+            };
+            let Some(mut new_cfg) = replacement else { continue };
+            // Carry over display metadata stored next to the old config.
+            for key in ["logo", "website"] {
+                if let (Some(v), Some(obj)) = (c.config.get(key), new_cfg.as_object_mut()) {
+                    obj.entry(key.to_string()).or_insert_with(|| v.clone());
+                }
+            }
+            c.config = new_cfg;
+        }
     }
 
     fn load_from_db(db: &Database) -> Vec<McpConnector> {
@@ -307,5 +357,65 @@ fn decrypt_walk(v: &serde_json::Value) -> serde_json::Value {
         }
         Value::Array(a) => Value::Array(a.iter().map(decrypt_walk).collect()),
         _ => v.clone(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn connector(id: &str, config: serde_json::Value) -> McpConnector {
+        McpConnector {
+            id: id.to_string(),
+            name: id.to_string(),
+            description: String::new(),
+            enabled: true,
+            config,
+        }
+    }
+
+    #[test]
+    fn heals_legacy_blender_mcp_config() {
+        let mut list = vec![
+            connector(
+                "creative-blender",
+                serde_json::json!({
+                    "transport": "stdio",
+                    "command": "npx",
+                    "args": ["-y", "blender-mcp"],
+                    "logo": "logo-url",
+                    "website": "site-url"
+                }),
+            ),
+            // Untouched: different connector, and blender already fixed.
+            connector(
+                "other",
+                serde_json::json!({"transport":"stdio","command":"npx","args":["-y","x"]}),
+            ),
+            connector(
+                "creative-blender",
+                serde_json::json!({"transport":"stdio","command":"uvx","args":["mcp-for-blender"]}),
+            ),
+        ];
+        // Two connectors can't share an id in practice; keep the healed
+        // one and a duplicate-id decoy out — test the real signature only.
+        list.truncate(2);
+        list.push(connector(
+            "creative-blender-2",
+            serde_json::json!({"transport":"stdio","command":"npx","args":["-y","blender-mcp"]}),
+        ));
+        McpManager::heal_legacy_configs(&mut list);
+
+        let cfg = &list[0].config;
+        assert_eq!(cfg["command"], "uvx");
+        assert_eq!(cfg["args"], serde_json::json!(["mcp-for-blender"]));
+        assert_eq!(cfg["autostart_blender"], true);
+        assert_eq!(cfg["auth_subcommand"], false);
+        // Display metadata carried over.
+        assert_eq!(cfg["logo"], "logo-url");
+        assert_eq!(cfg["website"], "site-url");
+        // Other connectors untouched — even with the same broken args.
+        assert_eq!(list[1].config["command"], "npx");
+        assert_eq!(list[2].config["command"], "npx");
     }
 }

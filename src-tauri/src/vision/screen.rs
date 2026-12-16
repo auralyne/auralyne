@@ -184,6 +184,25 @@ fn windows_device_name(d: &DisplayInfo) -> Option<String> {
     ctx.name
 }
 
+/// Monitor ids come from list_monitors as e.g. `\\.\DISPLAY1`, but
+/// models frequently emit variants: the JSON-escaped form copied
+/// verbatim (`\\\\.\\DISPLAY1`), a bare device name (`DISPLAY1`), or a
+/// different case. Compare on the final path segment so all of those
+/// resolve to the same monitor.
+fn monitor_id_matches(given: &str, canonical: &str) -> bool {
+    let g = given.trim();
+    if g.eq_ignore_ascii_case(canonical) {
+        return true;
+    }
+    fn tail(s: &str) -> &str {
+        s.rsplit(|c| c == '\\' || c == '/')
+            .find(|p| !p.is_empty())
+            .unwrap_or(s)
+    }
+    let (gt, ct) = (tail(g), tail(canonical));
+    !gt.is_empty() && gt.eq_ignore_ascii_case(ct)
+}
+
 pub struct CapturedScreen {
     /// JSON-serializable metadata describing the capture (no image data).
     pub info: serde_json::Value,
@@ -205,7 +224,7 @@ pub fn capture_monitor(
     let screens = Screen::all().map_err(|e| format!("Failed to enumerate monitors: {}", e))?;
     let screen = screens
         .iter()
-        .find(|s| monitor_id_for(&s.display_info) == monitor_id)
+        .find(|s| monitor_id_matches(monitor_id, &monitor_id_for(&s.display_info)))
         .ok_or_else(|| {
             format!(
                 "Error: monitor '{}' not found or disconnected - call list_monitors for current ids",
@@ -473,6 +492,26 @@ mod tests {
         // Unverified/missing projector states never expose the tools.
         assert!(!screen_tools_allowed(true, VS::VisionUnknown));
         assert!(!screen_tools_allowed(true, VS::VisionExternalMissing));
+    }
+
+    #[test]
+    fn monitor_id_matching_is_lenient() {
+        let canonical = "\\\\.\\DISPLAY1";
+        // Exact and case variants.
+        assert!(monitor_id_matches("\\\\.\\DISPLAY1", canonical));
+        assert!(monitor_id_matches("\\\\.\\display1", canonical));
+        // JSON-escaped form copied verbatim by the model.
+        assert!(monitor_id_matches("\\\\\\\\.\\\\DISPLAY1", canonical));
+        assert!(monitor_id_matches("\\\\.\\\\DISPLAY1", canonical));
+        // Bare device name.
+        assert!(monitor_id_matches("DISPLAY1", canonical));
+        // monitor-N style ids still work.
+        assert!(monitor_id_matches("monitor-2", "monitor-2"));
+        assert!(!monitor_id_matches("monitor-2", "monitor-3"));
+        // Different device must not match.
+        assert!(!monitor_id_matches("DISPLAY2", canonical));
+        assert!(!monitor_id_matches("\\\\.\\DISPLAY2", canonical));
+        assert!(!monitor_id_matches("", canonical));
     }
 
     #[test]
