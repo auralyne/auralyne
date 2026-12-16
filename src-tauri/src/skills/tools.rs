@@ -153,6 +153,44 @@ impl SkillManager {
         let (resolved, body) = self.read_skill_body(skill_id).map_err(|e| e.to_string())?;
         Ok(format!("[Sub-skill: {} — instructions]\n{}", resolved, body))
     }
+
+    /// Installed, enabled skills relevant to an MCP connector id.
+    /// Matching: exact tag == connector id, skill-id prefix
+    /// (`gmail-guidelines` ~ `gmail`), or a >=4-char shared token
+    /// (`creative-blender` ~ tag `blender`, `gdrive` ~ tag `drive`).
+    /// Used to hint the model toward connector playbooks.
+    pub fn skills_for_connector(
+        &self,
+        db: &Database,
+        connector_id: &str,
+    ) -> Vec<SkillSummary> {
+        let cid = connector_id.trim().to_lowercase();
+        if cid.is_empty() {
+            return Vec::new();
+        }
+        self.list_enabled(db)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|s| connector_skill_match(&s.id, &s.tags, &cid))
+            .collect()
+    }
+}
+
+/// Shared matcher for SkillSummary and catalog entries (both expose
+/// `id` + `tags`).
+pub(crate) fn connector_skill_match(id: &str, tags: &[String], cid: &str) -> bool {
+    let sid = id.to_lowercase();
+    if sid == cid
+        || sid.starts_with(&format!("{}-", cid))
+        || sid.starts_with(&format!("{}/", cid))
+    {
+        return true;
+    }
+    tags.iter().any(|t| t.trim().eq_ignore_ascii_case(cid))
+        || tags.iter().any(|t| {
+            let t = t.trim().to_lowercase();
+            t.len() >= 4 && (cid.contains(&t) || t.contains(&cid))
+        })
 }
 
 fn skill_matches(s: &SkillSummary, q: &str) -> bool {
@@ -194,5 +232,29 @@ fn score_skill(s: &SkillSummary, q: &str) -> Option<usize> {
         Some(score)
     } else {
         None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::connector_skill_match;
+
+    fn tags(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn connector_match_cases() {
+        // Exact tag == connector id (bundled blender-mcp skill).
+        assert!(connector_skill_match("blender-mcp", &tags(&["blender", "creative-blender"]), "creative-blender"));
+        // Token overlap: connector 'creative-blender' ~ tag 'blender'.
+        assert!(connector_skill_match("other", &tags(&["blender"]), "creative-blender"));
+        // Skill-id prefix: 'gmail-guidelines' ~ connector 'gmail'.
+        assert!(connector_skill_match("gmail-guidelines", &[], "gmail"));
+        assert!(connector_skill_match("gmail/sub", &[], "gmail"));
+        // No match: unrelated.
+        assert!(!connector_skill_match("sqlite-expert", &tags(&["sql", "db"]), "gmail"));
+        // Short tokens (<4) must not substring-match.
+        assert!(!connector_skill_match("x", &tags(&["git"]), "digitalocean"));
     }
 }

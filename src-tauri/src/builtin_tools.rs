@@ -513,7 +513,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
         // instead of receiving every mcp__* schema in each request.
         let search_mcp_tool = crate::core::ToolDefinition {
             name: "search_mcp".to_string(),
-            description: "Search the MCP connectors available on this machine (Gmail, Google Calendar, Google Drive, GitHub, Notion, Discord, databases...). ALWAYS call this before using any MCP capability instead of guessing — and reach for MCP often: whenever the task touches an external service (mail, calendar, cloud files, chat, issues, docs), a connector likely exists and gives you capabilities you don't have natively. query='all' (or empty) lists every known connector; a category ('mail', 'courriel', 'cloud', 'agenda', 'dev', 'photo'...) or an exact name ('gmail') narrows results. Each result shows id, name, description, status (connecté / installé / non installé / auth requis) and a relevance score with a confidence label — when no strong match exists the response lists alternatives. Then use describe_mcp to inspect a connector's tools and call_mcp_tool to run them.".to_string(),
+            description: "Search the MCP connectors available on this machine (Gmail, Google Calendar, Google Drive, GitHub, Notion, Discord, databases...). ALWAYS call this before using any MCP capability instead of guessing — and reach for MCP often: whenever the task touches an external service (mail, calendar, cloud files, chat, issues, docs), a connector likely exists and gives you capabilities you don't have natively. query='all' (or empty) lists every known connector; a category ('mail', 'courriel', 'cloud', 'agenda', 'dev', 'photo'...) or an exact name ('gmail') narrows results. Each result shows id, name, description, status (connecté / installé / non installé / auth requis), a relevance score with a confidence label — when no strong match exists the response lists alternatives — and a 'skills' field listing usage playbooks when one exists: READ IT (read_skill) before complex work on that connector. Then use describe_mcp to inspect a connector's tools and call_mcp_tool to run them.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -533,7 +533,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let describe_mcp_tool = crate::core::ToolDefinition {
             name: "describe_mcp".to_string(),
-            description: "List every tool exposed by one MCP connector: names, descriptions and input parameters (schemas are compacted — types and required fields only). connector = the id or name from search_mcp results (e.g. 'gmail'). Optional 'tool' returns the FULL JSON schema of a single tool — use it when the connector has many tools or you need exact parameter details. The connector must be connected; if it is not, the error tells you to ask the user to connect it from Extensions.".to_string(),
+            description: "List every tool exposed by one MCP connector: names, descriptions and input parameters (schemas are compacted — types and required fields only). connector = the id or name from search_mcp results (e.g. 'gmail'). Optional 'tool' returns the FULL JSON schema of a single tool — use it when the connector has many tools or you need exact parameter details. The connector must be connected; if it is not, the error tells you to ask the user to connect it from Extensions. When the connector has a usage skill, the response ends with a [Skills] hint — read_skill it BEFORE complex or repeated work.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -553,7 +553,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let call_mcp_tool_tool = crate::core::ToolDefinition {
             name: "call_mcp_tool".to_string(),
-            description: "Execute one tool on an MCP connector. connector = id from search_mcp/describe_mcp (e.g. 'gmail'), tool = exact tool name from describe_mcp (e.g. 'search_threads'), arguments = JSON object matching the tool's input schema shown by describe_mcp. Sensitive operations (send, delete, create, update...) automatically ask the user for approval. If the connector is not connected or the tool name is wrong, the error lists the available tools — call describe_mcp first when unsure.".to_string(),
+            description: "Execute one tool on an MCP connector. connector = id from search_mcp/describe_mcp (e.g. 'gmail'), tool = exact tool name from describe_mcp (e.g. 'search_threads'), arguments = JSON object matching the tool's input schema shown by describe_mcp. Sensitive operations (send, delete, create, update...) automatically ask the user for approval. If the connector is not connected or the tool name is wrong, the error lists the available tools — call describe_mcp first when unsure. For connectors with a usage skill (see search_mcp 'skills' field / [Skills] hints), load it with read_skill before complex work — it documents correct argument shapes and pitfalls.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {

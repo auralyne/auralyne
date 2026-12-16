@@ -6982,7 +6982,21 @@ class AuralyneApp {
         const viewportFloor = scrollTop + viewportH + 56 - contentH;
 
         const needed = requiredScrollTop === -Infinity ? 0 : Math.max(0, requiredScrollTop - naturalMax);
-        const target = Math.max(0, Math.ceil(Math.max(needed, viewportFloor)));
+        let target = Math.max(0, Math.ceil(Math.max(needed, viewportFloor)));
+        // Hard cap: the spacer only exists to keep the user-message anchor
+        // and the 75% frontier reachable — a few viewport heights at most.
+        // Without a cap, repeated "back to bottom" visits ratchet the
+        // +56px floor margin upward on every toggle, growing scrollHeight
+        // without bound: the conversation ends in a giant empty void and
+        // the scrollbar becomes effectively infinite.
+        const maxSpacer = Math.max(1200, Math.round(viewportH * 3));
+        if (target > maxSpacer) target = maxSpacer;
+        // The viewport floor must respect the same cap: when the spacer is
+        // already larger than maxSpacer (legacy void), floor ≈ spacerOld+56
+        // would force next ABOVE the old height on every call — the exact
+        // ratchet that created the void. Capping the floor lets the spacer
+        // shrink back; scrollTop clamps once and the phantom space collapses.
+        const floorCap = Math.min(viewportFloor, maxSpacer);
         // Lerp toward the target instead of jumping: the spacer shrinks/grows
         // smoothly as content streams in, avoiding visible height steps.
         // Never let the lerp cross the viewport floor or overshoot the target.
@@ -6996,7 +7010,7 @@ class AuralyneApp {
             next = Math.round(spacerOld + (target - spacerOld) * t);
             if (target < spacerOld && next < target) next = target;       // don't overshoot downward
             if (target > spacerOld && next > target) next = target;       // don't overshoot upward
-            if (next < viewportFloor) next = Math.ceil(viewportFloor);    // keep current view valid
+            if (next < floorCap) next = Math.ceil(floorCap);           // keep current view valid
         }
 
         // Intent-aware stabilizer (ported from unsloth's autoscroll): while
@@ -7046,11 +7060,22 @@ class AuralyneApp {
     // each wheel tick retargets a rAF-driven ease-out scroll instead of
     // jumping scrollTop instantly, so the motion has intermediate steps.
     _smoothWheelScroll(el, deltaPx) {
+        // Clamp the target inside the scrollable range: an unclamped
+        // target (fast flicks accumulate deltaPx past the bottom) makes
+        // the ease-out loop chase a position scrollTop can never reach —
+        // an infinite rAF that keeps writing scrollTop forever.
+        const clampTarget = (t) => {
+            const max = Math.max(0, el.scrollHeight - el.clientHeight);
+            return Math.max(0, Math.min(t, max));
+        };
         const base = this._wheelScrollRaf ? this._wheelScrollTarget : el.scrollTop;
-        this._wheelScrollTarget = base + deltaPx;
+        this._wheelScrollTarget = clampTarget(base + deltaPx);
         if (this._wheelScrollRaf) return;
         const step = () => {
             const cur = el.scrollTop;
+            // Re-clamp every frame: scrollHeight can shrink mid-animation
+            // (spacer updates, collapses) and strand the target again.
+            this._wheelScrollTarget = clampTarget(this._wheelScrollTarget);
             const diff = this._wheelScrollTarget - cur;
             if (Math.abs(diff) < 0.5) {
                 el.scrollTop = this._wheelScrollTarget;

@@ -248,3 +248,21 @@ fn context_block_contains_core_and_catalog() {
     assert!(block.contains("Available skills"));
     assert!(block.contains("- demo"));
 }
+
+#[test]
+fn builtin_main_skill_materialized_with_subskills() {
+    let mgr = temp_manager();
+    let db = test_db();
+    let skills = mgr.list_summaries(&db).unwrap();
+    let main = skills.iter().find(|s| s.id == "blender-mcp").expect("bundled blender-mcp missing");
+    assert_eq!(main.kind, SkillKind::Main);
+    assert_eq!(main.subskills.len(), 4);
+    for sub in ["blender-mcp/modeling", "blender-mcp/scene-verify", "blender-mcp/materials-render", "blender-mcp/generation"] {
+        let s = skills.iter().find(|s| s.id == sub).unwrap_or_else(|| panic!("missing {}", sub));
+        assert_eq!(s.kind, SkillKind::Sub);
+        assert_eq!(s.parent_id.as_deref(), Some("blender-mcp"));
+    }
+    // Connector matching: 'creative-blender' must resolve to the skill.
+    let hits = mgr.skills_for_connector(&db, "creative-blender");
+    assert!(hits.iter().any(|s| s.id == "blender-mcp"));
+}

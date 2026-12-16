@@ -218,6 +218,26 @@ impl SkillManager {
             fs::write(&skill_md, content)
                 .with_context(|| format!("Cannot write core skill {:?}", skill_md))?;
         }
+        // Bundled main skills (connector playbooks like blender-mcp):
+        // materialized as regular skills so they appear in list_skills /
+        // search_skills and can be read without any catalog install.
+        // Nested files give them sub-skills (`<id>/<sub>`).
+        for (name, files) in BUILTIN_MAIN_SKILLS {
+            for (rel, content) in *files {
+                let path = self.root.join(name).join(rel);
+                if path.exists() {
+                    continue;
+                }
+                if let Some(parent) = path.parent() {
+                    fs::create_dir_all(parent).with_context(|| {
+                        format!("Cannot create skill dir {:?}", parent)
+                    })?;
+                }
+                fs::write(&path, content).with_context(|| {
+                    format!("Cannot write skill file {:?}", path)
+                })?;
+            }
+        }
         Ok(())
     }
 
@@ -958,9 +978,36 @@ const BUILTIN_CORE_SKILLS: &[(&str, &str)] = &[
     ("file-management", include_str!("skills/builtin/file-management.md")),
 ];
 
+/// Bundled main skills shipped inside the binary — always available to
+/// the model without a catalog install. Each entry is
+/// (skill dir name, [(relative file path, content)]) — nested SKILL.md
+/// files become sub-skills of the parent.
+const BUILTIN_MAIN_SKILLS: &[(&str, &[(&str, &str)])] = &[(
+    "blender-mcp",
+    &[
+        ("SKILL.md", include_str!("skills/builtin/blender-mcp.md")),
+        (
+            "modeling/SKILL.md",
+            include_str!("skills/builtin/blender-mcp-modeling.md"),
+        ),
+        (
+            "scene-verify/SKILL.md",
+            include_str!("skills/builtin/blender-mcp-scene-verify.md"),
+        ),
+        (
+            "materials-render/SKILL.md",
+            include_str!("skills/builtin/blender-mcp-materials-render.md"),
+        ),
+        (
+            "generation/SKILL.md",
+            include_str!("skills/builtin/blender-mcp-generation.md"),
+        ),
+    ],
+)];
+
 mod import;
 pub mod catalog;
-mod tools;
+pub(crate) mod tools;
 
 pub use import::ImportPreview;
 
