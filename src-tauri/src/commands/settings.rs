@@ -368,3 +368,63 @@ pub async fn set_vision_enabled(
     }
     Ok(())
 }
+
+/// Model-picker "MTP" toggle: persisted in user_settings and applied to
+/// the live client. When the loaded GGUF actually ships a NextN/MTP
+/// draft head and the server is running, llama-server is restarted in
+/// the background so --spec-type draft-mtp is added or removed right
+/// away instead of waiting for the next model switch.
+#[tauri::command]
+pub async fn set_mtp_enabled(
+    enabled: bool,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    if let Ok(mut settings) = state.db.get_user_settings() {
+        settings.mtp_enabled = enabled;
+        let _ = state.db.update_user_settings(&settings);
+    }
+
+    let mut llama = state.llama.lock().await;
+    llama.mtp_enabled = enabled;
+
+    // Only restart when the loaded model can actually use MTP: for
+    // models without a NextN head the toggle changes nothing at spawn.
+    let has_nextn = crate::models::gguf_meta::read_nextn_predict_layers(
+        llama.current_model_path(),
+    )
+    .unwrap_or(0)
+        > 0;
+    let running = llama.health_check().await.unwrap_or(false);
+    if has_nextn && running {
+        let model_name = llama
+            .current_model_path()
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("unknown")
+            .to_string();
+        println!(
+            "[Settings] mtp_enabled = {} - restarting llama-server in background (mtp {})",
+            enabled,
+            if enabled { "on" } else { "off" }
+        );
+        // Reloading a multi-GB model takes minutes — do NOT make the UI
+        // wait. The toggle is persisted + applied to the client flag
+        // immediately; the server restart runs in the background and any
+        // send that arrives meanwhile simply waits on the server spawn.
+        let llama_arc = state.llama.clone();
+        drop(llama);
+        tauri::async_runtime::spawn(async move {
+            let llama = llama_arc.lock().await;
+            let _ = llama.stop_server().await;
+            if let Err(e) = llama.start_server_monitored(&model_name).await {
+                crate::logging::log_error_backend(&format!(
+                    "[Settings] mtp toggle server reload failed: {}",
+                    e
+                ));
+            }
+        });
+    } else {
+        println!("[Settings] mtp_enabled = {}", enabled);
+    }
+    Ok(())
+}

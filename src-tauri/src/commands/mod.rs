@@ -13,6 +13,7 @@ pub mod project;
 pub mod settings;
 pub mod skills;
 pub mod system;
+pub mod transfer;
 pub mod updates;
 pub mod web;
 pub mod workspace;

@@ -19,6 +19,7 @@ pub mod error;
 pub mod ffmpeg;
 pub mod image;
 pub mod mmproj;
+pub mod screen;
 pub mod stage;
 pub mod video;
 
@@ -32,5 +33,9 @@ pub use error::{
 };
 pub use image::{is_image_extension, prepare_image, PreparedImage};
 pub use mmproj::{select_mmproj, MmprojCandidate};
+pub use screen::{
+    capture_monitor, list_monitors, screen_tool_definitions, target_height_for_context,
+    target_size_for_context, CapturedScreen, MonitorInfo,
+};
 pub use stage::{cleanup_staging as cleanup_media_staging, media_dir, stage_media};
 pub use video::{is_video_extension, prepare_video, PreparedVideo};

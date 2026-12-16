@@ -79,10 +79,6 @@ pub fn log_debug_trace(message: &str) {
     log("TRACE CONTEXT", LogLevel::Debug, message);
 }
 
-pub fn log_info_tools(message: &str) {
-    log("TOOLS", LogLevel::Info, message);
-}
-
 pub fn log_info_window(message: &str) {
     log("Window", LogLevel::Info, message);
 }

@@ -148,14 +148,10 @@ impl LlamaClient {
 
     /// Register a tool definition
     pub fn register_tool(&self, tool: ToolDefinition) {
-        let tool_name = tool.name.clone();
         let mut registry = self.tool_registry.lock().unwrap();
         registry.register(tool);
-        println!(
-            "[TOOLS] Registered tool: {} (total tools: {})",
-            tool_name,
-            registry.all().len()
-        );
+        // No per-tool log: MCP syncs can register hundreds of tools and
+        // the callers already log a summary line.
     }
 
     /// Remove a tool definition by name (used when plugin tools are
@@ -169,22 +165,20 @@ impl LlamaClient {
     pub fn get_tools(&self) -> Vec<ToolDefinition> {
         let registry = self.tool_registry.lock().unwrap();
         let tools = registry.all().to_vec();
-        println!(
-            "[TOOLS] Getting {} registered tools: {:?}",
-            tools.len(),
-            tools.iter().map(|t| &t.name).collect::<Vec<_>>()
-        );
+        println!("[TOOLS] Getting {} registered tools", tools.len());
         tools
     }
 
     /// Get tools filtered by operation mode
     pub fn get_filtered_tools(&self, operation_mode: &OperationMode) -> Vec<ToolDefinition> {
         let all_tools = self.get_tools();
+        let total = all_tools.len();
 
         println!("[TOOLS] === Tool Filtering ===");
-        println!("[TOOLS] Total registered tools: {}", all_tools.len());
+        println!("[TOOLS] Total registered tools: {}", total);
         println!("[TOOLS] Operation mode: {:?}", operation_mode);
 
+        let mut denied = 0usize;
         let filtered: Vec<ToolDefinition> = all_tools
             .into_iter()
             .filter(|tool| {
@@ -197,26 +191,59 @@ impl LlamaClient {
                 if tool.name.starts_with("mcp__") {
                     return false;
                 }
+                // User-disabled tool groups (Tools sheet) never reach the
+                // model — same effect as Ask-mode filtering but explicit.
+                if !crate::tool_prefs::is_tool_enabled(&tool.name) {
+                    denied += 1;
+                    return false;
+                }
                 let category = self.classify_tool(&tool.name);
                 let allowed = self.is_tool_allowed(&category, operation_mode);
-                println!(
-                    "[TOOLS]   Tool: {:20} | Category: {:10} | Allowed: {}",
-                    tool.name,
-                    format!("{:?}", category),
-                    allowed
-                );
+                if !allowed {
+                    denied += 1;
+                }
                 allowed
             })
             .collect();
 
-        println!("[TOOLS] Filtered tools count: {}", filtered.len());
         println!(
-            "[TOOLS] Filtered tools list: {:?}",
-            filtered.iter().map(|t| &t.name).collect::<Vec<_>>()
+            "[TOOLS] Filtered tools: {} of {} allowed in {:?} ({} denied by mode)",
+            filtered.len(),
+            total,
+            operation_mode,
+            denied
         );
         println!("[TOOLS] === End Tool Filtering ===");
 
-        filtered
+        // Screen-capture tools are NOT permanently registered: they are
+        // injected per request only when the loaded model accepts image
+        // input AND the user enabled Vision. Prepended so the >120-tool
+        // relevance filter's order tie-break cannot drop them.
+        let mut result = filtered;
+        if self.screen_tools_enabled() {
+            let defs = crate::vision::screen_tool_definitions();
+            println!(
+                "[TOOLS] Screen capture enabled (vision model + Vision setting): adding {} tools",
+                defs.len()
+            );
+            let mut with_screen = defs;
+            with_screen.extend(result);
+            result = with_screen;
+        }
+        result
+    }
+
+    /// Whether screen-capture tools may be exposed/executed right now:
+    /// the loaded model must verifiably accept image input
+    /// (VisionState::VisionExternal) AND the user's Vision setting must be
+    /// on. Re-evaluated on every call so model switches and setting
+    /// changes take effect on the next inference request — and stale tool
+    /// calls are rejected at execution time.
+    pub(crate) fn screen_tools_enabled(&self) -> bool {
+        crate::vision::screen::screen_tools_allowed(
+            self.vision_enabled,
+            self.vision_detection().state,
+        )
     }
 
     /// Classify a tool by its category
@@ -231,7 +258,7 @@ impl LlamaClient {
             | "search_paste" | "list_file_versions" => ToolCategory::Read,
             "internet_search" | "open_webpage" => ToolCategory::Read,
             "find_files" | "outline_file" | "ask_user" | "http_request" | "get_system_info"
-            | "about_auralyne" => {
+            | "about_auralyne" | "list_monitors" | "capture_screen" => {
                 ToolCategory::Read
             }
             // Workspace cross-conversation tools: read-only lookups are

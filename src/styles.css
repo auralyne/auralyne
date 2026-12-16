@@ -52,26 +52,26 @@ html[data-theme="light-plain"] .app-background {
 html[data-theme="light-nature"],
 html[data-theme="light-plain"] {
     /* Deep sage-paper ramp — matte, tinted, low-luminance light theme. */
-    --bg-primary: #d9ddcf;
-    --bg-secondary: #dfe2d5;
-    --bg-tertiary: #e7e9de;
-    --sidebar-bg: #d1d6c8;
-    --bg-hover: #cfd3c2;
-    --text-primary: #23251e;
-    --text-secondary: rgba(32,34,26,0.68);
-    --text-tertiary: rgba(32,34,26,0.48);
+    --bg-primary: #c9cdb9;
+    --bg-secondary: #d1d6c3;
+    --bg-tertiary: #d9ddca;
+    --sidebar-bg: #c0c5b1;
+    --bg-hover: #bcc1ac;
+    --text-primary: #1f211a;
+    --text-secondary: rgba(31,33,26,0.74);
+    --text-tertiary: rgba(31,33,26,0.56);
     /* Borders must read against #e7e9de surfaces: the old #c5ccbb sat at
        nearly the same luminance as card backgrounds, making settings
        frames invisible in light themes. */
-    --border: #a9b394;
-    --border-hover: #8a967e;
+    --border: #9aa687;
+    --border-hover: #7f8a6f;
     --accent: #8bc176;
     --accent-subtle: rgba(139,193,118,0.20);
-    --bubble-bg: #e7e9de;
-    --button-bubble: #dfe2d5;
-    --input-bg: #edeee5;
-    --message-bg: #e7e9de;
-    --surface-elevated: #e7e9de;
+    --bubble-bg: #d9ddca;
+    --button-bubble: #d1d6c3;
+    --input-bg: #e2e4d4;
+    --message-bg: #d9ddca;
+    --surface-elevated: #d9ddca;
     color-scheme: light;
 }
 
@@ -277,7 +277,7 @@ html[data-theme="light-nature"] .settings-section,
 html[data-theme="light-plain"] .settings-section,
 html[data-theme="light-nature"] .settings-config-section,
 html[data-theme="light-plain"] .settings-config-section {
-    background: #e7e9de;
+    background: var(--bg-tertiary);
     border-color: var(--border);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.35),
@@ -417,6 +417,24 @@ html[data-theme="light-plain"] .input-wrapper:has(.composer-panel:not(.hidden)):
     border-color: var(--border);
 }
 
+/* Composer pill: pure light surfaces read harsh — give it a soft
+   sage gradient, a top inner highlight and a gentle drop shadow so it
+   sits elevated above the chat instead of glowing. */
+html[data-theme="light-nature"] .input-wrapper,
+html[data-theme="light-plain"] .input-wrapper {
+    background: linear-gradient(180deg, #e2e4d3 0%, #d7dbc6 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 28px rgba(30, 30, 26, 0.13);
+}
+html[data-theme="light-nature"] .composer-panel,
+html[data-theme="light-plain"] .composer-panel {
+    background: linear-gradient(180deg, #e4e6d5 0%, #dadecb 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 -8px 28px rgba(30, 30, 26, 0.16);
+}
+
 /* Remaining literal hairlines (white-alpha / #4a4a4a) on settings, GPU
    and workspace surfaces are invisible on the sage paper background —
    remap them to the semantic border token. */
@@ -491,11 +509,15 @@ html[data-theme="light-plain"] .ws-field textarea:hover {
     border-color: var(--border-hover);
 }
 
-/* Composer focus ring: dark halo -> light-appropriate ring */
+/* Composer focus ring: dark halo -> light-appropriate ring, layered on
+   top of the resting elevation shadow. */
 html[data-theme="light-nature"] .input-wrapper:focus-within,
 html[data-theme="light-plain"] .input-wrapper:focus-within {
     border-color: rgba(139,193,118,0.55);
-    box-shadow: 0 0 0 3px rgba(139,193,118,0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 28px rgba(30, 30, 26, 0.13),
+        0 0 0 3px rgba(139, 193, 118, 0.14);
 }
 
 /* Light theme: pastel-on-pastel accents used across Settings cards were
@@ -1608,6 +1630,43 @@ html, body {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+}
+
+.model-picker-header:hover {
+    color: var(--text-primary);
+}
+
+.model-picker-legend {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--bg-secondary, transparent);
+}
+
+.model-picker-legend.hidden {
+    display: none;
+}
+
+.model-picker-legend .legend-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.model-picker-legend .legend-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.model-picker-legend .legend-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.35;
 }
 
 .mode-picker-header {
@@ -4295,6 +4354,56 @@ body {
     }
 }
 
+/* ===== Live thinking preview =====
+   Shows the tail (~10 lines) of the model's reasoning while it streams,
+   rendered as plain reasoning text under the left accent bar — no
+   "Thinking" title. The body is clipped (overflow:hidden) and pinned to
+   the bottom by JS — the user cannot scroll it; older lines slide out
+   under a top fade. When the model leaves the thinking state the whole
+   block animates closed and is removed for good. */
+.thinking-block {
+    margin: 8px 0 10px;
+    border-left: 2px solid var(--border);
+    padding: 2px 0 2px 12px;
+    max-width: 100%;
+    overflow: hidden;
+    transition:
+        max-height 0.28s ease,
+        opacity 0.28s ease,
+        margin 0.28s ease,
+        padding 0.28s ease,
+        border-width 0.28s ease;
+}
+
+.thinking-block.is-closing {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-left-width: 0;
+}
+
+.thinking-body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    /* ~10 visible lines; anything older is clipped at the top fade. */
+    max-height: calc(10 * 1.55em);
+    overflow: hidden;
+    overflow-wrap: break-word;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+    user-select: text;
+}
+
+.thinking-body p {
+    margin: 0 0 0.5em;
+}
+
+.thinking-body > :last-child {
+    margin-bottom: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .working-logo {
         animation: none;
@@ -5140,34 +5249,9 @@ body {
     box-shadow: 0 0 0 3px rgba(140, 196, 118, 0.08);
 }
 
-/* The composer sheet is inside .input-wrapper, so :focus-within also
-   lights it — extend the same accent edge to the panel so the neon
-   ring reads as ONE outline around the whole composer block. */
-.input-wrapper:focus-within .composer-panel {
-    border-color: rgba(140, 196, 118, 0.3);
-}
-
-/* When the sheet is open the pill's top corners must be square:
-   the panel already provides the rounded top of the combined block,
-   otherwise the pill's rounded corners poke out as two notches. */
-.input-wrapper:has(.composer-panel:not(.hidden)) {
-    border-radius: 0 0 24px 24px;
-    /* The wrapper's top border would show as a seam line between the
-       pill and the panel — the panel's own edge replaces it. */
-    border-top-color: transparent;
-}
-
-/* While a sheet is open the composer shows NO focus neon at all:
-   neither on the pill nor on the panel — the panel's own bottom edge
-   would otherwise draw a green bar right at the junction. */
-.input-wrapper:has(.composer-panel:not(.hidden)):focus-within {
-    border-color: rgba(255, 255, 255, 0.05);
-    box-shadow: none;
-}
-
-.input-wrapper:has(.composer-panel:not(.hidden)):focus-within .composer-panel {
-    border-color: rgba(255, 255, 255, 0.05);
-}
+/* The composer sheet floats above the input bar (like the "/" skill
+   menu) — the pill keeps its own rounded shape and focus ring; no
+   shared-edge or corner merging anymore. */
 
 .message-input {
     width: 100%;
@@ -7405,7 +7489,7 @@ mark {
     position: absolute;
     width: 100%;
     height: 100%;
-    background-image: url('/logo.png');
+    background-image: url('./assets/auralyne-logo.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -9680,25 +9764,22 @@ mark {
    pill, forming ONE visual block with it. Same width, same background,
    rounded top corners, hairline separation via the wrapper's top border.
    .input-wrapper is position:relative so bottom:100% anchors here. */
+/* Floating sheet above the input bar — same detached-card look as the
+   "/" skill menu: gap below, full border, all-corner radius, drop shadow. */
 .composer-panel {
     position: absolute;
-    /* Overlap the wrapper's top border row by 1px: guarantees no seam or
-       background show-through at the junction. */
-    bottom: calc(100% - 1px);
-    left: -1px;
-    right: -1px;
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: 0;
     background: var(--bg-tertiary);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-bottom: none;
-    border-radius: 24px 24px 0 0;
-    padding: 12px 16px 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 14px 12px;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
     animation: composerSheetExpand 0.18s ease-out;
     z-index: 30;
+    text-align: left; /* the input wrapper centers text for the welcome screen */
 }
-
-/* No elevation shadow on the composer panel: a box-shadow's blur would
-   bleed onto the input bar at the junction, and even a top-only fade
-   reads as a dark band above the sheet. The panel sits flush. */
 
 .composer-panel.hidden {
     display: none !important;
@@ -9921,13 +10002,8 @@ mark {
 }
 
 /* ===== Composer sheet — consolidated design =====
-   Single source of truth for the docked panel. The embedded pickers
+   Single source of truth for the floating panel. The embedded pickers
    keep their DOM/logic; only their presentation is defined here. */
-.composer-panel {
-    padding: 10px 14px 12px;
-    text-align: left; /* the input wrapper centers text for the welcome screen */
-}
-
 .composer-sheet-scroll {
     max-height: min(50vh, 480px);
 }
@@ -11108,65 +11184,6 @@ mark {
     font-size: 13px;
 }
 
-/* Active skill chips (composer) */
-.skill-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 0 0 8px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.skill-chips::-webkit-scrollbar { display: none; }
-.skill-chips.empty { display: none; }
-
-.skill-chip {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 8px 5px 10px;
-    background: rgba(139, 193, 118, 0.12);
-    border: 1px solid rgba(139, 193, 118, 0.28);
-    border-radius: 8px;
-    font-size: 12px;
-    color: var(--text-primary);
-    animation: attachmentSlideIn 0.2s ease-out;
-    max-width: 220px;
-    flex-shrink: 0;
-    height: 32px;
-}
-
-.skill-chip-icon {
-    color: var(--accent);
-    font-size: 11px;
-    flex-shrink: 0;
-}
-
-.skill-chip-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: 500;
-}
-
-.skill-chip-remove {
-    border: none;
-    background: transparent;
-    color: var(--text-tertiary);
-    font-size: 15px;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0 3px;
-    border-radius: 4px;
-}
-
-.skill-chip-remove:hover {
-    color: #e0705f;
-    background: rgba(224, 112, 95, 0.12);
-}
-
 /* "/" slash menu (floating above the composer) */
 .skill-menu {
     position: absolute;
@@ -12010,4 +12027,235 @@ html.has-tauri #window-controls { display: flex; }
 #window-controls #win-close:hover {
     background: #e81123;
     color: #fff;
+}
+
+.ws-transfer-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ===== Composer: tools + autonomy triggers ===== */
+.tools-trigger,
+.autonomy-trigger {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #4a4a4a;
+    background: #3a3a3a;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tools-trigger:hover,
+.autonomy-trigger:hover {
+    background: #4a4a4a;
+    border-color: #5a5a5a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tools-trigger[aria-expanded="true"],
+.autonomy-trigger[aria-expanded="true"] {
+    background: var(--accent-subtle);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Light themes: the hardcoded dark-gray circles become light chips.
+   The SVG icons stroke with currentColor, so they invert automatically
+   (dark glyph on light button / light glyph on dark button). */
+html[data-theme="light-nature"] .tools-trigger,
+html[data-theme="light-plain"] .tools-trigger,
+html[data-theme="light-nature"] .autonomy-trigger,
+html[data-theme="light-plain"] .autonomy-trigger {
+    background: var(--bg-primary);
+    border-color: var(--border);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(30, 30, 26, 0.10);
+}
+html[data-theme="light-nature"] .tools-trigger:hover,
+html[data-theme="light-plain"] .tools-trigger:hover,
+html[data-theme="light-nature"] .autonomy-trigger:hover,
+html[data-theme="light-plain"] .autonomy-trigger:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+    box-shadow: 0 2px 6px rgba(30, 30, 26, 0.14);
+}
+html[data-theme="light-nature"] .attach-button:hover,
+html[data-theme="light-plain"] .attach-button:hover {
+    background: rgba(30, 30, 26, 0.06);
+}
+
+/* ===== Composer: skill mentions (green names inline in the input) =====
+   #message-input is a contenteditable div; .skill-mention spans are
+   contenteditable=false islands inside its text flow, so prompt text
+   wraps around them and continues full-width on the next line. */
+.input-text-row {
+    width: 100%;
+}
+
+.skill-mention {
+    display: inline;
+    color: #8bc176;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-right: 4px;
+    user-select: text;
+}
+
+/* ===== Composer: editable input (contenteditable, ex-textarea) ===== */
+.message-input {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    cursor: text;
+    /* The input bar is moved into .welcome-content (text-align:center) on
+       the welcome screen — the editable area itself stays left-aligned. */
+    text-align: left;
+}
+
+.message-input:empty::before,
+.message-input.is-empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-tertiary);
+    pointer-events: none;
+}
+
+/* ===== Composer: tools sheet ===== */
+.tools-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 4px 6px;
+}
+
+.tool-group-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.tool-group-row:hover {
+    background: var(--bg-hover);
+}
+
+.tool-group-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.tool-group-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.tools-mcp-header.hidden {
+    display: none;
+}
+
+/* Tools sheet: two collapsible categories (Tools / MCP connectors). The
+   category head stays visible when collapsed and carries the master
+   toggle, so everything can be disabled without expanding. */
+.tools-cat + .tools-cat {
+    margin-top: 2px;
+}
+
+.tools-cat-head {
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+}
+
+.tools-cat:not(.open) .tools-cat-head {
+    border-bottom-color: transparent;
+}
+
+.tools-cat-chevron {
+    color: var(--text-tertiary);
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.tools-cat.open .tools-cat-chevron {
+    transform: rotate(90deg);
+}
+
+.tools-cat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 4px 6px;
+}
+
+.tools-cat-body.hidden {
+    display: none;
+}
+
+/* Toggle switch (sheet rows) */
+.sheet-toggle {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.sheet-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.sheet-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sheet-toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    left: 2px;
+    top: 2px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sheet-toggle input:checked + .sheet-toggle-slider {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.sheet-toggle input:checked + .sheet-toggle-slider::before {
+    transform: translateX(14px);
+    background: #111;
+}
+
+.sheet-toggle input:disabled + .sheet-toggle-slider {
+    opacity: 0.5;
 }

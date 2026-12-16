@@ -122,7 +122,7 @@ impl AppState {
         // Mirror main.rs: the global default context applies when the model
         // has no per-model context_size, so current_config matches the
         // context the LlamaClient was actually spawned with. Without this,
-        // context budgeting trims at DEFAULT_CONTEXT_SIZE (8000) while the
+        // context budgeting trims at DEFAULT_CONTEXT_SIZE (12000) while the
         // server runs much larger, wiping tool history mid-loop.
         if !has_custom_ctx {
             if let Ok(user_settings) = db_arc.get_user_settings() {

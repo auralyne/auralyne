@@ -24,6 +24,7 @@ mod runtime;
 mod updater;
 mod secrets;
 mod skills;
+mod tool_prefs;
 mod core;
 mod system;
 mod vision;
@@ -34,7 +35,7 @@ use std::path::PathBuf;
 // use system::hardware::detect_hardware; // Unused import
 use commands::{
     attachment, conversation, download, message, model, project, settings, system as sys_commands,
-    web as web_commands, workspace,
+    transfer, web as web_commands, workspace,
 };
 use tauri::Manager;
 
@@ -330,6 +331,11 @@ fn main() {
                 mcp::runtime::start_all_and_sync(connectors, &llama).await;
             });
         }
+        // Prefetch the bundled ffmpeg in the background: the first video
+        // attachment would otherwise stall on a ~115 MB download.
+        tauri::async_runtime::spawn(async move {
+            let _ = crate::vision::ffmpeg::ensure_ffmpeg_dir().await;
+        });
 
         let app = tauri::Builder::default()
             .manage(app_state)
@@ -401,6 +407,8 @@ fn main() {
                 authorize_mcp_oauth,
                 mcp_connector_connect,
                 revoke_mcp_oauth,
+                get_tool_groups,
+                set_tool_group_enabled,
                 get_pending_question,
                 answer_ask_user_question,
                 message::submit_ask_user_answer,
@@ -464,6 +472,12 @@ fn main() {
                 workspace::get_workspace_files,
                 workspace::delete_workspace_file,
                 workspace::read_workspace_file,
+                transfer::pick_export_path,
+                transfer::pick_import_path,
+                transfer::export_conversation,
+                transfer::export_workspace,
+                transfer::import_conversation,
+                transfer::import_workspace,
                 commands::file_safety::list_file_operations,
                 commands::file_safety::get_file_operation_diff,
                 commands::file_safety::undo_file_operation,
@@ -593,6 +607,7 @@ fn main() {
                 settings::get_user_settings,
                 settings::update_user_settings,
                 settings::set_vision_enabled,
+                settings::set_mtp_enabled,
                 settings::get_model_settings,
                 // Download commands
                 download::start_download,
@@ -794,6 +809,7 @@ fn main() {
     // Picker "Vision" toggle persisted in user_settings.
     if let Ok(us) = db.get_user_settings() {
         llama.vision_enabled = us.vision_enabled;
+        llama.mtp_enabled = us.mtp_enabled;
     }
 
     // Create application state with the actual model name
@@ -1046,6 +1062,8 @@ fn main() {
             authorize_mcp_oauth,
             mcp_connector_connect,
             revoke_mcp_oauth,
+            get_tool_groups,
+            set_tool_group_enabled,
             get_pending_question,
             answer_ask_user_question,
             message::submit_ask_user_answer,
@@ -1108,6 +1126,12 @@ fn main() {
             workspace::get_workspace_files,
             workspace::delete_workspace_file,
             workspace::read_workspace_file,
+            transfer::pick_export_path,
+            transfer::pick_import_path,
+            transfer::export_conversation,
+            transfer::export_workspace,
+            transfer::import_conversation,
+            transfer::import_workspace,
             commands::file_safety::list_file_operations,
             commands::file_safety::get_file_operation_diff,
             commands::file_safety::undo_file_operation,
@@ -1253,6 +1277,7 @@ fn main() {
             settings::get_user_settings,
             settings::update_user_settings,
             settings::set_vision_enabled,
+            settings::set_mtp_enabled,
             settings::get_model_settings,
             settings::save_model_settings,
             settings::get_all_model_settings,

@@ -389,7 +389,7 @@ export class SettingsPanel {
                 use_default_instructions: true,
                 developer_mode: false,
                 inference_profile: 'custom',
-                default_context_size: 8000,
+                default_context_size: 12000,
                 max_image_dimension: 1536,
                 nickname: '',
                 llama_autostart: false,
@@ -1036,12 +1036,12 @@ export class SettingsPanel {
 
     effectiveDefaultContext() {
         const v = parseInt(this.userSettings?.default_context_size, 10);
-        return Number.isFinite(v) && v > 0 ? v : 8000;
+        return Number.isFinite(v) && v > 0 ? v : 12000;
     }
 
     formatContextSize(value) {
         const parsed = parseInt(value, 10);
-        const v = Number.isFinite(parsed) && parsed > 0 ? parsed : 8000;
+        const v = Number.isFinite(parsed) && parsed > 0 ? parsed : 12000;
         return `${v.toLocaleString(getLang() || 'en')} ${t('tokens')}`;
     }
 

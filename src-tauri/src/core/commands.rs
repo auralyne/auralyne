@@ -231,6 +231,25 @@ pub async fn mcp_connector_connect(
         return Ok("enabled".into());
     }
 
+    // `auth_subcommand: false` marks stdio connectors that need no
+    // interactive auth step at all (e.g. Blender MCP — the "server" is
+    // just the local Blender addon socket). Skip the `<cmd> auth`
+    // probe and start the connector directly.
+    let no_auth_subcommand = cfg
+        .get("auth_subcommand")
+        .and_then(|v| v.as_bool())
+        == Some(false);
+    if no_auth_subcommand {
+        if !connector.enabled {
+            state.mcp_manager.set_enabled(&id, true).await;
+        }
+        crate::mcp::runtime::start(&connector, true)
+            .await
+            .map_err(|e| format!("Connector start failed: {}", e))?;
+        crate::mcp::runtime::sync_registry(&state.llama).await;
+        return Ok("enabled".into());
+    }
+
     // stdio without explicit credentials: run the package's own `auth`
     // subcommand — it opens the provider consent page and saves tokens.
     let command = cfg
@@ -463,6 +482,19 @@ pub async fn mcp_connector_connect(
 pub async fn revoke_mcp_oauth(id: String) -> Result<(), String> {
     crate::mcp::oauth::revoke(&id);
     Ok(())
+}
+
+// --- Tool group preferences (composer "Tools" sheet) ---
+
+/// Builtin tool groups with their enabled state and member tool names.
+#[tauri::command]
+pub async fn get_tool_groups() -> Result<Vec<crate::tool_prefs::ToolGroupInfo>, String> {
+    Ok(crate::tool_prefs::groups_info())
+}
+
+#[tauri::command]
+pub async fn set_tool_group_enabled(group: String, enabled: bool) -> Result<(), String> {
+    crate::tool_prefs::set_group_enabled(&group, enabled)
 }
 
 // --- Model Discovery Commands ---

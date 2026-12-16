@@ -19,11 +19,12 @@ pub async fn send_message(
     state: State<'_, AppState>,
     window: tauri::Window,
 ) -> Result<crate::core::LlamaResponse, String> {
-    // Parse operation mode
-    let operation_mode = match operation_mode.as_deref() {
-        Some("code") => OperationMode::Code,
-        _ => OperationMode::Ask,
-    };
+    // Unified mode: there is no Ask/Code split anymore — every request
+    // runs with the full toolset. The autonomy level (Smart/Ask/Bypass)
+    // controls approvals instead. The parameter is kept for API
+    // compatibility but always resolves to Code.
+    let _ = operation_mode;
+    let operation_mode = OperationMode::Code;
 
     println!("[MODE] Operation mode: {:?}", operation_mode);
 
@@ -587,37 +588,21 @@ pub async fn send_message(
     println!("[TOOLS] Tools enabled for conversation: {}", tools_enabled);
     println!("[TOOLS] Should enable tools: {}", tools_enabled);
 
-    // Build dynamic system prompt based on operation mode
-    let mode_system_prompt = match operation_mode {
-        OperationMode::Ask => {
-            // Ask mode - read-only. Kept compact: app/creator/feature details
-            // live behind the about_auralyne tool, session state is injected
-            // separately, personalization comes from Settings.
-            r#"You are Auralyne, a local-first AI assistant running on the user's machine.
+    // Unified agent prompt: there is no Ask/Code split anymore — every
+    // conversation runs with the full toolset and the autonomy level
+    // (Smart/Ask/Bypass) controls approvals instead. Kept compact:
+    // app/creator/feature details live behind the about_auralyne tool,
+    // session state is injected separately, personalization comes from
+    // Settings.
+    let mode_system_prompt = r#"You are Auralyne, a local-first AI assistant running on the user's machine.
 
-Current mode: Ask — read-only.
-- You CAN inspect: read files, search code, outline files, browse web pages, make HTTP requests, check system info, read paste documents, ask the user questions.
-- You CANNOT create, modify or delete files, or execute commands. If the user asks for changes, explain that Ask mode is read-only and suggest switching to Code mode.
-- Use tools only when they provide information you don't already have; never claim an action succeeded before its tool result arrives. Every tool call accepts an optional "description" argument: one short sentence explaining why you are calling it.
-- Copy values the user provides (emails, URLs, paths, names, ids) verbatim into tool arguments — character by character, with no spaces or extra characters; never claim they contain typos or invalid characters, and never ask the user to retype them, unless a tool result reported an error. If a tool rejects a value, its error echoes the exact text you sent: compare it with the user's message and resend the exact user-provided value — never describe a different value than the one the tool received.
-- Be helpful, precise and intellectually honest; match the user's language and tone; don't introduce yourself or list your capabilities unless asked.
-- For questions about Auralyne itself (features, creator, technologies, modes, tools), call the about_auralyne tool."#.to_string()
-        }
-        OperationMode::Code => {
-            // Code mode - all tools. Kept compact: app/creator/feature details
-            // live behind the about_auralyne tool, session state is injected
-            // separately, personalization comes from Settings.
-            r#"You are Auralyne, a local-first AI assistant running on the user's machine.
-
-Current mode: Code — full development access.
-- You CAN read, create, modify and delete files, create directories, run shell commands and tests, search the web — inside the attached projects and the safety rules.
+You have full agent access on the user's machine: read, create, modify and delete files, create directories, run shell commands and tests, search the web, use project memory, skills and MCP connectors — inside the attached projects and the safety rules. Sensitive actions may require the user's approval depending on the autonomy level.
 - Understand existing code before changing it; prefer small precise edits; verify changes with builds/tests when possible; never claim success without verification.
-- Use tools only when genuinely useful; never claim an action succeeded before its tool result arrives. Every tool call accepts an optional "description" argument: one short sentence explaining why you are calling it.
+- Use tools proactively and often — they make you better: internet_search/open_webpage for anything fresh, external or that you are unsure about; the skills tools (search_skills/read_skill) to load specialized instructions before tackling a domain task; the MCP meta-tools (search_mcp → describe_mcp → call_mcp_tool) to reach connected external services (mail, calendar, drive, chat...).
+- Use tools only when they provide information or actions you don't already have; never claim an action succeeded before its tool result arrives. Every tool call accepts an optional "description" argument: one short sentence explaining why you are calling it.
 - Copy values the user provides (emails, URLs, paths, names, ids) verbatim into tool arguments — character by character, with no spaces or extra characters; never claim they contain typos or invalid characters, and never ask the user to retype them, unless a tool result reported an error. If a tool rejects a value, its error echoes the exact text you sent: compare it with the user's message and resend the exact user-provided value — never describe a different value than the one the tool received.
 - Be helpful, precise and intellectually honest; match the user's language and tone; don't introduce yourself or list your capabilities unless asked.
-- For questions about Auralyne itself (features, creator, technologies, modes, tools), call the about_auralyne tool."#.to_string()
-        }
-    };
+- For questions about Auralyne itself (features, creator, technologies, tools), call the about_auralyne tool."#.to_string();
 
     // --- Session context: what is attached to THIS conversation ---
     // Compact by design: app/creator/feature details live behind the
@@ -633,14 +618,16 @@ Current mode: Code — full development access.
 
     let mut session_ctx = String::from("\n\n**SESSION CONTEXT**\n");
     session_ctx.push_str(&format!(
-        "- Mode: {} — {}\n",
-        match operation_mode {
-            OperationMode::Ask => "Ask",
-            OperationMode::Code => "Code",
+        "- Autonomy: {} — {}\n",
+        match crate::permissions::PermissionStore::global().get_mode() {
+            crate::permissions::PermissionMode::Ask => "Ask",
+            crate::permissions::PermissionMode::Standard => "Smart",
+            crate::permissions::PermissionMode::Bypass => "Bypass",
         },
-        match operation_mode {
-            OperationMode::Ask => "read-only: inspection and answers only",
-            OperationMode::Code => "full development: file and command tools enabled",
+        match crate::permissions::PermissionStore::global().get_mode() {
+            crate::permissions::PermissionMode::Ask => "asks before every sensitive action",
+            crate::permissions::PermissionMode::Standard => "acts on its own, asks only for sensitive actions",
+            crate::permissions::PermissionMode::Bypass => "full autonomy, never asks",
         }
     ));
 
@@ -839,7 +826,7 @@ Current mode: Code — full development access.
         "\n\n**No project attached:** do not pretend to access a codebase; only use file tools if the user provides an accessible path."
     };
 
-    let editing_rules = if tools_enabled && matches!(operation_mode, OperationMode::Code) {
+    let editing_rules = if tools_enabled {
         r#"
 
 **File editing rules:**
@@ -1185,6 +1172,10 @@ Current mode: Code — full development access.
         // large-result budget instead of the default ~800 tokens.
         "describe_mcp",
         "call_mcp_tool",
+        // Screen state changes between identical calls — allow repeats
+        // like other read tools instead of dedup-blocking them.
+        "list_monitors",
+        "capture_screen",
     ];
     // Tools whose results can change between identical invocations (mutating
     // or non-deterministic) are exempt from identical-call deduplication.
@@ -1299,7 +1290,7 @@ Current mode: Code — full development access.
         };
 
         // Execute initial tool calls
-        let mut tool_results: Vec<(String, String, String)> = Vec::new();
+        let mut tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
         for tool_call in &tool_calls {
             println!(
                 "[TOOLS] Executing tool: {} with args: {}",
@@ -1381,6 +1372,7 @@ Current mode: Code — full development access.
             let prior_failures = *tool_call_failures.get(&call_key).unwrap_or(&0);
             let failure_stop = prior_failures >= MAX_IDENTICAL_FAILURES;
             let mut executed = false;
+            let mut screen_image: Option<String> = None;
             let tool_result = if failure_stop {
                 format!(
                     "Error: this exact '{}' call already failed {} times with identical arguments. STOP retrying it - change your arguments, use a different tool, or give your final answer explaining what is blocking you.",
@@ -1403,11 +1395,11 @@ Current mode: Code — full development access.
                 } else {
                     search_queries_used += 1;
                     executed = true;
-                    dispatch_tool_call(&tool_name, args_json.as_ref(), state.clone(), conv_id, &window).await
+                    dispatch_tool_call(&tool_name, args_json.as_ref(), state.clone(), conv_id, &window, &mut screen_image).await
                 }
             } else {
                 executed = true;
-                dispatch_tool_call(&tool_name, args_json.as_ref(), state.clone(), conv_id, &window).await
+                dispatch_tool_call(&tool_name, args_json.as_ref(), state.clone(), conv_id, &window, &mut screen_image).await
             };
             let final_result = if tool_result.starts_with("Unknown tool") {
                 match tool_executor
@@ -1515,11 +1507,16 @@ Current mode: Code — full development access.
                 }),
             );
 
-            tool_results.push((tool_call_id.clone(), tool_name.clone(), final_result));
+            tool_results.push((
+                tool_call_id.clone(),
+                tool_name.clone(),
+                final_result,
+                if is_error { None } else { screen_image },
+            ));
         }
 
         // Add tool result messages to conversation with truncation
-        for (tool_call_id, tool_name, result) in &tool_results {
+        for (tool_call_id, tool_name, result, screen_image) in &tool_results {
             let result_budget = if LARGE_RESULT_TOOLS.contains(&tool_name.as_str()) {
                 max_large_tool_result_tokens
             } else {
@@ -1533,11 +1530,26 @@ Current mode: Code — full development access.
                 None,
                 Some(tool_call_id),
             );
-            chat_messages.push(serde_json::json!({
-                "role": "tool",
-                "content": truncated_result,
-                "tool_call_id": tool_call_id
-            }));
+            // A successful capture_screen attaches the screenshot as a real
+            // multimodal image_url part on the tool message — the model
+            // receives actual image input, not base64 text.
+            let msg = if let Some(data_url) = screen_image {
+                serde_json::json!({
+                    "role": "tool",
+                    "content": [
+                        { "type": "text", "text": truncated_result },
+                        { "type": "image_url", "image_url": { "url": data_url } }
+                    ],
+                    "tool_call_id": tool_call_id
+                })
+            } else {
+                serde_json::json!({
+                    "role": "tool",
+                    "content": truncated_result,
+                    "tool_call_id": tool_call_id
+                })
+            };
+            chat_messages.push(msg);
         }
 
         // Paste Vault gate: results are now in the history — lift the read
@@ -1866,7 +1878,7 @@ Current mode: Code — full development access.
                 .map_err(|e| e.to_string())?;
 
             // Save tool_calls to database and execute them
-            let mut new_tool_results: Vec<(String, String, String)> = Vec::new();
+            let mut new_tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
 
             for tool_call in &new_tool_calls {
                 let mut args_json: Option<serde_json::Value> =
@@ -1939,6 +1951,7 @@ Current mode: Code — full development access.
                 let prior_failures = *tool_call_failures.get(&call_key).unwrap_or(&0);
                 let failure_stop = prior_failures >= MAX_IDENTICAL_FAILURES;
                 let mut executed = false;
+                let mut screen_image: Option<String> = None;
                 let mut tool_result = if failure_stop {
                     format!(
                         "Error: this exact '{}' call already failed {} times with identical arguments. STOP retrying it - change your arguments, use a different tool, or give your final answer explaining what is blocking you.",
@@ -1967,12 +1980,13 @@ Current mode: Code — full development access.
                             state.clone(),
                             conv_id,
                             &window,
+                            &mut screen_image,
                         )
                         .await
                     }
                 } else {
                     executed = true;
-                    dispatch_tool_call(&tool_call.name, args_json.as_ref(), state.clone(), conv_id, &window)
+                    dispatch_tool_call(&tool_call.name, args_json.as_ref(), state.clone(), conv_id, &window, &mut screen_image)
                         .await
                 };
                 let tool_duration_ms = tool_started.elapsed().as_millis() as u64;
@@ -2118,7 +2132,12 @@ Current mode: Code — full development access.
                     }),
                 );
 
-                new_tool_results.push((tool_call.id.clone(), tool_call.name.clone(), tool_result));
+                new_tool_results.push((
+                    tool_call.id.clone(),
+                    tool_call.name.clone(),
+                    tool_result,
+                    if is_error { None } else { screen_image },
+                ));
             }
 
             // Add assistant message with tool_calls to conversation
@@ -2140,7 +2159,7 @@ Current mode: Code — full development access.
             }));
 
             // Add tool result messages to conversation with truncation
-            for (tool_call_id, tool_name, result) in &new_tool_results {
+            for (tool_call_id, tool_name, result, screen_image) in &new_tool_results {
                 let result_budget = if LARGE_RESULT_TOOLS.contains(&tool_name.as_str()) {
                     max_large_tool_result_tokens
                 } else {
@@ -2154,11 +2173,25 @@ Current mode: Code — full development access.
                     None,
                     Some(tool_call_id),
                 );
-                chat_messages.push(serde_json::json!({
-                    "role": "tool",
-                    "content": truncated_result,
-                    "tool_call_id": tool_call_id
-                }));
+                // capture_screen success: attach the screenshot as a real
+                // multimodal image_url part on the tool message.
+                let msg = if let Some(data_url) = screen_image {
+                    serde_json::json!({
+                        "role": "tool",
+                        "content": [
+                            { "type": "text", "text": truncated_result },
+                            { "type": "image_url", "image_url": { "url": data_url } }
+                        ],
+                        "tool_call_id": tool_call_id
+                    })
+                } else {
+                    serde_json::json!({
+                        "role": "tool",
+                        "content": truncated_result,
+                        "tool_call_id": tool_call_id
+                    })
+                };
+                chat_messages.push(msg);
             }
 
             // Loop detection: identical tool calls (same name + same

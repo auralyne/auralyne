@@ -6,9 +6,16 @@ pub(crate) async fn dispatch_tool_call(
     state: State<'_, AppState>,
     conv_id: i64,
     window: &tauri::Window,
+    screen_image: &mut Option<String>,
 ) -> String {
     if let Some(err) = sanitize_tool_arguments(tool_name, args_json) {
         return err;
+    }
+    // Screen-capture tools: re-validate availability at execution time so a
+    // stale call (Vision disabled or model switched after the request was
+    // built) is rejected instead of capturing the screen anyway.
+    if tool_name == "list_monitors" || tool_name == "capture_screen" {
+        return dispatch_screen_tool(tool_name, args_json, &state, screen_image).await;
     }
     // Any tool other than ask_user breaks the consecutive-question streak.
     if tool_name != "ask_user" {
@@ -619,5 +626,64 @@ pub(crate) async fn dispatch_tool_call(
                 Err(e) => format!("Tool execution error: {}", e),
             }
         }
+    }
+}
+
+/// Exec-time gate for screen-capture tools. Re-checks BOTH conditions on
+/// every call: Vision setting enabled AND the currently loaded model
+/// verifiably supports image input. A call emitted before the user
+/// disabled Vision or switched to a text-only model is rejected here.
+async fn screen_tools_guard(state: &State<'_, AppState>) -> Option<String> {
+    let enabled = state.llama.lock().await.screen_tools_enabled();
+    if enabled {
+        None
+    } else {
+        Some(
+            "Error: screen capture is unavailable - the selected model does not support \
+             image input or the Vision setting is disabled. Do not retry; answer without \
+             screen capture or ask the user to enable Vision / pick a vision model."
+                .to_string(),
+        )
+    }
+}
+
+async fn dispatch_screen_tool(
+    tool_name: &str,
+    args_json: Option<&serde_json::Value>,
+    state: &State<'_, AppState>,
+    screen_image: &mut Option<String>,
+) -> String {
+    if let Some(err) = screen_tools_guard(state).await {
+        return err;
+    }
+    match tool_name {
+        "list_monitors" => match crate::vision::list_monitors() {
+            Ok(monitors) => serde_json::to_string_pretty(&monitors)
+                .unwrap_or_else(|_| "Failed to serialize monitor list".to_string()),
+            Err(e) => format!("Error listing monitors: {}", e),
+        },
+        "capture_screen" => {
+            let monitor_id = args_json
+                .and_then(|a| a.get("monitor_id"))
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let include_cursor = args_json
+                .and_then(|a| a.get("include_cursor"))
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            // Resolution is selected internally from the configured
+            // context window — the model cannot override it via arguments.
+            let context_tokens = state.current_config.lock().await.context_length;
+            match crate::vision::capture_monitor(&monitor_id, include_cursor, context_tokens) {
+                Ok(cap) => {
+                    *screen_image = Some(cap.data_url);
+                    serde_json::to_string_pretty(&cap.info)
+                        .unwrap_or_else(|_| "Screenshot captured".to_string())
+                }
+                Err(e) => e,
+            }
+        }
+        _ => unreachable!(),
     }
 }

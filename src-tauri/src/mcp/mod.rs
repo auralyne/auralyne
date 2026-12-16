@@ -9,6 +9,7 @@
 //! via `sync_registry`, and executed through `maybe_execute` from
 //! `ToolExecutor::execute_by_name`.
 
+pub mod blender_bootstrap;
 pub mod meta;
 pub mod oauth;
 pub mod runtime;

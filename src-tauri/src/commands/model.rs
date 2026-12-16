@@ -157,6 +157,11 @@ async fn fit_report_for_model(
     }
 
     let settings = state.db.get_model_settings(model_name).ok().flatten();
+    // A persisted auto-fit decline means llama.cpp defaults apply —
+    // don't re-ask on every switch.
+    if settings.as_ref().map(|s| s.fit_disabled).unwrap_or(false) {
+        return None;
+    }
     let default_ctx = state
         .db
         .get_user_settings()
@@ -505,6 +510,17 @@ pub async fn switch_model(
     // switch respawns with (or without) --mmproj accordingly.
     if let Ok(us) = db.get_user_settings() {
         new_llama.vision_enabled = us.vision_enabled;
+        new_llama.mtp_enabled = us.mtp_enabled;
+    }
+
+    // Persist the user's auto-fit choice: accepting clears the flag,
+    // declining sets it — the decline must survive restarts, otherwise
+    // the fit engine silently re-engages on next launch.
+    if let Some(accepted) = auto_fit {
+        let disabled = !accepted;
+        if let Err(e) = db.set_model_fit_disabled(&model_name, disabled) {
+            println!("[MODEL SWITCH] Failed to persist fit_disabled: {}", e);
+        }
     }
 
     // User declined auto-fit: bypass the Auralyne fit engine for this
@@ -647,7 +663,7 @@ pub async fn download_model(
 
     // Save model settings to database with optimal llama.cpp parameters.
     // context_size = 0 means "inherit the global default" (Settings slider,
-    // 8000 tokens by default) until the user customizes it per-model.
+    // 12000 tokens by default) until the user customizes it per-model.
     let db = &state.db;
     let llama_params = get_model_llama_params(&model_id);
 
@@ -679,6 +695,7 @@ pub async fn download_model(
         cache_type_v: "q8_0".to_string(),
         backend: "auto".to_string(),
         stop_sequences: None,
+        fit_disabled: false,
     };
 
     db.save_model_settings(&settings)

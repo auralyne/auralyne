@@ -93,10 +93,18 @@ pub const PDF_EXTENSIONS: &[&str] = &["pdf"];
 
 pub struct Database {
     pub conn: Arc<Mutex<Connection>>,
+    /// Directory containing the database file — used for sidecar files
+    /// (exports, caches) so dev and release installs never share state.
+    pub data_dir: PathBuf,
 }
 
 impl Database {
     pub fn new(db_path: PathBuf) -> Result<Self> {
+        let data_dir = db_path
+            .parent()
+            .map(|p| p.to_path_buf())
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
         let conn = Connection::open(db_path)?;
 
         conn.execute(
@@ -274,7 +282,15 @@ impl Database {
 
         // Migration for databases created before default_context_size existed
         conn.execute(
-            "ALTER TABLE user_settings ADD COLUMN default_context_size INTEGER DEFAULT 8000",
+            "ALTER TABLE user_settings ADD COLUMN default_context_size INTEGER DEFAULT 12000",
+            [],
+        )
+        .ok();
+
+        // Raise the default context from 8000 to 12000 for installs that
+        // still hold the old default. Users who picked another value keep it.
+        conn.execute(
+            "UPDATE user_settings SET default_context_size = 12000 WHERE default_context_size = 8000",
             [],
         )
         .ok();
@@ -327,6 +343,13 @@ impl Database {
         )
         .ok();
 
+        // Migration for the MTP (speculative decoding) on/off toggle
+        conn.execute(
+            "ALTER TABLE user_settings ADD COLUMN mtp_enabled INTEGER DEFAULT 1",
+            [],
+        )
+        .ok();
+
         // Migration for the UI/assistant language preference ('' = auto)
         conn.execute(
             "ALTER TABLE user_settings ADD COLUMN language TEXT DEFAULT ''",
@@ -366,6 +389,7 @@ impl Database {
                 cache_type_v TEXT DEFAULT 'q8_0',
                 backend TEXT DEFAULT 'auto',
                 stop_sequences TEXT,
+                fit_disabled INTEGER DEFAULT 0,
                 updated_at TEXT NOT NULL
             )",
             [],
@@ -399,6 +423,11 @@ impl Database {
         .ok();
         conn.execute(
             "ALTER TABLE model_settings ADD COLUMN cache_type_v TEXT DEFAULT 'q8_0'",
+            [],
+        )
+        .ok();
+        conn.execute(
+            "ALTER TABLE model_settings ADD COLUMN fit_disabled INTEGER DEFAULT 0",
             [],
         )
         .ok();
@@ -868,6 +897,7 @@ impl Database {
 
         Ok(Self {
             conn: Arc::new(Mutex::new(conn)),
+            data_dir,
         })
     }
 

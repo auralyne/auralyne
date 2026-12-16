@@ -215,16 +215,24 @@ impl LlamaClient {
                 args.push(lazy.to_string());
                 args.push("-ot".to_string());
                 args.push(format!("per_layer_token_embd={}", engram_dev));
-                if crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
-                    .unwrap_or(0) > 0
-                {
-                    println!("[QWEN4] nextn head detected -> --spec-type draft-mtp");
-                    args.push("--spec-type".to_string());
-                    args.push("draft-mtp".to_string());
-                    args.push("--spec-draft-n-max".to_string());
-                    args.push("2".to_string());
-                }
             }
+        }
+
+        // MTP speculative decoding: any GGUF arch carrying an embedded
+        // NextN/MTP draft head (nextn_predict_layers > 0) can run
+        // --spec-type draft-mtp. Gated by the picker "MTP" toggle
+        // (user_settings.mtp_enabled, default on); skipped for
+        // --no-mtp conversions and non-MTP models.
+        if self.mtp_enabled
+            && crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
+                .unwrap_or(0)
+                > 0
+        {
+            println!("[MTP] nextn head detected -> --spec-type draft-mtp");
+            args.push("--spec-type".to_string());
+            args.push("draft-mtp".to_string());
+            args.push("--spec-draft-n-max".to_string());
+            args.push("2".to_string());
         }
 
         // GPU placement args (--device/--split-mode/--tensor-split/--fit…).

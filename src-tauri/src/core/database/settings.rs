@@ -31,7 +31,7 @@ impl Database {
     pub fn get_user_settings(&self) -> Result<UserSettings> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
-            "SELECT custom_instructions, use_default_instructions, developer_mode, inference_profile, default_context_size, paste_threshold, nickname, llama_autostart, llama_idle_timeout_minutes, chat_retention_days, max_image_dimension, vision_enabled, language FROM user_settings WHERE id = 1"
+            "SELECT custom_instructions, use_default_instructions, developer_mode, inference_profile, default_context_size, paste_threshold, nickname, llama_autostart, llama_idle_timeout_minutes, chat_retention_days, max_image_dimension, vision_enabled, language, mtp_enabled FROM user_settings WHERE id = 1"
         )?;
 
         let result = stmt.query_row([], |row| {
@@ -57,6 +57,7 @@ impl Database {
                 max_image_dimension: row.get::<_, Option<i32>>(10)?.unwrap_or(3200),
                 vision_enabled: row.get::<_, Option<i32>>(11)?.unwrap_or(1) == 1,
                 language: row.get::<_, Option<String>>(12)?.unwrap_or_default(),
+                mtp_enabled: row.get::<_, Option<i32>>(13)?.unwrap_or(1) == 1,
             })
         });
 
@@ -78,6 +79,7 @@ impl Database {
                     max_image_dimension: 3200,
                     vision_enabled: true,
                     language: String::new(),
+                    mtp_enabled: true,
                 })
             }
             Err(e) => Err(e.into()),
@@ -94,7 +96,7 @@ impl Database {
                  default_context_size = ?5, paste_threshold = ?7, updated_at = ?6,
                  nickname = ?8, llama_autostart = ?9, llama_idle_timeout_minutes = ?10,
                  chat_retention_days = ?11, max_image_dimension = ?12, vision_enabled = ?13,
-                 language = ?14
+                 language = ?14, mtp_enabled = ?15
              WHERE id = 1",
             params![
                 &settings.custom_instructions,
@@ -111,6 +113,7 @@ impl Database {
                 settings.max_image_dimension,
                 if settings.vision_enabled { 1 } else { 0 },
                 &settings.language,
+                if settings.mtp_enabled { 1 } else { 0 },
             ],
         )?;
 
@@ -123,7 +126,7 @@ impl Database {
         let mut stmt = conn.prepare(
             "SELECT model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
                     context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
-                    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v
+                    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled
              FROM model_settings WHERE model_name = ?1"
         )?;
 
@@ -150,6 +153,7 @@ impl Database {
                 threads: row.get(13)?,
                 backend: row.get(14)?,
                 stop_sequences: row.get(15)?,
+                fit_disabled: row.get::<_, i32>(21)? == 1,
             })
         });
 
@@ -168,8 +172,8 @@ impl Database {
             "INSERT OR REPLACE INTO model_settings
              (model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
               context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
-              presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, updated_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22)",
+              presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23)",
             params![
                 &settings.model_name,
                 settings.temperature,
@@ -192,10 +196,26 @@ impl Database {
                 settings.threads_batch,
                 &settings.cache_type_k,
                 &settings.cache_type_v,
+                if settings.fit_disabled { 1 } else { 0 },
                 now,
             ],
         )?;
 
+        Ok(())
+    }
+
+    /// Persist only the auto-fit decline flag. Upsert: creates a stub row
+    /// (column defaults for everything else) when the model has no full
+    /// settings row yet, and never overwrites the other columns.
+    pub fn set_model_fit_disabled(&self, model_name: &str, disabled: bool) -> Result<()> {
+        let now = Utc::now().to_rfc3339();
+        let conn = self.conn.lock().unwrap();
+        conn.execute(
+            "INSERT INTO model_settings (model_name, fit_disabled, updated_at)
+             VALUES (?1, ?2, ?3)
+             ON CONFLICT(model_name) DO UPDATE SET fit_disabled = excluded.fit_disabled, updated_at = excluded.updated_at",
+            params![model_name, if disabled { 1 } else { 0 }, now],
+        )?;
         Ok(())
     }
 
@@ -204,7 +224,7 @@ impl Database {
         let mut stmt = conn.prepare(
             "SELECT model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
                     context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
-                    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v
+                    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled
              FROM model_settings ORDER BY model_name"
         )?;
 
@@ -232,6 +252,7 @@ impl Database {
                     threads: row.get(13)?,
                     backend: row.get(14)?,
                     stop_sequences: row.get(15)?,
+                    fit_disabled: row.get::<_, i32>(21)? == 1,
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;

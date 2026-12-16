@@ -427,6 +427,12 @@ fn connector_status_json(conn: &McpConnector, st: Option<&runtime::McpSessionSta
 /// for one connector.
 pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result<Value> {
     let conn = resolve_connector(connector_query).await?;
+    if !conn.enabled {
+        bail!(
+            "MCP connector '{}' is disabled. The user can re-enable it from the Tools sheet or the Extensions panel.",
+            conn.id
+        );
+    }
     let tools = runtime::session_tools(&conn.id).await;
     if tools.is_empty() {
         let statuses = runtime::statuses(&[conn.clone()]).await;
@@ -493,16 +499,18 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
         .collect();
 
     // Size guard: remote schemas can still be huge after compaction.
-    // Tier 1 (>30k chars): one-level lite schemas (types only, no
-    // $defs/nesting). Tier 2 (>55k chars): drop parameters entirely
-    // and tell the model to re-run with `tool` for the full schema.
+    // Tier 1 (>14k chars ≈ 3.5k tokens): one-level lite schemas (types
+    // only, no $defs/nesting). Tier 2 (>30k chars): drop parameters
+    // entirely and tell the model to re-run with `tool` for the full
+    // schema. Thresholds stay well under a small context window — a
+    // describe result must never eat half the prompt.
     let mut note: Option<String> = None;
     let size_of = |entries: &[Value]| {
         serde_json::to_string(&json!({ "connector": header, "tools": entries }))
             .map(|s| s.len())
             .unwrap_or(0)
     };
-    if size_of(&entries) > 30_000 {
+    if size_of(&entries) > 14_000 {
         for e in entries.iter_mut() {
             if let Some(t) = e.get("parameters").cloned() {
                 if let Some(obj) = e.as_object_mut() {
@@ -515,7 +523,7 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
                 .to_string(),
         );
     }
-    if size_of(&entries) > 55_000 {
+    if size_of(&entries) > 30_000 {
         for e in entries.iter_mut() {
             if let Some(obj) = e.as_object_mut() {
                 obj.insert("parameters".into(), json!({"type":"object"}));
@@ -548,6 +556,12 @@ pub async fn call(
     conv_id: i64,
 ) -> Result<String> {
     let conn = resolve_connector(connector_query).await?;
+    if !conn.enabled {
+        bail!(
+            "MCP connector '{}' is disabled. The user can re-enable it from the Tools sheet or the Extensions panel.",
+            conn.id
+        );
+    }
     let tools = runtime::session_tools(&conn.id).await;
     if tools.is_empty() {
         bail!(

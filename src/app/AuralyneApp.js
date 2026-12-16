@@ -25,6 +25,11 @@ import css from 'highlight.js/lib/languages/css';
 import bash from 'highlight.js/lib/languages/bash';
 import json from 'highlight.js/lib/languages/json';
 import 'highlight.js/styles/github-dark.css';
+
+// Tool groups that can never be disabled (mirrors ALWAYS_ENABLED in
+// src-tauri/src/tool_prefs.rs): project memory and system info are core
+// assistant capabilities.
+const TOOL_GROUPS_LOCKED = new Set(['memory', 'system']);
 hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('html', xml);
 hljs.registerLanguage('javascript', javascript);
@@ -45,6 +50,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';
 
 class AuralyneApp {
     constructor() {
+        window.__auralyneApp = this; // debug/testing handle
         this.currentConversationId = null;
         this.currentModel = ''; // No default - will be loaded from backend
         this.workspaces = []; // Workspace entities (logical projects)
@@ -66,6 +72,10 @@ class AuralyneApp {
         // Picker "Vision" toggle: when false, models spawn without --mmproj
         // (text-only). Default on; persisted backend-side in user_settings.
         this.visionEnabled = localStorage.getItem('visionEnabled') !== 'false';
+        // Picker "MTP" toggle: when true (default) and the loaded GGUF has
+        // a NextN draft head, the server spawns with draft-mtp speculative
+        // decoding. Persisted backend-side in user_settings.
+        this.mtpEnabled = localStorage.getItem('mtpEnabled') !== 'false';
         this.messages = [];
         this.maxInputHeight = 400;
         this.setGenerating(false);
@@ -83,7 +93,7 @@ class AuralyneApp {
         this.isSwitchingModel = false;
         this.pendingModelQueue = []; // Messages sent while the model is loading
         this.pendingAskUsers = new Map(); // ask_user request_id -> pending question
-        this._composerKind = null; // 'attach' | 'model' | 'mode' | 'thinking' | null
+        this._composerKind = null; // 'attach' | 'model' | 'tools' | 'autonomy' | 'thinking' | null
         this.abortController = null;
         this.creatingConversation = false;
 
@@ -93,9 +103,9 @@ class AuralyneApp {
         // Health check interval
         this.healthCheckInterval = null;
 
-        // Reasoning ("thinking") content is never displayed: the working
-        // indicator covers the generation status. reasoning_content stays in
-        // the DB for potential future use but is not rendered.
+        // Reasoning ("thinking") streams into a live tail-preview block
+        // (max ~10 lines, autoscroll-locked) via thinking_chunk events;
+        // reasoning_content also stays in the DB for potential future use.
         this.userIsScrolling = false;
         this.autoScrollEnabled = true; // Auto-scroll is enabled by default
 
@@ -104,8 +114,9 @@ class AuralyneApp {
         this.generationStartTime = null;
         this.generationEndTime = null;
 
-        // Mode
-        this.currentMode = 'ask';
+        // Mode — unified "Agent": full tool access, gated by the autonomy
+        // level (Smart/Ask/Bypass) picked next to the send button.
+        this.currentMode = 'code';
 
         // Tool calls state
         this.toolCalls = []; // Kept for cleanToolResultArtifacts on reload
@@ -143,14 +154,20 @@ class AuralyneApp {
         this.streamScrollRatio = 0.75;
         this.streamMarker = null;
         this.streamMarkerParent = null;
+        // Live thinking preview: { episode, el, body, raw, raf, lastRender }
+        // for the reasoning block currently streaming in the last message.
+        this._thinkingBlock = null;
         this._streamScrollRaf = null;
         this._streamResizeObserver = null;
         this._lastScrollTop = 0;
         this._programmaticScrollTarget = null;
         this._streamUpRecovery = false;
+        // Stabilizer: highest scrollHeight seen during the current follow
+        // window, used to pad transient shrinks (see updateStreamSpacer).
+        this._streamMaxScrollH = 0;
 
-        // Mode
-        this.currentMode = 'ask';
+        // Mode — unified agent (see constructor note)
+        this.currentMode = 'code';
 
         this.modelPopoverController = null; // AbortController for popover click handler
 
@@ -873,6 +890,11 @@ class AuralyneApp {
     bindEvents() {
         console.log('bindEvents() called');
 
+        // #message-input is a contenteditable div (was a textarea) so
+        // active skills render as green inline mentions inside the text
+        // flow. Install the textarea-API shim before any listener runs.
+        this._installMessageInputShim();
+
         // Sidebar toggle
         const sidebarToggle = document.getElementById('sidebar-toggle');
         const sidebar = document.getElementById('sidebar');
@@ -965,6 +987,10 @@ class AuralyneApp {
         if (chatContainer && messagesContainer) {
             chatContainer.addEventListener('wheel', (e) => {
                 if (e.target !== messagesContainer && !messagesContainer.contains(e.target)) {
+                    // Floating sheets (tools/autonomy/model pickers), the
+                    // skill menu and the multiline input scroll themselves —
+                    // don't hijack their wheel into the message viewport.
+                    if (e.target.closest && e.target.closest('.composer-panel, .skill-menu, .message-input')) return;
                     if (e.deltaY !== 0) {
                         this.suspendStreamScroll();
                         // Wheel deltas can arrive in lines/pages on some
@@ -1990,6 +2016,7 @@ class AuralyneApp {
         this.scrollToBottomIfNear = () => {
             if (this.autoScrollEnabled) {
                 requestAnimationFrame(() => {
+                    this._programmaticScrollTarget = messagesContainer.scrollHeight - messagesContainer.clientHeight;
                     messagesContainer.scrollTop = messagesContainer.scrollHeight;
                 });
             }
@@ -2022,7 +2049,7 @@ class AuralyneApp {
             const panel = this.composerPanelEl();
             if (!panel || panel.classList.contains('hidden')) return;
             if (panel.contains(e.target)) return;
-            const triggers = ['attach-button', 'model-picker-trigger', 'mode-picker-trigger', 'thinking-effort-trigger'];
+            const triggers = ['attach-button', 'model-picker-trigger', 'thinking-effort-trigger', 'tools-trigger', 'autonomy-trigger'];
             if (triggers.some(id => {
                 const t = document.getElementById(id);
                 return t && (t === e.target || t.contains(e.target));
@@ -2047,7 +2074,7 @@ class AuralyneApp {
             if (!panel || panel.classList.contains('hidden')) return;
             if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                 const items = [...panel.querySelectorAll(
-                    '.sheet-item, .mode-option, .permission-level, .model-picker-item'
+                    '.sheet-item, .permission-level, .model-picker-item, .tool-group-row, .mcp-connector-row'
                 )].filter(el => el.offsetParent !== null);
                 if (!items.length) return;
                 e.preventDefault();
@@ -2060,8 +2087,9 @@ class AuralyneApp {
                 const el = document.activeElement;
                 if (el && el.closest('#composer-panel')
                     && (el.classList.contains('model-picker-item')
-                        || el.classList.contains('mode-option')
-                        || el.classList.contains('permission-level'))) {
+                        || el.classList.contains('permission-level')
+                        || el.classList.contains('tool-group-row')
+                        || el.classList.contains('mcp-connector-row'))) {
                     e.preventDefault();
                     el.click();
                 }
@@ -2110,59 +2138,36 @@ class AuralyneApp {
             });
         }
 
-        // Mode Picker
-        const modePickerTrigger = document.getElementById('mode-picker-trigger');
-        const modePickerPopover = document.getElementById('mode-picker-popover');
-        const currentModeName = document.getElementById('current-mode-name');
-        
-        if (modePickerTrigger && modePickerPopover) {
-            // Open the unified input sheet with the mode picker embedded.
-            modePickerTrigger.addEventListener('click', (event) => {
+        // Tools sheet — per-group builtin toggles + per-connector MCP
+        // enable/disable, all applied at inference time.
+        const toolsTrigger = document.getElementById('tools-trigger');
+        if (toolsTrigger) {
+            toolsTrigger.addEventListener('click', (event) => {
                 event.stopPropagation();
-                if (this._composerKind === 'mode') {
+                if (this._composerKind === 'tools') {
                     this.closeUserSheet();
-                    modePickerTrigger.setAttribute('aria-expanded', 'false');
+                    toolsTrigger.setAttribute('aria-expanded', 'false');
                 } else {
-                    this.openUserSheet('mode');
-                    modePickerTrigger.setAttribute('aria-expanded', 'true');
+                    this.openUserSheet('tools');
+                    toolsTrigger.setAttribute('aria-expanded', 'true');
                 }
             });
+        }
 
-            // Handle mode selection
-            const modeOptions = modePickerPopover.querySelectorAll('.mode-option');
-            modeOptions.forEach(option => {
-                option.addEventListener('click', (e) => {
-                    const mode = option.dataset.mode;
-                    this.selectMode(mode);
-                    
-                    // Update UI
-                    modeOptions.forEach(opt => opt.classList.remove('selected'));
-                    option.classList.add('selected');
-
-                    // Keep the sheet open on "code" so the permission
-                    // level picker stays reachable; close for "ask".
-                    if (mode !== 'code') {
-                        this.closeUserSheet();
-                        modePickerTrigger.setAttribute('aria-expanded', 'false');
-                    }
-                });
+        // Autonomy sheet (Smart / Ask / Bypass) — icon-only button right
+        // of the send button.
+        const autonomyTrigger = document.getElementById('autonomy-trigger');
+        if (autonomyTrigger) {
+            autonomyTrigger.addEventListener('click', (event) => {
+                event.stopPropagation();
+                if (this._composerKind === 'autonomy') {
+                    this.closeUserSheet();
+                    autonomyTrigger.setAttribute('aria-expanded', 'false');
+                } else {
+                    this.openUserSheet('autonomy');
+                    autonomyTrigger.setAttribute('aria-expanded', 'true');
+                }
             });
-
-            // Permission level (Ask/Standard/Bypass) — only meaningful in
-            // Code mode; the panel stays inside the popover.
-            const permLevels = modePickerPopover.querySelectorAll('.permission-level');
-            permLevels.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    this.selectPermissionLevel(btn.dataset.level);
-                });
-            });
-            // Keep the panel visibility in sync whenever the popover opens.
-            modePickerTrigger.addEventListener('click', () => {
-                setTimeout(() => this.updatePermissionPickerVisibility(), 0);
-            });
-
-
         }
     }
 
@@ -2322,6 +2327,45 @@ class AuralyneApp {
                 })
                 .catch(() => {});
         }
+
+        // MTP toggle (speculative decoding on/off at spawn). Backend
+        // persists the choice in user_settings; the running server is
+        // restarted in the background only when the loaded model has a
+        // NextN head.
+        const mtpToggle = document.getElementById('mtp-mode-toggle-picker');
+        if (mtpToggle) {
+            mtpToggle.checked = this.mtpEnabled;
+            mtpToggle.addEventListener('change', async (e) => {
+                this.mtpEnabled = e.target.checked;
+                localStorage.setItem('mtpEnabled', String(this.mtpEnabled));
+                try {
+                    await tauriClient.setMtpEnabled(this.mtpEnabled);
+                } catch (error) {
+                    console.error('[Frontend] Failed to update MTP mode:', error);
+                }
+            });
+            // Backend user_settings is authoritative: sync the checkbox
+            // (and localStorage) with the persisted value on startup.
+            tauriClient.getUserSettings()
+                .then((us) => {
+                    if (us && typeof us.mtp_enabled === 'boolean') {
+                        this.mtpEnabled = us.mtp_enabled;
+                        localStorage.setItem('mtpEnabled', String(this.mtpEnabled));
+                        mtpToggle.checked = this.mtpEnabled;
+                    }
+                })
+                .catch(() => {});
+        }
+
+        // Model-picker header: click toggles the feature legend
+        // (thinking / vision / MTP descriptions).
+        const pickerHeader = document.getElementById('model-picker-header');
+        const pickerLegend = document.getElementById('model-picker-legend');
+        if (pickerHeader && pickerLegend) {
+            pickerHeader.addEventListener('click', () => {
+                pickerLegend.classList.toggle('hidden');
+            });
+        }
     }
 
     updateCurrentModelDisplay() {
@@ -2340,22 +2384,7 @@ class AuralyneApp {
         }
     }
 
-    selectMode(mode) {
-        this.currentMode = mode;
-        console.log('Mode selected:', mode);
-
-        // Update display
-        const currentModeName = document.getElementById('current-mode-name');
-        if (currentModeName) {
-            currentModeName.textContent = t(mode === 'code' ? 'Code' : 'Ask');
-        }
-
-        // Save to storage
-        this.saveModeSettings();
-        this.updatePermissionPickerVisibility();
-    }
-
-    // ---- Permission level (Ask / Standard / Bypass) — Code mode only ----
+    // ---- Autonomy level (Smart / Ask / Bypass) — unified agent mode ----
 
     loadPermissionLevel() {
         let level = 'standard';
@@ -2367,7 +2396,6 @@ class AuralyneApp {
         } catch (e) { /* corrupted */ }
         this.permissionLevel = level;
         this.syncPermissionLevelFromBackend();
-        this.updatePermissionPickerVisibility();
         this.applyPermissionLevelUI();
     }
 
@@ -2402,65 +2430,247 @@ class AuralyneApp {
         });
     }
 
-    updatePermissionPickerVisibility() {
-        const picker = document.getElementById('permission-level-picker');
-        if (!picker) return;
-        const inCode = this.currentMode === 'code';
-        picker.classList.toggle('hidden', !inCode);
-        // The autonomy level still applies to Code mode — surface the current
-        // selection as a note when the picker itself is hidden (Ask mode) so
-        // the choice is never invisible.
-        const note = document.getElementById('permission-level-note');
-        if (note) {
-            note.classList.toggle('hidden', inCode);
-            const val = note.querySelector('.permission-level-note-value');
-            if (val) {
-                val.textContent = t(({ ask: 'Ask', standard: 'Standard', bypass: 'Bypass' })[this.permissionLevel] || 'Standard');
-            }
-        }
-        this.applyPermissionLevelUI();
-    }
-
-    saveModeSettings() {
-        const settings = {
-            mode: this.currentMode
-        };
-        localStorage.setItem('auralyne_mode_settings', JSON.stringify(settings));
-    }
-
     loadModeSettings() {
-        // Restore saved mode if valid, default to Ask
-        let mode = 'ask';
-        try {
-            const saved = JSON.parse(localStorage.getItem('auralyne_mode_settings') || '{}');
-            if (saved.mode === 'ask' || saved.mode === 'code') {
-                mode = saved.mode;
-            }
-        } catch (e) {
-            // Ignore corrupted settings
-        }
-        this.currentMode = mode;
+        // Unified agent mode: there is no Ask/Code picker anymore — every
+        // conversation runs with the full toolset and the autonomy level
+        // (Smart/Ask/Bypass) controls approvals instead.
+        this.currentMode = 'code';
         this.loadPermissionLevel();
-
-        // Update display
-        const currentModeName = document.getElementById('current-mode-name');
-        if (currentModeName) {
-            currentModeName.textContent = t(mode === 'code' ? 'Code' : 'Ask');
-        }
-
-        // Update UI selection
-        const modeOptions = document.querySelectorAll('.mode-option');
-        modeOptions.forEach(opt => {
-            if (opt.dataset.mode === mode) {
-                opt.classList.add('selected');
-            } else {
-                opt.classList.remove('selected');
-            }
-        });
     }
 
     // Auto-grow the message textarea with its content, capped by the CSS
     // max-height (~5 visible lines); beyond that it scrolls internally.
+    // ------------------------------------------------------------------
+    // Composer input shim
+    //
+    // #message-input is a <div contenteditable> (replaced the textarea so
+    // skill mentions can sit inline in the text flow). Everything else in
+    // the app still uses the textarea API, so this installs compatible
+    // .value / .selectionStart / .selectionEnd / .setSelectionRange on the
+    // element. Mention islands (.skill-mention, contenteditable=false)
+    // are excluded from the serialized value — they are UI, not prompt.
+    // ------------------------------------------------------------------
+    _installMessageInputShim() {
+        const input = document.getElementById('message-input');
+        if (!input || input.__ceShimInstalled) return;
+        input.__ceShimInstalled = true;
+
+        const BLOCK_TAGS = new Set([
+            'DIV', 'P', 'LI', 'BLOCKQUOTE', 'PRE',
+            'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+            'UL', 'OL', 'TABLE', 'THEAD', 'TBODY', 'TR',
+            'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'HR',
+        ]);
+        const isMention = (n) =>
+            !!n && n.nodeType === Node.ELEMENT_NODE
+            && n.classList && n.classList.contains('skill-mention');
+
+        // Serialized text of a node — mentions contribute nothing.
+        const nodeText = (node) => {
+            if (node.nodeType === Node.TEXT_NODE) return node.data;
+            if (node.nodeType !== Node.ELEMENT_NODE || isMention(node)) return '';
+            if (node.tagName === 'BR') return '\n';
+            let s = '';
+            node.childNodes.forEach(ch => { s += nodeText(ch); });
+            if (BLOCK_TAGS.has(node.tagName)) s += '\n';
+            return s;
+        };
+        const serialize = () => {
+            let s = '';
+            input.childNodes.forEach(ch => { s += nodeText(ch); });
+            return s;
+        };
+        // Serialized length of a node (same rules as nodeText).
+        const nodeLen = (node) => nodeText(node).length;
+
+        // Serialized offset of a DOM position (node, offset).
+        const offsetOfPosition = (node, offset) => {
+            if (node === input) {
+                let len = 0;
+                const kids = input.childNodes;
+                for (let i = 0; i < offset && i < kids.length; i++) {
+                    len += nodeLen(kids[i]);
+                }
+                return len;
+            }
+            let len = 0;
+            let found = false;
+            const visit = (n) => {
+                if (found) return;
+                if (n === node) {
+                    if (n.nodeType === Node.TEXT_NODE) {
+                        len += Math.min(offset, n.data.length);
+                    } else if (n.nodeType === Node.ELEMENT_NODE) {
+                        for (let i = 0; i < offset && i < n.childNodes.length; i++) {
+                            len += nodeLen(n.childNodes[i]);
+                        }
+                    }
+                    found = true;
+                    return;
+                }
+                if (n.nodeType === Node.TEXT_NODE) { len += n.data.length; return; }
+                if (n.nodeType !== Node.ELEMENT_NODE || isMention(n)) return;
+                if (n.tagName === 'BR') { len += 1; return; }
+                for (const ch of n.childNodes) { visit(ch); if (found) return; }
+                if (BLOCK_TAGS.has(n.tagName)) len += 1;
+            };
+            for (const ch of input.childNodes) { visit(ch); if (found) break; }
+            return found ? len : serialize().length;
+        };
+
+        // Last editable text position — fallback caret target.
+        const lastTextPosition = () => {
+            const walker = document.createTreeWalker(input, NodeFilter.SHOW_TEXT);
+            let last = null, n;
+            while ((n = walker.nextNode())) {
+                if (!n.parentElement || !n.parentElement.closest('.skill-mention')) last = n;
+            }
+            return last ? [last, last.data.length] : [input, input.childNodes.length];
+        };
+
+        // DOM position (node, offset) for a serialized offset.
+        const positionAtOffset = (target) => {
+            let remaining = Math.max(0, target);
+            let result = null;
+            const visit = (n) => {
+                if (result) return;
+                if (n.nodeType === Node.TEXT_NODE) {
+                    const l = n.data.length;
+                    if (remaining <= l) { result = [n, remaining]; return; }
+                    remaining -= l;
+                    return;
+                }
+                if (n.nodeType !== Node.ELEMENT_NODE || isMention(n)) return;
+                if (n.tagName === 'BR') {
+                    if (remaining === 0) {
+                        const parent = n.parentNode;
+                        result = [parent, [...parent.childNodes].indexOf(n)];
+                    } else {
+                        remaining -= 1;
+                    }
+                    return;
+                }
+                for (const ch of n.childNodes) { visit(ch); if (result) return; }
+                if (BLOCK_TAGS.has(n.tagName)) {
+                    if (remaining === 0) {
+                        // Caret just before this block's trailing newline:
+                        // put it at the end of the block's content.
+                        const last = n.lastChild;
+                        result = (last && last.nodeType === Node.TEXT_NODE)
+                            ? [last, last.data.length]
+                            : [n, n.childNodes.length];
+                    } else {
+                        remaining -= 1;
+                    }
+                }
+            };
+            for (const ch of input.childNodes) { visit(ch); if (result) break; }
+            return result || lastTextPosition();
+        };
+
+        Object.defineProperty(input, 'value', {
+            get: serialize,
+            set(v) {
+                // Keep skill mentions: they belong to the conversation,
+                // not to the draft (same as the old chip row, which
+                // survived value='' clears after a send).
+                const mentions = [...input.childNodes].filter(isMention);
+                input.textContent = '';
+                const text = String(v ?? '');
+                if (text) {
+                    const frag = document.createDocumentFragment();
+                    text.split('\n').forEach((line, i) => {
+                        if (i > 0) frag.appendChild(document.createElement('br'));
+                        frag.appendChild(document.createTextNode(line));
+                    });
+                    input.appendChild(frag);
+                }
+                const ref = input.firstChild;
+                mentions.forEach(m => input.insertBefore(m, ref));
+                syncEmptyClass();
+                // Keep the caret usable: mentions are zero-width in the
+                // serialized text, so the end of the value is the position
+                // right after the last mention — never before it. Callers
+                // that need a different caret override it right after.
+                if (document.activeElement === input) {
+                    const end = serialize().length;
+                    input.setSelectionRange(end, end);
+                }
+            },
+            configurable: true,
+        });
+
+        const selOffset = (which) => {
+            const sel = window.getSelection();
+            if (!sel || !sel.rangeCount) return serialize().length;
+            const node = which === 'start' ? sel.anchorNode : sel.focusNode;
+            const off = which === 'start' ? sel.anchorOffset : sel.focusOffset;
+            if (!node || (node !== input && !input.contains(node))) return serialize().length;
+            return offsetOfPosition(node, off);
+        };
+        Object.defineProperty(input, 'selectionStart', {
+            get: () => Math.min(selOffset('start'), selOffset('end')),
+            set(v) { input.setSelectionRange(v, v); },
+            configurable: true,
+        });
+        Object.defineProperty(input, 'selectionEnd', {
+            get: () => Math.max(selOffset('start'), selOffset('end')),
+            set(v) { input.setSelectionRange(input.selectionStart, v); },
+            configurable: true,
+        });
+        input.setSelectionRange = (start, end = start) => {
+            input.focus();
+            const sel = window.getSelection();
+            const [sn, so] = positionAtOffset(start);
+            const [en, eo] = positionAtOffset(end);
+            try {
+                sel.setBaseAndExtent(sn, so, en, eo);
+            } catch (_) {
+                const r = document.createRange();
+                r.setStart(sn, so);
+                r.setEnd(en, eo);
+                sel.removeAllRanges();
+                sel.addRange(r);
+            }
+        };
+
+        // Placeholder state: contenteditable leaves stray <br>/<div>
+        // behind when emptied, so :empty alone is unreliable — mirror
+        // the serialized text emptiness into a class.
+        const syncEmptyClass = () => {
+            // Mentions count as visible content — no placeholder over them.
+            const empty = serialize().trim() === ''
+                && !input.querySelector('.skill-mention');
+            input.classList.toggle('is-empty', empty);
+        };
+        input.addEventListener('input', syncEmptyClass);
+        input.__syncEmptyClass = syncEmptyClass;
+        syncEmptyClass();
+
+        // Skill-mention sync: mentions are contenteditable=false islands —
+        // if the user deletes one, deactivate the skill instead of leaving
+        // an invisible active skill; if a mention is missing while its
+        // skill is still active, restore it.
+        input.addEventListener('input', () => {
+            const present = new Set(
+                [...input.querySelectorAll('.skill-mention')]
+                    .map(m => m.dataset.skillId)
+            );
+            let changed = false;
+            for (const s of [...(this.activeSkills || [])]) {
+                if (!present.has(s.id)) {
+                    changed = true;
+                    this.deactivateSkill(s.id);
+                }
+            }
+            if (!changed) {
+                const missing = (this.activeSkills || [])
+                    .filter(s => !present.has(s.id));
+                if (missing.length) this.renderSkillChips();
+            }
+        });
+    }
+
     autoResizeMessageInput() {
         const input = document.getElementById('message-input');
         if (!input) return;
@@ -2624,6 +2834,10 @@ class AuralyneApp {
         });
         document.getElementById('ws-folder-browse')?.addEventListener('click', () => this.browseWorkspaceFolder());
         document.getElementById('ws-file-attach')?.addEventListener('click', () => this.attachWorkspaceFiles());
+        document.getElementById('ws-export-json')?.addEventListener('click', () => this.exportWorkspaceAs(this.editingWorkspaceId, 'json'));
+        document.getElementById('ws-export-md')?.addEventListener('click', () => this.exportWorkspaceAs(this.editingWorkspaceId, 'markdown'));
+        document.getElementById('ws-export-pdf')?.addEventListener('click', () => this.exportWorkspaceAs(this.editingWorkspaceId, 'pdf'));
+        document.getElementById('ws-import')?.addEventListener('click', () => this.importWorkspaceFile());
         const wsModal = document.getElementById('workspace-modal');
         wsModal?.addEventListener('click', (e) => {
             if (e.target === wsModal) this.closeWorkspaceModal();
@@ -3591,24 +3805,41 @@ class AuralyneApp {
     }
 
     renderSkillChips() {
-        const container = document.getElementById('skill-chips');
-        if (!container) return;
-        container.innerHTML = '';
+        // Active skills render as green inline mentions at the start of
+        // the editable area — plain text flow, no cards. The mention
+        // spans live INSIDE #message-input (contenteditable=false
+        // islands) so wrapped prompt lines flow full-width below them.
+        const input = document.getElementById('message-input');
+        if (!input) return;
+        // Preserve the caret across the rebuild — the mention islands are
+        // zero-width in the serialized text, so the same offsets map to
+        // the same text position afterwards.
+        const hadFocus = document.activeElement === input;
+        const selStart = input.selectionStart;
+        const selEnd = input.selectionEnd;
+        // Drop stale mention islands only — user text stays untouched.
+        input.querySelectorAll('.skill-mention').forEach(m => m.remove());
         const skills = this.activeSkills || [];
-        container.classList.toggle('empty', skills.length === 0);
+        if (!skills.length) {
+            input.__syncEmptyClass?.();
+            if (hadFocus) input.setSelectionRange(selStart, selEnd);
+            this.autoResizeMessageInput();
+            return;
+        }
+        const frag = document.createDocumentFragment();
         skills.forEach(s => {
-            const chip = document.createElement('div');
-            chip.className = 'skill-chip';
-            chip.innerHTML = `
-                <span class="skill-chip-icon">✦</span>
-                <span class="skill-chip-name" title="${this.escapeHtml(s.description || s.id)}">${this.escapeHtml(s.name || s.id)}</span>
-                <button class="skill-chip-remove" title="${t('Remove skill')}">×</button>`;
-            chip.querySelector('.skill-chip-remove').addEventListener('click', async (e) => {
-                e.stopPropagation();
-                await this.deactivateSkill(s.id);
-            });
-            container.appendChild(chip);
+            const mention = document.createElement('span');
+            mention.className = 'skill-mention';
+            mention.contentEditable = 'false';
+            mention.dataset.skillId = s.id;
+            mention.title = s.description || s.id;
+            mention.textContent = s.name || s.id;
+            frag.appendChild(mention);
         });
+        input.insertBefore(frag, input.firstChild);
+        input.__syncEmptyClass?.();
+        if (hadFocus) input.setSelectionRange(selStart, selEnd);
+        this.autoResizeMessageInput();
     }
 
     async activateSkill(skillId, displayName) {
@@ -4228,6 +4459,8 @@ class AuralyneApp {
         const filesField = document.getElementById('ws-files-field');
         const memoryField = document.getElementById('ws-memory-field');
         const dangerRow = document.getElementById('ws-modal-danger');
+        const exportRow = document.getElementById('ws-transfer-export');
+        if (exportRow) exportRow.style.display = isEdit ? '' : 'none';
         if (isEdit) {
             foldersField.style.display = '';
             filesField.style.display = '';
@@ -4251,6 +4484,69 @@ class AuralyneApp {
     closeWorkspaceModal() {
         document.getElementById('workspace-modal')?.classList.add('hidden');
         this.editingWorkspaceId = null;
+    }
+
+    // ---------- Export / Import ----------
+
+    _exportDefaultName(title, ext) {
+        const slug = (title || 'untitled')
+            .toLowerCase()
+            .replace(/[^a-z0-9àâäéèêëïîôùûüç\s-]/gi, '')
+            .trim()
+            .replace(/\s+/g, '-')
+            .slice(0, 60) || 'untitled';
+        return `auralyne-${slug}.${ext}`;
+    }
+
+    async exportConversationAs(conversationId, title, format) {
+        try {
+            const ext = format === 'json' ? 'json' : format === 'markdown' ? 'md' : 'html';
+            const picked = await tauriClient.pickExportPath(this._exportDefaultName(title, ext));
+            if (!picked) return;
+            const out = await tauriClient.exportConversation(conversationId, format, picked);
+            notifications.info({ title: t('Export complete'), message: out });
+        } catch (e) {
+            notifications.error({ title: t('Export failed'), message: String(e) });
+        }
+    }
+
+    async importConversationFile() {
+        try {
+            const picked = await tauriClient.pickImportPath();
+            if (!picked) return;
+            const newId = await tauriClient.importConversation(picked);
+            notifications.info({ title: t('Import complete'), message: t('Conversation imported') });
+            await this.loadConversations();
+            if (newId) this.selectConversation(newId);
+        } catch (e) {
+            notifications.error({ title: t('Import failed'), message: String(e) });
+        }
+    }
+
+    async exportWorkspaceAs(workspaceId, format) {
+        if (!workspaceId) return;
+        try {
+            const ws = this.workspaces.find(w => w.id === workspaceId);
+            const ext = format === 'json' ? 'json' : format === 'markdown' ? 'md' : 'html';
+            const picked = await tauriClient.pickExportPath(this._exportDefaultName(`workspace-${ws?.name || 'export'}`, ext));
+            if (!picked) return;
+            const out = await tauriClient.exportWorkspace(workspaceId, format, picked);
+            notifications.info({ title: t('Export complete'), message: out });
+        } catch (e) {
+            notifications.error({ title: t('Export failed'), message: String(e) });
+        }
+    }
+
+    async importWorkspaceFile() {
+        try {
+            const picked = await tauriClient.pickImportPath();
+            if (!picked) return;
+            await tauriClient.importWorkspace(picked);
+            notifications.info({ title: t('Import complete'), message: t('Workspace imported') });
+            await this.loadWorkspaces();
+        } catch (e) {
+            notifications.error({ title: t('Import failed'), message: String(e) });
+        }
     }
 
     async renderWorkspaceFoldersField(workspaceId) {
@@ -4794,6 +5090,13 @@ class AuralyneApp {
 
         addItem(t('Rename'), () => this.renameConversation(conversation));
 
+        addSubmenu(t('Export'), '', async (sub) => {
+            addSubItem(sub, 'JSON (.json)', () => this.exportConversationAs(conversation.id, conversation.title, 'json'));
+            addSubItem(sub, 'Markdown (.md)', () => this.exportConversationAs(conversation.id, conversation.title, 'markdown'));
+            addSubItem(sub, 'PDF / HTML (.html)', () => this.exportConversationAs(conversation.id, conversation.title, 'pdf'));
+        });
+        addItem(t('Import conversation…'), () => this.importConversationFile());
+
         // Per-conversation model: '' means "use whatever is loaded".
         const convModel = conversation.model || '';
         addSubmenu(t('Default model'), convModel || t('Default'), async (sub) => {
@@ -5304,6 +5607,7 @@ class AuralyneApp {
         // addMessageToUI have run; this scroll then wins.
         requestAnimationFrame(() => {
             if (!lastUser || !lastUser.isConnected) {
+                this._programmaticScrollTarget = container.scrollHeight - container.clientHeight;
                 container.scrollTop = container.scrollHeight;
                 return;
             }
@@ -5427,7 +5731,11 @@ class AuralyneApp {
                 this.hideWorkingIndicator();
                 this.appendStreamingChunk(text, false);
             } else if (ev.type === 'thinking') {
-                this.showWorkingIndicator('thinking');
+                if (ev.payload != null) {
+                    this.appendThinkingChunk(ev.payload);
+                } else {
+                    this.showWorkingIndicator('thinking');
+                }
             } else if (ev.type === 'tool_detected') {
                 this._contentInterrupted = true;
                 this.addLiveToolCall(ev.payload);
@@ -5554,13 +5862,12 @@ class AuralyneApp {
 
             window.__TAURI__.event.listen('thinking_chunk', (event) => {
                 if (!this.isGenerating) return;
+                const payload = event.payload;
                 if (!this._isViewingGeneration()) {
-                    this._bufferGenEvent('thinking');
+                    this._bufferGenEvent('thinking', payload);
                     return;
                 }
-                // Reasoning content is never displayed: the working indicator
-                // is the only status surface during generation.
-                this.showWorkingIndicator('thinking');
+                this.appendThinkingChunk(payload);
             });
 
             // The model is streaming tool_call arguments: no content or
@@ -5753,7 +6060,7 @@ class AuralyneApp {
 
     // ------------------------------------------------------------------
     // Input sheet manager — ONE floating panel above the input bar.
-    // User-opened menus: 'attach' | 'model' | 'mode' (this._composerKind).
+    // User-opened menus: 'attach' | 'model' | 'tools' | 'autonomy' | 'thinking' (this._composerKind).
     // Pending ask_user / approval widgets always take precedence: they
     // are mandatory interactions, so they replace whatever menu is open
     // and the menu reappears once they are answered.
@@ -5768,7 +6075,7 @@ class AuralyneApp {
         // Embed the existing pickers inside the sheet's scroll area once —
         // their inner logic (model list, mode options, autonomy levels,
         // thinking toggle) is preserved untouched.
-        for (const id of ['model-picker-popover', 'mode-picker-popover', 'thinking-effort-popover']) {
+        for (const id of ['model-picker-popover', 'thinking-effort-popover']) {
             const pop = document.getElementById(id);
             if (pop && scroll) scroll.appendChild(pop);
         }
@@ -5781,6 +6088,11 @@ class AuralyneApp {
 
     closeUserSheet() {
         this._composerKind = null;
+        // Re-fetch tool/MCP state on next open so toggles reflect
+        // changes made elsewhere (settings, another window).
+        this._toolsSheetLoaded = false;
+        ['model-picker-trigger', 'thinking-effort-trigger', 'tools-trigger', 'autonomy-trigger']
+            .forEach(id => document.getElementById(id)?.setAttribute('aria-expanded', 'false'));
         this.renderComposerPanel();
     }
 
@@ -5849,6 +6161,289 @@ class AuralyneApp {
         return menu;
     }
 
+    // Tools sheet: two collapsible categories — built-in tool groups and
+    // MCP connectors. Each category head carries a master toggle that
+    // enables/disables everything inside, even while collapsed.
+    // State lives in the backend (tool_prefs.json / connector.enabled)
+    // and applies at inference time — no restart.
+    buildToolsSheet() {
+        if (!this._toolsSheetEl) {
+            const wrap = document.createElement('div');
+            wrap.className = 'tools-sheet';
+            wrap.innerHTML = `
+                <div class="tools-cat" data-cat="tools">
+                    <div class="tool-group-row tools-cat-head" data-cat-head="tools">
+                        <div class="tool-group-text">
+                            <span class="sheet-item-title" data-i18n>Tools</span>
+                            <span class="sheet-item-desc" data-i18n>Built-in capabilities the assistant can use</span>
+                        </div>
+                        <span class="tools-cat-chevron" aria-hidden="true">›</span>
+                        <label class="sheet-toggle tools-cat-toggle">
+                            <input type="checkbox">
+                            <span class="sheet-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="tools-cat-body" data-cat-body="tools"></div>
+                </div>
+                <div class="tools-cat" data-cat="mcp">
+                    <div class="tool-group-row tools-cat-head" data-cat-head="mcp">
+                        <div class="tool-group-text">
+                            <span class="sheet-item-title" data-i18n>MCP connectors</span>
+                            <span class="sheet-item-desc" data-i18n>External tool servers</span>
+                        </div>
+                        <span class="tools-cat-chevron" aria-hidden="true">›</span>
+                        <label class="sheet-toggle tools-cat-toggle">
+                            <input type="checkbox">
+                            <span class="sheet-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="tools-cat-body" data-cat-body="mcp"></div>
+                </div>`;
+            applyStaticI18n(wrap);
+            this._toolsCatsOpen = { tools: false, mcp: false };
+            wrap.querySelectorAll('[data-cat-head]').forEach(head => {
+                const cat = head.dataset.catHead;
+                head.addEventListener('click', (e) => {
+                    if (e.target.closest('.sheet-toggle')) return;
+                    this._toolsCatsOpen[cat] = !this._toolsCatsOpen[cat];
+                    this._applyToolsCatState(cat);
+                });
+            });
+            wrap.querySelectorAll('.tools-cat-toggle input').forEach(input => {
+                input.addEventListener('change', () => {
+                    const cat = input.closest('.tools-cat').dataset.cat;
+                    this._setToolsCatAll(cat, input.checked);
+                });
+            });
+            this._toolsSheetEl = wrap;
+            this._toolsSheetLoaded = false;
+        }
+        if (!this._toolsSheetLoaded) {
+            this._toolsSheetLoaded = true;
+            this.refreshToolsSheet();
+        }
+        return this._toolsSheetEl;
+    }
+
+    _applyToolsCatState(cat) {
+        const wrap = this._toolsSheetEl;
+        if (!wrap) return;
+        const open = !!(this._toolsCatsOpen && this._toolsCatsOpen[cat]);
+        const catEl = wrap.querySelector(`.tools-cat[data-cat="${cat}"]`);
+        if (!catEl) return;
+        catEl.classList.toggle('open', open);
+        catEl.querySelector('.tools-cat-body')?.classList.toggle('hidden', !open);
+    }
+
+    // Master toggle state: checked when every child is on, indeterminate
+    // on a mix, disabled when the category is empty.
+    _syncToolsCatMaster(cat) {
+        const wrap = this._toolsSheetEl;
+        if (!wrap) return;
+        const catEl = wrap.querySelector(`.tools-cat[data-cat="${cat}"]`);
+        const input = catEl?.querySelector('.tools-cat-toggle input');
+        const body = catEl?.querySelector('.tools-cat-body');
+        if (!input || !body) return;
+        const boxes = [...body.querySelectorAll('input[type="checkbox"]')];
+        input.disabled = boxes.length === 0;
+        const on = boxes.filter(b => b.checked).length;
+        input.checked = boxes.length > 0 && on === boxes.length;
+        input.indeterminate = on > 0 && on < boxes.length;
+    }
+
+    // Enable/disable every tool group or every MCP connector at once.
+    // Locked groups (memory, system) are always on and skipped.
+    async _setToolsCatAll(cat, on) {
+        const ids = (cat === 'tools' ? (this._toolGroupIds || []) : (this._mcpConnectorIds || []))
+            .filter(id => !(cat === 'tools' && TOOL_GROUPS_LOCKED.has(id)));
+        const body = this._toolsSheetEl
+            ?.querySelector(`.tools-cat[data-cat="${cat}"] .tools-cat-body`);
+        await Promise.all(ids.map(id => (cat === 'tools'
+            ? tauriClient.setToolGroupEnabled(id, on)
+            : tauriClient.setMcpConnectorEnabled(id, on)
+        ).catch(e => console.warn('[Tools] Bulk toggle failed:', e))));
+        // Locked rows keep their disabled checkbox — only touch the rest.
+        body?.querySelectorAll('input[type="checkbox"]:not(:disabled)')
+            .forEach(b => { b.checked = on; });
+        this._syncToolsCatMaster(cat);
+    }
+
+    async refreshToolsSheet() {
+        const wrap = this._toolsSheetEl;
+        if (!wrap) return;
+        const groupsEl = wrap.querySelector('[data-cat-body="tools"]');
+        const mcpEl = wrap.querySelector('[data-cat-body="mcp"]');
+        if (!groupsEl) return;
+        try {
+            const [groups, connectors] = await Promise.all([
+                tauriClient.getToolGroups(),
+                tauriClient.getMcpConnectors().catch(() => []),
+            ]);
+            // Sheet may have closed or re-rendered while requests flew.
+            if (!wrap.isConnected) return;
+
+            // Most useful groups first — the order is the recommendation.
+            const groupMeta = {
+                files_read: ['Read files', 'Browse and read project files'],
+                files_write: ['Write & edit files', 'Create, modify and delete files'],
+                terminal: ['Terminal', 'Run commands, builds and tests'],
+                web: ['Web access', 'Search and read web pages'],
+                memory: ['Project memory', 'Recall past conversations'],
+                paste: ['Paste vault', 'Read large pasted documents'],
+                skills: ['Skills', 'Load skill instructions'],
+                mcp: ['MCP tools', 'Discover and call MCP tools'],
+                system: ['System', 'System info and questions'],
+            };
+            groupsEl.innerHTML = '';
+            const ordered = [...(groups || [])].sort((a, b) => {
+                const order = Object.keys(groupMeta);
+                return order.indexOf(a.id) - order.indexOf(b.id);
+            });
+            this._toolGroupIds = ordered.map(g => g.id);
+            for (const g of ordered) {
+                const meta = groupMeta[g.id] || [g.id, ''];
+                const locked = TOOL_GROUPS_LOCKED.has(g.id);
+                groupsEl.appendChild(this._toolToggleRow(
+                    `tool-group-${g.id}`,
+                    t(meta[0]),
+                    t(meta[1]) + (locked ? ' — ' + t('always on') : ''),
+                    g.enabled !== false,
+                    async (on) => {
+                        await tauriClient.setToolGroupEnabled(g.id, on);
+                    },
+                    locked
+                ));
+            }
+
+            if (mcpEl) {
+                mcpEl.innerHTML = '';
+                const list = connectors || [];
+                this._mcpConnectorIds = list.map(c => c.id);
+                for (const c of list) {
+                    mcpEl.appendChild(this._toolToggleRow(
+                        `mcp-connector-${c.id}`,
+                        c.name || c.id,
+                        '',
+                        c.enabled !== false,
+                        async (on) => {
+                            await tauriClient.setMcpConnectorEnabled(c.id, on);
+                        }
+                    ));
+                }
+            }
+
+            this._syncToolsCatMaster('tools');
+            this._syncToolsCatMaster('mcp');
+            this._applyToolsCatState('tools');
+            this._applyToolsCatState('mcp');
+        } catch (e) {
+            console.warn('[Tools] Failed to load tool preferences:', e);
+        }
+    }
+
+    _toolToggleRow(id, label, desc, enabled, onToggle, locked = false) {
+        const row = document.createElement('div');
+        row.className = 'tool-group-row';
+        row.dataset.toolRow = id;
+        const text = document.createElement('div');
+        text.className = 'tool-group-text';
+        const title = document.createElement('span');
+        title.className = 'sheet-item-title';
+        title.textContent = label;
+        text.appendChild(title);
+        if (desc) {
+            const d = document.createElement('span');
+            d.className = 'sheet-item-desc';
+            d.textContent = desc;
+            text.appendChild(d);
+        }
+        const toggle = document.createElement('label');
+        toggle.className = 'sheet-toggle';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = locked ? true : !!enabled;
+        if (locked) input.disabled = true;
+        const slider = document.createElement('span');
+        slider.className = 'sheet-toggle-slider';
+        toggle.appendChild(input);
+        toggle.appendChild(slider);
+        if (locked) row.classList.add('is-locked');
+        const apply = async () => {
+            input.disabled = true;
+            try {
+                await onToggle(input.checked);
+            } catch (e) {
+                input.checked = !input.checked;
+                console.warn('[Tools] Toggle failed:', e);
+            } finally {
+                input.disabled = locked;
+                // Row clicks bypass the native 'change' event — refresh the
+                // category master toggle (all / none / mixed) either way.
+                const body = row.closest('[data-cat-body]');
+                if (body) this._syncToolsCatMaster(body.dataset.catBody);
+            }
+        };
+        input.addEventListener('change', apply);
+        row.addEventListener('click', (e) => {
+            if (locked || e.target === input || e.target === slider) return;
+            input.checked = !input.checked;
+            apply();
+        });
+        row.appendChild(text);
+        row.appendChild(toggle);
+        return row;
+    }
+
+    // Autonomy sheet: Smart / Ask / Bypass — the icon-only button to the
+    // right of send. Reuses the .permission-level option styles.
+    buildAutonomySheet() {
+        // Mark the selection on THIS menu's buttons: the sheet node is
+        // detached between renders, so the global applyPermissionLevelUI()
+        // query finds nothing and the current mode would never show.
+        const markSelection = (menu) => {
+            menu.querySelectorAll('.permission-level').forEach(el => {
+                el.classList.toggle('selected', el.dataset.level === this.permissionLevel);
+            });
+        };
+        this.applyPermissionLevelUI();
+        if (this._autonomySheetContent) {
+            markSelection(this._autonomySheetContent);
+            return this._autonomySheetContent;
+        }
+        const menu = document.createElement('div');
+        menu.className = 'sheet-menu';
+        menu.innerHTML = `
+            <div class="permission-level-header" data-i18n>Autonomy</div>
+            <div class="permission-level-list">
+                <button type="button" class="permission-level" data-level="standard">
+                    <span class="permission-level-name" data-i18n>Smart</span>
+                    <span class="permission-level-desc" data-i18n>Acts on its own, asks only for sensitive actions</span>
+                </button>
+                <button type="button" class="permission-level" data-level="ask">
+                    <span class="permission-level-name" data-i18n>Ask</span>
+                    <span class="permission-level-desc" data-i18n>Asks before everything except reading files</span>
+                </button>
+                <button type="button" class="permission-level" data-level="bypass">
+                    <span class="permission-level-name" data-i18n>Bypass</span>
+                    <span class="permission-level-desc" data-i18n>Full autonomy — never asks</span>
+                </button>
+            </div>
+            <div class="permission-level-note" data-i18n>Controls how much the assistant can do without asking. Applies from the next message.</div>`;
+        applyStaticI18n(menu);
+        markSelection(menu);
+        menu.querySelectorAll('.permission-level').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.selectPermissionLevel(btn.dataset.level);
+                markSelection(menu);
+                this.closeUserSheet();
+                document.getElementById('autonomy-trigger')
+                    ?.setAttribute('aria-expanded', 'false');
+            });
+        });
+        this._autonomySheetContent = menu;
+        return menu;
+    }
+
     // Kept for the post-upload call sites.
     toggleAttachSheet() { this.toggleUserSheet('attach'); }
     closeAttachSheet() {
@@ -5903,19 +6498,21 @@ class AuralyneApp {
         // User menus only render when no mandatory widget is pending.
         if (!hasWidgets && kind === 'attach') {
             content.appendChild(this.buildAttachSheet());
+        } else if (!hasWidgets && kind === 'tools') {
+            content.appendChild(this.buildToolsSheet());
+        } else if (!hasWidgets && kind === 'autonomy') {
+            content.appendChild(this.buildAutonomySheet());
         }
 
         // Embedded pickers: visible only for their own kind, no widgets.
         const showPickers = !hasWidgets;
         const mp = document.getElementById('model-picker-popover');
-        const pp = document.getElementById('mode-picker-popover');
         const tp = document.getElementById('thinking-effort-popover');
         mp?.classList.toggle('sheet-active', showPickers && kind === 'model');
-        pp?.classList.toggle('sheet-active', showPickers && kind === 'mode');
         tp?.classList.toggle('sheet-active', showPickers && kind === 'thinking');
 
         const menuVisible = !hasWidgets
-            && (content.childElementCount > 0 || kind === 'model' || kind === 'mode' || kind === 'thinking');
+            && (content.childElementCount > 0 || kind === 'model' || kind === 'thinking');
         panel.classList.toggle('hidden', !(hasWidgets || menuVisible));
 
     }
@@ -6401,6 +6998,26 @@ class AuralyneApp {
             if (target > spacerOld && next > target) next = target;       // don't overshoot upward
             if (next < viewportFloor) next = Math.ceil(viewportFloor);    // keep current view valid
         }
+
+        // Intent-aware stabilizer (ported from unsloth's autoscroll): while
+        // the stream follow is live, keep scrollHeight monotonic so transient
+        // shrinks (thinking collapse, working-indicator hide, code-block
+        // finalize) cannot clamp scrollTop into phantom upward scroll events.
+        // Shrinks beyond 64px are real removals: accept them and release.
+        if (this.isGenerating && this.streamScrollEnabled) {
+            const prospective = contentH + next;
+            const seen = Math.max(this._streamMaxScrollH || 0, container.scrollHeight);
+            if (prospective < seen) {
+                if (seen - prospective <= 64) {
+                    next = Math.ceil(seen - contentH);
+                } else {
+                    this._streamMaxScrollH = prospective;
+                }
+            } else {
+                this._streamMaxScrollH = prospective;
+            }
+        }
+
         if (next !== spacerOld) {
             spacer.style.height = next + 'px';
         }
@@ -6415,6 +7032,14 @@ class AuralyneApp {
         this.streamScrollEnabled = false;
         this.autoScrollEnabled = false;
         this._streamUpRecovery = false;
+    }
+
+    // Pin the viewport to the bottom and re-arm the follow.
+    scrollToBottom() {
+        const container = document.getElementById('messages-container');
+        if (!container) return;
+        this._programmaticScrollTarget = container.scrollHeight - container.clientHeight;
+        container.scrollTop = container.scrollHeight;
     }
 
     // Smooth substitute for native wheel scrolling on the chat margins:
@@ -6504,6 +7129,7 @@ class AuralyneApp {
     endStreamScroll() {
         this.streamScrollEnabled = false;
         this._streamUpRecovery = false;
+        this._streamMaxScrollH = 0;
         if (this._streamScrollRaf) {
             cancelAnimationFrame(this._streamScrollRaf);
             this._streamScrollRaf = null;
@@ -6517,6 +7143,16 @@ class AuralyneApp {
         this.isGenerating = value;
         const mc = document.getElementById('messages-container');
         if (mc) mc.classList.toggle('is-streaming', !!value);
+        if (value) {
+            this._streamMaxScrollH = 0;
+        } else {
+            // Generation over: every thinking preview animates closed
+            // and is removed — it cannot be reopened.
+            document.querySelectorAll('.thinking-block').forEach(el => {
+                this._closeThinkingBlock(el);
+            });
+            this._thinkingBlock = null;
+        }
     }
 
     appendStreamingChunk(chunk, isThinking) {
@@ -6537,6 +7173,9 @@ class AuralyneApp {
         if (lastMessage) {
             const contentDiv = lastMessage.querySelector('.message-content');
             if (contentDiv) {
+                // Visible content resumes: the thinking preview for this
+                // phase collapses to its header.
+                this._collapseThinkingBlocks(contentDiv);
                 this.ensureStreamMarker(contentDiv);
 
                 // Handle regular content
@@ -6605,6 +7244,143 @@ class AuralyneApp {
                 this.requestStreamScroll();
             }
         }
+    }
+
+    // ---- Live thinking preview ----
+    // The backend streams reasoning as "EPISODE_<id>:<chunk>" on the
+    // thinking_chunk event. Each episode is one reasoning phase; the
+    // preview shows only the TAIL (~10 lines) of the current episode,
+    // pinned to the bottom like an autoscroll — old lines slide out of
+    // view and the box itself cannot be scrolled.
+
+    _parseThinkingPayload(payload) {
+        const s = payload == null ? '' : String(payload);
+        const m = s.match(/^EPISODE_(\d+):([\s\S]*)$/);
+        return m ? { episode: m[1], text: m[2] } : { episode: '0', text: s };
+    }
+
+    appendThinkingChunk(payload) {
+        if (!this.isGenerating) return;
+        const { episode, text } = this._parseThinkingPayload(payload);
+        if (!text) {
+            this.showWorkingIndicator('thinking');
+            return;
+        }
+
+        const messagesContent = document.getElementById('messages-content');
+        if (!messagesContent) return;
+        let lastMessage = messagesContent.querySelector('.message.assistant:last-child');
+        if (!lastMessage) {
+            this.addMessageToUI('assistant', '');
+            lastMessage = messagesContent.querySelector('.message.assistant:last-child');
+            if (!lastMessage) return;
+        }
+        const contentDiv = lastMessage.querySelector('.message-content');
+        if (!contentDiv) return;
+        this.ensureStreamMarker(contentDiv);
+        // The working indicator must exist BEFORE the thinking block is
+        // inserted: both anchor to the stream marker, so the indicator
+        // (logo + "Thinking…") lands above and the reasoning writes
+        // below it.
+        this.showWorkingIndicator('thinking');
+
+        const blk = this._ensureThinkingBlock(contentDiv, episode);
+        blk.raw += text;
+        // Bound the rendered source: the preview only ever shows the tail,
+        // so keeping the last ~20k chars is plenty and caps markdown cost.
+        if (blk.raw.length > 20000) blk.raw = blk.raw.slice(-20000);
+        this._scheduleThinkingRender(blk);
+    }
+
+    _ensureThinkingBlock(contentDiv, episode) {
+        const cur = this._thinkingBlock;
+        if (cur && cur.episode === episode && cur.el.isConnected && cur.el.parentNode === contentDiv) {
+            return cur;
+        }
+        // A new episode (or a different message) closes the previous preview.
+        this._collapseThinkingBlocks(contentDiv);
+
+        const el = document.createElement('div');
+        el.className = 'thinking-block';
+        const body = document.createElement('div');
+        body.className = 'thinking-body';
+        el.appendChild(body);
+        // The preview is autoscroll-locked to the tail: user scrolling
+        // (wheel, touch, keys, scrollbar drag) is swallowed and any stray
+        // scroll position snaps back to the bottom.
+        body.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+        body.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+        body.addEventListener('scroll', () => {
+            const max = body.scrollHeight - body.clientHeight;
+            if (body.scrollTop < max - 1) body.scrollTop = max;
+        });
+        // Position: directly AFTER the working indicator = right below
+        // the spinning Auralyne logo / "Thinking…" label, so the
+        // reasoning writes under it instead of above it.
+        const wi = this.workingIndicator;
+        const ref = (wi && wi.parentNode === contentDiv) ? wi.nextSibling : null;
+        if (ref) {
+            contentDiv.insertBefore(el, ref);
+        } else if (this.streamMarker && this.streamMarkerParent === contentDiv) {
+            contentDiv.insertBefore(el, this.streamMarker);
+        } else {
+            contentDiv.appendChild(el);
+        }
+
+        const blk = {
+            episode,
+            el,
+            body,
+            raw: '',
+            raf: 0,
+            lastRender: 0,
+        };
+        this._thinkingBlock = blk;
+        return blk;
+    }
+
+    // Markdown re-parse on every chunk would be O(n²) on long reasoning:
+    // coalesce renders to ~8fps via rAF + a minimum interval.
+    _scheduleThinkingRender(blk) {
+        if (blk.raf) return;
+        const tick = () => {
+            blk.raf = 0;
+            const now = performance.now();
+            if (now - blk.lastRender < 120) {
+                blk.raf = requestAnimationFrame(tick);
+                return;
+            }
+            blk.lastRender = now;
+            blk.body.innerHTML = renderMarkdown(blk.raw);
+            // Pin to the tail: old lines scroll out of the clipped box,
+            // exactly like an autoscroll locked to the bottom.
+            blk.body.scrollTop = blk.body.scrollHeight;
+            this.requestStreamScroll();
+            if (this.updateCustomScrollbar) this.updateCustomScrollbar();
+        };
+        blk.raf = requestAnimationFrame(tick);
+    }
+
+    // Thinking ends for good: the preview animates closed (height +
+    // fade) and is removed from the DOM — it cannot be reopened.
+    _closeThinkingBlock(el) {
+        if (!el || el.classList.contains('is-closing')) return;
+        el.classList.add('is-closing');
+        el.style.maxHeight = el.scrollHeight + 'px';
+        void el.offsetHeight; // reflow: give the transition a start value
+        requestAnimationFrame(() => {
+            el.style.maxHeight = '0px';
+            el.style.opacity = '0';
+        });
+        setTimeout(() => el.remove(), 320);
+    }
+
+    _collapseThinkingBlocks(contentDiv) {
+        if (!contentDiv) return;
+        contentDiv.querySelectorAll('.thinking-block:not(.is-closing)').forEach(el => {
+            this._closeThinkingBlock(el);
+        });
+        this._thinkingBlock = null;
     }
 
     cleanToolResultArtifacts(content) {
@@ -6688,6 +7464,7 @@ class AuralyneApp {
         this.activeToolCalls.clear();
         this.currentToolGroup = null;
         this._toolGroupOpen = false;
+        this._thinkingBlock = null;
     }
 
     // Fold every open category section when a tool phase ends — the last
@@ -6741,6 +7518,7 @@ class AuralyneApp {
         const lastMessage = messagesContent?.querySelector('.message.assistant:last-child');
         const contentDiv = lastMessage?.querySelector('.message-content');
         if (!contentDiv) return;
+        this._collapseThinkingBlocks(contentDiv);
 
         const groupEl = this.ensureToolGroup(contentDiv);
         if (!groupEl) return;
@@ -8591,7 +9369,8 @@ class AuralyneApp {
             // Empty streaming placeholders must NOT scroll: their rAF would
             // override the user-message anchor and push it above the viewport.
             requestAnimationFrame(() => {
-                messagesContainer.scrollTop = messagesContainer.scrollHeight - messagesContainer.clientHeight;
+                this._programmaticScrollTarget = messagesContainer.scrollHeight - messagesContainer.clientHeight;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
             });
         }
         

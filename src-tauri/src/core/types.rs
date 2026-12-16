@@ -141,7 +141,7 @@ pub struct ProjectFile {
     pub last_indexed_at: DateTime<Utc>,
 }
 
-pub const DEFAULT_CONTEXT_SIZE: i32 = 8000;
+pub const DEFAULT_CONTEXT_SIZE: i32 = 12000;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserSettings {
@@ -168,6 +168,11 @@ pub struct UserSettings {
     /// models run text-only and image attachments are rejected.
     #[serde(default = "default_vision_enabled")]
     pub vision_enabled: bool,
+    /// When true (default) and the loaded GGUF ships an MTP/NextN draft
+    /// head, llama-server spawns with --spec-type draft-mtp for faster
+    /// generation at some extra VRAM cost.
+    #[serde(default = "default_mtp_enabled")]
+    pub mtp_enabled: bool,
     /// UI/assistant language code ("en", "fr", ...). Empty = auto-detect.
     #[serde(default)]
     pub language: String,
@@ -198,6 +203,10 @@ pub(crate) fn default_max_image_dimension() -> i32 {
 }
 
 pub(crate) fn default_vision_enabled() -> bool {
+    true
+}
+
+pub(crate) fn default_mtp_enabled() -> bool {
     true
 }
 
@@ -233,6 +242,11 @@ pub struct ModelSettings {
     pub cache_type_v: String,
     pub backend: String,
     pub stop_sequences: Option<String>,
+    /// User declined the auto-fit prompt for this model: the Auralyne fit
+    /// engine stays off and llama.cpp defaults (--fit, max GPU offload)
+    /// apply. Persisted so the choice survives restarts.
+    #[serde(default)]
+    pub fit_disabled: bool,
 }
 
 pub(crate) fn default_threads_batch() -> i32 {
@@ -434,6 +448,14 @@ pub struct ToolDefinition {
 const TOOL_SCHEMA_TOKEN_BUDGET: usize = 7500;
 const TOOL_SCHEMA_MAX_LEVEL: usize = 3;
 
+/// Tool-schema token budget scaled to the model's context size. Large
+/// contexts keep the full 7500 budget; small ones get proportionally less
+/// so the tool definitions cannot crowd out the entire prompt (a fixed
+/// budget caused an infinite compaction-retry loop on an 8k n_ctx).
+pub fn tool_schema_budget_for_ctx(ctx: usize) -> usize {
+    (ctx / 2).clamp(2500, TOOL_SCHEMA_TOKEN_BUDGET)
+}
+
 fn tool_json_est_tokens(v: &serde_json::Value) -> usize {
     (serde_json::to_string(v).map(|s| s.len()).unwrap_or(0) + 3) / 4
 }
@@ -584,14 +606,19 @@ fn tool_definition_json(t: &ToolDefinition, level: u8) -> serde_json::Value {
 /// that costs the fewest extra tokens — until the budget is exhausted. Small
 /// schemas keep their argument definitions; only the largest ones stay
 /// compacted. Returns the JSON array and the highest compaction level used.
-pub fn serialize_tool_definitions(tools: &[ToolDefinition]) -> (Vec<serde_json::Value>, u8) {
+/// `token_budget` caps the estimated schema cost (see
+/// `tool_schema_budget_for_ctx`); callers scale it to the context size.
+pub fn serialize_tool_definitions(
+    tools: &[ToolDefinition],
+    token_budget: usize,
+) -> (Vec<serde_json::Value>, u8) {
     // Level 0 for everyone: the common case (few tools) is unchanged.
     let full: Vec<serde_json::Value> = tools
         .iter()
         .map(|t| tool_definition_json(t, 0))
         .collect();
     let total_full: usize = full.iter().map(tool_json_est_tokens).sum();
-    if total_full <= TOOL_SCHEMA_TOKEN_BUDGET {
+    if total_full <= token_budget {
         return (full, 0);
     }
 
@@ -624,7 +651,7 @@ pub fn serialize_tool_definitions(tools: &[ToolDefinition]) -> (Vec<serde_json::
             }
             let nxt = cur - 1;
             let delta = costs[i][nxt].saturating_sub(costs[i][cur]);
-            if total + delta <= TOOL_SCHEMA_TOKEN_BUDGET
+            if total + delta <= token_budget
                 && best.map_or(true, |(_, _, d)| delta < d)
             {
                 best = Some((i, nxt, delta));

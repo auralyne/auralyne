@@ -411,6 +411,30 @@ class TauriClient {
         return await this.__TAURI__.invoke('get_image_data_url', { filePath });
     }
 
+    async pickExportPath(defaultName) {
+        return await this.__TAURI__.invoke('pick_export_path', { defaultName });
+    }
+
+    async pickImportPath() {
+        return await this.__TAURI__.invoke('pick_import_path');
+    }
+
+    async exportConversation(conversationId, format, path) {
+        return await this.__TAURI__.invoke('export_conversation', { conversationId, format, path });
+    }
+
+    async exportWorkspace(workspaceId, format, path) {
+        return await this.__TAURI__.invoke('export_workspace', { workspaceId, format, path });
+    }
+
+    async importConversation(path) {
+        return await this.__TAURI__.invoke('import_conversation', { path });
+    }
+
+    async importWorkspace(path) {
+        return await this.__TAURI__.invoke('import_workspace', { path });
+    }
+
     async openFileDialog() {
         console.log('[TauriClient] Calling openFileDialog');
         return await this.__TAURI__.invoke('open_file_dialog');
@@ -599,6 +623,15 @@ class TauriClient {
         return await this.__TAURI__.invoke('revoke_mcp_oauth', { id });
     }
 
+    // Tool groups (Tools sheet)
+    async getToolGroups() {
+        return await this.__TAURI__.invoke('get_tool_groups');
+    }
+
+    async setToolGroupEnabled(group, enabled) {
+        return await this.__TAURI__.invoke('set_tool_group_enabled', { group, enabled });
+    }
+
     // Token management
     async storeToken(token) {
         return await this.__TAURI__.invoke('store_token', { token });
@@ -625,6 +658,10 @@ class TauriClient {
 
     async setVisionEnabled(enabled) {
         return await this.__TAURI__.invoke('set_vision_enabled', { enabled });
+    }
+
+    async setMtpEnabled(enabled) {
+        return await this.__TAURI__.invoke('set_mtp_enabled', { enabled });
     }
 
     async getModelSettings(modelName) {

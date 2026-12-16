@@ -309,7 +309,10 @@ impl LlamaClient {
             tools
         };
         if !tools.is_empty() && include_tools {
-            let (tools_json, _) = serialize_tool_definitions(&tools);
+            let (tools_json, _) = serialize_tool_definitions(
+                &tools,
+                crate::core::tool_schema_budget_for_ctx(self.effective_ctx()),
+            );
             request_body["tools"] = serde_json::Value::Array(tools_json.into_iter().collect());
             println!(
                 "[TOOLS] Added {} tool definitions to request (mode: {:?})",

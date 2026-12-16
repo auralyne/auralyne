@@ -1,6 +1,12 @@
 use super::*;
 
 pub(crate) const MAX_GENERATION_CONTINUATIONS: u32 = 128;
+/// Consecutive MaxTokens continuations allowed while the model has only
+/// produced reasoning and zero visible content. Without this cap a
+/// thinking model can re-reason forever: each resume re-injects the
+/// reasoning tail and the model thinks again until the 128-continuation
+/// limit — hours of GPU time for an empty answer.
+const MAX_EMPTY_CONTENT_CONTINUATIONS: u32 = 3;
 
 /// Accumulated inference metrics across all generate_stream calls of a turn.
 /// Speeds are pooled (sum tokens / sum time), never averages of averages.
@@ -81,6 +87,7 @@ pub(crate) async fn generate_continuous_response(
     let mut last_was_reasoning = starting_last_was_reasoning;
     let mut continuation = false;
     let mut continuations = 0u32;
+    let mut empty_content_continuations = 0u32;
     let mut context_retries = 0u32;
     let raw_reasoning = std::sync::Mutex::new(String::new());
     let mut metrics = TurnMetrics::default();
@@ -196,6 +203,18 @@ pub(crate) async fn generate_continuous_response(
                     && (!content.is_empty() || has_reasoning)
                     && continuations < MAX_GENERATION_CONTINUATIONS
                 {
+                    if content.is_empty() {
+                        empty_content_continuations += 1;
+                        if empty_content_continuations > MAX_EMPTY_CONTENT_CONTINUATIONS {
+                            println!(
+                                "[CONTINUATION] {} continuations produced reasoning but no content; stopping the spiral",
+                                empty_content_continuations
+                            );
+                            break;
+                        }
+                    } else {
+                        empty_content_continuations = 0;
+                    }
                     continuations += 1;
                     continuation = true;
                     println!(

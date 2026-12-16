@@ -412,12 +412,18 @@ impl ToolExecutor {
         let mut out = String::new();
         out.push_str("# About Auralyne — live session context\n\n");
         out.push_str(&format!("- App: Auralyne v{} (local-first AI chat & coding assistant)\n", env!("CARGO_PKG_VERSION")));
+        let autonomy = crate::permissions::PermissionStore::global().get_mode();
         out.push_str(&format!(
-            "- Mode: {:?} — {}\n",
-            session.operation_mode,
-            match session.operation_mode {
-                OperationMode::Ask => "read-only: you can inspect and explain but cannot modify files or run commands",
-                OperationMode::Code => "full access: you can read, write, edit, delete files and run commands (still safety-checked)",
+            "- Autonomy: {} — {}\n",
+            match autonomy {
+                crate::permissions::PermissionMode::Ask => "Ask",
+                crate::permissions::PermissionMode::Standard => "Smart",
+                crate::permissions::PermissionMode::Bypass => "Bypass",
+            },
+            match autonomy {
+                crate::permissions::PermissionMode::Ask => "asks before every sensitive action",
+                crate::permissions::PermissionMode::Standard => "acts on its own, asks only for sensitive actions",
+                crate::permissions::PermissionMode::Bypass => "full autonomy, never asks",
             }
         ));
         out.push_str(&format!(
@@ -760,6 +766,16 @@ impl ToolExecutor {
         conv_id: i64,
     ) -> Result<String> {
         println!("[TOOLS] Executing tool by name: {}", tool_name);
+
+        // Tools the user disabled in the composer Tools sheet are rejected
+        // here too — the model never sees them, but a stale/hallucinated
+        // call from older history must not bypass the toggle.
+        if !crate::tool_prefs::is_tool_enabled(tool_name) {
+            return Err(anyhow::anyhow!(
+                "Tool '{}' is disabled in the Tools settings",
+                tool_name
+            ));
+        }
 
         // Parse arguments
         let args_json: serde_json::Value = serde_json::from_str(arguments)

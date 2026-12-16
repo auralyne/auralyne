@@ -227,10 +227,38 @@ pub fn detect_vision(model_path: &Path) -> VisionDetection {
         return d;
     };
 
-    if is_vision_arch(&arch_str) {
+    // Some omni families share one architecture string between text and
+    // multimodal releases (e.g. `lfm3` covers LFM3-Omni). `general.tags`
+    // is the model's own declaration — trust it when the arch prefix
+    // lists don't know the family.
+    let declared_mm = {
+        let tags = crate::models::gguf_meta::read_tags(model_path);
+        const MM_TAGS: &[&str] = &[
+            "omni", "vision", "audio", "multimodal", "vl", "speech",
+            "image", "any-to-any", "audiovisual",
+        ];
+        tags.iter().any(|t| {
+            let t = t.to_lowercase();
+            // Token match: "lfm3-omni" declares omni via its parts, but
+            // a substring hit like "lvl" must not count as "vl".
+            t.split(|c: char| !c.is_ascii_alphanumeric())
+                .any(|tok| MM_TAGS.contains(&tok))
+        })
+    };
+    let multimodal = is_vision_arch(&arch_str) || declared_mm;
+
+    if multimodal {
         let mut d = base();
         d.requires_mmproj = true;
-        match mmproj::select_mmproj(model_path, Some(&arch_str)) {
+        // For tag-declared families the arch prefix lists can't verify
+        // family compatibility — pass None so the projector is verified
+        // by its own arch + encoder keys instead of rejected outright.
+        let arch_hint = if is_vision_arch(&arch_str) {
+            Some(arch_str.as_str())
+        } else {
+            None
+        };
+        match mmproj::select_mmproj(model_path, arch_hint) {
             Some(sel) => {
                 d.state = VisionState::VisionExternal;
                 d.mmproj = Some(sel);

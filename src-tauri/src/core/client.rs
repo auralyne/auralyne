@@ -62,6 +62,10 @@ pub struct LlamaClient {
     /// User toggle (model picker): when false, spawns skip --mmproj so
     /// vision-capable models run text-only.
     pub vision_enabled: bool,
+    /// User toggle (model picker): when true (default) and the loaded
+    /// GGUF ships an MTP/NextN draft head, spawns add
+    /// --spec-type draft-mtp for faster generation at extra VRAM cost.
+    pub mtp_enabled: bool,
     /// GGUF-embedded chat template, read lazily once per client. Drives
     /// thinking-effort kwargs (reasoning_effort) per request.
     pub chat_template: std::sync::OnceLock<Option<String>>,
@@ -242,6 +246,7 @@ impl LlamaClient {
             last_fit: Arc::new(TokioMutex::new(None)),
             fit_budget_milli: Arc::new(std::sync::atomic::AtomicU32::new(1000)),
             vision_enabled: true,
+            mtp_enabled: true,
             chat_template: std::sync::OnceLock::new(),
         }
     }
@@ -336,6 +341,7 @@ impl LlamaClient {
             // download path, not a manual pin.
             client.fit_ctx_locked = settings.context_size > 0;
             client.fit_ngl_locked = settings.gpu_layers >= 0 && settings.gpu_layers < 90;
+            client.fit_disabled = settings.fit_disabled;
         }
 
         client.generation_stats = Arc::new(TokioMutex::new(None));

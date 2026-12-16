@@ -102,6 +102,9 @@ pub(crate) fn estimate_tools_tokens(
     };
     // Use the same compaction-aware serialization as the request builder so
     // the budget math matches what is actually sent to the model.
-    let (tools_json, _) = crate::core::serialize_tool_definitions(&tools);
+    let (tools_json, _) = crate::core::serialize_tool_definitions(
+        &tools,
+        crate::core::tool_schema_budget_for_ctx(llama_client.effective_ctx()),
+    );
     estimate_tokens(&serde_json::Value::Array(tools_json).to_string())
 }

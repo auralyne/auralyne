@@ -35,6 +35,10 @@ pub fn ffmpeg_dir() -> PathBuf {
 /// when provisioning fails; callers then keep the inherited PATH.
 #[cfg(windows)]
 pub async fn ensure_ffmpeg_dir() -> Option<PathBuf> {
+    // Serialize provisioning: the startup prefetch and the first video
+    // attach can race — without this both would download the archive.
+    static IN_FLIGHT: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+    let _guard = IN_FLIGHT.lock().await;
     let dir = ffmpeg_dir();
     if has_binaries(&dir) {
         return Some(dir);

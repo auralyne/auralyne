@@ -50,11 +50,16 @@ pub struct McpManager {
 
 impl McpManager {
     pub fn new(db: Arc<Database>) -> Self {
-        let dir = dirs::data_dir()
-            .map(|d| d.join("auralyne"))
-            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        // Export/backup lives next to the database so dev and release
+        // installs never overwrite each other's connector state.
+        let dir = db.data_dir.clone();
         let _ = std::fs::create_dir_all(&dir);
         let path = dir.join("mcp_connectors.json");
+        // Legacy location (pre-DB builds wrote the sealed export to the
+        // roaming app-data dir) — read-only migration source now.
+        let legacy_path = dirs::data_dir()
+            .map(|d| d.join("auralyne").join("mcp_connectors.json"))
+            .unwrap_or_else(|| path.clone());
 
         // Connector storage lives in SQLite (spec: connectors in DB).
         {
@@ -76,7 +81,7 @@ impl McpManager {
         // One-time migration from the legacy JSON file (plaintext or
         // sealed export).
         if connectors.is_empty() {
-            if let Ok(json) = std::fs::read_to_string(&path) {
+            if let Ok(json) = std::fs::read_to_string(&legacy_path) {
                 let plain = if crate::secrets::is_sealed(json.trim()) {
                     crate::secrets::open(json.trim())
                         .ok()

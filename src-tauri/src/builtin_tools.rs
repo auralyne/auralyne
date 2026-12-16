@@ -31,7 +31,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(list_files_tool);
-        crate::logging::log_info_tools("Registered list_files tool");
 
         let read_file_tool = crate::core::ToolDefinition {
             name: "read_file".to_string(),
@@ -60,7 +59,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(read_file_tool);
-        crate::logging::log_info_tools("Registered read_file tool");
 
         let write_file_tool = crate::core::ToolDefinition {
             name: "write_file".to_string(),
@@ -85,7 +83,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(write_file_tool);
-        crate::logging::log_info_tools("Registered write_file tool");
 
         let edit_file_tool = crate::core::ToolDefinition {
             name: "edit_file".to_string(),
@@ -157,7 +154,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(edit_file_tool);
-        crate::logging::log_info_tools("Registered edit_file tool");
 
         let run_command_tool = crate::core::ToolDefinition {
             name: "run_command".to_string(),
@@ -186,7 +182,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(run_command_tool);
-        crate::logging::log_info_tools("Registered run_command tool");
 
         let search_in_files_tool = crate::core::ToolDefinition {
             name: "search_in_files".to_string(),
@@ -231,7 +226,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(search_in_files_tool);
-        crate::logging::log_info_tools("Registered search_in_files tool");
 
         let find_files_tool = crate::core::ToolDefinition {
             name: "find_files".to_string(),
@@ -264,7 +258,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(find_files_tool);
-        crate::logging::log_info_tools("Registered find_files tool");
 
         let ask_user_tool = crate::core::ToolDefinition {
             name: "ask_user".to_string(),
@@ -286,7 +279,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(ask_user_tool);
-        crate::logging::log_info_tools("Registered ask_user tool");
 
         let run_tests_tool = crate::core::ToolDefinition {
             name: "run_tests".to_string(),
@@ -307,7 +299,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(run_tests_tool);
-        crate::logging::log_info_tools("Registered run_tests tool");
 
         let outline_file_tool = crate::core::ToolDefinition {
             name: "outline_file".to_string(),
@@ -328,7 +319,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(outline_file_tool);
-        crate::logging::log_info_tools("Registered outline_file tool");
 
         let http_request_tool = crate::core::ToolDefinition {
             name: "http_request".to_string(),
@@ -359,7 +349,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(http_request_tool);
-        crate::logging::log_info_tools("Registered http_request tool");
 
         let get_system_info_tool = crate::core::ToolDefinition {
             name: "get_system_info".to_string(),
@@ -370,11 +359,10 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(get_system_info_tool);
-        crate::logging::log_info_tools("Registered get_system_info tool");
 
         let about_auralyne_tool = crate::core::ToolDefinition {
             name: "about_auralyne".to_string(),
-            description: "Get information about Auralyne itself: what the app is, its creator, the technologies and languages used, how the Ask/Code modes work, and the list of available tools — plus the LIVE session context for this conversation (current mode, model, thinking state, attached files, attached projects and paste vault documents). Use this when the user asks about Auralyne, its features, its creator, or when you need to know what is attached. Read-only; optional argument 'topic' returns only the matching knowledge section (e.g. 'modes', 'tools', 'settings', 'projects').".to_string(),
+            description: "Get information about Auralyne itself: what the app is, its creator, the technologies and languages used, the autonomy levels (Smart/Ask/Bypass), and the list of available tools — plus the LIVE session context for this conversation (autonomy level, model, thinking state, attached files, attached projects and paste vault documents). Use this when the user asks about Auralyne, its features, its creator, or when you need to know what is attached. Read-only; optional argument 'topic' returns only the matching knowledge section (e.g. 'autonomy', 'tools', 'settings', 'projects').".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -386,7 +374,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(about_auralyne_tool);
-        crate::logging::log_info_tools("Registered about_auralyne tool");
 
         let create_directory_tool = crate::core::ToolDefinition {
             name: "create_directory".to_string(),
@@ -407,7 +394,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(create_directory_tool);
-        crate::logging::log_info_tools("Registered create_directory tool");
 
         let delete_path_tool = crate::core::ToolDefinition {
             name: "delete_path".to_string(),
@@ -428,7 +414,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(delete_path_tool);
-        crate::logging::log_info_tools("Registered delete_path tool");
 
         // File versioning tools — every write/edit automatically snapshots the
         // previous content; the user can ask at any time to restore a version.
@@ -451,7 +436,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(list_file_versions_tool);
-        crate::logging::log_info_tools("Registered list_file_versions tool");
 
         let restore_file_version_tool = crate::core::ToolDefinition {
             name: "restore_file_version".to_string(),
@@ -476,7 +460,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(restore_file_version_tool);
-        crate::logging::log_info_tools("Registered restore_file_version tool");
 
         // Deleted-file recovery tools — delete_path moves things to an
         // internal trash; these let the model find and restore them.
@@ -502,7 +485,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(list_deleted_files_tool);
-        crate::logging::log_info_tools("Registered list_deleted_files tool");
 
         let restore_deleted_file_tool = crate::core::ToolDefinition {
             name: "restore_deleted_file".to_string(),
@@ -526,13 +508,12 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(restore_deleted_file_tool);
-        crate::logging::log_info_tools("Registered restore_deleted_file tool");
 
         // MCP discovery tools — the model finds connectors on demand
         // instead of receiving every mcp__* schema in each request.
         let search_mcp_tool = crate::core::ToolDefinition {
             name: "search_mcp".to_string(),
-            description: "Search the MCP connectors available on this machine (Gmail, Google Calendar, Google Drive, GitHub, Notion, Discord, databases...). ALWAYS call this before using any MCP capability instead of guessing. query='all' (or empty) lists every known connector; a category ('mail', 'courriel', 'cloud', 'agenda', 'dev', 'photo'...) or an exact name ('gmail') narrows results. Each result shows id, name, description, status (connecté / installé / non installé / auth requis) and a relevance score with a confidence label — when no strong match exists the response lists alternatives. Then use describe_mcp to inspect a connector's tools and call_mcp_tool to run them.".to_string(),
+            description: "Search the MCP connectors available on this machine (Gmail, Google Calendar, Google Drive, GitHub, Notion, Discord, databases...). ALWAYS call this before using any MCP capability instead of guessing — and reach for MCP often: whenever the task touches an external service (mail, calendar, cloud files, chat, issues, docs), a connector likely exists and gives you capabilities you don't have natively. query='all' (or empty) lists every known connector; a category ('mail', 'courriel', 'cloud', 'agenda', 'dev', 'photo'...) or an exact name ('gmail') narrows results. Each result shows id, name, description, status (connecté / installé / non installé / auth requis) and a relevance score with a confidence label — when no strong match exists the response lists alternatives. Then use describe_mcp to inspect a connector's tools and call_mcp_tool to run them.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -549,7 +530,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(search_mcp_tool);
-        crate::logging::log_info_tools("Registered search_mcp tool");
 
         let describe_mcp_tool = crate::core::ToolDefinition {
             name: "describe_mcp".to_string(),
@@ -570,7 +550,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(describe_mcp_tool);
-        crate::logging::log_info_tools("Registered describe_mcp tool");
 
         let call_mcp_tool_tool = crate::core::ToolDefinition {
             name: "call_mcp_tool".to_string(),
@@ -595,12 +574,11 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(call_mcp_tool_tool);
-        crate::logging::log_info_tools("Registered call_mcp_tool tool");
 
         // Web tools - available in all modes
         let internet_search_tool = crate::core::ToolDefinition {
             name: "internet_search".to_string(),
-            description: "Search the web with DuckDuckGo only. Use precise keywords; for news add the period and country/language when useful. mode=general for websites/docs/reference/technical pages, mode=news for recent press/events/journalism. Set time_range d/w/m/y for freshness or all/omit for no date filter. You may run up to 10 searches per task and should run complementary queries when needed. ALWAYS open 3-5 of the most relevant links using open_webpage, check extraction_status/usable_chars/warnings, and cite only pages actually read. If extraction is empty/partial/failed, say so and lower certainty. NEVER respond based only on search result descriptions.".to_string(),
+            description: "Search the web with DuckDuckGo only. Use it proactively and often — whenever the answer depends on fresh, external or time-sensitive information (news, docs, prices, APIs, anything you are not certain about), search instead of relying on memory. Use precise keywords; for news add the period and country/language when useful. mode=general for websites/docs/reference/technical pages, mode=news for recent press/events/journalism. Set time_range d/w/m/y for freshness or all/omit for no date filter. You may run up to 10 searches per task and should run complementary queries when needed. ALWAYS open 3-5 of the most relevant links using open_webpage, check extraction_status/usable_chars/warnings, and cite only pages actually read. If extraction is empty/partial/failed, say so and lower certainty. NEVER respond based only on search result descriptions.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -623,7 +601,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(internet_search_tool);
-        crate::logging::log_info_tools("Registered internet_search tool");
 
         let open_webpage_tool = crate::core::ToolDefinition {
             name: "open_webpage".to_string(),
@@ -643,7 +620,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(open_webpage_tool);
-        crate::logging::log_info_tools("Registered open_webpage tool");
 
         // Paste Vault tools — read large pasted documents by id. The model
         // never supplies a filesystem path, only a paste_id resolved and
@@ -671,7 +647,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(read_paste_tool);
-        crate::logging::log_info_tools("Registered read_paste tool");
 
         let get_paste_info_tool = crate::core::ToolDefinition {
             name: "get_paste_info".to_string(),
@@ -688,7 +663,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(get_paste_info_tool);
-        crate::logging::log_info_tools("Registered get_paste_info tool");
 
         let search_paste_tool = crate::core::ToolDefinition {
             name: "search_paste".to_string(),
@@ -713,7 +687,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(search_paste_tool);
-        crate::logging::log_info_tools("Registered search_paste tool");
 
         // ---- Workspace cross-conversation tools ----
         // Only usable from a chat that belongs to a workspace; they never
@@ -875,7 +848,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
         // It only ever handles logical ids — never filesystem paths.
         let list_skills_tool = crate::core::ToolDefinition {
             name: "list_skills".to_string(),
-            description: "List the Skills available to you (modular instruction packs: coding, design, research...). Returns id, kind (core/main/sub) and a one-line description. Core skills are already loaded; use this to discover optional skills, then read_skill to load the useful ones. Do NOT load every skill — pick only what helps the task.".to_string(),
+            description: "List the Skills available to you (modular instruction packs: coding, design, research...). Returns id, kind (core/main/sub) and a one-line description. Reach for skills often — a matching skill contains specialized instructions that make you noticeably better at that kind of task. Core skills are already loaded; use this to discover optional skills, then read_skill to load the useful ones. Do NOT load every skill — pick only what helps the task.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -888,11 +861,10 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(list_skills_tool);
-        crate::logging::log_info_tools("Registered list_skills tool");
 
         let search_skills_tool = crate::core::ToolDefinition {
             name: "search_skills".to_string(),
-            description: "Search Skills by need or keyword (e.g. \"portfolio\", \"3d\", \"testing\"). Returns ranked matches with descriptions. Follow up with get_skill_info / read_skill.".to_string(),
+            description: "Search Skills by need or keyword (e.g. \"portfolio\", \"3d\", \"testing\"). Returns ranked matches with descriptions. Use it proactively whenever the task matches a domain (design, research, testing, writing...) — loading the right skill's instructions significantly improves the result. Follow up with get_skill_info / read_skill.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -905,7 +877,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(search_skills_tool);
-        crate::logging::log_info_tools("Registered search_skills tool");
 
         let get_skill_info_tool = crate::core::ToolDefinition {
             name: "get_skill_info".to_string(),
@@ -922,7 +893,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(get_skill_info_tool);
-        crate::logging::log_info_tools("Registered get_skill_info tool");
 
         let read_skill_tool = crate::core::ToolDefinition {
             name: "read_skill".to_string(),
@@ -943,7 +913,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(read_skill_tool);
-        crate::logging::log_info_tools("Registered read_skill tool");
 
         let list_subskills_tool = crate::core::ToolDefinition {
             name: "list_subskills".to_string(),
@@ -960,7 +929,6 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(list_subskills_tool);
-        crate::logging::log_info_tools("Registered list_subskills tool");
 
         let read_subskill_tool = crate::core::ToolDefinition {
             name: "read_subskill".to_string(),
@@ -977,6 +945,5 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(read_subskill_tool);
-        crate::logging::log_info_tools("Registered read_subskill tool");
     });
 }

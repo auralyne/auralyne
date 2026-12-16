@@ -31,6 +31,8 @@ use tokio::sync::{oneshot, Mutex as AsyncMutex};
 
 use crate::core::{LlamaClient, McpConnector, ToolDefinition};
 
+use super::blender_bootstrap;
+
 const PROTOCOL_VERSION: &str = "2024-11-05";
 const RPC_TIMEOUT: Duration = Duration::from_secs(30);
 const CALL_TIMEOUT: Duration = Duration::from_secs(120);
@@ -896,7 +898,27 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
     }
     stop(&connector.id).await;
 
-    let kind = parse_config(connector)?;
+    let mut kind = parse_config(connector)?;
+    // Blender-bridge connectors need the addon server up before the MCP
+    // handshake — provision uv/Blender automatically (no Python needed).
+    if let ConnKind::Stdio {
+        ref mut command, ..
+    } = kind
+    {
+        if blender_bootstrap::wants_blender(connector) {
+            match blender_bootstrap::ensure_ready(connector).await {
+                Ok(uvx) => {
+                    // Spawn via the resolved absolute path: the app's
+                    // PATH may not contain a user-installed uvx.
+                    *command = uvx.to_string_lossy().into_owned();
+                }
+                Err(e) => {
+                    return Err(e)
+                        .with_context(|| format!("Blender bootstrap failed for '{}'", connector.id));
+                }
+            }
+        }
+    }
     let is_remote_kind = !matches!(kind, ConnKind::Stdio { .. });
     let transport = match kind {
         ConnKind::Stdio {
@@ -1422,6 +1444,18 @@ pub async fn execute_mcp_call(
     args: &Value,
     conv_id: i64,
 ) -> Result<String> {
+    // Disabled connectors are unreachable even if a stale session lingers
+    // (stop() normally removes it, but a failed stop must not leave a
+    // callable surface behind).
+    if let Some(conn) = installed_connectors()
+        .await
+        .into_iter()
+        .find(|c| c.id == connector_id)
+    {
+        if !conn.enabled {
+            bail!("MCP connector '{}' is disabled", connector_id);
+        }
+    }
     // Sensitive-operation gate: mutating verbs go through the same
     // approval UI as file mutations and shell commands. Bypass mode
     // auto-allows, like authorize_file_tool / authorize_command.
@@ -1605,9 +1639,23 @@ pub async fn start_all_and_sync(
     connectors: Vec<McpConnector>,
     llama: &Arc<tokio::sync::Mutex<LlamaClient>>,
 ) {
-    for c in connectors.into_iter().filter(|c| c.enabled) {
+    let enabled: Vec<McpConnector> = connectors.into_iter().filter(|c| c.enabled).collect();
+    // Start connectors concurrently: sequential starts made boot take
+    // ~15s with several remote MCP servers, since each initialize +
+    // list_tools has its own network timeout. A per-connector cap keeps
+    // one hung server from stalling the whole batch.
+    const CONNECTOR_TIMEOUT: Duration = Duration::from_secs(60);
+    let results = futures_util::future::join_all(enabled.iter().map(|c| async move {
         let id = c.id.clone();
-        if let Err(e) = start(&c, false).await {
+        let result = match tokio::time::timeout(CONNECTOR_TIMEOUT, start(c, false)).await {
+            Ok(r) => r,
+            Err(_) => Err(anyhow!("connector start timed out after {}s", CONNECTOR_TIMEOUT.as_secs())),
+        };
+        (id, result)
+    }))
+    .await;
+    for (id, result) in results {
+        if let Err(e) = result {
             crate::logging::log_error_backend(&format!(
                 "MCP connector '{}' failed to start: {:#}",
                 id, e

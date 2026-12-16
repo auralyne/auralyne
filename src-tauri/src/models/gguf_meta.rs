@@ -83,6 +83,45 @@ pub fn read_architecture(path: &std::path::Path) -> Option<String> {
     arch_from_bytes(&buf)
 }
 
+/// Read a string-array KV (`general.tags` and friends) from a GGUF
+/// header buffer. Returns None when absent or not a string array.
+fn str_array_from_bytes(buf: &[u8], wanted: &str) -> Option<Vec<String>> {
+    if buf.len() < 24 || &buf[0..4] != GGUF_MAGIC { return None; }
+    let mut o = 4usize;
+    let _version = rd_u32(buf, &mut o)?;
+    let _tensors = rd_u64(buf, &mut o)?;
+    let kv_count = rd_u64(buf, &mut o)?;
+    for _ in 0..kv_count.min(20_000) {
+        let key = rd_str(buf, &mut o)?;
+        let vtype = rd_u32(buf, &mut o)?;
+        if key == wanted && vtype == 9 {
+            let et = rd_u32(buf, &mut o)?;
+            let n = rd_u64(buf, &mut o)? as usize;
+            if et != 8 || n > 1_000 { return None; }
+            let mut out = Vec::with_capacity(n);
+            for _ in 0..n {
+                out.push(rd_str(buf, &mut o)?.to_string());
+            }
+            return Some(out);
+        }
+        skip_value(buf, &mut o, vtype)?;
+    }
+    None
+}
+
+/// Read `general.tags` from a local GGUF file (first 4 MB).
+/// Multimodal models declare it ("omni", "vision", "audio"…) — the
+/// architecture string alone cannot distinguish e.g. `lfm3` text from
+/// `lfm3` omni.
+pub fn read_tags(path: &std::path::Path) -> Vec<String> {
+    let Ok(f) = std::fs::File::open(path) else { return Vec::new() };
+    let mut buf = Vec::new();
+    if f.take(MAX_HEADER_BYTES).read_to_end(&mut buf).is_err() {
+        return Vec::new();
+    }
+    str_array_from_bytes(&buf, "general.tags").unwrap_or_default()
+}
+
 // ---------- rich metadata (for the "Add Model" import flow) ----------
 
 /// Scalar GGUF metadata values we care about.

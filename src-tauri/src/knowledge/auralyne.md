@@ -3,7 +3,7 @@
 This document is the authoritative knowledge base about Auralyne itself. It is
 served to the assistant on demand through the `about_auralyne` tool so the AI
 can answer any question about the app, its creator, its technologies, its
-modes and its tools — without bloating every system prompt.
+autonomy levels and its tools — without bloating every system prompt.
 
 ---
 
@@ -20,8 +20,9 @@ Core capabilities:
 - Conversational AI with streaming responses, reasoning ("thinking") support
   and markdown/math rendering.
 - An agentic **tool system**: the model can read, search, create, modify and
-  delete files, run shell commands, run tests, browse the web and more —
-  depending on the active mode.
+  delete files, run shell commands, run tests, browse the web, use skills
+  and MCP connectors — gated by the user's tool preferences and the
+  autonomy level.
 - **Projects**: attach one or several project folders to a conversation; the
   AI gets indexed file listings and can work inside them safely.
 - **Attachments**: join any file (documents, code, images metadata, archives
@@ -90,41 +91,32 @@ Core capabilities:
 - `notifications/` — native notifications with priority queue.
 - `system.rs` — hardware detection (CPU, RAM, GPU/VRAM, disks, OS, language).
 
-## 4. Operation Modes
+## 4. Autonomy Levels
 
-Every message runs in exactly one mode. The mode is chosen per conversation
-in the UI and sent with each `send_message` call.
+There is a single unified agent: every conversation runs with the full
+toolset. What varies is the **autonomy level**, chosen in the UI and
+reported in the session context:
 
-### Ask mode (default)
+- **Smart** (default) — acts on its own and only asks for approval on
+  sensitive actions (writes outside the project, destructive commands,
+  external sends...).
+- **Ask** — asks before every sensitive action.
+- **Bypass** — full autonomy, never asks (dangerous operations remain
+  denylisted).
 
-- Read-only exploration: the assistant can list files, read files, search,
-  outline code, fetch web pages, query system info, read paste documents,
-  call `about_auralyne` — but CANNOT create, modify, delete files or run
-  commands.
-- Best for: questions, explanations, code review, analysis, research.
-
-### Code mode
-
-- Full capabilities: everything in Ask mode PLUS `write_file`, `edit_file`,
-  `create_directory`, `delete_path`, `run_command`, `run_tests`,
-  `restore_file_version`.
-- File modifications and shell commands still pass through the safety layer:
-  paths must stay inside attached projects (or explicitly allowed roots) and
-  dangerous shell commands are denylisted.
-- Best for: implementing features, fixing bugs, refactoring, running tests.
-
-Mode filtering happens server-side: tools are classified (`Read`, `Create`,
-`Modify`, `Delete`, `Execute`, `Other`) and only permitted categories are
-offered to the model in the current mode.
+Safety is enforced regardless of level: file tools stay inside attached
+projects (or explicitly allowed roots), dangerous shell commands are
+denylisted, and MCP calls on disabled connectors are rejected.
 
 ## 5. The Tool System
 
 Tools are declared as JSON schemas, registered at startup in `main.rs`,
-filtered by mode, executed by `ToolExecutor::execute_by_name`, and may run
+filtered by the user's tool preferences, executed by
+`ToolExecutor::execute_by_name`, and may run
 for several iterations per message (the model can chain tool calls until it
 produces a final answer).
 
-### Read tools (available in Ask AND Code)
+### Read tools
 
 - `list_files` — list files in the project(s), with path/extension filters
   and multi-project selection.
@@ -140,13 +132,14 @@ produces a final answer).
 - `internet_search` — web search (placeholder route).
 - `get_system_info` — machine details: OS, CPU, RAM modules/total, GPU &
   VRAM, disk space, system language.
-- `about_auralyne` — returns app identity, creator, tech stack, modes and
-  the full knowledge base, plus live session context (current mode, model,
-  thinking state, attached files, attached projects, paste documents).
+- `about_auralyne` — returns app identity, creator, tech stack, autonomy
+  levels and the full knowledge base, plus live session context (autonomy
+  level, model, thinking state, attached files, attached projects, paste
+  documents).
 - `ask_user` — ask the user a question with optional choices; pauses the
   turn until answered.
 
-### Write / Execute tools (Code mode only)
+### Write / Execute tools
 
 - `write_file` — create or overwrite a file (project-scoped).
 - `edit_file` — precise string-replacement edits; tolerant to line-number
