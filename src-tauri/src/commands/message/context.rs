@@ -434,6 +434,31 @@ pub(crate) fn truncate_tool_result(result: &str, max_tokens: usize) -> String {
     )
 }
 
+/// Reasoning is streamed internally as "EPISODE_<n>:<text>|||EPISODE_<m>:…"
+/// for the live thinking preview. That framing is a UI detail and must
+/// never reach the model: injected into `reasoning_content` it teaches
+/// reasoning models to keep emitting literal "EPISODE_N:" markers inside
+/// their own thinking (observed as EPISODE_7:EPISODE_8:… spam).
+/// Strip the framing and return the plain reasoning text.
+pub(crate) fn plain_reasoning_text(reasoning: &str) -> String {
+    if !reasoning.contains("EPISODE_") {
+        return reasoning.to_string();
+    }
+    let mut out = String::with_capacity(reasoning.len());
+    for (i, segment) in reasoning.split("|||").enumerate() {
+        if i > 0 {
+            out.push('\n');
+        }
+        let segment = segment.trim_start();
+        let stripped = segment
+            .strip_prefix("EPISODE_")
+            .and_then(|rest| rest.split_once(':'))
+            .map(|(_, content)| content);
+        out.push_str(stripped.unwrap_or(segment));
+    }
+    out
+}
+
 pub(crate) fn web_tool_result_is_usable(tool_name: &str, result: &str) -> bool {
     if result.starts_with("Error") {
         return false;
@@ -925,4 +950,31 @@ pub(crate) fn closest_path_suggestions(
     scored.dedup_by(|a, b| a.1 == b.1);
     scored.truncate(3);
     scored.into_iter().map(|(_, p)| p).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::plain_reasoning_text;
+
+    #[test]
+    fn plain_reasoning_strips_episode_framing() {
+        assert_eq!(
+            plain_reasoning_text("EPISODE_1:first thoughts|||EPISODE_2:second thoughts"),
+            "first thoughts\nsecond thoughts"
+        );
+    }
+
+    #[test]
+    fn plain_reasoning_passes_plain_text_through() {
+        assert_eq!(plain_reasoning_text("just thinking"), "just thinking");
+        assert_eq!(plain_reasoning_text("a ||| b"), "a ||| b");
+    }
+
+    #[test]
+    fn plain_reasoning_handles_colons_in_content() {
+        assert_eq!(
+            plain_reasoning_text("EPISODE_12:note: ratio 3:2 here"),
+            "note: ratio 3:2 here"
+        );
+    }
 }

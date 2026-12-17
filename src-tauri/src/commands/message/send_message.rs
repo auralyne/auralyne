@@ -469,9 +469,11 @@ pub async fn send_message(
             "content": m.content
         });
 
-        // Add reasoning_content if present
+        // Add reasoning_content if present (EPISODE framing stripped: it is
+        // a UI detail the model must never see in its own thinking history)
         if let Some(ref reasoning) = m.reasoning_content {
-            msg["reasoning_content"] = serde_json::json!(reasoning);
+            msg["reasoning_content"] =
+                serde_json::json!(plain_reasoning_text(reasoning));
         }
 
         // Add tool_call_id for tool messages
@@ -1293,7 +1295,8 @@ You have full agent access on the user's machine: read, create, modify and delet
                 "tool_calls": tool_calls_array
             });
             if let Some(r) = reasoning_content.as_deref().filter(|r| !r.trim().is_empty()) {
-                initial_tool_msg["reasoning_content"] = serde_json::Value::String(r.to_string());
+                initial_tool_msg["reasoning_content"] =
+                    serde_json::Value::String(plain_reasoning_text(r));
             }
             chat_messages.push(initial_tool_msg);
         }
@@ -2184,7 +2187,8 @@ You have full agent access on the user's machine: read, create, modify and delet
                 "tool_calls": new_tool_calls_array
             });
             if let Some(r) = reasoning.as_deref().filter(|r| !r.trim().is_empty()) {
-                assistant_tool_msg["reasoning_content"] = serde_json::Value::String(r.to_string());
+                assistant_tool_msg["reasoning_content"] =
+                    serde_json::Value::String(plain_reasoning_text(r));
             }
             chat_messages.push(assistant_tool_msg);
 
@@ -2332,7 +2336,8 @@ You have full agent access on the user's machine: read, create, modify and delet
     let mut final_response_content = final_response_content;
     if final_response_content.is_empty() && final_reasoning_content.is_some() {
         println!("[TOOLS] Final response empty, using reasoning as content");
-        final_response_content = final_reasoning_content.clone().unwrap_or_default();
+        final_response_content =
+            plain_reasoning_text(&final_reasoning_content.clone().unwrap_or_default());
     }
 
     // The read gate was released early: warn that pasted documents may not
