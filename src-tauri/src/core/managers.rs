@@ -155,7 +155,7 @@ impl McpManager {
                         "transport": "stdio",
                         "command": "uvx",
                         "args": ["mcp-for-blender"],
-                        "autostart_blender": true,
+                        "autostart_blender": false,
                         "auth_subcommand": false
                     }))
                 }

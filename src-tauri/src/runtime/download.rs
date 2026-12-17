@@ -28,7 +28,7 @@ pub async fn download_archive(
     }
 
     let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(600)) // 10 minutes for large runtime archives
+        .timeout(std::time::Duration::from_secs(3600)) // 1 hour for large runtime archives
         .build()
         .map_err(|e| e.to_string())?;
 
