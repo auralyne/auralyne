@@ -28,18 +28,30 @@ pub async fn download_archive(
     }
 
     let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(30))
+        .timeout(std::time::Duration::from_secs(600)) // 10 minutes for large runtime archives
         .build()
         .map_err(|e| e.to_string())?;
 
     let part = dest.with_extension("part");
     let existing = std::fs::metadata(&part).map(|m| m.len()).unwrap_or(0);
 
-    let mut req = client.get(url);
-    if existing > 0 {
-        req = req.header("Range", format!("bytes={}-", existing));
-    }
-    let resp = req.send().await.map_err(|e| format!("download: {}", e))?;
+    let resp = loop {
+        let mut req = client.get(url);
+        if existing > 0 {
+            req = req.header("Range", format!("bytes={}-", existing));
+        }
+        match req.send().await {
+            Ok(resp) => break resp,
+            Err(e) => {
+                let msg = e.to_string().to_lowercase();
+                if msg.contains("timeout") || msg.contains("timed out") || msg.contains("connection") || msg.contains("reset") {
+                    std::thread::sleep(std::time::Duration::from_secs(2));
+                    continue;
+                }
+                return Err(format!("download: {}", e));
+            }
+        }
+    };
 
     // If server ignored Range, restart from scratch.
     let (mut file, mut written, mut hash, resumed) = if existing > 0
