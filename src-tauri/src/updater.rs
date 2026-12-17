@@ -629,12 +629,49 @@ pub fn maybe_apply_pending_update() {
             return;
         }
         match handoff_pending(&pending) {
-            Ok(()) => std::process::exit(0),
+            Ok(()) => {
+                // process::exit skips every Drop and the graceful
+                // shutdown_llama_server path: a running llama-server
+                // would survive as an orphan on :8080 running the OLD
+                // runtime/API key. The next launch health-checks OK
+                // against the zombie, then flaps into "llama.cpp
+                // unreachable"/401 errors. Kill it by image name first —
+                // same sweep stop_server uses.
+                kill_llama_server_for_update();
+                std::process::exit(0);
+            }
             Err(e) => {
                 crate::logging::log_error_backend(&format!("[UPDATER] pending update failed: {}", e));
                 let _ = std::fs::remove_file(&pending_file);
             }
         }
+    }
+}
+
+/// Image-name kill of llama-server — used before the update handoff
+/// exits AND at startup to sweep orphans left by crashes or older
+/// builds whose handoff skipped the graceful shutdown. Equivalent to
+/// the fallback inside `LlamaClient::stop_server`.
+pub(crate) fn kill_llama_server_for_update() {
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        let _ = std::process::Command::new("taskkill")
+            .args([
+                "/F",
+                "/IM",
+                crate::core::llama_server_binary_name(),
+                "/T",
+            ])
+            .creation_flags(CREATE_NO_WINDOW)
+            .output();
+    }
+    #[cfg(unix)]
+    {
+        let _ = std::process::Command::new("pkill")
+            .args(["-x", crate::core::llama_server_binary_name()])
+            .output();
     }
 }
 

@@ -5436,8 +5436,17 @@ class AuralyneApp {
     // the cached copy may predate the user's last message.
     async purgeEmptyChats(exceptId) {
         await this.loadConversations();
+        // Never delete a conversation that still owns work: the visible
+        // chat, an in-flight generation, or a message queued behind a
+        // model switch/switch — the queued send would hit a deleted row
+        // and fail with a FOREIGN KEY error.
+        const protectedIds = new Set([exceptId, this.currentConversationId, this.generationConversationId]);
+        for (const q of this.pendingModelQueue || []) {
+            if (q.convId) protectedIds.add(q.convId);
+        }
         const emptyChats = this.conversations.filter(c =>
             c.id !== exceptId
+            && !protectedIds.has(c.id)
             && (c.message_count ?? 0) === 0
             && (c.file_count ?? 0) === 0
         );
@@ -5465,6 +5474,11 @@ class AuralyneApp {
             const s = await tauriClient.getUserSettings();
             const days = parseInt(s?.chat_retention_days, 10);
             if (!Number.isFinite(days) || days <= 0) return;
+            // Defer while work is in flight: the purge only spares the
+            // visible chat, but a generation or a queued model-switch
+            // message can target another conversation — deleting it
+            // mid-send surfaces as a FOREIGN KEY failure.
+            if (this.isGenerating || (this.pendingModelQueue || []).length > 0) return;
             const deleted = await tauriClient.purgeOldConversations(days, this.currentConversationId);
             if (deleted > 0) {
                 console.log(`[RETENTION] purged ${deleted} chat(s) older than ${days} days`);

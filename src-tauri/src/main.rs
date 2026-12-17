@@ -238,6 +238,13 @@ fn main() {
     // hand off to the silent installer and exit before anything else runs.
     updater::maybe_apply_pending_update();
 
+    // Sweep any orphaned llama-server before the backend comes up: clean
+    // exits kill it, but crashes and pre-fix update handoffs (process::exit
+    // skipped the shutdown path) leave one squatting on :8080 with a stale
+    // runtime/API key — the health check would report 'ready' against the
+    // zombie and then flap into "llama.cpp unreachable" errors.
+    updater::kill_llama_server_for_update();
+
     // Materialize bundled core skills and sweep stale import staging dirs.
     crate::skills::SkillManager::global().cleanup_staging();
     crate::plugins::PluginManager::global().cleanup_staging();

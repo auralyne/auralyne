@@ -41,16 +41,31 @@ pub async fn send_message(
         ctx.thinking_enabled = thinking_mode;
     }
 
-    // Create conversation if needed
-    let conv_id = if let Some(id) = conversation_id {
-        id
-    } else {
-        state
+    // Create conversation if needed. A provided id can be stale: the row
+    // may have been deleted while the message sat in the model-switch
+    // queue (empty-chat purge) or by retention cleanup. Using it anyway
+    // violates the messages -> conversations FK and fails the whole send
+    // with a cryptic "FOREIGN KEY constraint failed" — fall back to a
+    // fresh conversation so the message still gets answered.
+    let conv_id = match conversation_id {
+        Some(id) => match state.db.get_conversation(id) {
+            Ok(Some(_)) => id,
+            Ok(None) => {
+                println!(
+                    "[SEND] conversation {} no longer exists - creating a new one",
+                    id
+                );
+                state
+                    .db
+                    .create_conversation("New Chat", "")
+                    .map_err(|e| e.to_string())?
+            }
+            Err(e) => return Err(e.to_string()),
+        },
+        None => state
             .db
-            .as_ref()
-            // Empty model = no pin: the chat follows the loaded model.
             .create_conversation("New Chat", "")
-            .map_err(|e| e.to_string())?
+            .map_err(|e| e.to_string())?,
     };
 
     // Pin llama-server for the whole agentic turn: between tool iterations
@@ -1906,12 +1921,25 @@ You have full agent access on the user's machine: read, create, modify and delet
                 break;
             }
 
-            // Save assistant message with tool calls to DB
-            let assistant_message_id = state
+            // Save assistant message with tool calls to DB. If the write
+            // fails (typically the conversation was deleted mid-generation),
+            // stop the tool loop instead of erroring out: every later write
+            // would fail the same way and the already-streamed answer is
+            // more useful than a "Message failed" popup.
+            let assistant_message_id = match state
                 .db
                 .as_ref()
                 .add_message(conv_id, "assistant", "", None)
-                .map_err(|e| e.to_string())?;
+            {
+                Ok(id) => id,
+                Err(e) => {
+                    eprintln!(
+                        "[DB ERROR] Failed to save assistant tool-call message (conv {}): {} - ending tool loop",
+                        conv_id, e
+                    );
+                    break;
+                }
+            };
 
             // Save tool_calls to database and execute them
             let mut new_tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
@@ -2404,16 +2432,30 @@ You have full agent access on the user's machine: read, create, modify and delet
         }
         final_content_with_images = format!("{}{}", image_context, final_response_content);
     }
-    let assistant_message_id = state
+    // Persistence failure here must not fail the send: the response was
+    // already streamed to the UI, and the typical cause is the
+    // conversation having been deleted mid-generation (its rows are gone
+    // anyway). Log loudly and return the content so the user keeps the
+    // answer instead of a "Message failed" popup.
+    let assistant_message_id = match state
         .db
         .as_ref()
         .add_message(conv_id, "assistant", &final_content_with_images, None)
-        .map_err(|e| e.to_string())?;
+    {
+        Ok(id) => id,
+        Err(e) => {
+            eprintln!(
+                "[DB ERROR] Failed to save final assistant message (conv {}): {}",
+                conv_id, e
+            );
+            0
+        }
+    };
 
     // Update tool calls with the assistant message ID
     // ONLY for single-turn (when entered_multi_turn is false)
     // In multi-turn, tool_calls are already linked to intermediate assistant messages
-    if !entered_multi_turn && !tool_calls.is_empty() {
+    if assistant_message_id > 0 && !entered_multi_turn && !tool_calls.is_empty() {
         for tool_call in &tool_calls {
             match state
                 .db
