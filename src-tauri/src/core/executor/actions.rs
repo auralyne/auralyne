@@ -789,39 +789,101 @@ impl ToolExecutor {
         self.ensure_connector_skills(&[connector.to_string()]).await;
         let result = crate::mcp::meta::call(connector, tool, &arguments, conv_id).await;
         // Local models often emit malformed Python into execute_*_code
-        // tools (mixed tabs/spaces, truncated statements). When that
-        // happens, point at the connector's skill playbook — it carries
-        // the correctness rules — instead of letting the model retry the
-        // same broken style.
+        // tools (merged statements, wrong bpy API names, bad casing).
+        // Match the specific failure and hand back the exact correction —
+        // weak models rarely follow a "go read a skill" pointer, so the
+        // fix must be in the error itself.
         let result_text = match &result {
             Ok(s) => s.clone(),
             Err(e) => format!("Error: {}", e),
         };
-        let code_error_hint = (result_text.contains("SyntaxError")
-            || result_text.contains("TabError")
-            || result_text.contains("IndentationError"))
-        .then(|| {
-            let skills = crate::skills::SkillManager::global()
-                .skills_for_connector(self.db.as_ref(), connector);
-            skills.iter().find_map(|s| {
-                // Prefer a sub-skill about code/modeling when present.
-                let pick = s
-                    .subskills
-                    .iter()
-                    .find(|c| {
-                        let c = c.to_lowercase();
-                        c.contains("model") || c.contains("code") || c.contains("exec")
-                    })
-                    .cloned()
-                    .or_else(|| s.subskills.first().cloned())
-                    .unwrap_or_else(|| s.id.clone());
-                Some(format!(
-                    "[Hint] That code failed to parse inside the target app. Load skill '{}' (or its sub-skills via list_subskills) for language/API correctness rules, rewrite the script cleanly — spaces only, no truncated lines — and retry once.",
-                    pick
-                ))
+        let tool_l = tool.to_lowercase();
+        let is_code_tool = tool_l.contains("code")
+            || tool_l.contains("exec")
+            || tool_l.contains("script");
+        let err_l = result_text.to_lowercase();
+        let code_error_hint = if !is_code_tool {
+            None
+        } else {
+            // Targeted remediation first — the exact API fact that was wrong.
+            let specific = if err_l.contains("could not be found")
+                && err_l.contains("operator")
+            {
+                Some(
+                    "The bpy.ops name does not exist in this Blender version. \
+                     Valid mesh primitives (Blender 5.x): bpy.ops.mesh.primitive_cube_add, \
+                     primitive_uv_sphere_add, primitive_ico_sphere_add, primitive_cylinder_add, \
+                     primitive_cone_add, primitive_torus_add, primitive_monkey_add, \
+                     primitive_grid_add, primitive_plane_add, primitive_circle_add, \
+                     primitive_quad_sphere_add — every one ends in _add. Retry with an exact name."
+                        .to_string(),
+                )
+            } else if err_l.contains("bpyopfunction") || err_l.contains("not iterable") {
+                Some(
+                    "bpy.ops.* operators are NOT iterable — never loop over them. \
+                     Call them directly: bpy.ops.mesh.primitive_cube_add(size=2)."
+                        .to_string(),
+                )
+            } else if err_l.contains("blenddataobjects.remove")
+                || err_l.contains("required parameter \"object\"")
+                || err_l.contains("invalid keyword argument")
+            {
+                Some(
+                    "bpy.data.objects.remove signature is remove(object, do_unlink=True) — \
+                     pass the OBJECT, not its name: bpy.data.objects.remove(ob, do_unlink=True)."
+                        .to_string(),
+                )
+            } else if err_l.contains("'bpy' is not defined")
+                || err_l.contains("name 'bpy'")
+                || err_l.contains("bpy')")
+            {
+                Some(
+                    "The module is `bpy` all-lowercase — `bPy`, `Bpy`, `by` are NameErrors. \
+                     Always start with `import bpy`."
+                        .to_string(),
+                )
+            } else if err_l.contains("poll() failed") || err_l.contains("poll failed") {
+                Some(
+                    "A bpy.ops call failed its poll() check — Blender is probably in \
+                     Edit/Paint/Sculpt mode. Start the script with: \
+                     if bpy.context.object and bpy.context.object.mode != 'OBJECT': \
+                     bpy.ops.object.mode_set(mode='OBJECT')"
+                        .to_string(),
+                )
+            } else {
+                None
+            };
+            // Generic parse-failure path: point at the modeling sub-skill.
+            let skill_pick = (err_l.contains("syntaxerror")
+                || err_l.contains("taberror")
+                || err_l.contains("indentationerror"))
+            .then(|| {
+                let skills = crate::skills::SkillManager::global()
+                    .skills_for_connector(self.db.as_ref(), connector);
+                skills.iter().find_map(|s| {
+                    let pick = s
+                        .subskills
+                        .iter()
+                        .find(|c| {
+                            let c = c.to_lowercase();
+                            c.contains("model") || c.contains("code") || c.contains("exec")
+                        })
+                        .cloned()
+                        .or_else(|| s.subskills.first().cloned())
+                        .unwrap_or_else(|| s.id.clone());
+                    Some(format!(
+                        "[Hint] That code failed to parse inside the target app. Load skill '{}' (or its sub-skills via list_subskills) for language/API correctness rules, rewrite the script cleanly — spaces only, ONE statement per line, no truncated lines — and retry once.",
+                        pick
+                    ))
+                })
             })
-        })
-        .flatten();
+            .flatten();
+            match (specific, skill_pick) {
+                (Some(s), Some(k)) => Some(format!("{}\n{}", s, k)),
+                (Some(s), None) => Some(s),
+                (None, k) => k,
+            }
+        };
         match (self.mcp_skill_hint(connector), code_error_hint) {
             (Some(hint), Some(err)) => {
                 Ok(format!("{}\n\n{}\n\n{}", result_text, hint, err))

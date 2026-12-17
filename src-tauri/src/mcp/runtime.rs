@@ -906,7 +906,10 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
     } = kind
     {
         if blender_bootstrap::wants_blender(connector) {
-            match blender_bootstrap::ensure_ready(connector).await {
+            // Resolve the uvx binary only — Blender itself is provisioned
+            // lazily on the first tool call (execute_mcp_call), so the app
+            // does not spawn Blender at startup.
+            match blender_bootstrap::resolve_server_binary().await {
                 Ok(uvx) => {
                     // Spawn via the resolved absolute path: the app's
                     // PATH may not contain a user-installed uvx.
@@ -1190,6 +1193,21 @@ pub async fn stop(connector_id: &str) {
     }
 }
 
+/// Stop every running session — used by factory reset so no MCP child
+/// process (stdio servers, SSE listeners) outlives the wiped state.
+pub async fn stop_all() {
+    let ids: Vec<String> = global()
+        .sessions
+        .lock()
+        .await
+        .keys()
+        .cloned()
+        .collect();
+    for id in ids {
+        stop(&id).await;
+    }
+}
+
 /// Remote connectors without credentials rely on OAuth — but a
 /// "running" session only proves the handshake worked: Google-style
 /// endpoints list tools anonymously, so the session looks healthy
@@ -1447,13 +1465,23 @@ pub async fn execute_mcp_call(
     // Disabled connectors are unreachable even if a stale session lingers
     // (stop() normally removes it, but a failed stop must not leave a
     // callable surface behind).
-    if let Some(conn) = installed_connectors()
+    let connector = installed_connectors()
         .await
         .into_iter()
-        .find(|c| c.id == connector_id)
-    {
+        .find(|c| c.id == connector_id);
+    if let Some(conn) = &connector {
         if !conn.enabled {
             bail!("MCP connector '{}' is disabled", connector_id);
+        }
+    }
+    // Blender-bridge connectors launch Blender lazily HERE — on the first
+    // actual tool call — never at app startup. The probe is a single TCP
+    // check when the addon is already up, so steady-state calls are cheap.
+    if let Some(conn) = &connector {
+        if blender_bootstrap::wants_blender(conn) {
+            if let Err(e) = blender_bootstrap::ensure_blender_ready(conn).await {
+                bail!("Blender is not ready for '{}': {e:#}", connector_id);
+            }
         }
     }
     // Sensitive-operation gate: mutating verbs go through the same

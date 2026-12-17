@@ -409,7 +409,7 @@ mod tests {
         let cfg = &list[0].config;
         assert_eq!(cfg["command"], "uvx");
         assert_eq!(cfg["args"], serde_json::json!(["mcp-for-blender"]));
-        assert_eq!(cfg["autostart_blender"], true);
+        assert_eq!(cfg["autostart_blender"], false);
         assert_eq!(cfg["auth_subcommand"], false);
         // Display metadata carried over.
         assert_eq!(cfg["logo"], "logo-url");

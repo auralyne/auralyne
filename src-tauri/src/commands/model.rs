@@ -1077,9 +1077,13 @@ pub async fn delete_all_models(state: State<'_, AppState>) -> Result<usize, Stri
 }
 
 /// Factory reset: wipes every user table, restores default settings,
-/// deletes every file under the data dir EXCEPT the llama.cpp runtime
-/// and the bundled ffmpeg (both are re-downloadable but huge), then the
-/// frontend relaunches the app so nothing stale survives in memory.
+/// deletes EVERY file under the data dir — runtime, models, ffmpeg,
+/// skills, connectors, workspaces — then the frontend relaunches the
+/// app so nothing stale survives in memory. On the next boot the
+/// startup pipeline re-provisions everything automatically: the runtime
+/// update check re-downloads llama.cpp, the channel sync re-installs
+/// official MCP connectors and re-syncs the model/skills catalogs, and
+/// the onboarding wizard walks the user through picking a model.
 #[tauri::command]
 pub async fn factory_reset(state: State<'_, AppState>) -> Result<(), String> {
     {
@@ -1117,8 +1121,10 @@ pub async fn factory_reset(state: State<'_, AppState>) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     }
 
-    // 2. Clear in-memory MCP connectors so nothing keeps running with
-    //    wiped credentials until the relaunch.
+    // 2. Stop every MCP session (stdio children included) and clear the
+    //    in-memory connector list so nothing keeps running with wiped
+    //    credentials until the relaunch.
+    crate::mcp::runtime::stop_all().await;
     {
         let mut connectors = state.mcp_manager.connectors.lock().await;
         connectors.clear();
@@ -1126,9 +1132,9 @@ pub async fn factory_reset(state: State<'_, AppState>) -> Result<(), String> {
     *state.current_model.lock().await = String::new();
     *state.discovered_models.lock().await = None;
 
-    // 3. Delete every file/dir under the data dir except runtime/ and
-    //    ffmpeg/ (re-downloadable but heavy) and the live SQLite files
-    //    (still open — the tables are already empty).
+    // 3. Delete every file/dir under the data dir — runtime, ffmpeg,
+    //    models, skills, everything. The only survivors are the live
+    //    SQLite files (still open — the tables are already empty).
     let models_dir = state.model_downloader.models_dir.clone();
     let Some(data_dir) = models_dir.parent().map(|p| p.to_path_buf()) else {
         return Err("Cannot resolve data directory".to_string());
@@ -1136,7 +1142,7 @@ pub async fn factory_reset(state: State<'_, AppState>) -> Result<(), String> {
     if let Ok(rd) = std::fs::read_dir(&data_dir) {
         for entry in rd.flatten() {
             let name = entry.file_name().to_string_lossy().to_string();
-            if name == "runtime" || name == "ffmpeg" || name.starts_with("auralyne.db") {
+            if name.starts_with("auralyne.db") {
                 continue;
             }
             let p = entry.path();

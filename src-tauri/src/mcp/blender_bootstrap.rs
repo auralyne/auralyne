@@ -56,11 +56,25 @@ pub fn wants_blender(connector: &McpConnector) -> bool {
     .unwrap_or(false)
 }
 
-/// Ensure Blender + addon + uv are ready and return the `uvx` binary to
-/// spawn the MCP server with (an absolute path when it had to be
-/// provisioned ourselves — GUI apps often lack the user's PATH).
-pub async fn ensure_ready(connector: &McpConnector) -> Result<PathBuf> {
+/// Resolve the `uvx` binary used to spawn the MCP server WITHOUT touching
+/// Blender. Called at connector start so the stdio server can launch;
+/// Blender itself is only provisioned lazily on the first tool call
+/// (`ensure_blender_ready`) — the app must not spawn Blender at boot.
+pub async fn resolve_server_binary() -> Result<PathBuf> {
+    resolve_uvx().await
+}
+
+/// Ensure Blender + addon are up and answering on the addon port.
+/// Idempotent and cheap when the addon is already reachable (one TCP
+/// probe); launches Blender and waits for the port otherwise. Called
+/// lazily from the MCP tool-call path, never at app startup.
+pub async fn ensure_blender_ready(connector: &McpConnector) -> Result<()> {
     let uvx = resolve_uvx().await?;
+    ensure_blender_inner(connector, &uvx).await.map(|_| ())
+}
+
+async fn ensure_blender_inner(connector: &McpConnector, uvx: &Path) -> Result<PathBuf> {
+    let uvx = uvx.to_path_buf();
 
     match probe_addon().await {
         // Fast path: addon server answers with a compatible protocol.

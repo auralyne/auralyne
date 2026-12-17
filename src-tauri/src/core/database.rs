@@ -876,29 +876,113 @@ impl Database {
             [],
         )?;
 
-        // Initial indexing + self-heal: when the FTS doc count diverges from
-        // the messages count (pre-existing DB, manual edits, corruption),
-        // rebuild the whole index from the messages table.
-        {
-            let msg_count: i64 = conn
-                .query_row("SELECT COUNT(*) FROM messages", [], |r| r.get(0))
-                .unwrap_or(0);
-            let fts_count: i64 = conn
-                .query_row("SELECT COUNT(*) FROM messages_fts", [], |r| r.get(0))
-                .unwrap_or(0);
-            if msg_count != fts_count {
-                println!(
-                    "[WORKSPACE] messages_fts out of sync ({} vs {} messages), rebuilding",
-                    fts_count, msg_count
-                );
-                conn.execute("INSERT INTO messages_fts(messages_fts) VALUES('rebuild')", [])?;
-            }
-        }
+        Self::ensure_fts_healthy(&conn);
 
         Ok(Self {
             conn: Arc::new(Mutex::new(conn)),
             data_dir,
         })
+    }
+
+    /// Probe the messages_fts virtual table and repair it when broken.
+    ///
+    /// A corrupt FTS5 index ("vtable constructor failed", missing shadow
+    /// tables after a crash or a copied DB) makes EVERY messages
+    /// INSERT/UPDATE/DELETE fail through the triggers — chat and
+    /// inference die with a SQLite error. Recovery order:
+    ///   1. rebuild the index in place ('rebuild' command);
+    ///   2. drop + recreate the virtual table and re-index manually;
+    ///   3. last resort: drop the FTS triggers so messaging keeps
+    ///      working without search (search degrades, nothing breaks).
+    fn ensure_fts_healthy(conn: &Connection) {
+        const TRIGGERS: [&str; 3] = [
+            "messages_fts_ai",
+            "messages_fts_ad",
+            "messages_fts_au",
+        ];
+        let fts_create = "CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(content, content='messages', content_rowid='id')";
+        let trigger_sql = [
+            "CREATE TRIGGER IF NOT EXISTS messages_fts_ai AFTER INSERT ON messages BEGIN INSERT INTO messages_fts(rowid, content) VALUES (new.id, new.content); END",
+            "CREATE TRIGGER IF NOT EXISTS messages_fts_ad AFTER DELETE ON messages BEGIN INSERT INTO messages_fts(messages_fts, rowid, content) VALUES('delete', old.id, old.content); END",
+            "CREATE TRIGGER IF NOT EXISTS messages_fts_au AFTER UPDATE ON messages BEGIN INSERT INTO messages_fts(messages_fts, rowid, content) VALUES('delete', old.id, old.content); INSERT INTO messages_fts(rowid, content) VALUES (new.id, new.content); END",
+        ];
+
+        let probe = || -> Result<i64, rusqlite::Error> {
+            conn.query_row("SELECT COUNT(*) FROM messages_fts", [], |r| r.get(0))
+        };
+
+        if probe().is_ok() {
+            // Index alive — just resync if counts diverged.
+            let msg_count: i64 = conn
+                .query_row("SELECT COUNT(*) FROM messages", [], |r| r.get(0))
+                .unwrap_or(0);
+            let fts_count = probe().unwrap_or(0);
+            if msg_count != fts_count {
+                println!(
+                    "[WORKSPACE] messages_fts out of sync ({} vs {} messages), rebuilding",
+                    fts_count, msg_count
+                );
+                if conn
+                    .execute("INSERT INTO messages_fts(messages_fts) VALUES('rebuild')", [])
+                    .is_err()
+                {
+                    println!("[WORKSPACE] FTS rebuild failed — recreating index");
+                    Self::recreate_fts(conn, &TRIGGERS, fts_create, &trigger_sql);
+                }
+            }
+            return;
+        }
+
+        println!("[WORKSPACE] messages_fts probe failed (vtable/corruption) — attempting repair");
+
+        // Step 1: in-place rebuild (works when only shadow tables are stale).
+        if conn
+            .execute("INSERT INTO messages_fts(messages_fts) VALUES('rebuild')", [])
+            .is_ok()
+            && probe().is_ok()
+        {
+            println!("[WORKSPACE] messages_fts repaired via rebuild");
+            return;
+        }
+
+        // Step 2: drop + recreate the virtual table, then re-index.
+        Self::recreate_fts(conn, &TRIGGERS, fts_create, &trigger_sql);
+        if probe().is_ok() {
+            println!("[WORKSPACE] messages_fts recreated and healthy");
+            return;
+        }
+
+        // Step 3: FTS5 itself is unusable on this build — drop the
+        // triggers so message writes stop failing. Search is degraded
+        // but the app keeps working.
+        println!("[WORKSPACE] FTS5 unusable — disabling messages_fts triggers");
+        for t in TRIGGERS {
+            let _ = conn.execute(&format!("DROP TRIGGER IF EXISTS {}", t), []);
+        }
+    }
+
+    fn recreate_fts(
+        conn: &Connection,
+        triggers: &[&str; 3],
+        fts_create: &str,
+        trigger_sql: &[&str; 3],
+    ) {
+        for t in triggers {
+            let _ = conn.execute(&format!("DROP TRIGGER IF EXISTS {}", t), []);
+        }
+        let _ = conn.execute("DROP TABLE IF EXISTS messages_fts", []);
+        if conn.execute(fts_create, []).is_err() {
+            return;
+        }
+        for sql in trigger_sql {
+            let _ = conn.execute(sql, []);
+        }
+        // Re-index every message row (external-content FTS accepts
+        // direct rowid+content inserts, same as the triggers do).
+        let _ = conn.execute(
+            "INSERT INTO messages_fts(rowid, content) SELECT id, content FROM messages WHERE content IS NOT NULL",
+            [],
+        );
     }
 
     /// Lock the underlying SQLite connection for modules that keep their own

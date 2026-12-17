@@ -600,6 +600,7 @@ You have full agent access on the user's machine: read, create, modify and delet
 - Understand existing code before changing it; prefer small precise edits; verify changes with builds/tests when possible; never claim success without verification.
 - Use tools proactively and often — they make you better: internet_search/open_webpage for anything fresh, external or that you are unsure about; the skills tools (search_skills/read_skill) to load specialized instructions before tackling a domain task; the MCP meta-tools (search_mcp → describe_mcp → call_mcp_tool) to reach connected external services (mail, calendar, drive, chat...).
 - Use tools only when they provide information or actions you don't already have; never claim an action succeeded before its tool result arrives. Every tool call accepts an optional "description" argument: one short sentence explaining why you are calling it.
+- Between tool calls, take a moment to reason about what the result means and what to do next — don't chain calls blindly; each step should follow from the previous result.
 - Copy values the user provides (emails, URLs, paths, names, ids) verbatim into tool arguments — character by character, with no spaces or extra characters; never claim they contain typos or invalid characters, and never ask the user to retype them, unless a tool result reported an error. If a tool rejects a value, its error echoes the exact text you sent: compare it with the user's message and resend the exact user-provided value — never describe a different value than the one the tool received.
 - Be helpful, precise and intellectually honest; match the user's language and tone; don't introduce yourself or list your capabilities unless asked.
 - For questions about Auralyne itself (features, creator, technologies, tools), call the about_auralyne tool."#.to_string();
@@ -1278,11 +1279,23 @@ You have full agent access on the user's machine: read, create, modify and delet
                     }
                 }));
             }
-            chat_messages.push(serde_json::json!({
+            // Keep the model's own reasoning + any text it emitted
+            // alongside the tool calls: without them the next iteration
+            // starts from a blank assistant turn and thinking between
+            // tools is lost (and never reaches the model's context).
+            let mut initial_tool_msg = serde_json::json!({
                 "role": "assistant",
-                "content": serde_json::Value::Null,
+                "content": if response_content.trim().is_empty() {
+                    serde_json::Value::Null
+                } else {
+                    serde_json::Value::String(response_content.clone())
+                },
                 "tool_calls": tool_calls_array
-            }));
+            });
+            if let Some(r) = reasoning_content.as_deref().filter(|r| !r.trim().is_empty()) {
+                initial_tool_msg["reasoning_content"] = serde_json::Value::String(r.to_string());
+            }
+            chat_messages.push(initial_tool_msg);
         }
 
         // Save assistant message with tool_calls to database and get its ID
@@ -2159,11 +2172,21 @@ You have full agent access on the user's machine: read, create, modify and delet
                     }
                 }));
             }
-            chat_messages.push(serde_json::json!({
+            // Same as above: keep the iteration's reasoning + text so the
+            // model retains its train of thought across tool calls.
+            let mut assistant_tool_msg = serde_json::json!({
                 "role": "assistant",
-                "content": serde_json::Value::Null,
+                "content": if response.trim().is_empty() {
+                    serde_json::Value::Null
+                } else {
+                    serde_json::Value::String(response.clone())
+                },
                 "tool_calls": new_tool_calls_array
-            }));
+            });
+            if let Some(r) = reasoning.as_deref().filter(|r| !r.trim().is_empty()) {
+                assistant_tool_msg["reasoning_content"] = serde_json::Value::String(r.to_string());
+            }
+            chat_messages.push(assistant_tool_msg);
 
             // Add tool result messages to conversation with truncation
             for (tool_call_id, tool_name, result, screen_image) in &new_tool_results {
