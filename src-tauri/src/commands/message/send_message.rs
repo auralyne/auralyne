@@ -1645,8 +1645,18 @@ You have full agent access on the user's machine: read, create, modify and delet
             }
 
             let generation_cancelled = state.generation_cancelled.clone();
-            let llama = state.llama.lock().await;
+            let mut llama = state.llama.lock().await;
             let db = state.db.as_ref();
+
+            // Agentic continuation turns are pure tool-driving: cap the
+            // sampling temperature so weak models stop degenerating
+            // (merged statements, truncated identifiers, invented ops)
+            // while emitting tool-call arguments. Restored after the call.
+            const TOOL_LOOP_MAX_TEMPERATURE: f32 = 0.3;
+            let saved_temperature = llama.params.temperature;
+            if saved_temperature > TOOL_LOOP_MAX_TEMPERATURE {
+                llama.params.temperature = TOOL_LOOP_MAX_TEMPERATURE;
+            }
 
             // Manage context budget before generation. The cycle-based
             // compactor keeps the in-flight tool loop (current cycle is
@@ -1743,8 +1753,11 @@ You have full agent access on the user's machine: read, create, modify and delet
                 conv_id,
                 db,
             )
-            .await
-            .map_err(|e| e.to_string())?;
+            .await;
+            // Restore BEFORE `?` so an error return cannot leave the
+            // lowered temperature stuck in the shared client params.
+            llama.params.temperature = saved_temperature;
+            let continuous = continuous.map_err(|e| e.to_string())?;
 
             record_turn_metric(state.inner(), conv_id, &current_model, &continuous);
 

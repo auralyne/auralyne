@@ -1,0 +1,371 @@
+//! Pre-flight repair for Python snippets sent to Blender `execute_*_code`
+//! tools. Small local models mangle bpy code in a small set of predictable
+//! ways — bad casing (`bPy`), truncated identifiers (`bpy.data.m`,
+//! `node_tre`), merged statements (`obj = bpy.context.active_object
+//! obj.name = "X"` on one line), wrong op paths (`bpy.ops.cylinder_add`,
+//! `bpy.ops.mesh.primitive_torus` without `_add`) and renamed kwargs
+//! (`unlink=` instead of `do_unlink=`). Fixing the safe subset here saves
+//! a Blender round-trip per error and keeps the model from brute-forcing
+//! hundreds of near-identical retries.
+
+use regex::Regex;
+use std::sync::OnceLock;
+
+pub struct RepairOutcome {
+    pub code: String,
+    pub fixes: Vec<String>,
+}
+
+fn re(pattern: &str) -> &'static Regex {
+    static CACHE: OnceLock<std::sync::Mutex<std::collections::HashMap<String, &'static Regex>>> =
+        OnceLock::new();
+    let cache = CACHE.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()));
+    let mut map = cache.lock().unwrap();
+    if let Some(r) = map.get(pattern) {
+        return *r;
+    }
+    let r: &'static Regex = Box::leak(Box::new(Regex::new(pattern).unwrap()));
+    map.insert(pattern.to_string(), r);
+    r
+}
+
+/// Primitive names the model invents, normalized to the real bpy.ops.mesh
+/// primitive. `sphere` maps to uv_sphere (closest default).
+fn primitive_name(raw: &str) -> &'static str {
+    match raw {
+        "sphere" | "uvsphere" | "uv_sphere" => "uv_sphere",
+        "icosphere" | "ico_sphere" => "ico_sphere",
+        "quadsphere" | "quad_sphere" => "quad_sphere",
+        "cyl" | "cylinder" => "cylinder",
+        "cube" => "cube",
+        "cone" => "cone",
+        "torus" => "torus",
+        "monkey" => "monkey",
+        "grid" => "grid",
+        "plane" => "plane",
+        "circle" => "circle",
+        _ => "cube",
+    }
+}
+
+const PRIMITIVES: &str =
+    "cube|uvsphere|uv_sphere|icosphere|ico_sphere|quadsphere|quad_sphere|cyl|cylinder|cone|torus|monkey|grid|plane|circle|sphere";
+
+/// Repair one line for merged statements: `<expr> <target> = value` where
+/// `<expr>` ends in an object accessor (`active_object`, `context.object`…)
+/// is never valid Python — the model glued the next assignment onto the
+/// same line. Split it, preserving the line's indentation.
+fn fix_merged_statements(line: &str, indent: &str) -> (String, bool) {
+    // Group 1: dotted path ending in an object-ish accessor.
+    // Group 2: the second statement's target (`name`, `name.attr`, ...).
+    let pat = format!(
+        r"((?:[A-Za-z_]\w*\.)*(?:active_object|active_ob|object))\b[ \t]+([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)[ \t]*="
+    );
+    let caps = match re(&pat).captures(line) {
+        Some(c) => c,
+        None => return (line.to_string(), false),
+    };
+    let whole = caps.get(0).unwrap();
+    // `==` comparison: the `=` we matched is the first of a pair — not an
+    // assignment, leave the line alone (rust regex has no lookahead).
+    if line[whole.end()..].starts_with('=') {
+        return (line.to_string(), false);
+    }
+    let g1 = caps.get(1).unwrap().as_str();
+    let g2 = caps.get(2).unwrap().as_str();
+    let mut out = String::with_capacity(line.len() + indent.len() + 2);
+    out.push_str(&line[..whole.start()]);
+    out.push_str(g1);
+    out.push('\n');
+    out.push_str(indent);
+    out.push_str(g2);
+    out.push_str(" =");
+    out.push_str(&line[whole.end()..]);
+    (out, true)
+}
+
+pub fn repair(code: &str) -> RepairOutcome {
+    let mut fixes: Vec<String> = Vec::new();
+    let mut out = code.to_string();
+    let note = |name: &str, fixes: &mut Vec<String>| {
+        if !fixes.iter().any(|f| f == name) {
+            fixes.push(name.to_string());
+        }
+    };
+
+    // 1. Merged statements — line by line so indentation is known.
+    {
+        let mut lines: Vec<String> = Vec::with_capacity(out.lines().count() + 4);
+        let mut changed = false;
+        for line in out.split_inclusive('\n') {
+            let body = line.strip_suffix('\n').unwrap_or(line);
+            let indent: String = body.chars().take_while(|c| c.is_whitespace()).collect();
+            let (fixed, did) = fix_merged_statements(body, &indent);
+            if did {
+                changed = true;
+                // `fixed` may itself contain a newline; keep the trailing \n.
+                if line.ends_with('\n') {
+                    lines.push(format!("{}\n", fixed.trim_end_matches('\n')));
+                } else {
+                    lines.push(fixed);
+                }
+            } else {
+                lines.push(line.to_string());
+            }
+        }
+        if changed {
+            out = lines.concat();
+            note("split merged statements onto separate lines", &mut fixes);
+        }
+    }
+
+    // 2. bpy module casing: bPy / Bpy / BPY / bPY … → bpy
+    {
+        let new = re(r"\b[Bb][Pp][Yy]\b").replace_all(&out, "bpy").into_owned();
+        if new != out {
+            out = new;
+            note("bPy→bpy casing", &mut fixes);
+        }
+    }
+
+    // 3. Common wrong namespaces / truncated paths.
+    let namespace_fixes: &[(&str, &str, &str)] = &[
+        (r"\bbpy\.psi\b", "bpy.ops", "bpy.psi→bpy.ops"),
+        (r"\bbpy\.context\.mesh\.", "bpy.ops.mesh.", "bpy.context.mesh→bpy.ops.mesh"),
+        (r"\bbpy\.data\.ob\b", "bpy.data.objects", "bpy.data.ob→bpy.data.objects"),
+        (r"\bnode_tre\b", "node_tree", "node_tre→node_tree"),
+        (r"\bactive_ob\b", "active_object", "active_ob→active_object"),
+    ];
+    for (pat, to, label) in namespace_fixes {
+        let new = re(pat).replace_all(&out, *to).into_owned();
+        if new != out {
+            out = new;
+            note(label, &mut fixes);
+        }
+    }
+
+    // 4. Lowercase full bpy.ops.<path> — op names are always lowercase.
+    {
+        let new = re(r"bpy\.ops\.[A-Za-z_][\w.]*")
+            .replace_all(&out, |m: &regex::Captures| m[0].to_lowercase())
+            .into_owned();
+        if new != out {
+            out = new;
+            note("lowercased bpy.ops path", &mut fixes);
+        }
+    }
+
+    // 5. `bpy.ops.primitive_*` missing the `mesh.` category.
+    {
+        let new = re(r"bpy\.ops\.primitive_")
+            .replace_all(&out, "bpy.ops.mesh.primitive_")
+            .into_owned();
+        if new != out {
+            out = new;
+            note("bpy.ops.primitive_→bpy.ops.mesh.primitive_", &mut fixes);
+        }
+    }
+
+    // 6. `bpy.ops.<prim>` / `bpy.ops.<prim>_add` shorthand → full primitive op.
+    {
+        let pat = format!(r"bpy\.ops\.({})(?:_add)?\s*\(", PRIMITIVES);
+        let new = re(&pat)
+            .replace_all(&out, |c: &regex::Captures| {
+                format!("bpy.ops.mesh.primitive_{}_add(", primitive_name(&c[1]))
+            })
+            .into_owned();
+        if new != out {
+            out = new;
+            note("bpy.ops.<prim>→bpy.ops.mesh.primitive_*_add", &mut fixes);
+        }
+    }
+
+    // 7. `bpy.ops.mesh.<prim>_add` (missing `primitive_` infix).
+    {
+        let pat = format!(r"bpy\.ops\.mesh\.({})_add\s*\(", PRIMITIVES);
+        let new = re(&pat)
+            .replace_all(&out, |c: &regex::Captures| {
+                format!("bpy.ops.mesh.primitive_{}_add(", primitive_name(&c[1]))
+            })
+            .into_owned();
+        if new != out {
+            out = new;
+            note("bpy.ops.mesh.<prim>_add→primitive_*_add", &mut fixes);
+        }
+    }
+
+    // 8. primitive name normalization + missing `_add` suffix.
+    {
+        // primitive_uvsphere_add → primitive_uv_sphere_add etc.
+        let pat = format!(r"primitive_(uvsphere|icosphere|quadsphere|cyl|sphere)_add");
+        let new = re(&pat)
+            .replace_all(&out, |c: &regex::Captures| {
+                format!("primitive_{}_add", primitive_name(&c[1]))
+            })
+            .into_owned();
+        if new != out {
+            out = new;
+            note("normalized primitive name", &mut fixes);
+        }
+        // primitive_torus( → primitive_torus_add( (no _add suffix at all)
+        let pat = format!(r"primitive_({})(\s*\()", PRIMITIVES);
+        let new = re(&pat)
+            .replace_all(&out, |c: &regex::Captures| {
+                format!("primitive_{}_add{}", primitive_name(&c[1]), &c[2])
+            })
+            .into_owned();
+        // Guard: the previous pass must not have touched names already ending
+        // in _add — the pattern requires `(` right after the bare name, and
+        // `_add` contains no `(` so `primitive_cube_add(` is safe (the regex
+        // would need `cube(` — `cube_add(` has `_` after cube).
+        if new != out {
+            out = new;
+            note("added missing _add suffix", &mut fixes);
+        }
+    }
+
+    // 9. `bpy.ops.object.mode(mode=…)` / `mode_mode_set` → `mode_set`.
+    {
+        let new = re(r"bpy\.ops\.object\.mode(?:_mode_set)?\s*\(")
+            .replace_all(&out, "bpy.ops.object.mode_set(")
+            .into_owned();
+        if new != out {
+            out = new;
+            note("bpy.ops.object.mode→mode_set", &mut fixes);
+        }
+    }
+
+    // 10. `unlink=` kwarg on objects.remove → `do_unlink=` (line-scoped).
+    {
+        let mut lines: Vec<String> = Vec::with_capacity(out.lines().count());
+        let mut changed = false;
+        for line in out.split_inclusive('\n') {
+            if line.contains(".remove(") {
+                let new = re(r"\bunlink\s*=")
+                    .replace_all(line, "do_unlink=")
+                    .into_owned();
+                if new != *line {
+                    changed = true;
+                    lines.push(new);
+                    continue;
+                }
+            }
+            lines.push(line.to_string());
+        }
+        if changed {
+            out = lines.concat();
+            note("unlink=→do_unlink=", &mut fixes);
+        }
+    }
+
+    // 11. `do_unlink=Tr` → `do_unlink=True` (truncated literal).
+    {
+        let new = re(r"do_unlink\s*=\s*Tr\b")
+            .replace_all(&out, "do_unlink=True")
+            .into_owned();
+        if new != out {
+            out = new;
+            note("do_unlink=Tr→True", &mut fixes);
+        }
+    }
+
+    RepairOutcome { code: out, fixes }
+}
+
+/// Blender bpy cheat-sheet appended to `describe_mcp` results for
+/// Blender-bridge connectors — the model sees the rules in the same
+/// response that lists `execute_blender_code`, right before it writes code.
+pub const BPY_RULES: &str = "\
+[bpy rules — apply to every execute_blender_code call]
+- Primitives (Blender 5.x, ALL end in _add): bpy.ops.mesh.primitive_cube_add, \
+primitive_uv_sphere_add, primitive_ico_sphere_add, primitive_cylinder_add, \
+primitive_cone_add, primitive_torus_add, primitive_monkey_add, primitive_grid_add, \
+primitive_plane_add, primitive_circle_add, primitive_quad_sphere_add.
+- ONE Python statement per line, 4-space indent, `import bpy` first, `bpy` lowercase.
+- Delete objects: bpy.data.objects.remove(ob, do_unlink=True) — pass the OBJECT, \
+never its name; never use unlink=.
+- bpy.ops.* are operators, NOT iterable and NOT attributes of bpy.data — call them \
+directly. bpy.data.objects / bpy.data.materials / bpy.context.object are the \
+collections to use.
+- Context matters: bpy.ops.* poll() fails in Edit/Sculpt mode — start scripts with \
+`if bpy.context.object and bpy.context.object.mode != 'OBJECT': \
+bpy.ops.object.mode_set(mode='OBJECT')` when touching existing objects.
+- After ANY bpy.ops.*_add, the new object is bpy.context.active_object — grab and \
+name it on the NEXT line: `ob = bpy.context.active_object` then `ob.name = 'X'`.
+- Materials: bpy.data.materials.new('Name'), mat.use_nodes=True, then \
+mat.node_tree.nodes / .links. Assign: obj.data.materials.append(mat).
+- Keep scripts SMALL: build the scene in 2-4 execute_blender_code calls \
+(geometry, then materials/lights, then camera/render) instead of one giant script.
+- If a call fails, READ the traceback and fix THAT line — do not resend a \
+near-identical script.";
+
+#[cfg(test)]
+mod tests {
+    use super::repair;
+
+    #[test]
+    fn fixes_merged_statements() {
+        let code = "import bpy\nsph = bpy.context.active_object sph.name = \"Sphere\"\n";
+        let r = repair(code);
+        assert!(r.code.contains("active_object\nsph.name = \"Sphere\""), "{}", r.code);
+        assert!(r.fixes.iter().any(|f| f.contains("merged")));
+    }
+
+    #[test]
+    fn fixes_merged_statements_inside_function() {
+        let code = "def f():\n    ob = bpy.context.object ob.name = \"X\"\n";
+        let r = repair(code);
+        assert!(r.code.contains("bpy.context.object\n    ob.name"), "{}", r.code);
+    }
+
+    #[test]
+    fn does_not_touch_valid_assignment() {
+        let code = "x = bpy.context.active_object\nname = \"ok\"\n";
+        let r = repair(code);
+        assert_eq!(r.code, code);
+    }
+
+    #[test]
+    fn fixes_casing_and_kwargs() {
+        let code = "import bPy\nbPy.data.objects.remove(ob, unlink=True)\n";
+        let r = repair(code);
+        assert!(r.code.contains("import bpy"));
+        assert!(r.code.contains("do_unlink=True"));
+        assert!(!r.code.contains(", unlink="));
+    }
+
+    #[test]
+    fn fixes_primitive_variants() {
+        for (bad, good) in [
+            ("bpy.ops.mesh.primitive_torus(", "bpy.ops.mesh.primitive_torus_add("),
+            ("bpy.ops.mesh.prIMITIVE_cube_add(", "bpy.ops.mesh.primitive_cube_add("),
+            ("bpy.ops.cylinder_add(", "bpy.ops.mesh.primitive_cylinder_add("),
+            ("bpy.ops.torus_add(", "bpy.ops.mesh.primitive_torus_add("),
+            ("bpy.ops.mesh.primitive_uvsphere_add(", "bpy.ops.mesh.primitive_uv_sphere_add("),
+            ("bpy.ops.primitive_plane_add(", "bpy.ops.mesh.primitive_plane_add("),
+            ("bpy.ops.mesh.sphere_add(", "bpy.ops.mesh.primitive_uv_sphere_add("),
+        ] {
+            let r = repair(&format!("{}size=1)", bad));
+            assert!(r.code.contains(good), "{} -> {}", bad, r.code);
+        }
+    }
+
+    #[test]
+    fn fixes_misc_paths() {
+        let code = "bpy.psi.mesh.sphere_add()\nbpy.context.mesh.primitive_cube_add()\nbpy.data.ob.remove(x)\nmat.node_tre\nbpy.context.active_ob\n";
+        let r = repair(code);
+        assert!(r.code.contains("bpy.ops.mesh.primitive_uv_sphere_add"), "{}", r.code);
+        assert!(r.code.contains("bpy.ops.mesh.primitive_cube_add"), "{}", r.code);
+        assert!(r.code.contains("bpy.data.objects.remove"), "{}", r.code);
+        assert!(r.code.contains("node_tree"), "{}", r.code);
+        assert!(r.code.contains("active_object"), "{}", r.code);
+    }
+
+    #[test]
+    fn valid_code_untouched() {
+        let code = "import bpy\nbpy.ops.mesh.primitive_cube_add(size=2, location=(0,0,1))\nob = bpy.context.active_object\nob.name = 'Cube'\nbev = ob.modifiers.new('Bevel', 'BEVEL')\n";
+        let r = repair(code);
+        assert_eq!(r.code, code);
+        assert!(r.fixes.is_empty());
+    }
+}

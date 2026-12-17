@@ -780,12 +780,41 @@ impl ToolExecutor {
             .ok_or_else(|| anyhow::anyhow!("Missing or invalid tool"))?;
         // `arguments` is normally an object; tolerate a JSON-encoded
         // string since small models sometimes emit it that way.
-        let arguments = match args.get("arguments").cloned().unwrap_or_else(|| serde_json::json!({})) {
+        let mut arguments = match args.get("arguments").cloned().unwrap_or_else(|| serde_json::json!({})) {
             serde_json::Value::String(s) => {
                 serde_json::from_str(&s).unwrap_or(serde_json::Value::String(s))
             }
             v => v,
         };
+        let tool_l = tool.to_lowercase();
+        let is_code_tool = tool_l.contains("code")
+            || tool_l.contains("exec")
+            || tool_l.contains("script");
+        // Blender code pre-flight: small models mangle bpy snippets in a
+        // small set of predictable ways (bPy casing, merged statements,
+        // primitive ops without _add, unlink= kwarg…). Repair the safe
+        // subset locally instead of burning a Blender round-trip on a
+        // guaranteed SyntaxError/AttributeError.
+        let mut repair_note: Option<String> = None;
+        let is_blender_code = tool_l.contains("execute_blender_code")
+            || (connector.to_lowercase().contains("blender") && is_code_tool);
+        if is_blender_code {
+            if let Some(code) = arguments.get("code").and_then(|c| c.as_str()) {
+                let repaired = crate::mcp::blender_repair::repair(code);
+                if repaired.code != code {
+                    println!(
+                        "[MCP] Auto-repaired blender code before dispatch: {:?}",
+                        repaired.fixes
+                    );
+                    repair_note = Some(format!(
+                        "[auto-fixed before execution: {}]",
+                        repaired.fixes.join(", ")
+                    ));
+                    arguments["code"] =
+                        serde_json::Value::String(repaired.code);
+                }
+            }
+        }
         self.ensure_connector_skills(&[connector.to_string()]).await;
         let result = crate::mcp::meta::call(connector, tool, &arguments, conv_id).await;
         // Local models often emit malformed Python into execute_*_code
@@ -793,14 +822,13 @@ impl ToolExecutor {
         // Match the specific failure and hand back the exact correction —
         // weak models rarely follow a "go read a skill" pointer, so the
         // fix must be in the error itself.
-        let result_text = match &result {
+        let mut result_text = match &result {
             Ok(s) => s.clone(),
             Err(e) => format!("Error: {}", e),
         };
-        let tool_l = tool.to_lowercase();
-        let is_code_tool = tool_l.contains("code")
-            || tool_l.contains("exec")
-            || tool_l.contains("script");
+        if let Some(note) = &repair_note {
+            result_text = format!("{}\n{}", note, result_text);
+        }
         let err_l = result_text.to_lowercase();
         let code_error_hint = if !is_code_tool {
             None
@@ -884,14 +912,36 @@ impl ToolExecutor {
                 (None, k) => k,
             }
         };
-        match (self.mcp_skill_hint(connector), code_error_hint) {
-            (Some(hint), Some(err)) => {
-                Ok(format!("{}\n\n{}\n\n{}", result_text, hint, err))
+        // Consecutive-failure circuit breaker: weak models retry
+        // near-identical scripts dozens of times (observed: 972 calls,
+        // ~50% errors on one conversation). The identical-call detector
+        // only catches exact repeats; count error streaks per
+        // (conversation, tool) and inject an escalating
+        // stop-and-simplify nudge into the result itself.
+        let streak_guard = if is_code_tool {
+            let failed = result.is_err()
+                || result_text.starts_with("Error")
+                || result_text.contains("Error executing code");
+            code_error_streak_bump(conv_id, tool, failed)
+        } else {
+            None
+        };
+        let mut body = match (self.mcp_skill_hint(connector), code_error_hint) {
+            (Some(hint), Some(err)) => format!("{}\n\n{}\n\n{}", result_text, hint, err),
+            (Some(hint), None) => format!("{}\n\n{}", result_text, hint),
+            (None, Some(err)) => format!("{}\n\n{}", result_text, err),
+            (None, None) => {
+                if streak_guard.is_none() {
+                    return result;
+                }
+                result_text.clone()
             }
-            (Some(hint), None) => Ok(format!("{}\n\n{}", result_text, hint)),
-            (None, Some(err)) => Ok(format!("{}\n\n{}", result_text, err)),
-            (None, None) => result,
+        };
+        if let Some(g) = streak_guard {
+            body.push_str("\n\n");
+            body.push_str(&g);
         }
+        Ok(body)
     }
 
     /// One-line hint appended to MCP tool results when a skill teaches
@@ -1043,4 +1093,35 @@ impl Default for ToolExecutor {
             Arc::new(TokioMutex::new(SessionContext::default())),
         )
     }
+}
+
+/// Per-(conversation, tool) counter of consecutive code-tool failures.
+/// Returns an escalating "stop and simplify" guard message once the streak
+/// reaches 3; resets on any success.
+fn code_error_streak_bump(conv_id: i64, tool: &str, failed: bool) -> Option<String> {
+    use std::collections::HashMap;
+    use std::sync::{Mutex, OnceLock};
+    static STREAKS: OnceLock<Mutex<HashMap<(i64, String), u32>>> = OnceLock::new();
+    let map = STREAKS.get_or_init(|| Mutex::new(HashMap::new()));
+    let key = (conv_id, tool.to_string());
+    let mut g = map.lock().unwrap();
+    if !failed {
+        g.remove(&key);
+        return None;
+    }
+    let n = {
+        let entry = g.entry(key).or_insert(0);
+        *entry += 1;
+        *entry
+    };
+    if n < 3 {
+        return None;
+    }
+    Some(format!(
+        "[Loop guard] {} consecutive failures on '{}'. STOP retrying variants of the same script. \
+         Write a MINIMAL version first (one primitive, e.g. bpy.ops.mesh.primitive_cube_add), confirm it \
+         executes, then extend step by step. If you are unsure of an API name, load the connector's \
+         modeling skill with read_skill BEFORE the next attempt.",
+        n, tool
+    ))
 }

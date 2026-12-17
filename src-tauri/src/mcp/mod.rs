@@ -10,6 +10,7 @@
 //! `ToolExecutor::execute_by_name`.
 
 pub mod blender_bootstrap;
+pub mod blender_repair;
 pub mod meta;
 pub mod oauth;
 pub mod runtime;

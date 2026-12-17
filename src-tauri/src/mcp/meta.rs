@@ -475,7 +475,7 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
                     names.join(", ")
                 )
             })?;
-        return Ok(json!({
+        let mut single = json!({
             "connector": header,
             "tool": {
                 "name": found.name,
@@ -483,7 +483,11 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
                 "description": found.description,
                 "parameters": found.input_schema,
             },
-        }));
+        });
+        if crate::mcp::blender_bootstrap::wants_blender(&conn) {
+            single["bpy_rules"] = json!(crate::mcp::blender_repair::BPY_RULES);
+        }
+        return Ok(single);
     }
 
     let mut entries: Vec<Value> = tools
@@ -543,6 +547,13 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
     });
     if let Some(n) = note {
         out["note"] = json!(n);
+    }
+    // Blender-bridge connectors: ship the bpy cheat-sheet in the same
+    // response that lists execute_blender_code — the model reads it
+    // right before writing code, and it survives context compaction
+    // (describe results are re-fetched, not summarized away).
+    if crate::mcp::blender_bootstrap::wants_blender(&conn) {
+        out["bpy_rules"] = json!(crate::mcp::blender_repair::BPY_RULES);
     }
     Ok(out)
 }
