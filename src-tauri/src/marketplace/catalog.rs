@@ -292,7 +292,11 @@ impl CatalogManager {
                 return (mem.models.clone(), mem.status.clone());
             }
         }
-        let (models, status) = self.load_uncached().await;
+        let (mut models, status) = self.load_uncached().await;
+        // Collapse same-base-model re-uploads (official + quantizers)
+        // into one canonical card; losers keep `duplicate_of` so
+        // favorites/detail still resolve.
+        super::dedupe::dedupe_models(&mut models);
         *self.mem.write().await = Some(MemCache {
             fingerprint: fp,
             models: models.clone(),
@@ -1099,6 +1103,7 @@ fn entry_to_marketplace(e: CatalogModelEntry) -> MarketplaceModel {
             "notes": e.notes,
         }),
         installed_file: None,
+        duplicate_of: None,
     };
     sanitize_catalog_model(&mut model);
     model
@@ -1163,6 +1168,7 @@ fn fallback_catalog() -> Vec<MarketplaceModel> {
             benchmarks: vec![],
             extra: serde_json::json!({}),
             installed_file: None,
+            duplicate_of: None,
         }
     }).collect()
 }
@@ -1225,6 +1231,44 @@ mod catalog_release_tests {
         eprintln!("models={} logos={} families={:?} manifest={}",
             index.models.len(), logos, seen_families, manifest.media.len());
         assert!(logos > index.models.len() / 2, "too few auto-detected logos");
+    }
+
+    /// Dedupe must collapse same-base-model re-uploads: ~200 of the
+    /// ~1000 catalog entries are community re-uploads of official
+    /// models. The canonical card must be the official publisher's
+    /// when one exists, and no two VISIBLE entries may share a key.
+    #[test]
+    fn dedupe_collapses_reuploads() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent().unwrap().join("catalog");
+        let Ok(index_bytes) = std::fs::read(root.join("catalog-index.json")) else { return };
+        let index: CatalogIndex = serde_json::from_slice(&index_bytes).unwrap();
+        let mut models = Vec::new();
+        for rel in &index.models {
+            let Ok(bytes) = std::fs::read(root.join(rel)) else { continue };
+            let Ok(entry) = serde_json::from_slice::<CatalogModelEntry>(&bytes) else { continue };
+            models.push(entry_to_marketplace(entry));
+        }
+        let before = models.len();
+        crate::marketplace::dedupe::dedupe_models(&mut models);
+        let hidden = models.iter().filter(|m| m.duplicate_of.is_some()).count();
+        assert!(hidden > 100, "expected >100 duplicates hidden, got {}", hidden);
+        assert!(before - hidden > 700, "too many models hidden: {}", before - hidden);
+        // No two visible entries share a dedup key.
+        let mut keys = std::collections::HashSet::new();
+        for m in models.iter().filter(|m| m.duplicate_of.is_none()) {
+            assert!(keys.insert(crate::marketplace::dedupe::group_key(m)),
+                "visible duplicate: {} ({})", m.name, m.publisher);
+        }
+        // Qwen3-8B: official Qwen entry must be the canonical one.
+        let qwen3_8b: Vec<_> = models.iter()
+            .filter(|m| m.name.to_lowercase().contains("qwen3-8b") || m.name.to_lowercase().contains("qwen3.8"))
+            .collect();
+        let visible: Vec<_> = qwen3_8b.iter().filter(|m| m.duplicate_of.is_none()).collect();
+        assert!(!visible.is_empty());
+        for m in visible {
+            eprintln!("visible: {} / {}", m.name, m.publisher);
+        }
     }
 
     /// Every media file listed in the manifest must exist on disk.

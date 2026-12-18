@@ -1,0 +1,185 @@
+{
+  "id": "ggml-org__qwen4-35b-a3b-gguf",
+  "name": "Qwen4-35B-A3B-GGUF",
+  "publisher": "ggml-org",
+  "description": "Run it in the Llama app: https://llama.app",
+  "repo_id": "ggml-org/Qwen4-35B-A3B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "image-text-to-text",
+    "base_model:Qwen/Qwen4-35B-A3B",
+    "base_model:quantized:Qwen/Qwen4-35B-A3B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "qwen",
+  "is_moe": true,
+  "total_params_b": 35.0,
+  "active_params_b": 3.0,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+          "size_bytes": 10948032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q8_0-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q8_0-00002-of-00003.gguf",
+          "size_bytes": 42619392576,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf",
+          "size_bytes": 6373625248,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 49003965856
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf",
+          "size_bytes": 10948032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q4_K-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K-00002-of-00003.gguf",
+          "size_bytes": 27989660224,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q4_K-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K-00003-of-00003.gguf",
+          "size_bytes": 4897230240,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 32897838496
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "size_bytes": 10948032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "size_bytes": 27989660224,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "size_bytes": 4897230240,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 32897838496
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf",
+          "size_bytes": 10948256,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q2_K-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q2_K-00002-of-00003.gguf",
+          "size_bytes": 23459811904,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Qwen4-35B-A3B-Q2_K-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q2_K-00003-of-00003.gguf",
+          "size_bytes": 4393913760,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27864673920
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 58,
+  "is_new": true,
+  "downloads": 1946594,
+  "likes": 163,
+  "last_modified": "2026-12-13T11:34:12.000Z",
+  "hardware_min_ram_gb": 29,
+  "hardware_rec_vram_gb": 31,
+  "notes": "HF: 1,946,594 downloads, 163 likes · curated"
+}

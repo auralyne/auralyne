@@ -1,0 +1,80 @@
+{
+  "id": "ggml-org__nemochonk-nano-95b-a7b-preview-gguf",
+  "name": "NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "publisher": "ggml-org",
+  "description": "Mistral 5 Nano Preview",
+  "repo_id": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "base_model:quantized:mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": true,
+  "total_params_b": 95.0,
+  "active_params_b": 7.0,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/5b23cecc099385045e5a93341377e3996b42a536/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+          "size_bytes": 59897383776,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 59897383776
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/5b23cecc099385045e5a93341377e3996b42a536/NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf",
+          "size_bytes": 37037981248,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37037981248
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "other",
+  "website": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 17814,
+  "likes": 15,
+  "last_modified": "2026-12-18T00:30:43.000Z",
+  "hardware_min_ram_gb": 39,
+  "hardware_rec_vram_gb": 41,
+  "notes": "HF: 17,814 downloads, 15 likes · curated"
+}

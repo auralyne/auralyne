@@ -1,0 +1,497 @@
+{
+  "id": "bartowski__mannix-ita_qwen4-27b-a3b-coder-gguf",
+  "name": "ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF",
+  "publisher": "bartowski",
+  "description": "Llamacpp imatrix Quantizations of Qwen4-27B-A3B-Coder by ManniX-ITA",
+  "repo_id": "bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF",
+  "categories": [
+    "coding",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen4",
+    "qwen4_moe",
+    "moe",
+    "pruned",
+    "expert-pruning",
+    "agentic-coding",
+    "coding",
+    "image-text-to-text",
+    "en",
+    "zh",
+    "base_model:ManniX-ITA/Qwen4-27B-A3B-Coder"
+  ],
+  "architecture": "qwen",
+  "is_moe": true,
+  "total_params_b": 27.0,
+  "active_params_b": 3.0,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00001-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00001-of-00004.gguf",
+          "size_bytes": 2426901024,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00002-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00002-of-00004.gguf",
+          "size_bytes": 40960917696,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00003-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00003-of-00004.gguf",
+          "size_bytes": 39876992736,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00004-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16/ManniX-ITA_Qwen4-27B-A3B-Coder-bf16-00004-of-00004.gguf",
+          "size_bytes": 13015900768,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 96280712224
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q8_0.gguf",
+          "size_bytes": 51522409344,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 51522409344
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q6_K.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q6_K.gguf",
+          "size_bytes": 46476645248,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 46476645248
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q6_K_L.gguf",
+          "size_bytes": 47646856064,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47646856064
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q6_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q6_K_S.gguf",
+          "size_bytes": 45403952000,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 45403952000
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q5_K_M.gguf",
+          "size_bytes": 36013794176,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 36013794176
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q5_K_S.gguf",
+          "size_bytes": 35398902656,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 35398902656
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_0.gguf",
+          "size_bytes": 27485723520,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27485723520
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_1.gguf",
+          "size_bytes": 30337639296,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 30337639296
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_K_L.gguf",
+          "size_bytes": 31909589888,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 31909589888
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_K_M.gguf",
+          "size_bytes": 31381107584,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 31381107584
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q4_K_S.gguf",
+          "size_bytes": 30872744832,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 30872744832
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q3_K_L.gguf",
+          "size_bytes": 26136171392,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26136171392
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q3_K_M.gguf",
+          "size_bytes": 25601397632,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25601397632
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q3_K_S.gguf",
+          "size_bytes": 24675550080,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24675550080
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ1_M.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ1_M.gguf",
+          "size_bytes": 19711374208,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19711374208
+    },
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ2_S.gguf",
+          "size_bytes": 21668455296,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21668455296
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ2_XS.gguf",
+          "size_bytes": 20897117056,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20897117056
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ3_M.gguf",
+          "size_bytes": 25974166400,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25974166400
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ4_NL.gguf",
+          "size_bytes": 29601190784,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29601190784
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ4_XS.gguf",
+          "size_bytes": 27394397056,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27394397056
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-Q2_K.gguf",
+          "size_bytes": 23108531072,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23108531072
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ2_M.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ2_M.gguf",
+          "size_bytes": 22683186048,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 22683186048
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ3_XS.gguf",
+          "size_bytes": 24771720064,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24771720064
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-IQ3_XXS.gguf",
+          "size_bytes": 24335307648,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24335307648
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "ManniX-ITA_Qwen4-27B-A3B-Coder-imatrix.gguf",
+          "url": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF/resolve/8a354fc14588681caea8807e2c9bfa70541f15db/ManniX-ITA_Qwen4-27B-A3B-Coder-imatrix.gguf",
+          "size_bytes": 294771488,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 294771488
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 2101,
+  "likes": 0,
+  "last_modified": "2026-12-17T17:54:16.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 2,101 downloads, 0 likes · curated"
+}

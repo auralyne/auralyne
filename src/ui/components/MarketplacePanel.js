@@ -1371,10 +1371,18 @@ export class MarketplacePanel {
         if (cs.arch !== 'all') ms = ms.filter(m => m.architecture === cs.arch);
         if (cs.quant !== 'all') ms = ms.filter(m => this.libQuantName(m) === cs.quant);
         if (cs.size !== 'any') ms = ms.filter(m => this.libSizeBucket(m) === cs.size);
+        // Popularity/date sorts bypass the relevance score, so models
+        // that cannot run on this machine (best quant = Incompatible)
+        // would surface at the top. Hide them from those sorts — they
+        // remain reachable via "pertinence" and search.
+        const runnable = (m) => {
+            const bc = bestCompat(m);
+            return !bc || bc.c.level !== 'incompatible';
+        };
         if (cs.sort === 'popular') {
-            ms = [...ms].sort((a, b) => (b.downloads || b.likes || 0) - (a.downloads || a.likes || 0));
+            ms = ms.filter(runnable).sort((a, b) => (b.downloads || b.likes || 0) - (a.downloads || a.likes || 0));
         } else if (cs.sort === 'recent') {
-            ms = [...ms].sort((a, b) => String(b.last_modified || '').localeCompare(String(a.last_modified || '')));
+            ms = ms.filter(runnable).sort((a, b) => String(b.last_modified || '').localeCompare(String(a.last_modified || '')));
         }
         return { cat, models: ms };
     }
@@ -2929,7 +2937,10 @@ export class MarketplacePanel {
                 // cheap re-render of explore view only (listeners live on
                 // #marketplace-content and survive innerHTML swaps)
                 const main = document.getElementById('mp-view-body');
-                if (main && this.view === 'explore') this._withFocusPreserved(() => { main.innerHTML = this.exploreHTML(); });
+                if (main && this.view === 'explore') {
+                    this._withFocusPreserved(() => { main.innerHTML = this.exploreHTML(); });
+                    this.resolveMediaImages(main);
+                }
             } else if (e.target.id === 'mp-hf-search') {
                 this.onHfQueryInput(e.target.value);
             } else if (e.target.id === 'mp-cat-search') {
@@ -2937,13 +2948,18 @@ export class MarketplacePanel {
                 clearTimeout(this._catDebounce);
                 this._catDebounce = setTimeout(() => {
                     const main = document.getElementById('mp-view-body');
-                    if (main && this.libraryPage === 'cat') this._withFocusPreserved(() => { main.innerHTML = `<div class="mp-view mp-lib">${this.categoryPageHTML()}</div>`; });
+                    if (main && this.libraryPage === 'cat') {
+                        this._withFocusPreserved(() => { main.innerHTML = `<div class="mp-view mp-lib">${this.categoryPageHTML()}</div>`; });
+                        this.resolveMediaImages(main);
+                    }
                 }, 250);
             } else if (e.target.id === 'mp-ext-search') {
                 this.plugins.query = e.target.value;
                 const main = document.getElementById('mp-view-body');
-                if (main && this.libraryPage === 'plugins')
+                if (main && this.libraryPage === 'plugins') {
                     this._withFocusPreserved(() => { main.innerHTML = `<div class="mp-view mp-lib">${this.pluginsHTML()}</div>`; });
+                    this.resolveMediaImages(main);
+                }
             } else if (e.target.id === 'mp-import-name') {
                 this.importState.customName = e.target.value;
             } else if (e.target.id === 'mp-import-target') {

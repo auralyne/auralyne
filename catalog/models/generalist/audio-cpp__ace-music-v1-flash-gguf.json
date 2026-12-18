@@ -1,0 +1,92 @@
+{
+  "id": "audio-cpp__ace-music-v1-flash-gguf",
+  "name": "ACE-Music-V1-Flash-GGUF",
+  "publisher": "audio-cpp",
+  "description": "> Please try `perf_mode=cuda_perf` even if you're not using CUDA. Despite its name, this preset may also improve performance on other backends.",
+  "repo_id": "audio-cpp/ACE-Music-V1-Flash-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "audio.cpp",
+    "gguf",
+    "music-generation",
+    "text-to-audio",
+    "base_model:ACE-Music/ACE-Music-V1-Flash",
+    "base_model:quantized:ACE-Music/ACE-Music-V1-Flash"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "ace-music-v1-flash-f16.gguf",
+          "url": "https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF/resolve/61ee69f3f79198fad2618a53cb94059f6c5697f7/ace-music-v1-flash-f16.gguf",
+          "size_bytes": 10301631456,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10301631456
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "ace-music-v1-flash-q8_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF/resolve/61ee69f3f79198fad2618a53cb94059f6c5697f7/ace-music-v1-flash-q8_0.gguf",
+          "size_bytes": 6772988896,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 6772988896
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "ace-music-v1-flash-q4_0.gguf",
+          "url": "https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF/resolve/61ee69f3f79198fad2618a53cb94059f6c5697f7/ace-music-v1-flash-q4_0.gguf",
+          "size_bytes": 4889680864,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4889680864
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": true,
+  "downloads": 74925,
+  "likes": 30,
+  "last_modified": "2026-12-17T07:08:11.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 74,925 downloads, 30 likes · curated"
+}

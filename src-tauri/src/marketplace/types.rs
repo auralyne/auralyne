@@ -166,6 +166,13 @@ pub struct MarketplaceModel {
     pub extra: serde_json::Value,
     /// Set when the model is already installed locally (filename match).
     pub installed_file: Option<String>,
+    /// When several catalog entries describe the same base model
+    /// (official repo + community re-uploads), losers carry the id of
+    /// the canonical entry here. Browsing commands hide them; the
+    /// detail command still resolves them so favorites/installs keep
+    /// working.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duplicate_of: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

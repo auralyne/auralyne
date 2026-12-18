@@ -1,0 +1,65 @@
+{
+  "id": "kandinskylab__kandinsky-imagesr-2.0-gguf",
+  "name": "Kandinsky-ImageSR-2.0-GGUF",
+  "publisher": "kandinskylab",
+  "description": "Kandinsky ImageSR 2.0 GGUF",
+  "repo_id": "kandinskylab/Kandinsky-ImageSR-2.0-GGUF",
+  "categories": [
+    "image-generation",
+    "lightweight"
+  ],
+  "tags": [
+    "diffusers",
+    "safetensors",
+    "gguf",
+    "super-resolution",
+    "image-super-resolution",
+    "kandinsky",
+    "image-to-image",
+    "base_model:kandinskylab/Kandinsky-ImageSR-2.0",
+    "base_model:quantized:kandinskylab/Kandinsky-ImageSR-2.0",
+    "diffusers:KandinskyImageSRPipeline"
+  ],
+  "architecture": "yi",
+  "is_moe": false,
+  "total_params_b": 4.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Kandinsky-ImageSR-2.0-x1-Q8_0.gguf",
+          "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF/resolve/fc71572449dc9c1ac5bb37adde0a13494153e80b/Kandinsky-ImageSR-2.0-x1-Q8_0.gguf",
+          "size_bytes": 4243504000,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4243504000
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "mit",
+  "website": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": true,
+  "downloads": 41161,
+  "likes": 105,
+  "last_modified": "2026-12-18T15:13:52.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 41,161 downloads, 105 likes · curated"
+}

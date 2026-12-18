@@ -20,6 +20,7 @@ const BRAND_RULES: &[(&str, &[&str])] = &[
     ("llama", &["llama"]),
     ("mistral", &["mistral", "mixtral", "magistral", "devstral",
         "codestral", "pixtral", "ministral", "voxtral"]),
+    ("medgemma", &["medgemma"]),
     ("gemma", &["gemma"]),
     ("phi", &["phi-3", "phi-4", "phi ", "phi2", "phi3", "phi4", "phi"]),
     ("glm", &["glm", "chatglm", "cogview"]),
@@ -68,6 +69,7 @@ const BRAND_RULES: &[(&str, &[&str])] = &[
     ("jamba", &["jamba", "ai21"]),
     ("solar", &["solar-", "upstage solar", "solar "]),
     ("exaone", &["exaone", "lg ai"]),
+    ("kandinsky", &["kandinsky"]),
     ("yi", &["yi-", "yi ", "01-ai/yi", "01.ai yi"]),
     ("kanana", &["kanana", "kakaobrain"]),
     ("sea", &["sea-lion", "sea_", "salmonn"]),
@@ -97,6 +99,12 @@ const BRAND_RULES: &[(&str, &[&str])] = &[
     ("redpajama", &["redpajama"]),
     ("stable-code", &["stable-code"]),
     ("reka", &["reka", "rekaai"]),
+    ("nemochonk", &["nemochonk"]),
+    ("phonon", &["phonon"]),
+    ("flint", &["flint"]),
+    ("zac", &["zac-"]),
+    ("inkling", &["inkling"]),
+    ("underdog", &["underdog"]),
 ];
 
 /// Detect the brand slug for a catalog entry. Returns None when no

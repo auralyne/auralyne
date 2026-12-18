@@ -1,0 +1,64 @@
+{
+  "id": "loyalai__underdog-27b-1.1",
+  "name": "Underdog-27B-1.1",
+  "publisher": "LoyalAI",
+  "description": "by [Loyal AI](https://loyal.ai/)",
+  "repo_id": "LoyalAI/Underdog-27B-1.1",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "mlx",
+    "safetensors",
+    "gguf",
+    "4-bit",
+    "splash",
+    "text-generation",
+    "en",
+    "zh",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 27.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Underdog-27B-Q4_1.gguf",
+          "url": "https://huggingface.co/LoyalAI/Underdog-27B-1.1/resolve/cf981d6e32881410b4c9a2a97a9618aed2a8a4eb/Underdog-27B-Q4_1.gguf",
+          "size_bytes": 16909548032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 16909548032
+    }
+  ],
+  "recommended_quant": "Q4_1",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/LoyalAI/Underdog-27B-1.1",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 660,
+  "likes": 4,
+  "last_modified": "2026-12-18T15:06:23.000Z",
+  "hardware_min_ram_gb": 18,
+  "hardware_rec_vram_gb": 20,
+  "notes": "HF: 660 downloads, 4 likes · curated"
+}

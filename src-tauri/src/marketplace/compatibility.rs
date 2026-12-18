@@ -125,6 +125,34 @@ pub fn evaluate_model(hw: &HardwareSnapshot, model: &mut MarketplaceModel, ctx: 
     for q in &mut model.quantizations {
         q.compatibility = Some(evaluate_with_params(hw, q, eff_ctx, params));
     }
+
+    // MoE partial offload is genuinely fast: each token only computes
+    // the active experts (~a few B params), so weights spilled to RAM
+    // cost far less than for a dense model. On ≥15 GB VRAM a
+    // low-active-parameter MoE at "gpu_partial" is an Excellent
+    // daily-driver experience, not a compromise — upgrade the verdict
+    // (estimate/senario are kept so downstream headroom rules still
+    // see the real memory picture).
+    let vram_total: u64 = hw.gpus.iter().map(|g| g.effective_vram_bytes()).sum();
+    let moe_fast = model.is_moe
+        && vram_total >= 15_000_000_000
+        && model.active_params_b.map(|a| a <= 5.0).unwrap_or(false);
+    if moe_fast {
+        for q in &mut model.quantizations {
+            if let Some(c) = &mut q.compatibility {
+                if c.level == CompatLevel::Compatible
+                    && c.estimate.best_scenario == "gpu_partial"
+                    && c.estimate.weights_bytes <= vram_total + 6_000_000_000
+                {
+                    c.level = CompatLevel::Excellent;
+                    c.reasons.push(format!(
+                        "MoE : ~{:.1}B paramètres actifs seulement — le reste en RAM reste rapide",
+                        model.active_params_b.unwrap_or(0.0)
+                    ));
+                }
+            }
+        }
+    }
 }
 
 /// Minimum quantization quality rank allowed for recommendations,
@@ -163,7 +191,12 @@ pub fn recommend_quant(hw: &HardwareSnapshot, model: &MarketplaceModel) -> Optio
 
     // Hard quality floor: on ≥16 GB VRAM a Q3-or-lower quant is never
     // recommended; if only sub-floor quants fit, the model is skipped.
-    let min_rank = vram_floor_rank(hw);
+    // Exception: low-active MoE models — IQ3-class quants are the
+    // sweet spot there (much smaller download, experts mostly on GPU).
+    let moe_relaxed = model.is_moe
+        && model.active_params_b.map(|a| a <= 5.0).unwrap_or(false);
+    let mut min_rank = vram_floor_rank(hw);
+    if moe_relaxed { min_rank = min_rank.min(30); }
     let mut cands: Vec<&QuantInfo> = model.quantizations.iter()
         .filter(|q| compat(q) && quant_rank(&q.name) >= min_rank).collect();
     if cands.is_empty() {
@@ -229,8 +262,13 @@ pub fn recommend_quant(hw: &HardwareSnapshot, model: &MarketplaceModel) -> Optio
     // Excellent/Compatible level whenever the repo offers one; fall back
     // to everything only if it doesn't (e.g. only Limited Q4s exist).
     let decent: Vec<&QuantInfo> = cands.iter().copied()
-        .filter(|q| quant_rank(&q.name) >= 40
-            && q.compatibility.as_ref().map(|c| matches!(c.level, CompatLevel::Excellent | CompatLevel::Compatible)).unwrap_or(false))
+        .filter(|q| {
+            let r = quant_rank(&q.name);
+            let lvl = q.compatibility.as_ref().map(|c| &c.level);
+            let good_lvl = matches!(lvl, Some(CompatLevel::Excellent | CompatLevel::Compatible));
+            good_lvl && (r >= 40
+                || (moe_relaxed && r >= 30 && lvl == Some(&CompatLevel::Excellent)))
+        })
         .collect();
     if !decent.is_empty() {
         cands = decent;
@@ -332,6 +370,52 @@ mod tests {
     fn huge_model_incompatible() {
         let v = evaluate_with_params(&hw(0, 16), &quant(200_000), Some(8192), Some(120.0));
         assert_eq!(v.level, CompatLevel::Incompatible);
+    }
+
+    fn market_model(is_moe: bool, active: Option<f64>, weights_gb: u64) -> MarketplaceModel {
+        MarketplaceModel {
+            id: "catalog:test".into(), source: crate::marketplace::types::ModelSource::Catalog,
+            name: "Test-MoE".into(), publisher: "Test".into(), description: String::new(),
+            repo_id: None, categories: vec![], architecture: None,
+            total_params_b: Some(57.0), active_params_b: active, is_moe,
+            context_length: Some(32768),
+            quantizations: vec![QuantInfo {
+                name: "IQ3_XXS".into(),
+                total_bytes: (weights_gb + 11) * 1_000_000_000, // incl. fake engram
+                files: vec![QuantFile {
+                    filename: "m.gguf".into(), url: String::new(),
+                    size_bytes: weights_gb * 1_000_000_000,
+                    revision: "main".into(), sha256: None,
+                    is_shard: false, is_mmproj: false, is_engram: false,
+                }, QuantFile {
+                    filename: "engram.gguf".into(), url: String::new(),
+                    size_bytes: 11_000_000_000,
+                    revision: "main".into(), sha256: None,
+                    is_shard: false, is_mmproj: false, is_engram: true,
+                }],
+                recommended: false, sha256: None, compatibility: None,
+            }],
+            recommended_quant: None, vision: false, tool_calling: None,
+            license: None, downloads: None, likes: None, last_modified: None,
+            tags: vec![], recommended: false, is_new: false,
+            website: None, documentation: None, logo: None, cover: None,
+            benchmarks: vec![], extra: serde_json::json!({}),
+            installed_file: None, duplicate_of: None,
+        }
+    }
+
+    #[test]
+    fn moe_partial_offload_upgraded_on_16gb() {
+        // 17 GB weights on a 16 GB card: gpu_partial normally =
+        // Compatible, but a 3.8B-active MoE is fast enough for
+        // Excellent (Qwen4-35B-A3B scenario).
+        let mut m = market_model(true, Some(3.8), 17);
+        evaluate_model(&hw(16, 32), &mut m, None);
+        assert_eq!(m.quantizations[0].compatibility.as_ref().unwrap().level, CompatLevel::Excellent);
+        // Dense model of same size stays Compatible.
+        let mut d = market_model(false, None, 17);
+        evaluate_model(&hw(16, 32), &mut d, None);
+        assert_ne!(d.quantizations[0].compatibility.as_ref().unwrap().level, CompatLevel::Excellent);
     }
 
     #[test]

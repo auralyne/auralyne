@@ -1,0 +1,229 @@
+{
+  "id": "openbmb__minicpm-v-4.6-gguf",
+  "name": "MiniCPM-V-4.6-gguf",
+  "publisher": "openbmb",
+  "description": "> **This repository hosts the GGUF (llama.cpp) quantized version of [MiniCPM-V 4.6](https://huggingface.co/openbmb/MiniCPM-V-4.6).** For the original BF16 weights and the full model card, please refer to [openbmb/MiniCPM-V-4.6](https://huggingface.co/openbmb/MiniCPM-V-4.6).",
+  "repo_id": "openbmb/MiniCPM-V-4.6-gguf",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "minicpm-v",
+    "multimodal",
+    "On-Device Model",
+    "lightweight",
+    "image-text-to-text",
+    "arxiv:2604.27393",
+    "arxiv:2509.18154",
+    "arxiv:2408.01800",
+    "arxiv:2605.08985",
+    "base_model:openbmb/MiniCPM-V-4.6"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 0.8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-F16.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-F16.gguf",
+          "size_bytes": 1516275776,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1516275776
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q8_0.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q8_0.gguf",
+          "size_bytes": 811591616,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 811591616
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q6_K.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q6_K.gguf",
+          "size_bytes": 629548224,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 629548224
+    },
+    {
+      "name": "Q5_0",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q5_0.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q5_0.gguf",
+          "size_bytes": 563458752,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 563458752
+    },
+    {
+      "name": "Q5_1",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q5_1.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q5_1.gguf",
+          "size_bytes": 594559680,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 594559680
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q5_K_M.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q5_K_M.gguf",
+          "size_bytes": 577802944,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 577802944
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q5_K_S.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q5_K_S.gguf",
+          "size_bytes": 563458752,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 563458752
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q4_0.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q4_0.gguf",
+          "size_bytes": 501256896,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 501256896
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q4_1.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q4_1.gguf",
+          "size_bytes": 532357824,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 532357824
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q4_K_M.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q4_K_M.gguf",
+          "size_bytes": 529101504,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 529101504
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "MiniCPM-V-4_6-Q4_K_S.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf/resolve/ac0c3e0252360919973176bf63a2dbffdc67d6bd/MiniCPM-V-4_6-Q4_K_S.gguf",
+          "size_bytes": 505057984,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 505057984
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/openbmb/MiniCPM-V-4.6-gguf",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 4,
+  "is_new": true,
+  "downloads": 27851,
+  "likes": 84,
+  "last_modified": "2026-11-11T03:36:15.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 27,851 downloads, 84 likes · curated"
+}

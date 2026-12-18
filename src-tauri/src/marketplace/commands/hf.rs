@@ -66,6 +66,7 @@ pub(crate) fn hf_detail_to_model(d: &HfRepoDetail) -> MarketplaceModel {
             })).collect::<Vec<_>>(),
         }),
         installed_file: None,
+        duplicate_of: None,
     }
 }
 

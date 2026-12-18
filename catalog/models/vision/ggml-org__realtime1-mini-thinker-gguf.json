@@ -1,0 +1,96 @@
+{
+  "id": "ggml-org__realtime1-mini-thinker-gguf",
+  "name": "Realtime1-Mini-Thinker-GGUF",
+  "publisher": "ggml-org",
+  "description": "Fish Audio Realtime1-Mini-Thinker",
+  "repo_id": "ggml-org/Realtime1-Mini-Thinker-GGUF",
+  "categories": [
+    "reasoning",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "audio-text-to-text",
+    "base_model:fishaudio/realtime1-mini-thinker",
+    "base_model:quantized:fishaudio/realtime1-mini-thinker",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 35.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Realtime1-Mini-Thinker-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Realtime1-Mini-Thinker-GGUF/resolve/06902aba731361f593257b4497de1952aa096f28/Realtime1-Mini-Thinker-BF16.gguf",
+          "size_bytes": 69409258688,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 69409258688
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Realtime1-Mini-Thinker-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Realtime1-Mini-Thinker-GGUF/resolve/06902aba731361f593257b4497de1952aa096f28/Realtime1-Mini-Thinker-Q8_0.gguf",
+          "size_bytes": 36920523648,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 36920523648
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Realtime1-Mini-Thinker-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Realtime1-Mini-Thinker-GGUF/resolve/06902aba731361f593257b4497de1952aa096f28/Realtime1-Mini-Thinker-Q4_K_M.gguf",
+          "size_bytes": 20556053376,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 20556053376
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/ggml-org/Realtime1-Mini-Thinker-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 18533,
+  "likes": 6,
+  "last_modified": "2026-12-15T00:17:28.000Z",
+  "hardware_min_ram_gb": 22,
+  "hardware_rec_vram_gb": 24,
+  "notes": "HF: 18,533 downloads, 6 likes · curated"
+}

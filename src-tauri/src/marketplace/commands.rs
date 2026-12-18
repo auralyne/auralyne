@@ -200,6 +200,10 @@ pub async fn mp_list_catalog(state: State<'_, AppState>) -> Result<Vec<Marketpla
     let (mut models, _status) = enriched_models(&state).await?;
     let dir = models_dir_of(&state).await;
     mark_installed(&mut models, &dir);
+    // Duplicate re-uploads (same base model, other publisher) are
+    // hidden from browsing — their quants were merged into the
+    // canonical entry; detail still resolves them by id.
+    models.retain(|m| m.duplicate_of.is_none());
     // Precompute each score once (sort_by_cached_key) instead of
     // re-scoring inside the comparator — O(n) instead of O(n log n).
     models.sort_by_cached_key(|m| -(recommendation::score_value(m) as i64));
@@ -246,6 +250,7 @@ pub async fn mp_discover(state: State<'_, AppState>) -> Result<DiscoverPayload, 
     maybe_auto_sync_catalog(&mp_state(&state), &status);
     let hw = hardware::snapshot();
     let mut models = models;
+    models.retain(|m| m.duplicate_of.is_none());
     let dir = models_dir_of(&state).await;
     mark_installed(&mut models, &dir);
 
@@ -325,6 +330,8 @@ pub struct CategoryInfo {
 #[tauri::command]
 pub async fn mp_categories(state: State<'_, AppState>) -> Result<Vec<CategoryInfo>, String> {
     let (models, _s) = enriched_models(&state).await?;
+    let models: Vec<MarketplaceModel> = models.into_iter()
+        .filter(|m| m.duplicate_of.is_none()).collect();
     let remote = mp_state(&state).catalog.categories();
     // Remote categories.json replaces the built-in list when present —
     // the "compatible" pseudo-category is always appended.
@@ -389,6 +396,7 @@ pub async fn mp_category_models(state: State<'_, AppState>, category: String) ->
     let (mut models, _s) = enriched_models(&state).await?;
     let dir = models_dir_of(&state).await;
     mark_installed(&mut models, &dir);
+    models.retain(|m| m.duplicate_of.is_none());
 
     let filtered: Vec<MarketplaceModel> = if category == "compatible" {
         models.into_iter().filter(|m| m.quantizations.iter()

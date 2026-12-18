@@ -1,0 +1,170 @@
+{
+  "id": "ggml-org__deepseek-v4.1-flash-1214-gguf",
+  "name": "DeepSeek-V4.1-Flash-1214-GGUF",
+  "publisher": "ggml-org",
+  "description": "DeepSeek-V4.1-Flash-1214",
+  "repo_id": "ggml-org/DeepSeek-V4.1-Flash-1214-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "image-text-to-text",
+    "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "deepseek",
+  "is_moe": true,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K-00001-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K-00001-of-00006.gguf",
+          "size_bytes": 5779040,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K-00002-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K-00002-of-00006.gguf",
+          "size_bytes": 73822374976,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K-00003-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K-00003-of-00006.gguf",
+          "size_bytes": 72902249568,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K-00004-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K-00004-of-00006.gguf",
+          "size_bytes": 68443179904,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K-00005-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K-00005-of-00006.gguf",
+          "size_bytes": 110595290592,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K-00006-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K-00006-of-00006.gguf",
+          "size_bytes": 9050416192,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 334819290272
+    },
+    {
+      "name": "Q2_K_S",
+      "files": [
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K_S-00001-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K_S-00001-of-00006.gguf",
+          "size_bytes": 5779040,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K_S-00002-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K_S-00002-of-00006.gguf",
+          "size_bytes": 60940618816,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K_S-00003-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K_S-00003-of-00006.gguf",
+          "size_bytes": 60940618848,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K_S-00004-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K_S-00004-of-00006.gguf",
+          "size_bytes": 56481549184,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K_S-00005-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K_S-00005-of-00006.gguf",
+          "size_bytes": 110595290592,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "DeepSeek-V4.1-Flash-1214-Q2_K_S-00006-of-00006.gguf",
+          "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF/resolve/82dd7161eb985b16fb3035f434a359398c3888fa/DeepSeek-V4.1-Flash-1214-Q2_K_S-00006-of-00006.gguf",
+          "size_bytes": 9050416192,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 298014272672
+    }
+  ],
+  "recommended_quant": "Q2_K",
+  "license": "mit",
+  "website": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 7226,
+  "likes": 2,
+  "last_modified": "2026-12-14T21:26:35.000Z",
+  "hardware_min_ram_gb": 300,
+  "hardware_rec_vram_gb": 302,
+  "notes": "HF: 7,226 downloads, 2 likes · curated"
+}

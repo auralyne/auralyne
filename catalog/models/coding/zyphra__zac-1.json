@@ -1,0 +1,113 @@
+{
+  "id": "zyphra__zac-1",
+  "name": "ZAC-1",
+  "publisher": "Zyphra",
+  "description": "ZAC-1 (Zyphra Audio Codec 1)",
+  "repo_id": "Zyphra/ZAC-1",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "pytorch",
+    "safetensors",
+    "gguf",
+    "zac",
+    "audio",
+    "audio-codec",
+    "speech",
+    "neural-codec",
+    "zonos3",
+    "transformers"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "gguf/zac-1-decoder-full_mr-f16.gguf",
+          "url": "https://huggingface.co/Zyphra/ZAC-1/resolve/3acf2d66a636d03881d23115ddf05c20b02ae2d8/gguf/zac-1-decoder-full_mr-f16.gguf",
+          "size_bytes": 2199903264,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 2199903264
+    },
+    {
+      "name": "F16",
+      "files": [
+        {
+          "filename": "gguf/zac-1-decoder-keep2_plain-f16.gguf",
+          "url": "https://huggingface.co/Zyphra/ZAC-1/resolve/3acf2d66a636d03881d23115ddf05c20b02ae2d8/gguf/zac-1-decoder-keep2_plain-f16.gguf",
+          "size_bytes": 452325408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 452325408
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "gguf/zac-1-encoder-f32.gguf",
+          "url": "https://huggingface.co/Zyphra/ZAC-1/resolve/3acf2d66a636d03881d23115ddf05c20b02ae2d8/gguf/zac-1-encoder-f32.gguf",
+          "size_bytes": 4034646336,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4034646336
+    },
+    {
+      "name": "F32",
+      "files": [
+        {
+          "filename": "gguf/zac-1-ssl-teacher-f32.gguf",
+          "url": "https://huggingface.co/Zyphra/ZAC-1/resolve/3acf2d66a636d03881d23115ddf05c20b02ae2d8/gguf/zac-1-ssl-teacher-f32.gguf",
+          "size_bytes": 1548700032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 1548700032
+    }
+  ],
+  "recommended_quant": "F16",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/Zyphra/ZAC-1",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 94,
+  "likes": 4,
+  "last_modified": "2026-12-18T15:12:06.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 94 downloads, 4 likes · curated"
+}

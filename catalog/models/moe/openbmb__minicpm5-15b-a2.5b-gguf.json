@@ -1,0 +1,99 @@
+{
+  "id": "openbmb__minicpm5-15b-a2.5b-gguf",
+  "name": "MiniCPM5-15B-A2.5B-GGUF",
+  "publisher": "openbmb",
+  "description": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model in the MiniCPM5 series, designed for on-device agents.",
+  "repo_id": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+  "categories": [
+    "coding",
+    "reasoning"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "minicpm",
+    "minicpm5",
+    "moe",
+    "text-generation",
+    "long-context",
+    "tool-calling",
+    "on-device",
+    "edge-ai",
+    "en",
+    "zh"
+  ],
+  "architecture": null,
+  "is_moe": true,
+  "total_params_b": 15.0,
+  "active_params_b": 2.5,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "MiniCPM5-15B-A2.5B-BF16.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/b88a7997e986940c7c55bb6f584ff73d2322ae66/MiniCPM5-15B-A2.5B-BF16.gguf",
+          "size_bytes": 30028199968,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 30028199968
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "MiniCPM5-15B-A2.5B-Q8_0.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/b88a7997e986940c7c55bb6f584ff73d2322ae66/MiniCPM5-15B-A2.5B-Q8_0.gguf",
+          "size_bytes": 15971711008,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15971711008
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/b88a7997e986940c7c55bb6f584ff73d2322ae66/MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+          "size_bytes": 9115883936,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9115883936
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 21,
+  "is_new": true,
+  "downloads": 314538,
+  "likes": 439,
+  "last_modified": "2026-12-14T09:02:25.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 314,538 downloads, 439 likes · curated"
+}

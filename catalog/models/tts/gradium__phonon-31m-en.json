@@ -1,0 +1,83 @@
+{
+  "id": "gradium__phonon-31m-en",
+  "name": "phonon-31m-en",
+  "publisher": "gradium",
+  "description": "**High-quality Text-to-Speech, on your device.**",
+  "repo_id": "gradium/phonon-31m-en",
+  "categories": [
+    "lightweight",
+    "tts"
+  ],
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "gradium_phonon_tts",
+    "text-to-audio",
+    "text-to-speech",
+    "tts",
+    "streaming",
+    "on-device",
+    "phonon",
+    "en",
+    "endpoints_compatible"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.031,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "model.q4k.gguf",
+          "url": "https://huggingface.co/gradium/phonon-31m-en/resolve/0a1604157a6c659480e779361a61f809451d0d49/model.q4k.gguf",
+          "size_bytes": 55075168,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 55075168
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-31m-en/resolve/0a1604157a6c659480e779361a61f809451d0d49/model.q8.gguf",
+          "size_bytes": 64512352,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 64512352
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/gradium/phonon-31m-en",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 11,
+  "is_new": true,
+  "downloads": 486573,
+  "likes": 220,
+  "last_modified": "2026-12-08T19:04:14.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 486,573 downloads, 220 likes · curated"
+}

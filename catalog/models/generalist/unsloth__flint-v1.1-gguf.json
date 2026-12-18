@@ -1,0 +1,225 @@
+{
+  "id": "unsloth__flint-v1.1-gguf",
+  "name": "flint-v1.1-GGUF",
+  "publisher": "unsloth",
+  "description": "Read our How to [Run Flint Guide!](https://unsloth.ai/docs/models/flint)",
+  "repo_id": "unsloth/flint-v1.1-GGUF",
+  "categories": [
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "flint",
+    "unsloth",
+    "text-generation",
+    "base_model:RecursiveSI/flint-v1.1",
+    "base_model:quantized:RecursiveSI/flint-v1.1",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 39.8,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "BF16/flint-v1.1-BF16-00001-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/BF16/flint-v1.1-BF16-00001-of-00003.gguf",
+          "size_bytes": 5421536,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/flint-v1.1-BF16-00002-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/BF16/flint-v1.1-BF16-00002-of-00003.gguf",
+          "size_bytes": 49607140512,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/flint-v1.1-BF16-00003-of-00003.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/BF16/flint-v1.1-BF16-00003-of-00003.gguf",
+          "size_bytes": 30013200576,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 79625762624
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "flint-v1.1-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-Q8_0.gguf",
+          "size_bytes": 42350360320,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42350360320
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-Q6_K_XL.gguf",
+          "size_bytes": 36369282816,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 36369282816
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-Q5_K_XL.gguf",
+          "size_bytes": 29968774912,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29968774912
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-Q4_K_XL.gguf",
+          "size_bytes": 25105479424,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25105479424
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-Q3_K_XL.gguf",
+          "size_bytes": 18544260864,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18544260864
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-IQ1_M.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-IQ1_M.gguf",
+          "size_bytes": 11401524992,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11401524992
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-IQ2_XXS.gguf",
+          "size_bytes": 11904874240,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11904874240
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-Q2_K_XL.gguf",
+          "size_bytes": 13611491072,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13611491072
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "flint-v1.1-UD-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/resolve/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-UD-IQ3_XXS.gguf",
+          "size_bytes": 14584710912,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14584710912
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/flint-v1.1-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": true,
+  "downloads": 97692,
+  "likes": 103,
+  "last_modified": "2026-12-02T17:15:23.000Z",
+  "hardware_min_ram_gb": 13,
+  "hardware_rec_vram_gb": 15,
+  "notes": "HF: 97,692 downloads, 103 likes · curated"
+}

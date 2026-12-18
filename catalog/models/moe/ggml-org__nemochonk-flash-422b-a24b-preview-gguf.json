@@ -1,0 +1,116 @@
+{
+  "id": "ggml-org__nemochonk-flash-422b-a24b-preview-gguf",
+  "name": "NemoChonk-Flash-422B-A24B-Preview-GGUF",
+  "publisher": "ggml-org",
+  "description": "Mistral 5 Flash Preview",
+  "repo_id": "ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "base_model:quantized:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": true,
+  "total_params_b": 422.0,
+  "active_params_b": 24.0,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "MXFP4",
+      "files": [
+        {
+          "filename": "NemoChonk-Flash-422B-A24B-Preview-MXFP4-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/resolve/6c3cdb9e1ca309873adb21e846cb5bbd31521528/NemoChonk-Flash-422B-A24B-Preview-MXFP4-00001-of-00003.gguf",
+          "size_bytes": 98845376032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NemoChonk-Flash-422B-A24B-Preview-MXFP4-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/resolve/6c3cdb9e1ca309873adb21e846cb5bbd31521528/NemoChonk-Flash-422B-A24B-Preview-MXFP4-00002-of-00003.gguf",
+          "size_bytes": 98826193408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NemoChonk-Flash-422B-A24B-Preview-MXFP4-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/resolve/6c3cdb9e1ca309873adb21e846cb5bbd31521528/NemoChonk-Flash-422B-A24B-Preview-MXFP4-00003-of-00003.gguf",
+          "size_bytes": 57436564960,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 255108134400
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "NemoChonk-Flash-422B-A24B-Preview-IQ2_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/resolve/6c3cdb9e1ca309873adb21e846cb5bbd31521528/NemoChonk-Flash-422B-A24B-Preview-IQ2_M-00001-of-00003.gguf",
+          "size_bytes": 63304941568,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NemoChonk-Flash-422B-A24B-Preview-IQ2_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/resolve/6c3cdb9e1ca309873adb21e846cb5bbd31521528/NemoChonk-Flash-422B-A24B-Preview-IQ2_M-00002-of-00003.gguf",
+          "size_bytes": 59586382592,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "NemoChonk-Flash-422B-A24B-Preview-IQ2_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/resolve/6c3cdb9e1ca309873adb21e846cb5bbd31521528/NemoChonk-Flash-422B-A24B-Preview-IQ2_M-00003-of-00003.gguf",
+          "size_bytes": 34818889120,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 157710213280
+    }
+  ],
+  "recommended_quant": "MXFP4",
+  "license": "other",
+  "website": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 2482,
+  "likes": 2,
+  "last_modified": "2026-12-18T00:52:34.000Z",
+  "hardware_min_ram_gb": 159,
+  "hardware_rec_vram_gb": 161,
+  "notes": "HF: 2,482 downloads, 2 likes · curated"
+}

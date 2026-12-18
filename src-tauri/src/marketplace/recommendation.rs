@@ -53,6 +53,48 @@ const KNOWN_PUBLISHERS: &[&str] = &[
     "sao10k", "teknium", "gryphe", "mythomax", "neversleep",
 ];
 
+/// Official brand publishers — the model maker itself (Qwen, Google,
+/// Meta-Llama, MistralAI, DeepSeek…), as opposed to GGUF quantizers
+/// re-uploading the same weights. Official entries get a dedicated
+/// boost on top of the generic trust signals.
+const OFFICIAL_PUBLISHERS: &[&str] = &[
+    "qwen", "google", "gemma", "meta-llama", "microsoft", "phi",
+    "mistralai", "mixtral", "deepseek", "zai-org", "thudm", "glm",
+    "moonshotai", "kimi", "nvidia", "ibm-granite", "granite",
+    "huggingfacetb", "allenai", "databricks", "snowflake", "upstage",
+    "baai", "01-ai", "liquidai", "lfm", "tencent", "openbmb",
+    "nousresearch", "cognitivecomputations", "stabilityai",
+    "black-forest", "jinaai", "sentence-transformers", "yi-",
+];
+
+/// Generations superseded by current releases — matched against the
+/// lowercased model name. Strong penalty: these are legacy models a
+/// new user should not be pushed toward when a current equivalent
+/// exists (Llama-2 → Llama-4, Qwen2 → Qwen3.8, Gemma-2 → Gemma-4…).
+const OLD_GEN_NEEDLES: &[&str] = &[
+    "llama-2", "llama2", "qwen-2-", "qwen2-", "gemma-2", "gemma2",
+    "phi-2", "phi-3", "phi3", "mistral-7b", "mixtral", "falcon",
+    "pythia", "dolly", "stablelm", "stable-code", "openchat",
+    "zephyr", "wizardlm", "vicuna", "guanaco", "koala", "neural-chat",
+    "starling", "platypus", "airoboros", "everythinglm", "openhermes",
+    "hermes-2", "dolphin-2", "mpt-", "opt-13", "opt-30", "bloom",
+    "gpt-neox", "gpt4all", "baize", "xwin", "tigerbot", "goliath",
+    "samantha", "oasst", "koala-",
+];
+
+/// Still-capable but superseded lines — gentle nudge so fresh
+/// releases (Qwen3.8/4, Gemma-4, Llama-4…) win ties.
+const AGING_NEEDLES: &[&str] = &[
+    "qwen2.5", "qwen2-5", "llama-3.1", "gemma-3", "phi-4-mini",
+];
+
+/// Days since `last_modified` ("YYYY-MM-DD" or RFC3339), if parseable.
+fn days_since_modified(s: Option<&str>) -> Option<i64> {
+    let s = s?;
+    let date = chrono::NaiveDate::parse_from_str(s.get(..10)?, "%Y-%m-%d").ok()?;
+    Some((chrono::Utc::now().date_naive() - date).num_days())
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct ScoredModel {
     #[serde(flatten)]
@@ -148,6 +190,20 @@ fn evaluate(model: &MarketplaceModel) -> (f64, Vec<String>) {
 
     // ---------- Recency (8%) ----------
     if model.is_new { score += 8.0; reasons.push("Nouveauté".into()); }
+    // Publication date: fresh releases get a nudge, multi-year-old
+    // models decay — the catalog keeps them browsable but they must
+    // not outrank current generations on "pertinence".
+    if let Some(days) = days_since_modified(model.last_modified.as_deref()) {
+        if days <= 180 {
+            score += 4.0;
+            reasons.push("Publication récente".into());
+        } else if days > 730 {
+            score *= 0.85;
+            reasons.push("Modèle ancien (publié il y a plus de 2 ans)".into());
+        } else if days > 365 {
+            score *= 0.95;
+        }
+    }
 
     // ---------- Metadata completeness (10%) — real models beat unknown repos ----------
     let mut meta = 0.0;
@@ -159,7 +215,23 @@ fn evaluate(model: &MarketplaceModel) -> (f64, Vec<String>) {
 
     // ---------- Publisher trust ----------
     let pub_l = model.publisher.to_lowercase();
+    // Token-boundary match: "phi" must not fire on "graphite".
+    let pub_norm = pub_l.split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|t| !t.is_empty()).collect::<Vec<_>>().join("-");
+    let pub_has = |needles: &[&str]| needles.iter().any(|k| {
+        let kn = k.split(|c: char| !c.is_ascii_alphanumeric())
+            .filter(|t| !t.is_empty()).collect::<Vec<_>>().join("-");
+        pub_norm == kn
+            || pub_norm.starts_with(&format!("{}-", kn))
+            || pub_norm.ends_with(&format!("-{}", kn))
+            || pub_norm.contains(&format!("-{}-", kn))
+    });
+    let official = pub_has(OFFICIAL_PUBLISHERS);
     let trusted = TRUSTED_PUBLISHERS.iter().any(|k| pub_l.contains(k));
+    if official {
+        score += 8.0;
+        reasons.push("Marque officielle".into());
+    }
     if trusted {
         score += 6.0;
         reasons.push("Éditeur reconnu".into());
@@ -210,10 +282,21 @@ fn evaluate(model: &MarketplaceModel) -> (f64, Vec<String>) {
     if model.vision { score += 3.0; }
     if model.tool_calling == Some(true) { score += 2.0; }
 
+    // ---------- Generational decay ----------
+    // Superseded architectures (Llama-2, Qwen2, Gemma-2, Mixtral…) stay
+    // in the catalog for users who specifically want them, but they
+    // must not outrank current releases on the default sort.
+    let nl = model.name.to_lowercase();
+    if OLD_GEN_NEEDLES.iter().any(|k| nl.contains(k)) {
+        score *= 0.75;
+        reasons.push("Génération ancienne".into());
+    } else if AGING_NEEDLES.iter().any(|k| nl.contains(k)) {
+        score *= 0.92;
+    }
+
     // Community fine-tunes (uncensored/abliterated/heretic merges) are
     // legitimate but rarely the best "known model" pick — nudge them
     // below mainstream releases of similar score.
-    let nl = model.name.to_lowercase();
     if ["uncensored", "abliterated", "heretic", "nsfw"].iter().any(|k| nl.contains(k)) {
         score *= 0.85;
         reasons.push("Variante communautaire".into());

@@ -5,6 +5,7 @@
 pub mod catalog;
 pub mod commands;
 pub mod compatibility;
+pub mod dedupe;
 pub mod download;
 pub mod favorites;
 pub mod family;

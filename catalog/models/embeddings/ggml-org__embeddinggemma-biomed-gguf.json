@@ -1,0 +1,81 @@
+{
+  "id": "ggml-org__embeddinggemma-biomed-gguf",
+  "name": "embeddinggemma-biomed-GGUF",
+  "publisher": "ggml-org",
+  "description": "EmbeddingGemma for Biomedicine",
+  "repo_id": "ggml-org/embeddinggemma-biomed-GGUF",
+  "categories": [
+    "embeddings",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "embedding",
+    "feature-extraction",
+    "base_model:google/embeddinggemma-biomed",
+    "base_model:quantized:google/embeddinggemma-biomed",
+    "endpoints_compatible"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "embeddinggemma-biomed-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/embeddinggemma-biomed-GGUF/resolve/40155151d59681797c8a9500ee9ec8bc0bb91c2e/embeddinggemma-biomed-BF16.gguf",
+          "size_bytes": 557950560,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 557950560
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "embeddinggemma-biomed-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/embeddinggemma-biomed-GGUF/resolve/40155151d59681797c8a9500ee9ec8bc0bb91c2e/embeddinggemma-biomed-Q8_0.gguf",
+          "size_bytes": 309855840,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 309855840
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "other",
+  "website": "https://huggingface.co/ggml-org/embeddinggemma-biomed-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 1167,
+  "likes": 2,
+  "last_modified": "2026-12-17T12:29:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,167 downloads, 2 likes · curated"
+}

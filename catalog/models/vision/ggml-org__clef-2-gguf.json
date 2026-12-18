@@ -1,0 +1,97 @@
+{
+  "id": "ggml-org__clef-2-gguf",
+  "name": "Clef-2-GGUF",
+  "publisher": "ggml-org",
+  "description": "Run it in the Llama app: https://llama.app",
+  "repo_id": "ggml-org/Clef-2-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "decision-model",
+    "image-text-to-text",
+    "base_model:Cloudflare/clef-2",
+    "base_model:quantized:Cloudflare/clef-2",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 35.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Clef-2-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Clef-2-GGUF/resolve/0f829642292033e265c970c513f618e83ae95078/Clef-2-BF16.gguf",
+          "size_bytes": 111311221408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 111311221408
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Clef-2-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Clef-2-GGUF/resolve/0f829642292033e265c970c513f618e83ae95078/Clef-2-Q8_0.gguf",
+          "size_bytes": 49120338272,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 49120338272
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Clef-2-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Clef-2-GGUF/resolve/0f829642292033e265c970c513f618e83ae95078/Clef-2-Q4_K_M.gguf",
+          "size_bytes": 33014210912,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 33014210912
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/Clef-2-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 23603,
+  "likes": 4,
+  "last_modified": "2026-12-14T15:27:25.000Z",
+  "hardware_min_ram_gb": 35,
+  "hardware_rec_vram_gb": 37,
+  "notes": "HF: 23,603 downloads, 4 likes · curated"
+}

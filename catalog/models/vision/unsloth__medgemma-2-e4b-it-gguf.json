@@ -1,0 +1,199 @@
+{
+  "id": "unsloth__medgemma-2-e4b-it-gguf",
+  "name": "medgemma-2-E4B-it-GGUF",
+  "publisher": "unsloth",
+  "description": "Read our How to [Run MedGemma 2 Guide!](https://unsloth.ai/docs/models/medgemma-2)",
+  "repo_id": "unsloth/medgemma-2-E4B-it-GGUF",
+  "categories": [
+    "lightweight",
+    "long-context",
+    "specialized",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gemma4",
+    "medgemma",
+    "unsloth",
+    "medical",
+    "any-to-any",
+    "arxiv:2406.19578",
+    "arxiv:2604.05081",
+    "arxiv:2405.03162",
+    "arxiv:2601.13918",
+    "arxiv:2308.16458",
+    "arxiv:2410.21591"
+  ],
+  "architecture": "gemma",
+  "is_moe": false,
+  "total_params_b": 4.0,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-BF16.gguf",
+          "size_bytes": 15053097952,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15053097952
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-Q6_K_XL.gguf",
+          "size_bytes": 7417351392,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 7417351392
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-Q5_K_XL.gguf",
+          "size_bytes": 6656029920,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6656029920
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-Q4_K_XL.gguf",
+          "size_bytes": 5126245600,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 5126245600
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-Q3_K_XL.gguf",
+          "size_bytes": 4588408032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 4588408032
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-Q2_K_XL.gguf",
+          "size_bytes": 3717111008,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3717111008
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-IQ2_M.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-IQ2_M.gguf",
+          "size_bytes": 3545079008,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3545079008
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-IQ3_XXS.gguf",
+          "size_bytes": 3757405408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 3757405408
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "medgemma-2-E4B-it-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF/resolve/2b6419abdd5464520b48c3e62415c9f18e5dd2c2/medgemma-2-E4B-it-UD-Q8_K_XL.gguf",
+          "size_bytes": 8711507168,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8711507168
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 2,
+  "is_new": true,
+  "downloads": 402137,
+  "likes": 53,
+  "last_modified": "2026-12-03T17:12:18.000Z",
+  "hardware_min_ram_gb": 5,
+  "hardware_rec_vram_gb": 7,
+  "notes": "HF: 402,137 downloads, 53 likes · curated"
+}

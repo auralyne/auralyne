@@ -1,0 +1,67 @@
+{
+  "id": "nvidia__nvidia-nemotron-3.5-bolt-e2b-2gb",
+  "name": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+  "publisher": "nvidia",
+  "description": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+  "repo_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+  "categories": [
+    "lightweight",
+    "long-context"
+  ],
+  "tags": [
+    "transformers",
+    "gguf",
+    "nvidia",
+    "pytorch",
+    "nemotron-3.5",
+    "text-generation",
+    "en",
+    "ar",
+    "bg",
+    "cs",
+    "da",
+    "de"
+  ],
+  "architecture": "nemotron",
+  "is_moe": false,
+  "total_params_b": 2.0,
+  "active_params_b": null,
+  "context_length": 64000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/resolve/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+          "size_bytes": 4094252352,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 4094252352
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 6,
+  "is_new": true,
+  "downloads": 65375,
+  "likes": 124,
+  "last_modified": "2026-12-04T21:38:43.000Z",
+  "hardware_min_ram_gb": 6,
+  "hardware_rec_vram_gb": 8,
+  "notes": "HF: 65,375 downloads, 124 likes · curated"
+}

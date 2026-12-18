@@ -696,6 +696,9 @@ class OnboardingPanel {
         const body = document.getElementById('onb-models-body');
         if (!body) return;
         body.innerHTML = this.modelsBodyHTML();
+        // Fresh <img data-media> placeholders need their src resolved —
+        // without this every progress tick blanks the model logos.
+        this.resolveLogos(body);
         this.bindPhaseEvents();
         this.syncDlButton();
     }

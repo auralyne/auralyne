@@ -1,0 +1,119 @@
+{
+  "id": "tencent__wemm-embedding-omni-9b-gguf",
+  "name": "WeMM-Embedding-Omni-9B-GGUF",
+  "publisher": "tencent",
+  "description": "WeMM-Embedding-Omni-9B-GGUF",
+  "repo_id": "tencent/WeMM-Embedding-Omni-9B-GGUF",
+  "categories": [
+    "coding",
+    "embeddings",
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "qwen3_5",
+    "llama.cpp",
+    "multimodal",
+    "embedding",
+    "quantized",
+    "multimodal-embedding",
+    "audio-embedding",
+    "feature-extraction",
+    "custom_code",
+    "arxiv:2612.15097",
+    "arxiv:2608.24053"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 9.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "language-Q8_0.gguf",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF/resolve/9f7a57ee8e035657055cd7cb7c5c8f1e29575595/language-Q8_0.gguf",
+          "size_bytes": 11354623296,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11354623296
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "language-Q6_K.gguf",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF/resolve/9f7a57ee8e035657055cd7cb7c5c8f1e29575595/language-Q6_K.gguf",
+          "size_bytes": 10184412480,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10184412480
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "language-Q4_K_M.gguf",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF/resolve/9f7a57ee8e035657055cd7cb7c5c8f1e29575595/language-Q4_K_M.gguf",
+          "size_bytes": 9146322240,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 9146322240
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "audio.gguf",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF/resolve/9f7a57ee8e035657055cd7cb7c5c8f1e29575595/audio.gguf",
+          "size_bytes": 2158930752,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 2158930752
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 3152,
+  "likes": 1,
+  "last_modified": "2026-12-14T03:08:39.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 6,
+  "notes": "HF: 3,152 downloads, 1 likes · curated"
+}

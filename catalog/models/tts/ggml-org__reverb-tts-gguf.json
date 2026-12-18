@@ -1,0 +1,81 @@
+{
+  "id": "ggml-org__reverb-tts-gguf",
+  "name": "Reverb-TTS-GGUF",
+  "publisher": "ggml-org",
+  "description": "Run it from the terminal:",
+  "repo_id": "ggml-org/Reverb-TTS-GGUF",
+  "categories": [
+    "lightweight",
+    "tts",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "text-to-speech",
+    "base_model:software-mansion/Reverb-TTS",
+    "base_model:quantized:software-mansion/Reverb-TTS",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 0.3,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Reverb-TTS-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Reverb-TTS-GGUF/resolve/706226c697997cf13153342a684eb642b7700a37/Reverb-TTS-BF16.gguf",
+          "size_bytes": 657953856,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 657953856
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Reverb-TTS-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Reverb-TTS-GGUF/resolve/706226c697997cf13153342a684eb642b7700a37/Reverb-TTS-Q8_0.gguf",
+          "size_bytes": 350674176,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 350674176
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/ggml-org/Reverb-TTS-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 1281,
+  "likes": 0,
+  "last_modified": "2026-12-14T14:59:15.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 1,281 downloads, 0 likes · curated"
+}

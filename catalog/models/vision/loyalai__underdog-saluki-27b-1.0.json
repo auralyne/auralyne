@@ -1,0 +1,69 @@
+{
+  "id": "loyalai__underdog-saluki-27b-1.0",
+  "name": "Underdog-Saluki-27B-1.0",
+  "publisher": "LoyalAI",
+  "description": "Underdog Saluki 27B 1.0",
+  "repo_id": "LoyalAI/Underdog-Saluki-27B-1.0",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "llama.cpp",
+    "2-bit",
+    "tool-calling",
+    "function-calling",
+    "agents",
+    "qwen3.8",
+    "text-generation",
+    "en",
+    "base_model:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "base_model:quantized:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "endpoints_compatible"
+  ],
+  "architecture": "qwen3",
+  "is_moe": false,
+  "total_params_b": 27.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Underdog-Saluki-27B-1.0-IQ2-mix.gguf",
+          "url": "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0/resolve/d258ed882da9a5105cc9dfce55af15b6cb63ae62/Underdog-Saluki-27B-1.0-IQ2-mix.gguf",
+          "size_bytes": 7898369152,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 7898369152
+    }
+  ],
+  "recommended_quant": "unknown",
+  "license": "cc-by-nc-4.0",
+  "website": "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 34,
+  "is_new": true,
+  "downloads": 498773,
+  "likes": 693,
+  "last_modified": "2026-12-18T15:06:23.000Z",
+  "hardware_min_ram_gb": 9,
+  "hardware_rec_vram_gb": 11,
+  "notes": "HF: 498,773 downloads, 693 likes · curated"
+}

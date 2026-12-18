@@ -1,0 +1,255 @@
+{
+  "id": "unsloth__medgemma-2-26b-a4b-it-gguf",
+  "name": "medgemma-2-26B-A4B-it-GGUF",
+  "publisher": "unsloth",
+  "description": "Read our How to [Run MedGemma 2 Guide!](https://unsloth.ai/docs/models/medgemma-2)",
+  "repo_id": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+  "categories": [
+    "long-context",
+    "specialized",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "gemma4",
+    "medgemma",
+    "unsloth",
+    "medical",
+    "image-text-to-text",
+    "arxiv:2406.19578",
+    "arxiv:2604.05081",
+    "arxiv:2405.03162",
+    "arxiv:2601.13918",
+    "arxiv:2308.16458",
+    "arxiv:2410.21591"
+  ],
+  "architecture": "gemma",
+  "is_moe": true,
+  "total_params_b": 26.0,
+  "active_params_b": 4.0,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "BF16/medgemma-2-26B-A4B-it-BF16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/BF16/medgemma-2-26B-A4B-it-BF16-00001-of-00002.gguf",
+          "size_bytes": 49923215648,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "BF16/medgemma-2-26B-A4B-it-BF16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/BF16/medgemma-2-26B-A4B-it-BF16-00002-of-00002.gguf",
+          "size_bytes": 581922272,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 50505137920
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q6_K_XL.gguf",
+          "size_bytes": 23295391552,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 23295391552
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q5_K_XL.gguf",
+          "size_bytes": 21217769280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 21217769280
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf",
+          "size_bytes": 17010980672,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17010980672
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q3_K_M.gguf",
+          "size_bytes": 12728374080,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12728374080
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q3_K_XL.gguf",
+          "size_bytes": 12907061952,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12907061952
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-IQ2_XXS.gguf",
+          "size_bytes": 9922307520,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9922307520
+    },
+    {
+      "name": "IQ3_S",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-IQ3_S.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-IQ3_S.gguf",
+          "size_bytes": 11416419392,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11416419392
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q2_K_XL.gguf",
+          "size_bytes": 10546818880,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10546818880
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-IQ2_M.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-IQ2_M.gguf",
+          "size_bytes": 10014755392,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10014755392
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-IQ3_XXS.gguf",
+          "size_bytes": 11289541696,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11289541696
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "medgemma-2-26B-A4B-it-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF/resolve/355d36e82e0e1758b3c956f283d9352ea75d6d15/medgemma-2-26B-A4B-it-UD-Q8_K_XL.gguf",
+          "size_bytes": 27636233024,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27636233024
+    }
+  ],
+  "recommended_quant": "Q6_K",
+  "license": "other",
+  "website": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 8,
+  "is_new": true,
+  "downloads": 766299,
+  "likes": 165,
+  "last_modified": "2026-12-03T17:12:17.000Z",
+  "hardware_min_ram_gb": 11,
+  "hardware_rec_vram_gb": 13,
+  "notes": "HF: 766,299 downloads, 165 likes · curated"
+}
