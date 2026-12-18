@@ -4,13 +4,13 @@
 
 1. Bump version in `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` (+ `Cargo.lock` via `cargo check`).
 2. Commit, push `main`, tag `auralyne-release-X.Y.Z`, push tag.
-3. `npm run tauri build` (needs `dev-tauri.local.bat` env + MSVC `vcvars64`) → produces `src-tauri/target/release/bundle/{msi,nsis}/Auralyne_X.Y.Z_*`.
-4. Create GitHub release for the tag, then upload assets. **The README "Download" buttons use `releases/latest/download/<fixed-name>` — every release MUST include these unversioned alias assets:**
-   - `Auralyne-Setup.exe` (alias of `Auralyne_X.Y.Z_x64-setup.exe`)
+3. Trigger `.github/workflows/release-windows.yml` AND `.github/workflows/release-linux.yml` (`workflow_dispatch` on windows-latest / ubuntu-22.04) — installers are built by GitHub Actions, NOT locally. Both read the Google OAuth client from repo Variables `AURALYNE_GOOGLE_CLIENT_ID` / `AURALYNE_GOOGLE_CLIENT_SECRET` (same values as `dev-tauri.local.bat`).
+4. Download the `auralyne-windows` and `auralyne-linux` artifacts, unzip, create GitHub release for the tag, then upload assets. **The README "Download" buttons use `releases/latest/download/<fixed-name>` — every release MUST include these unversioned alias assets:**
+   - `Auralyne-Setup.exe` (alias of `Auralyne_X.Y.Z_x64-setup.exe`, from the NSIS bundle)
+   - `Auralyne_X.Y.Z_x64_en-US.msi` (MSI bundle, versioned name only)
    - `Auralyne.AppImage`, `auralyne.deb`, `auralyne.rpm` (aliases of the versioned Linux bundles)
    - `auralyne-linux.zip` (the workflow artifact zip)
    Versioned names are uploaded alongside for archival.
-5. Trigger `.github/workflows/release-linux.yml` (`workflow_dispatch`, ubuntu-22.04), download the `auralyne-linux` artifact, unzip, upload its 3 bundles under both versioned and unversioned names.
 
 ## Build/test commands
 
