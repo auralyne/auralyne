@@ -255,18 +255,25 @@ pub fn decode_chunk(payload: &str) -> Vec<NormalizedEvent> {
             if let Some(delta) = choice.get("delta") {
                 // Reasoning: providers use reasoning_content (DeepSeek),
                 // reasoning (OpenRouter), or reasoning_details summaries.
+                // OpenRouter sends `reasoning` AND `reasoning_details[].text`
+                // carrying the SAME deltas — take the first non-empty source
+                // only, otherwise every thought would stream twice.
+                let mut reasoning_hit = false;
                 for key in ["reasoning_content", "reasoning"] {
                     if let Some(r) = delta.get(key).and_then(|v| v.as_str()) {
                         if !r.is_empty() {
                             events.push(NormalizedEvent::Reasoning(r.to_string()));
+                            reasoning_hit = true;
                         }
                     }
                 }
-                if let Some(details) = delta.get("reasoning_details").and_then(|d| d.as_array()) {
-                    for d in details {
-                        if let Some(t) = d.get("text").and_then(|v| v.as_str()) {
-                            if !t.is_empty() {
-                                events.push(NormalizedEvent::Reasoning(t.to_string()));
+                if !reasoning_hit {
+                    if let Some(details) = delta.get("reasoning_details").and_then(|d| d.as_array()) {
+                        for d in details {
+                            if let Some(t) = d.get("text").and_then(|v| v.as_str()) {
+                                if !t.is_empty() {
+                                    events.push(NormalizedEvent::Reasoning(t.to_string()));
+                                }
                             }
                         }
                     }

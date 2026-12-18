@@ -192,22 +192,55 @@ fn openai_decodes_content_and_reasoning() {
 
 #[test]
 fn openai_decodes_reasoning_details_and_reasoning_alias() {
+    // `reasoning` alias alone works (OpenRouter-style).
+    let events = decode_openai(
+        &json!({"choices": [{"delta": {"reasoning": "via reasoning key"}}]}).to_string(),
+    );
+    assert!(events.iter().any(|e| matches!(e, NormalizedEvent::Reasoning(r) if r == "via reasoning key")));
+
+    // `reasoning_details` alone works (structured-reasoning providers).
     let events = decode_openai(
         &json!({"choices": [{"delta": {
-            "reasoning": "via reasoning key",
             "reasoning_details": [{"text": "via details"}]
         }}]})
         .to_string(),
     );
-    let reasoning: Vec<&str> = events
+    assert!(events.iter().any(|e| matches!(e, NormalizedEvent::Reasoning(r) if r == "via details")));
+}
+
+#[test]
+fn openai_reasoning_sources_are_not_duplicated() {
+    // OpenRouter sends `reasoning` AND `reasoning_details[].text` with the
+    // SAME delta — only one source may emit or every thought streams twice.
+    let events = decode_openai(
+        &json!({"choices": [{"delta": {
+            "reasoning": "same text",
+            "reasoning_details": [{"text": "same text"}]
+        }}]})
+        .to_string(),
+    );
+    let count = events
+        .iter()
+        .filter(|e| matches!(e, NormalizedEvent::Reasoning(r) if r == "same text"))
+        .count();
+    assert_eq!(count, 1);
+
+    // reasoning_content wins over reasoning when both are present.
+    let events = decode_openai(
+        &json!({"choices": [{"delta": {
+            "reasoning_content": "deepseek style",
+            "reasoning": "other"
+        }}]})
+        .to_string(),
+    );
+    let texts: Vec<&str> = events
         .iter()
         .filter_map(|e| match e {
             NormalizedEvent::Reasoning(r) => Some(r.as_str()),
             _ => None,
         })
         .collect();
-    assert!(reasoning.contains(&"via reasoning key"));
-    assert!(reasoning.contains(&"via details"));
+    assert_eq!(texts, vec!["deepseek style", "other"]);
 }
 
 #[test]
@@ -701,6 +734,81 @@ fn store_models_cache_roundtrip() {
     db.replace_api_provider_models("p1", "Provider p1", &[api_model("p1", "only-one")])
         .unwrap();
     assert_eq!(db.list_api_provider_models("p1").unwrap().len(), 1);
+}
+
+// ---------- Live provider smoke test (opt-in, never committed keys) ----------
+
+/// End-to-end check against a REAL provider. Skipped by default; run with:
+///   AURALYNE_LIVE_PROVIDER_KEY=sk-or-... cargo test live_openrouter -- --ignored
+/// The key comes from the environment only — never hardcode it here.
+#[tokio::test]
+#[ignore]
+async fn live_openrouter_smoke() {
+    let key = std::env::var("AURALYNE_LIVE_PROVIDER_KEY")
+        .expect("set AURALYNE_LIVE_PROVIDER_KEY to run the live smoke test");
+
+    let conn = ProviderConnection {
+        id: "openrouter".to_string(), // preset slug → OpenRouter headers
+        name: "OpenRouter".to_string(),
+        protocol: ApiProtocol::OpenAiCompat,
+        base_url: "https://openrouter.ai/api/v1".to_string(),
+        enabled: true,
+        api_key: key,
+        has_key: true,
+        created_at: String::new(),
+        updated_at: String::new(),
+    };
+    let model = ApiModelInfo {
+        provider_id: "openrouter".to_string(),
+        provider_name: "OpenRouter".to_string(),
+        model_id: std::env::var("AURALYNE_LIVE_MODEL")
+            .unwrap_or_else(|_| "openrouter/free".to_string()),
+        display_name: String::new(),
+        protocol: ApiProtocol::OpenAiCompat,
+        capabilities: ApiModelCapabilities::default(),
+        fetched_at: String::new(),
+    };
+    let registry = Arc::new(std::sync::Mutex::new(crate::core::ToolRegistry::new()));
+    let client = super::client::ApiClient::new(
+        &conn,
+        Some(&model),
+        registry,
+        crate::core::InferenceParams::default(),
+        false,
+    );
+
+    // 1) Catalog fetch must succeed and return a non-trivial model list.
+    let models = client.fetch_models().await.expect("fetch_models failed");
+    assert!(models.len() > 100, "expected OpenRouter catalog, got {}", models.len());
+    println!("[LIVE] catalog: {} models", models.len());
+
+    // 2) Streaming generation end-to-end.
+    let cancelled = Arc::new(TokioMutex::new(false));
+    let (content, reasoning, tools, _ep, _lwr, end) = client
+        .generate_stream(
+            vec![json!({"role": "user", "content": "Reply with exactly: PONG"})],
+            false,
+            cancelled,
+            |_chunk, _is_reasoning| {},
+            false, // no tools — pure text path
+            crate::core::OperationMode::Ask,
+            &[],
+            false,
+            0,
+            false,
+            false,
+            None,
+        )
+        .await
+        .expect("generate_stream failed");
+
+    println!("[LIVE] content={:?} reasoning_len={} end={:?}",
+        content.chars().take(80).collect::<String>(),
+        reasoning.as_ref().map(|r| r.len()).unwrap_or(0),
+        end);
+    assert!(content.to_uppercase().contains("PONG"), "unexpected content: {}", content);
+    assert!(tools.is_empty());
+    assert!(matches!(end, GenerationEndReason::Normal | GenerationEndReason::StopSequence));
 }
 
 #[test]
