@@ -275,6 +275,25 @@ async fn fit_report_for_model(
 pub async fn get_model_vision_capability(
     state: State<'_, AppState>,
 ) -> Result<serde_json::Value, String> {
+    // API engine: capabilities come from the provider catalog entry.
+    // Video/audio attachments are not part of the API wire protocols.
+    {
+        let engine = state.engine_guard().await;
+        if let Some(caps) = engine.api_model_capabilities() {
+            let s = |c: &crate::core::CapabilityStatus| format!("{:?}", c);
+            return Ok(serde_json::json!({
+                "status": s(&caps.vision),
+                "requires_mmproj": false,
+                "mmproj_available": false,
+                "modalities": {
+                    "image": s(&caps.vision),
+                    "video": "Unsupported",
+                    "audio": "Unsupported",
+                },
+                "engine": "api",
+            }));
+        }
+    }
     let model_name = state.current_model.lock().await.clone();
     let models_dir = state.model_downloader.models_dir.clone();
     let Some(model_path) =

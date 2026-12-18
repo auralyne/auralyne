@@ -3,6 +3,7 @@ import { conversationService } from '../services/conversation/ConversationServic
 import { workspaceService } from '../services/workspace/WorkspaceService.js';
 import { messageService } from '../services/message/MessageService.js';
 import { modelService } from '../services/model/ModelService.js';
+import { providerService } from '../services/provider/ProviderService.js';
 import { attachmentService } from '../services/attachment/AttachmentService.js';
 import { settingsPanel } from '../ui/components/SettingsPanel.js';
 import { marketplacePanel } from '../ui/components/MarketplacePanel.js';
@@ -2219,8 +2220,15 @@ class AuralyneApp {
                 </div>
             </div>`).join('');
         try {
-            const models = await modelService.discover();
-            console.log('Models received:', models);
+            const [models, apiModels, engineStatus] = await Promise.all([
+                modelService.discover(),
+                providerService.models().catch(() => []),
+                providerService.engineStatus().catch(() => null),
+            ]);
+            console.log('Models received:', models, '| API models:', apiModels?.length);
+            this.apiModels = Array.isArray(apiModels) ? apiModels : [];
+            this.engineStatus = engineStatus;
+            this.engineKind = engineStatus?.kind || 'local';
             this.renderModelPickerList(models);
         } catch (error) {
             console.error('Failed to load models for picker:', error);
@@ -2238,27 +2246,71 @@ class AuralyneApp {
         const modelPickerList = document.getElementById('model-picker-list');
         if (!modelPickerList) return;
 
-        if (!models || models.length === 0) {
+        const localModels = models || [];
+        const apiModels = this.apiModels || [];
+        if (localModels.length === 0 && apiModels.length === 0) {
             modelPickerList.innerHTML = '<div class="model-picker-empty">No models available</div>';
             return;
         }
 
-        let html = '';
-        models.forEach(model => {
-            const displayName = formatModelDisplayName(model.name);
-            const currentDisplayName = formatModelDisplayName(this.currentModel);
-            const isActive = displayName === currentDisplayName;
-            const esc = displayName.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-            html += `
-                <div class="model-picker-item ${isActive ? 'active' : ''}" data-model="${model.name}" data-provider="auralyne" title="${esc}">
-                    <span class="model-picker-glyph"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
-                    <span class="model-name">${esc}</span>
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        const checkSvg = `
                     <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
                         <path d="M3 8L6 11L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-            `;
-        });
+                    </svg>`;
+        const localGlyph = `<span class="model-picker-glyph"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>`;
+        const apiGlyph = `<span class="model-picker-glyph"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>`;
+
+        const currentDisplayName = formatModelDisplayName(this.currentModel);
+        const engineApiActive = this.engineStatus?.kind === 'api';
+
+        let html = '';
+
+        // ---- Section 1: local models (llama.cpp) ----
+        if (localModels.length > 0) {
+            html += `<div class="model-picker-section">${t('Local models')}</div>`;
+            localModels.forEach(model => {
+                const displayName = formatModelDisplayName(model.name);
+                const isActive = !engineApiActive && displayName === currentDisplayName;
+                const label = esc(displayName);
+                html += `
+                <div class="model-picker-item ${isActive ? 'active' : ''}" data-kind="local" data-model="${esc(model.name)}" data-provider="auralyne" title="${label}">
+                    ${localGlyph}
+                    <span class="model-name">${label}</span>
+                    ${checkSvg}
+                </div>`;
+            });
+        }
+
+        // ---- Section 2: API models (BYOK providers) ----
+        if (apiModels.length > 0) {
+            html += `<div class="model-picker-section">${t('API models')}</div>`;
+            // Group by provider for readability when several providers
+            // expose similarly-named models.
+            const byProvider = new Map();
+            apiModels.forEach(m => {
+                const key = m.provider_name || m.provider_id;
+                if (!byProvider.has(key)) byProvider.set(key, []);
+                byProvider.get(key).push(m);
+            });
+            for (const [providerName, models] of byProvider) {
+                html += `<div class="model-picker-provider">${esc(providerName)}</div>`;
+                models.forEach(m => {
+                    const isActive = engineApiActive
+                        && this.engineStatus?.provider_id === m.provider_id
+                        && this.engineStatus?.model_id === m.model_id;
+                    const label = esc(m.display_name || m.model_id);
+                    const title = `${providerName} · ${m.model_id}`;
+                    html += `
+                <div class="model-picker-item ${isActive ? 'active' : ''}" data-kind="api" data-model="${esc(m.model_id)}" data-provider="${esc(m.provider_id)}" data-label="${esc(m.display_name || m.model_id)}" title="${esc(title)}">
+                    ${apiGlyph}
+                    <span class="model-name">${label}</span>
+                    <span class="model-picker-badge">${esc(providerName)}</span>
+                    ${checkSvg}
+                </div>`;
+                });
+            }
+        }
 
         modelPickerList.innerHTML = html;
 
@@ -2284,6 +2336,8 @@ class AuralyneApp {
                 e.stopPropagation();
                 const modelName = item.dataset.model;
                 const provider = item.dataset.provider;
+                const kind = item.dataset.kind || 'local';
+                const apiLabel = item.dataset.label || modelName;
 
                 // Close the sheet immediately: selectModel blocks until the
                 // new model finishes loading, which can take tens of seconds.
@@ -2293,7 +2347,11 @@ class AuralyneApp {
                     modelPickerTrigger.setAttribute('aria-expanded', 'false');
                 }
 
-                await this.selectModel(modelName, modelName, provider);
+                if (kind === 'api') {
+                    await this.selectApiModelEntry(provider, modelName, apiLabel);
+                } else {
+                    await this.selectModel(modelName, modelName, provider);
+                }
                 if (this.modelStatus === 'ready') {
                     await this.clearCurrentConversationModelPin();
                 }
@@ -3147,7 +3205,9 @@ class AuralyneApp {
             // sending still works (the first message spawns the server).
             this.modelStatus = (switchResult && switchResult.server_running === false) ? 'loading' : 'ready';
             this.isSwitchingModel = false;
+            this.engineKind = 'local';
             this.updateSendButtonState();
+            this.updateEngineCapabilityToggles(this._lastCapabilities);
 
             // The health check may have fired while isSwitchingModel was still
             // true and skipped the queue; dispatch pending messages now.
@@ -3172,6 +3232,47 @@ class AuralyneApp {
         }
     }
     
+    // Select an API (BYOK) model. The backend stops llama.cpp, persists the
+    // engine selection, and switches the generation path — no local server
+    // boot is needed, so the model is usable immediately.
+    async selectApiModelEntry(providerId, modelId, displayName) {
+        const entry = (this.apiModels || []).find(m => m.provider_id === providerId && m.model_id === modelId);
+        const providerName = entry?.provider_name || providerId;
+        const fullLabel = `${providerName} / ${displayName}`;
+        try {
+            this.currentModel = fullLabel;
+            this.baseModel = fullLabel;
+            this._visionCapable = null;
+            this.engineKind = 'api';
+            this.modelStatus = 'loading';
+            this.isSwitchingModel = true;
+            this.updateCurrentModelDisplay();
+            this.updateSendButtonState();
+
+            await providerService.selectApi(providerId, modelId);
+
+            this.modelStatus = 'ready';
+            this.isSwitchingModel = false;
+            this.updateSendButtonState();
+            this.flushModelQueue();
+            // Reflect the engine switch in the picker toggles immediately;
+            // updateThinkingModeForModel refines them once caps arrive.
+            this.updateEngineCapabilityToggles(this._lastCapabilities);
+            await this.updateThinkingModeForModel();
+            this.loadModelsForPicker();
+        } catch (error) {
+            console.error('Failed to select API model:', error);
+            notifications.error({
+                title: t('Failed to select model'),
+                description: String(error && error.message ? error.message : error),
+                duration: 10000,
+            });
+            this.modelStatus = 'error';
+            this.isSwitchingModel = false;
+            this.updateSendButtonState();
+        }
+    }
+
     async selectRecommendedModel(profile) {
         try {
             await modelService.enableAutomaticRouting();
@@ -4083,6 +4184,16 @@ class AuralyneApp {
             console.log('Available models:', models);
             this.availableModels = models;
 
+            // Engine-aware boot: an API selection must NOT trigger the
+            // local-model auto-select fallback below.
+            try {
+                const engineStatus = await providerService.engineStatus();
+                this.engineStatus = engineStatus;
+                this.engineKind = engineStatus?.kind || 'local';
+            } catch (e) {
+                this.engineKind = 'local';
+            }
+
             // Get current model from backend
             const currentModel = await modelService.getCurrent();
             console.log('Current model from backend:', currentModel);
@@ -4090,7 +4201,7 @@ class AuralyneApp {
             if (currentModel && currentModel !== '') {
                 this.currentModel = currentModel;
                 this.baseModel = currentModel;
-            } else if (models.length > 0) {
+            } else if (models.length > 0 && this.engineKind !== 'api') {
                 // If no current model but models available, select the last one (newest)
                 const newestModel = models[models.length - 1].name;
                 this.currentModel = newestModel;
@@ -4134,14 +4245,18 @@ class AuralyneApp {
 
     async checkModelHealth() {
         try {
-            // Direct HTTP call to llama-server health endpoint
-            const response = await fetch('http://127.0.0.1:8080/health');
-            const isHealthy = response.ok;
+            // Engine-aware probe: for the API engine this just reports
+            // whether a provider/model is configured (no local server to
+            // poll); for local it hits llama-server /health via the backend.
+            const health = await tauriClient.checkEngineHealth();
+            const kind = health?.kind || this.engineKind || 'local';
+            this.engineKind = kind;
+            const isHealthy = !!health?.healthy;
             const newStatus = isHealthy ? 'ready' : 'loading';
-            if (isHealthy) this._llamaIdleStop = false;
+            if (isHealthy && kind === 'local') this._llamaIdleStop = false;
 
             if (this.modelStatus !== newStatus) {
-                console.log(`[Health Check] Model status changed: ${this.modelStatus} -> ${newStatus}`);
+                console.log(`[Health Check] Model status changed: ${this.modelStatus} -> ${newStatus} (engine: ${kind})`);
                 this.modelStatus = newStatus;
                 this.updateSendButtonState();
                 if (newStatus === 'ready') {
@@ -4154,14 +4269,18 @@ class AuralyneApp {
                 }
             }
         } catch (error) {
-            console.error('[Health Check] Failed to check llama health:', error);
+            console.error('[Health Check] Failed to check engine health:', error);
             // Edge-triggered: only notify on the ready -> unreachable
             // transition, not on every 2s poll, and never mid model switch.
+            // The message is engine-aware: API mode has no local server.
+            const engineLabel = this.engineKind === 'api' ? 'API provider' : 'llama.cpp';
             if (this.modelStatus === 'ready' && !this.isSwitchingModel && !this._llamaIdleStop) {
                 notifications.error({
-                    title: t('llama.cpp unreachable'),
-                    description: t('The local inference server stopped responding. It will be restarted on the next message.'),
-                    key: 'llama-unreachable',
+                    title: t('{engine} unreachable', { engine: engineLabel }),
+                    description: this.engineKind === 'api'
+                        ? t('The selected API provider did not respond. Check your connection and API key.')
+                        : t('The local inference server stopped responding. It will be restarted on the next message.'),
+                    key: 'engine-unreachable',
                 });
             }
             if (this.modelStatus !== 'loading') {
@@ -4189,6 +4308,7 @@ class AuralyneApp {
         try {
             // Get model capabilities from backend
             const capabilities = await tauriClient.getModelCapabilities();
+            this._lastCapabilities = capabilities;
             console.log('[Thinking] Model capabilities:', capabilities);
 
             // Check if this validation is still valid (model hasn't changed)
@@ -4260,6 +4380,8 @@ class AuralyneApp {
 
             // Sync with backend
             await messageService.setThinkingMode(this.thinkingMode);
+
+            this.updateEngineCapabilityToggles(capabilities);
         } catch (error) {
             console.error('[Thinking] Failed to update thinking mode for model:', error);
             // On error, default to disabled
@@ -4272,6 +4394,30 @@ class AuralyneApp {
                 thinkingToggle.checked = false;
                 thinkingToggle.disabled = true;
             }
+        }
+    }
+
+    // Adapt the picker footer toggles to the active engine/model:
+    // - MTP is llama.cpp speculative decoding → hidden for API models.
+    // - Vision toggle is hidden when the API model advertises no vision.
+    // - Thinking toggle is hidden when the API model has no reasoning at
+    //   all; when the provider reasons natively the toggle still maps to
+    //   the provider's thinking parameter, so it stays for Supported/Unknown.
+    updateEngineCapabilityToggles(capabilities) {
+        const isApi = this.engineKind === 'api';
+        const status = (key) => capabilities?.[key]?.status;
+
+        const mtpRow = document.getElementById('picker-toggle-mtp-row');
+        if (mtpRow) mtpRow.classList.toggle('hidden', isApi);
+
+        const visionRow = document.getElementById('picker-toggle-vision-row');
+        if (visionRow) {
+            visionRow.classList.toggle('hidden', isApi && status('vision') === 'Unsupported');
+        }
+
+        const thinkingRow = document.getElementById('picker-toggle-thinking-row');
+        if (thinkingRow) {
+            thinkingRow.classList.toggle('hidden', isApi && status('thinking') === 'Unsupported');
         }
     }
 

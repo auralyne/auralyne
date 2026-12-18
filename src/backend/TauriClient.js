@@ -337,6 +337,70 @@ class TauriClient {
         return await this.__TAURI__.invoke('check_llama_health');
     }
 
+    // BYOK providers (cloud API engines)
+    async listProviderPresets() {
+        return await this.__TAURI__.invoke('list_provider_presets');
+    }
+
+    async listApiProviders() {
+        return await this.__TAURI__.invoke('list_api_providers');
+    }
+
+    async addApiProvider({ name, presetSlug, protocol, baseUrl, apiKey }) {
+        return await this.__TAURI__.invoke('add_api_provider', {
+            name: name ?? '',
+            presetSlug: presetSlug ?? null,
+            protocol: protocol ?? null,
+            baseUrl: baseUrl ?? null,
+            apiKey: apiKey ?? null,
+        });
+    }
+
+    async updateApiProvider(id, { name, baseUrl, apiKey } = {}) {
+        return await this.__TAURI__.invoke('update_api_provider', {
+            id,
+            name: name ?? null,
+            baseUrl: baseUrl ?? null,
+            apiKey: apiKey ?? null,
+        });
+    }
+
+    async setApiProviderEnabled(id, enabled) {
+        return await this.__TAURI__.invoke('set_api_provider_enabled', { id, enabled });
+    }
+
+    async deleteApiProvider(id) {
+        return await this.__TAURI__.invoke('delete_api_provider', { id });
+    }
+
+    async testApiProvider(id) {
+        return await this.__TAURI__.invoke('test_api_provider', { id });
+    }
+
+    async refreshProviderModels(id) {
+        return await this.__TAURI__.invoke('refresh_provider_models', { id });
+    }
+
+    async listApiModels(providerId) {
+        return await this.__TAURI__.invoke('list_api_models', { providerId: providerId ?? null });
+    }
+
+    async getEngineStatus() {
+        return await this.__TAURI__.invoke('get_engine_status');
+    }
+
+    async checkEngineHealth() {
+        return await this.__TAURI__.invoke('check_engine_health');
+    }
+
+    async selectApiModel(providerId, modelId) {
+        return await this.__TAURI__.invoke('select_api_model', { providerId, modelId });
+    }
+
+    async selectLocalModel(modelName, autoFit) {
+        return await this.__TAURI__.invoke('select_local_model', { modelName, autoFit: autoFit ?? null });
+    }
+
     async downloadModel(modelId) {
         console.log('[TauriClient] Calling downloadModel for:', modelId);
         return await this.__TAURI__.invoke('download_model', { modelId });

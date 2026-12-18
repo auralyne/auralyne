@@ -18,5 +18,8 @@ pub mod store;
 pub mod stream;
 pub mod types;
 
+#[cfg(test)]
+mod tests;
+
 pub use client::ApiClient;
 pub use types::*;
