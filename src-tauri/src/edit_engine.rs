@@ -547,91 +547,206 @@ pub(crate) fn get_usize(args: &serde_json::Value, key: &str) -> Option<usize> {
     args.get(key).and_then(|v| v.as_u64()).map(|v| v as usize)
 }
 
-/// Per-line bracket depth (before the line) and whether the line starts
-/// inside a multi-line string/comment-free literal. Used by snap_line_range
-/// to detect statements spanning several lines.
+/// What a `{` opens — expression (dict/set/object/struct literal) or block
+/// (function/if/for body). `(`/ `[` are always expression brackets.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum BraceKind {
+    Paren,
+    Bracket,
+    ExprBrace,
+    BlockBrace,
+}
+
+impl BraceKind {
+    fn is_expr(self) -> bool {
+        !matches!(self, BraceKind::BlockBrace)
+    }
+}
+
+/// Per-line bracket depth (before the line), multi-line string state and
+/// the code region of each line (comments excluded). Used by
+/// snap_line_range to detect statements spanning several lines.
 struct LineDepths {
-    /// Bracket depth (unclosed `([{` minus `)]}`) at the start of each line.
+    /// Expression depth (unclosed `(`, `[`, expression `{`) at the start of
+    /// each line. Block braces do NOT count — a line inside `fn f() {` is a
+    /// new statement, not a continuation.
     depth: Vec<i32>,
     /// True when the line begins inside a multi-line string literal.
     in_str: Vec<bool>,
+    /// Byte range (start, end) of the line's code with comments excluded;
+    /// None for blank or comment-only lines.
+    code: Vec<Option<(usize, usize)>>,
+    /// 0-based index of the nearest previous line that has code — lets
+    /// continuation checks look past comment/blank lines.
+    prev_code: Vec<Option<usize>>,
+    /// When the line's first code byte is `}`, the brace kind it closes —
+    /// expression close → continuation, block close → boundary.
+    first_close: Vec<Option<BraceKind>>,
+    /// When the line's last code byte is `{`, whether it opens an
+    /// expression (dict literal) or a block (function body).
+    eol_brace: Vec<Option<BraceKind>>,
 }
 
-/// Scan `content` line by line tracking bracket depth outside strings and
-/// comments. Handles `'…'`, `"…"`, `'''…'''`, `"""…"""`, `` `…` `` (JS
-/// templates), `#` comments (unless preceded by `.` — `this.#x`) and
-/// full-line `//` comments. Single/double-quoted strings only count when
-/// closed on the same line, so Rust lifetimes (`'a`) and apostrophes do not
-/// swallow the rest of the line.
+/// Decide whether a `{` opens an expression or a block. `before` is the code
+/// text preceding the `{` (same line, or the previous code line for
+/// Allman-style `{` on its own line).
+fn brace_opens_expr(before: &str) -> bool {
+    let t = before.trim_end();
+    let Some(last) = t.chars().last() else {
+        return true;
+    };
+    // `f() {`, `if (x) {`, `} else if (y) {`, `x => {`, `|| {` → block.
+    if matches!(last, ')' | ']' | '>' | '|') {
+        return false;
+    }
+    // `; {` starts a bare block; `= {`, `({`, `, {`, `[ {`, `: {`, `? {`…
+    // are literals.
+    if last == ';' {
+        return false;
+    }
+    if matches!(
+        last,
+        '=' | '(' | '[' | ',' | ':' | '+' | '-' | '*' | '/' | '%' | '<' | '!' | '&' | '^'
+            | '~' | '?'
+    ) {
+        return true;
+    }
+    // Word-level checks: `else {`, `try {`, `unsafe {`, `move {`… → block.
+    let last_word = t
+        .split_whitespace()
+        .next_back()
+        .unwrap_or("")
+        .trim_matches(|c: char| !c.is_alphanumeric() && c != '_');
+    if matches!(
+        last_word,
+        "else" | "try" | "catch" | "finally" | "do" | "then" | "unsafe" | "async" | "move"
+            | "loop" | "defer" | "guard" | "static" | "synchronized" | "init" | "deinit"
+            | "get" | "set" | "willSet" | "didSet"
+    ) {
+        return false;
+    }
+    // Statement-leading keywords → block: `if x {`, `struct S {`,
+    // `impl T {`, `match x {`, `fn f() {` (Go has no parens)…
+    let first_word = t
+        .split_whitespace()
+        .find(|w| w.chars().any(|c| c.is_alphanumeric()))
+        .unwrap_or("")
+        .trim_matches(|c: char| !c.is_alphanumeric() && c != '_');
+    if matches!(
+        first_word,
+        "if" | "elif" | "else" | "for" | "while" | "fn" | "func" | "def" | "class" | "struct"
+            | "enum" | "union" | "trait" | "impl" | "mod" | "match" | "switch" | "select"
+            | "loop" | "try" | "catch" | "finally" | "do" | "with" | "except" | "case"
+            | "type" | "typedef" | "extern" | "namespace" | "interface" | "extension"
+            | "protocol" | "defer" | "guard" | "async" | "unsafe" | "static" | "synchronized"
+            | "package" | "init" | "deinit"
+    ) {
+        return false;
+    }
+    // Anything else (`Foo {`, `return {`, `yield {`) → expression literal.
+    true
+}
+
+/// Scan `content` line by line tracking expression-bracket depth outside
+/// strings and comments. Handles `'…'`, `"…"`, `'''…'''`, `"""…"""`,
+/// `` `…` `` (JS templates), `#` comments (unless preceded by `.` —
+/// `this.#x`) and full-line `//` comments. Single/double-quoted strings only
+/// count when closed on the same line, so Rust lifetimes (`'a`) and
+/// apostrophes do not swallow the rest of the line.
 fn compute_line_depths(content: &str) -> LineDepths {
     #[derive(Clone, Copy, PartialEq)]
     enum Multi {
         Triple(u8),
         Backtick,
     }
+    let lines: Vec<&str> = content.lines().collect();
     let mut depth = 0i32;
     let mut multi: Option<Multi> = None;
+    // Brace stack for `}`-close-kind lookups; expr_depth mirrors the count
+    // of expression openers currently on it.
+    let mut stack: Vec<BraceKind> = Vec::new();
     let mut depths = Vec::new();
     let mut instr = Vec::new();
+    let mut codes: Vec<Option<(usize, usize)>> = Vec::new();
+    let mut prev_code: Vec<Option<usize>> = Vec::new();
+    let mut first_close: Vec<Option<BraceKind>> = Vec::new();
+    let mut eol_brace: Vec<Option<BraceKind>> = Vec::new();
+    let mut last_code_idx: Option<usize> = None;
 
-    for line in content.lines() {
+    for (li, line) in lines.iter().enumerate() {
         depths.push(depth);
         instr.push(multi.is_some());
+        prev_code.push(last_code_idx);
         let b = line.as_bytes();
         let mut i = 0usize;
+        let mut comment_at: Option<usize> = None;
+        let mut first_code_pos: Option<usize> = None;
+        let mut last_brace_push: Option<(usize, BraceKind)> = None;
+        let mut close_kind: Option<BraceKind> = None;
+
         if let Some(m) = multi {
-            // Consume until the closing delimiter; only whether the string
-            // ends on this line matters, not where.
-            let closed = match m {
+            // Find where the multi-line string ends on this line; scanning
+            // resumes AFTER the delimiter so trailing code still counts.
+            let mut j = 0usize;
+            let mut close_end: Option<usize> = None;
+            match m {
                 Multi::Triple(q) => {
-                    let mut j = 0usize;
-                    let mut ok = false;
                     while j + 2 < b.len() {
                         if b[j] == b'\\' {
                             j += 2;
                             continue;
                         }
                         if b[j] == q && b[j + 1] == q && b[j + 2] == q {
-                            ok = true;
+                            close_end = Some(j + 3);
                             break;
                         }
                         j += 1;
                     }
-                    ok
                 }
                 Multi::Backtick => {
-                    let mut j = 0usize;
-                    let mut ok = false;
                     while j < b.len() {
                         if b[j] == b'\\' {
                             j += 2;
                             continue;
                         }
                         if b[j] == b'`' {
-                            ok = true;
+                            close_end = Some(j + 1);
                             break;
                         }
                         j += 1;
                     }
-                    ok
                 }
-            };
-            if closed {
-                multi = None;
             }
-            continue;
+            match close_end {
+                Some(end) => {
+                    multi = None;
+                    i = end;
+                }
+                None => {
+                    // The whole line is string content.
+                    codes.push(None);
+                    first_close.push(None);
+                    eol_brace.push(None);
+                    continue;
+                }
+            }
         }
         while i < b.len() {
             let c = b[i];
             // '#' comment — but not `this.#x` style private fields.
             if c == b'#' && (i == 0 || b[i - 1] != b'.') {
+                comment_at = Some(i);
                 break;
             }
             // '//' comment only when it is the first non-whitespace token.
             if c == b'/' && i + 1 < b.len() && b[i + 1] == b'/' {
                 if b[..i].iter().all(|&x| x == b' ' || x == b'\t') {
+                    comment_at = Some(i);
                     break;
                 }
+            }
+            if first_code_pos.is_none() && !c.is_ascii_whitespace() {
+                first_code_pos = Some(i);
             }
             // Triple-quoted strings enter multi-line state.
             if (c == b'\'' || c == b'"') && i + 2 < b.len() && b[i + 1] == c && b[i + 2] == c {
@@ -699,14 +814,114 @@ fn compute_line_depths(content: &str) -> LineDepths {
                 continue;
             }
             match c {
-                b'(' | b'[' | b'{' => depth += 1,
-                b')' | b']' | b'}' => depth -= 1,
+                b'(' => {
+                    stack.push(BraceKind::Paren);
+                    depth += 1;
+                }
+                b'[' => {
+                    stack.push(BraceKind::Bracket);
+                    depth += 1;
+                }
+                b'{' => {
+                    // `before` = code text preceding the brace on this line;
+                    // for a `{` that opens the line's code, look back through
+                    // previous code lines (Allman style).
+                    let mut before = line[..i].trim().to_string();
+                    let mut hops = 0;
+                    while (before.is_empty() || before.chars().all(|c| "{};".contains(c)))
+                        && hops < 8
+                    {
+                        hops += 1;
+                        let next = match prev_code[li] {
+                            Some(p) => codes[p].map(|(ps, pe)| lines[p][ps..pe].trim().to_string()),
+                            None => None,
+                        };
+                        match next {
+                            Some(text) => before = text,
+                            None => break,
+                        }
+                    }
+                    let kind = if brace_opens_expr(&before) {
+                        BraceKind::ExprBrace
+                    } else {
+                        BraceKind::BlockBrace
+                    };
+                    if kind.is_expr() {
+                        depth += 1;
+                    }
+                    stack.push(kind);
+                    last_brace_push = Some((i, kind));
+                }
+                b')' => {
+                    while let Some(k) = stack.pop() {
+                        if k.is_expr() {
+                            depth -= 1;
+                        }
+                        if k == BraceKind::Paren {
+                            break;
+                        }
+                    }
+                }
+                b']' => {
+                    while let Some(k) = stack.pop() {
+                        if k.is_expr() {
+                            depth -= 1;
+                        }
+                        if k == BraceKind::Bracket {
+                            break;
+                        }
+                    }
+                }
+                b'}' => {
+                    let mut closed = None;
+                    while let Some(k) = stack.pop() {
+                        if k.is_expr() {
+                            depth -= 1;
+                        }
+                        if matches!(k, BraceKind::ExprBrace | BraceKind::BlockBrace) {
+                            closed = Some(k);
+                            break;
+                        }
+                    }
+                    if first_code_pos == Some(i) {
+                        close_kind = closed;
+                    }
+                }
                 _ => {}
             }
             i += 1;
         }
+        // Code region = non-whitespace span before any comment.
+        let region_end = comment_at.unwrap_or(b.len());
+        let mut s = 0usize;
+        let mut e = region_end;
+        while s < e && (b[s] == b' ' || b[s] == b'\t') {
+            s += 1;
+        }
+        while e > s && (b[e - 1] == b' ' || b[e - 1] == b'\t') {
+            e -= 1;
+        }
+        let code = if s < e { Some((s, e)) } else { None };
+        if code.is_some() {
+            last_code_idx = Some(li);
+        }
+        // EOL brace: last code byte is the `{` we pushed.
+        let eol = match (code, last_brace_push) {
+            (Some((_, pe)), Some((pos, kind))) if pos == pe - 1 => Some(kind),
+            _ => None,
+        };
+        codes.push(code);
+        first_close.push(close_kind);
+        eol_brace.push(eol);
     }
-    LineDepths { depth: depths, in_str: instr }
+    LineDepths {
+        depth: depths,
+        in_str: instr,
+        code: codes,
+        prev_code,
+        first_close,
+        eol_brace,
+    }
 }
 
 /// Keywords that open a block — a line ending in `:` after one of these is a
@@ -786,29 +1001,57 @@ fn line_continues(
     if scans.in_str[i - 1] {
         return false;
     }
-    let cur = lines[i - 1].trim_start();
-    let prev = lines[i - 2].trim_end();
     // Inside unclosed brackets the line is part of the expression.
     if scans.depth[i - 1] > 0 {
         return true;
     }
-    // Starts with a closer, separator or operator → continuation.
-    if let Some(c) = cur.chars().next() {
-        if ")]},.:+-*/%<>=!&|^~?".contains(c) {
-            return true;
-        }
-    }
-    let prev_trimmed = prev.trim_end();
-    if let Some(c) = prev_trimmed.chars().last() {
-        match c {
-            // `:` is ambiguous: block header vs slice/dict/ternary tail.
-            ':' => return !is_block_header(lines[i - 2]),
-            '\\' | ',' | '(' | '[' | '{' | '+' | '-' | '*' | '/' | '%' | '<' | '>'
-            | '=' | '!' | '&' | '|' | '^' | '~' | '.' | '?' => return true,
+    // Comment-only lines carry no code — skip their "first byte" check.
+    if let Some((s, _)) = scans.code[i - 1] {
+        match lines[i - 1].as_bytes()[s] as char {
+            // `)`/`]` and separators/operators → continuation.
+            ')' | ']' | ',' | '.' | '+' | '-' | '*' | '/' | '%' | '<' | '>' | '=' | '!'
+            | '&' | '|' | '^' | '~' | '?' | ':' => return true,
+            // `}` continues only when it closes an expression brace (dict/
+            // object literal); closing a block is a statement boundary.
+            '}' => {
+                return scans.first_close[i - 1]
+                    .map(|k| k.is_expr())
+                    .unwrap_or(false);
+            }
             _ => {}
         }
     }
-    ends_with_cont_keyword(prev_trimmed)
+    // Look at the nearest previous line that actually has code — comment
+    // and blank lines in between do not break a continued statement.
+    let p = match scans.prev_code[i - 1] {
+        Some(p) => p,
+        None => return false,
+    };
+    let (ps, pe) = match scans.code[p] {
+        Some(r) => r,
+        None => return false,
+    };
+    let prev_code = lines[p][ps..pe].trim_end();
+    let prev_bytes = prev_code.as_bytes();
+    let Some(&last) = prev_bytes.last() else {
+        return false;
+    };
+    let ch = last as char;
+    match ch {
+        // `:` is ambiguous: block header vs slice/dict/ternary tail.
+        ':' => return !is_block_header(prev_code),
+        // `{` continues only for expression braces (dict literal); a block
+        // opener (`fn f() {`, `if (x) {`) starts a new statement scope.
+        '{' => return scans.eol_brace[p] == Some(BraceKind::ExprBrace),
+        '\\' | ',' | '(' | '[' | '+' | '-' | '*' | '/' | '%' | '<' | '>'
+        | '=' | '!' | '&' | '|' | '^' | '~' | '.' | '?' => return true,
+        _ => {}
+    }
+    // A line ending on a quote is a finished string literal, not a keyword.
+    if !matches!(ch, '"' | '\'' | '`') && ends_with_cont_keyword(prev_code) {
+        return true;
+    }
+    false
 }
 
 /// Expand a 1-based inclusive line range outward so it does not cut a

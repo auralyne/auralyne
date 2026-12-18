@@ -567,4 +567,110 @@ mod tests {
         assert_eq!(r.code, code);
         assert!(r.fixes.is_empty());
     }
+
+    // ---- fuzzy bpy.ops battery -------------------------------------------------
+
+    #[test]
+    fn fuzzy_fixes_field_reported_patterns() {
+        // Shapes actually observed in production tool-call failures.
+        for (bad, good) in [
+            ("bpy.ops.mesh.primitive_cubeadd(", "bpy.ops.mesh.primitive_cube_add("),
+            ("bpy.ops.mesh.primitive_cube_ad(", "bpy.ops.mesh.primitive_cube_add("),
+            ("bpy.ops.mesh.primitive_cube_addd(", "bpy.ops.mesh.primitive_cube_add("),
+            ("bpy.ops.object.tranform_apply(", "bpy.ops.object.transform_apply("),
+            ("bpy.ops.object.transfrom_apply(", "bpy.ops.object.transform_apply("),
+            ("bpy.ops.object.modifier_aply(", "bpy.ops.object.modifier_apply("),
+            ("bpy.ops.mesh.primitve_plane_add(", "bpy.ops.mesh.primitive_plane_add("),
+            ("bpy.ops.mesh.primitive_uv_sphereadd(", "bpy.ops.mesh.primitive_uv_sphere_add("),
+            ("bpy.ops.curve.primitive_bezier_curv_add(", "bpy.ops.curve.primitive_bezier_curve_add("),
+            ("bpy.ops.transform.rotat(", "bpy.ops.transform.rotate("),
+            ("bpy.ops.render.rende(", "bpy.ops.render.render("),
+            ("bpy.ops.wm.save_as_mainfilee(", "bpy.ops.wm.save_as_mainfile("),
+            ("bpy.ops.mesh.primitive_monkey_addd(", "bpy.ops.mesh.primitive_monkey_add("),
+        ] {
+            let r = repair(&format!("{}size=1)", bad));
+            assert!(r.code.contains(good), "{} -> {}", bad, r.code);
+        }
+    }
+
+    #[test]
+    fn fuzzy_pipeline_interaction_missing_mesh_prefix() {
+        // `bpy.ops.primitive_cubeadd(` → step 5 adds `mesh.` → fuzzy fixes it.
+        let r = repair("bpy.ops.primitive_cubeadd(size=1)\n");
+        assert!(r.code.contains("bpy.ops.mesh.primitive_cube_add("), "{}", r.code);
+    }
+
+    #[test]
+    fn fuzzy_fixes_multiple_bad_ops_in_one_script() {
+        let code = "import bpy\nbpy.ops.mesh.primitive_cubeadd(size=1)\nbpy.ops.object.tranform_apply()\nbpy.ops.mesh.primitive_tor_add(size=1)\n";
+        let r = repair(code);
+        assert!(r.code.contains("primitive_cube_add("), "{}", r.code);
+        assert!(r.code.contains("transform_apply("), "{}", r.code);
+        assert!(r.code.contains("primitive_torus_add("), "{}", r.code);
+    }
+
+    #[test]
+    fn fuzzy_never_touches_valid_unlisted_ops() {
+        // Real bpy.ops paths that are NOT in KNOWN_OPS must survive: the
+        // distance threshold + strict-winner rule is the only protection.
+        for line in [
+            "bpy.ops.export_scene.fbx(filepath='x.fbx')",
+            "bpy.ops.import_scene.gltf(filepath='x.gltf')",
+            "bpy.ops.mesh.select_mode(type='VERT', action='TOGGLE')",
+            "bpy.ops.object.shade_auto_smooth(angle=0.5)",
+            "bpy.ops.object.light_add(type='SUN', location=(0,0,5))",
+            "bpy.ops.mesh.normals_make_consistent(inside=False)",
+            "bpy.ops.wm.read_factory_settings(use_empty=True)",
+            "bpy.ops.outliner.orphans_purge(do_recursive=True)",
+        ] {
+            let r = repair(&format!("{}\n", line));
+            assert!(r.code.contains(line), "{} -> {}", line, r.code);
+        }
+    }
+
+    #[test]
+    fn fuzzy_rejects_distant_candidates() {
+        // Ops that look vaguely bpy-ish but are nowhere near a known op.
+        for line in [
+            "bpy.ops.mesh.bevel_edges(weight=0.5)",
+            "bpy.ops.object.vertex_group_assign()",
+            "bpy.ops.image.pack()",
+        ] {
+            let r = repair(&format!("{}\n", line));
+            assert!(r.code.contains(line), "{} -> {}", line, r.code);
+        }
+    }
+
+    #[test]
+    fn fuzzy_sphere_add_maps_to_uv_sphere() {
+        // `primitive_sphere_add` does not exist in Blender 4.x/5.x; the
+        // closest real op is uv_sphere_add (documented repair behaviour).
+        let r = repair("bpy.ops.mesh.primitive_sphere_add(size=1)\n");
+        assert!(r.code.contains("primitive_uv_sphere_add("), "{}", r.code);
+    }
+
+    #[test]
+    fn fuzzy_respects_distance_limit_boundary() {
+        // `bpy.ops.object.del()` — 3 edits from delete, len 12 → limit 2 →
+        // too far, must NOT be rewritten to delete.
+        let r = repair("bpy.ops.object.del()\n");
+        assert!(r.code.contains("bpy.ops.object.del()"), "{}", r.code);
+    }
+
+    #[test]
+    fn fuzzy_ignores_non_ops_paths() {
+        // Only `bpy.ops.` paths are candidates — bpy.data / attributes stay.
+        let code = "bpy.data.meshes.new('m')\nobj.modifiers.new('b','BEVEL')\nbpy.context.scene.render.engine='BLENDER_EEVEE'\n";
+        let r = repair(code);
+        assert_eq!(r.code, code, "{}", r.code);
+    }
+
+    #[test]
+    fn fuzzy_matches_inside_fstring_text() {
+        // Documented trade-off: like every other repair pass, the fuzzy
+        // matcher works on raw text — `bpy.ops.` inside a string literal is
+        // also rewritten. Kept as a regression pin, not a desired feature.
+        let r = repair("print(\"call bpy.ops.mesh.primitive_cubeadd()\")\n");
+        assert!(r.code.contains("primitive_cube_add"), "{}", r.code);
+    }
 }
