@@ -2,6 +2,54 @@ use super::*;
 
 mod actions;
 
+/// Returns Some(true) for Python files, Some(false) for other code files,
+/// None for non-code content (docs, images, data…). Drives the pre-write
+/// bracket-balance pass in codefix.
+fn code_file_kind(path: &str) -> Option<bool> {
+    let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
+    let ext = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase());
+    const PY: &[&str] = &["py", "pyi"];
+    const CODE: &[&str] = &[
+        "js", "jsx", "ts", "tsx", "mjs", "cjs", "rs", "go", "java", "c",
+        "h", "cc", "cpp", "cxx", "hpp", "cs", "rb", "php", "swift", "kt",
+        "kts", "scala", "lua", "pl", "pm", "sh", "bash", "zsh", "ps1",
+        "bat", "cmd", "json", "jsonc", "toml", "yaml", "yml", "xml",
+        "html", "htm", "css", "scss", "sass", "less", "sql", "graphql",
+        "proto", "vue", "svelte", "cmake", "gradle", "lua",
+    ];
+    match ext.as_deref() {
+        Some(e) if PY.contains(&e) => Some(true),
+        Some(e) if CODE.contains(&e) => Some(false),
+        Some(_) => None,
+        // No extension — scripts/Makefile-like, treat as code.
+        None => Some(false),
+    }
+}
+
+/// Balance-fix `text` when `path` is a code file. Returns the (possibly
+/// fixed) text plus human-readable fix labels for the tool result.
+fn fix_code_text<'a>(path: &str, text: &'a str) -> (std::borrow::Cow<'a, str>, Vec<String>) {
+    match code_file_kind(path) {
+        Some(true) => {
+            let r = crate::codefix::balance_python(text);
+            if r.code == text {
+                (std::borrow::Cow::Borrowed(text), Vec::new())
+            } else {
+                (std::borrow::Cow::Owned(r.code), r.fixes)
+            }
+        }
+        Some(false) => {
+            let r = crate::codefix::balance(text);
+            if r.code == text {
+                (std::borrow::Cow::Borrowed(text), Vec::new())
+            } else {
+                (std::borrow::Cow::Owned(r.code), r.fixes)
+            }
+        }
+        None => (std::borrow::Cow::Borrowed(text), Vec::new()),
+    }
+}
+
 pub struct ToolExecutor {
     pub db: Arc<Database>,
     pub session: Arc<TokioMutex<SessionContext>>,
@@ -23,6 +71,11 @@ impl ToolExecutor {
             .get("content")
             .and_then(|v| v.as_str())
             .ok_or_else(|| anyhow::anyhow!("Missing or invalid content"))?;
+
+        // Pre-flight: balance brackets / missing call parens in code files
+        // so a mangled snippet doesn't land on disk broken.
+        let (content, fix_notes) = fix_code_text(relative_path, content);
+        let content: &str = content.as_ref();
 
         let project_arg = args.get("project").and_then(|v| v.as_str());
         let project = crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
@@ -54,10 +107,15 @@ impl ToolExecutor {
             .write_file(&project.root_path, relative_path, content, &meta, None)
             .map_err(|e| anyhow::anyhow!("Safe write failed: {}", e))?;
         let notice = safety.backup_notice(&op_id, relative_path);
+        let fix_note = if fix_notes.is_empty() {
+            String::new()
+        } else {
+            format!(" [auto-fixed: {}]", fix_notes.join(", "))
+        };
 
         Ok(format!(
-            "File written successfully: {}{}",
-            relative_path, notice
+            "File written successfully: {}{}{}",
+            relative_path, notice, fix_note
         ))
     }
 
@@ -79,13 +137,53 @@ impl ToolExecutor {
             Some(preview),
         ).await.map_err(|e| anyhow::anyhow!(e))?;
 
+        // Pre-flight: balance replacement/insertion text in code files.
+        // Matching fields (old_string/old_text/expected_content) are NEVER
+        // touched — they must match the file byte-for-byte.
+        let mut fixed_args = args.clone();
+        let mut fix_notes: Vec<String> = Vec::new();
+        if code_file_kind(relative_path).is_some() {
+            for key in ["new_string", "new_text", "new_content", "content"] {
+                let is_py = code_file_kind(relative_path) == Some(true);
+                if let Some(s) = fixed_args.get(key).and_then(|v| v.as_str()) {
+                    let (fixed, notes) = if is_py {
+                        let r = crate::codefix::balance_python(s);
+                        if r.code == s {
+                            (std::borrow::Cow::Borrowed(s), Vec::new())
+                        } else {
+                            (std::borrow::Cow::Owned(r.code), r.fixes)
+                        }
+                    } else {
+                        let r = crate::codefix::balance(s);
+                        if r.code == s {
+                            (std::borrow::Cow::Borrowed(s), Vec::new())
+                        } else {
+                            (std::borrow::Cow::Owned(r.code), r.fixes)
+                        }
+                    };
+                    if !notes.is_empty() {
+                        fix_notes.extend(notes);
+                        fixed_args[key] = serde_json::Value::String(fixed.into_owned());
+                    }
+                }
+            }
+        }
+        let args_ref = if fix_notes.is_empty() { args } else { &fixed_args };
+
         crate::edit_engine::apply_edit_for_conversation(
             self.db.as_ref(),
             conv_id,
             relative_path,
-            args,
+            args_ref,
         )
         .await
+        .map(|res| {
+            if fix_notes.is_empty() {
+                res
+            } else {
+                format!("{} [auto-fixed: {}]", res, fix_notes.join(", "))
+            }
+        })
         .map_err(|e| anyhow::anyhow!(e))
     }
 

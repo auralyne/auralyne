@@ -269,6 +269,19 @@ pub fn repair(code: &str) -> RepairOutcome {
         }
     }
 
+    // 12. Bracket balance + missing call parens — runs LAST so it sees the
+    // final text. `math.hypot cx, cy` and `for i in range(4:` are the
+    // classic small-model manglings a SyntaxError round-trip can't fix.
+    {
+        let bal = crate::codefix::balance_python(&out);
+        if bal.code != out {
+            out = bal.code;
+            for f in bal.fixes {
+                note(&f, &mut fixes);
+            }
+        }
+    }
+
     RepairOutcome { code: out, fixes }
 }
 
@@ -359,6 +372,16 @@ mod tests {
         assert!(r.code.contains("bpy.data.objects.remove"), "{}", r.code);
         assert!(r.code.contains("node_tree"), "{}", r.code);
         assert!(r.code.contains("active_object"), "{}", r.code);
+    }
+
+    #[test]
+    fn fixes_reported_heightmap_snippet() {
+        // Exact failure from the field: `math.hypot cx, cy` missing call
+        // parens + `max(0 int(round(base)))` missing comma.
+        let code = "import bpy, json, math, random\nrandom.seed(42)\nN = 44\nh = []\nfor y in range(N):\n    row = []\n    for x in range(N):\n        cx = x - N*0.5\n        cy = y - N*0.5\n        r = math.hypot cx, cy / (N*0.55)\n        n = 2.0*math.sin(x*0.55)*math.cos(y*0.6)\n        base = (1.15 - r*r) * 13 + n\n        row.append(max(0 int(round(base))))\n    h.append(row)\n";
+        let r = repair(code);
+        assert!(r.code.contains("math.hypot(cx, cy)"), "{}", r.code);
+        assert!(r.code.contains("range(N):"), "{}", r.code);
     }
 
     #[test]

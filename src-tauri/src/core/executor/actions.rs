@@ -814,6 +814,25 @@ impl ToolExecutor {
                         serde_json::Value::String(repaired.code);
                 }
             }
+        } else if is_code_tool {
+            // Non-Blender code tools (execute_*_code, run_script…): same
+            // bracket sanity pass — closes unclosed/mismatched brackets
+            // before the snippet reaches the target runtime.
+            if let Some(code) = arguments.get("code").and_then(|c| c.as_str()) {
+                let bal = crate::codefix::balance(code);
+                if bal.code != code {
+                    println!(
+                        "[MCP] Auto-balanced brackets in {} code: {:?}",
+                        tool, bal.fixes
+                    );
+                    repair_note = Some(format!(
+                        "[auto-fixed before execution: {}]",
+                        bal.fixes.join(", ")
+                    ));
+                    arguments["code"] =
+                        serde_json::Value::String(bal.code);
+                }
+            }
         }
         self.ensure_connector_skills(&[connector.to_string()]).await;
         let result = crate::mcp::meta::call(connector, tool, &arguments, conv_id).await;
