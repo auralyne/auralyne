@@ -598,9 +598,13 @@ pub fn capabilities_for(model_id: &str, raw: &Value) -> ApiModelCapabilities {
         .and_then(|v| v.as_u64())
         .map(|v| v as usize);
 
+    // Embeddings and TTS cannot serve chat completions.
+    caps.non_chat = m.contains("embedding") || m.contains("tts");
+
     // All current Gemini chat models are natively multimodal except the
     // explicit text/embedding/tts families.
-    let text_only = m.contains("embedding") || m.contains("tts") || m.contains("image") && !m.contains("flash") && !m.contains("pro");
+    let text_only = caps.non_chat
+        || (m.contains("image") && !m.contains("flash") && !m.contains("pro"));
     caps.vision = if text_only {
         CapabilityStatus::Unsupported
     } else {

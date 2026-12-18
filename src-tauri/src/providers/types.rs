@@ -116,6 +116,17 @@ pub struct ApiModelCapabilities {
     /// Max output tokens when the provider reports one.
     #[serde(default)]
     pub max_output_tokens: Option<usize>,
+    /// Known-free pricing when the provider reports it (e.g. OpenRouter
+    /// `:free` variants or zero `pricing` fields). `None` = unknown —
+    /// pickers treat unknown as paid since API models are paid unless
+    /// explicitly free.
+    #[serde(default)]
+    pub is_free: Option<bool>,
+    /// Non-chat endpoints (embeddings, tts, image/audio generation,
+    /// moderation, rerank…) that cannot serve chat completions. Hidden
+    /// from the model picker unconditionally.
+    #[serde(default)]
+    pub non_chat: bool,
 }
 
 impl Default for ApiModelCapabilities {
@@ -129,6 +140,8 @@ impl Default for ApiModelCapabilities {
             thinking: Unknown,
             context_length: None,
             max_output_tokens: None,
+            is_free: None,
+            non_chat: false,
         }
     }
 }

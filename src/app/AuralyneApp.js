@@ -2247,8 +2247,26 @@ class AuralyneApp {
         if (!modelPickerList) return;
 
         const localModels = models || [];
-        const apiModels = this.apiModels || [];
-        if (localModels.length === 0 && apiModels.length === 0) {
+        this._pickerLocalModels = localModels;
+        // Non-chat endpoints (embeddings, tts, image-gen…) can never serve
+        // a chat completion — hide them unconditionally, then apply the
+        // user's capability/pricing filter chips (AND semantics).
+        const allApiModels = this.apiModels || [];
+        const f = this.apiModelFilters || {};
+        const anyFilter = Object.values(f).some(Boolean);
+        const apiModels = allApiModels.filter(m => {
+            const c = m.capabilities || {};
+            if (c.non_chat) return false;
+            if (!anyFilter) return true;
+            if (f.free && c.is_free !== true) return false;
+            if (f.paid && c.is_free === true) return false;
+            if (f.vision && c.vision !== 'Supported') return false;
+            if (f.tools && c.tools !== 'Supported') return false;
+            if (f.thinking && c.thinking !== 'Supported') return false;
+            return true;
+        });
+        this._pickerFilteredApiCount = apiModels.length;
+        if (localModels.length === 0 && allApiModels.length === 0) {
             modelPickerList.innerHTML = '<div class="model-picker-empty">No models available</div>';
             return;
         }
@@ -2283,8 +2301,15 @@ class AuralyneApp {
         }
 
         // ---- Section 2: API models (BYOK providers) ----
-        if (apiModels.length > 0) {
-            html += `<div class="model-picker-section">${t('API models')}</div>`;
+        if (allApiModels.length > 0) {
+            const hiddenCount = allApiModels.length - apiModels.length;
+            const apiHeader = hiddenCount > 0
+                ? `${t('API models')} (${apiModels.length}/${allApiModels.length})`
+                : t('API models');
+            html += `<div class="model-picker-section">${apiHeader}</div>`;
+            if (apiModels.length === 0) {
+                html += `<div class="model-picker-empty">${t('No API model matches the active filters.')}</div>`;
+            }
             // Group by provider for readability when several providers
             // expose similarly-named models.
             const byProvider = new Map();
@@ -2314,8 +2339,36 @@ class AuralyneApp {
 
         modelPickerList.innerHTML = html;
 
+        // Capability/pricing filter chips — only relevant when API models
+        // exist. Toggles are AND-combined; non-chat models are always
+        // hidden (they cannot serve chat completions).
+        if (allApiModels.length > 0) {
+            if (!this.apiModelFilters) this.apiModelFilters = {};
+            const chips = [
+                ['free', t('Free')],
+                ['paid', t('Paid')],
+                ['vision', t('Vision')],
+                ['tools', t('Tools')],
+                ['thinking', t('Thinking')],
+            ];
+            const bar = document.createElement('div');
+            bar.className = 'model-picker-filters';
+            bar.innerHTML = chips.map(([key, label]) =>
+                `<button type="button" class="model-picker-chip${this.apiModelFilters[key] ? ' active' : ''}" data-filter="${key}">${label}</button>`
+            ).join('');
+            bar.querySelectorAll('.model-picker-chip').forEach(chip => {
+                chip.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const key = chip.dataset.filter;
+                    this.apiModelFilters[key] = !this.apiModelFilters[key];
+                    this.renderModelPickerList(this._pickerLocalModels || []);
+                });
+            });
+            modelPickerList.prepend(bar);
+        }
+
         // Search filter once the list is long enough to need it.
-        if (models.length > 8) {
+        if (modelPickerList.querySelectorAll('.model-picker-item').length > 8) {
             const searchWrap = document.createElement('div');
             searchWrap.className = 'model-picker-search';
             searchWrap.innerHTML = `<input type="text" class="model-picker-search-input" placeholder="${t('Search models…')}" autocomplete="off">`;

@@ -473,11 +473,44 @@ pub fn capabilities_for(model_id: &str, raw: &Value) -> ApiModelCapabilities {
         CapabilityStatus::Unsupported
     };
 
+    // Non-chat endpoints: embeddings, speech, image/audio generation,
+    // moderation, rerankers — they cannot serve chat completions.
+    const NON_CHAT_FAMILIES: &[&str] = &[
+        "embed", "tts", "whisper", "moderation", "dall-e", "imagen",
+        "rerank", "guard", "lyria", "stable-diffusion", "sora", "veo",
+        "flux", "music",
+    ];
+    caps.non_chat = NON_CHAT_FAMILIES.iter().any(|f| m.contains(f));
+
     // Tools: assume supported unless the model is obviously non-chat.
-    caps.tools = if m.contains("embed") || m.contains("tts") || m.contains("whisper") {
+    caps.tools = if caps.non_chat {
         CapabilityStatus::Unsupported
     } else {
         CapabilityStatus::Supported
+    };
+
+    // Pricing: OpenRouter reports `pricing.prompt` / `pricing.completion`
+    // as per-token USD strings ("0" = free). `:free` suffixed ids are
+    // free regardless. Other OpenAI-compatible providers don't report
+    // pricing → is_free stays None (treated as paid).
+    let price_is_zero = |key: &str| -> Option<bool> {
+        let v = raw.pointer(&format!("/pricing/{}", key))?;
+        if let Some(s) = v.as_str() {
+            s.parse::<f64>().ok().map(|p| p == 0.0)
+        } else {
+            v.as_f64().map(|p| p == 0.0)
+        }
+    };
+    caps.is_free = if m.ends_with(":free") {
+        Some(true)
+    } else if raw.get("pricing").is_some() {
+        match (price_is_zero("prompt"), price_is_zero("completion")) {
+            (Some(true), Some(true)) => Some(true),
+            (Some(_), Some(_)) => Some(false),
+            _ => None, // pricing present but unparseable
+        }
+    } else {
+        None
     };
 
     caps

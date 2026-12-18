@@ -890,3 +890,38 @@ fn gemini3_uses_thinking_level_not_budget() {
     assert_eq!(tc["thinkingBudget"], 16384);
     assert!(tc.get("thinkingLevel").is_none());
 }
+
+#[test]
+fn openai_caps_pricing_and_non_chat() {
+    use super::openai::capabilities_for;
+
+    // OpenRouter-style free model: zero pricing + :free suffix.
+    let raw = json!({
+        "id": "openrouter/free",
+        "pricing": {"prompt": "0", "completion": "0"},
+        "architecture": {"input_modalities": ["text"]},
+    });
+    let caps = capabilities_for("openrouter/free", &raw);
+    assert_eq!(caps.is_free, Some(true));
+    assert!(!caps.non_chat);
+
+    // Paid model with nonzero pricing.
+    let raw = json!({
+        "id": "openai/gpt-4o",
+        "pricing": {"prompt": "0.0000025", "completion": "0.00001"},
+    });
+    let caps = capabilities_for("openai/gpt-4o", &raw);
+    assert_eq!(caps.is_free, Some(false));
+    assert!(!caps.non_chat);
+
+    // No pricing info (plain OpenAI /models) → unknown, treated paid.
+    let caps = capabilities_for("gpt-4o-mini", &json!({"id": "gpt-4o-mini"}));
+    assert_eq!(caps.is_free, None);
+
+    // Non-chat endpoints are flagged and lose tool support.
+    for id in ["openai/text-embedding-3-large", "openai/whisper-1", "google/imagen-4"] {
+        let caps = capabilities_for(id, &json!({"id": id}));
+        assert!(caps.non_chat, "{} should be non_chat", id);
+        assert_eq!(caps.tools, crate::core::CapabilityStatus::Unsupported);
+    }
+}
