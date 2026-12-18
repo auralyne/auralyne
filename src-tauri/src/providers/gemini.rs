@@ -244,7 +244,7 @@ fn is_thinking_model(model_id: &str) -> bool {
     m.contains("gemini-2.5") || m.contains("gemini-3") || m.contains("gemini-2.0-flash-thinking")
 }
 
-/// Thinking budget in tokens (Gemini range: 128–32768).
+/// Thinking budget in tokens (Gemini 2.5 range: 128–32768).
 fn thinking_budget(effort: &str, _model_id: &str) -> i64 {
     match effort {
         "low" | "minimal" => 1024,
@@ -254,6 +254,28 @@ fn thinking_budget(effort: &str, _model_id: &str) -> i64 {
         _ => 8192,
     }
     .clamp(128, 32768)
+}
+
+/// Gemini 3+ replaced `thinkingBudget` with discrete `thinkingLevel`
+/// values — and `thinkingBudget` now returns 400 on Gemini 4 and can
+/// 400 intermittently on Gemini 3. Returns the level to send, or None
+/// for "let the model pick dynamically" (the Gemini 3 default).
+fn thinking_level_for(model_id: &str, effort: &str, enable_thinking: bool) -> Option<&'static str> {
+    let m = model_id.to_lowercase();
+    if !(m.contains("gemini-3") || m.contains("gemini-4")) {
+        return None; // caller uses thinkingBudget for 2.5 and earlier
+    }
+    if !enable_thinking {
+        // MINIMAL is not supported on Gemini 3 Pro / Gemini 4 — LOW is
+        // the closest broadly-supported "barely think" tier.
+        return Some("LOW");
+    }
+    match effort {
+        "low" | "minimal" => Some("LOW"),
+        "medium" => Some("MEDIUM"),
+        "high" | "xhigh" => Some("HIGH"),
+        _ => None, // auto: dynamic thinking (provider default)
+    }
 }
 
 /// Build the generateContent request body.
@@ -304,9 +326,21 @@ pub fn build_chat_body(
         }
     }
 
-    // Thinking config for Gemini 2.5+/3 models.
+    // Thinking config: Gemini 3+ uses thinkingLevel (thinkingBudget is
+    // deprecated and errors on Gemini 4); 2.5 and earlier use
+    // thinkingBudget.
     if is_thinking_model(model_id) {
-        if enable_thinking {
+        let is_gemini3plus = {
+            let m = model_id.to_lowercase();
+            m.contains("gemini-3") || m.contains("gemini-4")
+        };
+        if is_gemini3plus {
+            let mut tc = json!({ "includeThoughts": enable_thinking });
+            if let Some(level) = thinking_level_for(model_id, &params.reasoning_effort, enable_thinking) {
+                tc["thinkingLevel"] = json!(level);
+            }
+            generation_config["thinkingConfig"] = tc;
+        } else if enable_thinking {
             generation_config["thinkingConfig"] = json!({
                 "thinkingBudget": thinking_budget(&params.reasoning_effort, model_id),
                 "includeThoughts": true

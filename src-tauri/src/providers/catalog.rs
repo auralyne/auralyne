@@ -110,7 +110,7 @@ pub const PRESETS: &[ProviderPreset] = &[
         slug: "together",
         display_name: "Together AI",
         protocol: ApiProtocol::OpenAiCompat,
-        base_url: "https://api.together.xyz/v1",
+        base_url: "https://api.together.ai/v1",
         auth: AuthStyle::Bearer,
         key_url: "https://api.together.ai/settings/api-keys",
         description: "Open and fine-tuned models",

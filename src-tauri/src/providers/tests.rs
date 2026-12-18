@@ -841,3 +841,52 @@ fn store_engine_selection_persists() {
     assert_eq!(back.kind, EngineKind::Local);
     assert_eq!(back.local_model.as_deref(), Some("Qwen3-4B.gguf"));
 }
+
+#[test]
+fn gemini3_uses_thinking_level_not_budget() {
+    use super::gemini::build_chat_body;
+    let params = crate::core::InferenceParams {
+        reasoning_effort: "high".to_string(),
+        ..Default::default()
+    };
+    let msgs = vec![json!({"role": "user", "content": "hi"})];
+
+    // Gemini 3 Pro: thinkingLevel HIGH, NO thinkingBudget (400s on Gemini 4,
+    // intermittent 400s on Gemini 3).
+    let body = build_chat_body(
+        "gemini-3-pro-preview", &msgs, &[], false, false, &params,
+        crate::core::OperationMode::Ask, true, 8192,
+    );
+    let tc = &body["generationConfig"]["thinkingConfig"];
+    assert_eq!(tc["thinkingLevel"], "HIGH");
+    assert!(tc.get("thinkingBudget").is_none(), "thinkingBudget must not be sent to Gemini 3+");
+    assert_eq!(tc["includeThoughts"], true);
+
+    // Disabled thinking on Gemini 3 → LOW (MINIMAL unsupported on Pro/4).
+    let body = build_chat_body(
+        "gemini-3-flash-preview", &msgs, &[], false, false, &params,
+        crate::core::OperationMode::Ask, false, 8192,
+    );
+    let tc = &body["generationConfig"]["thinkingConfig"];
+    assert_eq!(tc["thinkingLevel"], "LOW");
+    assert_eq!(tc["includeThoughts"], false);
+
+    // Auto effort on Gemini 3 → dynamic thinking (no level key at all).
+    let params_auto = crate::core::InferenceParams::default();
+    let body = build_chat_body(
+        "gemini-3.1-flash-lite", &msgs, &[], false, false, &params_auto,
+        crate::core::OperationMode::Ask, true, 8192,
+    );
+    let tc = &body["generationConfig"]["thinkingConfig"];
+    assert!(tc.get("thinkingLevel").is_none());
+    assert_eq!(tc["includeThoughts"], true);
+
+    // Gemini 2.5 keeps thinkingBudget path.
+    let body = build_chat_body(
+        "gemini-2.5-flash", &msgs, &[], false, false, &params,
+        crate::core::OperationMode::Ask, true, 8192,
+    );
+    let tc = &body["generationConfig"]["thinkingConfig"];
+    assert_eq!(tc["thinkingBudget"], 16384);
+    assert!(tc.get("thinkingLevel").is_none());
+}
