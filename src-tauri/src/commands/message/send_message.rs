@@ -649,6 +649,12 @@ You have full agent access on the user's machine: read, create, modify and delet
         }
     ));
 
+    if thinking_mode {
+        session_ctx.push_str(
+            "- Thinking mode: ON — deliberate step-by-step reasoning is expected before every action, including EACH tool call: after every tool result, reason about what it means and what to do next before emitting the next call. Do not chain tool calls without reasoning between them.\n",
+        );
+    }
+
     // Merge DB attachments with the raw paths passed on this very message
     // (covers files not yet recorded in the attachments table).
     let mut attached_names: Vec<String> = conv_attachments

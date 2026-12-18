@@ -206,11 +206,21 @@ impl LlamaClient {
             }
         }
         request_body["chat_template_kwargs"] = template_kwargs;
+        println!(
+            "[REQUEST] chat_template_kwargs = {}",
+            serde_json::to_string(&request_body["chat_template_kwargs"]).unwrap_or_default()
+        );
 
         // "auto" lets llama.cpp extract reasoning into reasoning_content.
         // Without it the server default is "none" and gpt-oss harmony analysis
         // channel text leaks into content.
         request_body["reasoning_format"] = serde_json::json!("auto");
+
+        // One tool call per generation: llama.cpp already defaults
+        // parallel_tool_calls to false, but make it explicit so a server or
+        // template default can never batch several calls into one turn —
+        // each call then gets its own reasoning pass before execution.
+        request_body["parallel_tool_calls"] = serde_json::json!(false);
 
         if let Some(ref stop_sequences) = self.params.stop_sequences {
             let stops: Vec<String> = if stop_sequences.trim_start().starts_with('[') {
