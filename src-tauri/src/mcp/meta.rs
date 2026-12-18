@@ -423,6 +423,17 @@ fn connector_status_json(conn: &McpConnector, st: Option<&runtime::McpSessionSta
     Value::Object(obj)
 }
 
+/// Models sometimes emit tool names with stray newlines or spaces
+/// inside (`execute\nblender_code`, `execute blender code`) — compare
+/// alphanumeric-only lowercase forms so every mangled variant resolves
+/// to `execute_blender_code`.
+fn norm_tool_name(s: &str) -> String {
+    s.chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .collect::<String>()
+        .to_lowercase()
+}
+
 /// `describe_mcp` — full tool list (or a single tool's full schema)
 /// for one connector.
 pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result<Value> {
@@ -455,6 +466,7 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
     // hatch when the compact list was truncated for size.
     if let Some(tq) = tool_query.map(|s| s.trim()).filter(|s| !s.is_empty()) {
         let tl = tq.to_lowercase();
+        let nq = norm_tool_name(tq);
         let found = tools
             .iter()
             .find(|t| t.name == tq)
@@ -465,6 +477,12 @@ pub async fn describe(connector_query: &str, tool_query: Option<&str>) -> Result
                     (Some(t), None) => Some(t),
                     _ => None,
                 }
+            })
+            .or_else(|| {
+                if nq.is_empty() {
+                    return None;
+                }
+                tools.iter().find(|t| norm_tool_name(&t.name) == nq)
             })
             .ok_or_else(|| {
                 let names: Vec<&str> = tools.iter().map(|t| t.name.as_str()).collect();
@@ -583,6 +601,7 @@ pub async fn call(
 
     let tq = tool_query.trim();
     let tl = tq.to_lowercase();
+    let nq = norm_tool_name(tq);
     let found = tools
         .iter()
         .find(|t| t.name == tq)
@@ -593,6 +612,12 @@ pub async fn call(
                 (Some(t), None) => Some(t),
                 _ => None,
             }
+        })
+        .or_else(|| {
+            if nq.is_empty() {
+                return None;
+            }
+            tools.iter().find(|t| norm_tool_name(&t.name) == nq)
         })
         .ok_or_else(|| {
             let names: Vec<&str> = tools.iter().map(|t| t.name.as_str()).collect();
@@ -666,4 +691,22 @@ pub async fn connector_directory() -> String {
         ));
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::norm_tool_name;
+
+    #[test]
+    fn norm_tool_name_eats_mangled_names() {
+        // Real failures observed in production logs.
+        assert_eq!(norm_tool_name("execute\nblender_code\n"), "executeblendercode");
+        assert_eq!(norm_tool_name("execute_blender_code"), "executeblendercode");
+        assert_eq!(norm_tool_name("execute blender code"), "executeblendercode");
+        assert_eq!(norm_tool_name("Execute_Blender_Code"), "executeblendercode");
+        assert_eq!(norm_tool_name("get_scene_info"), "getsceneinfo");
+        assert_eq!(norm_tool_name("  get\tscene\ninfo  "), "getsceneinfo");
+        assert_eq!(norm_tool_name(""), "");
+        assert_eq!(norm_tool_name("\n\n"), "");
+    }
 }
