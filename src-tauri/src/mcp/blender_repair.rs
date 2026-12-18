@@ -84,6 +84,148 @@ fn fix_merged_statements(line: &str, indent: &str) -> (String, bool) {
     (out, true)
 }
 
+/// Curated set of real `bpy.ops.<category>.<op>` paths used as fuzzy-repair
+/// targets. Only commonly-used, stable operators are listed — the pass only
+/// rewrites a path when a single candidate is a clear edit-distance winner,
+/// so ops absent from this list are simply never "corrected" (they either
+/// work or fail honestly in Blender).
+const KNOWN_OPS: &[&str] = &[
+    // mesh primitives
+    "mesh.primitive_cube_add",
+    "mesh.primitive_uv_sphere_add",
+    "mesh.primitive_ico_sphere_add",
+    "mesh.primitive_cylinder_add",
+    "mesh.primitive_cone_add",
+    "mesh.primitive_torus_add",
+    "mesh.primitive_monkey_add",
+    "mesh.primitive_grid_add",
+    "mesh.primitive_plane_add",
+    "mesh.primitive_circle_add",
+    "mesh.primitive_quad_sphere_add",
+    // mesh editing
+    "mesh.extrude_region_move",
+    "mesh.inset",
+    "mesh.bevel",
+    "mesh.loop_cut",
+    "mesh.subdivide",
+    "mesh.merge",
+    "mesh.separate",
+    "mesh.select_all",
+    "mesh.flip_normals",
+    "mesh.quads_convert_to_tris",
+    // object
+    "object.delete",
+    "object.duplicate",
+    "object.duplicate_move",
+    "object.join",
+    "object.transform_apply",
+    "object.mode_set",
+    "object.shade_smooth",
+    "object.shade_flat",
+    "object.origin_set",
+    "object.parent_set",
+    "object.parent_clear",
+    "object.select_all",
+    "object.hide_set",
+    "object.light_add",
+    "object.camera_add",
+    "object.empty_add",
+    "object.text_add",
+    "object.modifier_apply",
+    "object.modifier_add",
+    "object.modifier_remove",
+    "object.convert",
+    // curve primitives
+    "curve.primitive_bezier_curve_add",
+    "curve.primitive_bezier_circle_add",
+    "curve.primitive_nurbs_curve_add",
+    "curve.primitive_nurbs_circle_add",
+    // transform
+    "transform.translate",
+    "transform.rotate",
+    "transform.resize",
+    // misc
+    "render.render",
+    "wm.save_as_mainfile",
+    "wm.open_mainfile",
+    "wm.quit_blender",
+    "wm.read_factory_settings",
+    "material.new",
+    "image.save_as",
+];
+
+/// Classic Levenshtein distance over bytes — op paths are ASCII so byte-level
+/// DP is exact and fast enough (candidates are ~30 chars, ~60 targets).
+fn edit_distance(a: &str, b: &str) -> usize {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    let mut prev: Vec<usize> = (0..=b.len()).collect();
+    let mut cur = vec![0usize; b.len() + 1];
+    for (i, &ca) in a.iter().enumerate() {
+        cur[0] = i + 1;
+        for (j, &cb) in b.iter().enumerate() {
+            let cost = usize::from(ca != cb);
+            cur[j + 1] = (prev[j + 1] + 1)
+                .min(cur[j] + 1)
+                .min(prev[j] + cost);
+        }
+        std::mem::swap(&mut prev, &mut cur);
+    }
+    prev[b.len()]
+}
+
+/// Rewrite `bpy.ops.<path>` occurrences whose path is a near-miss of a known
+/// operator. Conservative: the best candidate must be within
+/// `max(1, len/6)` edits AND strictly closer than the runner-up, so
+/// valid-but-unlisted ops, ties and genuinely different paths are left alone.
+fn fuzzy_ops_pass(code: &str) -> (String, bool) {
+    let pat = re(r"bpy\.ops\.([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)");
+    let mut out = String::with_capacity(code.len());
+    let mut last = 0usize;
+    let mut changed = false;
+    for caps in pat.captures_iter(code) {
+        let whole = caps.get(0).unwrap();
+        let cand = caps.get(1).unwrap().as_str();
+        if KNOWN_OPS.contains(&cand) {
+            continue;
+        }
+        let limit = (cand.len() / 6).max(1);
+        let mut best: Option<(&str, usize)> = None;
+        let mut second = usize::MAX;
+        for op in KNOWN_OPS {
+            let d = edit_distance(cand, op);
+            match best {
+                Some((_, bd)) if d >= bd => {
+                    if d < second {
+                        second = d;
+                    }
+                }
+                _ => {
+                    if let Some((_, bd)) = best {
+                        second = bd.min(second);
+                    }
+                    best = Some((op, d));
+                }
+            }
+        }
+        if let Some((op, d)) = best {
+            // Strict winner only: ties are left untouched rather than
+            // guessed at.
+            if d <= limit && second > d {
+                out.push_str(&code[last..whole.start()]);
+                out.push_str("bpy.ops.");
+                out.push_str(op);
+                last = whole.end();
+                changed = true;
+            }
+        }
+    }
+    if !changed {
+        return (code.to_string(), false);
+    }
+    out.push_str(&code[last..]);
+    (out, true)
+}
+
 pub fn repair(code: &str) -> RepairOutcome {
     let mut fixes: Vec<String> = Vec::new();
     let mut out = code.to_string();
@@ -224,7 +366,19 @@ pub fn repair(code: &str) -> RepairOutcome {
         }
     }
 
-    // 9. `bpy.ops.object.mode(mode=…)` / `mode_mode_set` → `mode_set`.
+    // 9. Fuzzy bpy.ops.* — near-miss operator paths (`primitive_cubeadd`,
+    // `tranform_apply`, `primitve_cube_add`) repaired against a curated
+    // list of real operators via edit distance. Runs after the deterministic
+    // primitive fixes so it only sees what they could not resolve.
+    {
+        let (new, changed) = fuzzy_ops_pass(&out);
+        if changed {
+            out = new;
+            note("fuzzy bpy.ops path repair", &mut fixes);
+        }
+    }
+
+    // 10. `bpy.ops.object.mode(mode=…)` / `mode_mode_set` → `mode_set`.
     {
         let new = re(r"bpy\.ops\.object\.mode(?:_mode_set)?\s*\(")
             .replace_all(&out, "bpy.ops.object.mode_set(")
@@ -235,7 +389,7 @@ pub fn repair(code: &str) -> RepairOutcome {
         }
     }
 
-    // 10. `unlink=` kwarg on objects.remove → `do_unlink=` (line-scoped).
+    // 11. `unlink=` kwarg on objects.remove → `do_unlink=` (line-scoped).
     {
         let mut lines: Vec<String> = Vec::with_capacity(out.lines().count());
         let mut changed = false;
@@ -258,7 +412,7 @@ pub fn repair(code: &str) -> RepairOutcome {
         }
     }
 
-    // 11. `do_unlink=Tr` → `do_unlink=True` (truncated literal).
+    // 12. `do_unlink=Tr` → `do_unlink=True` (truncated literal).
     {
         let new = re(r"do_unlink\s*=\s*Tr\b")
             .replace_all(&out, "do_unlink=True")
@@ -269,7 +423,7 @@ pub fn repair(code: &str) -> RepairOutcome {
         }
     }
 
-    // 12. Bracket balance + missing call parens — runs LAST so it sees the
+    // 13. Bracket balance + missing call parens — runs LAST so it sees the
     // final text. `math.hypot cx, cy` and `for i in range(4:` are the
     // classic small-model manglings a SyntaxError round-trip can't fix.
     {
@@ -382,6 +536,28 @@ mod tests {
         let r = repair(code);
         assert!(r.code.contains("math.hypot(cx, cy)"), "{}", r.code);
         assert!(r.code.contains("range(N):"), "{}", r.code);
+    }
+
+    #[test]
+    fn fuzzy_fixes_near_miss_ops() {
+        for (bad, good) in [
+            ("bpy.ops.mesh.primitive_cubeadd(", "bpy.ops.mesh.primitive_cube_add("),
+            ("bpy.ops.object.tranform_apply(", "bpy.ops.object.transform_apply("),
+            ("bpy.ops.mesh.primitve_cube_add(", "bpy.ops.mesh.primitive_cube_add("),
+            ("bpy.ops.mesh.primitive_tor_add(", "bpy.ops.mesh.primitive_torus_add("),
+            ("bpy.ops.transform.translat(", "bpy.ops.transform.translate("),
+        ] {
+            let r = repair(&format!("{}size=1)", bad));
+            assert!(r.code.contains(good), "{} -> {}", bad, r.code);
+        }
+    }
+
+    #[test]
+    fn fuzzy_leaves_valid_and_unknown_ops() {
+        // Exact known ops and unlisted-but-valid paths must pass through.
+        let code = "bpy.ops.mesh.primitive_cube_add(size=1)\nbpy.ops.export_scene.fbx(filepath='x.fbx')\nbpy.ops.mesh.select_mode(type='VERT')\n";
+        let r = repair(code);
+        assert_eq!(r.code, code, "{}", r.code);
     }
 
     #[test]

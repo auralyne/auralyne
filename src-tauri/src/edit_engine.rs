@@ -180,6 +180,25 @@ pub(crate) fn verify_expected_range(
     {
         return Ok(());
     }
+    // Last resort: punctuation-insensitive per-line compare. Models drop
+    // (),{},,,;'" when copying blocks; the explicit line range already
+    // pins the location, so a normalized match is enough to confirm it.
+    let expected_alnum: usize = expected_lines
+        .iter()
+        .map(|l| l.chars().filter(|c| c.is_alphanumeric()).count())
+        .sum();
+    if expected_alnum >= 8
+        && actual_lines.len() == expected_lines.len()
+        && actual_lines
+            .iter()
+            .zip(expected_lines.iter())
+            .all(|(a, b)| {
+                let ka = alnum_key(a);
+                !ka.is_empty() && ka == alnum_key(b)
+            })
+    {
+        return Ok(());
+    }
     let mut preview = String::new();
     let max = actual_lines.len().min(40);
     for (i, l) in actual_lines.iter().take(max).enumerate() {
@@ -250,8 +269,20 @@ pub(crate) fn find_unique(content: &str, needle: &str) -> Result<(usize, usize),
     }
     // Last resort: whole-line fuzzy match ignoring per-line whitespace.
     // Covers models that strip trailing spaces or indentation when copying.
-    if let Ok(hit) = find_loose(content, needle) {
-        return Ok(hit);
+    // Ambiguity errors are propagated so the model learns the text matches
+    // several places instead of a misleading "not found".
+    match find_loose(content, needle) {
+        Ok(hit) => return Ok(hit),
+        Err(e) if e.contains("locations") => return Err(e),
+        _ => {}
+    }
+    // Punctuation-insensitive fallback: models also drop (),{},,,;'" and
+    // operators when copying. Alphanumeric-only line compare, still
+    // requiring a unique whole-line-sequence match.
+    match find_loose_punct(content, needle) {
+        Ok(hit) => return Ok(hit),
+        Err(e) if e.contains("locations") => return Err(e),
+        _ => {}
     }
     Err(
         "Text not found in file. Copy old_string EXACTLY from read_file output \
@@ -404,11 +435,26 @@ fn clean_expected_hash(raw: &str) -> String {
     format!("{}{}", prefix, &s[hex_start..hex_start + hex_len])
 }
 
-/// Fuzzy fallback for find_unique: match the needle line-by-line ignoring
-/// leading/trailing whitespace per line. Only whole-line matches are
-/// considered. Returns the byte span covering the matched lines (excluding
-/// the final line terminator so it is preserved).
-fn find_loose(content: &str, needle: &str) -> Result<(usize, usize), String> {
+/// Alphanumeric-only key of a line: drops every non-alphanumeric char so
+/// punctuation mangling (dropped parens, commas, quotes, operators) does not
+/// affect the comparison. Case is preserved.
+fn alnum_key(s: &str) -> String {
+    s.chars().filter(|c| c.is_alphanumeric()).collect()
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum LooseMode {
+    /// Whole-line match ignoring leading/trailing whitespace.
+    Trim,
+    /// Whole-line match on alphanumeric chars only (punctuation-insensitive).
+    Alnum,
+}
+
+/// Fuzzy fallback for find_unique/find_all: match the needle line-by-line.
+/// Only whole-line matches are considered. Returns the byte span covering
+/// the matched lines (excluding the final line terminator so it is
+/// preserved).
+fn find_loose_mode(content: &str, needle: &str, mode: LooseMode) -> Result<(usize, usize), String> {
     let v: Vec<&str> = needle.split('\n').map(strip_terminator).collect();
     let nlines: &[&str] = if needle.ends_with('\n') && !v.is_empty() {
         &v[..v.len() - 1]
@@ -418,12 +464,24 @@ fn find_loose(content: &str, needle: &str) -> Result<(usize, usize), String> {
     if nlines.is_empty() {
         return Err("empty".to_string());
     }
+    // Safety floor for the punctuation-insensitive mode: a tiny needle like
+    // "x=1" could normalize onto unrelated lines. Require enough surviving
+    // alphanumeric content to make a unique whole-sequence match meaningful.
+    if mode == LooseMode::Alnum {
+        let alnum_total: usize = nlines
+            .iter()
+            .map(|l| l.chars().filter(|c| c.is_alphanumeric()).count())
+            .sum();
+        if alnum_total < 4 {
+            return Err("needle too small for punctuation-insensitive match".to_string());
+        }
+    }
     let starts = line_starts(content);
     let total = starts.len();
     if nlines.len() > total {
         return Err("empty".to_string());
     }
-    let mut clines: Vec<(usize, usize, &str)> = Vec::with_capacity(total);
+    let mut clines: Vec<(usize, usize, String)> = Vec::with_capacity(total);
     for (i, &st) in starts.iter().enumerate() {
         let mut e = if i + 1 < total {
             starts[i + 1]
@@ -436,12 +494,14 @@ fn find_loose(content: &str, needle: &str) -> Result<(usize, usize), String> {
         if e > st && content.as_bytes()[e - 1] == b'\r' {
             e -= 1;
         }
-        clines.push((st, e, strip_terminator(&content[st..e])));
+        let text = strip_terminator(&content[st..e]);
+        clines.push((st, e, line_key(text, mode)));
     }
+    let nkeys: Vec<String> = nlines.iter().map(|l| line_key(l, mode)).collect();
     let mut hits: Vec<(usize, usize)> = Vec::new();
     'outer: for i in 0..=(total - nlines.len()) {
-        for (j, nl) in nlines.iter().enumerate() {
-            if clines[i + j].2.trim() != nl.trim() {
+        for (j, nk) in nkeys.iter().enumerate() {
+            if clines[i + j].2 != *nk {
                 continue 'outer;
             }
         }
@@ -464,12 +524,315 @@ fn find_loose(content: &str, needle: &str) -> Result<(usize, usize), String> {
     }
 }
 
+fn line_key(s: &str, mode: LooseMode) -> String {
+    match mode {
+        LooseMode::Trim => s.trim().to_string(),
+        LooseMode::Alnum => alnum_key(s),
+    }
+}
+
+fn find_loose(content: &str, needle: &str) -> Result<(usize, usize), String> {
+    find_loose_mode(content, needle, LooseMode::Trim)
+}
+
+fn find_loose_punct(content: &str, needle: &str) -> Result<(usize, usize), String> {
+    find_loose_mode(content, needle, LooseMode::Alnum)
+}
+
 pub(crate) fn get_str<'a>(args: &'a serde_json::Value, key: &str) -> Option<&'a str> {
     args.get(key).and_then(|v| v.as_str())
 }
 
 pub(crate) fn get_usize(args: &serde_json::Value, key: &str) -> Option<usize> {
     args.get(key).and_then(|v| v.as_u64()).map(|v| v as usize)
+}
+
+/// Per-line bracket depth (before the line) and whether the line starts
+/// inside a multi-line string/comment-free literal. Used by snap_line_range
+/// to detect statements spanning several lines.
+struct LineDepths {
+    /// Bracket depth (unclosed `([{` minus `)]}`) at the start of each line.
+    depth: Vec<i32>,
+    /// True when the line begins inside a multi-line string literal.
+    in_str: Vec<bool>,
+}
+
+/// Scan `content` line by line tracking bracket depth outside strings and
+/// comments. Handles `'…'`, `"…"`, `'''…'''`, `"""…"""`, `` `…` `` (JS
+/// templates), `#` comments (unless preceded by `.` — `this.#x`) and
+/// full-line `//` comments. Single/double-quoted strings only count when
+/// closed on the same line, so Rust lifetimes (`'a`) and apostrophes do not
+/// swallow the rest of the line.
+fn compute_line_depths(content: &str) -> LineDepths {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Multi {
+        Triple(u8),
+        Backtick,
+    }
+    let mut depth = 0i32;
+    let mut multi: Option<Multi> = None;
+    let mut depths = Vec::new();
+    let mut instr = Vec::new();
+
+    for line in content.lines() {
+        depths.push(depth);
+        instr.push(multi.is_some());
+        let b = line.as_bytes();
+        let mut i = 0usize;
+        if let Some(m) = multi {
+            // Consume until the closing delimiter; only whether the string
+            // ends on this line matters, not where.
+            let closed = match m {
+                Multi::Triple(q) => {
+                    let mut j = 0usize;
+                    let mut ok = false;
+                    while j + 2 < b.len() {
+                        if b[j] == b'\\' {
+                            j += 2;
+                            continue;
+                        }
+                        if b[j] == q && b[j + 1] == q && b[j + 2] == q {
+                            ok = true;
+                            break;
+                        }
+                        j += 1;
+                    }
+                    ok
+                }
+                Multi::Backtick => {
+                    let mut j = 0usize;
+                    let mut ok = false;
+                    while j < b.len() {
+                        if b[j] == b'\\' {
+                            j += 2;
+                            continue;
+                        }
+                        if b[j] == b'`' {
+                            ok = true;
+                            break;
+                        }
+                        j += 1;
+                    }
+                    ok
+                }
+            };
+            if closed {
+                multi = None;
+            }
+            continue;
+        }
+        while i < b.len() {
+            let c = b[i];
+            // '#' comment — but not `this.#x` style private fields.
+            if c == b'#' && (i == 0 || b[i - 1] != b'.') {
+                break;
+            }
+            // '//' comment only when it is the first non-whitespace token.
+            if c == b'/' && i + 1 < b.len() && b[i + 1] == b'/' {
+                if b[..i].iter().all(|&x| x == b' ' || x == b'\t') {
+                    break;
+                }
+            }
+            // Triple-quoted strings enter multi-line state.
+            if (c == b'\'' || c == b'"') && i + 2 < b.len() && b[i + 1] == c && b[i + 2] == c {
+                multi = Some(Multi::Triple(c));
+                i += 3;
+                // Try to close on the same line.
+                while i < b.len() {
+                    if b[i] == b'\\' {
+                        i += 2;
+                        continue;
+                    }
+                    if b[i] == c && i + 2 < b.len() && b[i + 1] == c && b[i + 2] == c {
+                        i += 3;
+                        multi = None;
+                        break;
+                    }
+                    i += 1;
+                }
+                if multi.is_some() {
+                    i = b.len();
+                }
+                continue;
+            }
+            if c == b'`' {
+                multi = Some(Multi::Backtick);
+                i += 1;
+                while i < b.len() {
+                    if b[i] == b'\\' {
+                        i += 2;
+                        continue;
+                    }
+                    if b[i] == b'`' {
+                        i += 1;
+                        multi = None;
+                        break;
+                    }
+                    i += 1;
+                }
+                if multi.is_some() {
+                    i = b.len();
+                }
+                continue;
+            }
+            // Single-line '…' / "…" — only when a closing quote exists later
+            // on the same line (avoids Rust lifetimes / apostrophes).
+            if c == b'\'' || c == b'"' {
+                let mut j = i + 1;
+                let mut closed = false;
+                while j < b.len() {
+                    if b[j] == b'\\' {
+                        j += 2;
+                        continue;
+                    }
+                    if b[j] == c {
+                        closed = true;
+                        break;
+                    }
+                    j += 1;
+                }
+                if closed {
+                    i = j + 1;
+                } else {
+                    i += 1;
+                }
+                continue;
+            }
+            match c {
+                b'(' | b'[' | b'{' => depth += 1,
+                b')' | b']' | b'}' => depth -= 1,
+                _ => {}
+            }
+            i += 1;
+        }
+    }
+    LineDepths { depth: depths, in_str: instr }
+}
+
+/// Keywords that open a block — a line ending in `:` after one of these is a
+/// header, not a continued expression (`def f():` vs `x = d['a':`).
+fn is_block_header(line: &str) -> bool {
+    let first = line
+        .trim_start()
+        .split(|c: char| c.is_whitespace() || c == '(')
+        .next()
+        .unwrap_or("")
+        .trim_end_matches(':');
+    matches!(
+        first,
+        "if" | "elif"
+            | "else"
+            | "for"
+            | "while"
+            | "def"
+            | "class"
+            | "with"
+            | "try"
+            | "except"
+            | "finally"
+            | "match"
+            | "case"
+            | "async"
+            | "lambda"
+    )
+}
+
+/// Words that leave a statement unfinished when they end a line
+/// (`x = a and`, `return`, `yield from`-style continuations).
+fn ends_with_cont_keyword(line_trimmed: &str) -> bool {
+    let token = line_trimmed
+        .split_whitespace()
+        .last()
+        .unwrap_or("")
+        .trim_end_matches(|c: char| {
+            matches!(c, ',' | ';' | ':' | '!' | '?' | ')' | ']' | '}' | '>' | '"' | '\'')
+        });
+    matches!(
+        token,
+        "and" | "or"
+            | "if"
+            | "else"
+            | "for"
+            | "in"
+            | "is"
+            | "not"
+            | "lambda"
+            | "await"
+            | "yield"
+            | "return"
+            | "raise"
+            | "assert"
+            | "del"
+            | "global"
+            | "nonlocal"
+            | "import"
+            | "from"
+            | "as"
+            | "with"
+            | "do"
+    )
+}
+
+/// Does 1-based line `i` continue the statement started above it?
+fn line_continues(
+    lines: &[&str],
+    scans: &LineDepths,
+    i: usize,
+) -> bool {
+    if i <= 1 || i > lines.len() {
+        return false;
+    }
+    // A line starting inside a multi-line string is literal text.
+    if scans.in_str[i - 1] {
+        return false;
+    }
+    let cur = lines[i - 1].trim_start();
+    let prev = lines[i - 2].trim_end();
+    // Inside unclosed brackets the line is part of the expression.
+    if scans.depth[i - 1] > 0 {
+        return true;
+    }
+    // Starts with a closer, separator or operator → continuation.
+    if let Some(c) = cur.chars().next() {
+        if ")]},.:+-*/%<>=!&|^~?".contains(c) {
+            return true;
+        }
+    }
+    let prev_trimmed = prev.trim_end();
+    if let Some(c) = prev_trimmed.chars().last() {
+        match c {
+            // `:` is ambiguous: block header vs slice/dict/ternary tail.
+            ':' => return !is_block_header(lines[i - 2]),
+            '\\' | ',' | '(' | '[' | '{' | '+' | '-' | '*' | '/' | '%' | '<' | '>'
+            | '=' | '!' | '&' | '|' | '^' | '~' | '.' | '?' => return true,
+            _ => {}
+        }
+    }
+    ends_with_cont_keyword(prev_trimmed)
+}
+
+/// Expand a 1-based inclusive line range outward so it does not cut a
+/// statement in half. Models routinely clip the first/last line of a
+/// multi-line call when they only have read_file line numbers; pulling the
+/// range to statement boundaries is safer than splicing mid-expression.
+pub(crate) fn snap_line_range(
+    content: &str,
+    starts: &[usize],
+    start_line: usize,
+    end_line: usize,
+) -> (usize, usize) {
+    let total = starts.len();
+    let lines: Vec<&str> = content.lines().collect();
+    let scans = compute_line_depths(content);
+    let mut s = start_line;
+    let mut e = end_line;
+    while s > 1 && line_continues(&lines, &scans, s) {
+        s -= 1;
+    }
+    while e < total && line_continues(&lines, &scans, e + 1) {
+        e += 1;
+    }
+    (s, e)
 }
 
 /// Result of a successful edit.
@@ -488,6 +851,10 @@ pub struct EditOutcome {
     /// still applied because old_string/expected_content verify the target
     /// region exactly; surfaced as a warning to the model.
     pub hash_stale: bool,
+    /// Note surfaced to the model when the requested line range was
+    /// auto-expanded to statement boundaries (bare start_line/end_line
+    /// edits without expected_content).
+    pub range_note: Option<String>,
 }
 
 impl std::fmt::Debug for EditOutcome {
@@ -527,6 +894,7 @@ pub(crate) fn make_outcome(
             total_lines: total,
             new_hash,
             hash_stale: false,
+            range_note: None,
         };
     }
     let starts = line_starts(&new_content);
@@ -546,6 +914,7 @@ pub(crate) fn make_outcome(
         total_lines: total,
         new_hash,
         hash_stale: false,
+        range_note: None,
     }
 }
 
@@ -560,9 +929,12 @@ pub(crate) fn make_outcome(
 /// - anchor + position ("before"|"after"): insert relative to exact text
 /// - line: 1-based line number, insert BEFORE it (total+1 = append at end)
 /// - at: "start" | "end"
-/// - start_line / end_line: 1-based inclusive line range
-/// - expected_content: exact current text of the line range (required for
-///   delete-by-lines and replace_lines)
+/// - start_line / end_line: 1-based inclusive line range (end_line defaults
+///   to start_line). For delete/replace_lines, expected_content is OPTIONAL:
+///   with it the range is verified strictly; without it the range is snapped
+///   outward to statement boundaries so multi-line expressions are never cut.
+/// - expected_content: exact current text of the line range (required only
+///   when no start_line/end_line is given)
 /// - new_content: replacement text for replace_lines
 /// - expected_hash: sha256 hash from read_file; a mismatch is reported as a
 ///   warning (the edit still applies - old_string/expected_content are the

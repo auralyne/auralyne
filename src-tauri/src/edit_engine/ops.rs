@@ -25,6 +25,21 @@ pub fn apply_edit(content: &str, args: &serde_json::Value) -> Result<EditOutcome
                 .is_some()
             {
                 "replace".to_string()
+            } else if get_usize(args, "start_line").is_some()
+                || get_usize(args, "end_line").is_some()
+            {
+                // Bare line numbers: replace_lines when replacement text is
+                // present, delete otherwise.
+                if get_str(args, "new_string")
+                    .or_else(|| get_str(args, "new_text"))
+                    .or_else(|| get_str(args, "new_content"))
+                    .or_else(|| get_str(args, "content"))
+                    .is_some()
+                {
+                    "replace_lines".to_string()
+                } else {
+                    "delete".to_string()
+                }
             } else {
                 return Err(
                     "Missing 'operation'. Use one of: replace, insert, delete, replace_lines."
@@ -267,34 +282,67 @@ fn apply_delete(content: &str, args: &serde_json::Value) -> Result<EditOutcome, 
         };
         Ok(make_outcome("delete", result, offset, 0, removed_lines))
     } else {
-        // Validated line-range deletion.
-        let start_line = get_usize(args, "start_line").ok_or_else(|| {
+        // Line-range deletion. expected_content is optional validation;
+        // without it the range is snapped outward to statement boundaries
+        // so a clipped range cannot cut a multi-line expression in half.
+        let mut start_line = get_usize(args, "start_line").ok_or_else(|| {
             "delete requires 'old_string', 'expected_content', or 'start_line'+'end_line'"
                 .to_string()
         })?;
-        let end_line = get_usize(args, "end_line")
-            .ok_or_else(|| "delete by lines requires 'end_line'".to_string())?;
-        let expected = get_str(args, "expected_content").ok_or_else(|| {
-            "delete by lines requires 'expected_content' to validate the range".to_string()
-        })?;
-        verify_expected_range(content, &starts, start_line, end_line, expected)?;
-        let (s, e) = line_range_bytes(content, &starts, start_line, end_line)?;
+        let mut end_line = get_usize(args, "end_line").unwrap_or(start_line);
+        if end_line < start_line {
+            std::mem::swap(&mut start_line, &mut end_line);
+        }
+        let (s_line, e_line, note) = resolve_line_range(content, &starts, start_line, end_line, args)?;
+        let (s, e) = line_range_bytes(content, &starts, s_line, e_line)?;
         let mut result = content.to_string();
         result.replace_range(s..e, "");
-        let removed_lines = end_line - start_line + 1;
-        Ok(make_outcome("delete", result, s, 0, removed_lines))
+        let removed_lines = e_line - s_line + 1;
+        let mut outcome = make_outcome("delete", result, s, 0, removed_lines);
+        outcome.range_note = note;
+        Ok(outcome)
     }
+}
+
+/// Resolve a requested 1-based inclusive line range. With expected_content
+/// the range is verified strictly (current behavior). Without it, the range
+/// is snapped outward to statement boundaries so a clipped range cannot cut
+/// a multi-line expression in half. Returns (start, end, model-facing note).
+fn resolve_line_range(
+    content: &str,
+    starts: &[usize],
+    start_line: usize,
+    end_line: usize,
+    args: &serde_json::Value,
+) -> Result<(usize, usize, Option<String>), String> {
+    if let Some(expected) = get_str(args, "expected_content") {
+        verify_expected_range(content, starts, start_line, end_line, expected)?;
+        return Ok((start_line, end_line, None));
+    }
+    // Validate bounds before snapping.
+    line_range_bytes(content, starts, start_line, end_line)?;
+    let (s, e) = snap_line_range(content, starts, start_line, end_line);
+    let note = if (s, e) != (start_line, end_line) {
+        Some(format!(
+            "Line range auto-expanded {}-{} to {}-{} to avoid splitting a statement.",
+            start_line, end_line, s, e
+        ))
+    } else {
+        None
+    };
+    Ok((s, e, note))
 }
 
 fn apply_replace_lines(content: &str, args: &serde_json::Value) -> Result<EditOutcome, String> {
     let new = get_str(args, "new_content")
         .or_else(|| get_str(args, "new_string"))
+        .or_else(|| get_str(args, "content"))
         .ok_or_else(|| "replace_lines requires 'new_string' (or 'new_content') - the replacement text".to_string())?;
 
-    let has_lines =
-        get_usize(args, "start_line").is_some() || get_usize(args, "end_line").is_some();
+    let start_line = get_usize(args, "start_line");
+    let end_line = get_usize(args, "end_line");
 
-    if !has_lines {
+    if start_line.is_none() && end_line.is_none() {
         // Line range derived from a unique expected_content match.
         let expected = get_str(args, "expected_content").ok_or_else(|| {
             "replace_lines requires 'start_line'+'end_line' or 'expected_content'".to_string()
@@ -332,20 +380,22 @@ fn apply_replace_lines(content: &str, args: &serde_json::Value) -> Result<EditOu
         ));
     }
 
-    let starts = line_starts(content);
-    let start_line = get_usize(args, "start_line")
-        .ok_or_else(|| "replace_lines requires 'start_line'".to_string())?;
-    let end_line = get_usize(args, "end_line")
-        .ok_or_else(|| "replace_lines requires 'end_line'".to_string())?;
-    let expected = get_str(args, "expected_content").ok_or_else(|| {
-        "replace_lines requires 'expected_content' to validate the range".to_string()
+    // Line-range mode: expected_content is optional validation; without it
+    // the range snaps outward to statement boundaries.
+    let mut start_line = start_line.ok_or_else(|| {
+        "replace_lines by lines requires 'start_line'".to_string()
     })?;
-
-    verify_expected_range(content, &starts, start_line, end_line, expected)?;
+    let mut end_line = end_line.unwrap_or(start_line);
+    if end_line < start_line {
+        std::mem::swap(&mut start_line, &mut end_line);
+    }
+    let starts = line_starts(content);
+    let (s_line, e_line, note) =
+        resolve_line_range(content, &starts, start_line, end_line, args)?;
 
     let nl = detect_newline(content);
     let mut new_adapted = adapt_newlines(new, nl);
-    let (s, e) = line_range_bytes(content, &starts, start_line, end_line)?;
+    let (s, e) = line_range_bytes(content, &starts, s_line, e_line)?;
     // Preserve the line terminator of the replaced range when it had one.
     if !new_adapted.is_empty()
         && e > s
@@ -358,12 +408,8 @@ fn apply_replace_lines(content: &str, args: &serde_json::Value) -> Result<EditOu
     let mut result = content.to_string();
     result.replace_range(s..e, &new_adapted);
     let added_lines = str_line_count(&new_adapted);
-    let removed_lines = end_line - start_line + 1;
-    Ok(make_outcome(
-        "replace_lines",
-        result,
-        s,
-        added_lines,
-        removed_lines,
-    ))
+    let removed_lines = e_line - s_line + 1;
+    let mut outcome = make_outcome("replace_lines", result, s, added_lines, removed_lines);
+    outcome.range_note = note;
+    Ok(outcome)
 }

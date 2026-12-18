@@ -86,7 +86,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let edit_file_tool = crate::core::ToolDefinition {
             name: "edit_file".to_string(),
-            description: "Edit a file precisely WITHOUT rewriting it entirely. ALWAYS call read_file first and copy text exactly (without the 'N |' line numbers). Operations: 'replace' swaps exact old_string for new_string; 'insert' adds new_string before/after an anchor, at a 1-based line, or at start/end; 'delete' removes exact old_string or a line range; 'replace_lines' swaps a block - give expected_content (the exact current text) and new_string, start_line/end_line are optional extra validation. The replacement text ALWAYS goes in 'new_string' for every operation. Prefer small precise edits over write_file.".to_string(),
+            description: "Edit a file precisely WITHOUT rewriting it entirely. ALWAYS call read_file first. Operations: 'replace' swaps exact old_string for new_string; 'insert' adds new_string before/after an anchor, at a 1-based line, or at start/end; 'delete' removes exact old_string or a line range; 'replace_lines' swaps a block of lines - give start_line+end_line from the read_file numbering plus new_string (boundaries auto-expand to whole statements, so you do NOT need to copy the old text); expected_content is optional extra validation. The replacement text ALWAYS goes in 'new_string' for every operation. Prefer small precise edits over write_file.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -131,15 +131,15 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
                     },
                     "start_line": {
                         "type": "number",
-                        "description": "Optional first line of the range (1-based, inclusive) for delete/replace_lines - only useful together with expected_content"
+                        "description": "First line of the range (1-based, inclusive) for delete/replace_lines - use the line numbers shown by read_file"
                     },
                     "end_line": {
                         "type": "number",
-                        "description": "Optional last line of the range (1-based, inclusive) for delete/replace_lines - only useful together with expected_content"
+                        "description": "Last line of the range (1-based, inclusive) for delete/replace_lines - defaults to start_line"
                     },
                     "expected_content": {
                         "type": "string",
-                        "description": "Exact current content of the block to replace/delete, copied from read_file WITHOUT line numbers. For replace_lines this is enough on its own - the edit fails if it does not match, protecting against stale context."
+                        "description": "Optional exact current content of the block/range, copied from read_file WITHOUT line numbers. When given, the edit fails if it does not match, protecting against stale context. For replace_lines, start_line+end_line alone are enough - only add this if you can copy the text exactly."
                     },
                     "expected_hash": {
                         "type": "string",

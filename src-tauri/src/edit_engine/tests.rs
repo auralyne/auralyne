@@ -382,3 +382,103 @@
         .unwrap_err();
         assert!(err.contains("locations"), "got: {}", err);
     }
+
+    #[test]
+    fn replace_lines_bare_line_numbers() {
+        // No expected_content: the exact requested lines are replaced.
+        let out = apply(
+            SAMPLE,
+            json!({"operation":"replace_lines","start_line":7,"end_line":9,
+                   "new_string":"fn farewell() {\n    println!(\"Bye\");\n}"}),
+        )
+        .unwrap();
+        assert!(out.new_content.contains("fn farewell()"), "{}", out.new_content);
+        assert!(!out.new_content.contains("fn goodbye()"));
+    }
+
+    #[test]
+    fn replace_lines_snaps_clipped_multiline_call() {
+        // Model only gave the inner lines of a multi-line call; the range
+        // must expand to the whole statement instead of corrupting it.
+        let content = "import bpy\n\nresult = compute(\n    alpha,\n    beta,\n    gamma,\n)\nnext = 1\n";
+        let out = apply(
+            content,
+            json!({"operation":"replace_lines","start_line":4,"end_line":5,
+                   "new_string":"    alpha2,\n    beta2,"}),
+        )
+        .unwrap();
+        // The whole compute(...) statement (lines 3-7) was replaced.
+        assert!(out.new_content.contains("    alpha2,\n    beta2,"), "{}", out.new_content);
+        assert!(!out.new_content.contains("gamma"), "{}", out.new_content);
+        assert!(out.new_content.contains("next = 1"));
+        assert!(out.range_note.is_some(), "expected auto-expand note");
+    }
+
+    #[test]
+    fn replace_lines_does_not_swallow_block_header() {
+        // Replacing a line right after `if x:` must not pull the header in.
+        let content = "def f():\n    if ready:\n        go()\n    done()\n";
+        let out = apply(
+            content,
+            json!({"operation":"replace_lines","start_line":3,"end_line":3,
+                   "new_string":"        go_fast()"}),
+        )
+        .unwrap();
+        assert!(out.new_content.contains("    if ready:"), "{}", out.new_content);
+        assert!(out.new_content.contains("        go_fast()"));
+        assert!(out.new_content.contains("    done()"));
+    }
+
+    #[test]
+    fn delete_bare_line_range() {
+        let out = apply(
+            SAMPLE,
+            json!({"operation":"delete","start_line":7,"end_line":9}),
+        )
+        .unwrap();
+        assert!(!out.new_content.contains("goodbye"), "{}", out.new_content);
+        assert!(out.new_content.contains("fn main()"));
+    }
+
+    #[test]
+    fn operation_inferred_from_line_numbers() {
+        // No 'operation' key: start_line + new_string → replace_lines.
+        let out = apply(
+            SAMPLE,
+            json!({"start_line":7,"end_line":9,
+                   "new_string":"fn farewell() {\n    println!(\"Bye\");\n}"}),
+        )
+        .unwrap();
+        assert!(out.new_content.contains("fn farewell()"));
+        // start_line without new text → delete.
+        let out2 = apply(SAMPLE, json!({"start_line":7,"end_line":9})).unwrap();
+        assert!(!out2.new_content.contains("goodbye"));
+    }
+
+    #[test]
+    fn replace_punctuation_insensitive_fallback() {
+        // old_string with dropped parens/commas still matches uniquely.
+        let content = "def f():\n    result = compute(alpha, beta, gamma)\n    return result\n";
+        let out = apply(
+            content,
+            json!({"operation":"replace",
+                   "old_string":"    result = compute alpha beta gamma",
+                   "new_string":"    result = compute(alpha, beta, delta)"}),
+        )
+        .unwrap();
+        assert!(out.new_content.contains("compute(alpha, beta, delta)"), "{}", out.new_content);
+    }
+
+    #[test]
+    fn replace_punct_fallback_requires_unique_match() {
+        let content = "x = foo(a, b)\nx = foo(a, b)\n";
+        let err = apply(
+            content,
+            json!({"operation":"replace",
+                   "old_string":"x = foo a b",
+                   "new_string":"x = foo(a, c)"}),
+        )
+        .unwrap_err();
+        // Two punct-insensitive candidates → must not silently pick one.
+        assert!(err.contains("locations"), "got: {}", err);
+    }

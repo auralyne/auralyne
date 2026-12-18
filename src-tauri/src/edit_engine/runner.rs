@@ -87,8 +87,13 @@ pub async fn apply_edit_for_conversation(
     } else {
         ""
     };
+    let range_note = outcome
+        .range_note
+        .as_deref()
+        .map(|n| format!("\nNote: {}", n))
+        .unwrap_or_default();
     let mut msg = format!(
-        "Edit '{}' applied to {}\nAffected lines: {}-{} (new file)\nLines: +{} added, -{} removed (file now has {} lines)\nNew hash: {}{}\nRe-read the file if you need to verify the result.",
+        "Edit '{}' applied to {}\nAffected lines: {}-{} (new file)\nLines: +{} added, -{} removed (file now has {} lines)\nNew hash: {}{}{}\nRe-read the file if you need to verify the result.",
         outcome.operation,
         relative_path,
         outcome.start_line,
@@ -97,7 +102,8 @@ pub async fn apply_edit_for_conversation(
         outcome.lines_removed,
         outcome.total_lines,
         outcome.new_hash,
-        stale_warning
+        stale_warning,
+        range_note
     );
     msg.push_str(&backup_notice);
     Ok(msg)
