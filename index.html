@@ -17,6 +17,12 @@
             // off until the first painted frame settles, so restoring
             // state never plays a visible open/close animation.
             document.documentElement.classList.add('auralyne-boot');
+            // Leaf entrance hold: the window starts hidden while the
+            // launcher prepares content, so CSS animations would run to
+            // completion before first paint. This class freezes every
+            // leaf/backdrop animation until the window is actually shown
+            // (released by AuralyneApp on auralyne-window-shown).
+            document.documentElement.classList.add('auralyne-leaves-held');
             window.addEventListener('load', function () {
                 requestAnimationFrame(function () {
                     requestAnimationFrame(function () {

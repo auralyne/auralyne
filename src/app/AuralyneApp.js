@@ -287,6 +287,12 @@ class AuralyneApp {
     async init() {
         console.log('[INIT] ===== INIT START =====');
 
+        // Leaf entrance hold: index.html freezes every leaf/backdrop
+        // animation behind .auralyne-leaves-held because the window
+        // starts hidden (launcher splash). Release it once the window is
+        // actually shown so the corner entrances play on first paint.
+        this.releaseLeafHold();
+
         // Global floating notifications: mount once on document.body so
         // they survive page/panel switches and never touch the layout.
         try {
@@ -472,6 +478,33 @@ class AuralyneApp {
     // Drives --leaf-scale: leaf heights are base_px * scale. The scale blends
     // the smallest window dimension with an aspect-ratio compensation so the
     // composition stays balanced on wide, tall and square windows alike.
+    // Removes the .auralyne-leaves-held boot class so the botanical
+    // entrance animations start playing. Triggered by the launcher when
+    // it reveals the main window; visibilitychange covers the legacy
+    // startup path and any missed event; the timeout is a last resort so
+    // leaves can never stay hidden forever.
+    releaseLeafHold() {
+        const release = () => {
+            document.documentElement.classList.remove('auralyne-leaves-held');
+        };
+        let released = false;
+        const once = () => {
+            if (released) return;
+            released = true;
+            release();
+        };
+        if (window.__TAURI__?.event?.listen) {
+            window.__TAURI__.event.listen('auralyne-window-shown', once);
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                // Small delay lets the window finish its reveal transition.
+                setTimeout(once, 350);
+            }
+        });
+        setTimeout(once, 20000);
+    }
+
     setupLeafScale() {
         const REF_MIN_DIM = 1080;   // px — reference window (1920x1080 -> scale 1)
         const REF_ASPECT = 16 / 9;

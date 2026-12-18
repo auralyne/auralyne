@@ -873,6 +873,20 @@ html, body {
     animation-play-state:paused;
 }
 
+/* Boot hold: the main window is created hidden and only shown once the
+   launcher pipeline finishes. Without this, every leaf entrance (and the
+   backdrop reveal) runs to completion while the window is still hidden,
+   so the leaves pop in fully formed instead of flying in from the
+   corners. AuralyneApp removes .auralyne-leaves-held on
+   auralyne-window-shown (or visibility change) and the entrances play
+   from frame 0. Pausing — not display:none — keeps the animation phase
+   intact for the sway layers that follow. */
+html.auralyne-leaves-held .leaf-scene *,
+html.auralyne-leaves-held .app-leaf-scene *,
+html.auralyne-leaves-held .scene-backdrop {
+    animation-play-state:paused !important;
+}
+
 /* Dithering over the botanical art itself: the leaf artwork bands on 8-bit
    panels — a faint noise film on top merges the steps. Inherits the scene's
    sidebar-edge mask automatically. */

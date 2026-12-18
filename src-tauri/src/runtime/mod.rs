@@ -236,6 +236,34 @@ impl RuntimeManager {
         inner.update_task = Some(handle);
     }
 
+    /// Awaitable variant of `check_for_update` for the startup launcher:
+    /// runs the check inline when idle, or waits for an in-flight check
+    /// to reach a settled state. Returns when runtime work is done —
+    /// pending runtimes are already auto-activated inside the check.
+    pub async fn check_for_update_awaited(self: Arc<Self>, app: AppHandle) {
+        let already_running = self.inner.lock().unwrap().update_task.is_some();
+        if already_running {
+            // Poll until the background task leaves its busy states.
+            for _ in 0..(15 * 60) {
+                tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+                let busy = matches!(
+                    self.status().state,
+                    RuntimeState::Checking
+                        | RuntimeState::Downloading
+                        | RuntimeState::Verifying
+                        | RuntimeState::Extracting
+                        | RuntimeState::Activating
+                        | RuntimeState::Cleaning
+                );
+                if !busy {
+                    return;
+                }
+            }
+            return;
+        }
+        self.run_update_check(app).await;
+    }
+
     async fn run_update_check(self: Arc<Self>, app: AppHandle) {
         self.set_state(RuntimeState::Checking, Some(&app));
 

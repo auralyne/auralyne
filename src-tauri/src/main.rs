@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod codefix;
 mod commands;
 mod content_sync;
 mod context_budget;
@@ -11,6 +12,7 @@ mod downloads;
 mod edit_engine;
 mod file_safety;
 mod gpu;
+mod launcher;
 mod logging;
 mod marketplace;
 mod mcp;
@@ -40,6 +42,7 @@ use commands::{
 use tauri::Manager;
 
 mod window_state;
+mod window_corners;
 mod bootstrap;
 mod builtin_tools;
 
@@ -350,7 +353,10 @@ fn main() {
                 permissions::init_app_handle(&app.handle().clone());
                 updater::start_update_check(app.handle().clone());
                 let window = app.get_window("main").unwrap();
-                spawn_show_window_when_settled(window.clone());
+                window_corners::apply(&window);
+                if launcher::disabled() {
+                    spawn_show_window_when_settled(window.clone());
+                }
                 restore_window_position(&window);
 
                 // Save window state on close, resize, and other events
@@ -361,6 +367,7 @@ fn main() {
                     }
                     tauri::WindowEvent::Resized { .. } => {
                         save_window_state(&window_clone);
+                        window_corners::apply(&window_clone);
                     }
                     tauri::WindowEvent::Moved { .. } => {
                         save_window_state(&window_clone);
@@ -372,14 +379,18 @@ fn main() {
                 });
 
                 start_paste_maintenance(&app.state::<AppState>());
-                commands::updates::spawn_startup_channel_sync(
-                    app.handle().clone(),
-                    app.state::<AppState>().inner(),
-                );
                 gpu::monitor::start(app.handle().clone());
-                // Runtime update check — fully async, never blocks startup.
-                if let Some(rt) = runtime::manager() {
-                    rt.check_for_update(app.handle().clone());
+                if launcher::disabled() {
+                    commands::updates::spawn_startup_channel_sync(
+                        app.handle().clone(),
+                        app.state::<AppState>().inner(),
+                    );
+                    // Runtime update check — fully async, never blocks startup.
+                    if let Some(rt) = runtime::manager() {
+                        rt.check_for_update(app.handle().clone());
+                    }
+                } else {
+                    launcher::start(app.handle().clone(), app.state::<AppState>().inner());
                 }
 
                 Ok(())
@@ -1001,7 +1012,10 @@ fn main() {
             }
 
             let window = app.get_window("main").unwrap();
-            spawn_show_window_when_settled(window.clone());
+            window_corners::apply(&window);
+            if launcher::disabled() {
+                spawn_show_window_when_settled(window.clone());
+            }
             restore_window_position(&window);
 
             // Save window state on close, resize, and other events
@@ -1012,6 +1026,7 @@ fn main() {
                 }
                 tauri::WindowEvent::Resized { .. } => {
                     save_window_state(&window_clone);
+                    window_corners::apply(&window_clone);
                 }
                 tauri::WindowEvent::Moved { .. } => {
                     save_window_state(&window_clone);
@@ -1023,14 +1038,18 @@ fn main() {
             });
 
             start_paste_maintenance(&app.state::<AppState>());
-            commands::updates::spawn_startup_channel_sync(
-                app.handle().clone(),
-                app.state::<AppState>().inner(),
-            );
             gpu::monitor::start(app.handle().clone());
-            // Runtime update check — fully async, never blocks startup.
-            if let Some(rt) = runtime::manager() {
-                rt.check_for_update(app.handle().clone());
+            if launcher::disabled() {
+                commands::updates::spawn_startup_channel_sync(
+                    app.handle().clone(),
+                    app.state::<AppState>().inner(),
+                );
+                // Runtime update check — fully async, never blocks startup.
+                if let Some(rt) = runtime::manager() {
+                    rt.check_for_update(app.handle().clone());
+                }
+            } else {
+                launcher::start(app.handle().clone(), app.state::<AppState>().inner());
             }
 
             Ok(())
