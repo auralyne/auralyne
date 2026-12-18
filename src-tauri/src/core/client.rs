@@ -3,7 +3,7 @@ use super::*;
 mod info;
 mod monitored;
 mod tools;
-mod generate;
+pub(crate) mod generate;
 
 // --- Llama.cpp Client ---
 

@@ -131,8 +131,8 @@ pub async fn generate_conversation_title(
         }
         let excerpt: String = cleaned.chars().take(400).collect();
 
-        let llama = state.llama.lock().await;
-        let raw = llama
+        let engine = state.engine_guard().await;
+        let raw = engine
             .generate_chat_response(
                 "You name chat conversations. Output ONLY a short title: 3 to 6 words, same language as the user's message, no final punctuation, no quotes, no prefix.",
                 &excerpt,

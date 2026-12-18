@@ -364,6 +364,47 @@ impl Database {
             [],
         )?;
 
+        // BYOK provider connections. api_key_sealed holds the secrets::seal
+        // envelope (enc:v1:...) — the plaintext key never touches the DB.
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS api_providers (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                protocol TEXT NOT NULL,
+                base_url TEXT NOT NULL,
+                api_key_sealed TEXT NOT NULL DEFAULT '',
+                enabled INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )",
+            [],
+        )?;
+
+        // Cached provider model catalogs (refreshed on demand, usable offline).
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS api_provider_models (
+                provider_id TEXT NOT NULL,
+                model_id TEXT NOT NULL,
+                display_name TEXT NOT NULL DEFAULT '',
+                capabilities TEXT NOT NULL DEFAULT '{}',
+                fetched_at TEXT NOT NULL,
+                PRIMARY KEY (provider_id, model_id)
+            )",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_api_provider_models_provider ON api_provider_models(provider_id)",
+            [],
+        )?;
+
+        // Persisted engine selection (JSON EngineSelection). Empty/NULL =
+        // legacy behavior (last_model.json decides the local model).
+        conn.execute(
+            "ALTER TABLE user_settings ADD COLUMN engine_selection TEXT DEFAULT ''",
+            [],
+        )
+        .ok();
+
         // Model settings table
         conn.execute(
             "CREATE TABLE IF NOT EXISTS model_settings (

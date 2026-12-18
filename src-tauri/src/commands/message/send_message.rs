@@ -74,10 +74,7 @@ pub async fn send_message(
     // server mid-task and force a full reload plus prompt re-evaluation.
     // The guard is RAII: it releases on every return path, including errors
     // and user cancellation.
-    let _session_guard = {
-        let llama = state.llama.lock().await;
-        llama.begin_inference()
-    };
+    let _session_guard = state.engine_guard().await.begin_inference();
 
     eprintln!("[SEND] conv_id={} content_len={} attachments={:?} paste_ids={:?}",
         conv_id, content.len(),
@@ -184,10 +181,7 @@ pub async fn send_message(
         // Per-modality gate on the loaded model's GGUF-detected
         // capabilities: the mmproj's clip.has_*_encoder keys decide,
         // with architecture families as fallback.
-        let media_caps = {
-            let llama = state.llama.lock().await;
-            crate::vision::detect_media_capabilities(llama.current_model_path())
-        };
+        let media_caps = state.engine_guard().await.media_capabilities();
         use crate::core::CapabilityStatus as CS;
         let mut need = [false; 3]; // image, video, audio
         for p in &attachment_paths {
@@ -959,9 +953,8 @@ You have full agent access on the user's machine: read, create, modify and delet
     // the history contains text markers like "image filename : AI response".
     // Skipped entirely for text-only models so their prompt stays schema-valid.
     let vision_ok = has_media || {
-        let llama = state.llama.lock().await;
         matches!(
-            llama.vision_detection().state,
+            state.engine_guard().await.vision_detection().state,
             crate::vision::VisionState::VisionExternal
         )
     };
@@ -1062,7 +1055,6 @@ You have full agent access on the user's machine: read, create, modify and delet
         "[Inference] Starting generation with model: {}",
         current_model
     );
-    println!("[Inference] Backend: llama.cpp");
     println!("[Inference] thinking_mode={}", thinking_mode);
     println!("[Inference] Sending request to llama-server");
     println!("[MODE] Active mode: {:?}", operation_mode);
@@ -1085,14 +1077,21 @@ You have full agent access on the user's machine: read, create, modify and delet
         include_tools
     );
 
-    let llama = state.llama.lock().await;
+    let engine = state.engine_guard().await;
+    println!(
+        "[Inference] Backend: {}",
+        match engine.kind() {
+            crate::providers::EngineKind::Local => "llama.cpp",
+            crate::providers::EngineKind::Api => "api provider",
+        }
+    );
 
     // Manage context budget using exact token counting from llama-server
     let context_config = ContextBudgetConfig::default();
     let db = state.db.as_ref();
     if let Err(e) = manage_context_budget_async(
         &mut chat_messages,
-        &llama,
+        &engine,
         &context_config,
         conv_id,
         db,
@@ -1116,9 +1115,9 @@ You have full agent access on the user's machine: read, create, modify and delet
             "search_paste".to_string(),
         ]
     };
-    notify_model_loading(&llama, &window).await;
+    notify_model_loading(&engine, &window).await;
     let continuous = generate_continuous_response(
-        &*llama,
+        &engine,
         &mut chat_messages,
         context_length,
         RESERVE_FOR_OUTPUT,
@@ -1136,7 +1135,7 @@ You have full agent access on the user's machine: read, create, modify and delet
     .await
     .map_err(|e| e.to_string())?;
     record_turn_metric(state.inner(), conv_id, &current_model, &continuous);
-    drop(llama);
+    drop(engine);
 
     let response_content = continuous.content;
     let reasoning_content = continuous.reasoning;
@@ -1666,7 +1665,7 @@ You have full agent access on the user's machine: read, create, modify and delet
             }
 
             let generation_cancelled = state.generation_cancelled.clone();
-            let mut llama = state.llama.lock().await;
+            let mut engine = state.engine_guard().await;
             let db = state.db.as_ref();
 
             // Agentic continuation turns are pure tool-driving: cap the
@@ -1674,9 +1673,9 @@ You have full agent access on the user's machine: read, create, modify and delet
             // (merged statements, truncated identifiers, invented ops)
             // while emitting tool-call arguments. Restored after the call.
             const TOOL_LOOP_MAX_TEMPERATURE: f32 = 0.3;
-            let saved_temperature = llama.params.temperature;
+            let saved_temperature = engine.params().temperature;
             if saved_temperature > TOOL_LOOP_MAX_TEMPERATURE {
-                llama.params.temperature = TOOL_LOOP_MAX_TEMPERATURE;
+                engine.params_mut().temperature = TOOL_LOOP_MAX_TEMPERATURE;
             }
 
             // Manage context budget before generation. The cycle-based
@@ -1686,7 +1685,7 @@ You have full agent access on the user's machine: read, create, modify and delet
             // single turn and wiped it down to the user message.
             if let Err(e) = manage_context_budget_async(
                 &mut chat_messages,
-                &llama,
+                &engine,
                 &context_config,
                 conv_id,
                 db,
@@ -1757,9 +1756,9 @@ You have full agent access on the user's machine: read, create, modify and delet
                 forced_tool_names.push("search_paste".to_string());
             }
 
-            notify_model_loading(&llama, &window).await;
+            notify_model_loading(&engine, &window).await;
             let continuous = generate_continuous_response(
-                &*llama,
+                &engine,
                 &mut chat_messages,
                 context_length,
                 RESERVE_FOR_OUTPUT,
@@ -1777,7 +1776,7 @@ You have full agent access on the user's machine: read, create, modify and delet
             .await;
             // Restore BEFORE `?` so an error return cannot leave the
             // lowered temperature stuck in the shared client params.
-            llama.params.temperature = saved_temperature;
+            engine.params_mut().temperature = saved_temperature;
             let continuous = continuous.map_err(|e| e.to_string())?;
 
             record_turn_metric(state.inner(), conv_id, &current_model, &continuous);
@@ -1794,7 +1793,7 @@ You have full agent access on the user's machine: read, create, modify and delet
                 iteration, end_reason
             );
 
-            drop(llama);
+            drop(engine);
 
             println!("[TOOLS] Iteration {} - Tool calls: {}, Response length: {}, Reasoning length: {:?}",
                 iteration + 1,
@@ -2402,10 +2401,12 @@ You have full agent access on the user's machine: read, create, modify and delet
         final_response_content = clean_tool_result_artifacts(&final_response_content);
     }
 
-    // Transfer generation stats from LlamaClient to AppState and send to frontend
-    let llama_client = state.llama.lock().await;
-    let llama_stats = llama_client.generation_stats.lock().await.clone();
-    drop(llama_client);
+    // Transfer generation stats from the active engine to AppState and send to frontend
+    let llama_stats = {
+        let engine = state.engine_guard().await;
+        let stats = engine.generation_stats().lock().await.clone();
+        stats
+    };
 
     if let Some(stats) = llama_stats {
         *state.generation_stats.lock().await = Some(stats.clone());

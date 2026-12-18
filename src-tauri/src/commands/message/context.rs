@@ -5,7 +5,7 @@ use super::*;
 /// Phase 2: Uses summary generation for intelligent compaction
 pub(crate) async fn manage_context_budget_async(
     messages: &mut Vec<serde_json::Value>,
-    llama_client: &crate::core::LlamaClient,
+    engine: &crate::core::EngineGuard<'_>,
     config: &ContextBudgetConfig,
     conversation_id: i64,
     db: &crate::core::Database,
@@ -41,14 +41,14 @@ pub(crate) async fn manage_context_budget_async(
     // count_chat_input_tokens call below would fire a dead HTTP request -
     // dozens of them per compaction - and each can stall for seconds when
     // a system proxy intercepts localhost, delaying the model load.
-    let server_online = llama_client.health_check().await.unwrap_or(false);
+    let server_online = engine.health_check().await.unwrap_or(false);
     if !server_online {
         println!("[CONTEXT] llama-server not running - using token estimates for context budget");
     }
 
     // Get exact token count from llama-server
     let total_tokens = if server_online {
-        match llama_client.count_chat_input_tokens(&request_body).await {
+        match engine.count_chat_input_tokens(&request_body).await {
             Ok(tokens) => tokens,
             Err(e) => {
                 println!(
@@ -64,7 +64,7 @@ pub(crate) async fn manage_context_budget_async(
     };
 
     // Calculate budget
-    let context_length = llama_client.get_context_length();
+    let context_length = engine.get_context_length();
     let budget = ContextBudget::calculate(
         context_length,
         0, // system tokens already included in total
@@ -90,7 +90,7 @@ pub(crate) async fn manage_context_budget_async(
 
     let adaptive_cap = context_length.saturating_mul(2) / 3;
     let tools_tokens_estimate =
-        estimate_tools_tokens(llama_client, &operation_mode, include_workspace_tools);
+        estimate_tools_tokens(engine, &operation_mode, include_workspace_tools);
     let counted_prompt_tokens = total_tokens + tools_tokens_estimate + 64;
     println!(
         "[CONTEXT] Adaptive cap (2/3 of {}): {} tokens (messages {}, tools+template {})",
@@ -122,13 +122,13 @@ pub(crate) async fn manage_context_budget_async(
 
     // History budget = model context - system prompt - tool definitions
     // - output reserve - safety margin (ContextBudgetConfig).
-    let context_length = llama_client.get_context_length();
+    let context_length = engine.get_context_length();
     let system_tokens = match system_msg.as_ref() {
-        Some(sys) => count_tokens_exact(llama_client, std::slice::from_ref(sys), server_online).await,
+        Some(sys) => count_tokens_exact(engine, std::slice::from_ref(sys), server_online).await,
         None => 0,
     };
     let tools_tokens =
-        estimate_tools_tokens(llama_client, &operation_mode, include_workspace_tools);
+        estimate_tools_tokens(engine, &operation_mode, include_workspace_tools);
     let mut history_budget = ContextBudget::calculate(
         context_length,
         system_tokens,
@@ -171,7 +171,7 @@ pub(crate) async fn manage_context_budget_async(
     // Exact token cost of each cycle via the llama-server tokenizer.
     let mut costs = Vec::with_capacity(cycle_count);
     for msgs in &baseline {
-        costs.push(count_tokens_exact(llama_client, msgs, server_online).await);
+        costs.push(count_tokens_exact(engine, msgs, server_online).await);
     }
 
     // Greedy newest->oldest selection with lazy reductions for cycles that do
@@ -205,7 +205,7 @@ pub(crate) async fn manage_context_budget_async(
                 reduction_attempts += 1;
                 let candidate = conversation_cycles::reduce_cycle(&cycles[i].messages, level);
                 let candidate_tokens =
-                    count_tokens_exact(llama_client, &candidate, server_online).await;
+                    count_tokens_exact(engine, &candidate, server_online).await;
                 if used_tokens.saturating_add(candidate_tokens) <= history_budget {
                     chosen = Some((candidate, candidate_tokens));
                     break;
@@ -790,13 +790,14 @@ pub(crate) fn build_web_instructions() -> &'static str {
 /// (can take tens of seconds). Emit an event so the frontend can show a
 /// "loading model" status inside the chat instead of a silent wait.
 pub(crate) async fn notify_model_loading(
-    llama: &crate::core::LlamaClient,
+    engine: &crate::core::EngineGuard<'_>,
     window: &tauri::Window,
 ) {
     // Must use the authenticated probe, not health_check(): a stale
     // llama-server from a previous run answers /health without auth, but
-    // ensure_server_running() will still kill and respawn it.
-    if llama.compatible_server_running().await {
+    // ensure_server_running() will still kill and respawn it. In API mode
+    // a configured provider counts as "running" — no loading state.
+    if engine.compatible_server_running().await {
         return;
     }
     let _ = window.emit("model_loading", ());

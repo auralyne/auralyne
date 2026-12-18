@@ -22,6 +22,7 @@ mod paste_vault;
 mod permissions;
 mod paths;
 mod plugins;
+mod providers;
 mod runtime;
 mod updater;
 mod secrets;
@@ -648,6 +649,20 @@ fn main() {
                 settings::apply_model_settings,
                 settings::get_model_inference_stats,
                 settings::get_inference_profiles,
+                // BYOK provider commands
+                providers::commands::list_provider_presets,
+                providers::commands::list_api_providers,
+                providers::commands::add_api_provider,
+                providers::commands::update_api_provider,
+                providers::commands::set_api_provider_enabled,
+                providers::commands::delete_api_provider,
+                providers::commands::test_api_provider,
+                providers::commands::refresh_provider_models,
+                providers::commands::list_api_models,
+                providers::commands::get_engine_status,
+                providers::commands::check_engine_health,
+                providers::commands::select_api_model,
+                providers::commands::select_local_model,
                 // Web tools commands
                 web_commands::duckduckgo_search,
                 web_commands::inspect_website,
@@ -885,10 +900,17 @@ fn main() {
                 let notif_manager = app.state::<AppState>().notification_manager.clone();
                 let db = app.state::<AppState>().db.clone();
                 let app_handle = app.handle().clone();
+                let engine_kind = app.state::<AppState>().engine_kind.clone();
                 tauri::async_runtime::spawn(async move {
                     const CHECK_INTERVAL: std::time::Duration = std::time::Duration::from_secs(30);
                     loop {
                         tokio::time::sleep(CHECK_INTERVAL).await;
+                        // API engine active: llama-server must stay stopped —
+                        // never idle-unload (or keep alive) the local engine
+                        // while a remote provider produces tokens.
+                        if *engine_kind.lock().await == crate::providers::EngineKind::Api {
+                            continue;
+                        }
                         // Idle delay is user-configurable (Settings > Inference
                         // engine). <= 0 minutes disables the auto-unload.
                         let idle_minutes = db
@@ -966,6 +988,7 @@ fn main() {
             {
                 let db = app.state::<AppState>().db.clone();
                 let llama = app.state::<AppState>().llama.clone();
+                let engine_kind = app.state::<AppState>().engine_kind.clone();
                 tauri::async_runtime::spawn(async move {
                     // Grace period + runtime settle: the startup runtime
                     // update check runs concurrently — spawning llama-server
@@ -996,7 +1019,12 @@ fn main() {
                         .get_user_settings()
                         .map(|s| s.llama_autostart)
                         .unwrap_or(false);
-                    if autostart {
+                    // Persisted API selection wins over autostart: the local
+                    // engine must not boot when the last session ended on a
+                    // remote provider.
+                    let api_active =
+                        *engine_kind.lock().await == crate::providers::EngineKind::Api;
+                    if autostart && !api_active {
                         logging::log_info_backend(
                             "llama_autostart enabled - starting llama-server at launch",
                         );
@@ -1312,6 +1340,20 @@ fn main() {
             settings::apply_model_settings,
             settings::get_model_inference_stats,
             settings::get_inference_profiles,
+            // BYOK provider commands
+            providers::commands::list_provider_presets,
+            providers::commands::list_api_providers,
+            providers::commands::add_api_provider,
+            providers::commands::update_api_provider,
+            providers::commands::set_api_provider_enabled,
+            providers::commands::delete_api_provider,
+            providers::commands::test_api_provider,
+            providers::commands::refresh_provider_models,
+            providers::commands::list_api_models,
+            providers::commands::get_engine_status,
+            providers::commands::check_engine_health,
+            providers::commands::select_api_model,
+            providers::commands::select_local_model,
             // Web tools commands
             web_commands::read_webpage_section
         ])

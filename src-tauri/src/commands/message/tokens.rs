@@ -64,7 +64,7 @@ pub(crate) fn build_token_count_request_body(messages: &[serde_json::Value]) -> 
 /// each dead request can stall for seconds (e.g. when a system proxy
 /// intercepts localhost) before the model even begins loading.
 pub(crate) async fn count_tokens_exact(
-    llama_client: &crate::core::LlamaClient,
+    engine: &crate::core::EngineGuard<'_>,
     messages: &[serde_json::Value],
     server_online: bool,
 ) -> usize {
@@ -72,7 +72,7 @@ pub(crate) async fn count_tokens_exact(
         return estimate_message_tokens(messages);
     }
     let request_body = build_token_count_request_body(messages);
-    match llama_client.count_chat_input_tokens(&request_body).await {
+    match engine.count_chat_input_tokens(&request_body).await {
         Ok(tokens) => tokens,
         Err(e) => {
             println!(
@@ -87,11 +87,11 @@ pub(crate) async fn count_tokens_exact(
 /// Estimate the token cost of the tool definitions sent with the request,
 /// using the same JSON shape as the generation call.
 pub(crate) fn estimate_tools_tokens(
-    llama_client: &crate::core::LlamaClient,
+    engine: &crate::core::EngineGuard<'_>,
     operation_mode: &OperationMode,
     include_workspace_tools: bool,
 ) -> usize {
-    let tools = llama_client.get_filtered_tools(operation_mode);
+    let tools = engine.get_filtered_tools(operation_mode);
     let tools: Vec<crate::core::ToolDefinition> = if include_workspace_tools {
         tools
     } else {
@@ -104,7 +104,7 @@ pub(crate) fn estimate_tools_tokens(
     // the budget math matches what is actually sent to the model.
     let (tools_json, _) = crate::core::serialize_tool_definitions(
         &tools,
-        crate::core::tool_schema_budget_for_ctx(llama_client.effective_ctx()),
+        crate::core::tool_schema_budget_for_ctx(engine.effective_ctx()),
     );
     estimate_tokens(&serde_json::Value::Array(tools_json).to_string())
 }

@@ -634,7 +634,7 @@ pub(crate) async fn dispatch_tool_call(
 /// verifiably supports image input. A call emitted before the user
 /// disabled Vision or switched to a text-only model is rejected here.
 async fn screen_tools_guard(state: &State<'_, AppState>) -> Option<String> {
-    let enabled = state.llama.lock().await.screen_tools_enabled();
+    let enabled = state.engine_guard().await.screen_tools_enabled();
     if enabled {
         None
     } else {

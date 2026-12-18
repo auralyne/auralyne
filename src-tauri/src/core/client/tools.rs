@@ -172,64 +172,15 @@ impl LlamaClient {
     /// Get tools filtered by operation mode
     pub fn get_filtered_tools(&self, operation_mode: &OperationMode) -> Vec<ToolDefinition> {
         let all_tools = self.get_tools();
-        let total = all_tools.len();
-
         println!("[TOOLS] === Tool Filtering ===");
-        println!("[TOOLS] Total registered tools: {}", total);
+        println!("[TOOLS] Total registered tools: {}", all_tools.len());
         println!("[TOOLS] Operation mode: {:?}", operation_mode);
-
-        let mut denied = 0usize;
-        let filtered: Vec<ToolDefinition> = all_tools
-            .into_iter()
-            .filter(|tool| {
-                // MCP connector tools are discovered on demand through
-                // search_mcp / describe_mcp / call_mcp_tool — injecting
-                // every mcp__* schema into each request costs thousands
-                // of prompt tokens per connector. They stay registered
-                // (maybe_execute still resolves direct mcp__* calls
-                // found in older history).
-                if tool.name.starts_with("mcp__") {
-                    return false;
-                }
-                // User-disabled tool groups (Tools sheet) never reach the
-                // model — same effect as Ask-mode filtering but explicit.
-                if !crate::tool_prefs::is_tool_enabled(&tool.name) {
-                    denied += 1;
-                    return false;
-                }
-                let category = self.classify_tool(&tool.name);
-                let allowed = self.is_tool_allowed(&category, operation_mode);
-                if !allowed {
-                    denied += 1;
-                }
-                allowed
-            })
-            .collect();
-
-        println!(
-            "[TOOLS] Filtered tools: {} of {} allowed in {:?} ({} denied by mode)",
-            filtered.len(),
-            total,
+        let result = crate::core::tool_filter::filtered_tools(
+            all_tools,
             operation_mode,
-            denied
+            self.screen_tools_enabled(),
         );
         println!("[TOOLS] === End Tool Filtering ===");
-
-        // Screen-capture tools are NOT permanently registered: they are
-        // injected per request only when the loaded model accepts image
-        // input AND the user enabled Vision. Prepended so the >120-tool
-        // relevance filter's order tie-break cannot drop them.
-        let mut result = filtered;
-        if self.screen_tools_enabled() {
-            let defs = crate::vision::screen_tool_definitions();
-            println!(
-                "[TOOLS] Screen capture enabled (vision model + Vision setting): adding {} tools",
-                defs.len()
-            );
-            let mut with_screen = defs;
-            with_screen.extend(result);
-            result = with_screen;
-        }
         result
     }
 
@@ -248,52 +199,12 @@ impl LlamaClient {
 
     /// Classify a tool by its category
     pub(crate) fn classify_tool(&self, tool_name: &str) -> ToolCategory {
-        // Plugin tools flagged `ask_safe` in their manifest behave like
-        // read-only tools and stay available in Ask mode.
-        if crate::plugins::tools::is_ask_safe_plugin(tool_name) {
-            return ToolCategory::Read;
-        }
-        match tool_name {
-            "list_files" | "read_file" | "search_in_files" | "read_paste" | "get_paste_info"
-            | "search_paste" | "list_file_versions" => ToolCategory::Read,
-            "internet_search" | "open_webpage" => ToolCategory::Read,
-            "find_files" | "outline_file" | "ask_user" | "http_request" | "get_system_info"
-            | "about_auralyne" | "list_monitors" | "capture_screen" => {
-                ToolCategory::Read
-            }
-            // Workspace cross-conversation tools: read-only lookups are
-            // available in Ask mode; memory writes stay Code-only.
-            "list_project_chats" | "search_project_chats" | "get_project_chat_summary"
-            | "read_project_chat" | "get_project_memory" | "search_project_knowledge"
-            | "read_workspace_file" => {
-                ToolCategory::Read
-            }
-            // Skills discovery/loading is read-only guidance.
-            "list_skills" | "search_skills" | "get_skill_info" | "read_skill"
-            | "list_subskills" | "read_subskill" => ToolCategory::Read,
-            // MCP discovery is read-only; executing connector tools can
-            // mutate external state, so it stays out of Ask mode.
-            "search_mcp" | "describe_mcp" => ToolCategory::Read,
-            "call_mcp_tool" => ToolCategory::Modify,
-            "update_project_memory" => ToolCategory::Modify,
-            "write_file" | "create_directory" => ToolCategory::Create,
-            "edit_file" | "delete_path" | "restore_file_version" => ToolCategory::Modify,
-            "run_command" => ToolCategory::Execute,
-            "run_tests" => ToolCategory::Execute,
-            _ => ToolCategory::Other,
-        }
+        crate::core::tool_filter::classify_tool(tool_name)
     }
 
     /// Check if a tool is allowed based on mode
     pub(crate) fn is_tool_allowed(&self, category: &ToolCategory, mode: &OperationMode) -> bool {
-        match (mode, category) {
-            // Ask mode: only Read tools
-            (OperationMode::Ask, ToolCategory::Read) => true,
-            (OperationMode::Ask, _) => false,
-
-            // Code mode: all tools
-            (OperationMode::Code, _) => true,
-        }
+        crate::core::tool_filter::is_tool_allowed(category, mode)
     }
 
     pub async fn count_chat_input_tokens(&self, request_body: &serde_json::Value) -> Result<usize> {

@@ -46,16 +46,16 @@ pub async fn update_user_settings(
         let mut effective = crate::core::InferenceParams::default();
         effective.apply_inference_profile(&profile);
 
-        let mut llama = state.llama.lock().await;
-        effective.enable_thinking = llama.params.enable_thinking;
-        effective.reasoning_effort = llama.params.reasoning_effort.clone();
+        let mut engine = state.engine_guard().await;
+        effective.enable_thinking = engine.params().enable_thinking;
+        effective.reasoning_effort = engine.params().reasoning_effort.clone();
         // Log old -> new for every sampling param changed by the profile switch
         macro_rules! pdiff {
             ($name:literal, $f:ident) => {
-                if llama.params.$f != effective.$f {
+                if engine.params().$f != effective.$f {
                     println!(
                         "[SETTINGS] inference_profile '{}' applied: {}: {:?} -> {:?}",
-                        profile, $name, llama.params.$f, effective.$f
+                        profile, $name, engine.params().$f, effective.$f
                     );
                 }
             };
@@ -70,8 +70,8 @@ pub async fn update_user_settings(
         pdiff!("max_tokens", max_tokens);
         pdiff!("seed", seed);
         pdiff!("stop_sequences", stop_sequences);
-        llama.params = effective.clone();
-        drop(llama);
+        *engine.params_mut() = effective.clone();
+        drop(engine);
 
         let mut current_params = state.current_params.lock().await;
         *current_params = effective;
@@ -91,16 +91,25 @@ pub async fn update_user_settings(
             config.context_length = new_ctx;
             drop(config);
 
-            let mut llama = state.llama.lock().await;
-            match llama.apply_context_length(new_ctx).await {
-                Ok(reloaded) => println!(
-                    "[SETTINGS] default_context_size applied: {} -> {} (server reloaded: {})",
-                    current_ctx, new_ctx, reloaded
-                ),
-                Err(e) => println!(
-                    "[SETTINGS] Failed to apply default_context_size {}: {}",
-                    new_ctx, e
-                ),
+            // Context length is a llama-server concern: API providers fix
+            // their own window, so only reload the local engine.
+            if state.is_api_engine().await {
+                println!(
+                    "[SETTINGS] API engine active - provider manages context size (config updated to {})",
+                    new_ctx
+                );
+            } else {
+                let mut llama = state.llama.lock().await;
+                match llama.apply_context_length(new_ctx).await {
+                    Ok(reloaded) => println!(
+                        "[SETTINGS] default_context_size applied: {} -> {} (server reloaded: {})",
+                        current_ctx, new_ctx, reloaded
+                    ),
+                    Err(e) => println!(
+                        "[SETTINGS] Failed to apply default_context_size {}: {}",
+                        new_ctx, e
+                    ),
+                }
             }
         }
     }
@@ -108,7 +117,8 @@ pub async fn update_user_settings(
     // Enabling "Start llama.cpp at launch" boots the server immediately so
     // the toggle has a visible effect without waiting for a restart.
     // ensure_server_running is a no-op when a compatible server is already up.
-    if settings.llama_autostart {
+    // Skipped entirely in API mode: the local engine must stay stopped.
+    if settings.llama_autostart && !state.is_api_engine().await {
         let llama = state.llama.clone();
         tauri::async_runtime::spawn(async move {
             let client = llama.lock().await;
@@ -276,6 +286,19 @@ pub async fn apply_model_settings(
                 .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize
         };
 
+        // API engine: sampling params apply in place; context length and
+        // server reload are provider-managed, so there is nothing to reload.
+        if state.is_api_engine().await {
+            let mut engine = state.engine_guard().await;
+            engine.params_mut().apply_model_settings(&settings);
+            drop(engine);
+            let mut params = state.current_params.lock().await;
+            params.apply_model_settings(&settings);
+            drop(params);
+            println!("[Settings] Applied settings to API engine (no reload)");
+            return Ok(false);
+        }
+
         let requires_reload = {
             let mut llama = state.llama.lock().await;
             llama
@@ -321,6 +344,18 @@ pub async fn set_vision_enabled(
     if let Ok(mut settings) = state.db.get_user_settings() {
         settings.vision_enabled = enabled;
         let _ = state.db.update_user_settings(&settings);
+    }
+
+    // Apply to whichever engine is live: ApiClient.vision_enabled gates
+    // screen tools and multimodal request building the same way.
+    let api_active = {
+        let mut engine = state.engine_guard().await;
+        engine.set_vision_enabled(enabled);
+        engine.kind() == crate::providers::EngineKind::Api
+    };
+    if api_active {
+        println!("[Settings] vision_enabled = {} (API engine)", enabled);
+        return Ok(());
     }
 
     let mut llama = state.llama.lock().await;
@@ -382,6 +417,13 @@ pub async fn set_mtp_enabled(
     if let Ok(mut settings) = state.db.get_user_settings() {
         settings.mtp_enabled = enabled;
         let _ = state.db.update_user_settings(&settings);
+    }
+
+    // MTP (speculative decoding) is a llama.cpp-only feature: persist the
+    // preference but skip touching any client when the API engine is live.
+    if state.is_api_engine().await {
+        println!("[Settings] mtp_enabled = {} (API engine - ignored)", enabled);
+        return Ok(());
     }
 
     let mut llama = state.llama.lock().await;

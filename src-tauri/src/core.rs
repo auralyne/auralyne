@@ -20,17 +20,19 @@ use tokio::sync::{watch, Mutex as TokioMutex};
 // Model download manager
 
 mod capabilities;
-mod client;
+pub(crate) mod client;
 mod commands;
 mod config;
-mod database;
+pub(crate) mod database;
 mod discovery;
 mod downloader;
+mod engine;
 mod executor;
 mod managers;
 mod state;
 pub(crate) mod toolkit;
 pub(crate) mod shell;
+pub(crate) mod tool_filter;
 mod types;
 
 pub use capabilities::*;
@@ -40,6 +42,7 @@ pub use config::*;
 pub use database::*;
 pub use discovery::*;
 pub use downloader::*;
+pub use engine::*;
 pub use executor::*;
 pub use managers::*;
 pub use state::*;

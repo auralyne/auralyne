@@ -45,11 +45,12 @@ pub async fn regenerate_message(
     // differs, even if the model settings pin a fixed seed.
     // seed = -1 tells llama.cpp to draw a fresh random seed per request.
     // The configured seed is restored once generation completes.
-    let llama_client = state.llama.clone();
+    // Routed through the engine so the override lands on whichever
+    // backend (local or API) is active.
     let previous_seed = {
-        let mut llama = llama_client.lock().await;
-        let prev = llama.params.seed;
-        llama.params.seed = -1;
+        let mut engine = state.engine_guard().await;
+        let prev = engine.params().seed;
+        engine.params_mut().seed = -1;
         prev
     };
     println!(
@@ -57,6 +58,9 @@ pub async fn regenerate_message(
         previous_seed
     );
 
+    // `state` is moved into send_message below; keep a reference for the
+    // seed restore afterwards.
+    let app_state = state.inner();
     let result = send_message(
         Some(conversation_id),
         content,
@@ -75,8 +79,8 @@ pub async fn regenerate_message(
     .await;
 
     {
-        let mut llama = llama_client.lock().await;
-        llama.params.seed = previous_seed;
+        let mut engine = app_state.engine_guard().await;
+        engine.params_mut().seed = previous_seed;
     }
 
     result

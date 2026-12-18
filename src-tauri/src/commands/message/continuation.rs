@@ -64,7 +64,7 @@ pub(crate) fn merge_reasoning_results(existing: Option<&str>, new: Option<&str>)
 }
 
 pub(crate) async fn generate_continuous_response(
-    llama: &crate::core::LlamaClient,
+    engine: &crate::core::EngineGuard<'_>,
     history_messages: &mut Vec<serde_json::Value>,
     _context_length: usize,
     _reserve_for_output: usize,
@@ -123,7 +123,7 @@ pub(crate) async fn generate_continuous_response(
             request_messages.push(assistant_message);
         }
 
-        let result = llama
+        let result = engine
             .generate_stream(
                 request_messages,
                 thinking_mode,
@@ -178,7 +178,7 @@ pub(crate) async fn generate_continuous_response(
             )) => {
                 context_retries = 0;
                 // Snapshot per-call stats before the next iteration overwrites them
-                if let Some(s) = llama.generation_stats.lock().await.clone() {
+                if let Some(s) = engine.generation_stats().lock().await.clone() {
                     metrics.prompt_tokens += s.prompt_tokens as i64;
                     metrics.generated_tokens += s.generated_tokens as i64;
                     metrics.prompt_eval_ms += s.prompt_eval_time_ms;
@@ -245,7 +245,7 @@ pub(crate) async fn generate_continuous_response(
                     let context_config = ContextBudgetConfig::default();
                     if let Err(e) = manage_context_budget_async(
                         history_messages,
-                        llama,
+                        engine,
                         &context_config,
                         conversation_id,
                         db,

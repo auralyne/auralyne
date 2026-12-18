@@ -1,0 +1,345 @@
+//! Protocol-agnostic streaming accumulator.
+//!
+//! Each provider protocol parses its own SSE payloads into `NormalizedEvent`s;
+//! this module reproduces the exact semantics of the llama.cpp streaming loop
+//! in `core/client/generate.rs`: thinking episodes (EPISODE_n markers),
+//! repetition-loop guard, tool-call accumulation by index, generation stats,
+//! cancellation and `GenerationEndReason` mapping.
+
+use anyhow::Result;
+use futures_util::Stream;
+use std::collections::HashMap;
+use std::sync::Arc;
+use tokio::sync::Mutex as TokioMutex;
+
+use crate::core::{
+    GenerationEndReason, GenerationStats, StreamingToolCall,
+};
+
+/// One normalized streaming event, whatever the wire protocol.
+#[derive(Debug)]
+pub enum NormalizedEvent {
+    /// Visible answer text delta.
+    Content(String),
+    /// Reasoning/thinking delta (displayed in the Thinking zone).
+    Reasoning(String),
+    /// Partial tool call: `index` groups deltas of one call; `id`/`name`
+    /// arrive once (or per-delta for providers that resend them),
+    /// `args_delta` is a JSON fragment appended to `arguments`.
+    ToolCallDelta {
+        index: i32,
+        id: Option<String>,
+        name: Option<String>,
+        args_delta: Option<String>,
+    },
+    /// Provider signalled a terminal state (maps to GenerationEndReason).
+    Finish(GenerationEndReason),
+    /// Final usage/cost statistics when the provider reports them.
+    Usage(Box<StreamUsage>),
+    /// Provider-level error payload mid-stream.
+    Error(String),
+}
+
+/// Usage statistics normalized across providers.
+#[derive(Debug, Clone, Default)]
+pub struct StreamUsage {
+    pub prompt_tokens: i32,
+    pub generated_tokens: i32,
+    pub tokens_per_second: f64,
+    pub prefill_tokens_per_second: f64,
+    pub prompt_eval_time_ms: f64,
+    pub eval_time_ms: f64,
+    pub total_time_ms: f64,
+}
+
+/// Consume a stream of normalized events and produce the same tuple
+/// `LlamaClient::generate_stream` returns.
+#[allow(clippy::too_many_arguments)]
+pub async fn consume_events<S, F>(
+    events: S,
+    generation_cancelled: &Arc<TokioMutex<bool>>,
+    callback: F,
+    starting_episode_id: u32,
+    starting_last_was_reasoning: bool,
+    window: Option<&tauri::Window>,
+    stats: &Arc<TokioMutex<Option<GenerationStats>>>,
+) -> Result<(
+    String,
+    Option<String>,
+    Vec<StreamingToolCall>,
+    u32,
+    bool,
+    GenerationEndReason,
+)>
+where
+    S: Stream<Item = Result<NormalizedEvent>> + Unpin,
+    F: Fn(String, bool),
+{
+    futures_util::pin_mut!(events);
+
+    let mut full_content = String::new();
+    let mut full_reasoning = String::new();
+    let mut content_chunks = 0usize;
+    let mut reasoning_chunks = 0usize;
+
+    let mut end_reason = GenerationEndReason::Normal;
+    let mut current_episode_id: u32 = starting_episode_id;
+    let mut last_was_reasoning = starting_last_was_reasoning;
+    let mut reasoning_episodes: HashMap<u32, String> = HashMap::new();
+    let mut has_content_since_last_reasoning = false;
+
+    let mut tool_calls: HashMap<i32, StreamingToolCall> = HashMap::new();
+    let mut tool_call_stream_announced = false;
+
+    let mut abort_stream = false;
+    let mut last_loop_check = 0usize;
+
+    use futures_util::StreamExt;
+    while let Some(event_result) = events.next().await {
+        if *generation_cancelled.lock().await {
+            println!("[CANCEL] API generation cancelled by user, aborting stream");
+            end_reason = GenerationEndReason::Cancelled;
+            break;
+        }
+        let event = match event_result {
+            Ok(e) => e,
+            Err(e) => {
+                // Stream-level transport error: keep whatever was already
+                // streamed and report it, like the local path does.
+                end_reason = GenerationEndReason::Error(e.to_string());
+                break;
+            }
+        };
+        match event {
+            NormalizedEvent::Content(content) => {
+                if content.is_empty() {
+                    continue;
+                }
+                content_chunks += 1;
+                callback(content.clone(), false);
+                full_content.push_str(&content);
+                last_was_reasoning = false;
+                has_content_since_last_reasoning = true;
+                if full_content.len() >= last_loop_check + 300 {
+                    last_loop_check = full_content.len();
+                    if let Some(cut) =
+                        crate::core::client::generate::repetition_loop_cut(&full_content)
+                    {
+                        println!(
+                            "[STREAM] Repetition loop detected; truncating content at byte {}",
+                            cut
+                        );
+                        full_content.truncate(cut);
+                        end_reason = GenerationEndReason::Error(
+                            "repetitive loop detected - generation stopped".to_string(),
+                        );
+                        abort_stream = true;
+                    }
+                }
+            }
+            NormalizedEvent::Reasoning(reasoning) => {
+                if reasoning.is_empty() {
+                    continue;
+                }
+                // Same episode rules as the llama.cpp path.
+                if !last_was_reasoning {
+                    current_episode_id += 1;
+                    reasoning_episodes.insert(current_episode_id, String::new());
+                    has_content_since_last_reasoning = false;
+                } else if has_content_since_last_reasoning {
+                    current_episode_id += 1;
+                    reasoning_episodes.insert(current_episode_id, String::new());
+                    has_content_since_last_reasoning = false;
+                }
+                if !reasoning_episodes.contains_key(&current_episode_id) {
+                    reasoning_episodes.insert(current_episode_id, String::new());
+                }
+                reasoning_chunks += 1;
+                let episode_marker = format!("EPISODE_{}:{}", current_episode_id, reasoning);
+                callback(episode_marker, true);
+                if let Some(ep) = reasoning_episodes.get_mut(&current_episode_id) {
+                    ep.push_str(&reasoning);
+                }
+                full_reasoning.push_str(&reasoning);
+                last_was_reasoning = true;
+            }
+            NormalizedEvent::ToolCallDelta {
+                index,
+                id,
+                name,
+                args_delta,
+            } => {
+                if !tool_call_stream_announced {
+                    tool_call_stream_announced = true;
+                    if let Some(w) = window {
+                        let _ = w.emit("tool_call_streaming", ());
+                    }
+                }
+                let entry = tool_calls.entry(index).or_insert_with(|| {
+                    StreamingToolCall::new(
+                        id.clone().unwrap_or_else(|| format!("call_{}", uuid::Uuid::new_v4())),
+                        index,
+                        String::new(),
+                    )
+                });
+                if let Some(id) = id {
+                    entry.id = id;
+                }
+                if let Some(name) = name {
+                    entry.name = name;
+                }
+                if let Some(args) = args_delta {
+                    entry.arguments.push_str(&args);
+                }
+            }
+            NormalizedEvent::Finish(reason) => {
+                end_reason = reason;
+            }
+            NormalizedEvent::Usage(usage) => {
+                *stats.lock().await = Some(GenerationStats {
+                    generated_tokens: usage.generated_tokens,
+                    prompt_tokens: usage.prompt_tokens,
+                    tokens_per_second: usage.tokens_per_second,
+                    prefill_tokens_per_second: usage.prefill_tokens_per_second,
+                    prompt_eval_time_ms: usage.prompt_eval_time_ms,
+                    eval_time_ms: usage.eval_time_ms,
+                    total_time_ms: usage.total_time_ms,
+                });
+            }
+            NormalizedEvent::Error(msg) => {
+                println!("[STREAM] Provider error event: {}", msg);
+                end_reason = GenerationEndReason::Error(msg);
+                abort_stream = true;
+            }
+        }
+        if abort_stream {
+            break;
+        }
+    }
+
+    println!("[Thinking] API reasoning chunks: {}, content chunks: {}", reasoning_chunks, content_chunks);
+    println!("[Thinking] API reasoning length: {}, content length: {}", full_reasoning.len(), full_content.len());
+
+    let reasoning_result = if reasoning_episodes.is_empty() {
+        None
+    } else {
+        let mut episodes_str = String::new();
+        // Deterministic order by episode id.
+        let mut ids: Vec<u32> = reasoning_episodes.keys().copied().collect();
+        ids.sort_unstable();
+        for id in ids {
+            if let Some(content) = reasoning_episodes.get(&id) {
+                if !episodes_str.is_empty() {
+                    episodes_str.push_str("|||");
+                }
+                episodes_str.push_str(&format!("EPISODE_{}:{}", id, content));
+            }
+        }
+        Some(episodes_str)
+    };
+
+    let collected_tool_calls: Vec<StreamingToolCall> = tool_calls.into_values().collect();
+    if !collected_tool_calls.is_empty() {
+        end_reason = GenerationEndReason::ToolCall;
+    }
+
+    println!("[STREAM] API generation ended with reason: {:?}", end_reason);
+
+    Ok((
+        full_content,
+        reasoning_result,
+        collected_tool_calls,
+        current_episode_id,
+        last_was_reasoning,
+        end_reason,
+    ))
+}
+
+/// Shared SSE `data:` line framing: buffers raw bytes across TCP chunk
+/// boundaries and yields complete `data:` payloads (skipping comments,
+/// `event:` lines and the `[DONE]` sentinel which ends the stream).
+/// Returns the payload string, or `None` at end-of-stream.
+pub struct SseFramer {
+    buf: Vec<u8>,
+    done: bool,
+}
+
+impl SseFramer {
+    pub fn new() -> Self {
+        Self {
+            buf: Vec::new(),
+            done: false,
+        }
+    }
+
+    /// Feed raw bytes; returns all complete `data:` payloads found.
+    /// `saw_done` flips true once `[DONE]` (or stream end) is reached.
+    pub fn feed(&mut self, chunk: &[u8]) -> Vec<String> {
+        self.buf.extend_from_slice(chunk);
+        let mut out = Vec::new();
+        while let Some(nl) = self.buf.iter().position(|&b| b == b'\n') {
+            let raw: Vec<u8> = self.buf.drain(..=nl).collect();
+            let line = String::from_utf8_lossy(&raw);
+            let line = line.trim_end();
+            if let Some(payload) = line.strip_prefix("data:") {
+                let payload = payload.trim_start();
+                if payload == "[DONE]" {
+                    self.done = true;
+                } else if !payload.is_empty() {
+                    out.push(payload.to_string());
+                }
+            }
+            // `event:` lines, comments (`:`), empty lines: ignored here —
+            // protocol decoders that need event types parse the raw line
+            // via `feed_raw` instead.
+        }
+        out
+    }
+
+    /// Variant that also yields `event:` types for protocols that need
+    /// them (Anthropic). Returns (event_name, data_payload) pairs; event
+    /// name is empty for unnamed data lines.
+    pub fn feed_named(&mut self, chunk: &[u8]) -> Vec<(String, String)> {
+        self.buf.extend_from_slice(chunk);
+        let mut out = Vec::new();
+        while let Some(nl) = self.buf.iter().position(|&b| b == b'\n') {
+            let raw: Vec<u8> = self.buf.drain(..=nl).collect();
+            let line = String::from_utf8_lossy(&raw);
+            let line = line.trim_end();
+            if let Some(ev) = line.strip_prefix("event:") {
+                // Stash pending event name — handled by caller keeping state.
+                // Simpler: emit a marker tuple with empty payload.
+                out.push((format!("__event__:{}", ev.trim()), String::new()));
+            } else if let Some(payload) = line.strip_prefix("data:") {
+                let payload = payload.trim_start();
+                if payload == "[DONE]" {
+                    self.done = true;
+                } else if !payload.is_empty() {
+                    out.push((String::new(), payload.to_string()));
+                }
+            }
+        }
+        out
+    }
+
+    pub fn is_done(&self) -> bool {
+        self.done
+    }
+
+    /// Flush any unterminated trailing line at end of stream.
+    pub fn finish(&mut self) -> Vec<String> {
+        if self.buf.is_empty() {
+            return Vec::new();
+        }
+        let raw = std::mem::take(&mut self.buf);
+        let line = String::from_utf8_lossy(&raw);
+        let line = line.trim_end();
+        if let Some(payload) = line.strip_prefix("data:") {
+            let payload = payload.trim_start();
+            if payload != "[DONE]" && !payload.is_empty() {
+                return vec![payload.to_string()];
+            }
+        }
+        Vec::new()
+    }
+}

@@ -92,6 +92,46 @@ pub async fn get_model_capabilities(
     // effectively instant. Going through /props first made the thinking
     // picker wait on a possibly-still-loading llama-server (no client
     // timeout → minutes of "nothing displayed").
+    // API engine: capabilities come from the provider catalog entry, not
+    // from GGUF/server detection.
+    {
+        let engine = state.engine_guard().await;
+        if let Some(caps) = engine.api_model_capabilities() {
+            use crate::core::CapabilityStatus as CS;
+            let reason_for = |s: &CS, supported: &str, unsupported: &str, unknown: &str| {
+                match s {
+                    CS::Supported => supported.to_string(),
+                    CS::Unsupported => unsupported.to_string(),
+                    CS::Unknown => unknown.to_string(),
+                }
+            };
+            let mut capabilities = ModelCapabilitiesDetailed::default();
+            capabilities.vision.status = caps.vision.clone();
+            capabilities.vision.reason = reason_for(
+                &caps.vision,
+                "Provider reports vision support",
+                "Provider reports no vision support",
+                "Vision support not advertised by provider",
+            );
+            capabilities.thinking.status = caps.thinking.clone();
+            capabilities.thinking.controllable = false;
+            capabilities.thinking.reason = reason_for(
+                &caps.thinking,
+                "Provider handles reasoning natively",
+                "Provider reports no reasoning support",
+                "Reasoning support not advertised by provider",
+            );
+            capabilities.tools.status = caps.tools.clone();
+            capabilities.tools.reason = reason_for(
+                &caps.tools,
+                "Provider supports tool calling",
+                "Provider reports no tool support",
+                "Tool support not advertised by provider",
+            );
+            return Ok(capabilities);
+        }
+    }
+
     let current_model = state.current_model.lock().await.clone();
     let models_dir = state.model_downloader.models_dir.clone();
     let model_path =
@@ -294,6 +334,17 @@ pub async fn switch_model(
     model_name: String,
     auto_fit: Option<bool>,
     state: State<'_, AppState>,
+) -> Result<serde_json::Value, String> {
+    switch_model_impl(model_name, auto_fit, state.inner()).await
+}
+
+/// Engine-aware local model switch. Also resets the persisted engine
+/// selection to Local so a restart restores llama.cpp, not a stale API
+/// provider.
+pub(crate) async fn switch_model_impl(
+    model_name: String,
+    auto_fit: Option<bool>,
+    state: &AppState,
 ) -> Result<serde_json::Value, String> {
     let current_model = state.current_model.lock().await.clone();
     println!("[MODEL SWITCH] Current: {}", current_model);
@@ -569,6 +620,25 @@ pub async fn switch_model(
 
     println!("[MODEL SWITCH] Persistence updated");
 
+    // Engine selection: switching to a local model deactivates API mode.
+    // The ApiClient stays cached in state.api for a quick switch back.
+    *state.engine_kind.lock().await = crate::providers::EngineKind::Local;
+    {
+        let sel = crate::providers::EngineSelection {
+            kind: crate::providers::EngineKind::Local,
+            provider_id: None,
+            model_id: None,
+            local_model: Some(model_name.clone()),
+        };
+        if let Err(e) = state.db.set_engine_selection(&sel) {
+            println!("[MODEL SWITCH] engine_selection persist failed: {}", e);
+        }
+    }
+    {
+        let mut cp = state.current_provider.lock().await;
+        *cp = "auralyne".to_string();
+    }
+
     // Report the fit plan when auto-fit was applied so the UI can tell
     // the user the context/offload was adjusted automatically. The spawn's
     // own plan is authoritative: the pre-switch estimate ran while the old
@@ -614,9 +684,10 @@ pub async fn get_current_info(
 
 #[tauri::command]
 pub async fn check_llama_health(state: State<'_, AppState>) -> Result<bool, String> {
-    let llama = state.llama.lock().await;
-    let is_healthy = llama.health_check().await.map_err(|e| e.to_string())?;
-    Ok(is_healthy)
+    // Engine-aware: API mode reports configured state without touching
+    // llama-server (which must stay stopped).
+    let engine = state.engine_guard().await;
+    engine.health_check().await.map_err(|e| e.to_string())
 }
 
 #[tauri::command]

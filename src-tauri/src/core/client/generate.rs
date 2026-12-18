@@ -260,64 +260,9 @@ impl LlamaClient {
         // the schema budget can represent: every tool would be compacted to
         // a bare {"type":"object"} and the model could not pass arguments.
         // Rank tools by relevance to the last user message and keep the
-        // best-scoring ones; builtin tools are always kept.
-        const MAX_MODEL_TOOLS: usize = 120;
-        let tools: Vec<ToolDefinition> = if tools.len() > MAX_MODEL_TOOLS {
-            let tools_before = tools.len();
-            let query = last_user_text.to_lowercase();
-            let query_terms: Vec<&str> = query
-                .split(|c: char| !c.is_alphanumeric())
-                .filter(|w| w.len() >= 3)
-                .collect();
-            let score = |t: &ToolDefinition| -> usize {
-                let name = t.name.to_lowercase();
-                let desc = t.description.to_lowercase();
-                query_terms
-                    .iter()
-                    .map(|term| {
-                        let in_name = name.split(|c: char| !c.is_alphanumeric()).any(|w| w == *term);
-                        let in_desc = desc.contains(term);
-                        if in_name {
-                            3
-                        } else if in_desc {
-                            1
-                        } else {
-                            0
-                        }
-                    })
-                    .sum()
-            };
-            let mut scored: Vec<(usize, usize, ToolDefinition)> = tools
-                .into_iter()
-                .enumerate()
-                .map(|(idx, t)| (score(&t), idx, t))
-                .collect();
-            // Stable sort by score desc, original order preserved on ties.
-            scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-            let kept: std::collections::HashSet<usize> = scored
-                .iter()
-                .take(MAX_MODEL_TOOLS)
-                .map(|(_, idx, _)| *idx)
-                .collect();
-            // Rebuild in original registration order for determinism.
-            let mut kept_tools: Vec<(usize, ToolDefinition)> = scored
-                .into_iter()
-                .filter(|(_, idx, _)| kept.contains(idx))
-                .map(|(_, idx, t)| (idx, t))
-                .collect();
-            kept_tools.sort_by_key(|(idx, _)| *idx);
-            let result: Vec<ToolDefinition> =
-                kept_tools.into_iter().map(|(_, t)| t).collect();
-            println!(
-                "[TOOLS] Relevance filter: {} -> {} tools (query: {:?})",
-                tools_before,
-                result.len(),
-                last_user_text.chars().take(80).collect::<String>()
-            );
-            result
-        } else {
-            tools
-        };
+        // best-scoring ones; builtin tools are always kept. Shared with the
+        // API engine via core::tool_filter.
+        let tools = crate::core::tool_filter::cap_by_relevance(tools, &last_user_text);
         if !tools.is_empty() && include_tools {
             let (tools_json, _) = serialize_tool_definitions(
                 &tools,
@@ -1190,7 +1135,7 @@ impl LlamaClient {
 /// consecutively at the very end of the inspected window. The block must be
 /// at least 20 chars and contain at least 10 alphanumeric chars, which rules
 /// out legitimate short repeats (separators, `}\n` lines, lists).
-fn repetition_loop_cut(text: &str) -> Option<usize> {
+pub(crate) fn repetition_loop_cut(text: &str) -> Option<usize> {
     const WINDOW_CHARS: usize = 2400;
     const MIN_PERIOD: usize = 20;
     const MIN_REPEATS: usize = 5;

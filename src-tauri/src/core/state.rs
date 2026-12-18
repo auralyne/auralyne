@@ -5,6 +5,13 @@ use super::*;
 pub struct AppState {
     pub db: Arc<Database>,
     pub llama: Arc<TokioMutex<LlamaClient>>,
+    /// Active BYOK cloud engine. `Some` only while `engine_kind == Api`;
+    /// shares the tool registry Arc with `llama` so MCP/plugin tools are
+    /// identical in both modes.
+    pub api: Arc<TokioMutex<Option<crate::providers::ApiClient>>>,
+    /// Persisted engine selection — the single source of truth for which
+    /// backend produces tokens (local llama.cpp vs remote BYOK provider).
+    pub engine_kind: Arc<TokioMutex<crate::providers::EngineKind>>,
     pub model_downloader: Arc<ModelDownloader>,
     pub current_config: Arc<TokioMutex<ModelConfig>>,
     pub current_params: Arc<TokioMutex<InferenceParams>>,
@@ -132,9 +139,19 @@ impl AppState {
             }
         }
 
+        let engine_kind = db_arc
+            .get_engine_selection()
+            .map(|s| s.kind)
+            .unwrap_or(crate::providers::EngineKind::Local);
+        if engine_kind == crate::providers::EngineKind::Api {
+            println!("[ENGINE] Restored API engine selection at startup");
+        }
+
         Self {
             db: db_arc,
             llama: Arc::new(TokioMutex::new(llama)),
+            api: Arc::new(TokioMutex::new(None)),
+            engine_kind: Arc::new(TokioMutex::new(engine_kind)),
             model_downloader: Arc::new(model_downloader),
             current_config: Arc::new(TokioMutex::new(final_config)),
             current_params: Arc::new(TokioMutex::new(final_params)),
@@ -194,9 +211,16 @@ impl AppState {
         let session_context = Arc::new(TokioMutex::new(SessionContext::default()));
         let tool_executor = Arc::new(ToolExecutor::new(db_arc.clone(), session_context.clone()));
 
+        let engine_kind = db_arc
+            .get_engine_selection()
+            .map(|s| s.kind)
+            .unwrap_or(crate::providers::EngineKind::Local);
+
         Self {
             db: db_arc,
             llama: Arc::new(TokioMutex::new(dummy_llama)),
+            api: Arc::new(TokioMutex::new(None)),
+            engine_kind: Arc::new(TokioMutex::new(engine_kind)),
             model_downloader: Arc::new(model_downloader),
             current_config: Arc::new(TokioMutex::new(config)),
             current_params: Arc::new(TokioMutex::new(params)),
@@ -219,6 +243,101 @@ impl AppState {
         }
     }
 
+    /// Lock the currently selected engine. Generation paths use this
+    /// instead of `state.llama` directly so local and API models share one
+    /// code path. When the persisted selection is API but no client exists
+    /// yet (fresh boot), the client is rebuilt lazily here from the DB.
+    pub async fn engine_guard(&self) -> crate::core::EngineGuard<'_> {
+        let mut kind = *self.engine_kind.lock().await;
+        if kind == crate::providers::EngineKind::Api {
+            if !self.ensure_api_client().await {
+                // Persisted provider vanished (deleted/disabled): fall back
+                // to the local engine rather than erroring every send.
+                kind = crate::providers::EngineKind::Local;
+                *self.engine_kind.lock().await = kind;
+            }
+        }
+        match kind {
+            crate::providers::EngineKind::Local => {
+                crate::core::EngineGuard::Local(self.llama.lock().await)
+            }
+            crate::providers::EngineKind::Api => {
+                crate::core::EngineGuard::Api(self.api.lock().await)
+            }
+        }
+    }
+
+    /// Rebuild the ApiClient from the persisted engine selection when the
+    /// API engine is active but no client is loaded (app boot, provider
+    /// re-added). Returns false when the selection is unusable — caller
+    /// falls back to Local.
+    async fn ensure_api_client(&self) -> bool {
+        {
+            let slot = self.api.lock().await;
+            if slot.is_some() {
+                return true;
+            }
+        }
+        let sel = match self.db.get_engine_selection() {
+            Ok(s) => s,
+            Err(_) => return false,
+        };
+        let (provider_id, model_id) = match (sel.provider_id, sel.model_id) {
+            (Some(p), Some(m)) => (p, m),
+            _ => return false,
+        };
+        let provider = match self.db.get_api_provider(&provider_id) {
+            Ok(Some(p)) if p.enabled => p,
+            _ => {
+                println!("[ENGINE] persisted API provider missing/disabled - falling back to local");
+                return false;
+            }
+        };
+        let model_info = self
+            .db
+            .get_api_model(&provider_id, &model_id)
+            .ok()
+            .flatten()
+            .unwrap_or_else(|| crate::providers::ApiModelInfo {
+                provider_id: provider_id.clone(),
+                provider_name: provider.name.clone(),
+                model_id: model_id.clone(),
+                display_name: model_id.clone(),
+                protocol: provider.protocol,
+                capabilities: crate::providers::ApiModelCapabilities::default(),
+                fetched_at: String::new(),
+            });
+        let params = self.current_params.lock().await.clone();
+        let vision_enabled = self
+            .db
+            .get_user_settings()
+            .map(|s| s.vision_enabled)
+            .unwrap_or(true);
+        let tool_registry = self.llama.lock().await.tool_registry.clone();
+        let client = crate::providers::ApiClient::new(
+            &provider,
+            Some(&model_info),
+            tool_registry,
+            params,
+            vision_enabled,
+        );
+        *self.api.lock().await = Some(client);
+        {
+            let mut cm = self.current_model.lock().await;
+            *cm = format!("{}/{}", provider.name, model_info.display_name);
+        }
+        {
+            let mut cp = self.current_provider.lock().await;
+            *cp = provider.name.clone();
+        }
+        println!("[ENGINE] Restored API engine: {}/{}", provider.name, model_id);
+        true
+    }
+
+    /// Convenience: is the API engine currently selected?
+    pub async fn is_api_engine(&self) -> bool {
+        *self.engine_kind.lock().await == crate::providers::EngineKind::Api
+    }
 
 
 }

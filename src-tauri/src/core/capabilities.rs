@@ -7,6 +7,12 @@ pub enum CapabilityStatus {
     Unknown,
 }
 
+impl Default for CapabilityStatus {
+    fn default() -> Self {
+        CapabilityStatus::Unknown
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VisionCapability {
     pub status: CapabilityStatus,

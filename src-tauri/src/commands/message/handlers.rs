@@ -25,8 +25,8 @@ pub async fn set_thinking_effort(
     };
     println!("[Thinking] Reasoning effort set to: {}", effort);
     {
-        let mut llama = state.llama.lock().await;
-        llama.params.reasoning_effort = effort.clone();
+        let mut engine = state.engine_guard().await;
+        engine.params_mut().reasoning_effort = effort.clone();
     }
     let mut current_params = state.current_params.lock().await;
     current_params.reasoning_effort = effort;
