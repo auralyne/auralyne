@@ -2258,8 +2258,11 @@ class AuralyneApp {
             const c = m.capabilities || {};
             if (c.non_chat) return false;
             if (!anyFilter) return true;
-            if (f.free && c.is_free !== true) return false;
-            if (f.paid && c.is_free === true) return false;
+            // `:free` suffix fallback covers caches fetched before pricing
+            // metadata existed (is_free === null until the next refresh).
+            const knownFree = c.is_free === true || String(m.model_id || '').endsWith(':free');
+            if (f.free && !knownFree) return false;
+            if (f.paid && knownFree) return false;
             if (f.vision && c.vision !== 'Supported') return false;
             if (f.tools && c.tools !== 'Supported') return false;
             if (f.thinking && c.thinking !== 'Supported') return false;
