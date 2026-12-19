@@ -163,6 +163,31 @@ pub async fn mcp_connector_connect(
         );
 
     if remote {
+        // Loopback endpoints (Figma desktop Dev Mode on 127.0.0.1:3845,
+        // local bridges…) are plain local HTTP services — there is no
+        // OAuth authorization server to discover. Just (re)start them;
+        // a refused connection surfaces as a normal start error.
+        let loopback = reqwest::Url::parse(url)
+            .ok()
+            .and_then(|u| {
+                u.host_str().map(|h| {
+                    h == "localhost"
+                        || h.ends_with(".localhost")
+                        || h == "::1"
+                        || h.starts_with("127.")
+                })
+            })
+            .unwrap_or(false);
+        if loopback {
+            if !connector.enabled {
+                state.mcp_manager.set_enabled(&id, true).await;
+            }
+            crate::mcp::runtime::start(&connector, true)
+                .await
+                .map_err(|e| format!("Connector start failed: {e}"))?;
+            crate::mcp::runtime::sync_registry(&state.llama).await;
+            return Ok("reconnected".into());
+        }
         // Valid stored token → just (re)start; only run the interactive
         // browser flow when there is nothing usable or the server
         // rejected the token (401/403 → auth_required).

@@ -58,6 +58,14 @@ const errText = (e) => {
 // "Qwen4-35B-A3B". Normalizes both haystack and query by stripping
 // everything but letters/digits, then substring-matches.
 const mpNorm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+// Loopback MCP endpoints (Figma desktop Dev Mode, local bridges) are
+// plain local HTTP services — OAuth discovery does not apply to them.
+const isLoopbackMcpUrl = (u) => {
+    try {
+        const h = new URL(String(u || '')).hostname.toLowerCase();
+        return h === 'localhost' || h.endsWith('.localhost') || h === '::1' || h.startsWith('127.');
+    } catch { return false; }
+};
 const mpMatch = (fields, q) => {
     const nq = mpNorm(q);
     if (!nq) return true;
@@ -1700,7 +1708,7 @@ export class MarketplacePanel {
             // needs_auth wins over 'running': remote connectors can list
             // tools anonymously, so a live session does NOT mean the
             // user authorized — they still need the Connect/OAuth button.
-            const showConnect = !hasExplicitAuth && (st?.needs_auth || st?.state !== 'running');
+            const showConnect = inst.enabled !== false && !hasExplicitAuth && (st?.needs_auth || st?.state !== 'running');
             return `<div class="mp-ext-actions">
                 ${showConnect ? `<button class="mp-btn mp-btn-primary" data-action="ext-connect" data-id="${esc(e.id)}">${t('Connect')}</button>` : ''}
                 <button class="mp-btn mp-btn-ghost mp-ext-uninstall" data-action="plugin-remove" data-id="${esc(e.id)}">${t('Uninstall')}</button>
@@ -2207,6 +2215,7 @@ export class MarketplacePanel {
         const remote = !!cfg.url
             || ['http', 'sse', 'streamable-http', 'streamable_http'].includes(transport);
         if (!remote) return;
+        if (cfg.url && isLoopbackMcpUrl(cfg.url)) return;
         const hasExplicitAuth = !!(cfg.token || cfg.api_key || cfg.apiKey)
             || (cfg.headers && /authorization/i.test(JSON.stringify(cfg.headers)));
         if (hasExplicitAuth) return;
@@ -2353,7 +2362,8 @@ export class MarketplacePanel {
         const hasExplicitAuth = !!(cfg.token || cfg.api_key || cfg.apiKey)
             || (cfg.headers && /authorization/i.test(JSON.stringify(cfg.headers)));
         const name = conn.name || id;
-        if (remote && !hasExplicitAuth) {
+        const loopback = !!cfg.url && isLoopbackMcpUrl(cfg.url);
+        if (remote && !hasExplicitAuth && !loopback) {
             notifications.info({
                 title: t('Authorization in progress'),
                 description: t('The authorization page for « {name} » will open in your browser.', { name }),
