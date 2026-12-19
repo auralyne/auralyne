@@ -252,7 +252,7 @@ const ANIMALS = [
         label: "Dragonfly",
         swatch: [50, 220, 120],
         radius: 13,
-        count: 11,
+        count: 7,
         speed: 10,
         turn: 1.8,
         phaseRate: 38,
