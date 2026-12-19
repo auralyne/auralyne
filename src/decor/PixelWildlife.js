@@ -928,11 +928,18 @@ function mountWildlife(host) {
             }
 
             const desired = Math.atan2(dy, dx);
+            const err = angleDiff(desired, e.heading);
             const turn = A.turn * turnMul * dt;
-            e.heading += clamp(angleDiff(desired, e.heading), -turn, turn);
+            e.heading += clamp(err, -turn, turn);
+
+            // Alignment-coupled speed: full cruise when the heading matches
+            // the desired direction, bleeding off through sharp turns —
+            // cos(err) ∈ [-1,1] mapped to a [0.35,1] throttle.
+            const align = Math.cos(clamp(err, -Math.PI, Math.PI));
+            const turnDrag = 0.35 + 0.65 * clamp(align, 0, 1);
 
             const parallax = e.bokeh ? 0.55 : 0.55 + 0.45 * e.z;
-            const v = A.speed * e.speedMul * e.speedMod * sp * parallax * boost * R.cell * k * 0.6;
+            const v = A.speed * e.speedMul * e.speedMod * sp * parallax * boost * turnDrag * R.cell * k * 0.6;
             e.x += Math.cos(e.heading) * v * dt;
             e.y += Math.sin(e.heading) * v * dt;
 

@@ -598,22 +598,6 @@ export class SettingsPanel {
         }
     }
 
-    renderThemeOption(value, label, desc) {
-        const stored = localStorage.getItem('auralyne_theme') || 'dark-nature';
-        // Binary themes: any stored variant (auto/plain legacy) selects its
-        // light/dark card — the decor is always on now.
-        const current = stored.startsWith('light') ? 'light-nature' : 'dark-nature';
-        return `
-            <label class="theme-option ${current === value ? 'selected' : ''}">
-                <input type="radio" name="auralyne-theme" value="${value}" ${current === value ? 'checked' : ''} />
-                <span class="theme-swatch theme-swatch--${value}"></span>
-                <span class="theme-option-text">
-                    <span class="theme-option-label">${label}</span>
-                    <span class="theme-option-desc">${desc}</span>
-                </span>
-            </label>`;
-    }
-
     applyTheme(value) {
         localStorage.setItem('auralyne_theme', value);
         // A deliberate pick: OS-based theme sync must never override it.
@@ -648,9 +632,10 @@ export class SettingsPanel {
             <div class="settings-section">
                 <h2 class="settings-section-title">${t('Appearance')}</h2>
                 <p class="settings-section-desc">${t('Color theme and pixel decor.')}</p>
-                <div class="theme-picker" id="theme-picker">
-                    ${this.renderThemeOption('dark-nature', 'Dark', 'Deep ink with pixel decor')}
-                    ${this.renderThemeOption('light-nature', 'Light', 'Bright surface with pixel decor')}
+                <div class="theme-swipe" id="theme-swipe">
+                    <span class="theme-swipe-thumb" aria-hidden="true"></span>
+                    <button type="button" class="theme-swipe-opt" data-theme="dark-nature">${t('Dark')}</button>
+                    <button type="button" class="theme-swipe-opt" data-theme="light-nature">${t('Light')}</button>
                 </div>
                 <div class="settings-global-context">
                     <label class="settings-param-label">${t('Pixel wildlife')}</label>
@@ -1659,14 +1644,52 @@ export class SettingsPanel {
         }
 
         // Profile: nickname shown in the welcome greeting
-        const themeRadios = document.querySelectorAll('input[name="auralyne-theme"]');
-        themeRadios.forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                this.applyTheme(e.target.value);
-                document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('selected'));
-                e.target.closest('.theme-option')?.classList.add('selected');
+        // Theme swipe switch: drag or click either half; the thumb tracks
+        // the pointer while dragging and snaps on release.
+        const themeSwipe = document.getElementById('theme-swipe');
+        if (themeSwipe) {
+            const swipeOpts = [...themeSwipe.querySelectorAll('.theme-swipe-opt')];
+            const swipeThumb = themeSwipe.querySelector('.theme-swipe-thumb');
+            const storedTheme = localStorage.getItem('auralyne_theme') || 'dark-nature';
+            let swipeTheme = storedTheme.startsWith('light') ? 'light-nature' : 'dark-nature';
+            const halfWidth = () => (themeSwipe.getBoundingClientRect().width - 8) / 2;
+            const paintSwipe = (v) => {
+                swipeTheme = v;
+                swipeThumb.style.transform = `translateX(${v === 'light-nature' ? halfWidth() : 0}px)`;
+                swipeOpts.forEach(o => o.classList.toggle('active', o.dataset.theme === v));
+            };
+            paintSwipe(swipeTheme);
+            const pickAt = (clientX) => {
+                const r = themeSwipe.getBoundingClientRect();
+                return clientX < r.left + r.width / 2 ? 'dark-nature' : 'light-nature';
+            };
+            let swipeDrag = null;
+            themeSwipe.addEventListener('pointerdown', (e) => {
+                swipeDrag = { x: e.clientX, theme: swipeTheme };
+                swipeThumb.style.transition = 'none';
+                themeSwipe.setPointerCapture(e.pointerId);
+                e.preventDefault();
             });
-        });
+            themeSwipe.addEventListener('pointermove', (e) => {
+                if (!swipeDrag) return;
+                const half = halfWidth();
+                const base = swipeDrag.theme === 'light-nature' ? half : 0;
+                const dx = Math.max(-half, Math.min(half, e.clientX - swipeDrag.x));
+                swipeThumb.style.transform = `translateX(${Math.max(0, Math.min(half * 2, base + dx))}px)`;
+            });
+            const endSwipe = (e) => {
+                if (!swipeDrag) return;
+                swipeDrag = null;
+                swipeThumb.style.transition = '';
+                const picked = pickAt(e.clientX);
+                const stored = localStorage.getItem('auralyne_theme') || 'dark-nature';
+                const storedFamily = stored.startsWith('light') ? 'light-nature' : 'dark-nature';
+                paintSwipe(picked);
+                if (picked !== storedFamily || stored !== picked) this.applyTheme(picked);
+            };
+            themeSwipe.addEventListener('pointerup', endSwipe);
+            themeSwipe.addEventListener('pointercancel', endSwipe);
+        }
 
         document.querySelectorAll('input[name="auralyne-wildlife"]').forEach(radio => {
             radio.addEventListener('change', (e) => {

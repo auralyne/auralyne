@@ -977,4 +977,6 @@ export default {
     "External tool servers": "Serveurs d'outils externes",
     "always on": "toujours actif",
     "Controls how much the assistant can do without asking. Applies from the next message.": "Détermine ce que l'assistant peut faire sans demander. S'applique au prochain message.",
+    "Dark": "Sombre",
+    "Light": "Clair",
 };

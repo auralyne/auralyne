@@ -923,4 +923,6 @@ export default {
     "Multimodal not supported": "Multimodal nicht unterstützt",
     "The current model does not support {kind} analysis.": "Das aktuelle Modell unterstützt keine {kind}-Analyse.",
     "Select a multimodal model (e.g. Qwen2.5-VL, Qwen3-Omni, Voxtral) to attach media files.": "Wähle ein multimodales Modell (z. B. Qwen2.5-VL, Qwen3-Omni, Voxtral), um Mediendateien anzuhängen.",
+    "Dark": "Dunkel",
+    "Light": "Hell",
 };
