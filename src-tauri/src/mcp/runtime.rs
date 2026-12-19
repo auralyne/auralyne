@@ -116,7 +116,10 @@ enum Transport {
 struct Session {
     connector: McpConnector,
     transport: Transport,
-    tools: Vec<McpToolInfo>,
+    /// Mutated by `refresh_session_tools` when a connector advertises
+    /// tools lazily (e.g. REA hot/cold: discover_tools loads entries
+    /// server-side and tools/list grows after the initial handshake).
+    tools: AsyncMutex<Vec<McpToolInfo>>,
     server_name: Option<String>,
     server_version: Option<String>,
     error: Option<String>,
@@ -905,6 +908,7 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
     if let ConnKind::Stdio {
         ref mut command,
         ref mut args,
+        ref mut env,
         ..
     } = kind
     {
@@ -934,6 +938,19 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
                 Ok(launch) => {
                     *command = launch.command;
                     *args = launch.args;
+                    // Bootstrap env (hot/cold catalog, Ghidra/JDK wiring)
+                    // fills gaps only — connector config env wins.
+                    for (k, v) in launch.env {
+                        if !env.iter().any(|(ek, _)| ek == &k) {
+                            env.push((k, v));
+                        }
+                    }
+                    // Analysis backends (JDK+Ghidra) provision separately —
+                    // kick when missing so deep binary tools get enabled
+                    // without blocking this start.
+                    if !rea_bootstrap::backends_ready() {
+                        rea_bootstrap::kick_backends(connector);
+                    }
                 }
                 Err(e) => {
                     rea_bootstrap::kick_provisioning(connector);
@@ -1050,7 +1067,7 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
     let session = Arc::new(Session {
         connector: connector.clone(),
         transport,
-        tools,
+        tools: AsyncMutex::new(tools),
         server_name,
         server_version,
         error: None,
@@ -1307,53 +1324,77 @@ pub async fn statuses(connectors: &[McpConnector]) -> Vec<McpSessionStatus> {
             pending.insert(c.id.clone());
         }
     }
-    connectors
-        .iter()
-        .map(|c| {
-            let needs_auth = auth_needed.contains(&c.id) || pending.contains(&c.id);
-            match sessions.get(&c.id) {
-                Some(s) => McpSessionStatus {
+    let mut out = Vec::with_capacity(connectors.len());
+    for c in connectors {
+        let needs_auth = auth_needed.contains(&c.id) || pending.contains(&c.id);
+        match sessions.get(&c.id) {
+            Some(s) => out.push(McpSessionStatus {
+                connector_id: c.id.clone(),
+                state: if s.error.is_none() { "running" } else { "failed" }.into(),
+                detail: s.error.clone().or_else(|| errors.get(&c.id).cloned()),
+                server_name: s.server_name.clone(),
+                server_version: s.server_version.clone(),
+                tools: s.tools.lock().await.clone(),
+                needs_auth,
+            }),
+            None => {
+                let err = errors.get(&c.id).cloned();
+                out.push(McpSessionStatus {
                     connector_id: c.id.clone(),
-                    state: if s.error.is_none() { "running" } else { "failed" }.into(),
-                    detail: s.error.clone().or_else(|| errors.get(&c.id).cloned()),
-                    server_name: s.server_name.clone(),
-                    server_version: s.server_version.clone(),
-                    tools: s.tools.clone(),
-                    needs_auth,
-                },
-                None => {
-                    let err = errors.get(&c.id).cloned();
-                    McpSessionStatus {
-                        connector_id: c.id.clone(),
-                        state: if needs_auth {
-                            "auth_required"
-                        } else if err.is_some() {
-                            "failed"
-                        } else {
-                            "stopped"
-                        }
-                        .into(),
-                        detail: err,
-                        server_name: None,
-                        server_version: None,
-                        tools: Vec::new(),
-                        needs_auth,
+                    state: if needs_auth {
+                        "auth_required"
+                    } else if err.is_some() {
+                        "failed"
+                    } else {
+                        "stopped"
                     }
-                }
+                    .into(),
+                    detail: err,
+                    server_name: None,
+                    server_version: None,
+                    tools: Vec::new(),
+                    needs_auth,
+                })
             }
-        })
-        .collect()
+        }
+    }
+    out
 }
 
 /// Tools of a running session (empty when stopped).
 pub async fn session_tools(connector_id: &str) -> Vec<McpToolInfo> {
-    global()
+    let session = global()
         .sessions
         .lock()
         .await
         .get(connector_id)
-        .map(|s| s.tools.clone())
-        .unwrap_or_default()
+        .cloned();
+    match session {
+        Some(s) => s.tools.lock().await.clone(),
+        None => Vec::new(),
+    }
+}
+
+/// Re-fetch `tools/list` for a running session and swap the cached tool
+/// set. Connectors with lazy catalogs (REA hot/cold: `discover_tools`
+/// loads entries server-side, then emits `tools/list_changed`) grow
+/// their advertised list after the handshake — we refresh on demand
+/// instead of subscribing to the notification.
+pub async fn refresh_session_tools(connector_id: &str) -> Result<usize> {
+    let session = {
+        let sessions = global().sessions.lock().await;
+        sessions
+            .get(connector_id)
+            .cloned()
+            .ok_or_else(|| anyhow!("MCP connector '{}' is not running", connector_id))?
+    };
+    let resp = rpc_call(&session.transport, "tools/list", json!({}), RPC_TIMEOUT)
+        .await
+        .context("MCP tools/list refresh failed")?;
+    let tools = parse_tools_list(&resp, &session.connector);
+    let n = tools.len();
+    *session.tools.lock().await = tools;
+    Ok(n)
 }
 
 /// Call a tool on a running session. Returns the text content.
@@ -1617,7 +1658,8 @@ pub async fn tool_definitions() -> Vec<ToolDefinition> {
     let sessions = global().sessions.lock().await;
     let mut defs = Vec::new();
     for s in sessions.values() {
-        for t in &s.tools {
+        let tools = s.tools.lock().await;
+        for t in tools.iter() {
             let description = if t.description.is_empty() {
                 format!("MCP tool '{}' from {}", t.name, s.connector.name)
             } else {
@@ -1648,10 +1690,11 @@ pub async fn sync_registry(llama: &Arc<tokio::sync::Mutex<LlamaClient>>) {
     let defs = tool_definitions().await;
     {
         let sessions = global().sessions.lock().await;
-        let per_session: Vec<String> = sessions
-            .values()
-            .map(|s| format!("{}={}tools", s.connector.id, s.tools.len()))
-            .collect();
+        let mut per_session = Vec::new();
+        for s in sessions.values() {
+            let n = s.tools.lock().await.len();
+            per_session.push(format!("{}={}tools", s.connector.id, n));
+        }
         println!(
             "[MCP] sync_registry: {} sessions, {} tool defs | {}",
             sessions.len(),

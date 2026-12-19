@@ -12,8 +12,22 @@
 //!   2. The `rea-agents` npm tarball + `npm install --omit=dev` — the
 //!      package ships its compiled `dist/` but has ~44 runtime deps
 //!      (frida, etc.) that must be installed.
+//!   3. Analysis backends (best-effort, non-fatal): a 64-bit JDK 25+
+//!      (Temurin via Adoptium, or a compatible system JDK) and Ghidra
+//!      12.x — without them REA's deep binary tools (strings, decompile,
+//!      procedures) report `provider_unavailable`. When provisioned,
+//!      `GHIDRA_INSTALL_DIR`/`JAVA_HOME`/`PATH` are injected into the
+//!      MCP server environment at spawn.
 //!
-//! Provisioning is heavy (~400 MB first time) so it runs in a background
+//! The connector is launched with `REA_MCP_TOOL_CATALOG_PROFILE=hot-cold`:
+//! REA then advertises only 5 meta-tools (`open_binary`, `binary_session`,
+//! `close_binary`, `get_evidence_bundle`, `discover_tools`) instead of all
+//! ~285 — `discover_tools` loads the real tools on demand, which keeps
+//! the agent's tool surface small. `runtime::refresh_session_tools`
+//! re-lists tools lazily so loaded tools become callable through
+//! `call_mcp_tool`.
+//!
+//! Provisioning is heavy (~1.1 GB first time) so it runs in a background
 //! task kicked from `start_inner`: connector start fails fast with a
 //! clear "installing in background" error, and when provisioning
 //! finishes the connector is restarted and the tool registry re-synced
@@ -24,6 +38,8 @@ use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use anyhow::{bail, Context, Result};
+use futures_util::StreamExt;
+use tokio::io::AsyncWriteExt;
 use tokio::sync::Mutex as AsyncMutex;
 
 use crate::core::McpConnector;
@@ -31,9 +47,16 @@ use crate::core::McpConnector;
 const REA_VERSION: &str = "7.1.0";
 /// Pinned Node LTS satisfying rea engines `^24.22.1`.
 const NODE_VERSION: &str = "24.24.0";
+/// Ghidra release provisioned for deep binary analysis (strings,
+/// decompile, procedures). Platform-independent zip.
+const GHIDRA_URL: &str = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip";
+/// Minimum JDK major REA's Ghidra admission accepts (64-bit full JDK).
+const JDK_MIN_MAJOR: u32 = 25;
 /// npm install of ~44 deps (frida & co) can take several minutes.
 const NPM_INSTALL_TIMEOUT: Duration = Duration::from_secs(900);
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(600);
+/// Ghidra (~450 MB) and JDK (~190 MB) downloads get a longer leash.
+const BACKEND_DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(1800);
 
 type LlamaHandle = Arc<tokio::sync::Mutex<crate::core::LlamaClient>>;
 
@@ -133,6 +156,9 @@ fn runtime_ready() -> bool {
 pub struct ReaLaunch {
     pub command: String,
     pub args: Vec<String>,
+    /// Extra environment for the MCP server process (merged into the
+    /// connector's configured env, configured keys win).
+    pub env: Vec<(String, String)>,
 }
 
 /// Resolve the spawn triple for the REA MCP server. Fails fast when the
@@ -142,7 +168,7 @@ pub struct ReaLaunch {
 pub async fn resolve_launch() -> Result<ReaLaunch> {
     if !runtime_ready() {
         bail!(
-            "REA runtime is not provisioned yet (first install downloads ~400 MB: Node.js + rea-agents). Provisioning runs in the background — REA tools appear once it completes."
+            "REA runtime is not provisioned yet (first install downloads ~1.1 GB: Node.js + rea-agents + JDK + Ghidra). Provisioning runs in the background — REA tools appear once it completes."
         );
     }
     let node = selected_node().context("REA node runtime missing")?;
@@ -154,7 +180,35 @@ pub async fn resolve_launch() -> Result<ReaLaunch> {
     Ok(ReaLaunch {
         command: node.to_string_lossy().into_owned(),
         args: vec![entry.to_string_lossy().into_owned(), "mcp".to_string()],
+        env: launch_env(),
     })
+}
+
+/// Environment injected into the REA MCP server: hot/cold tool catalog
+/// (5 advertised meta-tools instead of ~285) plus Ghidra/JDK wiring
+/// when the analysis backends have been provisioned.
+fn launch_env() -> Vec<(String, String)> {
+    let mut env = vec![(
+        "REA_MCP_TOOL_CATALOG_PROFILE".to_string(),
+        "hot-cold".to_string(),
+    )];
+    if let Some(jh) = analysis_java_home() {
+        env.push(("JAVA_HOME".to_string(), jh.to_string_lossy().into_owned()));
+        // REA probes `java` on PATH as well — prepend the JDK bin dir.
+        let sep = if cfg!(windows) { ';' } else { ':' };
+        let cur = std::env::var("PATH").unwrap_or_default();
+        env.push((
+            "PATH".to_string(),
+            format!("{}{}{}", jh.join("bin").display(), sep, cur),
+        ));
+    }
+    if let Some(gh) = ghidra_home() {
+        env.push((
+            "GHIDRA_INSTALL_DIR".to_string(),
+            gh.to_string_lossy().into_owned(),
+        ));
+    }
+    env
 }
 
 // ------------------------------------------------------------------
@@ -204,15 +258,7 @@ pub fn kick_provisioning(connector: &McpConnector) {
                     "[MCP/REA] Runtime ready — starting MCP connector",
                 );
                 *state().lock().await = ProvState::Idle;
-                if let Err(e) = crate::mcp::runtime::start(&connector, true).await {
-                    crate::logging::log_error_backend(&format!(
-                        "[MCP/REA] connector start after provisioning failed: {e:#}"
-                    ));
-                    return;
-                }
-                if let Some(llama) = LLAMA.get() {
-                    crate::mcp::runtime::sync_registry(llama).await;
-                }
+                restart_after_provisioning(&connector).await;
             }
             Err(e) => {
                 let msg = format!("{e:#}");
@@ -229,6 +275,21 @@ async fn provision() -> Result<()> {
     let node = ensure_node().await?;
     ensure_package(&node).await?;
     Ok(())
+}
+
+/// Restart the connector and re-sync the tool registry after the
+/// runtime (or its analysis backends) changed — the spawned server
+/// needs the new env/command to pick them up.
+async fn restart_after_provisioning(connector: &McpConnector) {
+    if let Err(e) = crate::mcp::runtime::start(connector, true).await {
+        crate::logging::log_error_backend(&format!(
+            "[MCP/REA] connector start after provisioning failed: {e:#}"
+        ));
+        return;
+    }
+    if let Some(llama) = LLAMA.get() {
+        crate::mcp::runtime::sync_registry(llama).await;
+    }
 }
 
 // ------------------------------------------------------------------
@@ -282,15 +343,7 @@ async fn node_version(node: &Path) -> Option<String> {
 }
 
 fn node_on_path() -> Option<PathBuf> {
-    let name = if cfg!(windows) { "node.exe" } else { "node" };
-    let path_var = std::env::var_os("PATH")?;
-    for dir in std::env::split_paths(&path_var) {
-        let cand = dir.join(name);
-        if cand.is_file() {
-            return Some(cand);
-        }
-    }
-    None
+    node_on_path_named(if cfg!(windows) { "node.exe" } else { "node" })
 }
 
 async fn ensure_node() -> Result<PathBuf> {
@@ -640,5 +693,323 @@ fn extract_tar(archive: &Path, dest: &Path) -> Result<()> {
         // unpack() handles regular files, symlinks and exec modes.
         entry.unpack(&out)?;
     }
+    Ok(())
+}
+
+// ------------------------------------------------------------------
+// Analysis backends: JDK 25+ and Ghidra 12.x (best-effort)
+// ------------------------------------------------------------------
+//
+// Deep binary tools (list_strings, search_strings, list_procedures,
+// decompile_*, xrefs) report `provider_unavailable` without one of
+// Hopper/Ghidra/IDA/Kuna. We provision Ghidra + a full JDK automatically;
+// IDA stays manual (commercial license) — REA_IDA_MCP_CONFIG simply
+// passes through the inherited environment.
+
+fn jdk_dir() -> PathBuf {
+    tools_dir().join("jdk")
+}
+
+fn jdk_selected_file() -> PathBuf {
+    tools_dir().join("jdk-selected.txt")
+}
+
+fn ghidra_root() -> PathBuf {
+    tools_dir().join("ghidra")
+}
+
+fn java_bin_name() -> &'static str {
+    if cfg!(windows) { "java.exe" } else { "java" }
+}
+
+/// Provisioned JDK home (tools/jdk) or a compatible system JDK
+/// recorded in jdk-selected.txt during provisioning.
+fn analysis_java_home() -> Option<PathBuf> {
+    let bundled = jdk_dir();
+    if bundled.join("bin").join(java_bin_name()).is_file() {
+        return Some(bundled);
+    }
+    let recorded = std::fs::read_to_string(jdk_selected_file())
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from)?;
+    let java = recorded.join("bin").join(java_bin_name());
+    java.is_file().then_some(recorded)
+}
+
+/// The extracted `ghidra_*_PUBLIC` directory inside tools/ghidra.
+fn ghidra_home() -> Option<PathBuf> {
+    let entries = std::fs::read_dir(ghidra_root()).ok()?;
+    entries
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .find(|p| {
+            p.is_dir()
+                && p.file_name()
+                    .map(|n| n.to_string_lossy().starts_with("ghidra_"))
+                    .unwrap_or(false)
+                && p.join("support").is_dir()
+        })
+}
+
+/// True once JDK + Ghidra are both usable — checked cheaply on every
+/// connector start so a failed/partial backend run retries naturally.
+pub fn backends_ready() -> bool {
+    analysis_java_home().is_some() && ghidra_home().is_some()
+}
+
+#[derive(Clone)]
+enum BackendState {
+    Idle,
+    Running,
+    Done,
+    Failed(String),
+}
+
+static BACKENDS: OnceLock<AsyncMutex<BackendState>> = OnceLock::new();
+
+fn backends_state() -> &'static AsyncMutex<BackendState> {
+    BACKENDS.get_or_init(|| AsyncMutex::new(BackendState::Idle))
+}
+
+/// Kick the background JDK+Ghidra provisioning task. No-ops while a run
+/// is in flight or once both backends are usable; retries after failure.
+/// On success the connector is restarted so the new env vars apply.
+pub fn kick_backends(connector: &McpConnector) {
+    if backends_ready() {
+        return;
+    }
+    let connector = connector.clone();
+    tokio::spawn(async move {
+        {
+            let mut st = backends_state().lock().await;
+            match &*st {
+                // Done is not terminal: backends_ready() above already
+                // returned false, so a Done state here means the files
+                // disappeared — reprovision.
+                BackendState::Running => return,
+                BackendState::Idle | BackendState::Done => *st = BackendState::Running,
+                BackendState::Failed(prev) => {
+                    crate::logging::log_info_backend(&format!(
+                        "[MCP/REA] retrying backend provisioning after previous failure: {}",
+                        &prev[..prev.len().min(200)]
+                    ));
+                    *st = BackendState::Running;
+                }
+            }
+        }
+        crate::logging::log_info_backend(
+            "[MCP/REA] Provisioning analysis backends (JDK + Ghidra, first install ~640 MB)…",
+        );
+        match provision_backends().await {
+            Ok(()) => {
+                crate::logging::log_info_backend(
+                    "[MCP/REA] Analysis backends ready (JDK + Ghidra) — restarting connector",
+                );
+                *backends_state().lock().await = BackendState::Done;
+                restart_after_provisioning(&connector).await;
+            }
+            Err(e) => {
+                let msg = format!("{e:#}");
+                crate::logging::log_error_backend(&format!(
+                    "[MCP/REA] backend provisioning failed: {msg}"
+                ));
+                *backends_state().lock().await = BackendState::Failed(msg);
+            }
+        }
+    });
+}
+
+async fn provision_backends() -> Result<()> {
+    ensure_jdk().await?;
+    ensure_ghidra().await?;
+    Ok(())
+}
+
+// -- JDK -----------------------------------------------------------------
+
+fn jdk_download_url() -> String {
+    let os = if cfg!(windows) {
+        "windows"
+    } else if cfg!(target_os = "macos") {
+        "mac"
+    } else {
+        "linux"
+    };
+    let arch = if cfg!(target_arch = "aarch64") { "aarch64" } else { "x64" };
+    format!(
+        "https://api.adoptium.net/v3/binary/latest/{}/ga/{}/{}/jdk/hotspot/normal/eclipse",
+        JDK_MIN_MAJOR, os, arch
+    )
+}
+
+/// `java -XshowSettings:properties -version` prints java.home and
+/// java.version on stderr — one spawn gives us both.
+async fn system_jdk_home() -> Option<(PathBuf, u32)> {
+    let found = node_on_path_named(java_bin_name())?;
+    let out = tokio::time::timeout(
+        Duration::from_secs(15),
+        tokio::process::Command::new(&found)
+            .args(["-XshowSettings:properties", "-version"])
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .output(),
+    )
+    .await
+    .ok()?
+    .ok()?;
+    let text = format!(
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let mut home = None;
+    let mut major = 0u32;
+    for line in text.lines() {
+        let line = line.trim();
+        if let Some(v) = line.strip_prefix("java.home =") {
+            home = Some(PathBuf::from(v.trim()));
+        } else if let Some(v) = line.strip_prefix("java.version =") {
+            major = v
+                .trim()
+                .split('.')
+                .next()
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(0);
+        }
+    }
+    match (home, major) {
+        (Some(h), m) if m >= JDK_MIN_MAJOR => Some((h, m)),
+        _ => None,
+    }
+}
+
+fn node_on_path_named(name: &str) -> Option<PathBuf> {
+    let path_var = std::env::var_os("PATH")?;
+    for dir in std::env::split_paths(&path_var) {
+        let cand = dir.join(name);
+        if cand.is_file() {
+            return Some(cand);
+        }
+    }
+    None
+}
+
+async fn ensure_jdk() -> Result<()> {
+    if analysis_java_home().is_some() {
+        return Ok(());
+    }
+    // Reuse a system JDK ≥ 25 when present — record java.home so
+    // resolve_launch stays spawn-free.
+    if let Some((home, major)) = system_jdk_home().await {
+        crate::logging::log_info_backend(&format!(
+            "[MCP/REA] reusing system JDK {} at {}",
+            major,
+            home.display()
+        ));
+        std::fs::write(jdk_selected_file(), home.to_string_lossy().as_bytes())?;
+        return Ok(());
+    }
+    download_jdk().await
+}
+
+async fn download_jdk() -> Result<()> {
+    let url = jdk_download_url();
+    crate::logging::log_info_backend(&format!("[MCP/REA] downloading JDK 25+ ({})", url));
+    let staging = tools_dir().join("jdk-dl");
+    if staging.exists() {
+        let _ = std::fs::remove_dir_all(&staging);
+    }
+    std::fs::create_dir_all(&staging)?;
+    // Adoptium serves .zip on Windows, .tar.gz elsewhere.
+    let ext = if cfg!(windows) { "zip" } else { "tar.gz" };
+    let archive = staging.join(format!("jdk.{}", ext));
+    download_to_file(&url, &archive).await?;
+
+    let inner_root = staging.join("x");
+    std::fs::create_dir_all(&inner_root)?;
+    extract_archive(&archive, &inner_root)?;
+    let _ = std::fs::remove_file(&archive);
+
+    // The archive extracts to a single `jdk-<ver>/` dir — move it into
+    // place as tools/jdk so JAVA_HOME is stable.
+    let inner = std::fs::read_dir(&inner_root)?
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .find(|p| p.is_dir() && p.join("bin").join(java_bin_name()).is_file())
+        .context("JDK archive did not contain a jdk-*/ directory with bin/java")?;
+    let dest = jdk_dir();
+    if dest.exists() {
+        let _ = std::fs::remove_dir_all(&dest);
+    }
+    std::fs::rename(&inner, &dest)
+        .or_else(|_| {
+            copy_dir_all(&inner, &dest)?;
+            Ok::<(), anyhow::Error>(())
+        })
+        .context("Cannot move JDK into tools dir")?;
+    let _ = std::fs::remove_dir_all(&staging);
+    if !jdk_dir().join("bin").join(java_bin_name()).is_file() {
+        bail!("JDK download finished but java binary is missing");
+    }
+    Ok(())
+}
+
+// -- Ghidra ---------------------------------------------------------------
+
+async fn ensure_ghidra() -> Result<()> {
+    if ghidra_home().is_some() {
+        return Ok(());
+    }
+    crate::logging::log_info_backend(&format!("[MCP/REA] downloading Ghidra ({})", GHIDRA_URL));
+    let staging = tools_dir().join("ghidra-dl");
+    if staging.exists() {
+        let _ = std::fs::remove_dir_all(&staging);
+    }
+    std::fs::create_dir_all(&staging)?;
+    let archive = staging.join("ghidra.zip");
+    download_to_file(GHIDRA_URL, &archive).await?;
+
+    // The zip contains a single `ghidra_<ver>_PUBLIC/` dir — extract
+    // straight into tools/ghidra so ghidra_home() finds it.
+    let root = ghidra_root();
+    std::fs::create_dir_all(&root)?;
+    extract_archive(&archive, &root)?;
+    let _ = std::fs::remove_file(&archive);
+    let _ = std::fs::remove_dir_all(&staging);
+
+    if ghidra_home().is_none() {
+        bail!("Ghidra download finished but no ghidra_*_PUBLIC directory with support/ was found");
+    }
+    Ok(())
+}
+
+/// Stream a download straight to disk — Ghidra is ~450 MB, far too big
+/// for the in-memory `download_bytes` path used for Node/rea-agents.
+async fn download_to_file(url: &str, dest: &Path) -> Result<()> {
+    let client = reqwest::Client::builder()
+        .timeout(BACKEND_DOWNLOAD_TIMEOUT)
+        .build()
+        .context("Cannot build HTTP client")?;
+    let resp = client
+        .get(url)
+        .send()
+        .await
+        .with_context(|| format!("Failed to download {}", url))?
+        .error_for_status()
+        .with_context(|| format!("Download {} returned an error", url))?;
+    let mut file = tokio::fs::File::create(dest)
+        .await
+        .with_context(|| format!("Cannot create {}", dest.display()))?;
+    let mut stream = resp.bytes_stream();
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk.context("Download stream error")?;
+        file.write_all(&chunk)
+            .await
+            .context("Failed writing download")?;
+    }
+    file.flush().await.ok();
     Ok(())
 }

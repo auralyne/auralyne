@@ -602,32 +602,50 @@ pub async fn call(
     let tq = tool_query.trim();
     let tl = tq.to_lowercase();
     let nq = norm_tool_name(tq);
-    let found = tools
-        .iter()
-        .find(|t| t.name == tq)
-        .or_else(|| tools.iter().find(|t| t.name.eq_ignore_ascii_case(tq)))
-        .or_else(|| {
-            let mut it = tools.iter().filter(|t| t.name.to_lowercase().contains(&tl));
-            match (it.next(), it.next()) {
-                (Some(t), None) => Some(t),
-                _ => None,
-            }
-        })
-        .or_else(|| {
-            if nq.is_empty() {
-                return None;
-            }
-            tools.iter().find(|t| norm_tool_name(&t.name) == nq)
-        })
-        .ok_or_else(|| {
-            let names: Vec<&str> = tools.iter().map(|t| t.name.as_str()).collect();
-            anyhow::anyhow!(
-                "Tool '{}' not found in connector '{}'. Available tools: {}",
-                tq,
-                conn.id,
-                names.join(", ")
-            )
-        })?;
+    fn find_tool<'a>(
+        tools: &'a [runtime::McpToolInfo],
+        tq: &str,
+        tl: &str,
+        nq: &str,
+    ) -> Option<&'a runtime::McpToolInfo> {
+        tools
+            .iter()
+            .find(|t| t.name == tq)
+            .or_else(|| tools.iter().find(|t| t.name.eq_ignore_ascii_case(tq)))
+            .or_else(|| {
+                let mut it = tools.iter().filter(|t| t.name.to_lowercase().contains(tl));
+                match (it.next(), it.next()) {
+                    (Some(t), None) => Some(t),
+                    _ => None,
+                }
+            })
+            .or_else(|| {
+                if nq.is_empty() {
+                    return None;
+                }
+                tools.iter().find(|t| norm_tool_name(&t.name) == nq)
+            })
+    }
+    let mut tools = runtime::session_tools(&conn.id).await;
+    let mut found = find_tool(&tools, tq, &tl, &nq);
+    if found.is_none() {
+        // Lazy catalogs (e.g. REA hot/cold): the tool may have been loaded
+        // server-side via discover_tools after the session handshake —
+        // refresh tools/list once before giving up.
+        if runtime::refresh_session_tools(&conn.id).await.is_ok() {
+            tools = runtime::session_tools(&conn.id).await;
+            found = find_tool(&tools, tq, &tl, &nq);
+        }
+    }
+    let found = found.ok_or_else(|| {
+        let names: Vec<&str> = tools.iter().map(|t| t.name.as_str()).collect();
+        anyhow::anyhow!(
+            "Tool '{}' not found in connector '{}'. Available tools: {}",
+            tq,
+            conn.id,
+            names.join(", ")
+        )
+    })?;
 
     let display = runtime::qualified_name(&conn.id, &found.name);
     runtime::execute_mcp_call(&conn.id, &found.name, &display, arguments, conv_id).await

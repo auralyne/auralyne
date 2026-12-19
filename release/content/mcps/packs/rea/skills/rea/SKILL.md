@@ -1,7 +1,7 @@
 ---
 name: REA — Reverse Engineer Anything
 description: Operate the `rea` MCP connector correctly — auto-provisioned runtime, optional Hopper/Ghidra/IDA backends, tool discovery flow, vision-model requirements for screenshot/UI tools, local vs cloud engines, and failure recovery.
-version: 1.2.0
+version: 1.3.0
 author: Auralyne
 tags: [rea, reverse-engineering, mcp, security, binary-analysis]
 ---
@@ -22,24 +22,52 @@ Only analyze software the user owns or is authorized to inspect.
 ## Runtime — nothing to install
 
 Auralyne provisions the runtime itself on first use: a standalone
-Node.js and the `rea-agents` package are downloaded once into the app's
-tools directory (~400 MB, one-time, automatic). **The user does NOT need
-Node.js, npm, Python or any runtime installed.**
+Node.js, the `rea-agents` package, a 64-bit JDK 25+ and Ghidra 12.x
+are downloaded once into the app's tools directory (**~1.1 GB total,
+one-time, automatic**). **The user does NOT need Node.js, Java, Python
+or any runtime installed.**
 
 - First connector start right after installing the pack reports that
   provisioning is running in the background — this is normal. REA tools
-  appear in `search_mcp` once it completes (usually a few minutes).
+  appear in `search_mcp` once it completes (the JDK+Ghidra step adds a
+  few more minutes — deep binary tools stay unavailable until then).
 - If `search_mcp` finds no `rea` tools yet, tell the user the runtime is
   still downloading and to retry in a few minutes — do not retry in a
   tight loop.
-- A compatible user-installed Node.js is reused when present; an
-  incompatible one is ignored in favor of the bundled runtime.
+- A compatible user-installed Node.js or JDK is reused when present;
+  incompatible ones are ignored in favor of the bundled runtimes.
+
+## Tool discovery — hot/cold catalog (IMPORTANT)
+
+The REA server advertises only **5 meta-tools**, not the ~285 real
+ones — this is intentional (hot/cold catalog profile):
+
+- `open_binary` — open a binary/artifact for session analysis
+- `binary_session` — session status/control
+- `close_binary` — close the session
+- `get_evidence_bundle` — export collected evidence
+- `discover_tools` — **the entry point to everything else**
+
+Workflow:
+
+1. `call_mcp_tool` connector `rea`, tool `discover_tools`, arguments
+   `{"query": "<what you need>"}` (e.g. `"pe imports"`, `"javascript
+   bundle"`, `"screenshot"`) or `{"names": ["inspect_pe_imports"]}`
+   when you already know the tool name (max 20 per call).
+2. `discover_tools` returns matching tools **with their input schemas**
+   — read the schema there, no separate describe needed.
+3. `call_mcp_tool` the loaded tool by name — Auralyne refreshes the
+   session tool list automatically when needed.
+4. If a call reports the tool "not found", call `discover_tools` with
+   its exact name first, then retry.
 
 ## Golden rules
 
-1. **Discover before you call.** REA exposes hundreds of tools — never
-   guess a tool name. Use `search_mcp` (connector `rea`) to find the
-   right tool, `describe_mcp` to get its exact schema, then `call_mcp_tool`.
+1. **Discover before you call.** The server advertises only 5
+   meta-tools — `discover_tools` is how you reach the ~285 real ones.
+   Query it (`{"query": "..."}` or `{"names": [...]}`), read the
+   returned schemas, then `call_mcp_tool`. Never guess a tool name or
+   its arguments — wrong args waste calls and can fill the context.
 2. **Evidence over claims.** REA returns evidence ids/locations. Quote
    them; say "I could not determine X" when the evidence is missing.
 3. **Vision gate.** Screenshot and UI-analysis tools
@@ -85,16 +113,25 @@ that actually run on this host instead of guessing:
 
 ## Prerequisites & errors
 
-- **Optional native backends** for deep binary work: Hopper, Ghidra,
-  IDA or Kuna. Without one, REA still covers the tools listed above —
-  it reports reduced coverage instead of failing.
-- **`provider_unavailable` on strings/decompile/procedures**: a native
-  backend is missing. Do NOT retry the same call. Tell the user the
-  options: install Ghidra (64-bit JDK 25+ and Ghidra 12.x ≥12.2, then
-  `GHIDRA_INSTALL_DIR`) or IDA (`REA_IDA_MCP_CONFIG`) — you cannot
-  download or install these yourself (shell downloads are typically
-  blocked by the app's security policy), so ask the user to install
-  and configure, or pivot to the backend-free tools above.
+- **Native backends** for deep binary work: Ghidra (auto-provisioned),
+  or Hopper/IDA/Kuna (manual). Without one, REA still covers the tools
+  listed above — it reports reduced coverage instead of failing.
+- **Ghidra is auto-provisioned** (JDK + Ghidra 12.x, ~640 MB) — strings,
+  decompile, procedures and xrefs work once backend provisioning
+  finishes. While it runs, those tools still report
+  `provider_unavailable`: tell the user backends are still downloading
+  and retry later, or proceed with the backend-free tools below.
+- **IDA is NOT auto-installed** (commercial license). If the user has
+  IDA + its MCP server, they can set `REA_IDA_MCP_CONFIG` themselves —
+  the variable passes through to the REA process. Hopper/Kuna likewise
+  stay manual.
+- **`provider_unavailable` persists after backends are ready**: check
+  whether JDK/Ghidra provisioning failed in the app logs (`[MCP/REA]`
+  lines name the failing download). Ask the user to check their
+  connection and disk space, then toggle the connector off/on to retry.
+- **You cannot download or install backends yourself** (shell downloads
+  are typically blocked by the app's security policy) — rely on the
+  auto-provisioned Ghidra or ask the user to install IDA/Hopper manually.
 - **Goal is "recreate this app" but deep analysis is unavailable**:
   gather everything the backend-free tools return (format, imports,
   hardening, resources, JS/.NET structure when applicable), then
@@ -112,11 +149,14 @@ that actually run on this host instead of guessing:
 
 ## Workflow
 
-1. `search_mcp` connector `rea` for the target kind (e.g. "inspect pe
-   imports", "analyze javascript bundle", "packet capture").
-2. `describe_mcp` the chosen tool — respect required args and size
+1. `call_mcp_tool` connector `rea`, tool `discover_tools`, with
+   `{"query": "<target kind>"}` — e.g. `"pe imports"`, `"javascript
+   bundle"`, `"screenshot"`, `"native ui"`. Paginate with `offset`/
+   `limit` (max 20) or load exact names via `{"names": [...]}`.
+2. Read the returned `input_schema` — respect required args and size
    limits (large artifacts: ask for regions/formats, not full dumps).
-3. `call_mcp_tool` with connector `rea`. Keep evidence ids for the
-   final answer.
-4. For multi-step investigations prefer REA's session/compare tools
-   (`sessionToolBindings` family) over repeating one-shot calls.
+3. `call_mcp_tool` the loaded tool. Keep evidence ids for the final
+   answer.
+4. For multi-step investigations prefer REA's session tools
+   (`open_binary` → session tools with `document` args →
+   `close_binary`) over repeating one-shot calls.
