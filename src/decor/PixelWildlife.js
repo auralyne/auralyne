@@ -87,8 +87,9 @@ const ANIMALS = [
     {
         id: "butterflies",
         label: "Butterfly",
+        swatch: [50, 135, 255],
         radius: 10,
-        count: 11,
+        count: 14,
         speed: 5.2,
         turn: 3.2,
         phaseRate: 9,
@@ -96,11 +97,11 @@ const ANIMALS = [
         hoverShy: true,
         direction: 30,
         spread: 0.3,
-        trail: { chars: ".'`·", color: [255, 138, 61], life: 1.1, at: [[-4, 0]] },
+        trail: { chars: ".'`·", color: [90, 150, 255], life: 1.1, at: [[-4, 0]] },
         variants: [
-            { wing: [255, 138, 61], inner: [255, 176, 0], edge: [120, 40, 10] },
-            { wing: [255, 90, 31], inner: [255, 150, 40], edge: [110, 30, 8] },
-            { wing: [255, 176, 0], inner: [255, 210, 80], edge: [130, 80, 10] },
+            { wing: [50, 135, 255], inner: [24, 64, 170], edge: [12, 22, 56] },
+            { wing: [92, 176, 255], inner: [38, 92, 200], edge: [16, 30, 70] },
+            { wing: [42, 96, 236], inner: [20, 46, 140], edge: [10, 15, 46] },
         ],
         prep(e) {
             const c = 0.5 + 0.5 * Math.cos(e.phase);
@@ -112,11 +113,11 @@ const ANIMALS = [
         sample(u, v, e) {
             const av = Math.abs(v);
             const P = e.pal;
-            if (ell(u, v, 5.0, 0, 1.15, 1.0) < 1) return hit([40, 26, 14]);
-            if (av < 0.7 && u > -5.2 && u < 4.4) return hit([52, 34, 18]);
+            if (ell(u, v, 5.0, 0, 1.15, 1.0) < 1) return hit([30, 40, 72]);
+            if (av < 0.7 && u > -5.2 && u < 4.4) return hit([38, 50, 88]);
             if (u > 5.8 && u < 9.3) {
                 const cv = 0.45 + (u - 5.8) * 0.5;
-                if (Math.abs(av - cv) < 0.5) return glyph(u > 8.4 ? "o" : ".", [255, 200, 140], 0.9);
+                if (Math.abs(av - cv) < 0.5) return glyph(u > 8.4 ? "o" : ".", [150, 180, 240], 0.9);
             }
             if (av < 0.6) return false;
             const w = (av - 0.6) / e.f;
@@ -136,8 +137,9 @@ const ANIMALS = [
     {
         id: "koi",
         label: "Koi",
+        swatch: [244, 196, 44],
         radius: 13,
-        count: 8,
+        count: 12,
         speed: 4.4,
         turn: 1.1,
         phaseRate: 5,
@@ -146,13 +148,13 @@ const ANIMALS = [
         retarget: [2.5, 6],
         direction: 0,
         spread: 0.9,
-        trail: { chars: "~-~=", color: [53, 224, 208], life: 1.8, at: [[-10, 0]] },
+        trail: { chars: "~-~=", color: [150, 175, 210], life: 1.8, at: [[-10, 0]] },
         variants: [
-            { base: [255, 170, 60], patch: [255, 90, 31], thr: 0.5 },
-            { base: [255, 200, 80], patch: [255, 138, 61], thr: 0.55, dark: [40, 26, 14] },
-            { base: [255, 176, 0], patch: [255, 120, 40], thr: 0.6 },
-            { base: [255, 138, 61], patch: [255, 90, 31], thr: 0.62 },
-            { base: [255, 210, 120], patch: [255, 150, 60], thr: 0.66 },
+            { base: [236, 232, 226], patch: [214, 48, 36], thr: 0.5 },
+            { base: [236, 232, 226], patch: [205, 45, 35], thr: 0.55, dark: [30, 30, 34] },
+            { base: [244, 196, 44], patch: [250, 150, 30], thr: 0.72 },
+            { base: [240, 118, 38], patch: [255, 172, 72], thr: 0.68 },
+            { base: [214, 220, 228], patch: [176, 186, 202], thr: 0.6 },
         ],
         prep(e, sway) {
             e.amp = 1.3 * (0.35 + sway);
@@ -167,7 +169,7 @@ const ANIMALS = [
             if (u > 3.6) hw = 3.0 * Math.sqrt(Math.max(0, 1 - sq((u - 3.6) / 4.7)));
             else if (u > -8) hw = 0.75 + 2.25 * Math.pow((u + 8) / 11.6, 1.25);
             if (av < hw) {
-                if (u > 5.5 && u < 6.9 && av > hw - 1.15 && av < hw - 0.2) return hit([30, 20, 12]);
+                if (u > 5.5 && u < 6.9 && av > hw - 1.15 && av < hw - 0.2) return hit([22, 22, 26]);
                 const n = vnoise(u * 0.3 + e.seed * 7, vv * 0.42, e.seed);
                 let c = n > P.thr ? P.patch : P.base;
                 if (P.dark && vnoise(u * 0.45, vv * 0.5 + 9, e.seed + 3) > 0.68) c = P.dark;
@@ -187,9 +189,10 @@ const ANIMALS = [
     {
         id: "jellyfish",
         label: "Jellyfish",
+        swatch: [232, 56, 182],
         scale: 1.35,
         radius: 17,
-        count: 5,
+        count: 9,
         speed: 3.2,
         turn: 0.6,
         phaseRate: 2.6,
@@ -197,11 +200,11 @@ const ANIMALS = [
         rippleChars: "°",
         direction: 0,
         spread: 0.12,
-        trail: { chars: "°.o", color: [255, 120, 200], life: 1.4, at: [[-15, -2], [-15, 2]] },
+        trail: { chars: "°.o", color: [220, 120, 210], life: 1.4, at: [[-15, -2], [-15, 2]] },
         variants: [
-            { bell: [255, 90, 31], core: [255, 190, 150], arm: [255, 140, 80] },
-            { bell: [255, 176, 0], core: [255, 230, 160], arm: [255, 200, 90] },
-            { bell: [255, 120, 80], core: [255, 200, 170], arm: [255, 150, 110] },
+            { bell: [232, 56, 182], core: [255, 172, 230], arm: [240, 112, 202] },
+            { bell: [168, 78, 240], core: [226, 182, 255], arm: [190, 122, 250] },
+            { bell: [255, 96, 142], core: [255, 192, 208], arm: [255, 132, 172] },
         ],
         prep(e) {
             const c = Math.pow(Math.max(0, Math.sin(e.phase)), 2);
@@ -247,8 +250,9 @@ const ANIMALS = [
     {
         id: "dragonflies",
         label: "Dragonfly",
+        swatch: [50, 220, 120],
         radius: 13,
-        count: 9,
+        count: 11,
         speed: 8,
         turn: 4,
         phaseRate: 38,
@@ -257,11 +261,11 @@ const ANIMALS = [
         retarget: [0.8, 2.6],
         direction: 60,
         spread: 0.55,
-        trail: { chars: ".·", color: [255, 200, 60], life: 0.9, at: [[-12, 0]] },
+        trail: { chars: ".·", color: [120, 230, 170], life: 0.9, at: [[-12, 0]] },
         variants: [
-            { body: [255, 176, 0], band: [200, 120, 20], eye: [255, 210, 80] },
-            { body: [255, 138, 61], band: [190, 80, 20], eye: [255, 180, 100] },
-            { body: [255, 90, 31], band: [160, 50, 16], eye: [255, 140, 80] },
+            { body: [50, 220, 120], band: [24, 118, 90], eye: [30, 150, 110] },
+            { body: [56, 200, 150], band: [20, 96, 80], eye: [24, 130, 100] },
+            { body: [62, 170, 255], band: [24, 70, 150], eye: [40, 110, 200] },
         ],
         prep(e, sway, t) {
             e.beat = 0.8 + 0.2 * Math.cos(e.phase);
@@ -285,8 +289,8 @@ const ANIMALS = [
                     const perp = u - base - tilt * w;
                     const d = sq((w - len * 0.5 - 0.2) / (len * 0.55)) + sq(perp / 1.15);
                     if (d < 1) {
-                        if (w > len * 0.86 && Math.abs(perp) < 0.6) return hit([90, 70, 50], 0.9);
-                        return hit([255, 240, 200], d > 0.6 ? 0.55 : 0.38);
+                        if (w > len * 0.86 && Math.abs(perp) < 0.6) return hit([70, 84, 98], 0.9);
+                        return hit([196, 232, 255], d > 0.6 ? 0.55 : 0.38);
                     }
                 }
             }
@@ -296,8 +300,9 @@ const ANIMALS = [
     {
         id: "frogs",
         label: "Frog",
+        swatch: [104, 184, 76],
         radius: 11,
-        count: 6,
+        count: 10,
         speed: 3.4,
         turn: 2,
         phaseRate: 3.2,
@@ -306,11 +311,11 @@ const ANIMALS = [
         retarget: [2, 5],
         direction: 0,
         spread: 1,
-        trail: { chars: "o°.", color: [180, 220, 120], life: 1.5, at: [[-6, 0]] },
+        trail: { chars: "o°.", color: [120, 190, 150], life: 1.5, at: [[-6, 0]] },
         variants: [
-            { skin: [140, 200, 90], spot: [70, 120, 40], eye: [230, 240, 150] },
-            { skin: [255, 176, 0], spot: [180, 110, 20], eye: [255, 230, 150] },
-            { skin: [200, 220, 80], spot: [110, 140, 30], eye: [240, 245, 170] },
+            { skin: [104, 184, 76], spot: [52, 110, 40], eye: [196, 224, 112] },
+            { skin: [150, 170, 70], spot: [82, 96, 36], eye: [214, 214, 120] },
+            { skin: [72, 170, 130], spot: [30, 100, 80], eye: [170, 226, 160] },
         ],
         prep(e) {
             const s = Math.max(0, Math.sin(e.phase));
@@ -325,7 +330,7 @@ const ANIMALS = [
             const av = Math.abs(v);
             const P = e.pal;
             if (ell(u, av, 3.1, 1.85, 1.0, 1.0) < 1) {
-                if (ell(u, av, 3.25, 2.0, 0.48, 0.48) < 1) return hit([20, 24, 16]);
+                if (ell(u, av, 3.25, 2.0, 0.48, 0.48) < 1) return hit([16, 22, 16]);
                 return hit(P.eye);
             }
             const rv = 3.0 * (1 - 0.28 * Math.max(0, (u - 0.4) / 4.6));
@@ -349,20 +354,21 @@ const ANIMALS = [
     {
         id: "cranes",
         label: "Crane",
+        swatch: [214, 220, 238],
         scale: 1.15,
         radius: 15,
-        count: 5,
+        count: 8,
         speed: 5.5,
         turn: 0.5,
         phaseRate: 3.4,
         mode: "flow",
         direction: 315,
         spread: 0.12,
-        trail: { chars: "'`.", color: [255, 200, 120], life: 1.0, at: [[-9, 0]] },
+        trail: { chars: "'`.", color: [190, 200, 225], life: 1.0, at: [[-9, 0]] },
         variants: [
-            { white: [255, 220, 170], black: [50, 40, 30], feather: [90, 70, 45], crown: [255, 90, 31] },
-            { white: [255, 210, 160], black: [55, 45, 32], feather: [95, 75, 50], crown: [255, 138, 61] },
-            { white: [255, 230, 190], black: [45, 38, 28], feather: [85, 68, 45], crown: [255, 176, 0] },
+            { white: [226, 230, 240], black: [44, 46, 54], feather: [78, 82, 96], crown: [222, 42, 42] },
+            { white: [214, 220, 238], black: [50, 54, 62], feather: [88, 92, 106], crown: [210, 52, 52] },
+            { white: [172, 180, 196], black: [64, 68, 78], feather: [98, 104, 120], crown: [200, 56, 56] },
         ],
         prep(e) {
             e.f = 0.55 + 0.45 * Math.cos(e.phase);
@@ -374,12 +380,12 @@ const ANIMALS = [
         sample(u, v, e) {
             const av = Math.abs(v);
             const P = e.pal;
-            if (u > 9.0 && u < 10.8 && av < 0.34) return hit([220, 190, 130]);
+            if (u > 9.0 && u < 10.8 && av < 0.34) return hit([196, 186, 136]);
             if (ell(u, v, 8.3, 0, 0.95, 0.78) < 1) return u > 8.3 && av < 0.42 ? hit(P.crown) : hit(P.black);
             if (u > 2.3 && u <= 8.3 && av < 0.5) return hit(u > 4.6 ? P.black : P.white);
             if (ell(u, v, -1, 0, 3.8, 1.45) < 1) return hit(P.white, 1, 0.1);
             if (u < -4.4 && u > -6.0 && av < 0.9) return hit(P.black);
-            if (u <= -5.6 && u > -10.5 && Math.abs(av - 0.45) < 0.32) return glyph(":|", [150, 130, 100], 0.8);
+            if (u <= -5.6 && u > -10.5 && Math.abs(av - 0.45) < 0.32) return glyph(":|", [130, 130, 136], 0.8);
             if (av >= 1.1 && av < 1.1 + e.span) {
                 const w = av - 1.1;
                 const s = w / e.span;
@@ -398,9 +404,10 @@ const ANIMALS = [
     {
         id: "crabs",
         label: "Crab",
+        swatch: [204, 82, 52],
         scale: 1.2,
         radius: 11,
-        count: 7,
+        count: 10,
         speed: 2.8,
         turn: 2,
         phaseRate: 14,
@@ -411,11 +418,11 @@ const ANIMALS = [
         direction: 90,
         spread: 1,
         facing: Math.PI / 2,
-        trail: { chars: ":.;", color: [230, 160, 90], life: 1.6, at: [[0, -5], [0, 5]] },
+        trail: { chars: ":.;", color: [200, 160, 120], life: 1.6, at: [[0, -5], [0, 5]] },
         variants: [
-            { shell: [230, 120, 60], dark: [150, 60, 25], claw: [245, 150, 90] },
-            { shell: [255, 160, 60], dark: [170, 80, 25], claw: [255, 190, 110] },
-            { shell: [210, 80, 50], dark: [120, 40, 25], claw: [230, 110, 75] },
+            { shell: [204, 82, 52], dark: [120, 40, 26], claw: [226, 110, 70] },
+            { shell: [226, 124, 48], dark: [140, 64, 26], claw: [240, 150, 80] },
+            { shell: [170, 56, 50], dark: [96, 28, 26], claw: [200, 84, 70] },
         ],
         prep(e, sway, t) {
             const walk = 0.5 + 0.5 * Math.sin(t * 0.7 + e.seed * 11);
@@ -433,7 +440,7 @@ const ANIMALS = [
                 if (d > 0.75) return hit(mix(P.shell, P.dark, 0.45));
                 return hit(P.shell, 1, 0.15, u > 1 && av < 2 ? 1.15 : 1);
             }
-            if (u >= 3.0 && u < 4.4 && Math.abs(av - 1.3) < 0.4) return u > 3.8 ? hit([30, 20, 14]) : hit(P.dark);
+            if (u >= 3.0 && u < 4.4 && Math.abs(av - 1.3) < 0.4) return u > 3.8 ? hit([20, 20, 20]) : hit(P.dark);
             if (segDist(u, av, 2.2, 3.0, 4.2, 4.0) < 0.7) return hit(P.claw, 1, 0, 0.9);
             if (ell(u, av, 5.6, 4.1, 1.9, 1.5) < 1) {
                 if (u > 5.9 && Math.abs(av - 4.1) < 0.5 * e.open) return false;
@@ -467,12 +474,12 @@ const SPECIES_EVENT = "auralyne:wildlife-species";
 // use their crown red since the crane swatch is near-white.
 const SPECIES = [
     { id: "butterflies", share: 1.0, accent: "#3287ff" },
-    { id: "koi", share: 0.75, accent: "#f4c42c" },
-    { id: "dragonflies", share: 0.8, accent: "#32dc78" },
-    { id: "frogs", share: 0.55, accent: "#68b84c" },
-    { id: "jellyfish", share: 0.5, accent: "#e838b6" },
-    { id: "cranes", share: 0.5, accent: "#de2a2a" },
-    { id: "crabs", share: 0.55, accent: "#cc5234" },
+    { id: "koi", share: 1.0, accent: "#f4c42c" },
+    { id: "dragonflies", share: 1.0, accent: "#32dc78" },
+    { id: "frogs", share: 1.0, accent: "#68b84c" },
+    { id: "jellyfish", share: 1.0, accent: "#e838b6" },
+    { id: "cranes", share: 1.0, accent: "#de2a2a" },
+    { id: "crabs", share: 1.0, accent: "#cc5234" },
 ];
 
 function storedSpecies() {
@@ -678,7 +685,7 @@ function mountWildlife(host) {
     }
 
     function addRipple(x, y, opts = {}) {
-        ripples.push({ x, y, age: 0, dur: opts.dur ?? 0.9, maxR: opts.maxR ?? 6, chars: opts.chars ?? "·", color: opts.color ?? [255, 200, 140] });
+        ripples.push({ x, y, age: 0, dur: opts.dur ?? 0.9, maxR: opts.maxR ?? 6, chars: opts.chars ?? "·", color: opts.color ?? [200, 210, 230] });
         if (ripples.length > 24) ripples.shift();
     }
 
@@ -708,7 +715,7 @@ function mountWildlife(host) {
             e.scareX = dx / d;
             e.scareY = dy / d;
             if (e.A.onScare) e.A.onScare(e);
-            if (e.A.rippleChars) addRipple(e.x, e.y, { dur: 0.6, maxR: 3, chars: e.A.rippleChars, color: mix(e.pal.bell || e.pal.shell || e.pal.body || e.pal.wing || [255, 180, 100], WHITE, 0.4) });
+            if (e.A.rippleChars) addRipple(e.x, e.y, { dur: 0.6, maxR: 3, chars: e.A.rippleChars, color: mix(e.A.swatch || e.pal.wing || e.pal.bell || e.pal.shell || e.pal.body || [200, 210, 230], WHITE, 0.55) });
         }
     }
 
@@ -1027,7 +1034,7 @@ function mountWildlife(host) {
         R.tDecay[idx] = 1 / tr.life;
     }
 
-    const FOOD = [255, 170, 60];
+    const FOOD = [204, 126, 58];
 
     function drawFood(buf) {
         for (const f of foods) {
