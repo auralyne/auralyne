@@ -462,17 +462,17 @@ const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map((a) => [a.id, a]));
 const SPECIES_KEY = "auralyne_wildlife";
 const SPECIES_EVENT = "auralyne:wildlife-species";
 // accent: signature color applied to the app's --accent while the species
-// is selected (Off restores the theme default). Deliberately spread across
-// the hue wheel — the animal palettes are all warm, so accent colors are
-// chosen for contrast, not sampled from the sprites.
+// is selected (Off restores the theme default). Colors mirror each animal's
+// `swatch` in the source repo (Ascii-Animals-extension/newtab.js); cranes
+// use their crown red since the crane swatch is near-white.
 const SPECIES = [
-    { id: "butterflies", share: 1.0, accent: "#ff8a3d" },
-    { id: "koi", share: 0.75, accent: "#ff4d2e" },
-    { id: "dragonflies", share: 0.8, accent: "#35e0d0" },
-    { id: "frogs", share: 0.55, accent: "#76b900" },
-    { id: "jellyfish", share: 0.5, accent: "#ff6e9e" },
-    { id: "cranes", share: 0.5, accent: "#5b8cff" },
-    { id: "crabs", share: 0.55, accent: "#c2410c" },
+    { id: "butterflies", share: 1.0, accent: "#3287ff" },
+    { id: "koi", share: 0.75, accent: "#f4c42c" },
+    { id: "dragonflies", share: 0.8, accent: "#32dc78" },
+    { id: "frogs", share: 0.55, accent: "#68b84c" },
+    { id: "jellyfish", share: 0.5, accent: "#e838b6" },
+    { id: "cranes", share: 0.5, accent: "#de2a2a" },
+    { id: "crabs", share: 0.55, accent: "#cc5234" },
 ];
 
 function storedSpecies() {
