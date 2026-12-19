@@ -1,14 +1,8 @@
 // AppBackground - Shared pixel atmosphere (welcome-screen identity).
-// Renders the pixel sky, aurora bands, grid floor, pixel bits and the
-// sprite scene using the same assets and CSS classes as the main chat
-// background, so overlay pages share the home look.
+// Renders the pixel sky, aurora bands, grid floor and pixel bits using
+// the same assets and CSS classes as the main chat background, so
+// overlay pages share the home look.
 // Purely decorative: pointer-events are disabled by the .app-background CSS.
-import pxInvader from '../../assets/pixel/invader.svg';
-import pxSpark from '../../assets/pixel/spark.svg';
-import pxPlus from '../../assets/pixel/plus.svg';
-import pxDiamond from '../../assets/pixel/diamond.svg';
-import pxBolt from '../../assets/pixel/bolt.svg';
-import pxArrow from '../../assets/pixel/arrow.svg';
 import { mountWildlife } from '../../decor/PixelWildlife.js';
 
 const MOTES = [
@@ -23,21 +17,6 @@ const MOTES = [
     { left: '8%',  top: '52%', duration: '19s', delay: '-13s' },
     { left: '58%', top: '46%', duration: '15s', delay: '-14s' },
 ];
-
-// Same sprite composition as the main .leaf-scene in index.html: identical
-// classes so positions, entrance and sway animations and --leaf-scale sizing apply.
-const LEAF_SCENE = `
-    <img class="botanical-img botanical-main-left px-hero" src="${pxInvader}" alt="" draggable="false">
-    <img class="botanical-img px-gem-main" src="${pxDiamond}" alt="" draggable="false">
-    <img class="botanical-img px-gem-sm" src="${pxDiamond}" alt="" draggable="false">
-    <img class="botanical-img px-bolt-tr" src="${pxBolt}" alt="" draggable="false">
-    <img class="botanical-img px-arrow-r" src="${pxArrow}" alt="" draggable="false">
-    <img class="botanical-img px-plus-1" src="${pxPlus}" alt="" draggable="false">
-    <img class="botanical-img px-plus-2" src="${pxPlus}" alt="" draggable="false">
-    <img class="botanical-img px-spark-1" src="${pxSpark}" alt="" draggable="false">
-    <img class="botanical-img px-spark-2" src="${pxSpark}" alt="" draggable="false">
-    <img class="botanical-img px-spark-3" src="${pxSpark}" alt="" draggable="false">
-    <img class="botanical-img px-spark-4" src="${pxSpark}" alt="" draggable="false">`;
 
 export function createAppBackground() {
     const root = document.createElement('div');
@@ -54,23 +33,13 @@ export function createAppBackground() {
             ${MOTES.map(m => `<span class="mote" style="left:${m.left}; top:${m.top}; width:3px; height:3px; animation-duration:${m.duration}; animation-delay:${m.delay};"></span>`).join('')}
         </div>
         <div class="ambient-glow"></div>
-        <div class="app-background-veil"></div>
-        <div class="app-leaf-scene">${LEAF_SCENE}</div>`;
+        <div class="app-background-veil"></div>`;
 
     // Ambient pixel fauna clone: same engine as the chat layer. Appended
     // last so it paints above the opaque ambient field (z-1, earlier in
-    // DOM order) but under the veil (z-2) and the leaf-scene sprites (z-3).
-    // The engine self-pauses while the host page is hidden.
+    // DOM order) but under the veil (z-2). The engine self-pauses while
+    // the host page is hidden.
     mountWildlife(root);
-
-    // Pick up the current sprite scale so clones match the main scene before
-    // the next resize/setupLeafScale pass.
-    const refScene = document.querySelector('.leaf-scene');
-    const scale = refScene && getComputedStyle(refScene).getPropertyValue('--leaf-scale');
-    const leafScene = root.querySelector('.app-leaf-scene');
-    if (scale && leafScene) {
-        leafScene.style.setProperty('--leaf-scale', scale.trim());
-    }
 
     return root;
 }

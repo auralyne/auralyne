@@ -289,10 +289,10 @@ class AuralyneApp {
     async init() {
         console.log('[INIT] ===== INIT START =====');
 
-        // Leaf entrance hold: index.html freezes every leaf/backdrop
-        // animation behind .auralyne-leaves-held because the window
-        // starts hidden (launcher splash). Release it once the window is
-        // actually shown so the corner entrances play on first paint.
+        // Boot hold release: index.html freezes the backdrop reveal behind
+        // .auralyne-leaves-held because the window starts hidden (launcher
+        // splash). Release it once the window is actually shown so the
+        // entrance plays on first paint.
         this.releaseLeafHold();
 
         // Global floating notifications: mount once on document.body so
@@ -336,9 +336,8 @@ class AuralyneApp {
             ['setupInputMutationObserver', () => this.setupInputMutationObserver()],
             ['updateWelcomeScreen', () => this.updateWelcomeScreen()],
             ['initWelcomeScreen', () => this.initWelcomeScreen()],
-            ['setupLeafScale', () => this.setupLeafScale()],
-            // Ambient pixel fauna: canvas layer inside .botanical-layer,
-            // behind the chat content. Self-pauses when the layer is hidden.
+            // Ambient pixel fauna: dedicated canvas layer above the ambient
+            // field. Self-pauses when the layer is hidden.
             ['mountWildlife', () => { this._wildlife = mountWildlife(document.querySelector('.wildlife-layer')); }],
             // First-run setup wizard (runtime + first model). Runs in the
             // background: it only shows when no model is installed and the
@@ -480,14 +479,11 @@ class AuralyneApp {
         });
     }
 
-    // Drives --leaf-scale: leaf heights are base_px * scale. The scale blends
-    // the smallest window dimension with an aspect-ratio compensation so the
-    // composition stays balanced on wide, tall and square windows alike.
-    // Removes the .auralyne-leaves-held boot class so the botanical
-    // entrance animations start playing. Triggered by the launcher when
-    // it reveals the main window; visibilitychange covers the legacy
-    // startup path and any missed event; the timeout is a last resort so
-    // leaves can never stay hidden forever.
+    // Removes the .auralyne-leaves-held boot class so the backdrop reveal
+    // starts playing. Triggered by the launcher when it reveals the main
+    // window; visibilitychange covers the legacy startup path and any
+    // missed event; the timeout is a last resort so the reveal can never
+    // stay hidden forever.
     releaseLeafHold() {
         const release = () => {
             document.documentElement.classList.remove('auralyne-leaves-held');
@@ -508,45 +504,6 @@ class AuralyneApp {
             }
         });
         setTimeout(once, 20000);
-    }
-
-    setupLeafScale() {
-        const REF_MIN_DIM = 1080;   // px — reference window (1920x1080 -> scale 1)
-        const REF_ASPECT = 16 / 9;
-        // Scope the custom property to the leaf layers only: setting it on
-        // :root would invalidate styles for the whole document on every
-        // resize frame. Queried lazily — overlay pages mount their own
-        // .app-leaf-scene clones long after this setup runs.
-        const getScenes = () => [...document.querySelectorAll('.leaf-scene, .app-leaf-scene')];
-        const apply = () => {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            if (!w || !h) return;
-            const minDim = Math.min(w, h);
-            const aspect = w / h;
-            // Wider than 16:9 -> leaves may grow slightly (more horizontal
-            // room); narrower/taller -> shrink gently. Continuous curve.
-            const aspectComp = Math.min(1.2, Math.max(0.8, Math.pow(aspect / REF_ASPECT, 0.3)));
-            const scale = Math.min(1.35, Math.max(0.45, (minDim / REF_MIN_DIM) * aspectComp));
-            const scenes = getScenes();
-            if (scenes.length) {
-                scenes.forEach(s => s.style.setProperty('--leaf-scale', scale.toFixed(3)));
-            } else {
-                document.documentElement.style.setProperty('--leaf-scale', scale.toFixed(3));
-            }
-        };
-        apply();
-        let raf = null;
-        let resizeIdle = null;
-        window.addEventListener('resize', () => {
-            // Pause the sway animations while the user is dragging: each frame
-            // already repaints the images, no need to composite the rotation.
-            getScenes().forEach(s => s.classList.add('is-resizing'));
-            clearTimeout(resizeIdle);
-            resizeIdle = setTimeout(() => getScenes().forEach(s => s.classList.remove('is-resizing')), 180);
-            if (raf) return;
-            raf = requestAnimationFrame(() => { raf = null; apply(); });
-        });
     }
 
     setupInputMutationObserver() {

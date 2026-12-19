@@ -9,6 +9,7 @@ import { formatModelDisplayName } from '../../utils/modelName.js';
 import { mountAppBackground } from './AppBackground.js';
 import { tauriClient } from '../../backend/TauriClient.js';
 import { t, setLang, getLang, LANGS, LANG_NAMES } from '../../i18n/index.js';
+import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES } from '../../decor/PixelWildlife.js';
 
 const VIEW_MAIN = 'main';
 const VIEW_ALL_MODELS = 'all-models';
@@ -32,12 +33,8 @@ function resolveAutoTheme() {
 // Soft diagonal sage gradient that sweeps the screen on theme change,
 // masking the instant CSS-variable swap. Reused singleton, restarted
 // per call; skipped entirely under prefers-reduced-motion.
-// bloomLeaves: staggered fade+scale-in for the botanical decor — used
-// when switching INTO a nature theme (plain themes display:none the
-// whole decor, so leaves would otherwise pop in under the wipe).
-function playThemeWipe({ bloomLeaves = false } = {}) {
+function playThemeWipe() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (bloomLeaves) bloomDecor();
     let el = document.getElementById('theme-wipe');
     if (!el) {
         el = document.createElement('div');
@@ -51,26 +48,6 @@ function playThemeWipe({ bloomLeaves = false } = {}) {
     el.classList.add('play');
 }
 
-// Leaves bloom in staggered while the wipe crosses the screen. Runs on
-// the main .leaf-scene AND the .app-leaf-scene clones inside overlay
-// pages, so decor appears consistently wherever the user is. WAAPI only
-// — the CSS sway/reveal animations keep running untouched underneath.
-function bloomDecor() {
-    document.querySelectorAll(
-        '.leaf-scene .botanical-img, .app-leaf-scene .botanical-img'
-    ).forEach((leaf, i) => {
-        const target = parseFloat(getComputedStyle(leaf).opacity) || 1;
-        leaf.animate([
-            { opacity: 0, transform: 'scale(.92)' },
-            { opacity: target, transform: 'scale(1)' }
-        ], {
-            duration: 700,
-            delay: 120 + i * 55,
-            easing: 'cubic-bezier(.22,1,.36,1)',
-            fill: 'backwards'
-        });
-    });
-}
 
 // While Auto is selected, flip data-theme at the day/night boundaries.
 // Cheap no-op the rest of the time (one localStorage read per minute).
@@ -642,11 +619,8 @@ export class SettingsPanel {
             // Remember the decor variant (nature/plain) so Auto keeps it.
             localStorage.setItem('auralyne_theme_variant', value.split('-')[1] || 'nature');
         }
-        const prevTheme = document.documentElement.dataset.theme || '';
-        const hadDecor = !prevTheme.endsWith('-plain');
         document.documentElement.dataset.theme = value === 'auto' ? resolveAutoTheme() : value;
-        const hasDecor = !document.documentElement.dataset.theme.endsWith('-plain');
-        playThemeWipe({ bloomLeaves: hasDecor && !hadDecor });
+        playThemeWipe();
     }
 
     renderMainView() {
@@ -677,6 +651,14 @@ export class SettingsPanel {
                     ${this.renderThemeOption('light-nature', 'Light · Pixel', 'Bright surface with pixel decor')}
                     ${this.renderThemeOption('light-plain', 'Light', 'Bright surface, no decor')}
                     ${this.renderThemeOption('auto', 'Auto · Day / Night', 'Light by day, dark at night')}
+                </div>
+                <div class="settings-global-context">
+                    <label class="settings-param-label" for="setting-wildlife">${t('Pixel wildlife')}</label>
+                    <select id="setting-wildlife" class="settings-text-input">
+                        <option value="off" ${currentSpecies() === 'off' ? 'selected' : ''}>${t('Off')}</option>
+                        ${WILDLIFE_SPECIES.map(s => `<option value="${s.id}" ${currentSpecies() === s.id ? 'selected' : ''}>${this.escapeHtml(t(s.label))}</option>`).join('')}
+                    </select>
+                    <p class="settings-hint">${t('One ambient animal species drifting behind the chat.')}</p>
                 </div>
                 <div class="settings-global-context">
                     <label class="settings-param-label" for="setting-language">${t('Language')}</label>
@@ -1676,6 +1658,13 @@ export class SettingsPanel {
                 e.target.closest('.theme-option')?.classList.add('selected');
             });
         });
+
+        const wildlifeSelect = document.getElementById('setting-wildlife');
+        if (wildlifeSelect) {
+            wildlifeSelect.addEventListener('change', () => {
+                setWildlifeSpecies(wildlifeSelect.value);
+            });
+        }
 
         const langSelect = document.getElementById('setting-language');
         if (langSelect) {

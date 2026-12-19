@@ -456,16 +456,49 @@ const ANIMALS = [
 
 const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map((a) => [a.id, a]));
 
-// Mixed ecosystem: every species present at once, ambient density.
-const MIX = [
-    { A: ANIMAL_BY_ID.butterflies, share: 1.0 },
-    { A: ANIMAL_BY_ID.koi, share: 0.75 },
-    { A: ANIMAL_BY_ID.dragonflies, share: 0.8 },
-    { A: ANIMAL_BY_ID.frogs, share: 0.55 },
-    { A: ANIMAL_BY_ID.jellyfish, share: 0.5 },
-    { A: ANIMAL_BY_ID.cranes, share: 0.5 },
-    { A: ANIMAL_BY_ID.crabs, share: 0.55 },
+// Species picker: one animal at a time — a mixed school was unreadable.
+// Persisted in localStorage; Settings dispatches SPECIES_EVENT on change
+// and every mounted engine (chat layer + overlay clones) follows live.
+const SPECIES_KEY = "auralyne_wildlife";
+const SPECIES_EVENT = "auralyne:wildlife-species";
+const SPECIES = [
+    { id: "butterflies", share: 1.0 },
+    { id: "koi", share: 0.75 },
+    { id: "dragonflies", share: 0.8 },
+    { id: "frogs", share: 0.55 },
+    { id: "jellyfish", share: 0.5 },
+    { id: "cranes", share: 0.5 },
+    { id: "crabs", share: 0.55 },
 ];
+
+function storedSpecies() {
+    try {
+        const v = localStorage.getItem(SPECIES_KEY);
+        if (v === "off") return "off";
+        if (SPECIES.some((s) => s.id === v)) return v;
+    } catch (_) { /* storage unavailable */ }
+    return "butterflies";
+}
+
+function mixFor(species) {
+    if (species === "off") return [];
+    const s = SPECIES.find((x) => x.id === species);
+    return s && ANIMAL_BY_ID[s.id] ? [{ A: ANIMAL_BY_ID[s.id], share: s.share }] : [];
+}
+
+function setWildlifeSpecies(id) {
+    const valid = id === "off" || SPECIES.some((s) => s.id === id);
+    if (!valid) return;
+    try { localStorage.setItem(SPECIES_KEY, id); } catch (_) { /* ignore */ }
+    // Hide the dedicated layer outright when fauna is off.
+    document.querySelectorAll(".wildlife-layer").forEach((el) =>
+        el.classList.toggle("wildlife-off", id === "off"));
+    window.dispatchEvent(new CustomEvent(SPECIES_EVENT, { detail: id }));
+}
+
+function currentSpecies() {
+    return storedSpecies();
+}
 
 const CONFIG = {
     density: 1,
@@ -509,6 +542,10 @@ function mountWildlife(host) {
     const ctx = world.getContext("2d", { alpha: true });
     const bctx = bokehCanvas.getContext("2d");
 
+    // Reflect a persisted "off" choice on the dedicated layer at mount.
+    document.querySelector(".wildlife-layer")
+        ?.classList.toggle("wildlife-off", currentSpecies() === "off");
+
     const R = {
         dpr: 1, W: 0, H: 0,
         cell: 9, cols: 0, rows: 0, line: 1,
@@ -523,6 +560,17 @@ function mountWildlife(host) {
     };
     R.loCtx = R.lo.getContext("2d");
     R.bloCtx = R.blo.getContext("2d");
+
+    let mix = mixFor(currentSpecies());
+    const onSpeciesEvent = (ev) => {
+        mix = mixFor(ev.detail);
+        // Fade out animals of species no longer selected.
+        for (const e of entities.concat(bokehs)) {
+            if (!mix.some((m) => m.A === e.A)) e.leaving = true;
+        }
+        syncPopulation();
+    };
+    window.addEventListener(SPECIES_EVENT, onSpeciesEvent);
 
     let entities = [];
     let bokehs = [];
@@ -577,13 +625,13 @@ function mountWildlife(host) {
 
     function desiredCount(A) {
         const area = (window.innerWidth * window.innerHeight) / (1440 * 900);
-        const mix = MIX.find((m) => m.A === A);
-        const base = mix ? A.count * mix.share : A.count;
+        const m = mix.find((x) => x.A === A);
+        const base = m ? A.count * m.share : A.count;
         return Math.max(1, Math.round(base * CONFIG.density * clamp(area, 0.35, 2.2)));
     }
 
     function syncPopulation() {
-        for (const { A } of MIX) {
+        for (const { A } of mix) {
             const live = entities.filter((e) => !e.leaving && e.A === A);
             const want = desiredCount(A);
             if (live.length < want) {
@@ -592,11 +640,11 @@ function mountWildlife(host) {
                 live.slice(want).forEach((e) => (e.leaving = true));
             }
         }
-        const bWant = CONFIG.bokeh && !reducedMotion.matches ? 2 : 0;
+        const bWant = mix.length && CONFIG.bokeh && !reducedMotion.matches ? 2 : 0;
         const liveB = bokehs.filter((b) => !b.leaving);
         if (liveB.length > bWant) liveB.slice(bWant).forEach((b) => (b.leaving = true));
         for (let i = liveB.length; i < bWant; i++) {
-            bokehs.push(makeEntity(pick(MIX).A, { bokeh: true, z: 1 }));
+            bokehs.push(makeEntity(pick(mix).A, { bokeh: true, z: 1 }));
         }
     }
 
@@ -995,6 +1043,13 @@ function mountWildlife(host) {
     }
 
     function render(dt) {
+        // Species set to "off" (or nothing alive): keep the canvases clean
+        // instead of painting the grid overlay alone.
+        if (mix.length === 0 && entities.length === 0 && bokehs.length === 0) {
+            ctx.clearRect(0, 0, R.W, R.H);
+            bctx.clearRect(0, 0, R.W, R.H);
+            return;
+        }
         const buf = R.buf;
         buf.fill(0);
         R.occ.fill(-1);
@@ -1093,6 +1148,7 @@ function mountWildlife(host) {
             document.removeEventListener("pointerleave", onPointerLeave);
             window.removeEventListener("blur", onPointerLeave);
             window.removeEventListener("resize", resize);
+            window.removeEventListener(SPECIES_EVENT, onSpeciesEvent);
             if (hostObserver) hostObserver.disconnect();
             world.remove();
             bokehCanvas.remove();
@@ -1100,4 +1156,9 @@ function mountWildlife(host) {
     };
 }
 
-export { mountWildlife };
+const WILDLIFE_SPECIES = SPECIES.map((s) => ({
+    id: s.id,
+    label: ANIMAL_BY_ID[s.id] ? ANIMAL_BY_ID[s.id].label : s.id,
+}));
+
+export { mountWildlife, setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES };

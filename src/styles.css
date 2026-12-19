@@ -47,7 +47,6 @@
    bits, backdrop sky or ambient field, in chat AND in overlays
    (.app-background is the decor clone mounted inside settings/
    marketplace pages). */
-html[data-theme="dark-plain"] .leaf-scene,
 html[data-theme="dark-plain"] .ambient-glow,
 html[data-theme="dark-plain"] .welcome-pixel-sun,
 html[data-theme="dark-plain"] .welcome-heading::before,
@@ -55,7 +54,6 @@ html[data-theme="dark-plain"] .mote-field,
 html[data-theme="dark-plain"] .botanical-layer,
 html[data-theme="dark-plain"] .wildlife-layer,
 html[data-theme="dark-plain"] .app-background,
-html[data-theme="light-plain"] .leaf-scene,
 html[data-theme="light-plain"] .ambient-glow,
 html[data-theme="light-plain"] .welcome-pixel-sun,
 html[data-theme="light-plain"] .welcome-heading::before,
@@ -880,172 +878,27 @@ html, body {
    It stays at z-2 — behind the pages' own opaque backgrounds. */
 #app.overlay-open .ambient-glow { z-index: 2; }
 
-.leaf-scene {
-    /* Oversized by 2% per side: in conversation state the scene dezooms to
-       scale(.97) — without the margin the shrunken box would reveal the
-       page background as dark bars along the screen edges. */
-    position:fixed; top:-2%; right:-2%;
-    bottom:-2%; left:-2%; z-index:65;
-    pointer-events:none; -webkit-user-select:none; user-select:none;
-    contain:layout style;
-    transition:opacity 1.1s cubic-bezier(.4,0,.2,1), transform 1.1s cubic-bezier(.4,0,.2,1);
-    /* Soften only the exact sidebar boundary: leaves fade in over ~85px
-       right after the sidebar edge instead of being cut mid-blade, while
-       staying fully visible everywhere else. --sidebar-w tracks the mode.
-       +2vw compensates the -2% left inset so the fade stays aligned with
-       the sidebar edge on screen. */
-    -webkit-mask-image:linear-gradient(to right,
-        transparent 0,
-        transparent calc(var(--sidebar-w, 0px) - 15px + 2vw),
-        black calc(var(--sidebar-w, 0px) + 70px + 2vw));
-    mask-image:linear-gradient(to right,
-        transparent 0,
-        transparent calc(var(--sidebar-w, 0px) - 15px + 2vw),
-        black calc(var(--sidebar-w, 0px) + 70px + 2vw));
-}
-
-/* Collapsed sidebar is transparent: leaves must stay visible through it,
-   so the sidebar-edge fade is disabled in that mode. */
-#app:has(.sidebar.collapsed) .leaf-scene {
-    -webkit-mask-image:none;
-    mask-image:none;
-}
-
-/* While the window is being resized, freeze the sway animations: the
-   per-frame repaints already cost enough without compositing rotations. */
-.leaf-scene.is-resizing .botanical-img,
-.app-leaf-scene.is-resizing .botanical-img {
-    animation-play-state:paused;
-}
-
 /* Boot hold: the main window is created hidden and only shown once the
-   launcher pipeline finishes. Without this, every leaf entrance (and the
-   backdrop reveal) runs to completion while the window is still hidden,
-   so the leaves pop in fully formed instead of flying in from the
-   corners. AuralyneApp removes .auralyne-leaves-held on
-   auralyne-window-shown (or visibility change) and the entrances play
-   from frame 0. Pausing — not display:none — keeps the animation phase
-   intact for the sway layers that follow. */
-html.auralyne-leaves-held .leaf-scene *,
-html.auralyne-leaves-held .app-leaf-scene *,
+   launcher pipeline finishes. Without this, the backdrop reveal runs to
+   completion while the window is still hidden. AuralyneApp removes
+   .auralyne-leaves-held on auralyne-window-shown (or visibility change)
+   and the reveal plays from frame 0. */
 html.auralyne-leaves-held .scene-backdrop {
     animation-play-state:paused !important;
 }
 
-/* Dithering over the botanical art itself: the leaf artwork bands on 8-bit
-   panels — a faint noise film on top merges the steps. Inherits the scene's
-   sidebar-edge mask automatically. */
-.leaf-scene::after,
-.app-leaf-scene::after {
-    content:''; position:absolute; inset:0; z-index:5;
-    background-image:var(--noise-uri);
-    background-size:180px 180px;
-    opacity:.05;
-    pointer-events:none;
-}
-
 /* Conversation state: the garden recedes smoothly but stays alive —
-   leaf-scene keeps z-index 65 so leaves remain in front of the sidebar,
-   exactly like on the welcome screen. leaf-scene lives at #app level so
-   these selectors key off .chat-area wherever it is. */
+   the fauna and decor layers live at #app level so these selectors key
+   off .chat-area wherever it is. */
 .chat-container:has(.chat-area.conversation-state) .botanical-layer {
     opacity:.65;
 }
 
-#app:has(.chat-area.conversation-state) .leaf-scene {
-    opacity:.68;
-    transform:scale(.97) translateY(1vh);
-    transform-origin:50% 62%;
-}
-
-/* The overlay clone must recede exactly like the main scene in
-   conversation state — same dezoom, same fade, same transition. */
-#app:has(.chat-area.conversation-state) .app-leaf-scene {
-    opacity:.68;
-    transform:scale(.97) translateY(1vh);
-    transform-origin:50% 62%;
-}
-
-/* On the Settings/Marketplace/Skills overlays the leaf scene must stay
-   BELOW the pages (z-100): it is a full-viewport decorative layer and,
-   at z-200, it painted over every card and list of the overlay pages.
-   The pages carry their own botanical backdrop (.app-background), so
-   nothing is lost visually — content always stays on top. Still below
-   modals (1000+) and notifications. */
-#app.overlay-open .leaf-scene {
-    z-index: 64;
-}
-
 /* The global decor lives at #app level, outside chat-container: it stays
-   rendered while an overlay page fades in, ghosting two leaf layers at
-   different sway phases (and different conversation dezoom) for ~0.3s.
-   visibility — not display — so animations keep their phase on return. */
-#app.overlay-open .leaf-scene,
+   rendered while an overlay page fades in. visibility — not display —
+   so animations keep their phase on return. */
 #app.overlay-open > .ambient-glow {
     visibility: hidden;
-}
-
-.botanical-img {
-    position:absolute; display:block; object-fit:contain;
-    pointer-events:none; -webkit-user-select:none; user-select:none;
-    opacity:0; animation:botanicalReveal 1.5s cubic-bezier(.22,1,.36,1) forwards; will-change:transform,opacity;
-}
-
-/* Entrance: each leaf flies in from off-screen. One keyframe per screen
-   corner/edge — assigned explicitly per leaf (no var() in keyframes, which
-   resolves unreliably across engines). */
-@keyframes botanicalRevealBL {
-    0% { opacity:0; transform:translate(-42vw, 36vh) rotate(-5deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalRevealBR {
-    0% { opacity:0; transform:translate(42vw, 36vh) rotate(5deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-/* Flipped variant for scale:-1 leaves: the horizontal flip negates the
-   entrance translate, so X must be mirrored to still arrive from bottom-right. */
-@keyframes botanicalRevealBRF {
-    0% { opacity:0; transform:translate(-42vw, 36vh) rotate(-5deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalRevealTR {
-    0% { opacity:0; transform:translate(36vw, -36vh) rotate(6deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-/* 180°-flipped variant for scale:-1 -1 leaves: the flip negates the entrance
-   translate, so X/Y must be mirrored to still arrive from top-right. */
-@keyframes botanicalRevealTRF {
-    0% { opacity:0; transform:translate(-36vw, 36vh) rotate(6deg); }
-    to { opacity:var(--leaf-o, .45); transform:translate(0, 0) rotate(0deg); }
-}
-/* Cardinal entrances: leaves slide in from the screen edge nearest their side. */
-@keyframes botanicalRevealB {
-    0% { opacity:0; transform:translate(0, 42vh) rotate(4deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalRevealR {
-    0% { opacity:0; transform:translate(42vw, 0) rotate(-4deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalRevealRF {
-    0% { opacity:0; transform:translate(-42vw, 0) rotate(4deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalRevealT {
-    0% { opacity:0; transform:translate(0, -42vh) rotate(-4deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalRevealL {
-    0% { opacity:0; transform:translate(-40vw, -6vh) rotate(-5deg); }
-    to { opacity:var(--leaf-o, .5); transform:translate(0, 0) rotate(0deg); }
-}
-@keyframes botanicalReveal {
-    0% {
-        opacity:0; transform:translateY(14px);
-    }
-    to {
-        opacity:var(--leaf-o, .5); transform:translateY(0);
-    }
 }
 
 /* Pixel sky: the deep-ink base layer of the chat atmosphere — flat color
@@ -1131,6 +984,9 @@ html.auralyne-leaves-held .scene-backdrop {
     pointer-events:none;
     transition:opacity 1.1s cubic-bezier(.4,0,.2,1);
 }
+.wildlife-layer.wildlife-off {
+    display:none;
+}
 #app:has(.chat-area.conversation-state) .wildlife-layer {
     opacity:.65;
 }
@@ -1157,139 +1013,6 @@ html.auralyne-leaves-held .scene-backdrop {
    the pale field — the palettes were tuned for the ink background. */
 html[data-theme="light-nature"] .pixel-wildlife-main {
     filter:drop-shadow(0 0 1.5px rgba(35, 28, 16, 0.5));
-}
-
-/* ===== Pixel sprite composition =====
-   Chunky raster sprites scattered across the scene — one hero invader,
-   a gem cluster bottom-right, a bolt up top, a cursor arrow on the
-   right edge, plus signs and sparkles. Same choreography as the old
-   fern scene: staggered corner entrances + stepped (choppy) sway so
-   the sprites move like 8-bit sprites, not smooth illustrations. */
-
-/* Hero invader, bottom-left: largest sprite, cropped by left/bottom edges */
-.px-hero {
-    --leaf-o: 1; --sway-a: 1.5deg; --sway-b: -1deg; --sway-y: -5px;
-    left:-3vw; bottom:-9vh;
-    height:clamp(300px,calc(600px * var(--leaf-scale,1)),660px); width:auto;
-    transform-origin:50% 100%;
-    filter:drop-shadow(0 0 34px rgba(118,185,0,.30));
-    transition:opacity .45s ease;
-    animation:botanicalRevealBL 3s cubic-bezier(.25,.8,.3,1) 1.2s both,botanicalSway 16s steps(10) 1.6s infinite both;
-}
-
-/* Its bulk reaches past the sidebar fade zone, so while the side panel is
-   open (neither collapsed rail nor icon rail) it would be the only sprite
-   still visible on the left — hide it like its neighbours. It fades back
-   when the panel closes. !important beats the reveal animation's fill. */
-#app:not(:has(.sidebar.collapsed)):not(:has(.sidebar.rail)) .botanical-main-left,
-#app:has(.sidebar.rail.panel-open):not(:has(.sidebar.collapsed)) .botanical-main-left {
-    opacity: 0 !important;
-}
-
-/* Hero gem, bottom-right: big diamond entering from the corner */
-.px-gem-main {
-    --leaf-o: 1; --sway-a: -1.4deg; --sway-b: 1.1deg; --sway-y: -4px;
-    right:-7vw; bottom:-9vh;
-    height:clamp(190px,calc(400px * var(--leaf-scale,1)),440px); width:auto;
-    transform-origin:50% 100%;
-    filter:drop-shadow(0 0 30px rgba(53,224,208,.26));
-    animation:botanicalRevealBR 2.8s cubic-bezier(.25,.8,.3,1) .7s both,botanicalSway 18s steps(11) 1.9s infinite both;
-}
-
-/* Small gem resting near the bottom edge, right of center */
-.px-gem-sm {
-    --leaf-o: .9; --sway-a: .8deg; --sway-b: -.6deg; --leaf-tilt: -9deg;
-    right:4vw; bottom:1vh;
-    height:clamp(56px,calc(112px * var(--leaf-scale,1)),124px); width:auto;
-    transform-origin:50% 100%;
-    filter:drop-shadow(0 0 18px rgba(53,224,208,.22));
-    animation:botanicalRevealB 2.4s cubic-bezier(.25,.8,.3,1) 1.3s both,botanicalSway 15s steps(13) 2.4s infinite both;
-}
-
-/* Bolt up in the top-right sky */
-.px-bolt-tr {
-    --leaf-o: 1; --sway-a: 2deg; --sway-b: -1.4deg;
-    top:-5vh; right:12vw;
-    height:clamp(80px,calc(170px * var(--leaf-scale,1)),190px); width:auto;
-    transform-origin:50% 100%;
-    filter:drop-shadow(0 0 26px rgba(255,176,0,.34));
-    animation:botanicalRevealTR 2.6s cubic-bezier(.25,.8,.3,1) .8s both,botanicalSway 14s steps(12) 2.2s infinite both;
-}
-
-/* Cursor arrow on the right edge, mid-height — the "pointer" motif */
-.px-arrow-r {
-    --leaf-o: 1; --sway-a: 1.2deg; --sway-b: -.9deg; --leaf-tilt: -14deg;
-    right:2.5vw; top:36vh;
-    height:clamp(64px,calc(132px * var(--leaf-scale,1)),142px); width:auto;
-    transform-origin:50% 100%;
-    filter:drop-shadow(0 0 22px rgba(255,90,31,.32));
-    animation:botanicalRevealR 2.6s cubic-bezier(.25,.8,.3,1) 1s both,botanicalSway 19s steps(11) 2.8s infinite both;
-}
-
-/* Plus signs — one upper-left, one lower-right accents */
-.px-plus-1 {
-    --leaf-o: 1; --sway-a: 1deg; --sway-b: -.8deg;
-    left:11vw; top:16vh;
-    height:clamp(38px,calc(78px * var(--leaf-scale,1)),86px); width:auto;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 0 16px rgba(255,176,0,.30));
-    animation:botanicalRevealT 2.4s cubic-bezier(.25,.8,.3,1) 1.4s both,botanicalSway 13s steps(15) 3s infinite both;
-}
-.px-plus-2 {
-    --leaf-o: .85; --sway-a: -.9deg; --sway-b: .7deg;
-    right:24vw; bottom:32vh;
-    height:clamp(28px,calc(58px * var(--leaf-scale,1)),64px); width:auto;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 0 14px rgba(255,176,0,.26));
-    animation:botanicalRevealBL 2.4s cubic-bezier(.25,.8,.3,1) 1.5s both,botanicalSway 16s steps(14) 3.4s infinite both;
-}
-
-/* Sparkles — small, scattered, gently tilted */
-.px-spark-1 {
-    --leaf-o: .9; --sway-a: .6deg; --sway-b: -.5deg;
-    left:20vw; top:60vh;
-    height:clamp(22px,calc(46px * var(--leaf-scale,1)),50px); width:auto;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 0 14px rgba(255,138,61,.36));
-    animation:botanicalReveal 2s ease-out 1.1s both,botanicalSway 12s steps(16) 2.6s infinite both;
-}
-.px-spark-2 {
-    --leaf-o: 1; --sway-a: -.7deg; --sway-b: .6deg; --leaf-tilt: 45deg;
-    left:76vw; top:20vh;
-    height:clamp(26px,calc(52px * var(--leaf-scale,1)),58px); width:auto;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 0 16px rgba(255,176,0,.34));
-    animation:botanicalReveal 2s ease-out 1.3s both,botanicalSway 11s steps(16) 3.1s infinite both;
-}
-.px-spark-3 {
-    --leaf-o: .8; --sway-a: .5deg; --sway-b: -.7deg; --leaf-tilt: -30deg;
-    left:88vw; top:64vh;
-    height:clamp(18px,calc(38px * var(--leaf-scale,1)),42px); width:auto;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 0 12px rgba(255,90,31,.32));
-    animation:botanicalReveal 2s ease-out 1.6s both,botanicalSway 14s steps(15) 3.8s infinite both;
-}
-.px-spark-4 {
-    --leaf-o: .85; --sway-a: -.6deg; --sway-b: .5deg; --leaf-tilt: 18deg;
-    left:42vw; top:8vh;
-    height:clamp(20px,calc(42px * var(--leaf-scale,1)),46px); width:auto;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 0 14px rgba(53,224,208,.30));
-    animation:botanicalReveal 2s ease-out 1.8s both,botanicalSway 13s steps(16) 4.2s infinite both;
-}
-/* Sway animates the individual rotate/translate properties instead of
-   transform: they compose with botanicalReveal's transform (translateY)
-   instead of fighting it, and `both` fill keeps the rest pose during the
-   staggered delay — no snap when each leaf's sway kicks in. */
-@keyframes botanicalSway {
-    0%,to {
-        rotate: calc(var(--sway-a, 0deg) + var(--leaf-tilt, 0deg));
-        translate: 0 0;
-    }
-    50% {
-        rotate: calc(var(--sway-b, 0deg) + var(--leaf-tilt, 0deg));
-        translate: 0 var(--sway-y, -6px);
-    }
 }
 
 .mote-field {
@@ -1406,7 +1129,7 @@ html[data-theme="light-nature"] .pixel-wildlife-main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .welcome-pixel-sun,.mote,.botanical-img,.scene-backdrop {
+    .welcome-pixel-sun,.mote,.scene-backdrop {
         animation:none!important;
     }
     .mote {
@@ -1418,10 +1141,7 @@ html[data-theme="light-nature"] .pixel-wildlife-main {
     .scene-backdrop {
         opacity:1!important;
     }
-    .botanical-img {
-        opacity:var(--leaf-o, .5)!important; transform:none!important;
-    }
-    .botanical-layer,.leaf-scene {
+    .botanical-layer {
         transition:none!important;
     }
     .welcome-content,.welcome-greeting,.welcome-title,.welcome-subtitle,.welcome-signature,.welcome-input-container {
@@ -6124,8 +5844,7 @@ mark {
        transparent collapsed/rail bar, otherwise the strip shows the main
        ambient field while the page shows the cloned one — a visible
        color seam at the sidebar edge. --sidebar-w tracks the sidebar mode
-       (260px / 80px / 64px); the solid expanded sidebar hides the overlap.
-       The fixed .app-leaf-scene already spans the full viewport. */
+       (260px / 80px / 64px); the solid expanded sidebar hides the overlap. */
     left: calc(-1 * var(--sidebar-w, 0px));
     overflow: hidden;
     pointer-events: none;
@@ -6150,7 +5869,7 @@ mark {
 /* Ambient field clone: the shared .ambient-glow class keeps every theme
    variant, but inside a page it must be clipped to the page box —
    position:absolute instead of fixed. Stacking inside .app-background
-   (z-0): backdrop/mist/motes (auto) < ambient (1) < veil (2) < leaves (3),
+   (z-0): backdrop/mist/motes (auto) < ambient (1) < veil (2),
    matching the welcome screen where the glow covers the backdrop layer. */
 #app .app-background .ambient-glow {
     position: absolute;
@@ -6161,29 +5880,10 @@ mark {
     z-index: 2;
 }
 
-/* Sprite scene clone: identical composition to the main .leaf-scene.
-   position:fixed keeps the exact viewport geometry of the welcome screen
-   (the sidebar covers the strip — it is solid in every overlay state).
-   z-3 tops the decor stack but stays inside .app-background's z-0
-   stacking context, so page content always paints above the sprites. */
-.app-leaf-scene {
-    position: fixed;
-    top: -2%; right: -2%; bottom: -2%; left: -2%;
-    z-index: 3;
-    pointer-events: none;
-    -webkit-user-select: none; user-select: none;
-    transition:opacity 1.1s cubic-bezier(.4,0,.2,1), transform 1.1s cubic-bezier(.4,0,.2,1);
-}
-
 /* Overlay clones mount when a page opens — long after app start. Without
-   this, every botanicalReveal entrance replays and the whole garden flies
-   in again on each tab switch. A large negative delay finishes the
-   one-shot reveal immediately (fill:both keeps the end state) and starts
-   the infinite sway mid-cycle, like the welcome screen's settled garden. */
-/* Scoped to #app: the first-run wizard mounts its own .app-leaf-scene
-   outside #app and MUST play the full botanical entrance — leaves flying
-   in from every edge is the whole point of its arrival. */
-#app .app-leaf-scene .botanical-img,
+   this, the backdrop reveal replays and the whole sky fades in again on
+   each tab switch. A large negative delay finishes the one-shot reveal
+   immediately (fill:both keeps the end state). */
 #app .app-background .scene-backdrop {
     animation-delay: -60s;
 }
@@ -6225,13 +5925,10 @@ mark {
     left: 280px;
 }
 
-.settings-page.hidden .botanical-img,
 .settings-page.hidden .mote,
 .settings-page.hidden .scene-backdrop,
-.marketplace-page.hidden .botanical-img,
 .marketplace-page.hidden .mote,
 .marketplace-page.hidden .scene-backdrop,
-.skills-page.hidden .botanical-img,
 .skills-page.hidden .mote,
 .skills-page.hidden .scene-backdrop {
     animation-play-state: paused;
@@ -12133,7 +11830,7 @@ html.auralyne-boot .chat-area {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .onb-enter, .onb-stage.onb-phase-in, .onboarding-root, .onboarding-root .app-leaf-scene,
+    .onb-enter, .onb-stage.onb-phase-in, .onboarding-root,
     .onb-progress-bar.onb-indeterminate, .onb-skel {
         animation: none !important;
         opacity: 1 !important;
