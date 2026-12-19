@@ -627,6 +627,7 @@ function mountWildlife(host) {
     // outward on curved paths, then keeps a permanent soft repulsion so it
     // cannot drift back in.
     let chatZone = null; // {x,y,w,h} in host pixel space
+    let fleePending = 0; // simTime deadline to (re)apply flee once zone exists
     const CHAT_FLEE_SECS = 7;
     // The chat column only exists once the conversation view is up — the
     // welcome screen's .chat-area spans the whole window, so the rect is
@@ -663,12 +664,9 @@ function mountWildlife(host) {
         return z;
     }
 
-    function onChatSent() {
-        const z = chatZoneRect();
+    function markFleeing() {
+        const z = chatZone;
         if (!z) return;
-        z.cx = z.x + z.w / 2;
-        z.cy = z.y + z.h / 2;
-        chatZone = z;
         const t = simTime;
         for (const e of entities) {
             if (e.leaving || e.bokeh) continue;
@@ -682,6 +680,20 @@ function mountWildlife(host) {
             e.scareX = kx / kd;
             e.scareY = ky / kd;
             e.scared = Math.max(e.scared, 0.8);
+        }
+    }
+
+    function onChatSent() {
+        const z = chatZoneRect();
+        if (z) {
+            z.cx = z.x + z.w / 2;
+            z.cy = z.y + z.h / 2;
+            chatZone = z;
+            markFleeing();
+        } else {
+            // Send can land during the welcome->conversation fade before
+            // the layout has a rect — retry from step() for a few seconds.
+            fleePending = simTime + 4;
         }
     }
     window.addEventListener("auralyne:message-sent", onChatSent);
@@ -888,12 +900,16 @@ function mountWildlife(host) {
         const all = entities.concat(bokehs);
         const reachPx = 220 * R.dpr;
 
-        // Refresh the zone rect while the flee is relevant: at send time the
-        // welcome screen may still be fading, so the first captured rect can
-        // be the full-window one.
-        if (chatZone || entities.some((e) => e.chatShy)) {
+        // Refresh the zone rect while the flee is relevant — but NEVER
+        // clear it once known: the layout can lose its rect during state
+        // transitions, and dropping chatZone would switch off the whole
+        // shy repulsion and let animals drift back inside.
+        if (chatZone || entities.some((e) => e.chatShy) || fleePending > t) {
             const zr = chatZoneRect();
-            chatZone = zr ? { ...zr, cx: zr.x + zr.w / 2, cy: zr.y + zr.h / 2 } : null;
+            if (zr) {
+                chatZone = { ...zr, cx: zr.x + zr.w / 2, cy: zr.y + zr.h / 2 };
+                if (fleePending > t) { fleePending = 0; markFleeing(); }
+            }
         }
 
         for (const f of foods) {
@@ -944,7 +960,7 @@ function mountWildlife(host) {
                 const al = Math.hypot(ax, ay);
                 if (al > 1) {
                     const away = Math.atan2(ay, ax);
-                    e.target += angleDiff(away, e.target) * 0.55;
+                    e.target += angleDiff(away, e.target) * 0.7;
                 }
             }
 
@@ -1122,7 +1138,7 @@ function mountWildlife(host) {
                     const ox = e.x - nx;
                     const oy = e.y - ny;
                     const od = Math.hypot(ox, oy);
-                    const range = 300 * R.dpr;
+                    const range = 380 * R.dpr;
                     if (inside || od < range) {
                         let ux, uy;
                         if (od > 1) { ux = ox / od; uy = oy / od; }
@@ -1133,7 +1149,9 @@ function mountWildlife(host) {
                             ux = cx / cl; uy = cy / cl;
                         }
                         const prox = inside ? 1 : clamp(1 - od / range, 0, 1);
-                        const w = 8 * prox;
+                        // Floor of 3.5: the bubble must not vanish at its
+                        // edge — that seam is where animals used to leak in.
+                        const w = 3.5 + 6.5 * prox;
                         dx += ux * w;
                         dy += uy * w;
                         boost *= 1 + 0.7 * prox;
