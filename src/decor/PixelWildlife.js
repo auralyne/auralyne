@@ -908,6 +908,17 @@ function mountWildlife(host) {
                 e.target = e.heading + pull + rand(-1, 1) * Math.PI * tune.spread * 0.55;
                 e.retargetAt = t + rand(A.retarget[0], A.retarget[1]);
             }
+            // Chat-shy animals permanently bias their course away from the
+            // message column — structural guarantee they never drift back in.
+            if (e.chatShy && chatZone && !e.bokeh) {
+                const ax = e.x - chatZone.cx;
+                const ay = e.y - chatZone.cy;
+                const al = Math.hypot(ax, ay);
+                if (al > 1) {
+                    const away = Math.atan2(ay, ax);
+                    e.target += angleDiff(away, e.target) * 0.55;
+                }
+            }
 
             let dx = Math.cos(e.target);
             let dy = Math.sin(e.target);
@@ -1000,9 +1011,11 @@ function mountWildlife(host) {
                 const ox = e.x - nx;
                 const oy = e.y - ny;
                 const od = Math.hypot(ox, oy);
-                const fleeing = e.fleeUntil !== undefined && t < e.fleeUntil;
-                const range = (fleeing ? 260 : 120) * R.dpr;
                 const inside = e.x > zx && e.x < zx1 && e.y > zy && e.y < zy1;
+                // Fleeing never "times out" while still inside the column —
+                // the timer only governs the approach/departure envelope.
+                const fleeing = inside || (e.fleeUntil !== undefined && t < e.fleeUntil);
+                const range = (fleeing ? 340 : 260) * R.dpr;
                 if (inside || od < range) {
                     let ux, uy;
                     if (od > 1) { ux = ox / od; uy = oy / od; }
@@ -1014,27 +1027,30 @@ function mountWildlife(host) {
                         ux = cx / cl; uy = cy / cl;
                     }
                     const prox = inside ? 1 : clamp(1 - od / range, 0, 1);
-                    const w = (fleeing ? 8 : 3.2) * prox;
+                    const w = (fleeing ? 15 : 6.5) * prox;
                     dx += ux * w;
                     dy += uy * w;
                     if (fleeing) {
                         // Curved escape: perpendicular wobble so paths arc
                         // instead of drawing a straight line out.
-                        const wob = Math.sin(t * 2.4 + e.fleeSeed) * 4.2;
+                        const wob = Math.sin(t * 2.4 + e.fleeSeed) * 5.5;
                         dx += -uy * wob;
                         dy += ux * wob;
-                        boost *= 2.1;
-                        turnMul *= 1.7;
+                        boost *= 2.4;
+                        // Flow species turn slowly by design — multiply hard
+                        // so the escape heading actually engages instead of
+                        // the animal sliding sideways along its lane.
+                        turnMul *= 3.4;
                     } else {
-                        boost *= 1 + 0.5 * prox;
+                        boost *= 1 + 0.7 * prox;
                     }
                 }
                 if (fleeing) {
                     const wm = 110 * R.dpr;
-                    if (e.x < wm) dx += ((wm - e.x) / wm) * 14;
-                    else if (e.x > R.W - wm) dx -= ((e.x - (R.W - wm)) / wm) * 14;
-                    if (e.y < wm) dy += ((wm - e.y) / wm) * 14;
-                    else if (e.y > R.H - wm) dy -= ((e.y - (R.H - wm)) / wm) * 14;
+                    if (e.x < wm) dx += ((wm - e.x) / wm) * 16;
+                    else if (e.x > R.W - wm) dx -= ((e.x - (R.W - wm)) / wm) * 16;
+                    if (e.y < wm) dy += ((wm - e.y) / wm) * 16;
+                    else if (e.y > R.H - wm) dy -= ((e.y - (R.H - wm)) / wm) * 16;
                 }
             }
 
