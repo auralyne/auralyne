@@ -65,26 +65,26 @@ html[data-theme="light-plain"] .app-background {
 html[data-theme="light-nature"],
 html[data-theme="light-plain"] {
     /* Deep sage-paper ramp — matte, tinted, low-luminance light theme. */
-    --bg-primary: #c9cdb9;
-    --bg-secondary: #d1d6c3;
-    --bg-tertiary: #d9ddca;
-    --sidebar-bg: #c0c5b1;
-    --bg-hover: #bcc1ac;
+    --bg-primary: #d0cdc0;
+    --bg-secondary: #d8d5c9;
+    --bg-tertiary: #e0ddd1;
+    --sidebar-bg: #c8c4b8;
+    --bg-hover: #c4c0b2;
     --text-primary: #1f211a;
     --text-secondary: rgba(31,33,26,0.74);
     --text-tertiary: rgba(31,33,26,0.56);
-    /* Borders must read against #e7e9de surfaces: the old #c5ccbb sat at
+    /* Borders must read against #edeae0 surfaces: the old #ccc9bd sat at
        nearly the same luminance as card backgrounds, making settings
        frames invisible in light themes. */
-    --border: #9aa687;
-    --border-hover: #7f8a6f;
+    --border: #a29e8f;
+    --border-hover: #8a8577;
     --accent: #8bc176;
     --accent-subtle: rgba(139,193,118,0.20);
-    --bubble-bg: #d9ddca;
-    --button-bubble: #d1d6c3;
-    --input-bg: #e2e4d4;
-    --message-bg: #d9ddca;
-    --surface-elevated: #d9ddca;
+    --bubble-bg: #e0ddd1;
+    --button-bubble: #d8d5c9;
+    --input-bg: #eae7db;
+    --message-bg: #e0ddd1;
+    --surface-elevated: #e0ddd1;
     color-scheme: light;
 }
 
@@ -98,7 +98,7 @@ html[data-theme="light-plain"] .ambient-glow {
         radial-gradient(in oklch 140% 100% at 85% -12%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 40%, color-mix(in srgb, var(--accent) 3%, transparent) 64%, transparent 80%),
         radial-gradient(in oklch 90% 60% at 50% 50%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, color-mix(in srgb, var(--accent) 3.5%, transparent) 46%, transparent 70%),
         linear-gradient(in oklch 165deg,
-            #efe9d8 0%, #e9e2cf 42%, #e2dbc9 76%, #dcd4bf 100%);
+            #efe9d8 0%, #e9e2cf 42%, #e2dbc9 76%, #e3e0d2 100%);
 }
 
 /* Light-theme pixel bands: pastel-friendly variants of the aurora tiles. */
@@ -127,8 +127,8 @@ html[data-theme="light-plain"] .app-background-veil {
     background:
         var(--noise-uri) 0 0 / 180px 180px repeat,
         radial-gradient(in oklch 120% 90% at 50% 0%, rgba(255, 240, 214, 0.45) 0%, rgba(255, 240, 214, 0.20) 34%, rgba(255, 240, 214, 0.08) 54%, transparent 70%),
-        radial-gradient(in oklch 140% 100% at 50% 110%, rgba(214, 178, 120, 0.14) 0%, rgba(214, 178, 120, 0.07) 36%, rgba(214, 178, 120, 0.03) 58%, transparent 74%),
-        radial-gradient(in oklch 60% 45% at 50% 100%, rgba(255, 176, 0, 0.13) 0%, rgba(255, 176, 0, 0.06) 40%, rgba(255, 176, 0, 0.025) 64%, transparent 80%);
+        radial-gradient(in oklch 140% 100% at 50% 110%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 36%, color-mix(in srgb, var(--accent) 3%, transparent) 58%, transparent 74%),
+        radial-gradient(in oklch 60% 45% at 50% 100%, color-mix(in srgb, var(--accent) 13%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 40%, color-mix(in srgb, var(--accent) 2.5%, transparent) 64%, transparent 80%);
 }
 
 /* Code surfaces: dark slate -> soft warm gray with dark text. */
@@ -136,7 +136,7 @@ html[data-theme="light-nature"] .code-block,
 html[data-theme="light-plain"] .code-block,
 html[data-theme="light-nature"] .message-content pre:not(.code-block pre),
 html[data-theme="light-plain"] .message-content pre:not(.code-block pre) {
-    background: #e0e2d6;
+    background: #e7e4d8;
     border-color: var(--border);
 }
 
@@ -349,12 +349,12 @@ html[data-theme="light-plain"] .settings-toggle-label {
 }
 html[data-theme="light-nature"] .settings-toggle-label:before,
 html[data-theme="light-plain"] .settings-toggle-label:before {
-    background: #f4f5ee;
+    background: #f5f3ec;
     box-shadow: 0 1px 2px rgba(32, 34, 26, 0.25);
 }
 html[data-theme="light-nature"] .settings-toggle-checkbox:checked + .settings-toggle-label:before,
 html[data-theme="light-plain"] .settings-toggle-checkbox:checked + .settings-toggle-label:before {
-    background: #22301c;
+    background: #2a2721;
 }
 /* Other switch tracks keyed off --border/--bg-hover are already visible;
    keep their checked knob dark for contrast on the light-green track. */
@@ -449,14 +449,14 @@ html[data-theme="light-plain"] .input-wrapper:has(.composer-panel:not(.hidden)):
    sits elevated above the chat instead of glowing. */
 html[data-theme="light-nature"] .input-wrapper,
 html[data-theme="light-plain"] .input-wrapper {
-    background: linear-gradient(180deg, #e2e4d3 0%, #d7dbc6 100%);
+    background: linear-gradient(180deg, #eae7db 0%, #dfdccf 100%);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.45),
         0 10px 28px rgba(30, 30, 26, 0.13);
 }
 html[data-theme="light-nature"] .composer-panel,
 html[data-theme="light-plain"] .composer-panel {
-    background: linear-gradient(180deg, #e4e6d5 0%, #dadecb 100%);
+    background: linear-gradient(180deg, #ebe8dc 0%, #e3e0d4 100%);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.45),
         0 -8px 28px rgba(30, 30, 26, 0.16);
@@ -552,9 +552,9 @@ html[data-theme="light-plain"] .input-wrapper:focus-within {
    surfaces). Deepen them to ink-toned variants that keep the hue. */
 html[data-theme="light-nature"] .settings-badge,
 html[data-theme="light-plain"] .settings-badge {
-    background: rgba(74, 110, 52, 0.10);
-    color: #3f6b2e;
-    border-color: rgba(74, 110, 52, 0.28);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: color-mix(in srgb, var(--accent) 55%, #1f211a);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 html[data-theme="light-nature"] .settings-badge-warn,
 html[data-theme="light-plain"] .settings-badge-warn {
@@ -566,17 +566,17 @@ html[data-theme="light-nature"] .settings-back-link,
 html[data-theme="light-plain"] .settings-back-link,
 html[data-theme="light-nature"] .settings-link-btn,
 html[data-theme="light-plain"] .settings-link-btn {
-    background: rgba(74, 110, 52, 0.08);
-    border-color: rgba(74, 110, 52, 0.25);
-    color: #3f6b2e;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    color: color-mix(in srgb, var(--accent) 55%, #1f211a);
 }
 html[data-theme="light-nature"] .settings-back-link:hover,
 html[data-theme="light-plain"] .settings-back-link:hover,
 html[data-theme="light-nature"] .settings-link-btn:hover,
 html[data-theme="light-plain"] .settings-link-btn:hover {
-    border-color: rgba(74, 110, 52, 0.5);
-    background: rgba(74, 110, 52, 0.14);
-    color: #2c4f20;
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: color-mix(in srgb, var(--accent) 45%, #1f211a);
 }
 html[data-theme="light-nature"] .settings-btn-danger,
 html[data-theme="light-plain"] .settings-btn-danger {
@@ -604,7 +604,7 @@ html[data-theme="light-plain"] .settings-danger-section {
 }
 html[data-theme="light-nature"] .settings-config-footer,
 html[data-theme="light-plain"] .settings-config-footer {
-    background: linear-gradient(to bottom, transparent, var(--bg-primary, #e7e9de) 30%);
+    background: linear-gradient(to bottom, transparent, var(--bg-primary, #edeae0) 30%);
 }
 /* GPU cards / alloc rows / device options: same white-alpha problem. */
 html[data-theme="light-nature"] .gpu-card,
@@ -694,7 +694,7 @@ html[data-theme="light-plain"] .gpu-vram-bar {
         linear-gradient(#ff8a3d,#ff8a3d) 30px 12px / 9px 9px no-repeat;
 }
 .theme-swatch--light-plain {
-    background: linear-gradient(in oklch 170deg, #ece9df 0%, #e7e9de 60%, #e0e2d6 100%);
+    background: linear-gradient(in oklch 170deg, #ece9df 0%, #edeae0 60%, #e7e4d8 100%);
 }
 .theme-swatch--auto {
     background: linear-gradient(135deg, #efe9d8 0%, #efe9d8 49%, #101116 51%, #101116 100%);
@@ -2468,7 +2468,7 @@ body {
 
 .modal-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(140, 196, 118, 0.2);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .modal-actions {
@@ -2655,8 +2655,8 @@ body {
     align-items: center;
     gap: 8px;
     padding: 6px 10px;
-    background: rgba(140, 196, 118, 0.1);
-    border: 1px solid rgba(140, 196, 118, 0.2);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
     border-radius: 8px;
     transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     animation: attachmentSlideIn 0.2s ease-out;
@@ -2667,8 +2667,8 @@ body {
 }
 
 .paste-chip:hover {
-    background: rgba(140, 196, 118, 0.15);
-    border-color: rgba(140, 196, 118, 0.3);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .paste-chip-icon {
@@ -2723,7 +2723,7 @@ body {
 
 .paste-chip-preview:hover,
 .paste-chip-remove:hover {
-    background: rgba(140, 196, 118, 0.15);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
     color: var(--accent);
 }
 
@@ -2889,13 +2889,13 @@ body {
 }
 
 .file-remove-btn:hover {
-    background: rgba(140, 196, 118, 0.15);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
     color: var(--accent);
 }
 
 .file-remove-btn:focus {
     outline: none;
-    background: rgba(140, 196, 118, 0.15);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
     color: var(--accent);
 }
 
@@ -2910,8 +2910,8 @@ body {
     align-items: center;
     gap: 8px;
     padding: 6px 10px;
-    background: rgba(140, 196, 118, 0.1);
-    border: 1px solid rgba(140, 196, 118, 0.2);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
     border-radius: 8px;
     transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     animation: attachmentSlideIn 0.2s ease-out;
@@ -2922,8 +2922,8 @@ body {
 }
 
 .attached-folder-badge:hover {
-    background: rgba(140, 196, 118, 0.15);
-    border-color: rgba(140, 196, 118, 0.3);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .attached-folder-badge:hover .folder-remove-btn {
@@ -2971,7 +2971,7 @@ body {
 }
 
 .folder-remove-btn:hover {
-    background: rgba(140, 196, 118, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
     color: var(--accent);
 }
 
@@ -3964,7 +3964,7 @@ body {
 .hljs-title,
 .hljs-section,
 .hljs-selector-id {
-    color: #dcdcaa;
+    color: #e4e1d4;
 }
 
 .hljs-type,
@@ -5154,8 +5154,8 @@ body {
 }
 
 .input-wrapper:focus-within {
-    border-color: rgba(140, 196, 118, 0.3);
-    box-shadow: 0 0 0 3px rgba(140, 196, 118, 0.08);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 /* The composer sheet floats above the input bar (like the "/" skill
@@ -5888,7 +5888,7 @@ mark {
         var(--noise-uri) 0 0 / 180px 180px repeat,
         radial-gradient(in oklch 120% 90% at 50% 0%, rgba(8, 8, 8, 0.28) 0%, rgba(8, 8, 8, 0.14) 30%, rgba(8, 8, 8, 0.06) 48%, transparent 62%),
         radial-gradient(in oklch 140% 100% at 50% 110%, rgba(5, 6, 5, 0.32) 0%, rgba(5, 6, 5, 0.18) 32%, rgba(5, 6, 5, 0.075) 52%, transparent 68%),
-        radial-gradient(in oklch 60% 45% at 50% 100%, rgba(255, 138, 61, 0.09) 0%, rgba(255, 138, 61, 0.05) 36%, rgba(255, 138, 61, 0.02) 60%, transparent 76%);
+        radial-gradient(in oklch 60% 45% at 50% 100%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, color-mix(in srgb, var(--accent) 5%, transparent) 36%, color-mix(in srgb, var(--accent) 2%, transparent) 60%, transparent 76%);
 }
 
 /* Ambient field clone: the shared .ambient-glow class keeps every theme
@@ -11560,7 +11560,7 @@ html.onb-active #app {
         var(--accent) 55%,
         color-mix(in srgb, var(--accent) 88%, #000000 12%) 100%);
     border-color: color-mix(in srgb, var(--accent) 55%, #ffffff 20%);
-    color: #1c2417;
+    color: #221f1a;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.28),
         inset 0 -1px 0 rgba(0, 0, 0, 0.12),
@@ -11783,7 +11783,7 @@ html.onb-active #app {
     top: 2px;
     width: 5px;
     height: 9px;
-    border: solid #1c2417;
+    border: solid #221f1a;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
