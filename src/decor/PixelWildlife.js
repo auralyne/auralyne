@@ -997,60 +997,100 @@ function mountWildlife(host) {
             }
 
             // ---- Chat-zone flee ------------------------------------------
-            // Repulsion from the message column: strong + curved while the
-            // flee timer runs, then a permanent soft push (chatShy) so the
-            // animal can never settle back inside. Wall guard keeps fleeing
-            // animals from pinning themselves on the canvas edge.
+            // Escape routing: each animal picks the zone exit nearest to its
+            // current heading (a north-facing animal leaves through the top
+            // edge, etc.) — arcs around the column, no U-turns. A wall guard
+            // starts turning it away *before* it reaches the canvas edge.
+            // Afterwards a permanent shy bubble keeps it from drifting back.
             if (chatZone && e.chatShy && !e.bokeh) {
                 const zx = chatZone.x;
                 const zy = chatZone.y;
                 const zx1 = zx + chatZone.w;
                 const zy1 = zy + chatZone.h;
-                const nx = clamp(e.x, zx, zx1);
-                const ny = clamp(e.y, zy, zy1);
-                const ox = e.x - nx;
-                const oy = e.y - ny;
-                const od = Math.hypot(ox, oy);
                 const inside = e.x > zx && e.x < zx1 && e.y > zy && e.y < zy1;
                 // Fleeing never "times out" while still inside the column —
                 // the timer only governs the approach/departure envelope.
                 const fleeing = inside || (e.fleeUntil !== undefined && t < e.fleeUntil);
-                const range = (fleeing ? 340 : 260) * R.dpr;
-                if (inside || od < range) {
-                    let ux, uy;
-                    if (od > 1) { ux = ox / od; uy = oy / od; }
-                    else {
-                        // Deep inside: away from the zone center.
-                        const cx = e.x - chatZone.cx;
-                        const cy = e.y - chatZone.cy;
-                        const cl = Math.hypot(cx, cy) || 1;
-                        ux = cx / cl; uy = cy / cl;
+                if (fleeing) {
+                    // Candidate exits: points just outside each zone edge,
+                    // clamped along the edge span. Cost = distance minus a
+                    // heading-alignment bonus, so the exit roughly ahead wins.
+                    const M = 48 * R.dpr;
+                    const ex0 = zx - M, ex1 = zx1 + M;
+                    const ey0 = zy - M, ey1 = zy1 + M;
+                    const hx = Math.cos(e.heading);
+                    const hy = Math.sin(e.heading);
+                    const cands = [
+                        [ex0, clamp(e.y, ey0, ey1)],
+                        [ex1, clamp(e.y, ey0, ey1)],
+                        [clamp(e.x, ex0, ex1), ey0],
+                        [clamp(e.x, ex0, ex1), ey1],
+                    ];
+                    const costs = cands.map(([tx, ty]) => {
+                        const vx = tx - e.x;
+                        const vy = ty - e.y;
+                        const d = Math.hypot(vx, vy) || 1;
+                        return { d, align: (hx * vx + hy * vy) / d, cost: d - ((hx * vx + hy * vy) / d) * 300 * R.dpr };
+                    });
+                    let pick = 0, bestCost = Infinity;
+                    costs.forEach((c, i) => { if (c.cost < bestCost) { bestCost = c.cost; pick = i; } });
+                    // Hysteresis: keep the current exit unless another is
+                    // clearly better — stops frame-to-frame flip-flopping.
+                    if (e.fleeExit !== undefined && e.fleeExit < 4 &&
+                        costs[e.fleeExit].cost < bestCost + 140 * R.dpr) {
+                        pick = e.fleeExit;
                     }
-                    const prox = inside ? 1 : clamp(1 - od / range, 0, 1);
-                    const w = (fleeing ? 15 : 6.5) * prox;
-                    dx += ux * w;
-                    dy += uy * w;
-                    if (fleeing) {
-                        // Curved escape: perpendicular wobble so paths arc
-                        // instead of drawing a straight line out.
-                        const wob = Math.sin(t * 2.4 + e.fleeSeed) * 5.5;
-                        dx += -uy * wob;
-                        dy += ux * wob;
-                        boost *= 2.4;
-                        // Flow species turn slowly by design — multiply hard
-                        // so the escape heading actually engages instead of
-                        // the animal sliding sideways along its lane.
-                        turnMul *= 3.4;
-                    } else {
+                    e.fleeExit = pick;
+                    const c = costs[pick];
+                    const [tx, ty] = cands[pick];
+                    const vx = tx - e.x, vy = ty - e.y;
+                    const vd = Math.hypot(vx, vy) || 1;
+                    const bx = vx / vd, by = vy / vd;
+                    // Curved escape: perpendicular wobble so the path arcs
+                    // instead of drawing a ruler-straight line out.
+                    const wob = Math.sin(t * 2.4 + e.fleeSeed) * 5.5;
+                    dx += bx * 15 - by * wob;
+                    dy += by * 15 + bx * wob;
+                    boost *= 2.5;
+                    // Normalize effective turn rate: slow-turn flow species
+                    // (jellyfish, cranes) get a big multiplier, agile ones a
+                    // mild one — everyone escapes at ~3.8 rad/s, no spin-out.
+                    turnMul *= clamp(3.8 / Math.max(A.turn, 0.1), 1.4, 8);
+                    // Anticipatory wall guard: repulsion ramps up over the
+                    // outer 200px so the animal turns away BEFORE the edge —
+                    // but never on an axis where it would fight the escape.
+                    const wm = 200 * R.dpr;
+                    let wvx = 0, wvy = 0;
+                    if (e.x < wm) wvx = ((wm - e.x) / wm) * 20;
+                    else if (e.x > R.W - wm) wvx = -((e.x - (R.W - wm)) / wm) * 20;
+                    if (e.y < wm) wvy = ((wm - e.y) / wm) * 20;
+                    else if (e.y > R.H - wm) wvy = -((e.y - (R.H - wm)) / wm) * 20;
+                    if (wvx * bx >= 0) dx += wvx;
+                    if (wvy * by >= 0) dy += wvy;
+                } else {
+                    // Shy bubble: soft permanent repulsion so it cannot
+                    // settle back inside the column.
+                    const nx = clamp(e.x, zx, zx1);
+                    const ny = clamp(e.y, zy, zy1);
+                    const ox = e.x - nx;
+                    const oy = e.y - ny;
+                    const od = Math.hypot(ox, oy);
+                    const range = 300 * R.dpr;
+                    if (inside || od < range) {
+                        let ux, uy;
+                        if (od > 1) { ux = ox / od; uy = oy / od; }
+                        else {
+                            const cx = e.x - chatZone.cx;
+                            const cy = e.y - chatZone.cy;
+                            const cl = Math.hypot(cx, cy) || 1;
+                            ux = cx / cl; uy = cy / cl;
+                        }
+                        const prox = inside ? 1 : clamp(1 - od / range, 0, 1);
+                        const w = 8 * prox;
+                        dx += ux * w;
+                        dy += uy * w;
                         boost *= 1 + 0.7 * prox;
                     }
-                }
-                if (fleeing) {
-                    const wm = 110 * R.dpr;
-                    if (e.x < wm) dx += ((wm - e.x) / wm) * 16;
-                    else if (e.x > R.W - wm) dx -= ((e.x - (R.W - wm)) / wm) * 16;
-                    if (e.y < wm) dy += ((wm - e.y) / wm) * 16;
-                    else if (e.y > R.H - wm) dy -= ((e.y - (R.H - wm)) / wm) * 16;
                 }
             }
 
