@@ -1,0 +1,15 @@
+{
+  "connectors": [
+    {
+      "id": "rea",
+      "name": "REA",
+      "description": "Reverse-engineering toolkit: native binaries, JS/Electron apps, .NET, websites and captures — evidence-backed analysis. Requires Node.js 22.23+/24.22+/26+; screenshot and UI-analysis tools need a vision-capable model.",
+      "enabled": true,
+      "config": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": ["-y", "rea-agents@7.1.0", "mcp"]
+      }
+    }
+  ]
+}

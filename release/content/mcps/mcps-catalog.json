@@ -40,7 +40,11 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:/Users/Admin/Documents"]
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-filesystem",
+            "C:/Users/Admin/Documents"
+          ]
         }
       }
     },
@@ -62,7 +66,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@kazuph/mcp-fetch"]
+          "args": [
+            "-y",
+            "@kazuph/mcp-fetch"
+          ]
         }
       }
     },
@@ -84,7 +91,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@modelcontextprotocol/server-memory"]
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-memory"
+          ]
         }
       }
     },
@@ -106,7 +116,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "time-mcp"]
+          "args": [
+            "-y",
+            "time-mcp"
+          ]
         }
       }
     },
@@ -128,7 +141,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "git-mcp-server"]
+          "args": [
+            "-y",
+            "git-mcp-server"
+          ]
         }
       }
     },
@@ -150,7 +166,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-sequential-thinking"
+          ]
         }
       }
     },
@@ -172,7 +191,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-puppeteer"
+          ]
         }
       }
     },
@@ -194,8 +216,13 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@modelcontextprotocol/server-brave-search"],
-          "env": { "BRAVE_API_KEY": "" }
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-brave-search"
+          ],
+          "env": {
+            "BRAVE_API_KEY": ""
+          }
         }
       }
     },
@@ -217,7 +244,9 @@
         "config": {
           "transport": "http",
           "url": "https://drivemcp.googleapis.com/mcp/v1",
-          "scopes": ["https://www.googleapis.com/auth/drive"]
+          "scopes": [
+            "https://www.googleapis.com/auth/drive"
+          ]
         }
       }
     },
@@ -239,8 +268,12 @@
         "config": {
           "transport": "http",
           "url": "https://gmailmcp.googleapis.com/mcp/v1",
-          "scopes": ["https://www.googleapis.com/auth/gmail.modify"],
-          "optional_scopes": ["https://www.googleapis.com/auth/gmail.settings.basic"],
+          "scopes": [
+            "https://www.googleapis.com/auth/gmail.modify"
+          ],
+          "optional_scopes": [
+            "https://www.googleapis.com/auth/gmail.settings.basic"
+          ],
           "oauth_optional_scopes": false
         }
       }
@@ -310,8 +343,13 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "discord-mcp"],
-          "env": { "DISCORD_TOKEN": "" }
+          "args": [
+            "-y",
+            "discord-mcp"
+          ],
+          "env": {
+            "DISCORD_TOKEN": ""
+          }
         }
       }
     },
@@ -395,7 +433,11 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/db"]
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-postgres",
+            "postgresql://user:pass@localhost:5432/db"
+          ]
         }
       }
     },
@@ -417,7 +459,11 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "mcp-server-sqlite-npx", "./data.db"]
+          "args": [
+            "-y",
+            "mcp-server-sqlite-npx",
+            "./data.db"
+          ]
         }
       }
     },
@@ -439,7 +485,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "docker-mcp"]
+          "args": [
+            "-y",
+            "docker-mcp"
+          ]
         }
       }
     },
@@ -461,7 +510,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "huggingface-mcp-server"]
+          "args": [
+            "-y",
+            "huggingface-mcp-server"
+          ]
         }
       }
     },
@@ -483,7 +535,13 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "obsidian-mcp", "serve", "--vault", "main=C:/Users/Admin/Documents/Obsidian"]
+          "args": [
+            "-y",
+            "obsidian-mcp",
+            "serve",
+            "--vault",
+            "main=C:/Users/Admin/Documents/Obsidian"
+          ]
         }
       }
     },
@@ -504,7 +562,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "mcp-onedrive"],
+          "args": [
+            "-y",
+            "mcp-onedrive"
+          ],
           "env": {
             "MS_CLIENT_ID": "",
             "MS_CLIENT_SECRET": "",
@@ -530,7 +591,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "@softeria/ms-365-mcp-server"],
+          "args": [
+            "-y",
+            "@softeria/ms-365-mcp-server"
+          ],
           "env": {}
         }
       }
@@ -553,8 +617,14 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "home-assistant-mcp"],
-          "env": { "HASS_URL": "", "HASS_TOKEN": "" }
+          "args": [
+            "-y",
+            "home-assistant-mcp"
+          ],
+          "env": {
+            "HASS_URL": "",
+            "HASS_TOKEN": ""
+          }
         }
       }
     },
@@ -576,7 +646,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "blender-mcp"]
+          "args": [
+            "-y",
+            "blender-mcp"
+          ]
         }
       }
     },
@@ -598,7 +671,10 @@
         "config": {
           "transport": "stdio",
           "command": "npx",
-          "args": ["-y", "arduino-mcp"]
+          "args": [
+            "-y",
+            "arduino-mcp"
+          ]
         }
       }
     },
@@ -620,6 +696,21 @@
           "transport": "http",
           "url": "https://healthapi.app/mcp"
         }
+      }
+    },
+    {
+      "id": "rea",
+      "name": "REA — Reverse Engineer Anything",
+      "kind": "pack",
+      "version": "7.1.0",
+      "description": "Reverse-engineer apps, games, native binaries, .NET assemblies, Electron/JS bundles and websites — evidence-backed analysis down to the instruction level. Requires Node.js 22.23+/24.22+; screenshot/UI-analysis tools need a vision-capable model (local or cloud).",
+      "author": "morluto (REA)",
+      "website": "https://rea.tools",
+      "est_tokens": 3000,
+      "source": {
+        "type": "url",
+        "value": "https://github.com/auralyne/auralyne/releases/download/MCPs/rea-pack.zip",
+        "sha256": "11c84bad37608b2da1a39130e583c7072e1f9517500fb918c98c81017c72d5e5"
       }
     }
   ]

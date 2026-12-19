@@ -448,6 +448,26 @@ mod tests {
         assert!(load_source_files(f.to_str().unwrap()).is_err());
         let _ = fs::remove_file(&f);
     }
+
+    /// The shipped REA pack must keep previewing cleanly: one skill +
+    /// one MCP connector, no errors. Skipped when release content is
+    /// absent (e.g. running tests outside the repo checkout).
+    #[test]
+    fn rea_pack_previews() {
+        let zip = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../release/content/mcps/rea-pack.zip");
+        let zip = match zip.canonicalize() {
+            Ok(z) => z,
+            Err(_) => return,
+        };
+        let preview = packs::preview_pack_source(zip.to_str().unwrap()).unwrap();
+        let _ = fs::remove_dir_all(
+            PluginManager::global().staging_dir().join(&preview.token),
+        );
+        assert_eq!(preview.skills, vec!["rea".to_string()]);
+        assert_eq!(preview.mcp, vec!["rea".to_string()]);
+        assert!(preview.errors.is_empty(), "{:?}", preview.errors);
+    }
 }
 
 
