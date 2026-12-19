@@ -58,6 +58,8 @@
                 var h = new Date().getHours();
                 theme = ((h >= 7 && h < 20) ? 'light' : 'dark') + '-' + variant;
             }
+            // Binary themes only: Dark/Light always carry the pixel decor.
+            if (theme.endsWith('-plain')) theme = theme.replace('-plain', '-nature');
             document.documentElement.dataset.theme = theme;
 
             // First-run detection: the done flag doubles as the
@@ -235,7 +237,6 @@
                 <div id="welcome-screen" class="welcome-screen active">
                     <div class="welcome-content">
                         <div class="welcome-heading" data-tauri-drag-region>
-                            <img class="welcome-pixel-sun" src="/src/assets/pixel/sun.svg" alt="" draggable="false">
                             <p class="welcome-greeting" id="welcome-greeting">Good evening.</p>
                             <h1 class="welcome-title" data-i18n>What will you create today?</h1>
                             <p class="welcome-subtitle" data-i18n>A bright space for ideas, discoveries and creations.</p>

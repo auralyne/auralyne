@@ -9,7 +9,7 @@ import { formatModelDisplayName } from '../../utils/modelName.js';
 import { mountAppBackground } from './AppBackground.js';
 import { tauriClient } from '../../backend/TauriClient.js';
 import { t, setLang, getLang, LANGS, LANG_NAMES } from '../../i18n/index.js';
-import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES } from '../../decor/PixelWildlife.js';
+import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES, speciesPreviewDataURL } from '../../decor/PixelWildlife.js';
 
 const VIEW_MAIN = 'main';
 const VIEW_ALL_MODELS = 'all-models';
@@ -599,7 +599,10 @@ export class SettingsPanel {
     }
 
     renderThemeOption(value, label, desc) {
-        const current = localStorage.getItem('auralyne_theme') || 'dark-nature';
+        const stored = localStorage.getItem('auralyne_theme') || 'dark-nature';
+        // Binary themes: any stored variant (auto/plain legacy) selects its
+        // light/dark card — the decor is always on now.
+        const current = stored.startsWith('light') ? 'light-nature' : 'dark-nature';
         return `
             <label class="theme-option ${current === value ? 'selected' : ''}">
                 <input type="radio" name="auralyne-theme" value="${value}" ${current === value ? 'checked' : ''} />
@@ -646,18 +649,24 @@ export class SettingsPanel {
                 <h2 class="settings-section-title">${t('Appearance')}</h2>
                 <p class="settings-section-desc">${t('Color theme and pixel decor.')}</p>
                 <div class="theme-picker" id="theme-picker">
-                    ${this.renderThemeOption('dark-nature', 'Dark · Pixel', 'Deep ink with pixel decor')}
-                    ${this.renderThemeOption('dark-plain', 'Dark', 'Deep ink, no decor')}
-                    ${this.renderThemeOption('light-nature', 'Light · Pixel', 'Bright surface with pixel decor')}
-                    ${this.renderThemeOption('light-plain', 'Light', 'Bright surface, no decor')}
-                    ${this.renderThemeOption('auto', 'Auto · Day / Night', 'Light by day, dark at night')}
+                    ${this.renderThemeOption('dark-nature', 'Dark', 'Deep ink with pixel decor')}
+                    ${this.renderThemeOption('light-nature', 'Light', 'Bright surface with pixel decor')}
                 </div>
                 <div class="settings-global-context">
-                    <label class="settings-param-label" for="setting-wildlife">${t('Pixel wildlife')}</label>
-                    <select id="setting-wildlife" class="settings-text-input">
-                        <option value="off" ${currentSpecies() === 'off' ? 'selected' : ''}>${t('Off')}</option>
-                        ${WILDLIFE_SPECIES.map(s => `<option value="${s.id}" ${currentSpecies() === s.id ? 'selected' : ''}>${this.escapeHtml(t(s.label))}</option>`).join('')}
-                    </select>
+                    <label class="settings-param-label">${t('Pixel wildlife')}</label>
+                    <div class="wildlife-grid" id="wildlife-grid">
+                        <label class="wildlife-card ${currentSpecies() === 'off' ? 'selected' : ''}">
+                            <input type="radio" name="auralyne-wildlife" value="off" ${currentSpecies() === 'off' ? 'checked' : ''} />
+                            <span class="wildlife-preview wildlife-preview--off" aria-hidden="true"></span>
+                            <span class="wildlife-name">${t('Off')}</span>
+                        </label>
+                        ${WILDLIFE_SPECIES.map(s => `
+                        <label class="wildlife-card ${currentSpecies() === s.id ? 'selected' : ''}">
+                            <input type="radio" name="auralyne-wildlife" value="${s.id}" ${currentSpecies() === s.id ? 'checked' : ''} />
+                            <img class="wildlife-preview" src="${speciesPreviewDataURL(s.id)}" alt="" draggable="false" />
+                            <span class="wildlife-name">${this.escapeHtml(t(s.label))}</span>
+                        </label>`).join('')}
+                    </div>
                     <p class="settings-hint">${t('One ambient animal species drifting behind the chat.')}</p>
                 </div>
                 <div class="settings-global-context">
@@ -1659,12 +1668,13 @@ export class SettingsPanel {
             });
         });
 
-        const wildlifeSelect = document.getElementById('setting-wildlife');
-        if (wildlifeSelect) {
-            wildlifeSelect.addEventListener('change', () => {
-                setWildlifeSpecies(wildlifeSelect.value);
+        document.querySelectorAll('input[name="auralyne-wildlife"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                setWildlifeSpecies(e.target.value);
+                document.querySelectorAll('#wildlife-grid .wildlife-card').forEach(c => c.classList.remove('selected'));
+                e.target.closest('.wildlife-card')?.classList.add('selected');
             });
-        }
+        });
 
         const langSelect = document.getElementById('setting-language');
         if (langSelect) {
