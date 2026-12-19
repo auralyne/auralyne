@@ -97,6 +97,10 @@ pub struct ProviderInfo {
     pub model_count: usize,
     /// Last model-fetch error, if any (surfaced in Settings UI).
     pub last_error: Option<String>,
+    /// Masked key fingerprint (e.g. `sk-or-v1-…1c8e`) so the user can
+    /// recognise which key is stored. Never contains the secret part.
+    #[serde(default)]
+    pub key_hint: Option<String>,
 }
 
 /// Capabilities of an API model, as reported by the provider catalog or a

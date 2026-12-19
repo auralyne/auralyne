@@ -1293,15 +1293,15 @@ export class SettingsPanel {
                         <span class="provider-row-name">${this.escapeHtml(p.name)}</span>
                         <span class="provider-row-meta">
                             ${this.escapeHtml(this.protocolLabel(p.protocol))}
-                            ${p.has_key ? '' : ` · ${t('no key')}`}
+                            ${p.has_key ? (p.key_hint ? ` · ${this.escapeHtml(p.key_hint)}` : '') : ` · ${t('no key')}`}
                             · ${p.model_count} ${t('models')}
                         </span>
                         ${p.last_error ? `<span class="provider-row-error">${this.escapeHtml(p.last_error)}</span>` : ''}
                     </div>
                     <div class="provider-row-actions">
                         <div class="settings-toggle" title="${t('Enabled')}">
-                            <input type="checkbox" class="provider-enabled-toggle" ${p.enabled ? 'checked' : ''} />
-                            <label class="settings-toggle-label"></label>
+                            <input type="checkbox" id="provider-enabled-${this.escapeHtml(p.id)}" class="settings-toggle-checkbox provider-enabled-toggle" ${p.enabled ? 'checked' : ''} />
+                            <label for="provider-enabled-${this.escapeHtml(p.id)}" class="settings-toggle-label"></label>
                         </div>
                         <button type="button" class="settings-btn settings-btn-secondary provider-test-btn">${t('Test')}</button>
                         <button type="button" class="settings-btn settings-btn-secondary provider-models-btn">${expanded ? t('Hide models') : t('Models')}</button>
@@ -1413,10 +1413,16 @@ export class SettingsPanel {
                         const block = document.getElementById(`provider-models-${pid}`);
                         if (block) block.innerHTML = `<p class="settings-hint">${t('Loading…')}</p>`;
                         try {
-                            this.providerModels[pid] = await providerService.models(pid);
+                            // Live fetch: hits the provider catalog and
+                            // refreshes the DB cache the picker reads.
+                            this.providerModels[pid] = await providerService.refreshModels(pid);
                         } catch (e) {
-                            this.providerModels[pid] = [];
                             console.error('[Settings] model fetch failed:', e);
+                            try {
+                                this.providerModels[pid] = await providerService.models(pid);
+                            } catch (_) {
+                                this.providerModels[pid] = [];
+                            }
                         }
                     }
                 }
@@ -1472,6 +1478,24 @@ export class SettingsPanel {
                 }
             });
         });
+    }
+
+    // Runs a live connection test after a provider is added or its key is
+    // replaced: reports the outcome, refreshes the cached catalog (the
+    // backend stores models on success) and reloads the model picker.
+    async autoTestProvider(pid) {
+        try {
+            const res = await providerService.test(pid);
+            if (res.ok) {
+                this.showToast(`${t('Connection OK')} — ${res.model_count ?? (res.models?.length ?? 0)} ${t('models')}`);
+            } else {
+                this.showToast(`${t('Connection failed')}: ${res.error || t('unknown error')}`, true);
+            }
+        } catch (err) {
+            this.showToast(t('Test failed') + ': ' + err, true);
+        }
+        await this.loadProvidersSection();
+        window.__auralyneApp?.loadModelsForPicker?.();
     }
 
     // ---------- Provider add/edit form ----------
@@ -1545,6 +1569,7 @@ export class SettingsPanel {
                                 <label class="settings-param-label" for="provider-form-key">${t('API key')}</label>
                                 <input type="password" id="provider-form-key" class="settings-text-input" autocomplete="off"
                                     placeholder="${isEdit ? (provider.has_key ? t('••••••••  (leave empty to keep current)') : t('No key stored yet')) : t('sk-…')}" />
+                                ${isEdit && provider.has_key && provider.key_hint ? `<p class="settings-hint">${t('Current key')}: ${this.escapeHtml(provider.key_hint)}</p>` : ''}
                                 ${selectedPreset?.key_url ? `<p class="settings-hint"><a href="#" id="provider-form-keylink" class="provider-key-link">${t('Get a key')}</a></p>` : ''}
                             </div>
                         </div>
@@ -1593,6 +1618,7 @@ export class SettingsPanel {
             const apiKey = document.getElementById('provider-form-key')?.value?.trim() || '';
             const btn = document.getElementById('provider-form-save');
             btn.disabled = true;
+            let testPid = null;
             try {
                 if (isEdit) {
                     const fields = { name: name || undefined };
@@ -1601,31 +1627,28 @@ export class SettingsPanel {
                     if (apiKey) fields.apiKey = apiKey;
                     await providerService.update(f.provider.id, fields);
                     this.showToast(t('Provider updated'));
+                    // A new/changed key deserves a live check + catalog refresh.
+                    if (apiKey) testPid = f.provider.id;
                 } else {
                     const presetSlug = this.providerForm.presetSlug;
                     if (!presetSlug) { this.showToast(t('Pick a provider first'), true); btn.disabled = false; return; }
                     const baseUrl = document.getElementById('provider-form-baseurl')?.value?.trim() || null;
                     const protocol = document.getElementById('provider-form-protocol')?.value || null;
-                    await providerService.add({
+                    const added = await providerService.add({
                         name,
                         presetSlug,
                         protocol: presetSlug === 'custom' ? protocol : null,
                         baseUrl: presetSlug === 'custom' ? baseUrl : null,
                         apiKey: apiKey || null,
                     });
-                    this.showToast(t('Provider added — testing connection…'));
-                    // Kick a catalog fetch so models appear in the picker.
-                    const list = await providerService.list();
-                    const added = list.find(p => p.name === (name || this.providerPresets.find(x => x.slug === presetSlug)?.name));
-                    if (added) {
-                        providerService.test(added.id).catch(() => {});
-                    }
+                    testPid = added?.id || null;
                 }
                 this.providerForm = null;
                 this.view = VIEW_MAIN;
                 this.render();
                 await this.loadProvidersSection();
                 window.__auralyneApp?.loadModelsForPicker?.();
+                if (testPid) this.autoTestProvider(testPid);
             } catch (err) {
                 this.showToast(t('Save failed') + ': ' + err, true);
                 btn.disabled = false;

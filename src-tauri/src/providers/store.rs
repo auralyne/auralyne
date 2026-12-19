@@ -52,6 +52,48 @@ fn capabilities_from_json(s: &str) -> ApiModelCapabilities {
     serde_json::from_str(s).unwrap_or_default()
 }
 
+/// Normalise a user-pasted API key: drop surrounding quotes, an accidental
+/// `Bearer ` prefix and any whitespace. The `sk-…` provider prefix itself
+/// is part of the credential and is kept — providers reject keys without it.
+fn sanitize_api_key(raw: &str) -> String {
+    let mut k = raw.trim();
+    for p in ["Bearer ", "bearer ", "BEARER "] {
+        if let Some(rest) = k.strip_prefix(p) {
+            k = rest.trim_start();
+            break;
+        }
+    }
+    k = k.trim_matches(|c| matches!(c, '"' | '\'' | '“' | '”' | '«' | '»'));
+    k.chars().filter(|c| !c.is_whitespace()).collect()
+}
+
+/// Masked fingerprint safe to show in the UI: keeps the provider prefix
+/// (e.g. `sk-or-v1-`) plus the last 4 chars, never the secret middle.
+fn key_hint(key: &str) -> Option<String> {
+    if key.is_empty() {
+        return None;
+    }
+    if key.chars().count() <= 8 {
+        return Some("••••".to_string());
+    }
+    // A '-' within the first 12 chars marks a provider prefix boundary
+    // (`sk-or-v1-`, `sk-ant-`, `sk-proj-`); keep it, mask the rest.
+    let prefix_end = key
+        .char_indices()
+        .take_while(|(i, _)| *i < 12)
+        .filter(|(_, c)| *c == '-')
+        .map(|(i, c)| i + c.len_utf8())
+        .last()
+        .unwrap_or(0);
+    let suffix: String = key.chars().rev().take(4).collect::<Vec<_>>().into_iter().rev().collect();
+    if prefix_end > 0 {
+        Some(format!("{}…{}", &key[..prefix_end], suffix))
+    } else {
+        let head: String = key.chars().take(4).collect();
+        Some(format!("{}…{}", head, suffix))
+    }
+}
+
 impl Database {
     // ---------- Provider connections ----------
 
@@ -61,8 +103,12 @@ impl Database {
         let sealed = if p.api_key.is_empty() {
             String::new()
         } else {
-            let bytes = p.api_key.as_bytes();
-            crate::secrets::seal(bytes)?
+            let bytes = sanitize_api_key(&p.api_key);
+            if bytes.is_empty() {
+                String::new()
+            } else {
+                crate::secrets::seal(bytes.as_bytes())?
+            }
         };
         let ts = now();
         let conn = self.conn.lock().unwrap();
@@ -164,6 +210,7 @@ impl Database {
                 updated_at: p.updated_at.clone(),
                 model_count: *counts.get(&p.id).unwrap_or(&0),
                 last_error: None,
+                key_hint: key_hint(&p.api_key),
             })
             .collect())
     }
@@ -196,7 +243,8 @@ impl Database {
 
     /// Replace the stored key for a provider (sealed). Used by "replace key".
     pub fn set_api_provider_key(&self, id: &str, api_key: &str) -> Result<()> {
-        let sealed = crate::secrets::seal(api_key.as_bytes())?;
+        let key = sanitize_api_key(api_key);
+        let sealed = crate::secrets::seal(key.as_bytes())?;
         let conn = self.conn.lock().unwrap();
         conn.execute(
             "UPDATE api_providers SET api_key_sealed = ?1, updated_at = ?2 WHERE id = ?3",

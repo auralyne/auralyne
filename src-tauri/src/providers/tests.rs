@@ -925,3 +925,19 @@ fn openai_caps_pricing_and_non_chat() {
         assert_eq!(caps.tools, crate::core::CapabilityStatus::Unsupported);
     }
 }
+
+#[test]
+fn api_key_is_sanitized_and_hint_masked() {
+    let db = test_db();
+    let messy = "  Bearer \"sk-or-v1-abcdef1234567890\"  ";
+    db.upsert_api_provider(&provider("p1", messy)).unwrap();
+
+    let loaded = db.get_api_provider("p1").unwrap().unwrap();
+    assert_eq!(loaded.api_key, "sk-or-v1-abcdef1234567890");
+
+    let infos = db.list_api_provider_infos().unwrap();
+    let hint = infos[0].key_hint.clone().expect("key_hint");
+    assert!(hint.starts_with("sk-or-v1-"), "hint={}", hint);
+    assert!(hint.ends_with("7890"), "hint={}", hint);
+    assert!(!hint.contains("abcdef"), "hint leaks secret: {}", hint);
+}
