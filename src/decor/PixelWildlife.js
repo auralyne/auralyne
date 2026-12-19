@@ -461,14 +461,16 @@ const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map((a) => [a.id, a]));
 // and every mounted engine (chat layer + overlay clones) follows live.
 const SPECIES_KEY = "auralyne_wildlife";
 const SPECIES_EVENT = "auralyne:wildlife-species";
+// accent: signature color applied to the app's --accent while the species
+// is selected (Off restores the theme default).
 const SPECIES = [
-    { id: "butterflies", share: 1.0 },
-    { id: "koi", share: 0.75 },
-    { id: "dragonflies", share: 0.8 },
-    { id: "frogs", share: 0.55 },
-    { id: "jellyfish", share: 0.5 },
-    { id: "cranes", share: 0.5 },
-    { id: "crabs", share: 0.55 },
+    { id: "butterflies", share: 1.0, accent: "#ff8a3d" },
+    { id: "koi", share: 0.75, accent: "#ff5a1f" },
+    { id: "dragonflies", share: 0.8, accent: "#ffb000" },
+    { id: "frogs", share: 0.55, accent: "#76b900" },
+    { id: "jellyfish", share: 0.5, accent: "#ff6e9e" },
+    { id: "cranes", share: 0.5, accent: "#e5484d" },
+    { id: "crabs", share: 0.55, accent: "#d9622b" },
 ];
 
 function storedSpecies() {
@@ -486,6 +488,28 @@ function mixFor(species) {
     return s && ANIMAL_BY_ID[s.id] ? [{ A: ANIMAL_BY_ID[s.id], share: s.share }] : [];
 }
 
+function hexToRgba(hex, alpha) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+
+// Push the selected species' signature color onto the app accent. "off"
+// (or an unknown id) removes the override so the theme default returns.
+function applyWildlifeAccent() {
+    const root = document.documentElement;
+    if (!root) return;
+    const species = storedSpecies();
+    const s = SPECIES.find((x) => x.id === species);
+    if (!s) {
+        root.style.removeProperty("--accent");
+        root.style.removeProperty("--accent-subtle");
+        return;
+    }
+    const subtleAlpha = isLightTheme() ? 0.20 : 0.15;
+    root.style.setProperty("--accent", s.accent);
+    root.style.setProperty("--accent-subtle", hexToRgba(s.accent, subtleAlpha));
+}
+
 function setWildlifeSpecies(id) {
     const valid = id === "off" || SPECIES.some((s) => s.id === id);
     if (!valid) return;
@@ -493,6 +517,7 @@ function setWildlifeSpecies(id) {
     // Hide the dedicated layer outright when fauna is off.
     document.querySelectorAll(".wildlife-layer").forEach((el) =>
         el.classList.toggle("wildlife-off", id === "off"));
+    applyWildlifeAccent();
     window.dispatchEvent(new CustomEvent(SPECIES_EVENT, { detail: id }));
 }
 
@@ -542,9 +567,11 @@ function mountWildlife(host) {
     const ctx = world.getContext("2d", { alpha: true });
     const bctx = bokehCanvas.getContext("2d");
 
-    // Reflect a persisted "off" choice on the dedicated layer at mount.
+    // Reflect a persisted "off" choice on the dedicated layer at mount,
+    // and re-apply the persisted species accent (survives restarts).
     document.querySelector(".wildlife-layer")
         ?.classList.toggle("wildlife-off", currentSpecies() === "off");
+    applyWildlifeAccent();
 
     const R = {
         dpr: 1, W: 0, H: 0,
