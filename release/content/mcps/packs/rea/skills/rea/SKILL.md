@@ -9,10 +9,13 @@ tags: [rea, reverse-engineering, mcp, security, binary-analysis]
 # REA — Reverse Engineer Anything
 
 The `rea` MCP connector runs the REA toolkit (`rea-agents` npm package,
-stdio server). It lets you inspect apps, games, native binaries, .NET
-assemblies, Electron/JS bundles, packet captures and websites **without
-their source code**, and report findings with the evidence behind each
-conclusion.
+stdio server). It lets you inspect and **recreate any app** — native
+binaries, games, JS/Electron apps, .NET assemblies, Android apps,
+websites, packet captures and recorded scenarios **without their source
+code** — including screenshots and UI captures, and report findings
+with the evidence behind each conclusion. Typical goal: understand how
+an app works, then rebuild its behavior (a feature, a protocol, a whole
+screen) in code the user owns.
 
 Only analyze software the user owns or is authorized to inspect.
 
@@ -40,7 +43,9 @@ Node.js, npm, Python or any runtime installed.**
 2. **Evidence over claims.** REA returns evidence ids/locations. Quote
    them; say "I could not determine X" when the evidence is missing.
 3. **Vision gate.** Screenshot and UI-analysis tools
-   (`capture_web_screenshot`, `compare_web_screenshots`, app/screen
+   (`capture_web_screenshot`, `capture_adb_screen`,
+   `capture_browser_scenario`, `capture_electron_scenario`,
+   `capture_native_ui_scenario`, `compare_web_screenshots`, app/screen
    captures, scenario captures) return **images the model must see**.
    They only work with a **vision-capable model** — a local GGUF with
    mmproj, or a cloud/API model whose `vision` capability is supported.
