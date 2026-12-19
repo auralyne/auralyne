@@ -633,7 +633,12 @@ function mountWildlife(host) {
     // re-read every frame while any animal is shy/fleeing.
 
     function chatZoneRect() {
-        const el = document.querySelector(".chat-area") || document.querySelector("#messages-container");
+        // The message column, not .chat-area: in conversation state the
+        // latter spans the whole center panel (width:100%) while the actual
+        // chat column is .conversation-layout (max ~760px, centered).
+        const el = document.querySelector(".conversation-layout")
+            || document.querySelector("#messages-container")
+            || document.querySelector(".chat-area");
         if (!el || typeof el.getBoundingClientRect !== "function") return null;
         const r = el.getBoundingClientRect();
         if (r.width < 4 || r.height < 4) return null;
@@ -927,6 +932,7 @@ function mountWildlife(host) {
             let boost = 1;
             let turnMul = 1;
             let crowd = 1.1;
+            let fleeingNow = false;
 
             if (A.feeds && foods.length && !e.bokeh && !e.leaving) {
                 const hx = e.x + Math.cos(e.heading) * 6.5 * k * R.cell;
@@ -1012,6 +1018,7 @@ function mountWildlife(host) {
                 // the timer only governs the approach/departure envelope.
                 const fleeing = inside || (e.fleeUntil !== undefined && t < e.fleeUntil);
                 if (fleeing) {
+                    fleeingNow = true;
                     // Candidate exits: points just outside each zone edge,
                     // clamped along the edge span. Cost = distance minus a
                     // heading-alignment bonus, so the exit roughly ahead wins.
@@ -1020,38 +1027,55 @@ function mountWildlife(host) {
                     const ey0 = zy - M, ey1 = zy1 + M;
                     const hx = Math.cos(e.heading);
                     const hy = Math.sin(e.heading);
+                    // Keep only exits that are BOTH inside the canvas and
+                    // outside the zone: when the column reaches a canvas
+                    // edge (it spans ~full height), the offscreen exits are
+                    // dropped — otherwise animals would wrap-teleport back
+                    // into the zone, which is the re-entry loop.
                     const cands = [
                         [ex0, clamp(e.y, ey0, ey1)],
                         [ex1, clamp(e.y, ey0, ey1)],
                         [clamp(e.x, ex0, ex1), ey0],
                         [clamp(e.x, ex0, ex1), ey1],
-                    ];
-                    const costs = cands.map(([tx, ty]) => {
-                        const vx = tx - e.x;
-                        const vy = ty - e.y;
-                        const d = Math.hypot(vx, vy) || 1;
-                        return { d, align: (hx * vx + hy * vy) / d, cost: d - ((hx * vx + hy * vy) / d) * 300 * R.dpr };
-                    });
-                    let pick = 0, bestCost = Infinity;
-                    costs.forEach((c, i) => { if (c.cost < bestCost) { bestCost = c.cost; pick = i; } });
-                    // Hysteresis: keep the current exit unless another is
-                    // clearly better — stops frame-to-frame flip-flopping.
-                    if (e.fleeExit !== undefined && e.fleeExit < 4 &&
-                        costs[e.fleeExit].cost < bestCost + 140 * R.dpr) {
-                        pick = e.fleeExit;
+                    ].filter(([tx, ty]) =>
+                        tx >= 8 && tx <= R.W - 8 && ty >= 8 && ty <= R.H - 8 &&
+                        (tx < zx || tx > zx1 || ty < zy || ty > zy1));
+                    let bx = 0, by = 0;
+                    if (cands.length) {
+                        const costs = cands.map(([tx, ty]) => {
+                            const vx = tx - e.x;
+                            const vy = ty - e.y;
+                            const d = Math.hypot(vx, vy) || 1;
+                            const align = (hx * vx + hy * vy) / d;
+                            return { cost: d - align * 300 * R.dpr };
+                        });
+                        let pick = 0, bestCost = Infinity;
+                        costs.forEach((c, i) => { if (c.cost < bestCost) { bestCost = c.cost; pick = i; } });
+                        // Hysteresis: keep the current exit unless another is
+                        // clearly better — stops frame-to-frame flip-flopping.
+                        if (e.fleeExit !== undefined && e.fleeExit < cands.length &&
+                            costs[e.fleeExit].cost < bestCost + 140 * R.dpr) {
+                            pick = e.fleeExit;
+                        }
+                        e.fleeExit = pick;
+                        const [tx, ty] = cands[pick];
+                        const vx = tx - e.x, vy = ty - e.y;
+                        const vd = Math.hypot(vx, vy) || 1;
+                        bx = vx / vd; by = vy / vd;
+                    } else {
+                        // Degenerate layout (zone ~ whole canvas): fall back
+                        // to radial escape from the zone center.
+                        const cx = e.x - chatZone.cx;
+                        const cy = e.y - chatZone.cy;
+                        const cl = Math.hypot(cx, cy) || 1;
+                        bx = cx / cl; by = cy / cl;
                     }
-                    e.fleeExit = pick;
-                    const c = costs[pick];
-                    const [tx, ty] = cands[pick];
-                    const vx = tx - e.x, vy = ty - e.y;
-                    const vd = Math.hypot(vx, vy) || 1;
-                    const bx = vx / vd, by = vy / vd;
                     // Curved escape: perpendicular wobble so the path arcs
                     // instead of drawing a ruler-straight line out.
                     const wob = Math.sin(t * 2.4 + e.fleeSeed) * 5.5;
-                    dx += bx * 15 - by * wob;
-                    dy += by * 15 + bx * wob;
-                    boost *= 2.5;
+                    dx += bx * 19 - by * wob;
+                    dy += by * 19 + bx * wob;
+                    boost *= 2.9;
                     // Normalize effective turn rate: slow-turn flow species
                     // (jellyfish, cranes) get a big multiplier, agile ones a
                     // mild one — everyone escapes at ~3.8 rad/s, no spin-out.
@@ -1103,7 +1127,11 @@ function mountWildlife(host) {
             // the desired direction, bleeding off through sharp turns —
             // cos(err) ∈ [-1,1] mapped to a [0.35,1] throttle.
             const align = Math.cos(clamp(err, -Math.PI, Math.PI));
-            const turnDrag = 0.35 + 0.65 * clamp(align, 0, 1);
+            // Fleeing animals keep most of their speed through turns —
+            // panic dashes shouldn't crawl around corners.
+            const turnDrag = fleeingNow
+                ? 0.72 + 0.28 * clamp(align, 0, 1)
+                : 0.35 + 0.65 * clamp(align, 0, 1);
 
             const parallax = e.bokeh ? 0.55 : 0.55 + 0.45 * e.z;
             const v = A.speed * e.speedMul * e.speedMod * sp * parallax * boost * turnDrag * R.cell * k * 0.6;
