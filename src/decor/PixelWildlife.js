@@ -462,15 +462,17 @@ const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map((a) => [a.id, a]));
 const SPECIES_KEY = "auralyne_wildlife";
 const SPECIES_EVENT = "auralyne:wildlife-species";
 // accent: signature color applied to the app's --accent while the species
-// is selected (Off restores the theme default).
+// is selected (Off restores the theme default). Deliberately spread across
+// the hue wheel — the animal palettes are all warm, so accent colors are
+// chosen for contrast, not sampled from the sprites.
 const SPECIES = [
     { id: "butterflies", share: 1.0, accent: "#ff8a3d" },
-    { id: "koi", share: 0.75, accent: "#ff5a1f" },
-    { id: "dragonflies", share: 0.8, accent: "#ffb000" },
+    { id: "koi", share: 0.75, accent: "#ff4d2e" },
+    { id: "dragonflies", share: 0.8, accent: "#35e0d0" },
     { id: "frogs", share: 0.55, accent: "#76b900" },
     { id: "jellyfish", share: 0.5, accent: "#ff6e9e" },
-    { id: "cranes", share: 0.5, accent: "#e5484d" },
-    { id: "crabs", share: 0.55, accent: "#d9622b" },
+    { id: "cranes", share: 0.5, accent: "#5b8cff" },
+    { id: "crabs", share: 0.55, accent: "#c2410c" },
 ];
 
 function storedSpecies() {
