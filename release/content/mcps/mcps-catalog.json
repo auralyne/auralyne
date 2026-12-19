@@ -6,7 +6,7 @@
       "name": "GitHub",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Repositories, issues, pull requests and code search — official GitHub MCP server (HTTPS, OAuth or token).",
+      "description": "Repositories, issues, pull requests and code search — official GitHub MCP server (HTTPS, OAuth or token).  Needs a GitHub account — one-click OAuth sign-in in the browser, or a personal access token in the connector config.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/github",
       "website": "https://github.com/features/copilot",
@@ -23,62 +23,11 @@
       }
     },
     {
-      "id": "filesystem",
-      "name": "Filesystem",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Read, write, search and manage files inside directories you authorize.",
-      "author": "Model Context Protocol",
-      "logo": "https://github.com/modelcontextprotocol.png",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 1200,
-      "connector": {
-        "id": "filesystem",
-        "name": "Filesystem",
-        "description": "Read, write, search and manage files inside directories you authorize.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@modelcontextprotocol/server-filesystem",
-            "C:/Users/Admin/Documents"
-          ]
-        }
-      }
-    },
-    {
-      "id": "fetch",
-      "name": "Fetch",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Fetch web pages and convert them to markdown for the model.",
-      "author": "Model Context Protocol",
-      "logo": "https://github.com/modelcontextprotocol.png",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 900,
-      "connector": {
-        "id": "fetch",
-        "name": "Fetch",
-        "description": "Fetch web pages and convert them to markdown for the model.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@kazuph/mcp-fetch"
-          ]
-        }
-      }
-    },
-    {
       "id": "memory",
       "name": "Memory",
       "kind": "mcp",
       "version": "1.0.0",
-      "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.",
+      "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.  No prerequisites — works offline.",
       "author": "Model Context Protocol",
       "logo": "https://github.com/modelcontextprotocol.png",
       "website": "https://github.com/modelcontextprotocol/servers",
@@ -99,86 +48,11 @@
       }
     },
     {
-      "id": "time",
-      "name": "Time",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Current time, timezones and time conversions.",
-      "author": "Model Context Protocol",
-      "logo": "https://github.com/modelcontextprotocol.png",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 500,
-      "connector": {
-        "id": "time",
-        "name": "Time",
-        "description": "Current time, timezones and time conversions.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "time-mcp"
-          ]
-        }
-      }
-    },
-    {
-      "id": "git",
-      "name": "Git",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Git repository tools: status, diff, commit, branch and log.",
-      "author": "Model Context Protocol",
-      "logo": "https://cdn.simpleicons.org/git",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 1100,
-      "connector": {
-        "id": "git",
-        "name": "Git",
-        "description": "Git repository tools: status, diff, commit, branch and log.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "git-mcp-server"
-          ]
-        }
-      }
-    },
-    {
-      "id": "sequential-thinking",
-      "name": "Sequential Thinking",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Structured step-by-step reasoning tool for complex problems.",
-      "author": "Model Context Protocol",
-      "logo": "https://github.com/modelcontextprotocol.png",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 700,
-      "connector": {
-        "id": "sequential-thinking",
-        "name": "Sequential Thinking",
-        "description": "Structured step-by-step reasoning tool for complex problems.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@modelcontextprotocol/server-sequential-thinking"
-          ]
-        }
-      }
-    },
-    {
       "id": "puppeteer",
       "name": "Puppeteer",
       "kind": "mcp",
       "version": "1.0.0",
-      "description": "Browser automation: navigate, screenshot, scrape and test web pages.",
+      "description": "Browser automation: navigate, screenshot, scrape and test web pages.  Needs a Chromium browser — downloaded automatically on first use.",
       "author": "Model Context Protocol",
       "logo": "https://cdn.simpleicons.org/puppeteer",
       "website": "https://github.com/modelcontextprotocol/servers",
@@ -199,39 +73,11 @@
       }
     },
     {
-      "id": "brave-search",
-      "name": "Brave Search",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Web and local search via the Brave Search API (BRAVE_API_KEY required).",
-      "author": "Model Context Protocol",
-      "logo": "https://cdn.simpleicons.org/brave",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 800,
-      "connector": {
-        "id": "brave-search",
-        "name": "Brave Search",
-        "description": "Web and local search via the Brave Search API (BRAVE_API_KEY required).",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@modelcontextprotocol/server-brave-search"
-          ],
-          "env": {
-            "BRAVE_API_KEY": ""
-          }
-        }
-      }
-    },
-    {
       "id": "gdrive",
       "name": "Google Drive",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Google Drive official: search and read files and documents. One-click Google authorization.",
+      "description": "Google Drive official: search and read files and documents. One-click Google authorization.  Needs a Google account — one-click OAuth sign-in opens in the browser on Connect.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/googledrive",
       "website": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
@@ -255,7 +101,7 @@
       "name": "Gmail",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Gmail official Google: search, read, draft and send emails. One-click Google authorization.",
+      "description": "Gmail official Google: search, read, draft and send emails. One-click Google authorization.  Needs a Google account — one-click OAuth sign-in opens in the browser on Connect.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/gmail",
       "website": "https://workspace.google.com/products/gmail/",
@@ -283,7 +129,7 @@
       "name": "Google Calendar",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Google Calendar official: events, availability, scheduling. One-click Google authorization.",
+      "description": "Google Calendar official: events, availability, scheduling. One-click Google authorization.  Needs a Google account — one-click OAuth sign-in opens in the browser on Connect.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/googlecalendar",
       "website": "https://workspace.google.com/products/calendar/",
@@ -309,7 +155,7 @@
       "name": "Notion",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Notion pages, databases and comments — official MCP server (HTTPS, OAuth).",
+      "description": "Notion pages, databases and comments — official MCP server (HTTPS, OAuth).  Needs a Notion account — OAuth sign-in opens in the browser on Connect.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/notion",
       "website": "https://www.notion.so/product",
@@ -326,39 +172,11 @@
       }
     },
     {
-      "id": "discord",
-      "name": "Discord",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Discord channels and messages read/write (DISCORD_TOKEN required).",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/discord",
-      "website": "https://discord.com/developers/docs",
-      "est_tokens": 1300,
-      "connector": {
-        "id": "discord",
-        "name": "Discord",
-        "description": "Discord channels and messages read/write (DISCORD_TOKEN required).",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "discord-mcp"
-          ],
-          "env": {
-            "DISCORD_TOKEN": ""
-          }
-        }
-      }
-    },
-    {
       "id": "dropbox",
       "name": "Dropbox",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Dropbox files and folders — official MCP server (beta), HTTPS + OAuth.",
+      "description": "Dropbox files and folders — official MCP server (beta), HTTPS + OAuth.  Needs a Dropbox account — OAuth sign-in opens in the browser on Connect.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/dropbox",
       "website": "https://www.dropbox.com/developers",
@@ -379,7 +197,7 @@
       "name": "Canva",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Canva designs: create and manage visuals — official server, HTTPS + OAuth.",
+      "description": "Canva designs: create and manage visuals — official server, HTTPS + OAuth.  Needs a Canva account — OAuth sign-in opens in the browser on Connect.",
       "author": "Auralyne",
       "website": "https://www.canva.com/developers",
       "est_tokens": 1500,
@@ -399,7 +217,7 @@
       "name": "Figma",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Mockups to code — Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).",
+      "description": "Mockups to code — Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).  Needs the Figma desktop app running with Dev Mode MCP server enabled (Figma → Preferences → Enable Dev Mode MCP Server). No OAuth — it is a local server on 127.0.0.1:3845.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/figma",
       "website": "https://www.figma.com/developers",
@@ -416,113 +234,11 @@
       }
     },
     {
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "SQL queries and PostgreSQL database exploration (connection string required).",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/postgresql",
-      "website": "https://www.postgresql.org/docs/",
-      "est_tokens": 1300,
-      "connector": {
-        "id": "postgres",
-        "name": "PostgreSQL",
-        "description": "SQL queries and PostgreSQL database exploration (connection string required).",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@modelcontextprotocol/server-postgres",
-            "postgresql://user:pass@localhost:5432/db"
-          ]
-        }
-      }
-    },
-    {
-      "id": "sqlite",
-      "name": "SQLite",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Query and inspect SQLite databases.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/sqlite",
-      "website": "https://www.sqlite.org/docs.html",
-      "est_tokens": 700,
-      "connector": {
-        "id": "sqlite",
-        "name": "SQLite",
-        "description": "Query and inspect SQLite databases.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "mcp-server-sqlite-npx",
-            "./data.db"
-          ]
-        }
-      }
-    },
-    {
-      "id": "docker",
-      "name": "Docker",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Local or SSH Docker containers: logs, monitoring, cleanup.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/docker",
-      "website": "https://www.docker.com/products/docker-desktop/",
-      "est_tokens": 2500,
-      "connector": {
-        "id": "docker",
-        "name": "Docker",
-        "description": "Local or SSH Docker containers: logs, monitoring, cleanup.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "docker-mcp"
-          ]
-        }
-      }
-    },
-    {
-      "id": "huggingface",
-      "name": "Hugging Face",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Hugging Face models and datasets: search, inference and repo management.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/huggingface",
-      "website": "https://huggingface.co/docs",
-      "est_tokens": 2000,
-      "connector": {
-        "id": "huggingface",
-        "name": "Hugging Face",
-        "description": "Hugging Face models and datasets: search, inference and repo management.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "huggingface-mcp-server"
-          ]
-        }
-      }
-    },
-    {
       "id": "obsidian",
       "name": "Obsidian",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Notes, search and links inside an Obsidian vault (path must be configured).",
+      "description": "Notes, search and links inside an Obsidian vault (path must be configured).  Needs the Obsidian app installed with at least one vault — the vault absolute path must be set in the connector args.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/obsidian",
       "website": "https://obsidian.md/",
@@ -550,7 +266,7 @@
       "name": "OneDrive",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "OneDrive / Microsoft 365: files, search, upload/download (Azure credentials required).",
+      "description": "OneDrive / Microsoft 365: files, search, upload/download (Azure credentials required).  Needs Azure app credentials (MS_CLIENT_ID, MS_CLIENT_SECRET, MS_REFRESH_TOKEN) filled in the connector config — the server starts without them but every call fails.",
       "author": "Auralyne",
       "website": "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
       "est_tokens": 1500,
@@ -579,7 +295,7 @@
       "name": "Outlook & Microsoft 365",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Outlook, calendar and OneDrive via Microsoft Graph — integrated OAuth login.",
+      "description": "Outlook, calendar and OneDrive via Microsoft Graph — integrated OAuth login.  Needs Microsoft 365 credentials configured in the connector — it exposes tools even unauthenticated, so \"Connected\" does not mean signed in.",
       "author": "Auralyne",
       "website": "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
       "est_tokens": 28000,
@@ -600,40 +316,11 @@
       }
     },
     {
-      "id": "smart-home",
-      "name": "Smart Home",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Home Assistant domotics: devices, sensors and states — requires HASS_URL + HASS_TOKEN.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/homeassistant",
-      "website": "https://www.home-assistant.io/",
-      "est_tokens": 2500,
-      "connector": {
-        "id": "smart-home",
-        "name": "Smart Home",
-        "description": "Home Assistant domotics: devices, sensors and states — requires HASS_URL + HASS_TOKEN.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "home-assistant-mcp"
-          ],
-          "env": {
-            "HASS_URL": "",
-            "HASS_TOKEN": ""
-          }
-        }
-      }
-    },
-    {
       "id": "creative-blender",
       "name": "Creative (Blender)",
       "kind": "mcp",
       "version": "1.1.0",
-      "description": "Blender: 3D scenes, objects, materials and automated renders.",
+      "description": "Blender: 3D scenes, objects, materials and automated renders.  Needs Blender installed — auto-provisioned on first use if missing.",
       "author": "Auralyne",
       "logo": "https://cdn.simpleicons.org/blender",
       "website": "https://www.blender.org/",
@@ -654,56 +341,11 @@
       }
     },
     {
-      "id": "arduino-esp32",
-      "name": "Arduino & ESP32",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Arduino & ESP32 boards: detection, libraries, compilation and projects via arduino-cli.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/arduino",
-      "website": "https://www.arduino.cc/en/software",
-      "est_tokens": 2000,
-      "connector": {
-        "id": "arduino-esp32",
-        "name": "Arduino & ESP32",
-        "description": "Arduino & ESP32 boards: detection, libraries, compilation and projects via arduino-cli.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "arduino-mcp"
-          ]
-        }
-      }
-    },
-    {
-      "id": "health",
-      "name": "Apple Health",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Apple Health data (sleep, heart, activity) via HealthAPI — HTTPS, OAuth, read-only.",
-      "author": "Auralyne",
-      "website": "https://www.apple.com/ios/health/",
-      "est_tokens": 900,
-      "connector": {
-        "id": "health",
-        "name": "Apple Health",
-        "description": "Apple Health data (sleep, heart, activity) via HealthAPI — HTTPS, OAuth, read-only.",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://healthapi.app/mcp"
-        }
-      }
-    },
-    {
       "id": "rea",
       "name": "REA — Reverse Engineer Anything",
       "kind": "pack",
       "version": "7.1.0",
-      "description": "Analyze and recreate any app: reverse-engineer native binaries, JS/Electron apps, .NET assemblies, Android apps, websites and captures — screenshots, UI scenarios and instruction-level analysis to rebuild behavior. Runtime auto-provisioned (Node.js + JDK + Ghidra + package, one-time ~1.1 GB, no user install needed); screenshot/UI-analysis tools need a vision-capable model (local or cloud).",
+      "description": "Analyze and recreate any app: reverse-engineer native binaries, JS/Electron apps, .NET assemblies, Android apps, websites and captures — screenshots, UI scenarios and instruction-level analysis to rebuild behavior. Runtime auto-provisioned (Node.js + JDK + Ghidra + package, one-time ~1.1 GB, no user install needed); screenshot/UI-analysis tools need a vision-capable model (local or cloud).  Auto-provisions its runtime on first use (Node.js + JDK + Ghidra, ~1.1 GB one-time). No user install needed.",
       "author": "morluto (REA)",
       "website": "https://rea.tools",
       "est_tokens": 3000,
