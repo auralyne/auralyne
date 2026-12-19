@@ -1056,7 +1056,15 @@ function mountWildlife(host) {
                 // Fleeing never "times out" while still inside the column —
                 // the timer only governs the approach/departure envelope.
                 const fleeing = inside || (e.fleeUntil !== undefined && t < e.fleeUntil);
-                if (fleeing) {
+                // Safely clear of the column (zone + 70px margin)? Release
+                // the goal BEFORE it can orbit — the exit point sits only
+                // ~48px out, inside this margin, which caused spin-at-goal.
+                const clearX = zx - 70 * R.dpr, clearX1 = zx1 + 70 * R.dpr;
+                const clearY = zy - 70 * R.dpr, clearY1 = zy1 + 70 * R.dpr;
+                const clearOfZone = !inside &&
+                    (e.x < clearX || e.x > clearX1 || e.y < clearY || e.y > clearY1);
+                if (clearOfZone) e.fleeGoal = null;
+                if (fleeing && !clearOfZone) {
                     fleeingNow = true;
                     // Pick ONE exit per animal, once: nearest zone edge in
                     // its facing half-plane. It then flies that single
@@ -1101,21 +1109,21 @@ function mountWildlife(host) {
                     }
                     const gx = e.fleeGoal.x - e.x;
                     const gy = e.fleeGoal.y - e.y;
-                    const gd = Math.hypot(gx, gy) || 1;
-                    const wob = Math.sin(t * 1.8 + e.fleeSeed) * 3;
-                    dx += (gx / gd) * 11 - (gy / gd) * wob;
-                    dy += (gy / gd) * 11 + (gx / gd) * wob;
+                    const gd = Math.hypot(gx, gy);
+                    if (gd < 35 * R.dpr) {
+                        e.fleeGoal = null;
+                    } else {
+                    const ux = gx / gd, uy = gy / gd;
+                    const gw = clamp(gd / (90 * R.dpr), 0.25, 1);
+                    const wob = Math.sin(t * 1.8 + e.fleeSeed) * 3 * gw;
+                    dx += ux * 11 * gw - uy * wob;
+                    dy += uy * 11 * gw + ux * wob;
                     boost *= 1.7;
                     // Calm escape turn: ~2.4 rad/s for everyone — decisive
                     // but no spin-out.
                     turnMul *= clamp(2.4 / Math.max(A.turn, 0.1), 1.2, 6);
-                    // Goal reached or safely clear of the column -> release
-                    // steering; the shy bubble takes over from here.
-                    const clearX = zx - 70 * R.dpr, clearX1 = zx1 + 70 * R.dpr;
-                    const clearY = zy - 70 * R.dpr, clearY1 = zy1 + 70 * R.dpr;
-                    if (!inside && (e.x < clearX || e.x > clearX1 || e.y < clearY || e.y > clearY1)) {
-                        e.fleeGoal = null;
-                    }
+                    // Arrived or safely clear -> release steering.
+                    if (clearOfZone) e.fleeGoal = null;
                     // Anticipatory wall guard: repulsion ramps up over the
                     // outer 200px so the animal turns away BEFORE the edge —
                     // but never on an axis where it would fight the escape.
@@ -1125,8 +1133,9 @@ function mountWildlife(host) {
                     else if (e.x > R.W - wm) wvx = -((e.x - (R.W - wm)) / wm) * 20;
                     if (e.y < wm) wvy = ((wm - e.y) / wm) * 20;
                     else if (e.y > R.H - wm) wvy = -((e.y - (R.H - wm)) / wm) * 20;
-                    if (wvx * (gx / gd) >= 0) dx += wvx;
-                    if (wvy * (gy / gd) >= 0) dy += wvy;
+                    if (wvx * ux >= 0) dx += wvx;
+                    if (wvy * uy >= 0) dy += wvy;
+                    }
                 } else {
                     // Shy bubble: soft permanent repulsion so it cannot
                     // settle back inside the column.
