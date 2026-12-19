@@ -899,6 +899,7 @@ function mountWildlife(host) {
         const t = simTime;
         const all = entities.concat(bokehs);
         const reachPx = 220 * R.dpr;
+        const CORNERS = [[0, 0], [R.W, 0], [0, R.H], [R.W, R.H]];
 
         // Refresh the zone rect while the flee is relevant — but NEVER
         // clear it once known: the layout can lose its rect during state
@@ -955,12 +956,22 @@ function mountWildlife(host) {
             // Chat-shy animals permanently bias their course away from the
             // message column — structural guarantee they never drift back in.
             if (e.chatShy && chatZone && !e.bokeh) {
-                const ax = e.x - chatZone.cx;
-                const ay = e.y - chatZone.cy;
-                const al = Math.hypot(ax, ay);
-                if (al > 1) {
-                    const away = Math.atan2(ay, ax);
-                    e.target += angleDiff(away, e.target) * 0.35;
+                // Only bias while inside/near the exclusion bubble — applied
+                // globally it herded edge animals INTO the walls ("away from
+                // zone" at the left rim points at the left wall).
+                const qx = Math.max(chatZone.x - e.x, 0, e.x - (chatZone.x + chatZone.w));
+                const qy = Math.max(chatZone.y - e.y, 0, e.y - (chatZone.y + chatZone.h));
+                const qd = Math.hypot(qx, qy);
+                const qrange = 340 * R.dpr;
+                if (qd < qrange) {
+                    const ax = e.x - chatZone.cx;
+                    const ay = e.y - chatZone.cy;
+                    const al = Math.hypot(ax, ay);
+                    if (al > 1) {
+                        const away = Math.atan2(ay, ax);
+                        const bw = 0.12 * clamp(1 - qd / qrange, 0.15, 1);
+                        e.target += angleDiff(away, e.target) * bw;
+                    }
                 }
             }
 
@@ -972,6 +983,10 @@ function mountWildlife(host) {
             let turnMul = 1;
             let crowd = 1.1;
             let fleeingNow = false;
+            // Chat-shy animals cluster at the screen edges where the zone
+            // repulsion parks them — full separation there creates a
+            // tangential vortex (the 360 spin). They barely jostle instead.
+            if (e.chatShy) crowd = 0.15;
 
             if (A.feeds && foods.length && !e.bokeh && !e.leaving) {
                 const hx = e.x + Math.cos(e.heading) * 6.5 * k * R.cell;
@@ -1137,6 +1152,9 @@ function mountWildlife(host) {
                     if (wvy * uy >= 0) dy += wvy;
                     }
                 } else {
+                    // Settled shy animals turn gently — any residual force
+                    // noise at the walls reads as a calm drift, not a spin.
+                    turnMul *= 0.5;
                     // Shy bubble: soft permanent repulsion so it cannot
                     // settle back inside the column.
                     const nx = clamp(e.x, zx, zx1);
@@ -1144,7 +1162,7 @@ function mountWildlife(host) {
                     const ox = e.x - nx;
                     const oy = e.y - ny;
                     const od = Math.hypot(ox, oy);
-                    const range = 320 * R.dpr;
+                    const range = 230 * R.dpr;
                     if (inside || od < range) {
                         let ux, uy;
                         if (od > 1) { ux = ox / od; uy = oy / od; }
@@ -1155,9 +1173,11 @@ function mountWildlife(host) {
                             ux = cx / cl; uy = cy / cl;
                         }
                         const prox = inside ? 1 : clamp(1 - od / range, 0, 1);
-                        // Gentle floor: keeps the exclusion seam sealed
-                        // without herding animals into the screen edges.
-                        const w = 2.4 + 5.6 * prox;
+                        // Weight dies smoothly to ZERO at the bubble rim:
+                        // a nonzero floor kept pushing animals outward until
+                        // the wall caught them, parking them on the rim where
+                        // bubble-vs-wall force fighting caused the spins.
+                        const w = inside ? 8 : (2 + 5 * prox) * clamp(prox * 3, 0, 1);
                         dx += ux * w;
                         dy += uy * w;
                         boost *= 1 + 0.5 * prox;
@@ -1165,15 +1185,40 @@ function mountWildlife(host) {
                     // Permanent soft wall for shy animals: the bubble pushes
                     // them toward the screen edges — without this they hug
                     // the border and wrap-teleport off-screen.
-                    const sw = 140 * R.dpr;
-                    if (e.x < sw) dx += ((sw - e.x) / sw) * 9;
-                    else if (e.x > R.W - sw) dx -= ((e.x - (R.W - sw)) / sw) * 9;
-                    if (e.y < sw) dy += ((sw - e.y) / sw) * 9;
-                    else if (e.y > R.H - sw) dy -= ((e.y - (R.H - sw)) / sw) * 9;
+                    const sw = 100 * R.dpr;
+                    if (e.x < sw) dx += ((sw - e.x) / sw) * 16;
+                    else if (e.x > R.W - sw) dx -= ((e.x - (R.W - sw)) / sw) * 16;
+                    if (e.y < sw) dy += ((sw - e.y) / sw) * 16;
+                    else if (e.y > R.H - sw) dy -= ((e.y - (R.H - sw)) / sw) * 16;
+                    // Corner pocket: near a canvas corner the "away from
+                    // zone" course points INTO the corner while the edge
+                    // walls push back — the desired heading whipsaws and
+                    // the animal spins in place. Push diagonally inward so
+                    // it slides along the edge toward open space instead.
+                    const cm = 230 * R.dpr;
+                    for (const [ccx, ccy] of CORNERS) {
+                        const cdx = e.x - ccx;
+                        const cdy = e.y - ccy;
+                        const cd = Math.hypot(cdx, cdy);
+                        if (cd > 0 && cd < cm) {
+                            const cw = Math.pow((cm - cd) / cm, 0.7) * 18;
+                            dx += (cdx / cd) * cw;
+                            dy += (cdy / cd) * cw;
+                        }
+                    }
                 }
             }
 
-            const desired = Math.atan2(dy, dx);
+            let desired = Math.atan2(dy, dx);
+            // Force dead-zone: where opposing shy/wall forces cancel, the
+            // net vector is ~0 and atan2 flips ~180°/frame — the animal
+            // spins in place. Below the threshold keep the previous desired
+            // heading so it keeps flying out of the pocket instead.
+            if (e.chatShy && !e.bokeh) {
+                const fm = Math.hypot(dx, dy);
+                if (fm < 1.4) desired = e.heading;
+            }
+            e._dbgForce = { dx, dy, desired, t: e.target };
             const err = angleDiff(desired, e.heading);
             const turn = A.turn * turnMul * dt;
             e.heading += clamp(err, -turn, turn);
@@ -1456,7 +1501,8 @@ function mountWildlife(host) {
         W: R.W, H: R.H, dpr: R.dpr, simTime,
         chatZone: chatZone ? { ...chatZone } : null,
         entities: entities.map((e) => ({
-            id: e.A.id, x: e.x, y: e.y, heading: e.heading,
+            id: e.A.id, x: e.x, y: e.y, heading: e.heading, target: e.target,
+            f: e._dbgForce ? { dx: +e._dbgForce.dx.toFixed(2), dy: +e._dbgForce.dy.toFixed(2), desired: +e._dbgForce.desired.toFixed(2) } : null,
             fleeing: e.fleeUntil !== undefined && simTime < e.fleeUntil,
             shy: !!e.chatShy, leaving: e.leaving, bokeh: e.bokeh,
             goal: e.fleeGoal ? { x: Math.round(e.fleeGoal.x), y: Math.round(e.fleeGoal.y) } : null,
