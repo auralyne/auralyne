@@ -536,41 +536,111 @@ impl ApiClient {
     }
 
     /// POST the chat request and return the raw SSE byte stream.
+    /// Retries transient failures (429 rate limit, 5xx, connect errors)
+    /// with exponential backoff — free-tier providers routinely throttle
+    /// agentic loops that fire one request per tool iteration.
     async fn open_stream(
         &self,
         url: &str,
         body: &serde_json::Value,
         thinking: bool,
+        generation_cancelled: &Arc<TokioMutex<bool>>,
     ) -> Result<impl Stream<Item = Result<bytes::Bytes, reqwest::Error>> + Unpin> {
-        // Headers can take a while on queued free-tier models; cap the
-        // wait so a dead endpoint surfaces an error instead of hanging
-        // until the global 600s timeout.
-        let send = self
-            .apply_headers(self.client.post(url), thinking)
-            .json(body)
-            .send();
-        let resp = match tokio::time::timeout(std::time::Duration::from_secs(120), send).await {
-            Ok(Ok(r)) => r,
-            Ok(Err(e)) => {
-                return Err(anyhow::anyhow!("provider request failed: {}", e));
+        const MAX_ATTEMPTS: u32 = 4;
+        let mut attempt = 0u32;
+        loop {
+            attempt += 1;
+            // Headers can take a while on queued free-tier models; cap the
+            // wait so a dead endpoint surfaces an error instead of hanging
+            // until the global 600s timeout.
+            let send = self
+                .apply_headers(self.client.post(url), thinking)
+                .json(body)
+                .send();
+            let resp = match tokio::time::timeout(std::time::Duration::from_secs(120), send).await {
+                Ok(Ok(r)) => r,
+                Ok(Err(e)) => {
+                    if attempt < MAX_ATTEMPTS && is_retryable_reqwest_error(&e) {
+                        if self
+                            .sleep_before_retry(attempt, generation_cancelled, None)
+                            .await
+                        {
+                            continue;
+                        }
+                        return Err(anyhow::anyhow!("generation cancelled"));
+                    }
+                    return Err(anyhow::anyhow!("provider request failed: {}", e));
+                }
+                Err(_) => {
+                    if attempt < MAX_ATTEMPTS {
+                        if self.sleep_before_retry(attempt, generation_cancelled, None).await {
+                            continue;
+                        }
+                        return Err(anyhow::anyhow!("generation cancelled"));
+                    }
+                    return Err(anyhow::anyhow!(
+                        "Le fournisseur n'a pas répondu sous 120s (file d'attente probable — réessaie ou change de modèle)"
+                    ));
+                }
+            };
+            let status = resp.status();
+            if status.is_success() {
+                return Ok(resp.bytes_stream());
             }
-            Err(_) => {
-                return Err(anyhow::anyhow!(
-                    "Le fournisseur n'a pas répondu sous 120s (file d'attente probable — réessaie ou change de modèle)"
-                ));
-            }
-        };
-        let status = resp.status();
-        if !status.is_success() {
+            let retry_after = resp
+                .headers()
+                .get(reqwest::header::RETRY_AFTER)
+                .and_then(|v| v.to_str().ok())
+                .and_then(|v| v.parse::<u64>().ok());
             let text = resp.text().await.unwrap_or_default();
+            let code = status.as_u16();
+            let retryable = matches!(code, 429 | 500 | 502 | 503 | 504);
+            if retryable && attempt < MAX_ATTEMPTS {
+                println!(
+                    "[API] provider returned {} — retrying (attempt {}/{})",
+                    code, attempt, MAX_ATTEMPTS
+                );
+                if self
+                    .sleep_before_retry(attempt, generation_cancelled, retry_after)
+                    .await
+                {
+                    continue;
+                }
+                return Err(anyhow::anyhow!("generation cancelled"));
+            }
             let msg = extract_provider_error(&text).unwrap_or_else(|| text.clone());
             return Err(anyhow::anyhow!(
                 "{} — {}",
-                status_hint(status.as_u16()),
+                status_hint(code),
                 truncate_str(&msg, 500)
             ));
         }
-        Ok(resp.bytes_stream())
+    }
+
+    /// Backoff between stream-open retries: honours Retry-After when the
+    /// provider sends one, otherwise 2s/4s/8s. Returns false when the user
+    /// cancelled during the wait.
+    async fn sleep_before_retry(
+        &self,
+        attempt: u32,
+        generation_cancelled: &Arc<TokioMutex<bool>>,
+        retry_after_secs: Option<u64>,
+    ) -> bool {
+        let delay = retry_after_secs
+            .unwrap_or(0)
+            .max(2u64.saturating_pow(attempt.min(4)))
+            .min(30);
+        let deadline = Instant::now() + std::time::Duration::from_secs(delay);
+        loop {
+            if *generation_cancelled.lock().await {
+                return false;
+            }
+            let now = Instant::now();
+            if now >= deadline {
+                return true;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(500).min(deadline - now)).await;
+        }
     }
 
     /// Same signature as LlamaClient::generate_stream.
@@ -662,7 +732,9 @@ impl ApiClient {
             enable_thinking
         );
 
-        let byte_stream = self.open_stream(&url, &body, thinking).await?;
+        let byte_stream = self
+            .open_stream(&url, &body, thinking, &generation_cancelled)
+            .await?;
         let events = self.event_stream_decoded(byte_stream);
 
         consume_events(
@@ -852,6 +924,12 @@ fn extract_provider_error(text: &str) -> Option<String> {
                 .and_then(|e| e.as_str())
                 .map(String::from)
         })
+}
+
+/// Network-level failures worth retrying: connect timeouts, DNS hiccups,
+/// connection resets. Request-build errors are not.
+fn is_retryable_reqwest_error(e: &reqwest::Error) -> bool {
+    e.is_connect() || e.is_timeout()
 }
 
 fn truncate_str(s: &str, n: usize) -> String {
