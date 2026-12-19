@@ -208,22 +208,24 @@
         </div>
         <!-- Main Chat Area -->
         <div class="chat-container">
-            <!-- Botanical atmosphere: persists in chat, recedes on conversation -->
+            <!-- Pixel atmosphere: persists in chat, recedes on conversation -->
             <div class="botanical-layer" aria-hidden="true">
-                <img class="scene-backdrop" src="/src/assets/botanical/conservatory-bg.webp" alt="" draggable="false">
-                <div class="botanical-mist botanical-mist--bl"></div>
-                <div class="botanical-mist botanical-mist--br"></div>
+                <div class="scene-backdrop"></div>
+                <div class="pixel-band pixel-band--a"></div>
+                <div class="pixel-band pixel-band--b"></div>
+                <div class="pixel-band pixel-band--c"></div>
+                <div class="pixel-floor"></div>
                 <div class="mote-field">
-                    <span class="mote" style="left:14%; top:76%; width:2px; height:2px; animation-duration:15s; animation-delay:-3s;"></span>
-                    <span class="mote" style="left:26%; top:86%; width:2px; height:2px; animation-duration:18s; animation-delay:-8s;"></span>
-                    <span class="mote" style="left:38%; top:70%; width:2px; height:2px; animation-duration:13s; animation-delay:-5s;"></span>
-                    <span class="mote" style="left:50%; top:80%; width:2px; height:2px; animation-duration:16s; animation-delay:-1s;"></span>
-                    <span class="mote" style="left:62%; top:62%; width:2px; height:2px; animation-duration:12s; animation-delay:-9s;"></span>
-                    <span class="mote" style="left:74%; top:84%; width:2px; height:2px; animation-duration:14s; animation-delay:-4s;"></span>
-                    <span class="mote" style="left:86%; top:68%; width:2px; height:2px; animation-duration:13s; animation-delay:-6s;"></span>
-                    <span class="mote" style="left:92%; top:50%; width:2px; height:2px; animation-duration:17s; animation-delay:-11s;"></span>
-                    <span class="mote" style="left:8%; top:52%; width:2px; height:2px; animation-duration:19s; animation-delay:-13s;"></span>
-                    <span class="mote" style="left:58%; top:46%; width:2px; height:2px; animation-duration:15s; animation-delay:-14s;"></span>
+                    <span class="mote" style="left:14%; top:76%; width:3px; height:3px; animation-duration:15s; animation-delay:-3s;"></span>
+                    <span class="mote" style="left:26%; top:86%; width:3px; height:3px; animation-duration:18s; animation-delay:-8s;"></span>
+                    <span class="mote" style="left:38%; top:70%; width:3px; height:3px; animation-duration:13s; animation-delay:-5s;"></span>
+                    <span class="mote" style="left:50%; top:80%; width:3px; height:3px; animation-duration:16s; animation-delay:-1s;"></span>
+                    <span class="mote" style="left:62%; top:62%; width:3px; height:3px; animation-duration:12s; animation-delay:-9s;"></span>
+                    <span class="mote" style="left:74%; top:84%; width:3px; height:3px; animation-duration:14s; animation-delay:-4s;"></span>
+                    <span class="mote" style="left:86%; top:68%; width:3px; height:3px; animation-duration:13s; animation-delay:-6s;"></span>
+                    <span class="mote" style="left:92%; top:50%; width:3px; height:3px; animation-duration:17s; animation-delay:-11s;"></span>
+                    <span class="mote" style="left:8%; top:52%; width:3px; height:3px; animation-duration:19s; animation-delay:-13s;"></span>
+                    <span class="mote" style="left:58%; top:46%; width:3px; height:3px; animation-duration:15s; animation-delay:-14s;"></span>
                 </div>
             </div>
             <main class="chat-area welcome-state">
@@ -233,12 +235,11 @@
                 <div id="welcome-screen" class="welcome-screen active">
                     <div class="welcome-content">
                         <div class="welcome-heading" data-tauri-drag-region>
-                            <div class="welcome-halo welcome-halo--inner" aria-hidden="true"></div>
-                            <div class="welcome-halo welcome-halo--outer" aria-hidden="true"></div>
+                            <img class="welcome-pixel-sun" src="/src/assets/pixel/sun.svg" alt="" draggable="false">
                             <p class="welcome-greeting" id="welcome-greeting">Good evening.</p>
-                            <h1 class="welcome-title" data-i18n>What will you grow today?</h1>
-                            <p class="welcome-subtitle" data-i18n>A quiet space for ideas, discoveries and creations.</p>
-                            <p class="welcome-signature" data-i18n>Ideas take root here.</p>
+                            <h1 class="welcome-title" data-i18n>What will you create today?</h1>
+                            <p class="welcome-subtitle" data-i18n>A bright space for ideas, discoveries and creations.</p>
+                            <p class="welcome-signature" data-i18n>Built pixel by pixel.</p>
                         </div>
                         <div class="welcome-input-container">
                             <div class="welcome-chips">
@@ -465,29 +466,30 @@
             </div>
         </div>
 
-        <!-- Foreground botanical layer: global (outside chat-container) so it
+        <!-- Foreground pixel layer: global (outside chat-container) so it
              stays rendered above the sidebar on every page, including the
              Settings and Marketplace overlays. -->
-        <!-- Ambient chromatic wash: a deep sage atmosphere over the whole
-             scene so black never meets green abruptly — every transition
-             is a long, continuous oklch gradient. -->
+        <!-- Ambient chromatic wash: a deep ink atmosphere over the whole
+             scene with Mistral-orange/yellow/lime aurora patches. -->
         <div class="ambient-glow" aria-hidden="true"></div>
         <div class="leaf-scene" aria-hidden="true">
-            <div class="leaf-halo leaf-halo--right"></div>
-            <!-- Mid-ground: two large ferns rooted in the lower corners -->
-            <img class="botanical-img fern-side-l" src="/src/assets/botanical/leaf-4.webp" alt="" draggable="false">
-            <img class="botanical-img fern-canopy-tr" src="/src/assets/botanical/leaf-3.webp" alt="" draggable="false">
-            <img class="botanical-img fern-under-l" src="/src/assets/botanical/leaf-4.webp" alt="" draggable="false">
-            <img class="botanical-img fern-under-r" src="/src/assets/botanical/leaf-2.webp" alt="" draggable="false">
-            <img class="botanical-img fern-near-l" src="/src/assets/botanical/leaf-2.webp" alt="" draggable="false">
-            <div class="botanical-main-right">
-                <img class="botanical-main-right-img" src="/src/assets/botanical/leaf-3.webp" alt="" draggable="false">
-            </div>
-            <!-- Foreground: closest leaves, slight blur for depth -->
-            <img class="botanical-img fern-fg-br" src="/src/assets/botanical/leaf-2.webp" alt="" draggable="false">
-            <img class="botanical-img fern-near-r" src="/src/assets/botanical/leaf-4.webp" alt="" draggable="false">
-            <img class="botanical-img botanical-main-left" src="/src/assets/botanical/leaf-1.webp" alt="" draggable="false">
-            <div class="leaf-halo leaf-halo--left"></div>
+            <!-- Hero sprite, bottom-left: the big invader -->
+            <img class="botanical-img botanical-main-left px-hero" src="/src/assets/pixel/invader.svg" alt="" draggable="false">
+            <!-- Bottom-right cluster: gem + small gem -->
+            <img class="botanical-img px-gem-main" src="/src/assets/pixel/diamond.svg" alt="" draggable="false">
+            <img class="botanical-img px-gem-sm" src="/src/assets/pixel/diamond.svg" alt="" draggable="false">
+            <!-- Top-right: bolt -->
+            <img class="botanical-img px-bolt-tr" src="/src/assets/pixel/bolt.svg" alt="" draggable="false">
+            <!-- Right edge: cursor arrow -->
+            <img class="botanical-img px-arrow-r" src="/src/assets/pixel/arrow.svg" alt="" draggable="false">
+            <!-- Plus signs -->
+            <img class="botanical-img px-plus-1" src="/src/assets/pixel/plus.svg" alt="" draggable="false">
+            <img class="botanical-img px-plus-2" src="/src/assets/pixel/plus.svg" alt="" draggable="false">
+            <!-- Sparkles scattered -->
+            <img class="botanical-img px-spark-1" src="/src/assets/pixel/spark.svg" alt="" draggable="false">
+            <img class="botanical-img px-spark-2" src="/src/assets/pixel/spark.svg" alt="" draggable="false">
+            <img class="botanical-img px-spark-3" src="/src/assets/pixel/spark.svg" alt="" draggable="false">
+            <img class="botanical-img px-spark-4" src="/src/assets/pixel/spark.svg" alt="" draggable="false">
         </div>
         <script>
             // Compute --leaf-scale before first paint (same formula as

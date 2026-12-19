@@ -1,5 +1,20 @@
 /* Auralyne Premium Style */
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('./assets/fonts/space-grotesk-var.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
 :root {
+    /* Pixel-decor palette (Mistral-inspired): warm orange, amber, lime,
+       cyan — used by the sprite scene, aurora bands and pixel bits. */
+    --px-orange: #ff5a1f;
+    --px-orange-soft: #ff8a3d;
+    --px-yellow: #ffb000;
+    --px-yellow-soft: #ffd23f;
+    --px-lime: #76b900;
+    --px-cyan: #35e0d0;
+    --px-ink: #0c0e13;
     --bg-primary: #171717;
     --bg-secondary: #171717;
     --bg-tertiary: #262626;
@@ -24,24 +39,24 @@
 
 /* ==================== Themes ====================
    dark-nature (default) = the :root palette above.
-   dark-plain         = same dark, botanical decor hidden.
-   light-nature       = light palette + botanical decor.
+   dark-plain         = same dark, pixel decor hidden.
+   light-nature       = light palette + pixel decor.
    light-plain        = light palette, no decor. */
 
-/* Plain themes: absolutely no botanical decor — no leaves, halos, mist,
-   motes, backdrop photo or ambient field, in chat AND in overlays
+/* Plain themes: absolutely no pixel decor — no sprites, bands, grid,
+   bits, backdrop sky or ambient field, in chat AND in overlays
    (.app-background is the decor clone mounted inside settings/
    marketplace pages). */
 html[data-theme="dark-plain"] .leaf-scene,
 html[data-theme="dark-plain"] .ambient-glow,
-html[data-theme="dark-plain"] .welcome-halo,
+html[data-theme="dark-plain"] .welcome-pixel-sun,
 html[data-theme="dark-plain"] .welcome-heading::before,
 html[data-theme="dark-plain"] .mote-field,
 html[data-theme="dark-plain"] .botanical-layer,
 html[data-theme="dark-plain"] .app-background,
 html[data-theme="light-plain"] .leaf-scene,
 html[data-theme="light-plain"] .ambient-glow,
-html[data-theme="light-plain"] .welcome-halo,
+html[data-theme="light-plain"] .welcome-pixel-sun,
 html[data-theme="light-plain"] .welcome-heading::before,
 html[data-theme="light-plain"] .mote-field,
 html[data-theme="light-plain"] .botanical-layer,
@@ -81,14 +96,28 @@ html[data-theme="light-nature"] .ambient-glow,
 html[data-theme="light-plain"] .ambient-glow {
     background:
         var(--noise-uri) 0 0 / 180px 180px repeat,
-        radial-gradient(in oklch 120% 90% at 18% 108%, rgba(158, 172, 138, 0.26) 0%, rgba(158, 172, 138, 0.13) 38%, rgba(158, 172, 138, 0.05) 62%, transparent 78%),
-        radial-gradient(in oklch 140% 100% at 85% -12%, rgba(214, 220, 198, 0.30) 0%, rgba(214, 220, 198, 0.14) 40%, rgba(214, 220, 198, 0.05) 64%, transparent 80%),
-        radial-gradient(in oklch 90% 60% at 50% 50%, rgba(178, 186, 156, 0.13) 0%, rgba(178, 186, 156, 0.055) 46%, transparent 70%),
+        radial-gradient(in oklch 120% 90% at 18% 108%, rgba(255, 176, 0, 0.16) 0%, rgba(255, 176, 0, 0.08) 38%, rgba(255, 176, 0, 0.03) 62%, transparent 78%),
+        radial-gradient(in oklch 140% 100% at 85% -12%, rgba(255, 138, 61, 0.14) 0%, rgba(255, 138, 61, 0.07) 40%, rgba(255, 138, 61, 0.03) 64%, transparent 80%),
+        radial-gradient(in oklch 90% 60% at 50% 50%, rgba(118, 185, 0, 0.08) 0%, rgba(118, 185, 0, 0.035) 46%, transparent 70%),
         linear-gradient(in oklch 165deg,
-            #e2e4d6 0%, #daddcd 42%, #d2d6c4 76%, #c9cdbb 100%);
+            #efe9d8 0%, #e9e2cf 42%, #e2dbc9 76%, #dcd4bf 100%);
 }
 
-/* The conservatory backdrop photo is a dark image — hide it on light. */
+/* Light-theme pixel bands: pastel-friendly variants of the aurora tiles. */
+html[data-theme="light-nature"] .pixel-band--a,
+html[data-theme="light-plain"] .pixel-band--a {
+    opacity: .5;
+}
+html[data-theme="light-nature"] .pixel-band--b,
+html[data-theme="light-plain"] .pixel-band--b {
+    opacity: .4;
+}
+html[data-theme="light-nature"] .pixel-band--c,
+html[data-theme="light-plain"] .pixel-band--c {
+    opacity: .45;
+}
+
+/* The pixel sky is a dark image — hide it on light. */
 html[data-theme="light-nature"] .scene-backdrop,
 html[data-theme="light-plain"] .scene-backdrop {
     display: none;
@@ -99,9 +128,9 @@ html[data-theme="light-nature"] .app-background-veil,
 html[data-theme="light-plain"] .app-background-veil {
     background:
         var(--noise-uri) 0 0 / 180px 180px repeat,
-        radial-gradient(in oklch 120% 90% at 50% 0%, rgba(226, 229, 214, 0.45) 0%, rgba(226, 229, 214, 0.20) 34%, rgba(226, 229, 214, 0.08) 54%, transparent 70%),
-        radial-gradient(in oklch 140% 100% at 50% 110%, rgba(140, 148, 128, 0.13) 0%, rgba(140, 148, 128, 0.065) 36%, rgba(140, 148, 128, 0.028) 58%, transparent 74%),
-        radial-gradient(in oklch 60% 45% at 50% 100%, rgba(148, 172, 126, 0.12) 0%, rgba(148, 172, 126, 0.055) 40%, rgba(148, 172, 126, 0.022) 64%, transparent 80%);
+        radial-gradient(in oklch 120% 90% at 50% 0%, rgba(255, 240, 214, 0.45) 0%, rgba(255, 240, 214, 0.20) 34%, rgba(255, 240, 214, 0.08) 54%, transparent 70%),
+        radial-gradient(in oklch 140% 100% at 50% 110%, rgba(214, 178, 120, 0.14) 0%, rgba(214, 178, 120, 0.07) 36%, rgba(214, 178, 120, 0.03) 58%, transparent 74%),
+        radial-gradient(in oklch 60% 45% at 50% 100%, rgba(255, 176, 0, 0.13) 0%, rgba(255, 176, 0, 0.06) 40%, rgba(255, 176, 0, 0.025) 64%, transparent 80%);
 }
 
 /* Code surfaces: dark slate -> soft warm gray with dark text. */
@@ -641,8 +670,36 @@ html[data-theme="light-plain"] .gpu-vram-bar {
     border-radius: 8px; border: 1px solid var(--border);
     display: block;
 }
+/* Pixel-decor previews: base field + a scatter of Mistral-palette blocks,
+   mirroring the sprite scene without needing screenshots. */
+.theme-swatch--dark-nature {
+    background-color: #101116;
+    background-image:
+        linear-gradient(#ff5a1f,#ff5a1f) 16px 46px / 16px 16px no-repeat,
+        linear-gradient(#ffb000,#ffb000) 42px 18px / 12px 12px no-repeat,
+        linear-gradient(#76b900,#76b900) 96px 42px / 14px 14px no-repeat,
+        linear-gradient(#35e0d0,#35e0d0) 120px 58px / 9px 9px no-repeat,
+        linear-gradient(#ffd23f,#ffd23f) 68px 60px / 8px 8px no-repeat,
+        linear-gradient(#ff8a3d,#ff8a3d) 30px 12px / 9px 9px no-repeat;
+}
+.theme-swatch--dark-plain {
+    background: linear-gradient(in oklch 170deg, #1a1a1c 0%, #171717 60%, #141414 100%);
+}
+.theme-swatch--light-nature {
+    background-color: #e9e2cf;
+    background-image:
+        linear-gradient(#ff5a1f,#ff5a1f) 16px 46px / 16px 16px no-repeat,
+        linear-gradient(#ffb000,#ffb000) 42px 18px / 12px 12px no-repeat,
+        linear-gradient(#76b900,#76b900) 96px 42px / 14px 14px no-repeat,
+        linear-gradient(#35e0d0,#35e0d0) 120px 58px / 9px 9px no-repeat,
+        linear-gradient(#ffd23f,#ffd23f) 68px 60px / 8px 8px no-repeat,
+        linear-gradient(#ff8a3d,#ff8a3d) 30px 12px / 9px 9px no-repeat;
+}
+.theme-swatch--light-plain {
+    background: linear-gradient(in oklch 170deg, #ece9df 0%, #e7e9de 60%, #e0e2d6 100%);
+}
 .theme-swatch--auto {
-    background: linear-gradient(135deg, #d9ddcf 0%, #d9ddcf 49%, #1a201a 51%, #1a201a 100%);
+    background: linear-gradient(135deg, #efe9d8 0%, #efe9d8 49%, #101116 51%, #101116 100%);
 }
 .theme-option.selected .theme-swatch { border-color: var(--accent); }
 .theme-option-text { display: flex; flex-direction: column; gap: 1px; }
@@ -703,67 +760,53 @@ html, body {
 .welcome-heading:before {
     content:""; position:absolute; top:-22%;
     right:-14%; bottom:-22%; left:-14%;
-    /* Rich graduated field: each glow drifts sage -> olive -> deep moss
-       across 5 stops so the zone reads as one continuous color wash. */
+    /* Warm pixel-field wash: orange / amber / lime patches drifting across
+       the heading zone — the Mistral palette replacing the old sage glow. */
     background:
         radial-gradient(in oklch ellipse 62% 55% at 50% 30%,
-            rgba(139,193,118,.10) 0%, rgba(135,182,112,.06) 26%,
-            rgba(128,168,106,.032) 48%, rgba(120,154,98,.014) 68%,
-            rgba(112,142,92,.005) 82%, transparent 92%),
+            rgba(255,138,61,.13) 0%, rgba(255,122,47,.08) 26%,
+            rgba(255,138,61,.04) 48%, rgba(255,138,61,.018) 68%,
+            rgba(255,138,61,.006) 82%, transparent 92%),
         radial-gradient(in oklch ellipse 46% 42% at 72% 60%,
-            rgba(150,190,122,.07) 0%, rgba(140,176,114,.042) 28%,
-            rgba(130,162,106,.022) 52%, rgba(118,148,98,.01) 72%,
+            rgba(255,176,0,.10) 0%, rgba(255,170,30,.06) 28%,
+            rgba(255,170,30,.03) 52%, rgba(255,170,30,.012) 72%,
             transparent 86%),
         radial-gradient(in oklch ellipse 34% 30% at 18% 66%,
-            rgba(155,188,120,.055) 0%, rgba(142,172,110,.03) 34%,
-            rgba(128,156,102,.014) 60%, transparent 80%);
+            rgba(118,185,0,.08) 0%, rgba(110,172,0,.045) 34%,
+            rgba(100,158,0,.02) 60%, transparent 80%);
     filter:blur(30px); pointer-events:none;
     z-index:-1;
 }
 
-.welcome-halo {
-    position:absolute; left:50%; top:50%; border-radius:50%;
-    pointer-events:none; z-index:-1; transform:translate(-50%,-50%);
+/* Pixel sun: the new welcome mark — a chunky raster disc that spins in
+   discrete steps like an 8-bit sprite. Replaces the old breathing halos. */
+.welcome-pixel-sun {
+    position:absolute; left:50%; top:30%; z-index:-1;
+    width:clamp(96px, 12vw, 148px); height:auto;
+    transform:translate(-50%,-50%);
+    opacity:0; pointer-events:none;
+    filter:drop-shadow(0 0 26px rgba(255,176,0,.30));
+    animation:
+        sunSpin 16s steps(32) infinite,
+        sunFadeIn .9s ease-out .05s forwards;
 }
-
-.welcome-halo--inner {
-    width:320px; height:320px;
-    background:radial-gradient(in oklch circle,
-        rgba(139,193,118,.26) 0%, rgba(134,180,112,.15) 30%,
-        rgba(126,166,106,.07) 52%, rgba(118,152,98,.028) 70%,
-        rgba(110,140,92,.01) 82%, transparent 90%);
-    animation:haloBreathe 8s ease-in-out infinite;
+@keyframes sunSpin {
+    to { rotate:360deg; }
 }
-
-.welcome-halo--outer {
-    width:600px; height:600px;
-    background:radial-gradient(in oklch circle,
-        rgba(139,193,118,.12) 0%, rgba(133,178,110,.065) 34%,
-        rgba(124,162,102,.03) 58%, rgba(114,148,94,.012) 74%,
-        transparent 86%);
-    animation:haloBreathe 8s ease-in-out infinite;
-    animation-delay:-4s;
-}
-
-@keyframes haloBreathe {
-    0%,100% {
-        opacity:.55;
-        transform:translate(-50%,-50%) scale(1);
-    }
-    50% {
-        opacity:.9;
-        transform:translate(-50%,-50%) scale(1.035);
-    }
+@keyframes sunFadeIn {
+    from { opacity:0; }
+    to   { opacity:.95; }
 }
 
 .welcome-greeting {
     font-size:12.5px; font-weight:600; letter-spacing:.3em;
-    text-transform:uppercase; color:#8bc176b8; margin:0 0 18px;
+    text-transform:uppercase; color:var(--px-orange-soft); margin:0 0 18px;
     opacity:0; animation:welcomeTextFadeIn .6s ease-out .3s forwards;
 }
 
 .welcome-title {
-    font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,Times New Roman,serif; font-size:clamp(40px,5.2vw,56px); font-weight:500;
+    font-family:'Space Grotesk','Segoe UI',system-ui,-apple-system,sans-serif;
+    font-size:clamp(40px,5.2vw,56px); font-weight:600;
     color:var(--text-primary); margin:0 0 14px; opacity:0;
     animation:welcomeTextFadeIn .7s ease-out .45s forwards; letter-spacing:-.02em; line-height:1.12;
 }
@@ -774,7 +817,9 @@ html, body {
 }
 
 .welcome-signature {
-    font-size:11.5px; font-weight:500; color:#8bc176b3;
+    font-size:11.5px; font-weight:600;
+    background:linear-gradient(90deg,var(--px-orange) 0%,var(--px-yellow) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
     letter-spacing:.32em; text-transform:uppercase; margin:0 0 10px;
     opacity:0; animation:welcomeTextFadeIn .6s ease-out .72s forwards;
 }
@@ -809,25 +854,23 @@ html, body {
     transition:opacity 1.1s cubic-bezier(.4,0,.2,1);
 }
 
-/* Ambient atmosphere: large, ultra-soft sage washes give the whole scene a
-   continuous chromatic gradient — the "black" is never pure #171717, so
-   green elements and glows dissolve into it instead of banding against it.
-   Five-stop oklch ramps keep every transition perceptually smooth. */
+/* Ambient atmosphere: deep ink field with Mistral-palette aurora patches —
+   orange lower-left, amber upper-right, lime center. Interpolating real
+   colors (not alpha over black) keeps every transition band-free. */
 .ambient-glow {
     position:fixed; top:-2%; right:-2%;
     bottom:-2%; left:-2%; z-index:2;
     pointer-events:none;
-    /* Opaque deep-green field: interpolating real colors (not alpha over
-       black) gives a continuous chromatic ramp with no quantization bands —
-       every stop is a slightly different dark sage, drifting hue slowly. */
     background:
         var(--noise-uri) 0 0 / 180px 180px repeat,
-        radial-gradient(in oklch 120% 90% at 50% 115%,
-            #1b1e1a 0%, #161a15 30%, #12160f 55%, #0e120c 78%, #0b0e0a 100%),
-        radial-gradient(in oklch 90% 70% at 8% -8%,
-            #1a1d18 0%, #151813 38%, #10140e 68%, #0c100a 100%),
+        radial-gradient(in oklch 120% 90% at 12% 112%,
+            #1c130e 0%, #171310 30%, #12100d 55%, #0e0c0a 78%, #0b0a08 100%),
+        radial-gradient(in oklch 90% 70% at 88% -8%,
+            #181410 0%, #131109 38%, #0f0d08 68%, #0b0a07 100%),
+        radial-gradient(in oklch 80% 60% at 55% 45%,
+            rgba(255,138,61,.05) 0%, rgba(255,138,61,.02) 40%, transparent 70%),
         linear-gradient(in oklch 165deg,
-            #181b16 0%, #141810 30%, #10130d 62%, #0c0f0a 100%);
+            #14151a 0%, #101116 30%, #0d0e12 62%, #0a0b0e 100%);
 }
 
 /* The ambient field is opaque: it must never paint above the overlay
@@ -940,33 +983,6 @@ html.auralyne-leaves-held .scene-backdrop {
     visibility: hidden;
 }
 
-/* Diffuse sage halos behind the two main illustrations: independent light,
-   no visible circle, no border, no neon. */
-.leaf-halo {
-    position:absolute; border-radius:50%;
-    pointer-events:none; filter:blur(90px);
-    /* Single perceptual falloff: no intermediate rings, the alpha curve
-       reaches zero gradually so no edge is ever visible. */
-    /* One radial, hue drifting sage -> olive across the falloff: the oklch
-       interpolation carries the tint change smoothly — no seam. */
-    background:radial-gradient(in oklch ellipse,
-        rgba(139,193,118,.13) 0%,
-        rgba(134,178,110,.06) 34%,
-        rgba(128,162,104,.028) 58%,
-        rgba(122,152,98,.01) 74%,
-        transparent 84%);
-}
-
-.leaf-halo--left {
-    width:58vmin; height:58vmin;
-    left:-12vmin; bottom:-18vmin;
-}
-
-.leaf-halo--right {
-    width:50vmin; height:50vmin;
-    right:-14vmin; bottom:-16vmin;
-}
-
 .botanical-img {
     position:absolute; display:block; object-fit:contain;
     pointer-events:none; -webkit-user-select:none; user-select:none;
@@ -1030,12 +1046,20 @@ html.auralyne-leaves-held .scene-backdrop {
     }
 }
 
+/* Pixel sky: the deep-ink base layer of the chat atmosphere — flat color
+   fields with a faint dither, no photo. Fades in with the scene. */
 .scene-backdrop {
     position:absolute; top:0; right:0;
     bottom:0; left:0; width:100%;
-    height:100%; object-fit:cover; opacity:0;
+    height:100%; opacity:0;
     pointer-events:none; -webkit-user-select:none; user-select:none;
-    -webkit-mask-image:radial-gradient(ellipse 112% 82% at 50% 40%,transparent 32%,black 68%); mask-image:radial-gradient(ellipse 112% 82% at 50% 40%,transparent 32%,black 68%); animation:backdropReveal 2.4s ease-out .15s forwards;
+    background:
+        var(--noise-uri) 0 0 / 180px 180px repeat,
+        radial-gradient(in oklch 130% 85% at 50% 118%,
+            #171310 0%, #131109 42%, #0f0d0a 72%, #0c0a08 100%),
+        linear-gradient(in oklch 168deg,
+            #101116 0%, #0e1014 45%, #0b0d11 100%);
+    animation:backdropReveal 2.4s ease-out .15s forwards;
 }
 
 @keyframes backdropReveal {
@@ -1043,87 +1067,79 @@ html.auralyne-leaves-held .scene-backdrop {
         opacity:0;
     }
     to {
-        opacity:.9;
+        opacity:1;
     }
 }
 
-/* ===== Enchanted conservatory composition =====
-   Three depth planes: distant silhouettes (backdrop webp), detailed
-   mid-ground illustrations, and a few close foreground leaves. */
-
-/* Sage mist pooled in the lower corners — atmospheric depth layer */
-.botanical-mist {
+/* Pixel aurora bands: chunky raster tiles (data-URI SVG pixel blocks) laid
+   as rotated stripes and masked into soft clouds — literal pixels of
+   Mistral orange/amber and lime/cyan drifting behind the sprites. */
+.pixel-band {
     position:absolute; border-radius:50%;
-    filter:blur(70px); pointer-events:none;
+    pointer-events:none; -webkit-user-select:none; user-select:none;
+    -webkit-mask-image:radial-gradient(ellipse 75% 62% at 50% 50%, black 18%, transparent 74%);
+    mask-image:radial-gradient(ellipse 75% 62% at 50% 50%, black 18%, transparent 74%);
 }
-.botanical-mist--bl {
-    width:58vmax; height:40vmax;
-    left:-20vmax; bottom:-24vmax;
-    background:radial-gradient(in oklch ellipse,
-        rgba(140,160,100,.10) 0%,
-        rgba(140,160,100,.042) 42%,
-        rgba(140,160,100,.014) 66%,
-        rgba(120,140,88,.006) 78%,
-        transparent 82%);
+.pixel-band--a {
+    width:130vmax; height:80vmax; left:-38vmax; top:-30vmax;
+    transform:rotate(-16deg);
+    opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg%3E%3Crect x='8' y='12' width='18' height='18' fill='%23ff5a1f'/%3E%3Crect x='42' y='6' width='12' height='12' fill='%23ffb000'/%3E%3Crect x='70' y='22' width='20' height='16' fill='%23ff5a1f'/%3E%3Crect x='16' y='46' width='12' height='20' fill='%23ffb000'/%3E%3Crect x='52' y='42' width='16' height='16' fill='%23ff8a3d'/%3E%3Crect x='82' y='56' width='12' height='12' fill='%23ffb000'/%3E%3Crect x='28' y='74' width='20' height='16' fill='%23ff5a1f'/%3E%3Crect x='62' y='70' width='12' height='20' fill='%23ffb000'/%3E%3Crect x='4' y='34' width='10' height='10' fill='%23ffd23f'/%3E%3Crect x='88' y='8' width='8' height='14' fill='%23ff8a3d'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:96px 96px;
 }
-.botanical-mist--br {
-    width:52vmax; height:38vmax;
-    right:-18vmax; bottom:-22vmax;
-    background:radial-gradient(in oklch ellipse,
-        rgba(110,160,120,.095) 0%,
-        rgba(110,160,120,.04) 42%,
-        rgba(110,160,120,.014) 66%,
-        rgba(96,140,104,.006) 78%,
-        transparent 82%);
+.pixel-band--b {
+    width:120vmax; height:74vmax; right:-36vmax; top:-20vmax;
+    transform:rotate(13deg);
+    opacity:.42;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg%3E%3Crect x='14' y='10' width='14' height='14' fill='%23ffb000'/%3E%3Crect x='48' y='4' width='20' height='16' fill='%23ff5a1f'/%3E%3Crect x='80' y='18' width='12' height='12' fill='%23ffb000'/%3E%3Crect x='6' y='44' width='18' height='16' fill='%23ff8a3d'/%3E%3Crect x='40' y='40' width='12' height='20' fill='%23ff5a1f'/%3E%3Crect x='70' y='52' width='16' height='16' fill='%23ffb000'/%3E%3Crect x='24' y='72' width='12' height='12' fill='%23ffd23f'/%3E%3Crect x='56' y='70' width='20' height='14' fill='%23ff5a1f'/%3E%3Crect x='88' y='40' width='8' height='18' fill='%23ff8a3d'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:96px 96px;
 }
-
-/* Mid-ground left: small frond at the edge, mid-height — lateral accent */
-.fern-side-l {
-    --leaf-o: 1; --sway-a: 1.4deg; --sway-b: -.9deg;
-    left:-5vw; top:32vh; height:clamp(160px,calc(346px * var(--leaf-scale,1)),360px);
-    filter:blur(2px) brightness(1.03);
-    transform-origin:50% 100%;
-    animation:botanicalRevealL 2.6s cubic-bezier(.25,.8,.3,1) .6s both,botanicalSway 26s ease-in-out 3.1s infinite both;
+.pixel-band--c {
+    width:110vmax; height:70vmax; left:-20vmax; bottom:-34vmax;
+    transform:rotate(-9deg);
+    opacity:.38;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg%3E%3Crect x='10' y='14' width='16' height='16' fill='%2376b900'/%3E%3Crect x='44' y='6' width='12' height='12' fill='%2335e0d0'/%3E%3Crect x='72' y='24' width='18' height='14' fill='%2376b900'/%3E%3Crect x='18' y='48' width='12' height='18' fill='%2312a594'/%3E%3Crect x='50' y='44' width='16' height='16' fill='%2376b900'/%3E%3Crect x='82' y='58' width='12' height='12' fill='%2335e0d0'/%3E%3Crect x='30' y='76' width='18' height='14' fill='%2312a594'/%3E%3Crect x='64' y='72' width='12' height='18' fill='%2376b900'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:96px 96px;
 }
 
-/* Mid-ground top-right: leaf-2 canopy entering from the corner */
-.fern-canopy-tr {
-    --leaf-o: 1; --sway-a: 1.6deg; --sway-b: 4deg; --leaf-tilt: 2deg;
-    top:-32vh; right:-6vw; height:clamp(170px,calc(340px * var(--leaf-scale,1)),360px);
-    transform-origin:50% 100%; scale:-1 -1;
-    animation:botanicalRevealTRF 2.6s cubic-bezier(.25,.8,.3,1) .8s both,botanicalSway 23s ease-in-out 4.4s infinite both;
+/* Pixel floor: a faint perspective grid rising from the bottom edge —
+   scanlines receding toward a warm horizon glow. */
+.pixel-floor {
+    position:absolute; left:-25%; right:-25%; bottom:-8%;
+    height:38%; pointer-events:none;
+    -webkit-user-select:none; user-select:none;
+    background:
+        repeating-linear-gradient(to top,
+            rgba(255,138,61,.13) 0 2px,
+            transparent 2px 44px),
+        radial-gradient(ellipse 62% 90% at 50% 0%,
+            rgba(255,176,0,.10) 0%, rgba(255,176,0,.04) 46%, transparent 74%);
+    transform:perspective(420px) rotateX(63deg);
+    transform-origin:50% 100%;
+    -webkit-mask-image:linear-gradient(to top, black 22%, transparent 90%);
+    mask-image:linear-gradient(to top, black 22%, transparent 90%);
 }
 
-/* Understory: two small pieces nested at the fern bases */
-.fern-under-l {
-    --leaf-o: 1; --sway-a: 1.2deg; --sway-b: -.8deg;
-    left:-4vw; bottom:-8vh; height:clamp(280px,calc(518px * var(--leaf-scale,1)),580px);
-    filter:blur(5px) brightness(1.03) drop-shadow(0 0 45px rgba(110,152,96,.2));
-    transform-origin:50% 100%;
-    animation:botanicalRevealL 2.6s cubic-bezier(.25,.8,.3,1) .9s both,botanicalSway 21s ease-in-out 2.6s infinite both;
-}
-.fern-under-r {
-    --leaf-o: 1; --sway-a: -1.2deg; --sway-b: .8deg;
-    right:-9vw; bottom:-8vh; height:clamp(280px,calc(518px * var(--leaf-scale,1)),580px);
-    scale:-1 1; filter:blur(5px) brightness(1.03) drop-shadow(0 0 45px rgba(110,152,96,.2));
-    transform-origin:50% 100%;
-    animation:botanicalRevealRF 2.6s cubic-bezier(.25,.8,.3,1) 1s both,botanicalSway 25s ease-in-out 5.2s infinite both;
-}
+/* ===== Pixel sprite composition =====
+   Chunky raster sprites scattered across the scene — one hero invader,
+   a gem cluster bottom-right, a bolt up top, a cursor arrow on the
+   right edge, plus signs and sparkles. Same choreography as the old
+   fern scene: staggered corner entrances + stepped (choppy) sway so
+   the sprites move like 8-bit sprites, not smooth illustrations. */
 
-/* Hero fern, bottom-left: large, cropped by left and bottom edges.
-   Lives in .leaf-scene like every other leaf — behind the sidebar. */
-.botanical-main-left {
-    --leaf-o: 1; --sway-a: 1.8deg; --sway-b: -1.2deg; --sway-y: -6px;
-    left:-4vw; bottom:-10vh;
-    height:clamp(320px,calc(670px * var(--leaf-scale,1)),700px); width:auto;
+/* Hero invader, bottom-left: largest sprite, cropped by left/bottom edges */
+.px-hero {
+    --leaf-o: 1; --sway-a: 1.5deg; --sway-b: -1deg; --sway-y: -5px;
+    left:-3vw; bottom:-9vh;
+    height:clamp(300px,calc(600px * var(--leaf-scale,1)),660px); width:auto;
     transform-origin:50% 100%;
-    filter:brightness(1.05) drop-shadow(0 0 60px rgba(110,152,96,.28));
+    filter:drop-shadow(0 0 34px rgba(118,185,0,.30));
     transition:opacity .45s ease;
-    animation:botanicalRevealBL 3s cubic-bezier(.25,.8,.3,1) 1.2s both,botanicalSway 17s ease-in-out 1.6s infinite both;
+    animation:botanicalRevealBL 3s cubic-bezier(.25,.8,.3,1) 1.2s both,botanicalSway 16s steps(10) 1.6s infinite both;
 }
 
 /* Its bulk reaches past the sidebar fade zone, so while the side panel is
-   open (neither collapsed rail nor icon rail) it would be the only leaf
+   open (neither collapsed rail nor icon rail) it would be the only sprite
    still visible on the left — hide it like its neighbours. It fades back
    when the panel closes. !important beats the reveal animation's fill. */
 #app:not(:has(.sidebar.collapsed)):not(:has(.sidebar.rail)) .botanical-main-left,
@@ -1131,44 +1147,96 @@ html.auralyne-leaves-held .scene-backdrop {
     opacity: 0 !important;
 }
 
-/* Hero fern, bottom-right: different illustration, different size and crop */
-.botanical-main-right {
-    position:absolute; right:-10vw; bottom:-11vh; z-index:1;
-    height:clamp(300px,calc(626px * var(--leaf-scale,1)),660px); aspect-ratio:843 / 1264; pointer-events:none;
-    -webkit-user-select:none; user-select:none;
-}
-.botanical-main-right-img {
-    --leaf-o: 1; --sway-a: -1.6deg; --sway-b: 1.4deg; --sway-y: -5px;
-    display:block; width:100%; height:100%; object-fit:contain; scale:-1 1;
-    transform-origin:50% 100%; opacity:0;
-    animation:botanicalRevealBRF 2.8s cubic-bezier(.25,.8,.3,1) .7s both,botanicalSway 19s ease-in-out 1.9s infinite both;
-    filter:brightness(1.04) drop-shadow(0 0 55px rgba(110,152,96,.25)); pointer-events:none; -webkit-user-select:none;
-    user-select:none; -webkit-user-drag:none;
+/* Hero gem, bottom-right: big diamond entering from the corner */
+.px-gem-main {
+    --leaf-o: 1; --sway-a: -1.4deg; --sway-b: 1.1deg; --sway-y: -4px;
+    right:-7vw; bottom:-9vh;
+    height:clamp(190px,calc(400px * var(--leaf-scale,1)),440px); width:auto;
+    transform-origin:50% 100%;
+    filter:drop-shadow(0 0 30px rgba(53,224,208,.26));
+    animation:botanicalRevealBR 2.8s cubic-bezier(.25,.8,.3,1) .7s both,botanicalSway 18s steps(11) 1.9s infinite both;
 }
 
-/* Foreground: closest leaf, slight blur — photographic depth */
-.fern-fg-br {
-    --leaf-o: 1; --sway-a: -1.8deg; --sway-b: 1.2deg; z-index:2;
-    right:-11vw; bottom:-10vh; height:clamp(140px,calc(281px * var(--leaf-scale,1)),300px);
-    scale:-1 1;
+/* Small gem resting near the bottom edge, right of center */
+.px-gem-sm {
+    --leaf-o: .9; --sway-a: .8deg; --sway-b: -.6deg; --leaf-tilt: -9deg;
+    right:4vw; bottom:1vh;
+    height:clamp(56px,calc(112px * var(--leaf-scale,1)),124px); width:auto;
     transform-origin:50% 100%;
-    filter:blur(3px) brightness(1.03);
-    animation:botanicalRevealBRF 2.4s cubic-bezier(.25,.8,.3,1) 1.3s both,botanicalSway 21s ease-in-out 3.8s infinite both;
+    filter:drop-shadow(0 0 18px rgba(53,224,208,.22));
+    animation:botanicalRevealB 2.4s cubic-bezier(.25,.8,.3,1) 1.3s both,botanicalSway 15s steps(13) 2.4s infinite both;
 }
-/* Near-ground: sharp leaves overlapping the fern bases — third depth layer */
-.fern-near-l {
-    --leaf-o: 1; --sway-a: 1.5deg; --sway-b: -1deg; --sway-y: -4px; --leaf-tilt: -5deg;
-    left:4vw; bottom:-4vh; height:clamp(140px,calc(270px * var(--leaf-scale,1)),290px);
-    transform-origin:33% 92%;
-    filter:blur(2.5px) brightness(1.02) drop-shadow(0 0 35px rgba(110,152,96,.18));
-    animation:botanicalRevealL 2.4s cubic-bezier(.25,.8,.3,1) 1.1s both,botanicalSway 20s ease-in-out 3s infinite both;
+
+/* Bolt up in the top-right sky */
+.px-bolt-tr {
+    --leaf-o: 1; --sway-a: 2deg; --sway-b: -1.4deg;
+    top:-5vh; right:12vw;
+    height:clamp(80px,calc(170px * var(--leaf-scale,1)),190px); width:auto;
+    transform-origin:50% 100%;
+    filter:drop-shadow(0 0 26px rgba(255,176,0,.34));
+    animation:botanicalRevealTR 2.6s cubic-bezier(.25,.8,.3,1) .8s both,botanicalSway 14s steps(12) 2.2s infinite both;
 }
-.fern-near-r {
-    --leaf-o: 1; --sway-a: -1.5deg; --sway-b: 1deg; --sway-y: -4px; --leaf-tilt: -50deg; z-index:2;
-    right:-9vw; bottom:-13vh; height:clamp(180px,calc(400px * var(--leaf-scale,1)),420px);
-    transform-origin:33% 92%;
-    filter:blur(2.5px) brightness(1.06) drop-shadow(0 0 35px rgba(110,152,96,.18));
-    animation:botanicalRevealB 2.4s cubic-bezier(.25,.8,.3,1) 1.2s both,botanicalSway 22s ease-in-out 3.4s infinite both;
+
+/* Cursor arrow on the right edge, mid-height — the "pointer" motif */
+.px-arrow-r {
+    --leaf-o: 1; --sway-a: 1.2deg; --sway-b: -.9deg; --leaf-tilt: -14deg;
+    right:2.5vw; top:36vh;
+    height:clamp(64px,calc(132px * var(--leaf-scale,1)),142px); width:auto;
+    transform-origin:50% 100%;
+    filter:drop-shadow(0 0 22px rgba(255,90,31,.32));
+    animation:botanicalRevealR 2.6s cubic-bezier(.25,.8,.3,1) 1s both,botanicalSway 19s steps(11) 2.8s infinite both;
+}
+
+/* Plus signs — one upper-left, one lower-right accents */
+.px-plus-1 {
+    --leaf-o: 1; --sway-a: 1deg; --sway-b: -.8deg;
+    left:11vw; top:16vh;
+    height:clamp(38px,calc(78px * var(--leaf-scale,1)),86px); width:auto;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 0 16px rgba(255,176,0,.30));
+    animation:botanicalRevealT 2.4s cubic-bezier(.25,.8,.3,1) 1.4s both,botanicalSway 13s steps(15) 3s infinite both;
+}
+.px-plus-2 {
+    --leaf-o: .85; --sway-a: -.9deg; --sway-b: .7deg;
+    right:24vw; bottom:32vh;
+    height:clamp(28px,calc(58px * var(--leaf-scale,1)),64px); width:auto;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 0 14px rgba(255,176,0,.26));
+    animation:botanicalRevealBL 2.4s cubic-bezier(.25,.8,.3,1) 1.5s both,botanicalSway 16s steps(14) 3.4s infinite both;
+}
+
+/* Sparkles — small, scattered, gently tilted */
+.px-spark-1 {
+    --leaf-o: .9; --sway-a: .6deg; --sway-b: -.5deg;
+    left:20vw; top:60vh;
+    height:clamp(22px,calc(46px * var(--leaf-scale,1)),50px); width:auto;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 0 14px rgba(255,138,61,.36));
+    animation:botanicalReveal 2s ease-out 1.1s both,botanicalSway 12s steps(16) 2.6s infinite both;
+}
+.px-spark-2 {
+    --leaf-o: 1; --sway-a: -.7deg; --sway-b: .6deg; --leaf-tilt: 45deg;
+    left:76vw; top:20vh;
+    height:clamp(26px,calc(52px * var(--leaf-scale,1)),58px); width:auto;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 0 16px rgba(255,176,0,.34));
+    animation:botanicalReveal 2s ease-out 1.3s both,botanicalSway 11s steps(16) 3.1s infinite both;
+}
+.px-spark-3 {
+    --leaf-o: .8; --sway-a: .5deg; --sway-b: -.7deg; --leaf-tilt: -30deg;
+    left:88vw; top:64vh;
+    height:clamp(18px,calc(38px * var(--leaf-scale,1)),42px); width:auto;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 0 12px rgba(255,90,31,.32));
+    animation:botanicalReveal 2s ease-out 1.6s both,botanicalSway 14s steps(15) 3.8s infinite both;
+}
+.px-spark-4 {
+    --leaf-o: .85; --sway-a: -.6deg; --sway-b: .5deg; --leaf-tilt: 18deg;
+    left:42vw; top:8vh;
+    height:clamp(20px,calc(42px * var(--leaf-scale,1)),46px); width:auto;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 0 14px rgba(53,224,208,.30));
+    animation:botanicalReveal 2s ease-out 1.8s both,botanicalSway 13s steps(16) 4.2s infinite both;
 }
 /* Sway animates the individual rotate/translate properties instead of
    transform: they compose with botanicalReveal's transform (translateY)
@@ -1190,11 +1258,20 @@ html.auralyne-leaves-held .scene-backdrop {
     bottom:0; left:0;
 }
 
+/* Pixel bits: square data-motes drifting upward in the Mistral palette,
+   hue cycling per position. Choppy stepped drift keeps the 8-bit feel. */
 .mote {
-    position:absolute; border-radius:50%; background:#cdebc3cc;
-    box-shadow:0 0 5px #96d7a08c; opacity:0; animation:moteFloat linear infinite;
+    position:absolute; background:var(--px-yellow);
+    box-shadow:0 0 6px rgba(255,176,0,.75); opacity:0;
+    animation:moteFloat steps(14) infinite;
     pointer-events:none; -webkit-user-select:none; user-select:none;
 }
+.mote:nth-child(6n+1) { background:var(--px-orange); box-shadow:0 0 6px rgba(255,90,31,.75); }
+.mote:nth-child(6n+2) { background:var(--px-yellow); box-shadow:0 0 6px rgba(255,176,0,.75); }
+.mote:nth-child(6n+3) { background:var(--px-lime);   box-shadow:0 0 6px rgba(118,185,0,.7); }
+.mote:nth-child(6n+4) { background:var(--px-cyan);   box-shadow:0 0 6px rgba(53,224,208,.7); }
+.mote:nth-child(6n+5) { background:var(--px-orange-soft); box-shadow:0 0 6px rgba(255,138,61,.7); }
+.mote:nth-child(6n+0) { background:var(--px-yellow-soft); box-shadow:0 0 6px rgba(255,210,63,.7); }
 
 @keyframes moteFloat {
     0% {
@@ -1290,15 +1367,17 @@ html.auralyne-leaves-held .scene-backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .welcome-halo,.leaf-halo,
-    .mote,.botanical-img,.scene-backdrop {
+    .welcome-pixel-sun,.mote,.botanical-img,.scene-backdrop {
         animation:none!important;
     }
     .mote {
         opacity:.5;
     }
+    .welcome-pixel-sun {
+        opacity:.95!important;
+    }
     .scene-backdrop {
-        opacity:.9!important;
+        opacity:1!important;
     }
     .botanical-img {
         opacity:var(--leaf-o, .5)!important; transform:none!important;
@@ -5994,8 +6073,8 @@ mark {
     background: rgba(139, 193, 118, 0.35);
 }
 
-/* ===== AppBackground: shared botanical atmosphere =====
-   Same conservatory identity as the welcome screen, reusable on any page.
+/* ===== AppBackground: shared pixel atmosphere =====
+   Same pixel identity as the welcome screen, reusable on any page.
    Decorative only — never intercepts interactions. */
 .app-background {
     position: absolute;
@@ -6026,7 +6105,7 @@ mark {
         var(--noise-uri) 0 0 / 180px 180px repeat,
         radial-gradient(in oklch 120% 90% at 50% 0%, rgba(8, 8, 8, 0.28) 0%, rgba(8, 8, 8, 0.14) 30%, rgba(8, 8, 8, 0.06) 48%, transparent 62%),
         radial-gradient(in oklch 140% 100% at 50% 110%, rgba(5, 6, 5, 0.32) 0%, rgba(5, 6, 5, 0.18) 32%, rgba(5, 6, 5, 0.075) 52%, transparent 68%),
-        radial-gradient(in oklch 60% 45% at 50% 100%, rgba(126, 168, 110, 0.08) 0%, rgba(126, 168, 110, 0.044) 36%, rgba(126, 168, 110, 0.018) 60%, transparent 76%);
+        radial-gradient(in oklch 60% 45% at 50% 100%, rgba(255, 138, 61, 0.09) 0%, rgba(255, 138, 61, 0.05) 36%, rgba(255, 138, 61, 0.02) 60%, transparent 76%);
 }
 
 /* Ambient field clone: the shared .ambient-glow class keeps every theme
@@ -6043,11 +6122,11 @@ mark {
     z-index: 2;
 }
 
-/* Leaf scene clone: identical fern composition to the main .leaf-scene.
+/* Sprite scene clone: identical composition to the main .leaf-scene.
    position:fixed keeps the exact viewport geometry of the welcome screen
    (the sidebar covers the strip — it is solid in every overlay state).
    z-3 tops the decor stack but stays inside .app-background's z-0
-   stacking context, so page content always paints above the leaves. */
+   stacking context, so page content always paints above the sprites. */
 .app-leaf-scene {
     position: fixed;
     top: -2%; right: -2%; bottom: -2%; left: -2%;
@@ -6066,7 +6145,6 @@ mark {
    outside #app and MUST play the full botanical entrance — leaves flying
    in from every edge is the whole point of its arrival. */
 #app .app-leaf-scene .botanical-img,
-#app .app-leaf-scene .botanical-main-right-img,
 #app .app-background .scene-backdrop {
     animation-delay: -60s;
 }
@@ -6109,20 +6187,14 @@ mark {
 }
 
 .settings-page.hidden .botanical-img,
-.settings-page.hidden .botanical-main-right-img,
 .settings-page.hidden .mote,
 .settings-page.hidden .scene-backdrop,
-.settings-page.hidden .botanical-mist,
 .marketplace-page.hidden .botanical-img,
-.marketplace-page.hidden .botanical-main-right-img,
 .marketplace-page.hidden .mote,
 .marketplace-page.hidden .scene-backdrop,
-.marketplace-page.hidden .botanical-mist,
 .skills-page.hidden .botanical-img,
-.skills-page.hidden .botanical-main-right-img,
 .skills-page.hidden .mote,
-.skills-page.hidden .scene-backdrop,
-.skills-page.hidden .botanical-mist {
+.skills-page.hidden .scene-backdrop {
     animation-play-state: paused;
 }
 

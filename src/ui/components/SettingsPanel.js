@@ -8,20 +8,7 @@ import { gpuService, defaultGpuPlacement } from '../../services/gpu/GpuService.j
 import { formatModelDisplayName } from '../../utils/modelName.js';
 import { mountAppBackground } from './AppBackground.js';
 import { tauriClient } from '../../backend/TauriClient.js';
-import themeDarkNatureImg from '../../assets/themes/dark-nature.png';
-import themeDarkPlainImg from '../../assets/themes/dark-plain.png';
-import themeLightNatureImg from '../../assets/themes/light-nature.png';
-import themeLightPlainImg from '../../assets/themes/light-plain.png';
-import themeAutoImg from '../../assets/themes/auto.png';
 import { t, setLang, getLang, LANGS, LANG_NAMES } from '../../i18n/index.js';
-
-const THEME_PREVIEWS = {
-    'dark-nature': themeDarkNatureImg,
-    'dark-plain': themeDarkPlainImg,
-    'light-nature': themeLightNatureImg,
-    'light-plain': themeLightPlainImg,
-    'auto': themeAutoImg,
-};
 
 const VIEW_MAIN = 'main';
 const VIEW_ALL_MODELS = 'all-models';
@@ -636,14 +623,10 @@ export class SettingsPanel {
 
     renderThemeOption(value, label, desc) {
         const current = localStorage.getItem('auralyne_theme') || 'dark-nature';
-        const preview = THEME_PREVIEWS[value];
-        const visual = preview
-            ? `<img class="theme-preview" src="${preview}" alt="${label} preview" loading="lazy" />`
-            : `<span class="theme-swatch theme-swatch--${value}"></span>`;
         return `
             <label class="theme-option ${current === value ? 'selected' : ''}">
                 <input type="radio" name="auralyne-theme" value="${value}" ${current === value ? 'checked' : ''} />
-                ${visual}
+                <span class="theme-swatch theme-swatch--${value}"></span>
                 <span class="theme-option-text">
                     <span class="theme-option-label">${label}</span>
                     <span class="theme-option-desc">${desc}</span>
@@ -687,11 +670,11 @@ export class SettingsPanel {
 
             <div class="settings-section">
                 <h2 class="settings-section-title">${t('Appearance')}</h2>
-                <p class="settings-section-desc">${t('Color theme and botanical decor.')}</p>
+                <p class="settings-section-desc">${t('Color theme and pixel decor.')}</p>
                 <div class="theme-picker" id="theme-picker">
-                    ${this.renderThemeOption('dark-nature', 'Dark · Nature', 'Deep charcoal with botanical decor')}
-                    ${this.renderThemeOption('dark-plain', 'Dark', 'Deep charcoal, no decor')}
-                    ${this.renderThemeOption('light-nature', 'Light · Nature', 'Bright surface with botanical decor')}
+                    ${this.renderThemeOption('dark-nature', 'Dark · Pixel', 'Deep ink with pixel decor')}
+                    ${this.renderThemeOption('dark-plain', 'Dark', 'Deep ink, no decor')}
+                    ${this.renderThemeOption('light-nature', 'Light · Pixel', 'Bright surface with pixel decor')}
                     ${this.renderThemeOption('light-plain', 'Light', 'Bright surface, no decor')}
                     ${this.renderThemeOption('auto', 'Auto · Day / Night', 'Light by day, dark at night')}
                 </div>

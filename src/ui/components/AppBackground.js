@@ -1,13 +1,14 @@
-// AppBackground - Shared botanical atmosphere (welcome-screen identity).
-// Renders the conservatory backdrop, sage mist, light motes, the ambient
-// glow field and the fern leaf scene using the same assets and CSS classes
-// as the main chat background, so overlay pages share the home look.
+// AppBackground - Shared pixel atmosphere (welcome-screen identity).
+// Renders the pixel sky, aurora bands, grid floor, pixel bits and the
+// sprite scene using the same assets and CSS classes as the main chat
+// background, so overlay pages share the home look.
 // Purely decorative: pointer-events are disabled by the .app-background CSS.
-import conservatoryBg from '../../assets/botanical/conservatory-bg.webp';
-import leaf1 from '../../assets/botanical/leaf-1.webp';
-import leaf2 from '../../assets/botanical/leaf-2.webp';
-import leaf3 from '../../assets/botanical/leaf-3.webp';
-import leaf4 from '../../assets/botanical/leaf-4.webp';
+import pxInvader from '../../assets/pixel/invader.svg';
+import pxSpark from '../../assets/pixel/spark.svg';
+import pxPlus from '../../assets/pixel/plus.svg';
+import pxDiamond from '../../assets/pixel/diamond.svg';
+import pxBolt from '../../assets/pixel/bolt.svg';
+import pxArrow from '../../assets/pixel/arrow.svg';
 
 const MOTES = [
     { left: '14%', top: '76%', duration: '15s', delay: '-3s' },
@@ -22,22 +23,20 @@ const MOTES = [
     { left: '58%', top: '46%', duration: '15s', delay: '-14s' },
 ];
 
-// Same fern composition as the main .leaf-scene in index.html: identical
-// classes so positions, sway animations and --leaf-scale sizing apply.
+// Same sprite composition as the main .leaf-scene in index.html: identical
+// classes so positions, entrance and sway animations and --leaf-scale sizing apply.
 const LEAF_SCENE = `
-    <div class="leaf-halo leaf-halo--right"></div>
-    <img class="botanical-img fern-side-l" src="${leaf4}" alt="" draggable="false">
-    <img class="botanical-img fern-canopy-tr" src="${leaf3}" alt="" draggable="false">
-    <img class="botanical-img fern-under-l" src="${leaf4}" alt="" draggable="false">
-    <img class="botanical-img fern-under-r" src="${leaf2}" alt="" draggable="false">
-    <img class="botanical-img fern-near-l" src="${leaf2}" alt="" draggable="false">
-    <div class="botanical-main-right">
-        <img class="botanical-main-right-img" src="${leaf3}" alt="" draggable="false">
-    </div>
-    <img class="botanical-img fern-fg-br" src="${leaf2}" alt="" draggable="false">
-    <img class="botanical-img fern-near-r" src="${leaf4}" alt="" draggable="false">
-    <img class="botanical-img botanical-main-left" src="${leaf1}" alt="" draggable="false">
-    <div class="leaf-halo leaf-halo--left"></div>`;
+    <img class="botanical-img botanical-main-left px-hero" src="${pxInvader}" alt="" draggable="false">
+    <img class="botanical-img px-gem-main" src="${pxDiamond}" alt="" draggable="false">
+    <img class="botanical-img px-gem-sm" src="${pxDiamond}" alt="" draggable="false">
+    <img class="botanical-img px-bolt-tr" src="${pxBolt}" alt="" draggable="false">
+    <img class="botanical-img px-arrow-r" src="${pxArrow}" alt="" draggable="false">
+    <img class="botanical-img px-plus-1" src="${pxPlus}" alt="" draggable="false">
+    <img class="botanical-img px-plus-2" src="${pxPlus}" alt="" draggable="false">
+    <img class="botanical-img px-spark-1" src="${pxSpark}" alt="" draggable="false">
+    <img class="botanical-img px-spark-2" src="${pxSpark}" alt="" draggable="false">
+    <img class="botanical-img px-spark-3" src="${pxSpark}" alt="" draggable="false">
+    <img class="botanical-img px-spark-4" src="${pxSpark}" alt="" draggable="false">`;
 
 export function createAppBackground() {
     const root = document.createElement('div');
@@ -45,17 +44,19 @@ export function createAppBackground() {
     root.setAttribute('aria-hidden', 'true');
 
     root.innerHTML = `
-        <img class="scene-backdrop" src="${conservatoryBg}" alt="" draggable="false">
-        <div class="botanical-mist botanical-mist--bl"></div>
-        <div class="botanical-mist botanical-mist--br"></div>
+        <div class="scene-backdrop"></div>
+        <div class="pixel-band pixel-band--a"></div>
+        <div class="pixel-band pixel-band--b"></div>
+        <div class="pixel-band pixel-band--c"></div>
+        <div class="pixel-floor"></div>
         <div class="mote-field">
-            ${MOTES.map(m => `<span class="mote" style="left:${m.left}; top:${m.top}; width:2px; height:2px; animation-duration:${m.duration}; animation-delay:${m.delay};"></span>`).join('')}
+            ${MOTES.map(m => `<span class="mote" style="left:${m.left}; top:${m.top}; width:3px; height:3px; animation-duration:${m.duration}; animation-delay:${m.delay};"></span>`).join('')}
         </div>
         <div class="ambient-glow"></div>
         <div class="app-background-veil"></div>
         <div class="app-leaf-scene">${LEAF_SCENE}</div>`;
 
-    // Pick up the current leaf scale so clones match the main scene before
+    // Pick up the current sprite scale so clones match the main scene before
     // the next resize/setupLeafScale pass.
     const refScene = document.querySelector('.leaf-scene');
     const scale = refScene && getComputedStyle(refScene).getPropertyValue('--leaf-scale');
