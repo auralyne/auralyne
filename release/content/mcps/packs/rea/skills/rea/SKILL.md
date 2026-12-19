@@ -1,7 +1,7 @@
 ---
 name: REA — Reverse Engineer Anything
-description: Operate the `rea` MCP connector correctly — prerequisites (Node.js version, optional Hopper/Ghidra/IDA), tool discovery flow, vision-model requirements for screenshot/UI tools, local vs cloud engines, and failure recovery.
-version: 1.0.0
+description: Operate the `rea` MCP connector correctly — auto-provisioned runtime, optional Hopper/Ghidra/IDA backends, tool discovery flow, vision-model requirements for screenshot/UI tools, local vs cloud engines, and failure recovery.
+version: 1.1.0
 author: Auralyne
 tags: [rea, reverse-engineering, mcp, security, binary-analysis]
 ---
@@ -9,12 +9,28 @@ tags: [rea, reverse-engineering, mcp, security, binary-analysis]
 # REA — Reverse Engineer Anything
 
 The `rea` MCP connector runs the REA toolkit (`rea-agents` npm package,
-stdio server spawned via `npx`). It lets you inspect apps, games, native
-binaries, .NET assemblies, Electron/JS bundles, packet captures and
-websites **without their source code**, and report findings with the
-evidence behind each conclusion.
+stdio server). It lets you inspect apps, games, native binaries, .NET
+assemblies, Electron/JS bundles, packet captures and websites **without
+their source code**, and report findings with the evidence behind each
+conclusion.
 
 Only analyze software the user owns or is authorized to inspect.
+
+## Runtime — nothing to install
+
+Auralyne provisions the runtime itself on first use: a standalone
+Node.js and the `rea-agents` package are downloaded once into the app's
+tools directory (~400 MB, one-time, automatic). **The user does NOT need
+Node.js, npm, Python or any runtime installed.**
+
+- First connector start right after installing the pack reports that
+  provisioning is running in the background — this is normal. REA tools
+  appear in `search_mcp` once it completes (usually a few minutes).
+- If `search_mcp` finds no `rea` tools yet, tell the user the runtime is
+  still downloading and to retry in a few minutes — do not retry in a
+  tight loop.
+- A compatible user-installed Node.js is reused when present; an
+  incompatible one is ignored in favor of the bundled runtime.
 
 ## Golden rules
 
@@ -39,22 +55,19 @@ Only analyze software the user owns or is authorized to inspect.
 
 ## Prerequisites & errors
 
-- **Node.js is required** (the server runs through `npx`). Supported:
-  Node `22.x >=22.23.4`, `24.x >=24.22.1`, `26.12.1+`. An older Node makes
-  the connector fail at startup with a message like
-  `REA requires Node.js 22.x … this process runs Node.js …`.
-  **Tell the user to install/upgrade Node.js** — do not retry blindly.
 - **Optional native backends** for deep binary work: Hopper, Ghidra,
   IDA or Kuna. Without one, REA still covers strings, headers, imports,
   resources, JS bundles, web captures and many formats — it reports
   reduced coverage instead of failing.
-- **Connector won't start at all**: run diagnostics —
-  `npx rea-agents@latest doctor` in a terminal (or `mcp-doctor`), and
-  check that `node --version` is supported. First `npx` run downloads
-  the package, so the first tool call can take 30–60 s.
+- **Connector won't start / no tools listed**: provisioning may have
+  failed (network, disk space) or is still running. Check the app logs
+  for `[MCP/REA]` lines — they name the failing step (Node download,
+  package download, npm install). Ask the user to check their connection
+  and free disk space, then toggle the connector off/on in Settings →
+  MCP connectors to retry.
 - **Tool call fails**: read the error — REA errors name the missing
-  prerequisite (Node, backend, file format). Relay the actionable part
-  to the user; do not loop on the same failing call.
+  prerequisite (backend, file format, artifact size). Relay the
+  actionable part to the user; do not loop on the same failing call.
 
 ## Workflow
 

@@ -323,6 +323,8 @@ fn main() {
         // carries the registry over to the real LlamaClient, so tools must
         // be populated even when no model is present at launch.
         register_builtin_tools(&app_state);
+        // Lets background provisioning (REA runtime) re-sync MCP tools.
+        mcp::rea_bootstrap::set_llama_handle(app_state.llama.clone());
         // Register enabled plugin tools (scripted tools from data/plugins).
         {
             let llama = app_state.llama.clone();
@@ -865,6 +867,8 @@ fn main() {
         *cache = Some(local_models_for_cache);
     });
     register_builtin_tools(&app_state);
+    // Lets background provisioning (REA runtime) re-sync MCP tools.
+    mcp::rea_bootstrap::set_llama_handle(app_state.llama.clone());
     {
         let llama = app_state.llama.clone();
         tauri::async_runtime::spawn(async move {

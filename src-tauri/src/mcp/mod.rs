@@ -13,4 +13,5 @@ pub mod blender_bootstrap;
 pub mod blender_repair;
 pub mod meta;
 pub mod oauth;
+pub mod rea_bootstrap;
 pub mod runtime;

@@ -32,6 +32,7 @@ use tokio::sync::{oneshot, Mutex as AsyncMutex};
 use crate::core::{LlamaClient, McpConnector, ToolDefinition};
 
 use super::blender_bootstrap;
+use super::rea_bootstrap;
 
 const PROTOCOL_VERSION: &str = "2024-11-05";
 const RPC_TIMEOUT: Duration = Duration::from_secs(30);
@@ -902,7 +903,9 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
     // Blender-bridge connectors need the addon server up before the MCP
     // handshake — provision uv/Blender automatically (no Python needed).
     if let ConnKind::Stdio {
-        ref mut command, ..
+        ref mut command,
+        ref mut args,
+        ..
     } = kind
     {
         if blender_bootstrap::wants_blender(connector) {
@@ -918,6 +921,25 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
                 Err(e) => {
                     return Err(e)
                         .with_context(|| format!("Blender bootstrap failed for '{}'", connector.id));
+                }
+            }
+        }
+        // REA connector: the pack ships a "rea-runtime" marker; the real
+        // spawn is `<provisioned node> <pkg>/scripts/rea.mjs mcp`. The
+        // runtime (Node + rea-agents + deps, ~400 MB first time) is
+        // provisioned by a background task — start fails fast here and
+        // the task restarts this connector once ready.
+        if rea_bootstrap::wants_rea(connector) {
+            match rea_bootstrap::resolve_launch().await {
+                Ok(launch) => {
+                    *command = launch.command;
+                    *args = launch.args;
+                }
+                Err(e) => {
+                    rea_bootstrap::kick_provisioning(connector);
+                    return Err(e).with_context(|| {
+                        format!("REA bootstrap failed for '{}'", connector.id)
+                    });
                 }
             }
         }

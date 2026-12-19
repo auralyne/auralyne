@@ -69,6 +69,8 @@ keyring = { version = "3", default-features = false, features = ["apple-native"]
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
 keyring = { version = "3", default-features = false, features = ["sync-secret-service"] }
+# Node.js Linux dist archives are .tar.xz — needed by mcp::rea_bootstrap.
+xz2 = "0.1"
 
 [features]
 default = ["custom-protocol"]
