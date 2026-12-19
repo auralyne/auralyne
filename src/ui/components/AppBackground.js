@@ -9,6 +9,7 @@ import pxPlus from '../../assets/pixel/plus.svg';
 import pxDiamond from '../../assets/pixel/diamond.svg';
 import pxBolt from '../../assets/pixel/bolt.svg';
 import pxArrow from '../../assets/pixel/arrow.svg';
+import { mountWildlife } from '../../decor/PixelWildlife.js';
 
 const MOTES = [
     { left: '14%', top: '76%', duration: '15s', delay: '-3s' },
@@ -55,6 +56,12 @@ export function createAppBackground() {
         <div class="ambient-glow"></div>
         <div class="app-background-veil"></div>
         <div class="app-leaf-scene">${LEAF_SCENE}</div>`;
+
+    // Ambient pixel fauna clone: same engine as the chat layer. Appended
+    // last so it paints above the opaque ambient field (z-1, earlier in
+    // DOM order) but under the veil (z-2) and the leaf-scene sprites (z-3).
+    // The engine self-pauses while the host page is hidden.
+    mountWildlife(root);
 
     // Pick up the current sprite scale so clones match the main scene before
     // the next resize/setupLeafScale pass.

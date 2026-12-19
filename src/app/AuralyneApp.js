@@ -13,6 +13,7 @@ import { initWindowChrome, syncThemeWithOs } from '../ui/windowChrome.js';
 import { initUpdatePrompt } from '../ui/components/UpdatePrompt.js';
 import { initWhatsNew } from '../ui/components/WhatsNew.js';
 import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
+import { mountWildlife } from '../decor/PixelWildlife.js';
 import tauriClient from '../backend/TauriClient.js';
 import auralyneLogo from '../assets/auralyne-logo.png';
 import workspaceIcon from '../assets/workspace.png';
@@ -336,6 +337,9 @@ class AuralyneApp {
             ['updateWelcomeScreen', () => this.updateWelcomeScreen()],
             ['initWelcomeScreen', () => this.initWelcomeScreen()],
             ['setupLeafScale', () => this.setupLeafScale()],
+            // Ambient pixel fauna: canvas layer inside .botanical-layer,
+            // behind the chat content. Self-pauses when the layer is hidden.
+            ['mountWildlife', () => { this._wildlife = mountWildlife(document.querySelector('.wildlife-layer')); }],
             // First-run setup wizard (runtime + first model). Runs in the
             // background: it only shows when no model is installed and the
             // backend is reachable, and never blocks the UI.

@@ -53,6 +53,7 @@ html[data-theme="dark-plain"] .welcome-pixel-sun,
 html[data-theme="dark-plain"] .welcome-heading::before,
 html[data-theme="dark-plain"] .mote-field,
 html[data-theme="dark-plain"] .botanical-layer,
+html[data-theme="dark-plain"] .wildlife-layer,
 html[data-theme="dark-plain"] .app-background,
 html[data-theme="light-plain"] .leaf-scene,
 html[data-theme="light-plain"] .ambient-glow,
@@ -60,6 +61,7 @@ html[data-theme="light-plain"] .welcome-pixel-sun,
 html[data-theme="light-plain"] .welcome-heading::before,
 html[data-theme="light-plain"] .mote-field,
 html[data-theme="light-plain"] .botanical-layer,
+html[data-theme="light-plain"] .wildlife-layer,
 html[data-theme="light-plain"] .app-background {
     display: none;
 }
@@ -1118,6 +1120,43 @@ html.auralyne-leaves-held .scene-backdrop {
     transform-origin:50% 100%;
     -webkit-mask-image:linear-gradient(to top, black 22%, transparent 90%);
     mask-image:linear-gradient(to top, black 22%, transparent 90%);
+}
+
+/* Dedicated fauna layer: sits ABOVE the opaque .ambient-glow field (z-2)
+   which would otherwise hide the canvases, and BELOW the sprite scene
+   (65), conversation content (70) and sidebar (75). Mirrors the
+   botanical-layer conversation fade and overlay hide. */
+.wildlife-layer {
+    position:fixed; top:0; right:0; bottom:0; left:0; z-index:3;
+    pointer-events:none;
+    transition:opacity 1.1s cubic-bezier(.4,0,.2,1);
+}
+#app:has(.chat-area.conversation-state) .wildlife-layer {
+    opacity:.65;
+}
+#app.overlay-open .wildlife-layer {
+    visibility:hidden;
+}
+
+/* Pixel wildlife: two stacked canvases (crisp world + blurred bokeh
+   foreground). z-1 puts them above the sky/bands/floor and, inside
+   .app-background clones, above the opaque ambient field — while the
+   veil (z-2) and sprite scene (z-3) stay on top. */
+.pixel-wildlife-canvas {
+    position:absolute; top:0; right:0; bottom:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none; z-index:1;
+}
+.pixel-wildlife-bokeh {
+    filter:blur(10px);
+    opacity:.6;
+}
+/* Keep the drifting bits above the fauna. */
+.mote-field { z-index:2; }
+/* On the light theme the animals need a faint dark edge to read against
+   the pale field — the palettes were tuned for the ink background. */
+html[data-theme="light-nature"] .pixel-wildlife-main {
+    filter:drop-shadow(0 0 1.5px rgba(35, 28, 16, 0.5));
 }
 
 /* ===== Pixel sprite composition =====
