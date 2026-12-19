@@ -90,8 +90,8 @@ const ANIMALS = [
         swatch: [50, 135, 255],
         radius: 10,
         count: 14,
-        speed: 5.6,
-        turn: 2.0,
+        speed: 6.5,
+        turn: 1.5,
         phaseRate: 9,
         mode: "flow",
         hoverShy: true,
@@ -140,8 +140,8 @@ const ANIMALS = [
         swatch: [244, 196, 44],
         radius: 13,
         count: 12,
-        speed: 5.0,
-        turn: 0.9,
+        speed: 6.0,
+        turn: 0.8,
         phaseRate: 5,
         mode: "wander",
         feeds: true,
@@ -253,8 +253,8 @@ const ANIMALS = [
         swatch: [50, 220, 120],
         radius: 13,
         count: 11,
-        speed: 8.5,
-        turn: 2.2,
+        speed: 10,
+        turn: 1.8,
         phaseRate: 38,
         mode: "wander",
         hoverShy: true,
@@ -303,8 +303,8 @@ const ANIMALS = [
         swatch: [104, 184, 76],
         radius: 11,
         count: 10,
-        speed: 4.2,
-        turn: 1.3,
+        speed: 5.0,
+        turn: 1.1,
         phaseRate: 3.2,
         mode: "wander",
         rippleChars: "o°",
@@ -408,8 +408,8 @@ const ANIMALS = [
         scale: 1.2,
         radius: 11,
         count: 10,
-        speed: 3.6,
-        turn: 1.3,
+        speed: 4.5,
+        turn: 1.1,
         phaseRate: 14,
         mode: "wander",
         hoverShy: true,
@@ -693,16 +693,23 @@ function mountWildlife(host) {
 
     function tap(x, y) {
         const reach = 220 * R.dpr;
-        // koi pellets: every tap drops food the koi will swim to
-        const n = 5 + ((Math.random() * 4) | 0);
-        for (let i = 0; i < n; i++) {
-            const a = rand(0, TAU);
-            const r = Math.sqrt(Math.random()) * 2.6 * R.cell;
-            const s = rand(0.3, 1.2) * R.cell;
-            foods.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: Math.cos(a) * s, vy: Math.sin(a) * s, age: 0, life: rand(14, 18), tint: rand(0.85, 1.12) });
+        const A0 = mix[0] && mix[0].A;
+        const sw = A0 && A0.swatch ? A0.swatch : [200, 210, 230];
+        const pale = [lerp(sw[0], WHITE[0], 0.55), lerp(sw[1], WHITE[1], 0.55), lerp(sw[2], WHITE[2], 0.55)];
+        // Only feeding species (koi) drop pellets — every other tap just
+        // startles the animals with a single ripple, like the source repo.
+        if (A0 && A0.feeds) {
+            const n = 6 + ((Math.random() * 4) | 0);
+            for (let i = 0; i < n; i++) {
+                const a = rand(0, TAU);
+                const r = Math.sqrt(Math.random()) * 2.6 * R.cell;
+                const s = rand(0.3, 1.2) * R.cell;
+                foods.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: Math.cos(a) * s, vy: Math.sin(a) * s, age: 0, life: rand(14, 18), tint: rand(0.85, 1.12) });
+            }
+            while (foods.length > 80) foods.shift();
+            addRipple(x, y, { dur: 1.3, maxR: 7, chars: "~", color: [150, 185, 220] });
+            return;
         }
-        while (foods.length > 80) foods.shift();
-        addRipple(x, y, { dur: 1.1, maxR: 6, chars: "~", color: [150, 200, 220] });
         for (const e of entities) {
             if (e.leaving || e.bokeh) continue;
             const dx = e.x - x;
@@ -715,8 +722,8 @@ function mountWildlife(host) {
             e.scareX = dx / d;
             e.scareY = dy / d;
             if (e.A.onScare) e.A.onScare(e);
-            if (e.A.rippleChars) addRipple(e.x, e.y, { dur: 0.6, maxR: 3, chars: e.A.rippleChars, color: mix(e.A.swatch || e.pal.wing || e.pal.bell || e.pal.shell || e.pal.body || [200, 210, 230], WHITE, 0.55) });
         }
+        addRipple(x, y, { dur: 0.75, maxR: Math.max(4, (reach / R.cell) * 0.45), chars: (A0 && A0.rippleChars) || "·", color: pale });
     }
 
     function onPointerDown(ev) {
@@ -836,7 +843,11 @@ function mountWildlife(host) {
             if (A.mode === "flow") {
                 e.target = dirRad + e.baseOff * Math.PI * tune.spread * 0.35 + (A.wobble ? A.wobble(e, t) * (0.4 + CONFIG.sway * 1.2) : 0);
             } else if (t >= e.retargetAt) {
-                e.target = dirRad + rand(-1, 1) * Math.PI * tune.spread;
+                // Gentle course corrections around the preferred direction
+                // instead of snapping to a random heading — glides like the
+                // flow species rather than spinning in place.
+                const pull = angleDiff(dirRad, e.heading) * 0.45;
+                e.target = e.heading + pull + rand(-1, 1) * Math.PI * tune.spread * 0.55;
                 e.retargetAt = t + rand(A.retarget[0], A.retarget[1]);
             }
 
@@ -846,7 +857,7 @@ function mountWildlife(host) {
             const reach = A.radius * k * R.cell;
             let boost = 1;
             let turnMul = 1;
-            let crowd = 1.6;
+            let crowd = 1.1;
 
             if (A.feeds && foods.length && !e.bokeh && !e.leaving) {
                 const hx = e.x + Math.cos(e.heading) * 6.5 * k * R.cell;
