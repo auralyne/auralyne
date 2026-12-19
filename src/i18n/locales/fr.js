@@ -597,7 +597,7 @@ export default {
     "On your machine": "Votre Appareil",
     "No model installed — explore the catalog below.": "Aucun modèle installé : explorez le catalogue ci-dessous.",
     "Estimated cost of tools injected into context on every message": "Coût estimé des outils injectés dans le contexte pour chaque message",
-    "tokens": "jetons/tournois/le symbole/la marque/le témoignage/le gage/le souvenir/marqueur",
+    "tokens": "jetons",
     "Disable (saves tokens)": "Désactiver (enregistre les jetons)",
     "Connect": "Connect",
     "Uninstall": "Désinstaller",

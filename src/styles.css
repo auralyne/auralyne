@@ -11422,7 +11422,7 @@ html[data-theme="light-plain"] .skills-content {
 .mp-ext-status.off { color: var(--text-tertiary); }
 .mp-ext-status.warn { color: #fcd34d; }
 .mp-ext-status.err { color: #f87171; }
-.mp-ext-tokens { font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mp-ext-tokens { font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
 .mp-ext-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
 .mp-ext-actions .mp-btn { padding: 4px 10px; font-size: 11.5px; white-space: nowrap; }
 .mp-ext-actions .mp-btn-primary { padding: 4px 12px; }
