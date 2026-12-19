@@ -8913,6 +8913,8 @@ class AuralyneApp {
 
             // Add user message to UI (a paste-only message shows a placeholder)
             this.addMessageToUI('user', content || '📄 ' + t('Pasted document'));
+            // Pixel wildlife scatters out of the chat column on every send.
+            window.dispatchEvent(new CustomEvent('auralyne:message-sent'));
             messageInput.value = '';
             this.autoResizeMessageInput();
 

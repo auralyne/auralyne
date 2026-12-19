@@ -925,4 +925,8 @@ export default {
     "Select a multimodal model (e.g. Qwen2.5-VL, Qwen3-Omni, Voxtral) to attach media files.": "Wähle ein multimodales Modell (z. B. Qwen2.5-VL, Qwen3-Omni, Voxtral), um Mediendateien anzuhängen.",
     "Dark": "Dunkel",
     "Light": "Hell",
+    "Pick your wildlife": "Wähle deine Wildtiere",
+    "Choose your pixel companions": "Wähle deine Pixel-Begleiter",
+    "One species drifts behind your chats — and tints the whole app with its color.": "Eine Art zieht hinter deinen Chats — und färbt die ganze App in ihrer Farbe.",
+    "Continue": "Weiter",
 };

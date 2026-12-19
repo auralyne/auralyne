@@ -622,6 +622,56 @@ function mountWildlife(host) {
     let last = 0;
     let themeTick = 0;
 
+    // ---- Chat-zone flee -------------------------------------------------
+    // When a message is sent, every animal inside the chat column scatters
+    // outward on curved paths, then keeps a permanent soft repulsion so it
+    // cannot drift back in.
+    let chatZone = null; // {x,y,w,h} in host pixel space
+    const CHAT_FLEE_SECS = 7;
+    // The chat column only exists once the conversation view is up — the
+    // welcome screen's .chat-area spans the whole window, so the rect is
+    // re-read every frame while any animal is shy/fleeing.
+
+    function chatZoneRect() {
+        const el = document.querySelector(".chat-area") || document.querySelector("#messages-container");
+        if (!el || typeof el.getBoundingClientRect !== "function") return null;
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) return null;
+        const z = {
+            x: (r.left - R.hostLeft) * R.dpr,
+            y: (r.top - R.hostTop) * R.dpr,
+            w: r.width * R.dpr,
+            h: r.height * R.dpr,
+        };
+        // Welcome state: .chat-area spans the whole window — there is no
+        // column to flee from, so treat it as no zone.
+        if (z.w > R.W * 0.9 && z.h > R.H * 0.9) return null;
+        return z;
+    }
+
+    function onChatSent() {
+        const z = chatZoneRect();
+        if (!z) return;
+        z.cx = z.x + z.w / 2;
+        z.cy = z.y + z.h / 2;
+        chatZone = z;
+        const t = simTime;
+        for (const e of entities) {
+            if (e.leaving || e.bokeh) continue;
+            e.fleeUntil = t + CHAT_FLEE_SECS * rand(0.8, 1.25);
+            e.chatShy = true;
+            e.fleeSeed = rand(0, TAU);
+            // Kick the heading away from the zone center immediately.
+            const kx = e.x - z.cx;
+            const ky = e.y - z.cy;
+            const kd = Math.hypot(kx, ky) || 1;
+            e.scareX = kx / kd;
+            e.scareY = ky / kd;
+            e.scared = Math.max(e.scared, 0.8);
+        }
+    }
+    window.addEventListener("auralyne:message-sent", onChatSent);
+
     function scaleFor(e) {
         const far = 1 - CONFIG.depth * 0.62;
         return CONFIG.size * (e.A.scale || 1) * lerp(far, 1.12, e.z) * (e.bokeh ? 1.7 : 1);
@@ -810,6 +860,14 @@ function mountWildlife(host) {
         const all = entities.concat(bokehs);
         const reachPx = 220 * R.dpr;
 
+        // Refresh the zone rect while the flee is relevant: at send time the
+        // welcome screen may still be fading, so the first captured rect can
+        // be the full-window one.
+        if (chatZone || entities.some((e) => e.chatShy)) {
+            const zr = chatZoneRect();
+            chatZone = zr ? { ...zr, cx: zr.x + zr.w / 2, cy: zr.y + zr.h / 2 } : null;
+        }
+
         for (const f of foods) {
             f.age += dt;
             f.x += f.vx * dt;
@@ -924,6 +982,59 @@ function mountWildlife(host) {
                     dy += (py / d) * w;
                     boost *= 1 + (1 - d / lim) * 0.9;
                     turnMul *= 1.8;
+                }
+            }
+
+            // ---- Chat-zone flee ------------------------------------------
+            // Repulsion from the message column: strong + curved while the
+            // flee timer runs, then a permanent soft push (chatShy) so the
+            // animal can never settle back inside. Wall guard keeps fleeing
+            // animals from pinning themselves on the canvas edge.
+            if (chatZone && e.chatShy && !e.bokeh) {
+                const zx = chatZone.x;
+                const zy = chatZone.y;
+                const zx1 = zx + chatZone.w;
+                const zy1 = zy + chatZone.h;
+                const nx = clamp(e.x, zx, zx1);
+                const ny = clamp(e.y, zy, zy1);
+                const ox = e.x - nx;
+                const oy = e.y - ny;
+                const od = Math.hypot(ox, oy);
+                const fleeing = e.fleeUntil !== undefined && t < e.fleeUntil;
+                const range = (fleeing ? 260 : 120) * R.dpr;
+                const inside = e.x > zx && e.x < zx1 && e.y > zy && e.y < zy1;
+                if (inside || od < range) {
+                    let ux, uy;
+                    if (od > 1) { ux = ox / od; uy = oy / od; }
+                    else {
+                        // Deep inside: away from the zone center.
+                        const cx = e.x - chatZone.cx;
+                        const cy = e.y - chatZone.cy;
+                        const cl = Math.hypot(cx, cy) || 1;
+                        ux = cx / cl; uy = cy / cl;
+                    }
+                    const prox = inside ? 1 : clamp(1 - od / range, 0, 1);
+                    const w = (fleeing ? 8 : 3.2) * prox;
+                    dx += ux * w;
+                    dy += uy * w;
+                    if (fleeing) {
+                        // Curved escape: perpendicular wobble so paths arc
+                        // instead of drawing a straight line out.
+                        const wob = Math.sin(t * 2.4 + e.fleeSeed) * 4.2;
+                        dx += -uy * wob;
+                        dy += ux * wob;
+                        boost *= 2.1;
+                        turnMul *= 1.7;
+                    } else {
+                        boost *= 1 + 0.5 * prox;
+                    }
+                }
+                if (fleeing) {
+                    const wm = 110 * R.dpr;
+                    if (e.x < wm) dx += ((wm - e.x) / wm) * 14;
+                    else if (e.x > R.W - wm) dx -= ((e.x - (R.W - wm)) / wm) * 14;
+                    if (e.y < wm) dy += ((wm - e.y) / wm) * 14;
+                    else if (e.y > R.H - wm) dy -= ((e.y - (R.H - wm)) / wm) * 14;
                 }
             }
 
@@ -1190,6 +1301,18 @@ function mountWildlife(host) {
         else if (throttled && frameCost < 6) throttled = false;
     }
 
+    // Test/diagnostic hook: per-entity positions + flee state, readable via
+    // document.querySelector('.pixel-wildlife-main').__wildlifeDebug().
+    world.__wildlifeDebug = () => ({
+        W: R.W, H: R.H, dpr: R.dpr, simTime,
+        chatZone: chatZone ? { ...chatZone } : null,
+        entities: entities.map((e) => ({
+            id: e.A.id, x: e.x, y: e.y, heading: e.heading,
+            fleeing: e.fleeUntil !== undefined && simTime < e.fleeUntil,
+            shy: !!e.chatShy, leaving: e.leaving, bokeh: e.bokeh,
+        })),
+    });
+
     resize();
     rafId = requestAnimationFrame(frame);
 
@@ -1203,6 +1326,7 @@ function mountWildlife(host) {
             window.removeEventListener("blur", onPointerLeave);
             window.removeEventListener("resize", resize);
             window.removeEventListener(SPECIES_EVENT, onSpeciesEvent);
+            window.removeEventListener("auralyne:message-sent", onChatSent);
             if (hostObserver) hostObserver.disconnect();
             world.remove();
             bokehCanvas.remove();

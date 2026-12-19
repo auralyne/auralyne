@@ -979,4 +979,8 @@ export default {
     "Controls how much the assistant can do without asking. Applies from the next message.": "Détermine ce que l'assistant peut faire sans demander. S'applique au prochain message.",
     "Dark": "Sombre",
     "Light": "Clair",
+    "Pick your wildlife": "Choisis ta faune",
+    "Choose your pixel companions": "Choisis tes compagnons pixel",
+    "One species drifts behind your chats — and tints the whole app with its color.": "Une espèce dérive derrière tes discussions — et teinte toute l’app de sa couleur.",
+    "Continue": "Continuer",
 };

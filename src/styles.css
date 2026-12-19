@@ -6405,7 +6405,7 @@ mark {
 .settings-param-value {
     font-size: 13px;
     font-weight: 600;
-    color: #a9d394;
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -8326,8 +8326,8 @@ mark {
     flex-wrap: wrap; gap: 8px; margin-top: auto;
 }
 .mp-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.mp-card-fit { border-color: rgba(74,222,128,0.35); }
-.mp-card-fit:hover { border-color: rgba(74,222,128,0.55); }
+.mp-card-fit { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.mp-card-fit:hover { border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
 .mp-reason { font-size: 11.5px; color: var(--accent); opacity: 0.85; }
 
 .mp-chip {
@@ -8337,7 +8337,7 @@ mark {
 }
 .mp-chip-quant { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
 .mp-chip-installed { background: rgba(59,130,246,0.15); color: #93c5fd; }
-.mp-chip-rec { background: rgba(16,185,129,0.15); color: #6ee7b7; margin-left: 6px; }
+.mp-chip-rec { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); margin-left: 6px; }
 .mp-chip-active { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); border: 1px solid var(--accent); }
 .mp-conn-running { background: rgba(16,185,129,0.15); color: #6ee7b7; }
 .mp-conn-failed { background: rgba(239,68,68,0.15); color: #f87171; }
@@ -8348,7 +8348,7 @@ mark {
     display: inline-block; padding: 3px 10px; border-radius: 20px;
     font-size: 11px; font-weight: 600;
 }
-.mp-compat-excellent { background: rgba(74,222,128,0.15); color: #4ade80; }
+.mp-compat-excellent { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
 .mp-compat-compatible { background: rgba(96,165,250,0.15); color: #60a5fa; }
 .mp-compat-limited { background: rgba(251,191,36,0.15); color: #fbbf24; }
 .mp-compat-discouraged { background: rgba(251,146,60,0.15); color: #fb923c; }
@@ -11560,27 +11560,6 @@ html.onb-active #app {
         inset 0 -1px 0 rgba(0, 0, 0, 0.1),
         0 14px 32px -10px color-mix(in srgb, var(--accent) 70%, transparent);
 }
-/* The welcome Start stays quiet: hairline border, muted text, a faint
-   accent only on hover — no fill, no glow, no lift. */
-#onb-start.onb-btn-primary {
-    background: transparent;
-    border-color: var(--border-hover);
-    color: var(--text-secondary);
-    box-shadow: none;
-    text-shadow: none;
-    text-transform: none;
-    letter-spacing: 0.01em;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 11px 34px;
-}
-#onb-start.onb-btn-primary:hover {
-    background: transparent;
-    border-color: var(--accent);
-    color: var(--text-primary);
-    transform: none;
-    box-shadow: none;
-}
 .onb-btn-ghost { color: var(--text-secondary); }
 .onb-btn:disabled { opacity: 0; cursor: default; pointer-events: none; }
 #onb-start.onb-ready { opacity: 1; pointer-events: auto; cursor: pointer; }
@@ -12283,4 +12262,53 @@ html[data-theme="light-plain"] .attach-button:hover {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--bg-primary);
+}
+
+/* ---- Onboarding: wildlife picker ---- */
+.onb-wild-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    margin: 8px auto 20px;
+}
+.onb-wild-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    background: var(--bg-card, var(--bg-secondary));
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: onbWildReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: border-color 0.15s, transform 0.15s;
+}
+.onb-wild-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.onb-wild-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.onb-wild-preview {
+    width: 56px;
+    height: 56px;
+    image-rendering: pixelated;
+    border-radius: 8px;
+    background: var(--bg-tertiary, transparent);
+}
+.onb-wild-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+@keyframes onbWildReveal {
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 560px) {
+    .onb-wild-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

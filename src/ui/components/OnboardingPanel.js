@@ -21,6 +21,7 @@ import { tauriClient } from '../../backend/TauriClient.js';
 import { marketplaceService, formatBytes, formatSpeed, formatEta, compatBadge } from '../../services/marketplace/MarketplaceService.js';
 import { topRecommended } from '../../services/marketplace/recommendations.js';
 import { t } from '../../i18n/index.js';
+import { WILDLIFE_SPECIES, speciesPreviewDataURL, setWildlifeSpecies, currentSpecies } from '../../decor/PixelWildlife.js';
 
 // v2: bumped so installs that already ran the wizard (or dev sessions that
 // set the old key) get a fresh first-run experience.
@@ -244,6 +245,10 @@ class OnboardingPanel {
             const b = document.getElementById('onb-start');
             if (b) b.disabled = false;
         }, 3100));
+    }
+
+    goWildlife() {
+        this.setPhase('wildlife');
     }
 
     goRuntime() {
@@ -630,6 +635,7 @@ class OnboardingPanel {
         const stage = document.querySelector('#onboarding-root .onb-stage');
         if (!stage) return;
         if (this.phase === 'welcome') stage.innerHTML = this.welcomeHTML();
+        else if (this.phase === 'wildlife') stage.innerHTML = this.wildlifeHTML();
         else if (this.phase === 'runtime') stage.innerHTML = this.runtimeHTML();
         else if (this.phase === 'models') stage.innerHTML = this.modelsHTML();
         else if (this.phase === 'done') stage.innerHTML = this.doneHTML();
@@ -654,7 +660,18 @@ class OnboardingPanel {
 
     bindPhaseEvents() {
         const start = document.getElementById('onb-start');
-        if (start) start.onclick = () => this.goRuntime();
+        if (start) start.onclick = () => this.goWildlife();
+
+        const wildContinue = document.getElementById('onb-wild-continue');
+        if (wildContinue) wildContinue.onclick = () => this.goRuntime();
+        const stage = document.querySelector('#onboarding-root .onb-stage');
+        stage?.querySelectorAll('.onb-wild-card').forEach(card => {
+            card.onclick = () => {
+                const id = card.dataset.species;
+                setWildlifeSpecies(id);
+                stage.querySelectorAll('.onb-wild-card').forEach(c => c.classList.toggle('selected', c === card));
+            };
+        });
 
         const retry = document.getElementById('onb-runtime-retry');
         if (retry) retry.onclick = () => this.runtimeRetry();
@@ -722,6 +739,27 @@ class OnboardingPanel {
                 </div>
                 <div class="onb-actions onb-enter">
                     <button type="button" class="onb-btn onb-btn-primary" id="onb-start" disabled>${t('Start')}</button>
+                </div>
+            </div>`);
+    }
+
+    wildlifeHTML() {
+        const cur = currentSpecies();
+        const cards = WILDLIFE_SPECIES.map((s, i) => `
+            <button type="button" class="onb-wild-card ${cur === s.id ? 'selected' : ''}" data-species="${s.id}" style="animation-delay:${0.15 + i * 0.09}s">
+                <img class="onb-wild-preview" src="${speciesPreviewDataURL(s.id)}" alt="" />
+                <span class="onb-wild-name">${esc(t(s.label || s.id))}</span>
+            </button>`).join('');
+        return this.shellHTML(`
+            <div class="onb-welcome">
+                <div class="onb-heading">
+                    <p class="welcome-greeting">${t('Pick your wildlife')}</p>
+                    <h1 class="welcome-title" style="font-size:clamp(28px,3.4vw,40px)">${t('Choose your pixel companions')}</h1>
+                    <p class="welcome-subtitle">${t('One species drifts behind your chats — and tints the whole app with its color.')}</p>
+                </div>
+                <div class="onb-wild-grid">${cards}</div>
+                <div class="onb-actions">
+                    <button type="button" class="onb-btn onb-btn-primary" id="onb-wild-continue">${t('Continue')}</button>
                 </div>
             </div>`);
     }

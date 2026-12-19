@@ -925,4 +925,8 @@ export default {
     "Select a multimodal model (e.g. Qwen2.5-VL, Qwen3-Omni, Voxtral) to attach media files.": "请选择多模态模型（例如 Qwen2.5-VL、Qwen3-Omni、Voxtral）以附加媒体文件。",
     "Dark": "深色",
     "Light": "浅色",
+    "Pick your wildlife": "选择你的野生动物",
+    "Choose your pixel companions": "选择你的像素伙伴",
+    "One species drifts behind your chats — and tints the whole app with its color.": "一种生物会漂浮在聊天之后——并将整个应用染成它的颜色。",
+    "Continue": "继续",
 };
