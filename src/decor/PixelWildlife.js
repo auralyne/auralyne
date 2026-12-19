@@ -633,20 +633,29 @@ function mountWildlife(host) {
     // re-read every frame while any animal is shy/fleeing.
 
     function chatZoneRect() {
-        // The message column, not .chat-area: in conversation state the
-        // latter spans the whole center panel (width:100%) while the actual
-        // chat column is .conversation-layout (max ~760px, centered).
-        const el = document.querySelector(".conversation-layout")
-            || document.querySelector("#messages-container")
-            || document.querySelector(".chat-area");
-        if (!el || typeof el.getBoundingClientRect !== "function") return null;
-        const r = el.getBoundingClientRect();
-        if (r.width < 4 || r.height < 4) return null;
+        // The chat column = union of the message layout AND the composer
+        // bar (a sibling of .conversation-layout, not a child) — animals
+        // hovering over the input still read as "inside the chat".
+        const els = [
+            document.querySelector(".conversation-layout"),
+            // .input-bar, not .conversation-input-container: the latter is
+            // width:100% while the visible bar is the centered child.
+            document.querySelector(".conversation-input-container .input-bar"),
+        ].filter(Boolean);
+        if (!els.length) return null;
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (const el of els) {
+            const r = el.getBoundingClientRect();
+            if (r.width < 4 || r.height < 4) continue;
+            x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top);
+            x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+        }
+        if (!isFinite(x0)) return null;
         const z = {
-            x: (r.left - R.hostLeft) * R.dpr,
-            y: (r.top - R.hostTop) * R.dpr,
-            w: r.width * R.dpr,
-            h: r.height * R.dpr,
+            x: (x0 - R.hostLeft) * R.dpr,
+            y: (y0 - R.hostTop) * R.dpr,
+            w: (x1 - x0) * R.dpr,
+            h: (y1 - y0) * R.dpr,
         };
         // Welcome state: .chat-area spans the whole window — there is no
         // column to flee from, so treat it as no zone.
@@ -685,10 +694,21 @@ function mountWildlife(host) {
     function makeEntity(A, opts = {}) {
         const tune = { direction: A.direction, spread: A.spread };
         const dirRad = ((tune.direction - 90) * Math.PI) / 180;
+        // Once a chat column exists, newcomers are chat-shy from birth and
+        // prefer spawning outside it — no post-send respawn may appear
+        // inside the zone.
+        let sx = opts.x, sy = opts.y;
+        if (chatZone && sx === undefined) {
+            for (let i = 0; i < 6; i++) {
+                const px = rand(0, R.W), py = rand(0, R.H);
+                if (px < chatZone.x || px > chatZone.x + chatZone.w ||
+                    py < chatZone.y || py > chatZone.y + chatZone.h) { sx = px; sy = py; break; }
+            }
+        }
         const e = {
             A,
-            x: opts.x ?? rand(0, R.W),
-            y: opts.y ?? rand(0, R.H),
+            x: sx ?? rand(0, R.W),
+            y: sy ?? rand(0, R.H),
             z: opts.z ?? Math.pow(Math.random(), 0.85),
             seed: (seedCounter++ * 2654435761) >>> 16,
             pal: pick(A.variants),
@@ -709,6 +729,9 @@ function mountWildlife(host) {
             scared: 0,
             scareX: 0,
             scareY: 0,
+            chatShy: !!chatZone,
+            fleeUntil: chatZone ? simTime + CHAT_FLEE_SECS : undefined,
+            fleeSeed: rand(0, TAU),
         };
         e.heading = e.target = dirRad + (A.mode === "flow" ? e.baseOff * Math.PI * tune.spread * 0.35 : rand(-1, 1) * Math.PI * tune.spread);
         return e;
