@@ -2381,10 +2381,26 @@ export class MarketplacePanel {
             await this.loadPlugins();
             this.patchExtCard(id);
             this.refreshExtCard(id);
-            notifications.info({
-                title: t('Connected'),
-                description: t('« {name} » is authorized and active.', { name }),
-            });
+            // "Connect" must reflect the real session state — a spawned
+            // npx process is not proof the connector actually works.
+            const st = this.plugins.status?.[id];
+            if (st?.state === 'running' && !st?.needs_auth) {
+                notifications.info({
+                    title: t('Connected'),
+                    description: t('« {name} » is authorized and active ({count} tools).', { name, count: st.tools?.length ?? 0 }),
+                });
+            } else if (st?.needs_auth || st?.state === 'auth_required') {
+                notifications.info({
+                    title: t('Authorization required'),
+                    description: t('« {name} » needs you to sign in before it can serve tools.', { name }),
+                });
+            } else {
+                notifications.show({
+                    type: 'error',
+                    title: t('Connection failed'),
+                    description: st?.detail || t('« {name} » did not start a working session.', { name }),
+                });
+            }
         } catch (e) {
             notifications.show({
                 type: 'error',

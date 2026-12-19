@@ -161,7 +161,23 @@ impl McpManager {
                 }
                 _ => None,
             };
-            let Some(mut new_cfg) = replacement else { continue };
+            let Some(mut new_cfg) = replacement else {
+                // Connectors whose package has no `auth` subcommand at
+                // all: without the flag, "Connect" appends a stray
+                // `auth` arg and the CLI rejects it (obsidian-mcp →
+                // CLI_MIXED_CONFIG_SYNTAX). Only fill the flag when the
+                // stored config lacks it — explicit user settings win.
+                const NO_AUTH_SUBCOMMAND: &[&str] =
+                    &["memory", "puppeteer", "obsidian", "sequential-thinking"];
+                if NO_AUTH_SUBCOMMAND.contains(&c.id.as_str())
+                    && c.config.get("auth_subcommand").is_none()
+                {
+                    if let Some(obj) = c.config.as_object_mut() {
+                        obj.insert("auth_subcommand".to_string(), serde_json::json!(false));
+                    }
+                }
+                continue;
+            };
             // Carry over display metadata stored next to the old config.
             for key in ["logo", "website"] {
                 if let (Some(v), Some(obj)) = (c.config.get(key), new_cfg.as_object_mut()) {
