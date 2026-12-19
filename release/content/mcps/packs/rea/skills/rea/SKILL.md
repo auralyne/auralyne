@@ -158,5 +158,12 @@ that actually run on this host instead of guessing:
 3. `call_mcp_tool` the loaded tool. Keep evidence ids for the final
    answer.
 4. For multi-step investigations prefer REA's session tools
-   (`open_binary` → session tools with `document` args →
-   `close_binary`) over repeating one-shot calls.
+   (`open_binary` → session tools → `close_binary`) over repeating
+   one-shot calls.
+5. **Session tools: omit `document`.** After `open_binary`, call
+   `list_strings`, `list_procedures`, `search_strings`, `decompile_*`
+   etc. WITHOUT a `document` argument — the open program is implied.
+   Passing `document: "calc.exe"` fails ("Unknown Ghidra Program
+   identity"); the accepted identity is the internal
+   `target-<sha>.exe` name — get it from `list_documents` only if you
+   truly need to address a specific open document.
