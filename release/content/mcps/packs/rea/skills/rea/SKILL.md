@@ -1,7 +1,7 @@
 ---
 name: REA — Reverse Engineer Anything
 description: Operate the `rea` MCP connector correctly — auto-provisioned runtime, optional Hopper/Ghidra/IDA backends, tool discovery flow, vision-model requirements for screenshot/UI tools, local vs cloud engines, and failure recovery.
-version: 1.1.0
+version: 1.2.0
 author: Auralyne
 tags: [rea, reverse-engineering, mcp, security, binary-analysis]
 ---
@@ -58,12 +58,48 @@ Node.js, npm, Python or any runtime installed.**
    difference is capabilities — vision tools need a vision model on
    whichever engine is active.
 
+## Capability matrix — Windows, no native backend
+
+Verified against rea-agents 7.1.0 on win32/x64. Use this to pick tools
+that actually run on this host instead of guessing:
+
+- **Works without any backend** (direct `path` argument):
+  `open_binary`/`identify_file` (sha256, format, arch),
+  `inspect_binary_hardening`, `inspect_pe_imports`, other `inspect_pe_*`,
+  `analyze_javascript_application` (directory or `.asar` — NOT a single
+  `.js` file), `inspect_desktop_application`, .NET assembly tools,
+  web/bundle analysis, pcap tools, `capture_adb_screen` (needs a device).
+- **Needs Ghidra / IDA / Hopper / Kuna** (`provider_unavailable` error):
+  `list_strings`, `search_strings`, `list_procedures`, `decompile_*`,
+  `xrefs` and other session tools that operate on an opened document.
+  Workflow is `open_binary` first, then session tools with `document`
+  args — but they still need a backend to actually analyze.
+- **Linux-only provider**: `inspect_binary_layout` uses the pwntools
+  ELF profile — it errors on Windows. Use the `inspect_pe_*` family for
+  PE files instead.
+- **Screenshots are not plain URL captures**: `capture_web_screenshot`
+  requires `cdp_endpoint` + `target_id` (attach to a running browser
+  via Chrome DevTools Protocol, loopback only). `capture_native_ui_
+  scenario` requires `pid` + `window_id` + `steps`. `capture_browser_
+  scenario` takes `browser` + `start_url` + `actions`.
+
 ## Prerequisites & errors
 
 - **Optional native backends** for deep binary work: Hopper, Ghidra,
-  IDA or Kuna. Without one, REA still covers strings, headers, imports,
-  resources, JS bundles, web captures and many formats — it reports
-  reduced coverage instead of failing.
+  IDA or Kuna. Without one, REA still covers the tools listed above —
+  it reports reduced coverage instead of failing.
+- **`provider_unavailable` on strings/decompile/procedures**: a native
+  backend is missing. Do NOT retry the same call. Tell the user the
+  options: install Ghidra (64-bit JDK 25+ and Ghidra 12.x ≥12.2, then
+  `GHIDRA_INSTALL_DIR`) or IDA (`REA_IDA_MCP_CONFIG`) — you cannot
+  download or install these yourself (shell downloads are typically
+  blocked by the app's security policy), so ask the user to install
+  and configure, or pivot to the backend-free tools above.
+- **Goal is "recreate this app" but deep analysis is unavailable**:
+  gather everything the backend-free tools return (format, imports,
+  hardening, resources, JS/.NET structure when applicable), then
+  rebuild the behavior from that evidence plus the user's description.
+  Say clearly which parts are evidence-backed vs inferred.
 - **Connector won't start / no tools listed**: provisioning may have
   failed (network, disk space) or is still running. Check the app logs
   for `[MCP/REA]` lines — they name the failing step (Node download,
