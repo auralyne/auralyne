@@ -528,21 +528,41 @@ impl CatalogManager {
         };
         std::fs::write(staging.join("meta.json"), serde_json::to_vec_pretty(&meta)?)?;
 
-        // Swap
-        let backup = self.cache_dir.join(".backup");
+        // Swap via whole-directory renames. The staging dir lives INSIDE
+        // cache_dir, so it must be moved out first — a directory can never
+        // be renamed into itself, which is why the old ".backup" child
+        // path silently failed and left stale cache + orphaned staging.
+        let parent = self
+            .cache_dir
+            .parent()
+            .map(|p| p.to_path_buf())
+            .unwrap_or_else(|| PathBuf::from("."));
+        let staging_out = parent.join(".catalog-staging");
+        let backup = parent.join(".catalog-backup");
+        let _ = std::fs::remove_dir_all(&staging_out);
         let _ = std::fs::remove_dir_all(&backup);
-        if self.cache_dir.exists() {
-            let _ = std::fs::rename(&self.cache_dir, &backup);
+        std::fs::rename(&staging, &staging_out)?;
+
+        let swapped = (|| -> Result<()> {
+            if self.cache_dir.exists() {
+                std::fs::rename(&self.cache_dir, &backup)?;
+            }
+            std::fs::rename(&staging_out, &self.cache_dir)?;
+            let _ = std::fs::remove_dir_all(&backup);
+            Ok(())
+        })();
+        if let Err(e) = swapped {
+            // Best-effort rollback: restore the previous cache and put
+            // staging back so a failed sync never leaves a broken catalog.
+            if backup.exists() && !self.cache_dir.exists() {
+                let _ = std::fs::rename(&backup, &self.cache_dir);
+            }
+            if staging_out.exists() {
+                let _ = std::fs::create_dir_all(&self.cache_dir);
+                let _ = std::fs::rename(&staging_out, &staging);
+            }
+            return Err(e.context("catalog cache swap failed"));
         }
-        std::fs::create_dir_all(&self.cache_dir)?;
-        // move staging contents into cache_dir
-        for entry in std::fs::read_dir(&staging)? {
-            let e = entry?;
-            let dest = self.cache_dir.join(e.file_name());
-            std::fs::rename(e.path(), dest)?;
-        }
-        let _ = std::fs::remove_dir_all(&staging);
-        let _ = std::fs::remove_dir_all(&backup);
         *self.mem.write().await = None;
 
         Ok(CatalogStatus {

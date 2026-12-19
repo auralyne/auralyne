@@ -491,19 +491,39 @@ impl SkillsCatalog {
         };
         std::fs::write(staging.join("meta.json"), serde_json::to_vec_pretty(&meta)?)?;
 
-        // Atomic-ish swap: staging → cache, old cache → backup → delete.
-        let backup = self.cache_dir.join(".backup");
+        // Atomic-ish swap via whole-directory renames. staging lives
+        // inside cache_dir, so move it out to a sibling first — a dir can
+        // never be renamed into itself (the old ".backup" child path
+        // silently failed and left stale cache + orphaned staging).
+        let parent = self
+            .cache_dir
+            .parent()
+            .map(|p| p.to_path_buf())
+            .unwrap_or_else(|| PathBuf::from("."));
+        let staging_out = parent.join(".catalog-staging");
+        let backup = parent.join(".catalog-backup");
+        let _ = std::fs::remove_dir_all(&staging_out);
         let _ = std::fs::remove_dir_all(&backup);
-        if self.cache_dir.exists() {
-            let _ = std::fs::rename(&self.cache_dir, &backup);
+        std::fs::rename(&staging, &staging_out)?;
+
+        let swapped = (|| -> Result<()> {
+            if self.cache_dir.exists() {
+                std::fs::rename(&self.cache_dir, &backup)?;
+            }
+            std::fs::rename(&staging_out, &self.cache_dir)?;
+            let _ = std::fs::remove_dir_all(&backup);
+            Ok(())
+        })();
+        if let Err(e) = swapped {
+            if backup.exists() && !self.cache_dir.exists() {
+                let _ = std::fs::rename(&backup, &self.cache_dir);
+            }
+            if staging_out.exists() {
+                let _ = std::fs::create_dir_all(&self.cache_dir);
+                let _ = std::fs::rename(&staging_out, &staging);
+            }
+            return Err(e.context("catalog cache swap failed"));
         }
-        std::fs::create_dir_all(&self.cache_dir)?;
-        for e in std::fs::read_dir(&staging)? {
-            let e = e?;
-            std::fs::rename(e.path(), self.cache_dir.join(e.file_name()))?;
-        }
-        let _ = std::fs::remove_dir_all(&staging);
-        let _ = std::fs::remove_dir_all(&backup);
         *self.mem.write().await = None;
 
         Ok(CatalogStatus {
