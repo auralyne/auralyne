@@ -1193,7 +1193,7 @@ impl Database {
     pub fn get_messages(&self, conversation_id: i64) -> Result<Vec<Message>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
-            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, created_at FROM messages WHERE conversation_id = ?1 ORDER BY created_at ASC"
+            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, created_at FROM messages WHERE conversation_id = ?1 ORDER BY id ASC"
         )?;
 
         let messages = stmt

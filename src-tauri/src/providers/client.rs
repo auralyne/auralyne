@@ -434,8 +434,8 @@ impl ApiClient {
                 let text = resp.text().await.unwrap_or_default();
                 if !status.is_success() {
                     return Err(anyhow::anyhow!(
-                        "provider returned {}: {}",
-                        status,
+                        "{} — {}",
+                        status_hint(status.as_u16()),
                         &text[..text.len().min(400)]
                     ));
                 }
@@ -542,19 +542,31 @@ impl ApiClient {
         body: &serde_json::Value,
         thinking: bool,
     ) -> Result<impl Stream<Item = Result<bytes::Bytes, reqwest::Error>> + Unpin> {
-        let resp = self
+        // Headers can take a while on queued free-tier models; cap the
+        // wait so a dead endpoint surfaces an error instead of hanging
+        // until the global 600s timeout.
+        let send = self
             .apply_headers(self.client.post(url), thinking)
             .json(body)
-            .send()
-            .await
-            .map_err(|e| anyhow::anyhow!("provider request failed: {}", e))?;
+            .send();
+        let resp = match tokio::time::timeout(std::time::Duration::from_secs(120), send).await {
+            Ok(Ok(r)) => r,
+            Ok(Err(e)) => {
+                return Err(anyhow::anyhow!("provider request failed: {}", e));
+            }
+            Err(_) => {
+                return Err(anyhow::anyhow!(
+                    "Le fournisseur n'a pas répondu sous 120s (file d'attente probable — réessaie ou change de modèle)"
+                ));
+            }
+        };
         let status = resp.status();
         if !status.is_success() {
             let text = resp.text().await.unwrap_or_default();
             let msg = extract_provider_error(&text).unwrap_or_else(|| text.clone());
             return Err(anyhow::anyhow!(
-                "provider returned {}: {}",
-                status,
+                "{} — {}",
+                status_hint(status.as_u16()),
                 truncate_str(&msg, 500)
             ));
         }
@@ -809,6 +821,25 @@ where
             }
         },
     ))
+}
+
+/// Human-readable hint for an HTTP status code, prepended to provider
+/// error bodies so failures are actionable (bad key vs rate limit vs
+/// model missing) instead of a raw status + blob.
+pub(crate) fn status_hint(code: u16) -> &'static str {
+    match code {
+        400 => "Requête refusée par le fournisseur (payload invalide ou paramètre non supporté)",
+        401 => "Clé API invalide ou manquante — vérifie la clé dans Settings → AI providers",
+        402 => "Crédits épuisés ou paiement requis sur le compte provider",
+        403 => "Accès refusé — la clé n'a pas les droits pour ce modèle/endpoint",
+        404 => "Modèle ou endpoint introuvable — vérifie le nom du modèle",
+        408 => "Timeout côté provider",
+        413 => "Requête trop volumineuse",
+        422 => "Format de requête rejeté par le provider",
+        429 => "Rate limit — trop de requêtes, réessaie dans quelques instants",
+        500..=599 => "Erreur interne du provider — réessaie plus tard",
+        _ => "Erreur provider",
+    }
 }
 
 fn extract_provider_error(text: &str) -> Option<String> {

@@ -104,6 +104,27 @@ pub fn translate_messages(
             obj.remove("continue_final_message");
             obj.remove("add_generation_prompt");
         }
+        // Drop effectively-empty assistant turns (cancelled generations,
+        // reasoning-only turns whose reasoning was just stripped): strict
+        // providers 400 on content-less messages, and they carry no signal
+        // for the model anyway. Messages with tool_calls are kept — the
+        // calls are the content.
+        if m.get("role").and_then(|r| r.as_str()) == Some("assistant") {
+            let has_tool_calls = m
+                .get("tool_calls")
+                .and_then(|t| t.as_array())
+                .map(|a| !a.is_empty())
+                .unwrap_or(false);
+            let content_empty = match m.get("content") {
+                None | Some(Value::Null) => true,
+                Some(Value::String(s)) => s.trim().is_empty(),
+                Some(Value::Array(a)) => a.is_empty(),
+                _ => false,
+            };
+            if content_empty && !has_tool_calls {
+                continue;
+            }
+        }
         out.push(m);
     }
     if continuation {
@@ -354,8 +375,8 @@ pub async fn simple_completion(
     let text = resp.text().await.unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
-            "provider returned {}: {}",
-            status,
+            "{} — {}",
+            super::client::status_hint(status.as_u16()),
             truncate(&text, 400)
         ));
     }
@@ -391,8 +412,8 @@ pub async fn list_models(
     let text = resp.text().await.unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
-            "models endpoint returned {}: {}",
-            status,
+            "{} — {}",
+            super::client::status_hint(status.as_u16()),
             truncate(&text, 300)
         ));
     }

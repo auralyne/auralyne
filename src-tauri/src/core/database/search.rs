@@ -115,7 +115,7 @@ impl Database {
 
         let mut stmt = conn.prepare(
             "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, created_at
-             FROM messages WHERE conversation_id = ?1 ORDER BY created_at ASC LIMIT ?2 OFFSET ?3",
+             FROM messages WHERE conversation_id = ?1 ORDER BY id ASC LIMIT ?2 OFFSET ?3",
         )?;
         let messages = stmt
             .query_map(params![conversation_id, limit as i64, offset as i64], |row| {

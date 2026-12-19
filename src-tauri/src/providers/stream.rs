@@ -10,6 +10,7 @@ use anyhow::Result;
 use futures_util::Stream;
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 use tokio::sync::Mutex as TokioMutex;
 
 use crate::core::{
@@ -39,6 +40,12 @@ pub enum NormalizedEvent {
     /// Provider-level error payload mid-stream.
     Error(String),
 }
+
+/// Max silence tolerated mid-stream. Providers (especially free tiers)
+/// occasionally stall a connection without closing it; without this guard
+/// the UI would wait forever. Generous enough for slow prefill on large
+/// contexts, short enough to surface a real error instead of a hang.
+const STREAM_IDLE_TIMEOUT: Duration = Duration::from_secs(90);
 
 /// Usage statistics normalized across providers.
 #[derive(Debug, Clone, Default)]
@@ -94,8 +101,33 @@ where
     let mut abort_stream = false;
     let mut last_loop_check = 0usize;
 
+    // Decode-speed measurement: providers rarely report tok/s, so measure
+    // wall time between the first visible token and the usage event.
+    let stream_start = Instant::now();
+    let mut first_token_at: Option<Instant> = None;
+    let mark_first_token = |first_token_at: &mut Option<Instant>| {
+        if first_token_at.is_none() {
+            *first_token_at = Some(Instant::now());
+        }
+    };
+
     use futures_util::StreamExt;
-    while let Some(event_result) = events.next().await {
+    loop {
+        let next = match tokio::time::timeout(STREAM_IDLE_TIMEOUT, events.next()).await {
+            Ok(n) => n,
+            Err(_) => {
+                println!(
+                    "[STREAM] Provider stream stalled: no data for {}s",
+                    STREAM_IDLE_TIMEOUT.as_secs()
+                );
+                end_reason = GenerationEndReason::Error(format!(
+                    "Le fournisseur ne répond plus — aucune donnée reçue pendant {}s. Réessaie ou change de modèle.",
+                    STREAM_IDLE_TIMEOUT.as_secs()
+                ));
+                break;
+            }
+        };
+        let Some(event_result) = next else { break };
         if *generation_cancelled.lock().await {
             println!("[CANCEL] API generation cancelled by user, aborting stream");
             end_reason = GenerationEndReason::Cancelled;
@@ -115,6 +147,7 @@ where
                 if content.is_empty() {
                     continue;
                 }
+                mark_first_token(&mut first_token_at);
                 content_chunks += 1;
                 callback(content.clone(), false);
                 full_content.push_str(&content);
@@ -141,6 +174,7 @@ where
                 if reasoning.is_empty() {
                     continue;
                 }
+                mark_first_token(&mut first_token_at);
                 // Same episode rules as the llama.cpp path.
                 if !last_was_reasoning {
                     current_episode_id += 1;
@@ -169,6 +203,7 @@ where
                 name,
                 args_delta,
             } => {
+                mark_first_token(&mut first_token_at);
                 if !tool_call_stream_announced {
                     tool_call_stream_announced = true;
                     if let Some(w) = window {
@@ -195,7 +230,18 @@ where
             NormalizedEvent::Finish(reason) => {
                 end_reason = reason;
             }
-            NormalizedEvent::Usage(usage) => {
+            NormalizedEvent::Usage(mut usage) => {
+                // Providers rarely report tok/s — derive it from the decode
+                // window (first token → usage event) when they don't.
+                if usage.tokens_per_second <= 0.0 && usage.generated_tokens > 0 {
+                    let decode_secs = first_token_at
+                        .map(|t| t.elapsed().as_secs_f64())
+                        .unwrap_or_else(|| stream_start.elapsed().as_secs_f64());
+                    if decode_secs > 0.1 {
+                        usage.tokens_per_second =
+                            usage.generated_tokens as f64 / decode_secs;
+                    }
+                }
                 *stats.lock().await = Some(GenerationStats {
                     generated_tokens: usage.generated_tokens,
                     prompt_tokens: usage.prompt_tokens,

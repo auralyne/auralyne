@@ -9369,9 +9369,8 @@ class AuralyneApp {
         if (!messageEl || messageEl.querySelector('.message-actions')) return;
 
         const tokensText = stats ? `${stats.generated_tokens} tokens` : '-- tokens';
-        const speedText = stats && typeof stats.tokens_per_second === 'number'
-            ? `${stats.tokens_per_second.toFixed(1)} tok/s`
-            : '-- tok/s';
+        const hasSpeed = stats && typeof stats.tokens_per_second === 'number' && stats.tokens_per_second > 0;
+        const speedText = hasSpeed ? `${stats.tokens_per_second.toFixed(1)} tok/s` : null;
 
         const actionsDiv = document.createElement('div');
         actionsDiv.className = 'message-actions';
@@ -9391,7 +9390,7 @@ class AuralyneApp {
             </button>
             ${showStats ? `<div class="message-stats">
                 <span class="stat-item tokens-count">${tokensText}</span>
-                <span class="stat-item tokens-speed">${speedText}</span>
+                ${speedText ? `<span class="stat-item tokens-speed">${speedText}</span>` : ''}
             </div>` : ''}
         `;
         messageEl.appendChild(actionsDiv);
@@ -9507,8 +9506,23 @@ class AuralyneApp {
             tokensCountEl.textContent = `${stats.generated_tokens} tokens`;
         }
 
+        const tps = stats && stats.tokens_per_second;
         if (tokensSpeedEl) {
-            tokensSpeedEl.textContent = `${stats.tokens_per_second.toFixed(1)} tok/s`;
+            if (typeof tps === 'number' && tps > 0) {
+                tokensSpeedEl.textContent = `${tps.toFixed(1)} tok/s`;
+            } else {
+                tokensSpeedEl.remove();
+            }
+        } else if (typeof tps === 'number' && tps > 0) {
+            // Stats arrived after the actions bar was rendered without a
+            // speed reading — add the span now.
+            const statsBox = lastMessage.querySelector('.message-stats');
+            if (statsBox) {
+                const span = document.createElement('span');
+                span.className = 'stat-item tokens-speed';
+                span.textContent = `${tps.toFixed(1)} tok/s`;
+                statsBox.appendChild(span);
+            }
         }
     }
 

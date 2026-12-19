@@ -569,8 +569,8 @@ pub async fn simple_completion(
     let text = resp.text().await.unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
-            "provider returned {}: {}",
-            status,
+            "{} — {}",
+            super::client::status_hint(status.as_u16()),
             &text[..text.len().min(400)]
         ));
     }
@@ -608,8 +608,8 @@ pub async fn list_models(
     let text = resp.text().await.unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
-            "models endpoint returned {}: {}",
-            status,
+            "{} — {}",
+            super::client::status_hint(status.as_u16()),
             &text[..text.len().min(300)]
         ));
     }
