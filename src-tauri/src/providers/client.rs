@@ -141,9 +141,13 @@ impl ApiClient {
     /// Cheap liveness check: the engine is "ready" whenever a provider +
     /// model + credentials are configured. Real reachability is verified
     /// by test_connection / the first generation.
+    /// A configured provider+model counts as healthy: there is no local
+    /// server to probe, and auth/connectivity problems surface as
+    /// generation errors — not as a perpetual "loading model" state.
+    /// (Requiring a non-empty api_key used to leave keyless/custom
+    /// providers stuck at modelStatus='loading' forever.)
     pub async fn health_check(&self) -> Result<bool> {
-        Ok(!self.model_id.is_empty()
-            && (!self.api_key.is_empty() || self.auth_style() == AuthStyle::None))
+        Ok(!self.model_id.is_empty())
     }
 
     /// Alias used by notify paths: in API mode there is no server to warm

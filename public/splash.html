@@ -49,7 +49,6 @@
     html, body {
         width: 100%; height: 100%;
         background:
-            radial-gradient(120% 90% at 50% 112%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 62%),
             radial-gradient(80% 60% at 50% -12%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
             var(--bg);
         color: var(--text);
@@ -61,7 +60,6 @@
     }
     [data-theme="light"] body {
         background:
-            radial-gradient(120% 90% at 50% 112%, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 62%),
             radial-gradient(80% 60% at 50% -12%, rgba(255, 255, 255, 0.35) 0%, transparent 55%),
             linear-gradient(165deg, #e0e3d4 0%, #d4d8c6 55%, #c8cdb8 100%);
     }
@@ -83,7 +81,7 @@
 
     .logo-wrap {
         position: relative;
-        width: 110px; height: 110px;
+        width: 84px; height: 84px;
         display: flex; align-items: center; justify-content: center;
     }
     .logo-ring {
@@ -102,7 +100,8 @@
         100% { transform: scale(1.18); opacity: 0; }
     }
     .logo {
-        width: 76px; height: 76px;
+        width: 58px; height: 58px;
+        border-radius: 16px;
         /* Entrance zoom, then a slow continuous sway — the logo stays
            alive while the pipeline runs. */
         animation:
