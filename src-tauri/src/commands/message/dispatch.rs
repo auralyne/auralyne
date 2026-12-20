@@ -234,6 +234,9 @@ pub(crate) async fn dispatch_tool_call(
             }
         }
         "internet_search" => {
+            if !crate::net::is_online() {
+                return "Error: no internet connection — web search is unavailable while offline.".to_string();
+            }
             let query = args_json
                 .and_then(|a| a.get("query"))
                 .and_then(|v| v.as_str())
@@ -256,6 +259,9 @@ pub(crate) async fn dispatch_tool_call(
             }
         }
         "open_webpage" => {
+            if !crate::net::is_online() {
+                return "Error: no internet connection — opening web pages is unavailable while offline.".to_string();
+            }
             let urls = args_json
                 .and_then(|a| a.get("urls"))
                 .and_then(|v| v.as_array())

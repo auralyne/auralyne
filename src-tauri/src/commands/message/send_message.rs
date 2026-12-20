@@ -885,6 +885,21 @@ You have full agent access on the user's machine: read, create, modify and delet
     let mcp_ctx = crate::mcp::meta::connector_directory().await;
     let system_prompt = format!("{}{}", system_prompt, mcp_ctx);
 
+    // Offline mode: internet tools and remote MCP connectors are already
+    // withheld — tell the model explicitly so it answers honestly instead
+    // of attempting calls that cannot work.
+    let offline_ctx = if crate::net::is_online() {
+        String::new()
+    } else {
+        "\n\n**OFFLINE MODE**\n\
+         This device has no internet connection right now. Web search and \
+         page tools, http_request, and remote (internet) MCP connectors are \
+         NOT available — do not call them and do not claim you searched the \
+         web. Local tools and stdio MCP connectors still work.\n"
+            .to_string()
+    };
+    let system_prompt = format!("{}{}", system_prompt, offline_ctx);
+
     // Add reasoning instruction for models that use reasoning levels (Low/Medium/High)
     // This is for models like gpt-oss that use "Reasoning: high" in system prompts
     // Note: We only add "Reasoning: high" for models that support native preserve_reasoning

@@ -17,6 +17,7 @@ mod logging;
 mod marketplace;
 mod mcp;
 mod models;
+mod net;
 mod notifications;
 mod paste_vault;
 mod permissions;
@@ -389,6 +390,7 @@ fn main() {
 
                 start_paste_maintenance(&app.state::<AppState>());
                 gpu::monitor::start(app.handle().clone());
+                net::spawn_monitor();
                 if launcher::disabled() {
                     commands::updates::spawn_startup_channel_sync(
                         app.handle().clone(),

@@ -105,6 +105,61 @@ fn status_label(
     }
 }
 
+/// True when the connector talks to a remote server over http/sse —
+/// it needs internet. Stdio connectors spawn a local process (REA,
+/// Blender…) and loopback http endpoints (Figma desktop, local
+/// servers on 127.0.0.1) stay usable offline.
+fn connector_is_remote(c: &McpConnector) -> bool {
+    let cfg = &c.config;
+    let transport = cfg
+        .get("transport")
+        .or_else(|| cfg.get("type"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    let remote_transport = matches!(
+        transport.as_str(),
+        "http" | "https" | "sse" | "streamable-http" | "streamable_http"
+    );
+    let has_url = cfg.get("url").is_some();
+    if !remote_transport && !(transport.is_empty() && has_url) {
+        return false;
+    }
+    // A url on a loopback host is a local server, not the internet.
+    if let Some(url) = cfg.get("url").and_then(|v| v.as_str()) {
+        if let Ok(u) = reqwest::Url::parse(url) {
+            let host = u.host_str().unwrap_or("");
+            if host == "localhost"
+                || host.ends_with(".localhost")
+                || host == "::1"
+                || host.starts_with("127.")
+            {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+/// Remote connectors are hidden while the device is offline — the model
+/// must not discover or call services that cannot answer.
+fn visible_offline(c: &McpConnector) -> bool {
+    crate::net::is_online() || !connector_is_remote(c)
+}
+
+/// Resolve succeeded but the connector needs internet while the device
+/// is offline: fail with an actionable message instead of a network
+/// timeout the model cannot interpret.
+fn guard_online(c: McpConnector) -> Result<McpConnector> {
+    if !visible_offline(&c) {
+        bail!(
+            "MCP connector '{}' is a remote (internet) service and this device is currently OFFLINE. Local connectors still work — try search_mcp for stdio connectors like REA or Blender.",
+            c.id
+        );
+    }
+    Ok(c)
+}
+
 async fn candidates() -> Vec<Candidate> {
     let connectors = runtime::installed_connectors().await;
     let statuses = runtime::statuses(&connectors).await;
@@ -116,6 +171,9 @@ async fn candidates() -> Vec<Candidate> {
 
     for c in &connectors {
         seen.insert(c.id.clone());
+        if !visible_offline(c) {
+            continue;
+        }
         let st = by_id.get(&c.id);
         out.push(Candidate {
             id: c.id.clone(),
@@ -312,16 +370,16 @@ async fn resolve_connector(query: &str) -> Result<McpConnector> {
         }
     };
     if let Some(c) = find(&|c| c.id.to_lowercase() == q) {
-        return Ok(c);
+        return guard_online(c);
     }
     if let Some(c) = find(&|c| c.name.to_lowercase() == q) {
-        return Ok(c);
+        return guard_online(c);
     }
     if let Some(c) = find(&|c| c.id.to_lowercase().starts_with(&q) || c.name.to_lowercase().starts_with(&q)) {
-        return Ok(c);
+        return guard_online(c);
     }
     if let Some(c) = find(&|c| c.id.to_lowercase().contains(&q) || c.name.to_lowercase().contains(&q)) {
-        return Ok(c);
+        return guard_online(c);
     }
     let names: Vec<String> = connectors
         .iter()
@@ -673,6 +731,7 @@ pub async fn connector_directory() -> String {
          Check this list BEFORE claiming a service is unavailable.\n",
     );
     let mut disabled_count = 0usize;
+    let mut hidden_remote = 0usize;
     for c in &connectors {
         // Disabled connectors are not advertised: listing every installed
         // MCP used to tell the model a dozen services "already exist"
@@ -681,6 +740,12 @@ pub async fn connector_directory() -> String {
         // Extensions when relevant.
         if !c.enabled {
             disabled_count += 1;
+            continue;
+        }
+        // Offline: remote connectors are not advertised at all — they
+        // cannot answer and the model must not try them.
+        if !visible_offline(c) {
+            hidden_remote += 1;
             continue;
         }
         let st = by_id.get(&c.id);
@@ -709,6 +774,14 @@ pub async fn connector_directory() -> String {
             "{} connector(s) are installed but DISABLED — not shown above. \
              search_mcp lists them; the user enables them from Extensions.\n",
             disabled_count
+        ));
+    }
+    if hidden_remote > 0 {
+        out.push_str(&format!(
+            "{} remote connector(s) are hidden: this device is OFFLINE. \
+             Web tools and remote MCPs are unavailable until connectivity \
+             returns; the connectors listed above are local and still work.\n",
+            hidden_remote
         ));
     }
     // Catalog connectors not installed yet: count only — the full list is

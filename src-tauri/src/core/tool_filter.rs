@@ -51,10 +51,16 @@ pub fn is_tool_allowed(category: &ToolCategory, mode: &OperationMode) -> bool {
     }
 }
 
+/// Tools that require internet access. Withheld from the model while the
+/// connectivity monitor reports offline — calling them would just burn a
+/// round-trip on a guaranteed network error. MCP connectors are handled
+/// separately (remote http/sse connectors are hidden in mcp::meta).
+const OFFLINE_DENIED_TOOLS: &[&str] = &["internet_search", "open_webpage", "http_request"];
+
 /// Full per-request filter: registry tools minus MCP connector tools
 /// (discovered via meta-tools), user-disabled groups, mode-denied
-/// categories — plus screen-capture tools injected when the engine's
-/// vision gate allows them.
+/// categories, offline-denied internet tools — plus screen-capture
+/// tools injected when the engine's vision gate allows them.
 pub fn filtered_tools(
     all_tools: Vec<ToolDefinition>,
     operation_mode: &OperationMode,
@@ -62,6 +68,7 @@ pub fn filtered_tools(
 ) -> Vec<ToolDefinition> {
     let total = all_tools.len();
     let mut denied = 0usize;
+    let online = crate::net::is_online();
     let filtered: Vec<ToolDefinition> = all_tools
         .into_iter()
         .filter(|tool| {
@@ -70,6 +77,10 @@ pub fn filtered_tools(
             // mcp__* schema into each request costs thousands of prompt
             // tokens per connector.
             if tool.name.starts_with("mcp__") {
+                return false;
+            }
+            if !online && OFFLINE_DENIED_TOOLS.contains(&tool.name.as_str()) {
+                denied += 1;
                 return false;
             }
             if !crate::tool_prefs::is_tool_enabled(&tool.name) {

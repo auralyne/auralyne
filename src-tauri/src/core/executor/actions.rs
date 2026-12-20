@@ -148,6 +148,11 @@ impl ToolExecutor {
         args: &serde_json::Value,
         _conv_id: i64,
     ) -> Result<String> {
+        if !crate::net::is_online() {
+            return Err(anyhow::anyhow!(
+                "No internet connection — http_request is unavailable while offline."
+            ));
+        }
         let url_str = args
             .get("url")
             .and_then(|v| v.as_str())
