@@ -2246,12 +2246,47 @@ class AuralyneApp {
         const currentDisplayName = formatModelDisplayName(this.currentModel);
         const engineApiActive = this.engineStatus?.kind === 'api';
 
+        // Pin the active selection at the top of the list — it must stay
+        // visible even when the capability filters would hide it, so the
+        // user never has to re-apply a filter just to find their model.
+        const pinnedLocal = !engineApiActive && currentDisplayName
+            ? localModels.find(m => formatModelDisplayName(m.name) === currentDisplayName) || null
+            : null;
+        const pinnedApi = engineApiActive
+            ? allApiModels.find(m => this.engineStatus?.provider_id === m.provider_id
+                && this.engineStatus?.model_id === m.model_id) || null
+            : null;
+
         let html = '';
+        if (pinnedLocal || pinnedApi) {
+            html += `<div class="model-picker-section">${t('Current')}</div>`;
+            if (pinnedLocal) {
+                const label = esc(formatModelDisplayName(pinnedLocal.name));
+                html += `
+                <div class="model-picker-item active" data-kind="local" data-model="${esc(pinnedLocal.name)}" data-provider="auralyne" title="${label}">
+                    ${localGlyph}
+                    <span class="model-name">${label}</span>
+                    ${checkSvg}
+                </div>`;
+            }
+            if (pinnedApi) {
+                const providerName = pinnedApi.provider_name || pinnedApi.provider_id;
+                const label = esc(pinnedApi.display_name || pinnedApi.model_id);
+                html += `
+                <div class="model-picker-item active" data-kind="api" data-model="${esc(pinnedApi.model_id)}" data-provider="${esc(pinnedApi.provider_id)}" data-label="${esc(pinnedApi.display_name || pinnedApi.model_id)}" title="${esc(`${providerName} · ${pinnedApi.model_id}`)}">
+                    ${apiGlyph}
+                    <span class="model-name">${label}</span>
+                    <span class="model-picker-badge">${esc(providerName)}</span>
+                    ${checkSvg}
+                </div>`;
+            }
+        }
 
         // ---- Section 1: local models (llama.cpp) ----
         if (localModels.length > 0) {
             html += `<div class="model-picker-section">${t('Local models')}</div>`;
             localModels.forEach(model => {
+                if (pinnedLocal && model === pinnedLocal) return;
                 const displayName = formatModelDisplayName(model.name);
                 const isActive = !engineApiActive && displayName === currentDisplayName;
                 const label = esc(displayName);
@@ -2285,6 +2320,7 @@ class AuralyneApp {
             for (const [providerName, models] of byProvider) {
                 html += `<div class="model-picker-provider">${esc(providerName)}</div>`;
                 models.forEach(m => {
+                    if (pinnedApi && m === pinnedApi) return;
                     const isActive = engineApiActive
                         && this.engineStatus?.provider_id === m.provider_id
                         && this.engineStatus?.model_id === m.model_id;
@@ -2483,7 +2519,8 @@ class AuralyneApp {
         // pick); sendMessage switches to it, so the bar must show the pin
         // immediately — not wait for the first message.
         const conv = this.conversations?.find(c => c.id === this.currentConversationId);
-        const displayModel = conv?.model || this.currentModel;
+        const rawModel = conv?.model || this.currentModel;
+        const displayModel = rawModel && rawModel !== 'None' ? rawModel : '';
         if (displayModel) {
             // Don't truncate - let CSS handle overflow
             currentModelName.textContent = formatModelDisplayName(displayModel);
@@ -3038,7 +3075,8 @@ class AuralyneApp {
         // pick); sendMessage switches to it, so the bar must show the pin
         // immediately — not wait for the first message.
         const conv = this.conversations?.find(c => c.id === this.currentConversationId);
-        const displayModel = conv?.model || this.currentModel;
+        const rawModel = conv?.model || this.currentModel;
+        const displayModel = rawModel && rawModel !== 'None' ? rawModel : '';
         if (displayModel) {
             // Don't truncate - let CSS handle overflow
             currentModelName.textContent = formatModelDisplayName(displayModel);
@@ -4215,7 +4253,7 @@ class AuralyneApp {
             const currentModel = await modelService.getCurrent();
             console.log('Current model from backend:', currentModel);
 
-            if (currentModel && currentModel !== '') {
+            if (currentModel && currentModel !== '' && currentModel !== 'None') {
                 this.currentModel = currentModel;
                 this.baseModel = currentModel;
             } else if (models.length > 0 && this.engineKind !== 'api') {
@@ -8856,6 +8894,21 @@ class AuralyneApp {
 
         if (!content && !hasPendingPastes) {
             console.log('[FLOW] EXIT sendMessage (EMPTY CONTENT)');
+            return;
+        }
+
+        // No model selected/loaded: stop here with a clear prompt instead
+        // of letting the inference call fail with a cryptic backend error.
+        // The typed text stays in the input for the next attempt.
+        const pinnedModel = this.conversations?.find(c => c.id === this.currentConversationId)?.model;
+        const effectiveModel = pinnedModel || this.currentModel;
+        if (!effectiveModel || effectiveModel === 'None') {
+            notifications.warning({
+                key: 'no-model-selected',
+                title: t('No model selected'),
+                description: t('Choose a model before sending a message.'),
+            });
+            console.log('[FLOW] EXIT sendMessage (NO MODEL)');
             return;
         }
 

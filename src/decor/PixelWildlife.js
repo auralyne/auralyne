@@ -775,7 +775,10 @@ function mountWildlife(host) {
         const area = (window.innerWidth * window.innerHeight) / (1440 * 900);
         const m = mix.find((x) => x.A === A);
         const base = m ? A.count * m.share : A.count;
-        return Math.max(1, Math.round(base * CONFIG.density * clamp(area, 0.35, 2.2)));
+        const n = Math.max(1, Math.round(base * CONFIG.density * clamp(area, 0.35, 2.2)));
+        // Small species stay subtle — hard cap of 13. Cranes (the big
+        // background birds) are exempt: fewer, larger, calmer.
+        return A.id === "cranes" ? n : Math.min(13, n);
     }
 
     function syncPopulation() {

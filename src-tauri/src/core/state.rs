@@ -230,7 +230,7 @@ impl AppState {
             tool_executor,
             session_context,
             mcp_manager,
-            current_model: Arc::new(TokioMutex::new("None".to_string())),
+            current_model: Arc::new(TokioMutex::new(String::new())),
             current_provider: Arc::new(TokioMutex::new("auralyne".to_string())),
             llama_path: Arc::new(TokioMutex::new(llama_path)),
             models_dir: Arc::new(TokioMutex::new(models_dir)),
