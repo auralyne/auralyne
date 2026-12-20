@@ -679,11 +679,8 @@ function mountWildlife(host) {
         for (const e of entities) {
             if (e.leaving || e.bokeh) continue;
             if (e.A.zoneGhost) {
-                // Cranes keep their shared heading — no flee, no shy.
-                // Only the ones already inside the column dissolve away.
-                if (e.x > z.x && e.x < z.x + z.w && e.y > z.y && e.y < z.y + z.h) {
-                    e.leaving = true;
-                }
+                // Ghost cranes never flee — crossing the column is a
+                // positional dissolve (see step), not a scatter.
                 continue;
             }
             e.fleeUntil = t + CHAT_FLEE_SECS * rand(0.8, 1.25);
@@ -760,7 +757,14 @@ function mountWildlife(host) {
             chatShy: !!chatZone && !A.zoneGhost,
             fleeUntil: chatZone && !A.zoneGhost ? simTime + CHAT_FLEE_SECS : undefined,
             fleeSeed: rand(0, TAU),
+            ghost: 1,
         };
+        // A ghost spawning inside the column starts dissolved — no flash.
+        if (A.zoneGhost && chatZone &&
+            e.x > chatZone.x && e.x < chatZone.x + chatZone.w &&
+            e.y > chatZone.y && e.y < chatZone.y + chatZone.h) {
+            e.ghost = 0;
+        }
         e.heading = e.target = dirRad + (A.mode === "flow" ? e.baseOff * Math.PI * tune.spread * 0.35 : rand(-1, 1) * Math.PI * tune.spread);
         return e;
     }
@@ -927,7 +931,7 @@ function mountWildlife(host) {
         // clear it once known: the layout can lose its rect during state
         // transitions, and dropping chatZone would switch off the whole
         // shy repulsion and let animals drift back inside.
-        if (chatZone || entities.some((e) => e.chatShy) || fleePending > t) {
+        if (chatZone || entities.some((e) => e.chatShy || e.A.zoneGhost) || fleePending > t) {
             const zr = chatZoneRect();
             if (zr) {
                 chatZone = { ...zr, cx: zr.x + zr.w / 2, cy: zr.y + zr.h / 2 };
@@ -1084,6 +1088,16 @@ function mountWildlife(host) {
             // edge, etc.) — arcs around the column, no U-turns. A wall guard
             // starts turning it away *before* it reaches the canvas edge.
             // Afterwards a permanent shy bubble keeps it from drifting back.
+            // Ghost cranes dissolve crossing the chat column: fade out
+            // on entry, invisible inside, re-form on exit — a portal
+            // effect driven purely by position, on every pass.
+            if (A.zoneGhost && chatZone && !e.bokeh) {
+                const inside = e.x > chatZone.x && e.x < chatZone.x + chatZone.w &&
+                               e.y > chatZone.y && e.y < chatZone.y + chatZone.h;
+                const gTarget = inside ? 0 : 1;
+                e.ghost = clamp(e.ghost + (gTarget > e.ghost ? dt : -dt) / 0.45, 0, 1);
+            }
+
             if (chatZone && e.chatShy && !e.bokeh) {
                 const zx = chatZone.x;
                 const zy = chatZone.y;
@@ -1299,7 +1313,7 @@ function mountWildlife(host) {
         const cs = Math.cos(ang) / k;
         const sn = Math.sin(ang) / k;
         const bright = e.bokeh ? 1 : lerp(0.38, 1, e.z);
-        const fade = e.fade;
+        const fade = e.fade * (e.ghost ?? 1);
         const tick = (simTime * 5) | 0;
         const cols = R.cols;
         const occ = R.occ;
@@ -1352,7 +1366,7 @@ function mountWildlife(host) {
     }
 
     function emitTrails(e) {
-        if (!CONFIG.trails || e.bokeh || e.fade < 0.5) return;
+        if (!CONFIG.trails || e.bokeh || e.fade * (e.ghost ?? 1) < 0.5) return;
         const tr = e.A.trail;
         if (!tr) return;
         const k = scaleFor(e);
@@ -1526,7 +1540,7 @@ function mountWildlife(host) {
             id: e.A.id, x: e.x, y: e.y, heading: e.heading, target: e.target,
             f: e._dbgForce ? { dx: +e._dbgForce.dx.toFixed(2), dy: +e._dbgForce.dy.toFixed(2), desired: +e._dbgForce.desired.toFixed(2) } : null,
             fleeing: e.fleeUntil !== undefined && simTime < e.fleeUntil,
-            shy: !!e.chatShy, leaving: e.leaving, bokeh: e.bokeh,
+            shy: !!e.chatShy, leaving: e.leaving, bokeh: e.bokeh, ghost: +(e.ghost ?? 1).toFixed(2),
             goal: e.fleeGoal ? { x: Math.round(e.fleeGoal.x), y: Math.round(e.fleeGoal.y) } : null,
         })),
     });
