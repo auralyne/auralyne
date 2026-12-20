@@ -2,51 +2,32 @@ use super::*;
 
 mod actions;
 
-/// Returns Some(true) for Python files, Some(false) for other code files,
-/// None for non-code content (docs, images, data…). Drives the pre-write
-/// bracket-balance pass in codefix.
-fn code_file_kind(path: &str) -> Option<bool> {
+/// Pre-write bracket fixing is only sound for Python files: the codefix
+/// scanner understands Python comments (`#`), strings and block keywords.
+/// Applying it to other languages corrupts real content — CSS `#id {`
+/// selectors lose their opening brace to the "comment" rule, JS/TS `//`
+/// comments and template literals produce phantom brackets, HTML text
+/// apostrophes fake strings — which is how valid files ended up with
+/// eaten `}` lines and `}` appended after `</html>`.
+fn is_python_file(path: &str) -> bool {
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let ext = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase());
-    const PY: &[&str] = &["py", "pyi"];
-    const CODE: &[&str] = &[
-        "js", "jsx", "ts", "tsx", "mjs", "cjs", "rs", "go", "java", "c",
-        "h", "cc", "cpp", "cxx", "hpp", "cs", "rb", "php", "swift", "kt",
-        "kts", "scala", "lua", "pl", "pm", "sh", "bash", "zsh", "ps1",
-        "bat", "cmd", "json", "jsonc", "toml", "yaml", "yml", "xml",
-        "html", "htm", "css", "scss", "sass", "less", "sql", "graphql",
-        "proto", "vue", "svelte", "cmake", "gradle", "lua",
-    ];
-    match ext.as_deref() {
-        Some(e) if PY.contains(&e) => Some(true),
-        Some(e) if CODE.contains(&e) => Some(false),
-        Some(_) => None,
-        // No extension — scripts/Makefile-like, treat as code.
-        None => Some(false),
-    }
+    matches!(
+        name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).as_deref(),
+        Some("py" | "pyi")
+    )
 }
 
-/// Balance-fix `text` when `path` is a code file. Returns the (possibly
+/// Balance-fix `text` when `path` is a Python file. Returns the (possibly
 /// fixed) text plus human-readable fix labels for the tool result.
 fn fix_code_text<'a>(path: &str, text: &'a str) -> (std::borrow::Cow<'a, str>, Vec<String>) {
-    match code_file_kind(path) {
-        Some(true) => {
-            let r = crate::codefix::balance_python(text);
-            if r.code == text {
-                (std::borrow::Cow::Borrowed(text), Vec::new())
-            } else {
-                (std::borrow::Cow::Owned(r.code), r.fixes)
-            }
-        }
-        Some(false) => {
-            let r = crate::codefix::balance(text);
-            if r.code == text {
-                (std::borrow::Cow::Borrowed(text), Vec::new())
-            } else {
-                (std::borrow::Cow::Owned(r.code), r.fixes)
-            }
-        }
-        None => (std::borrow::Cow::Borrowed(text), Vec::new()),
+    if !is_python_file(path) {
+        return (std::borrow::Cow::Borrowed(text), Vec::new());
+    }
+    let r = crate::codefix::balance_python(text);
+    if r.code == text {
+        (std::borrow::Cow::Borrowed(text), Vec::new())
+    } else {
+        (std::borrow::Cow::Owned(r.code), r.fixes)
     }
 }
 
@@ -137,32 +118,22 @@ impl ToolExecutor {
             Some(preview),
         ).await.map_err(|e| anyhow::anyhow!(e))?;
 
-        // Pre-flight: balance replacement/insertion text in code files.
+        // Pre-flight: balance replacement/insertion text in Python files.
         // Matching fields (old_string/old_text/expected_content) are NEVER
         // touched — they must match the file byte-for-byte.
         let mut fixed_args = args.clone();
         let mut fix_notes: Vec<String> = Vec::new();
-        if code_file_kind(relative_path).is_some() {
+        if is_python_file(relative_path) {
             for key in ["new_string", "new_text", "new_content", "content"] {
-                let is_py = code_file_kind(relative_path) == Some(true);
                 if let Some(s) = fixed_args.get(key).and_then(|v| v.as_str()) {
-                    let (fixed, notes) = if is_py {
-                        let r = crate::codefix::balance_python(s);
-                        if r.code == s {
-                            (std::borrow::Cow::Borrowed(s), Vec::new())
-                        } else {
-                            (std::borrow::Cow::Owned(r.code), r.fixes)
-                        }
+                    let r = crate::codefix::balance_python(s);
+                    let fixed = if r.code == s {
+                        std::borrow::Cow::Borrowed(s)
                     } else {
-                        let r = crate::codefix::balance(s);
-                        if r.code == s {
-                            (std::borrow::Cow::Borrowed(s), Vec::new())
-                        } else {
-                            (std::borrow::Cow::Owned(r.code), r.fixes)
-                        }
+                        std::borrow::Cow::Owned(r.code)
                     };
-                    if !notes.is_empty() {
-                        fix_notes.extend(notes);
+                    if !r.fixes.is_empty() {
+                        fix_notes.extend(r.fixes);
                         fixed_args[key] = serde_json::Value::String(fixed.into_owned());
                     }
                 }
@@ -857,5 +828,27 @@ fn approval_preview(project_root: &str, relative_path: &str, body: Option<&str>)
 {}{}", abs, truncated, suffix)
         }
         _ => abs,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bracket_fix_only_applies_to_python() {
+        // Python files keep the pre-write balance pass.
+        assert!(is_python_file("main.py"));
+        assert!(is_python_file("src/deep/mod.pyi"));
+        assert!(is_python_file(r"C:\proj\script.PY"));
+        // Everything else must pass through untouched: the codefix scanner
+        // is Python-oriented and corrupts CSS `#id {` selectors, JS `//`
+        // comments, HTML apostrophes, etc.
+        for p in [
+            "index.html", "style.css", "app.js", "main.ts", "data.json",
+            "conf.yaml", "Dockerfile", "Makefile", "script.sh", "view.vue",
+        ] {
+            assert!(!is_python_file(p), "{p} must not be auto-balanced");
+        }
     }
 }

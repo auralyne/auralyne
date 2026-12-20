@@ -817,20 +817,31 @@ impl ToolExecutor {
         } else if is_code_tool {
             // Non-Blender code tools (execute_*_code, run_script…): same
             // bracket sanity pass — closes unclosed/mismatched brackets
-            // before the snippet reaches the target runtime.
-            if let Some(code) = arguments.get("code").and_then(|c| c.as_str()) {
-                let bal = crate::codefix::balance(code);
-                if bal.code != code {
-                    println!(
-                        "[MCP] Auto-balanced brackets in {} code: {:?}",
-                        tool, bal.fixes
-                    );
-                    repair_note = Some(format!(
-                        "[auto-fixed before execution: {}]",
-                        bal.fixes.join(", ")
-                    ));
-                    arguments["code"] =
-                        serde_json::Value::String(bal.code);
+            // before the snippet reaches the target runtime. The scanner is
+            // Python-oriented, so skip tools that plainly run another
+            // language: `//` comments, template literals or `#`-less
+            // strings would produce phantom brackets and corrupt the code.
+            let non_python_code = [
+                "javascript", "typescript", "node", "shell", "bash",
+                "powershell", "lua", "ruby", "perl",
+            ]
+            .iter()
+            .any(|k| tool_l.contains(k));
+            if !non_python_code {
+                if let Some(code) = arguments.get("code").and_then(|c| c.as_str()) {
+                    let bal = crate::codefix::balance(code);
+                    if bal.code != code {
+                        println!(
+                            "[MCP] Auto-balanced brackets in {} code: {:?}",
+                            tool, bal.fixes
+                        );
+                        repair_note = Some(format!(
+                            "[auto-fixed before execution: {}]",
+                            bal.fixes.join(", ")
+                        ));
+                        arguments["code"] =
+                            serde_json::Value::String(bal.code);
+                    }
                 }
             }
         }
