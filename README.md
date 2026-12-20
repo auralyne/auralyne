@@ -59,11 +59,13 @@ Auralyne takes the opposite approach. Models run on **your** CPU or GPU through 
 - Conversation management: search, organization and long-context handling via automatic compaction
 
 ### Extensible by design
-- **MCP servers** — connect external tools through the Model Context Protocol (GitHub, Filesystem, Google Workspace, Notion, Docker, databases, Arduino & ESP32, and more), with OAuth support for remote connectors
+- **MCP servers** — connect external tools through the Model Context Protocol (GitHub, Google Workspace, Notion, Dropbox, Canva, Figma, Blender, browser automation, and more), with OAuth support for remote connectors
 - **Skills** — installable capability packs that teach the agent new workflows
-- **Plugins** — extend the app with community packages
+- **Plugins & packs** — extend the app with community packages; the official catalog ships curated, working connectors plus the **REA** reverse-engineering pack (auto-provisions its own runtime)
 
 ### Built for real use
+- Guided first-run onboarding with live model downloads
+- Ambient pixel-art wildlife that reacts to your conversations (7 species, per-species accent themes)
 - Granular permission system: the agent asks before running sensitive commands
 - Clean, dark, keyboard-friendly interface
 - Local-first: no account required, no telemetry
@@ -72,7 +74,7 @@ Auralyne takes the opposite approach. Models run on **your** CPU or GPU through 
 
 Auralyne is designed as a platform, not a fixed product:
 
-- **MCP (Model Context Protocol)** gives the model access to external tools and data sources. Connectors are browsable from the built-in catalog and authenticated individually — filesystem, Git, GitHub, Google Drive/Gmail/Calendar, Notion, Docker, databases, and hardware-oriented connectors such as **Arduino & ESP32** for embedded development.
+- **MCP (Model Context Protocol)** gives the model access to external tools and data sources. Connectors are browsable from the built-in catalog and authenticated individually — GitHub, Google Drive/Gmail/Calendar, Notion, Dropbox, Canva, Figma Dev Mode, Blender, browser automation (Puppeteer), persistent memory, and packs such as **REA** for reverse engineering.
 - **Skills** are packaged instructions and resources that specialize the agent for a domain (engineering, research, writing, security review…).
 - **Plugins** bundle tools and UI extensions distributed as packages.
 
@@ -82,12 +84,13 @@ All three are opt-in: nothing is loaded or sent anywhere unless you install and 
 
 | Layer | Technology | Role |
 | --- | --- | --- |
-| Desktop shell | [Tauri](https://tauri.app) | Native window, system integration, auto-updater |
-| Backend | Rust | Commands, SQLite storage, inference orchestration, MCP runtime |
-| Frontend | Vanilla JS + Vite | UI, state management, services |
-| Database | SQLite | Conversations, settings, workspace data |
+| Desktop shell | [Tauri](https://tauri.app/) | Native window, system integration, auto-updater |
+| Backend | [Rust](https://www.rust-lang.org/) | Commands, SQLite storage, inference orchestration, MCP runtime |
+| Frontend | [Vanilla JS](https://developer.mozilla.org/en-US/docs/Web/JavaScript) + [Vite](https://vite.dev/) | UI, state management, services |
+| Database | [SQLite](https://www.sqlite.org/) | Conversations, settings, workspace data |
 | Inference | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local GGUF model serving |
-| Extensibility | MCP · Skills · Plugins | Tools, workflows, ecosystem |
+| Extensibility | [MCP](https://modelcontextprotocol.io/) · [Skills](https://agentskills.io/) · Plugins | Tools, workflows, ecosystem |
+| Theme & motion | [ASCII Animals](https://github.com/Pawan-webdeveloper/Ascii-Animals-extension) by Pawan-webdeveloper (MIT) | Ambient pixel-art wildlife engine, adapted |
 
 The backend/frontend split keeps the UI responsive while Rust handles model processes, file operations and protocol runtimes.
 
@@ -175,7 +178,8 @@ Directions the project is exploring — not committed features:
 - **Models & engines**: more architectures, vision/multimodal models, alternative inference engines
 - **Agents**: deeper tool-use loops, planning, and multi-step autonomy
 - **Ecosystem**: more MCP connectors, skills and plugins; a possible public plugin registry
-- **Embedded development**: richer Arduino/ESP32 workflows via MCP tooling
+- **Reverse engineering**: richer REA-powered workflows (binary analysis, app recreation)
+- **Ambient UX**: more wildlife species, themes and interactive behaviors
 - **Platforms**: macOS build, ARM64 Linux, package-manager distribution
 
 ## Contributing
@@ -191,7 +195,7 @@ Code style: match existing conventions; Rust should stay `cargo fmt`/`clippy` cl
 
 ## License
 
-[MIT](LICENSE) — see the license file for details. Third-party components (llama.cpp, Tauri, etc.) keep their own licenses.
+[MIT](LICENSE) — see the license file for details. Every third-party component (Tauri, llama.cpp, the pixel-wildlife engine, fonts, icons, crates and libraries) is credited with its license in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Security
 
