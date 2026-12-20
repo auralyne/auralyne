@@ -362,6 +362,10 @@ const ANIMALS = [
         turn: 0.5,
         phaseRate: 3.4,
         mode: "flow",
+        // Ghost flock: cranes share one heading and never flee — the ones
+        // inside the chat column dissolve on send, the rest slip
+        // underneath it and reappear on the far side.
+        zoneGhost: true,
         direction: 315,
         spread: 0.12,
         trail: { chars: "'`.", color: [190, 200, 225], life: 1.0, at: [[-9, 0]] },
@@ -634,6 +638,10 @@ function mountWildlife(host) {
     // re-read every frame while any animal is shy/fleeing.
 
     function chatZoneRect() {
+        // During onboarding the app is mounted but hidden — its layout
+        // rects still resolve, which would shoo the preview animals away
+        // from a phantom chat column.
+        if (document.documentElement.classList.contains('onb-active')) return null;
         // The chat column = union of the message layout AND the composer
         // bar (a sibling of .conversation-layout, not a child) — animals
         // hovering over the input still read as "inside the chat".
@@ -670,6 +678,14 @@ function mountWildlife(host) {
         const t = simTime;
         for (const e of entities) {
             if (e.leaving || e.bokeh) continue;
+            if (e.A.zoneGhost) {
+                // Cranes keep their shared heading — no flee, no shy.
+                // Only the ones already inside the column dissolve away.
+                if (e.x > z.x && e.x < z.x + z.w && e.y > z.y && e.y < z.y + z.h) {
+                    e.leaving = true;
+                }
+                continue;
+            }
             e.fleeUntil = t + CHAT_FLEE_SECS * rand(0.8, 1.25);
             e.chatShy = true;
             e.fleeSeed = rand(0, TAU);
@@ -741,8 +757,8 @@ function mountWildlife(host) {
             scared: 0,
             scareX: 0,
             scareY: 0,
-            chatShy: !!chatZone,
-            fleeUntil: chatZone ? simTime + CHAT_FLEE_SECS : undefined,
+            chatShy: !!chatZone && !A.zoneGhost,
+            fleeUntil: chatZone && !A.zoneGhost ? simTime + CHAT_FLEE_SECS : undefined,
             fleeSeed: rand(0, TAU),
         };
         e.heading = e.target = dirRad + (A.mode === "flow" ? e.baseOff * Math.PI * tune.spread * 0.35 : rand(-1, 1) * Math.PI * tune.spread);
@@ -892,11 +908,17 @@ function mountWildlife(host) {
         syncPopulation();
     }
 
+    let lastPopSync = 0;
+
     function step(dt) {
         const motion = reducedMotion.matches ? 0.3 : 1;
         const sp = CONFIG.speed * motion;
         simTime += dt * motion;
         const t = simTime;
+        // Population upkeep used to run only on resize/species change —
+        // dissolved or faded animals never came back. Cheap enough to
+        // run twice a second.
+        if (t - lastPopSync > 0.5) { lastPopSync = t; syncPopulation(); }
         const all = entities.concat(bokehs);
         const reachPx = 220 * R.dpr;
         const CORNERS = [[0, 0], [R.W, 0], [0, R.H], [R.W, R.H]];

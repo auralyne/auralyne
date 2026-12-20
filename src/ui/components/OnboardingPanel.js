@@ -147,6 +147,17 @@ class OnboardingPanel {
             stage.className = 'onb-stage';
             root.appendChild(stage);
         }
+        // Live wildlife layer behind EVERY phase (welcome -> wildlife ->
+        // runtime -> models): the animals are part of the install story,
+        // and it keeps the model screens from feeling empty. It lives on
+        // the root (not the stage) so phase innerHTML swaps never touch it.
+        if (!root.querySelector('#onb-wild-live')) {
+            const live = document.createElement('div');
+            live.id = 'onb-wild-live';
+            live.className = 'onb-wild-canvas';
+            live.setAttribute('aria-hidden', 'true');
+            root.appendChild(live);
+        }
     }
 
     show() {
@@ -161,6 +172,7 @@ class OnboardingPanel {
         // The class lives on <html>: the head script may already have
         // pre-hidden the app before this panel existed.
         document.documentElement.classList.add('onb-active');
+        this.mountWildPreview();
     }
 
     // Undo the pre-paint hide when onboarding turns out unnecessary
@@ -646,9 +658,6 @@ class OnboardingPanel {
     render() {
         const stage = document.querySelector('#onboarding-root .onb-stage');
         if (!stage) return;
-        // The live wildlife engine owns a RAF loop — always tear it down
-        // before the stage DOM is swapped, then re-mount on the picker.
-        this.unmountWildPreview();
         if (this.phase === 'welcome') stage.innerHTML = this.welcomeHTML();
         else if (this.phase === 'wildlife') stage.innerHTML = this.wildlifeHTML();
         else if (this.phase === 'runtime') stage.innerHTML = this.runtimeHTML();
@@ -657,15 +666,14 @@ class OnboardingPanel {
         this.bindPhaseEvents();
         if (this.phase === 'models') { this.renderModelsBody(); this.syncDlButton(); }
         this.resolveLogos(stage);
-        if (this.phase === 'wildlife') this.mountWildPreview();
     }
 
-    // Live animal render behind the species picker: the same engine that
-    // powers the chat backdrop, so clicking a card shows the real
-    // creature drifting behind the grid (and 'off' clears the scene).
+    // Live animal render behind the whole wizard: the same engine that
+    // powers the chat backdrop. Mounted once on show(), species switches
+    // live via the picker cards ('off' clears the scene).
     mountWildPreview() {
         this.unmountWildPreview();
-        const host = document.getElementById('onb-wild-canvas');
+        const host = document.getElementById('onb-wild-live');
         if (!host) return;
         try { this._wildEngine = mountWildlife(host); }
         catch (e) { console.warn('[ONBOARDING] wildlife preview failed:', e); }
@@ -788,8 +796,7 @@ class OnboardingPanel {
                 </span>
                 <span class="onb-wild-name">${esc(t('Off'))}</span>
             </button>`;
-        return `
-            <div class="onb-wild-canvas" id="onb-wild-canvas"></div>
+        return this.shellHTML(`
             <div class="onb-welcome">
                 <div class="onb-heading">
                     <p class="welcome-greeting">${t('Pick your wildlife')}</p>
@@ -800,7 +807,7 @@ class OnboardingPanel {
                 <div class="onb-actions">
                     <button type="button" class="onb-btn onb-btn-primary" id="onb-wild-continue">${t('Continue')}</button>
                 </div>
-            </div>`;
+            </div>`);
     }
 
     runtimeHTML() {
