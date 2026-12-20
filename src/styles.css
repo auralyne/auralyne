@@ -11942,6 +11942,7 @@ html[data-theme="light-plain"] .attach-button:hover {
     overflow-wrap: break-word;
     word-break: break-word;
     cursor: text;
+    position: relative;
     /* The input bar is moved into .welcome-content (text-align:center) on
        the welcome screen — the editable area itself stays left-aligned. */
     text-align: left;
@@ -11952,6 +11953,13 @@ html[data-theme="light-plain"] .attach-button:hover {
     content: attr(data-placeholder);
     color: var(--text-tertiary);
     pointer-events: none;
+    /* Out of flow: an in-flow ::before makes Chromium map clicks onto the
+       placeholder glyphs, dropping the caret at the END of the hint text
+       instead of the start of the input. Absolute keeps hit-testing on
+       the real (empty) text box — caret always lands at position 0. */
+    position: absolute;
+    left: 5px;
+    top: 4px;
 }
 
 /* ===== Composer: tools sheet ===== */
