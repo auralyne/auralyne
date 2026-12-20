@@ -680,8 +680,14 @@ class OnboardingPanel {
     }
 
     unmountWildPreview() {
-        try { this._wildEngine?.destroy(); } catch (_) { /* noop */ }
+        const e = this._wildEngine;
         this._wildEngine = null;
+        try {
+            // release() hands the shared scene back to the chat layer —
+            // the animals keep flying instead of resetting on finish.
+            if (e && typeof e.release === 'function') e.release();
+            else e?.destroy?.();
+        } catch (_) { /* noop */ }
     }
 
     // Catalog media (model family logos): <img data-media> placeholders

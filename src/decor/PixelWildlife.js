@@ -555,6 +555,12 @@ const CONFIG = {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// One shared scene for the whole app: the chat layer, overlay clones and
+// the onboarding preview all adopt the same live canvases instead of each
+// spawning an independent simulation (which is what made the animals
+// "reset" on every panel open / onboarding finish).
+let wildlifeShared = null;
+
 function currentTheme() {
     return document.documentElement.dataset.theme || "dark-nature";
 }
@@ -564,6 +570,11 @@ function isLightTheme() {
 
 function mountWildlife(host) {
     if (!host) return null;
+
+    if (wildlifeShared && !wildlifeShared.destroyed()) {
+        wildlifeShared.adopt(host);
+        return wildlifeShared.handle;
+    }
 
     const world = document.createElement("canvas");
     world.className = "pixel-wildlife-canvas pixel-wildlife-main";
@@ -873,6 +884,23 @@ function mountWildlife(host) {
         ? new ResizeObserver(() => scheduleResize())
         : null;
     if (hostObserver) hostObserver.observe(host);
+
+    // Move the live canvases into a different host: appendChild reparents
+    // them wholesale, so positions, trails and motion carry over untouched.
+    // resize() then rescales entity coordinates into the new canvas space.
+    function adopt(newHost) {
+        if (!newHost || destroyed) return;
+        if (newHost !== host) {
+            host = newHost;
+            newHost.appendChild(bokehCanvas);
+            newHost.appendChild(world);
+            if (hostObserver) {
+                hostObserver.disconnect();
+                hostObserver.observe(host);
+            }
+        }
+        scheduleResize();
+    }
 
     function drawOverlay() {
         const o = R.overlay;
@@ -1543,7 +1571,20 @@ function mountWildlife(host) {
     function frame(now) {
         if (destroyed) return;
         rafId = requestAnimationFrame(frame);
-        if (!hostVisible()) { last = 0; return; }
+        if (!hostVisible()) {
+            last = 0;
+            // Host left the DOM or was hidden (overlay closed, panel
+            // dismissed): hand the scene back to the main chat layer so
+            // the animals never park inside a dead clone.
+            const fb = document.querySelector(".wildlife-layer");
+            if (fb && fb !== host) {
+                const fbVisible = typeof fb.checkVisibility === "function"
+                    ? fb.checkVisibility({ checkVisibilityCSS: true, checkOpacity: false })
+                    : fb.getClientRects().length > 0;
+                if (fbVisible) adopt(fb);
+            }
+            return;
+        }
         if (throttled && last && now - last < 31) return;
         const dt = last ? clamp((now - last) / 1000, 0, 0.05) : 0.016;
         last = now;
@@ -1583,15 +1624,24 @@ function mountWildlife(host) {
     syncPopulation();
     rafId = requestAnimationFrame(frame);
 
-    return {
+    const handle = {
+        adopt,
+        // Hand the scene back to the main chat layer without killing the
+        // simulation — used when a temporary host (onboarding preview)
+        // goes away and the animals should resume on .wildlife-layer.
+        release() {
+            const fb = document.querySelector(".wildlife-layer");
+            if (fb && fb !== host) adopt(fb);
+        },
         destroy() {
             destroyed = true;
+            wildlifeShared = null;
             cancelAnimationFrame(rafId);
             window.removeEventListener("pointerdown", onPointerDown);
             window.removeEventListener("pointermove", onPointerMove);
             document.removeEventListener("pointerleave", onPointerLeave);
             window.removeEventListener("blur", onPointerLeave);
-            window.removeEventListener("resize", resize);
+            window.removeEventListener("resize", scheduleResize);
             window.removeEventListener(SPECIES_EVENT, onSpeciesEvent);
             window.removeEventListener("auralyne:message-sent", onChatSent);
             if (hostObserver) hostObserver.disconnect();
@@ -1599,6 +1649,8 @@ function mountWildlife(host) {
             bokehCanvas.remove();
         },
     };
+    wildlifeShared = { adopt, handle, destroyed: () => destroyed };
+    return handle;
 }
 
 const WILDLIFE_SPECIES = SPECIES.map((s) => ({
