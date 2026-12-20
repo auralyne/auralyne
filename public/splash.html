@@ -20,6 +20,17 @@
         }
         document.documentElement.setAttribute(
             'data-theme', sel.indexOf('light') === 0 ? 'light' : 'dark');
+        // Launcher wears the user's wildlife accent (butterflies = blue
+        // by default) — mirrors SPECIES in PixelWildlife.js.
+        var ACCENTS = {
+            butterflies: '#3287ff', koi: '#f4c42c', dragonflies: '#32dc78',
+            frogs: '#68b84c', jellyfish: '#e838b6', cranes: '#de2a2a',
+            crabs: '#cc5234'
+        };
+        var sp = null;
+        try { sp = localStorage.getItem('auralyne_wildlife'); } catch (e) { /* noop */ }
+        var accent = (sp && sp !== 'off' && ACCENTS[sp]) ? ACCENTS[sp] : '#3287ff';
+        document.documentElement.style.setProperty('--accent', accent);
     })();
 </script>
 <style>
@@ -27,19 +38,18 @@
         --bg: #171717;
         --text: #e8eae4;
         --muted: #8b8f85;
-        --accent: #a8c686;
+        --accent: #3287ff;
     }
     [data-theme="light"] {
         --bg: #d4d8c6;
         --text: #2e3327;
         --muted: #6d7261;
-        --accent: #4e6136;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
         width: 100%; height: 100%;
         background:
-            radial-gradient(120% 90% at 50% 112%, rgba(140, 160, 110, 0.16) 0%, transparent 62%),
+            radial-gradient(120% 90% at 50% 112%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 62%),
             radial-gradient(80% 60% at 50% -12%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
             var(--bg);
         color: var(--text);
@@ -51,7 +61,7 @@
     }
     [data-theme="light"] body {
         background:
-            radial-gradient(120% 90% at 50% 112%, rgba(140, 160, 110, 0.20) 0%, transparent 62%),
+            radial-gradient(120% 90% at 50% 112%, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 62%),
             radial-gradient(80% 60% at 50% -12%, rgba(255, 255, 255, 0.35) 0%, transparent 55%),
             linear-gradient(165deg, #e0e3d4 0%, #d4d8c6 55%, #c8cdb8 100%);
     }
@@ -101,7 +111,7 @@
         filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
     }
     [data-theme="light"] .logo {
-        filter: drop-shadow(0 8px 20px rgba(60, 70, 45, 0.3));
+        filter: drop-shadow(0 8px 20px rgba(50, 55, 70, 0.28));
     }
     @keyframes logoIn {
         0%   { opacity: 0; transform: scale(0.4) rotate(-14deg); }

@@ -86,7 +86,8 @@ fn build_splash(app: &AppHandle) -> Option<tauri::Window> {
     .build()
     {
         Ok(w) => {
-            crate::window_corners::apply(&w);
+            // Deliberately square: no DWM corner rounding on the splash —
+            // it reads as a perfect square tile, not a rounded card.
             Some(w)
         }
         Err(e) => {

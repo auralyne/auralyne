@@ -21,7 +21,7 @@ import { tauriClient } from '../../backend/TauriClient.js';
 import { marketplaceService, formatBytes, formatSpeed, formatEta, compatBadge } from '../../services/marketplace/MarketplaceService.js';
 import { topRecommended } from '../../services/marketplace/recommendations.js';
 import { t } from '../../i18n/index.js';
-import { WILDLIFE_SPECIES, speciesPreviewDataURL, setWildlifeSpecies, currentSpecies } from '../../decor/PixelWildlife.js';
+import { WILDLIFE_SPECIES, speciesPreviewDataURL, setWildlifeSpecies, currentSpecies, mountWildlife } from '../../decor/PixelWildlife.js';
 
 // v2: bumped so installs that already ran the wizard (or dev sessions that
 // set the old key) get a fresh first-run experience.
@@ -57,6 +57,7 @@ class OnboardingPanel {
         this._downloadSettled = 0;
         this._downloadTotal = 0;
         this._downloadStarted = false;
+        this._wildEngine = null; // live wildlife preview on the picker phase
     }
 
     // ------------------------------------------------------------------
@@ -94,6 +95,9 @@ class OnboardingPanel {
         await this.waitForWindowVisible();
         this.build();
         this.show();
+        // Default accent = butterflies blue — the welcome Start button and
+        // every accent-tinted element are blue before any pick happens.
+        try { setWildlifeSpecies(currentSpecies()); } catch (_) { /* noop */ }
         this.goWelcome();
     }
 
@@ -166,6 +170,7 @@ class OnboardingPanel {
     }
 
     hide() {
+        this.unmountWildPreview();
         const root = document.getElementById('onboarding-root');
         // Reveal the app beneath the 1.8s overlay fade — removing the
         // guard here (not after) is what makes the exit a crossfade.
@@ -213,6 +218,7 @@ class OnboardingPanel {
     }
 
     destroy() {
+        this.unmountWildPreview();
         this._unlisteners.forEach(u => { try { u(); } catch (e) { /* noop */ } });
         this._unlisteners = [];
         this._timers.forEach(t => clearTimeout(t));
@@ -248,6 +254,10 @@ class OnboardingPanel {
     }
 
     goWildlife() {
+        // Re-assert the persisted species (butterflies by default on a
+        // fresh install) so the accent color and the live preview below
+        // always match what the user is about to pick.
+        try { setWildlifeSpecies(currentSpecies()); } catch (_) { /* noop */ }
         this.setPhase('wildlife');
     }
 
@@ -259,7 +269,9 @@ class OnboardingPanel {
         // runtime screen is skipped entirely — no flash of a card that
         // would instantly be replaced.
         const begin = (s) => {
-            if (this.phase !== 'welcome') return;
+            // Reachable from welcome (Start pre-flight) AND from the
+            // wildlife picker's Continue — guard on both.
+            if (this.phase !== 'welcome' && this.phase !== 'wildlife') return;
             if (s && s.state === 'ACTIVE') { this.goModels(); return; }
             // UP_TO_DATE is NOT proof of a usable runtime: a staged
             // (pending) runtime still reports pendingVersion and must be
@@ -634,6 +646,9 @@ class OnboardingPanel {
     render() {
         const stage = document.querySelector('#onboarding-root .onb-stage');
         if (!stage) return;
+        // The live wildlife engine owns a RAF loop — always tear it down
+        // before the stage DOM is swapped, then re-mount on the picker.
+        this.unmountWildPreview();
         if (this.phase === 'welcome') stage.innerHTML = this.welcomeHTML();
         else if (this.phase === 'wildlife') stage.innerHTML = this.wildlifeHTML();
         else if (this.phase === 'runtime') stage.innerHTML = this.runtimeHTML();
@@ -642,6 +657,23 @@ class OnboardingPanel {
         this.bindPhaseEvents();
         if (this.phase === 'models') { this.renderModelsBody(); this.syncDlButton(); }
         this.resolveLogos(stage);
+        if (this.phase === 'wildlife') this.mountWildPreview();
+    }
+
+    // Live animal render behind the species picker: the same engine that
+    // powers the chat backdrop, so clicking a card shows the real
+    // creature drifting behind the grid (and 'off' clears the scene).
+    mountWildPreview() {
+        this.unmountWildPreview();
+        const host = document.getElementById('onb-wild-canvas');
+        if (!host) return;
+        try { this._wildEngine = mountWildlife(host); }
+        catch (e) { console.warn('[ONBOARDING] wildlife preview failed:', e); }
+    }
+
+    unmountWildPreview() {
+        try { this._wildEngine?.destroy(); } catch (_) { /* noop */ }
+        this._wildEngine = null;
     }
 
     // Catalog media (model family logos): <img data-media> placeholders
@@ -749,8 +781,15 @@ class OnboardingPanel {
             <button type="button" class="onb-wild-card ${cur === s.id ? 'selected' : ''}" data-species="${s.id}" style="animation-delay:${0.15 + i * 0.09}s">
                 <img class="onb-wild-preview" src="${speciesPreviewDataURL(s.id)}" alt="" />
                 <span class="onb-wild-name">${esc(t(s.label || s.id))}</span>
-            </button>`).join('');
-        return this.shellHTML(`
+            </button>`).join('') + `
+            <button type="button" class="onb-wild-card ${cur === 'off' ? 'selected' : ''}" data-species="off" style="animation-delay:${0.15 + WILDLIFE_SPECIES.length * 0.09}s">
+                <span class="onb-wild-preview onb-wild-preview--off" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6.5 17.5 17.5 6.5"/></svg>
+                </span>
+                <span class="onb-wild-name">${esc(t('Off'))}</span>
+            </button>`;
+        return `
+            <div class="onb-wild-canvas" id="onb-wild-canvas"></div>
             <div class="onb-welcome">
                 <div class="onb-heading">
                     <p class="welcome-greeting">${t('Pick your wildlife')}</p>
@@ -761,7 +800,7 @@ class OnboardingPanel {
                 <div class="onb-actions">
                     <button type="button" class="onb-btn onb-btn-primary" id="onb-wild-continue">${t('Continue')}</button>
                 </div>
-            </div>`);
+            </div>`;
     }
 
     runtimeHTML() {
