@@ -64,7 +64,7 @@ async fn network_available() -> bool {
     false
 }
 
-/// Build the splash window (small centered square, no decorations).
+/// Build the splash window (small centered tile, no decorations).
 fn build_splash(app: &AppHandle) -> Option<tauri::Window> {
     match tauri::WindowBuilder::new(
         app,
@@ -72,9 +72,9 @@ fn build_splash(app: &AppHandle) -> Option<tauri::Window> {
         tauri::WindowUrl::App("splash.html".into()),
     )
     .title("Auralyne")
-    .inner_size(420.0, 420.0)
-    .min_inner_size(420.0, 420.0)
-    .max_inner_size(420.0, 420.0)
+    .inner_size(320.0, 320.0)
+    .min_inner_size(320.0, 320.0)
+    .max_inner_size(320.0, 320.0)
     .decorations(false)
     .always_on_top(true)
     .resizable(false)
@@ -86,8 +86,9 @@ fn build_splash(app: &AppHandle) -> Option<tauri::Window> {
     .build()
     {
         Ok(w) => {
-            // Deliberately square: no DWM corner rounding on the splash —
-            // it reads as a perfect square tile, not a rounded card.
+            // Rounded corners like every other borderless window — the
+            // splash is fixed-size so it can never be maximized.
+            crate::window_corners::apply(&w);
             Some(w)
         }
         Err(e) => {
