@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "plugins": [
     {
       "id": "github",
@@ -232,89 +232,6 @@
         "config": {
           "transport": "http",
           "url": "http://127.0.0.1:3845/mcp"
-        }
-      }
-    },
-    {
-      "id": "obsidian",
-      "name": "Obsidian",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Notes, search and links inside an Obsidian vault (path must be configured).  Needs the Obsidian app installed with at least one vault — the vault absolute path must be set in the connector args.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/obsidian",
-      "website": "https://obsidian.md/",
-      "est_tokens": 2000,
-      "connector": {
-        "id": "obsidian",
-        "name": "Obsidian",
-        "description": "Notes, search and links inside an Obsidian vault (path must be configured).",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "obsidian-mcp",
-            "serve",
-            "--vault",
-            "main=C:/Users/Admin/Documents/Obsidian"
-          ],
-          "auth_subcommand": false
-        }
-      }
-    },
-    {
-      "id": "onedrive",
-      "name": "OneDrive",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "OneDrive / Microsoft 365: files, search, upload/download (Azure credentials required).  Needs Azure app credentials (MS_CLIENT_ID, MS_CLIENT_SECRET, MS_REFRESH_TOKEN) filled in the connector config — the server starts without them but every call fails.",
-      "author": "Auralyne",
-      "website": "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
-      "est_tokens": 1500,
-      "connector": {
-        "id": "onedrive",
-        "name": "OneDrive",
-        "description": "OneDrive / Microsoft 365: files, search, upload/download (Azure credentials required).",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "mcp-onedrive"
-          ],
-          "env": {
-            "MS_CLIENT_ID": "",
-            "MS_CLIENT_SECRET": "",
-            "MS_REFRESH_TOKEN": ""
-          }
-        }
-      }
-    },
-    {
-      "id": "outlook",
-      "name": "Outlook & Microsoft 365",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Outlook, calendar and OneDrive via Microsoft Graph — integrated OAuth login.  Needs Microsoft 365 credentials configured in the connector — it exposes tools even unauthenticated, so \"Connected\" does not mean signed in.",
-      "author": "Auralyne",
-      "website": "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
-      "est_tokens": 28000,
-      "connector": {
-        "id": "outlook",
-        "name": "Outlook & Microsoft 365",
-        "description": "Outlook, calendar and OneDrive via Microsoft Graph — integrated OAuth login.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@softeria/ms-365-mcp-server"
-          ],
-          "env": {}
         }
       }
     },
