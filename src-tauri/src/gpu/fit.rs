@@ -33,6 +33,9 @@ const KV_FALLBACK_BYTES_PER_TOKEN: u64 = 20_000;
 pub struct FitRequest {
     pub model_path: PathBuf,
     pub mmproj_path: Option<PathBuf>,
+    /// Speculative-decoding draft head (-md) when MTP is enabled — its
+    /// weights also occupy VRAM/RAM at runtime.
+    pub draft_path: Option<PathBuf>,
     pub requested_ctx: usize,
     pub cache_type_k: String,
     pub cache_type_v: String,
@@ -65,6 +68,8 @@ pub struct FitComputation {
     pub tensor_split: Vec<f64>,
     pub weights_bytes: u64,
     pub mmproj_bytes: u64,
+    /// Speculative draft head (-md) bytes, 0 when MTP is off or absent.
+    pub draft_bytes: u64,
     pub kv_bytes: u64,
     pub compute_bytes: u64,
     pub budget_bytes: u64,
@@ -182,6 +187,16 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         .and_then(|p| std::fs::metadata(crate::paths::fs_friendly(p)).ok())
         .map(|m| m.len())
         .unwrap_or(0);
+    let draft_bytes = req
+        .draft_path
+        .as_ref()
+        .and_then(|p| std::fs::metadata(crate::paths::fs_friendly(p)).ok())
+        .map(|m| m.len())
+        .unwrap_or(0);
+    // Companion bytes charged against the GPU budget everywhere
+    // mmproj_bytes is — the draft head loads next to the weights when
+    // speculative decoding is active.
+    let companion_bytes = mmproj_bytes.saturating_add(draft_bytes);
     let dims = crate::models::gguf_meta::read_dims(&model_path);
     let total_layers = dims.as_ref().and_then(|d| d.block_count);
     // Compute/graph buffers scale with the batch, not the weights: on a
@@ -229,6 +244,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             tensor_split: Vec::new(),
             weights_bytes,
             mmproj_bytes,
+            draft_bytes,
             kv_bytes: kv_at(req.requested_ctx),
             compute_bytes,
             budget_bytes: 0,
@@ -257,7 +273,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     };
     for &ctx in candidates {
         let need = gpu_weights
-            .saturating_add(mmproj_bytes)
+            .saturating_add(companion_bytes)
             .saturating_add(kv_at(ctx))
             .saturating_add(compute_bytes);
         if need <= budget {
@@ -269,6 +285,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                 tensor_split: fractions.clone(),
                 weights_bytes,
                 mmproj_bytes,
+                draft_bytes,
                 kv_bytes: kv_at(ctx),
                 compute_bytes,
                 budget_bytes: budget,
@@ -305,7 +322,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                     let per_layer_expert = expert_total / layers;
                     for &ctx in candidates {
                         let fixed = dense_gpu
-                            .saturating_add(mmproj_bytes)
+                            .saturating_add(companion_bytes)
                             .saturating_add(kv_at(ctx))
                             .saturating_add(compute_bytes);
                         if fixed > budget {
@@ -330,6 +347,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             tensor_split: fractions.clone(),
                             weights_bytes,
                             mmproj_bytes,
+                            draft_bytes,
                             kv_bytes: kv_at(ctx),
                             compute_bytes,
                             budget_bytes: budget,
@@ -351,7 +369,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     let ctx_final = *candidates.last().unwrap_or(&req.requested_ctx.max(1));
     let kv_final = kv_at(ctx_final);
     let avail_for_weights = budget.saturating_sub(
-        mmproj_bytes.saturating_add(kv_final).saturating_add(compute_bytes),
+        companion_bytes.saturating_add(kv_final).saturating_add(compute_bytes),
     );
 
     // Borderline case: the estimates say "almost fits" (deficit < ~3% of
@@ -370,6 +388,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             tensor_split: fractions.clone(),
             weights_bytes,
             mmproj_bytes,
+            draft_bytes,
             kv_bytes: kv_final,
             compute_bytes,
             budget_bytes: budget,
@@ -403,6 +422,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         tensor_split: fractions.clone(),
         weights_bytes,
         mmproj_bytes,
+        draft_bytes,
         kv_bytes: kv_final,
         compute_bytes,
         budget_bytes: budget,

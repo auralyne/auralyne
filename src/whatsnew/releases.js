@@ -8,6 +8,39 @@
 import gpuFixImg from '../assets/whatsnew/gpu-manager.png';
 
 export const WHATSNEW_RELEASES = {
+    '0.1.61': {
+        pages: [
+            {
+                title: 'Works offline',
+                body: [
+                    'Auralyne now detects your internet connection at startup. When you are offline, every internet-dependent surface — web search, webpage reading, remote MCP connectors — is hidden instead of failing mid-conversation, and everything comes back on its own the moment you reconnect.',
+                    'Local models, files, skills and project tools keep working exactly the same with or without a connection.',
+                ],
+            },
+            {
+                title: 'Muse Glimmer 1.5, and faster answers',
+                body: [
+                    'The catalog adds Muse Glimmer 1.5 30B plus a fresh batch of Mistral releases, with up-to-date compatibility info for each.',
+                    'Models that ship a draft companion (the new dflash speculative-decoding files) now download it automatically alongside the main model. Auralyne launches llama.cpp with the right flags, so you get faster token generation for free — and the VRAM fit check already accounts for the extra file before you download.',
+                ],
+            },
+            {
+                title: 'Task plans capture everything',
+                body: [
+                    'When the assistant plans a task, the plan block is now the single place where you watch it work. Tool calls made before the plan was written appear in a new "Other operations" section, and calls that run after the last step still lands inside the plan instead of scattering across the chat.',
+                    'Each operation stays clickable: arguments, results, diffs and timings open right where the work happened.',
+                ],
+            },
+            {
+                title: 'Fixes',
+                body: [
+                    'Tool calls no longer leak into the message stream while a task plan is active — the plan block is the only activity surface, live and after reload.',
+                    'Scrolling in the chat no longer snaps back or locks when the tools panel is open.',
+                    'Model compatibility estimates now include companion files (vision projector, draft model), so "will it fit?" answers are accurate.',
+                ],
+            },
+        ],
+    },
     '0.1.44': {
         pages: [
             {

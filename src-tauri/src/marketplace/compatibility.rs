@@ -347,7 +347,7 @@ mod tests {
     fn quant(mb: u64) -> QuantInfo {
         QuantInfo {
             name: "Q4_K_M".into(), total_bytes: mb * 1_000_000,
-            files: vec![], recommended: true, sha256: None, compatibility: None,
+            files: vec![], recommended: true, sha256: None, companion_bytes: 0, compatibility: None,
         }
     }
 
@@ -386,14 +386,14 @@ mod tests {
                     filename: "m.gguf".into(), url: String::new(),
                     size_bytes: weights_gb * 1_000_000_000,
                     revision: "main".into(), sha256: None,
-                    is_shard: false, is_mmproj: false, is_engram: false,
+                    is_shard: false, is_mmproj: false, is_draft: false, is_engram: false,
                 }, QuantFile {
                     filename: "engram.gguf".into(), url: String::new(),
                     size_bytes: 11_000_000_000,
                     revision: "main".into(), sha256: None,
-                    is_shard: false, is_mmproj: false, is_engram: true,
+                    is_shard: false, is_mmproj: false, is_draft: false, is_engram: true,
                 }],
-                recommended: false, sha256: None, compatibility: None,
+                recommended: false, sha256: None, companion_bytes: 0, compatibility: None,
             }],
             recommended_quant: None, vision: false, tool_calling: None,
             license: None, downloads: None, likes: None, last_modified: None,

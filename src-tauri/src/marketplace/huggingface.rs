@@ -122,7 +122,7 @@ impl HuggingFaceProvider {
 
         let files = extract_files_with_sizes(&raw);
         let revision = raw.sha.clone().unwrap_or_else(|| "main".to_string());
-        let (quants, mmproj, others) = quantization::group_gguf_files(&files, &repo_id, &revision);
+        let (quants, mmproj, drafts, others) = quantization::group_gguf_files(&files, &repo_id, &revision);
 
         let mut warnings = Vec::new();
         if raw.gated != serde_json::Value::Null && raw.gated != serde_json::json!(false) {
@@ -172,6 +172,7 @@ impl HuggingFaceProvider {
                 RepoFile { filename: f.filename, size_bytes: f.size_bytes, file_type: ft }
             }).collect(),
             mmproj_files: mmproj,
+            draft_files: drafts,
             revision,
             gated: raw.gated != serde_json::Value::Null && raw.gated != serde_json::json!(false),
             private: raw.private.unwrap_or(false),

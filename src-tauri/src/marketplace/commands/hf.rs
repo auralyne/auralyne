@@ -22,7 +22,15 @@ pub(crate) fn hf_detail_to_model(d: &HfRepoDetail) -> MarketplaceModel {
     let vision = tags_l.iter().any(|t| t.contains("vision") || t == "image-text-to-text" || t == "multimodal")
         || s.pipeline_tag.as_deref().map(|p| p.contains("image")).unwrap_or(false);
     let mut quants = d.quantizations.clone();
-    // attach mmproj as pseudo-files info in extra
+    // Companion files always installed next to the weights: the best
+    // mmproj projector (vision) + the best speculative draft head
+    // (dflash…). Counted in weight_bytes() so compat estimates match
+    // what llama-server will actually load.
+    let companion = pick_best_mmproj(&d.mmproj_files).map(|f| f.size_bytes).unwrap_or(0)
+        + pick_best_draft(&d.draft_files).map(|f| f.size_bytes).unwrap_or(0);
+    for q in &mut quants {
+        q.companion_bytes = companion;
+    }
     MarketplaceModel {
         id: format!("hf:{}", s.id),
         source: ModelSource::HuggingFace,
@@ -61,6 +69,9 @@ pub(crate) fn hf_detail_to_model(d: &HfRepoDetail) -> MarketplaceModel {
             "mmproj_files": d.mmproj_files.iter().map(|f| serde_json::json!({
                 "filename": f.filename, "url": f.url, "size_bytes": f.size_bytes
             })).collect::<Vec<_>>(),
+            "draft_files": d.draft_files.iter().map(|f| serde_json::json!({
+                "filename": f.filename, "url": f.url, "size_bytes": f.size_bytes
+            })).collect::<Vec<_>>(),
             "other_files": d.other_files.iter().take(50).map(|f| serde_json::json!({
                 "filename": f.filename, "size_bytes": f.size_bytes, "file_type": f.file_type
             })).collect::<Vec<_>>(),
@@ -96,8 +107,13 @@ pub async fn mp_hf_repo(state: State<'_, AppState>, repo_id: String) -> Result<H
     let hw = hardware::snapshot();
     let token = mp.hf_token();
     let mut detail = mp.hf.repo_detail(&repo_id, token.as_deref()).await.map_err(|e| e.to_string())?;
+    // Companion bytes (mmproj + draft head) count toward the memory
+    // footprint — same rule as hf_detail_to_model.
+    let companion = pick_best_mmproj(&detail.mmproj_files).map(|f| f.size_bytes).unwrap_or(0)
+        + pick_best_draft(&detail.draft_files).map(|f| f.size_bytes).unwrap_or(0);
     // Evaluate compatibility for each quant (params unknown → None)
     for q in &mut detail.quantizations {
+        q.companion_bytes = companion;
         q.compatibility = Some(compatibility::evaluate_with_params(&hw, q, None, None));
     }
     // Flag the best quantization: highest quality rank among those at

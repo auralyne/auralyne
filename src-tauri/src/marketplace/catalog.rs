@@ -149,6 +149,10 @@ pub struct CatalogModelEntry {
     #[serde(default)] pub last_modified: Option<String>,
     #[serde(default)] pub hardware_min_ram_gb: Option<u32>,
     #[serde(default)] pub hardware_rec_vram_gb: Option<u32>,
+    /// Bytes of companion files always downloaded next to every quant
+    /// and loaded at runtime: mmproj projector + speculative draft head
+    /// (e.g. dflash). Counted in compatibility weight estimates.
+    #[serde(default)] pub companion_bytes: Option<u64>,
     #[serde(default)] pub notes: Option<String>,
     /// Repo-relative media path ("catalog/media/x.png") or absolute
     /// https URL — rendered as the model card artwork.
@@ -1055,6 +1059,7 @@ fn entry_to_marketplace(e: CatalogModelEntry) -> MarketplaceModel {
                 sha256: f.sha256.clone(),
                 is_shard: f.is_shard,
                 is_mmproj: f.is_mmproj,
+                is_draft: false,
                 is_engram: f.is_engram,
             }).collect();
         if files.is_empty() { return None; }
@@ -1065,6 +1070,7 @@ fn entry_to_marketplace(e: CatalogModelEntry) -> MarketplaceModel {
             files,
             recommended: q.recommended,
             sha256: q.files.iter().find_map(|f| f.sha256.clone()),
+            companion_bytes: e.companion_bytes.unwrap_or(0),
             compatibility: None,
         })
     }).collect();
@@ -1165,10 +1171,12 @@ fn fallback_catalog() -> Vec<MarketplaceModel> {
                     sha256: None,
                     is_shard: false,
                     is_mmproj: false,
+                    is_draft: false,
                     is_engram: false,
                 }],
                 recommended: true,
                 sha256: None,
+                companion_bytes: 0,
                 compatibility: None,
             }],
             recommended_quant: None,

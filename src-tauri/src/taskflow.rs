@@ -52,6 +52,22 @@ pub struct TaskStep {
     pub summary: String,
 }
 
+/// Reserved `taskflow_step` prefix for calls that ran BEFORE the plan was
+/// declared. They cannot belong to a real step, so they render in the
+/// plan's "Other operations" section instead of leaking into the classic
+/// tool timeline. The plan row id is appended (`__other__:<plan_id>`) so
+/// reload can attribute them to the right plan; a bare `__other__` is used
+/// when the plan failed to persist.
+pub const STEP_OTHER: &str = "__other__";
+
+pub fn other_step_tag(plan_id: i64) -> String {
+    if plan_id > 0 {
+        format!("{}:{}", STEP_OTHER, plan_id)
+    } else {
+        STEP_OTHER.to_string()
+    }
+}
+
 /// In-memory plan for the generation currently running in a conversation.
 /// Persisted incrementally to `taskflow_plans` (row id kept in `db_id`).
 #[derive(Debug, Clone)]
@@ -59,6 +75,10 @@ struct TaskPlan {
     db_id: i64,
     version: i64,
     message_id: Option<i64>,
+    /// Assistant message ids seen this generation (one per tool-loop
+    /// iteration). Used to retro-tag tool calls made before the plan was
+    /// declared so they stay inside the plan on reload.
+    message_ids: Vec<i64>,
     steps: Vec<TaskStep>,
     active_step: Option<String>,
 }
@@ -87,6 +107,7 @@ pub fn begin_generation(conv_id: i64, message_id: Option<i64>) {
             db_id: 0,
             version: 0,
             message_id,
+            message_ids: Vec::new(),
             steps: Vec::new(),
             active_step: None,
         },
@@ -101,6 +122,9 @@ pub fn begin_generation(conv_id: i64, message_id: Option<i64>) {
 /// anchors to the message that was active at declaration time.
 pub fn note_message(conv_id: i64, message_id: i64) {
     with_plan(conv_id, |p| {
+        if !p.message_ids.contains(&message_id) {
+            p.message_ids.push(message_id);
+        }
         if p.db_id == 0 {
             p.message_id = Some(message_id);
         }
@@ -108,12 +132,17 @@ pub fn note_message(conv_id: i64, message_id: i64) {
 }
 
 /// Step id that the next real tool call belongs to, if a plan exists.
+/// Once every step reached a final status the plan still owns the rest of
+/// the generation: wrap-up calls attach to the last step so they render
+/// inside the plan block instead of leaking into the classic timeline.
 pub fn active_step_id(conv_id: i64) -> Option<String> {
     with_plan(conv_id, |p| {
         if p.steps.is_empty() {
             None
         } else {
-            p.active_step.clone()
+            p.active_step
+                .clone()
+                .or_else(|| p.steps.last().map(|s| s.id.clone()))
         }
     })
     .flatten()
@@ -121,7 +150,8 @@ pub fn active_step_id(conv_id: i64) -> Option<String> {
 
 /// Tag a persisted tool call row with its TaskFlow step and return the
 /// step id for the `tool_call_detected` event payload. Returns None when
-/// no plan is active - the call then renders in the regular timeline only.
+/// no plan with steps exists - the call then renders in the regular
+/// timeline only.
 pub fn tag_tool_call(db: &Database, conv_id: i64, tool_call_id: &str) -> Option<String> {
     let step = active_step_id(conv_id)?;
     let _ = db.set_tool_call_taskflow_step(tool_call_id, Some(&step));
@@ -219,6 +249,7 @@ pub fn handle_task_plan(
             db_id: 0,
             version: 0,
             message_id: None,
+            message_ids: Vec::new(),
             steps: Vec::new(),
             active_step: None,
         });
@@ -262,6 +293,10 @@ pub fn handle_task_plan(
             });
             let _ = result;
             persist_and_emit(db, conv_id, window);
+            // Calls made before the plan existed already rendered as classic
+            // tool lines; tag their rows so they reload inside the plan's
+            // "Other operations" section instead of the timeline.
+            tag_prior_generation_calls(db, conv_id);
             "Plan set".to_string()
         }
 
@@ -464,6 +499,24 @@ pub fn handle_task_plan(
     }
 }
 
+/// Retro-tag tool calls persisted earlier in this generation (before the
+/// plan was declared) with the reserved `__other__` step so they group
+/// into the plan's "Other operations" section on reload. Only rows of the
+/// assistant messages seen this generation are touched - older
+/// conversations keep their NULL tag and stay in the classic timeline.
+fn tag_prior_generation_calls(db: &Database, conv_id: i64) {
+    let plan = {
+        let g = state().lock().unwrap_or_else(|e| e.into_inner());
+        g.get(&conv_id).cloned()
+    };
+    let Some(plan) = plan else { return };
+    if plan.message_ids.is_empty() {
+        return;
+    }
+    let tag = other_step_tag(plan.db_id);
+    let _ = db.tag_untagged_tool_calls(conv_id, &plan.message_ids, &tag);
+}
+
 fn persist_and_emit(db: &Database, conv_id: i64, window: Option<&tauri::Window>) {
     let snapshot = {
         let g = state().lock().unwrap_or_else(|e| e.into_inner());
@@ -549,6 +602,7 @@ mod tests {
             db_id: 1,
             version: 1,
             message_id: Some(1),
+            message_ids: Vec::new(),
             steps: steps
                 .into_iter()
                 .map(|(id, title)| TaskStep {
@@ -672,6 +726,36 @@ mod tests {
         assert!(statuses.contains(&"skipped"));
         // State cleared for the next generation.
         assert!(active_step_id(conv_id).is_none());
+    }
+
+    #[test]
+    fn wrapup_calls_tag_to_last_step_and_prior_calls_get_other_tag() {
+        let _g = TF_TEST_LOCK.lock().unwrap();
+        let (_dir, db, conv_id) = test_db("wrapup");
+        begin_generation(conv_id, None);
+
+        // A call made before the plan exists stays untagged for now.
+        let mid = db.add_message(conv_id, "assistant", "", None).unwrap();
+        note_message(conv_id, mid);
+        db.add_tool_call_simple(conv_id, Some(mid), "tc_pre", "search_mcp", "d", None, "Completed", None, None).unwrap();
+        assert!(tag_tool_call(&db, conv_id, "tc_pre").is_none());
+
+        // Declaring the plan retro-tags earlier calls of this generation.
+        let set_args = json!({"op": "set", "steps": [{"title": "A"}, {"title": "B"}]});
+        handle_task_plan(Some(&set_args), &db, conv_id, None);
+        let plans = plans_for_conversation(&db, conv_id);
+        let pid = plans[0]["plan_id"].as_i64().unwrap();
+        let tcs = db.get_tool_calls_for_conversation(conv_id).unwrap();
+        let pre = tcs.iter().find(|t| t.id == "tc_pre").unwrap();
+        assert_eq!(pre.taskflow_step.as_deref(), Some(other_step_tag(pid).as_str()));
+
+        // Finish every step: active_step becomes None, but wrap-up calls
+        // must still tag (to the last step) so they stay inside the plan.
+        handle_task_plan(Some(&json!({"op": "update", "step_id": "s1", "status": "completed"})), &db, conv_id, None);
+        handle_task_plan(Some(&json!({"op": "update", "step_id": "s2", "status": "completed"})), &db, conv_id, None);
+        assert_eq!(active_step_id(conv_id).as_deref(), Some("s2"));
+        db.add_tool_call_simple(conv_id, Some(mid), "tc_post", "run_command", "d", None, "Completed", None, None).unwrap();
+        assert_eq!(tag_tool_call(&db, conv_id, "tc_post").as_deref(), Some("s2"));
     }
 
     #[test]

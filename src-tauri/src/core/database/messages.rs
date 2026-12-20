@@ -165,6 +165,26 @@ impl Database {
         Ok(())
     }
 
+    /// Tag every still-untagged tool call belonging to the given assistant
+    /// messages (one generation's tool-loop iterations). Used by TaskFlow
+    /// to retro-tag calls made before the plan was declared.
+    pub fn tag_untagged_tool_calls(
+        &self,
+        conversation_id: i64,
+        message_ids: &[i64],
+        step: &str,
+    ) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        for mid in message_ids {
+            conn.execute(
+                "UPDATE tool_calls SET taskflow_step = ?1
+                 WHERE conversation_id = ?2 AND message_id = ?3 AND taskflow_step IS NULL",
+                params![step, conversation_id, mid],
+            )?;
+        }
+        Ok(())
+    }
+
     /// Persist a TaskFlow plan snapshot. Each plan is one row updated in
     /// place as it mutates; returns the row id (existing id when plan_id>0,
     /// otherwise the newly inserted row id).

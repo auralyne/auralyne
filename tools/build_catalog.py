@@ -67,6 +67,50 @@ def raw_text(repo, rev, name="README.md"):
 def is_gguf(fn): return fn.lower().endswith(".gguf")
 def is_mmproj(fn): return "mmproj" in fn.lower()
 
+def is_draft(fn):
+    """Speculative-decoding draft heads (dflash/dspark/draft/dfly/eagle-N)
+    — downloaded as companions, NOT vision towers."""
+    stem = fn.rsplit("/", 1)[-1].lower()
+    if stem.startswith(("dflash-", "dspark-", "draft-")):
+        return True
+    if "-dspark-" in stem or "-dflash-" in stem or "-draft-" in stem:
+        return True
+    if "dfly" in stem:
+        return True
+    for m in re.finditer("eagle", stem):
+        i = m.start()
+        if i + 5 < len(stem) and stem[i + 5].isdigit():
+            return True
+    return False
+
+def draft_file_rank(fn):
+    """Mirror of quantization.rs draft_file_rank: Q8_0 drafts give the
+    best acceptance; FP drafts are last resort."""
+    n = fn.lower()
+    if "q8_0" in n: return 0
+    if "q4_k_m" in n: return 1
+    if "q4_k" in n: return 2
+    if any(t in n for t in ("q4_0", "q4_1", "int4", "nvfp4", "q5", "q6")): return 3
+    if any(t in n for t in ("bf16", "f16", "f32")): return 5
+    return 4
+
+def pick_best(files, rank_fn, size_key="size_bytes"):
+    if not files: return 0
+    return min(files, key=lambda f: (rank_fn(f["filename"]), f.get(size_key) or 0)).get(size_key) or 0
+
+def mmproj_rank(fn):
+    """Mirror of downloads.rs pick_best_mmproj: F16 > BF16 > smallest."""
+    n = fn.lower()
+    if "f16" in n: return 0
+    if "bf16" in n: return 1
+    if "f32" in n: return 3
+    return 2
+
+def companion_bytes(mmproj, drafts):
+    """Bytes of companion files always installed next to the weights:
+    best mmproj projector + best speculative draft head."""
+    return pick_best(mmproj, mmproj_rank) + pick_best(drafts, draft_file_rank)
+
 def is_auxiliary(fn):
     """Draft heads / vision towers — not standalone model quants."""
     stem = fn.rsplit("/", 1)[-1].lower()
@@ -111,17 +155,21 @@ def rank(q):
             "Q2_K":20,"Q2_K_S":20}.get(q, 30 if q.startswith("IQ") else 0)
 
 def extract_quants(files, repo, rev):
-    """files: list of {rfilename,size}. Returns (quants, mmproj)."""
+    """files: list of {rfilename,size}. Returns (quants, mmproj, drafts)."""
     groups = {}
     mmproj = []
+    drafts = []
     for f in files:
         fn = f["rfilename"]
         if not is_gguf(fn): continue
-        if is_auxiliary(fn): continue
         url = f"{HF}/{repo}/resolve/{rev}/{urllib.parse.quote(fn)}"
         qf = {"filename": fn, "url": url, "size_bytes": f.get("size") or 0,
               "sha256": None, "format": "gguf",
-              "is_shard": shard_info(fn) is not None, "is_mmproj": is_mmproj(fn)}
+              "is_shard": shard_info(fn) is not None, "is_mmproj": is_mmproj(fn),
+              "is_draft": is_draft(fn)}
+        if is_draft(fn):
+            drafts.append(qf); continue
+        if is_auxiliary(fn): continue
         if is_mmproj(fn):
             mmproj.append(qf); continue
         key = shard_key(fn).lower()
@@ -144,7 +192,7 @@ def extract_quants(files, repo, rev):
     rec = next((q for p in PREF for q in quants if q["name"] == p), None) \
           or next((q for q in quants if q["name"] != "unknown"), quants[0] if quants else None)
     if rec: rec["recommended"] = True
-    return quants, mmproj
+    return quants, mmproj, drafts
 
 def first_paragraph(readme):
     # strip html comments + yaml front matter
@@ -508,7 +556,7 @@ def build():
         gguf_files = [f for f in files if is_gguf(f["rfilename"])]
         if not gguf_files:
             skipped += 1; time.sleep(SLEEP); continue
-        quants, mmproj = extract_quants(files, rid, rev)
+        quants, mmproj, drafts = extract_quants(files, rid, rev)
         if not quants:
             skipped += 1; time.sleep(SLEEP); continue
         tags = detail.get("tags") or c["tags"]
@@ -550,6 +598,7 @@ def build():
         rec_quant = next((q["name"] for q in quants if q["recommended"]), quants[0]["name"])
         min_q = min((q["total_bytes"] for q in quants if q["total_bytes"]), default=0)
         max_q = max((q["total_bytes"] for q in quants if q["total_bytes"]), default=0)
+        comp = companion_bytes(mmproj, drafts)
         # MoE active params — name_params already covers -Nb-NaB; keep
         # the legacy regex as a fallback for odd namings.
         active_b = active_hint
@@ -583,8 +632,9 @@ def build():
             "downloads": dl,
             "likes": likes,
             "last_modified": lm,
-            "hardware_min_ram_gb": max(4, int(min_q / 1e9) + 2) if min_q else None,
-            "hardware_rec_vram_gb": max(4, int(min_q / 1e9) + 4) if min_q else None,
+            "hardware_min_ram_gb": max(4, int((min_q + comp) / 1e9) + 2) if min_q else None,
+            "hardware_rec_vram_gb": max(4, int((min_q + comp) / 1e9) + 4) if min_q else None,
+            "companion_bytes": comp or None,
             "notes": f"HF: {dl:,} downloads, {likes} likes" + (" · curated" if "curated" in c["source"] else ""),
         }
         # strip mmproj files into quant files flagged (kept inside quants already excluded)

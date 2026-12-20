@@ -252,12 +252,14 @@ export class MessagesUiMethods {
             const messageContent = messageDiv.querySelector('.message-content');
             if (messageContent) {
                 const timeline = this.createReloadToolTimeline(toolCalls);
-                const blocks = messageContent.querySelectorAll('.content-block');
-                const lastBlock = blocks.length > 0 ? blocks[blocks.length - 1] : null;
-                if (lastBlock) {
-                    lastBlock.after(timeline);
-                } else {
-                    messageContent.appendChild(timeline);
+                if (timeline) {
+                    const blocks = messageContent.querySelectorAll('.content-block');
+                    const lastBlock = blocks.length > 0 ? blocks[blocks.length - 1] : null;
+                    if (lastBlock) {
+                        lastBlock.after(timeline);
+                    } else {
+                        messageContent.appendChild(timeline);
+                    }
                 }
             }
         }

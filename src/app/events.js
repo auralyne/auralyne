@@ -164,6 +164,13 @@ export class EventsMethods {
                 const isProgrammatic = this._programmaticScrollTarget !== null
                     && Math.abs(scrollTop - this._programmaticScrollTarget) <= 2;
                 if (isProgrammatic) this._programmaticScrollTarget = null;
+                else {
+                    // A scroll we did not trigger (native scrollbar drag,
+                    // custom thumb, touch, scroll anchoring) — kill any
+                    // in-flight margin-wheel ease-out so it cannot drag
+                    // scrollTop back toward its stale target.
+                    this._cancelSmoothWheel && this._cancelSmoothWheel();
+                }
 
                 const distanceToBottom = messagesContainer.scrollHeight - scrollTop - messagesContainer.clientHeight;
                 this.userIsScrolling = distanceToBottom > 50;
@@ -228,6 +235,10 @@ export class EventsMethods {
                 if (e.deltaY !== 0) {
                     this._lastUserScrollIntentAt = Date.now();
                     this.suspendStreamScroll();
+                    // Native scroll wins over any in-flight margin-wheel
+                    // ease-out — otherwise the stale rAF target keeps
+                    // dragging scrollTop back every frame.
+                    this._cancelSmoothWheel && this._cancelSmoothWheel();
                 }
             }, { passive: true });
 
@@ -235,6 +246,7 @@ export class EventsMethods {
             messagesContainer.addEventListener('touchmove', () => {
                 this._lastUserScrollIntentAt = Date.now();
                 this.suspendStreamScroll();
+                this._cancelSmoothWheel && this._cancelSmoothWheel();
             }, { passive: true });
 
             // Keyboard scrolling (PageUp/PageDown, arrows, Home/End) also
@@ -246,6 +258,7 @@ export class EventsMethods {
                 if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
                 this._lastUserScrollIntentAt = Date.now();
                 this.suspendStreamScroll();
+                this._cancelSmoothWheel && this._cancelSmoothWheel();
             });
 
             // Native scrollbar drags (Firefox keeps one even though the

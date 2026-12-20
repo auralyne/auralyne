@@ -254,15 +254,18 @@ async fn fit_report_for_model(
 
     let llama_path = state.llama_path.lock().await.clone();
     let devices = crate::gpu::detection::detect_devices(Some(&llama_path));
-    // Honor the picker Vision toggle: a disabled mmproj costs no VRAM.
-    let vision_on = state
-        .db
-        .get_user_settings()
-        .ok()
-        .map(|s| s.vision_enabled)
-        .unwrap_or(true);
+    // Honor the picker Vision/MTP toggles: a disabled mmproj or draft
+    // head costs no VRAM.
+    let settings = state.db.get_user_settings().ok();
+    let vision_on = settings.as_ref().map(|s| s.vision_enabled).unwrap_or(true);
+    let mtp_on = settings.as_ref().map(|s| s.mtp_enabled).unwrap_or(true);
     let mmproj = if vision_on {
         crate::vision::mmproj::select_mmproj(model_path, None)
+    } else {
+        None
+    };
+    let draft = if mtp_on {
+        crate::models::draft::select_draft(model_path)
     } else {
         None
     };
@@ -270,6 +273,7 @@ async fn fit_report_for_model(
     Some(crate::gpu::fit::compute(&crate::gpu::fit::FitRequest {
         model_path: model_path.to_path_buf(),
         mmproj_path: mmproj.map(|m| m.path),
+        draft_path: draft.map(|d| d.path),
         requested_ctx,
         cache_type_k,
         cache_type_v,

@@ -486,6 +486,11 @@ export class ToolTimelineDetailMethods {
             this.applyToolLineFinalState(record);
         }
 
+        // Every call was TaskFlow-tagged: nothing belongs in the classic
+        // timeline - return null so no empty shell is appended. The ops
+        // render inside the persisted plan block instead.
+        if (!timeline.querySelector('.tool-line')) return null;
+
         // Freeze each category's "open time" from persisted timestamps.
         const cats = [...timeline.querySelectorAll('.tool-category')];
         cats.forEach((catEl, i) => {

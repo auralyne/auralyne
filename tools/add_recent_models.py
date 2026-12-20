@@ -101,7 +101,7 @@ def build_entry(rid):
              for s in sibs]
     if not [f for f in files if bc.is_gguf(f["rfilename"])]:
         return None, "no gguf"
-    quants, mmproj = bc.extract_quants(files, rid, rev)
+    quants, mmproj, drafts = bc.extract_quants(files, rid, rev)
     if not quants:
         return None, "no quants"
     tags = detail.get("tags") or []
@@ -142,6 +142,7 @@ def build_entry(rid):
                 default=0)
     max_q = max((q["total_bytes"] for q in quants if q["total_bytes"]),
                 default=0)
+    comp = bc.companion_bytes(mmproj, drafts)
     active_b = active_hint
     if active_b is None:
         m_moe = re.search(r"-(\d+(?:\.\d+)?)b-a(\d+(?:\.\d+)?)b", rid.lower())
@@ -177,8 +178,9 @@ def build_entry(rid):
         "downloads": dl,
         "likes": likes,
         "last_modified": lm,
-        "hardware_min_ram_gb": max(4, int(min_q / 1e9) + 2) if min_q else None,
-        "hardware_rec_vram_gb": max(4, int(min_q / 1e9) + 4) if min_q else None,
+        "hardware_min_ram_gb": max(4, int((min_q + comp) / 1e9) + 2) if min_q else None,
+        "hardware_rec_vram_gb": max(4, int((min_q + comp) / 1e9) + 4) if min_q else None,
+        "companion_bytes": comp or None,
         "notes": f"HF: {dl:,} downloads, {likes} likes · curated",
     }
     return entry, None

@@ -83,6 +83,28 @@ export class ToolTimelineMethods {
                 category: this.toolCategoryFor(toolCall.tool_name), line: existingLine, detail: null,
             };
             rec.taskflowStep = toolCall.taskflow_step || rec.taskflowStep || null;
+            if (rec.taskflowStep) {
+                // Tagged call: it must live ONLY inside the TaskFlow block.
+                // A classic line may already exist for it (replayed event
+                // after reload, late tag) - detach it so nothing leaks
+                // into the timeline, then let the plan ops render it.
+                if (rec.state === 'interrupted') {
+                    rec.state = 'running';
+                    rec.completedAt = null;
+                    rec.startedAt = Date.now();
+                }
+                const lineRoot = existingLine.closest('.message-content');
+                if (rec.detail && rec.detail.isConnected) rec.detail.remove();
+                if (existingLine.isConnected) existingLine.remove();
+                rec.line = null;
+                rec.detail = null;
+                this.activeToolCalls.set(toolCall.id, rec);
+                this._tfRemoveEmptyToolContainers && this._tfRemoveEmptyToolContainers(
+                    lineRoot || document.getElementById('messages-content')
+                );
+                this.refreshTaskflowOps && this.refreshTaskflowOps();
+                return;
+            }
             rec.line = existingLine;
             // A tool persisted as Pending/Running reloads as 'interrupted',
             // but the generation may still be live and its completion event
@@ -122,6 +144,13 @@ export class ToolTimelineMethods {
             detail: null,
             taskflowStep: toolCall.taskflow_step || null,
         };
+        // Safety net: while a plan is live, every non-hidden call belongs
+        // inside it. A missed backend tag lands in "Other operations"
+        // instead of leaking a classic timeline line into the chat.
+        const livePlan = this._tfLivePlan && this._tfLivePlan();
+        if (!record.taskflowStep && livePlan && !livePlan.ended) {
+            record.taskflowStep = livePlan._tfOtherTag || '__other__';
+        }
         // TaskFlow: calls assigned to a plan step render as compact ops
         // inside the plan block - no classic timeline line is created.
         if (record.taskflowStep) {

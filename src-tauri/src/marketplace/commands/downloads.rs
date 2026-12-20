@@ -27,7 +27,7 @@ pub async fn mp_download_model(
     let _ = hw; // kept for symmetry; compat already shown in UI
 
     // Resolve files
-    let (model_name, files, mmproj_files, _repo_label) = resolve_download_files(&state, &req).await?;
+    let (model_name, files, mmproj_files, draft_files, _repo_label) = resolve_download_files(&state, &req).await?;
     if files.is_empty() {
         return Err("No downloadable files for this quantization".into());
     }
@@ -40,6 +40,11 @@ pub async fn mp_download_model(
         if let Some(best) = pick_best_mmproj(&mmproj_files) {
             all_files.push(best);
         }
+    }
+    // Speculative-decoding draft head (dflash…): always installed next
+    // to the weights — it is only a few GB and powers the MTP toggle.
+    if let Some(best) = pick_best_draft(&draft_files) {
+        all_files.push(best);
     }
 
     // Filename safety: repo-relative paths must stay relative (no "..",
@@ -129,10 +134,20 @@ pub(crate) fn pick_best_mmproj(files: &[QuantFile]) -> Option<QuantFile> {
         .cloned()
 }
 
+/// Pick the single best draft-head variant (dflash/dspark/eagle…).
+/// Q8_0 drafts maximize token acceptance; FP drafts are huge for a
+/// speculation head and only kept as last resort. See
+/// `quantization::draft_file_rank`.
+pub(crate) fn pick_best_draft(files: &[QuantFile]) -> Option<QuantFile> {
+    files.iter()
+        .min_by_key(|f| (crate::marketplace::quantization::draft_file_rank(&f.filename), f.size_bytes))
+        .cloned()
+}
+
 pub(crate) async fn resolve_download_files(
     state: &State<'_, AppState>,
     req: &MpDownloadRequest,
-) -> Result<(String, Vec<QuantFile>, Vec<QuantFile>, String), String> {
+) -> Result<(String, Vec<QuantFile>, Vec<QuantFile>, Vec<QuantFile>, String), String> {
     match req.source.as_str() {
         "catalog" => {
             let mp = mp_state(state);
@@ -142,18 +157,21 @@ pub(crate) async fn resolve_download_files(
             }).ok_or_else(|| "Catalog model not found".to_string())?;
             let q = m.quantizations.iter().find(|q| q.name == req.quant_name)
                 .ok_or_else(|| format!("Quantization {} not found", req.quant_name))?;
-            // Vision catalog models need their mmproj projector — resolve
-            // it live from the HF repo (same behavior as the HF source).
+            // Catalog vision models need their mmproj projector; every
+            // model with a speculative draft head gets it too — resolve
+            // companions live from the HF repo (same as the HF source).
             let mut mmproj = Vec::new();
-            if m.vision {
-                if let Some(repo) = &m.repo_id {
-                    let token = mp.hf_token();
-                    if let Ok(detail) = mp.hf.repo_detail(repo, token.as_deref()).await {
+            let mut drafts = Vec::new();
+            if let Some(repo) = &m.repo_id {
+                let token = mp.hf_token();
+                if let Ok(detail) = mp.hf.repo_detail(repo, token.as_deref()).await {
+                    if m.vision {
                         mmproj = detail.mmproj_files;
                     }
+                    drafts = detail.draft_files;
                 }
             }
-            Ok((m.name.clone(), q.files.clone(), mmproj, m.id.clone()))
+            Ok((m.name.clone(), q.files.clone(), mmproj, drafts, m.id.clone()))
         }
         "hf" => {
             let mp = mp_state(state);
@@ -162,7 +180,7 @@ pub(crate) async fn resolve_download_files(
                 .map_err(|e| e.to_string())?;
             let q = detail.quantizations.iter().find(|q| q.name == req.quant_name)
                 .ok_or_else(|| format!("Quantization {} not found in repo", req.quant_name))?;
-            Ok((detail.summary.name.clone(), q.files.clone(), detail.mmproj_files.clone(), detail.summary.id.clone()))
+            Ok((detail.summary.name.clone(), q.files.clone(), detail.mmproj_files.clone(), detail.draft_files.clone(), detail.summary.id.clone()))
         }
         _ => Err("Unknown source".into()),
     }

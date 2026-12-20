@@ -83,11 +83,29 @@ impl LlamaClient {
             None
         };
 
+        // Speculative-decoding draft head (dflash…): discovered next to
+        // the model like mmproj, gated by the same MTP toggle. Resolved
+        // once here so the fit computation (its VRAM/RAM cost) and the
+        // spawn args below see the same file. `draft_args` is None when
+        // the draft family is unsupported or the runtime lacks -md.
+        let draft_sel = if self.mtp_enabled {
+            crate::models::draft::select_draft(&model_path_abs)
+        } else {
+            None
+        };
+        let draft_args = draft_sel
+            .as_ref()
+            .and_then(|d| d.launch_args(&server_path_abs));
+
         // Auralyne-managed fit: no explicit GPU placement and the user has
         // not declined auto-fit -> compute our own context/layer plan and
         // disable llama.cpp --fit.
         let mut fit_args: Vec<String> = Vec::new();
-        if let Some(fit) = self.compute_managed_fit(&model_path_abs, mmproj_sel.as_ref()) {
+        if let Some(fit) = self.compute_managed_fit(
+            &model_path_abs,
+            mmproj_sel.as_ref(),
+            draft_sel.as_ref().filter(|_| draft_args.is_some()),
+        ) {
             println!(
                 "[FIT] ctx {} -> {}, gpu_layers {}, budget={:.1}GiB weights={:.1}GiB kv={:.1}GiB, fits_on_gpu={}, partial={}, cpu_moe_layers={}, needs_fit={}",
                 self.config.context_length,
@@ -218,21 +236,42 @@ impl LlamaClient {
             }
         }
 
-        // MTP speculative decoding: any GGUF arch carrying an embedded
-        // NextN/MTP draft head (nextn_predict_layers > 0) can run
-        // --spec-type draft-mtp. Gated by the picker "MTP" toggle
-        // (user_settings.mtp_enabled, default on); skipped for
-        // --no-mtp conversions and non-MTP models.
-        if self.mtp_enabled
-            && crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
-                .unwrap_or(0)
-                > 0
-        {
-            println!("[MTP] nextn head detected -> --spec-type draft-mtp");
-            args.push("--spec-type".to_string());
-            args.push("draft-mtp".to_string());
-            args.push("--spec-draft-n-max".to_string());
-            args.push("2".to_string());
+        // MTP speculative decoding, two sources:
+        //   1. External draft head (dflash-*.gguf…) next to the model —
+        //      takes precedence, spawned via -md + --spec-type draft-dflash2.
+        //   2. Embedded NextN/MTP head inside the GGUF itself
+        //      (nextn_predict_layers > 0) -> --spec-type draft-mtp.
+        // Gated by the picker "MTP" toggle (user_settings.mtp_enabled,
+        // default on); skipped for --no-mtp conversions and non-MTP models.
+        if self.mtp_enabled {
+            match (&draft_sel, &draft_args) {
+                (Some(d), Some(_)) => {
+                    println!(
+                        "[MTP] external draft head {} -> -md {} (--spec-type draft-dflash2)",
+                        d.file_name,
+                        d.path.display()
+                    );
+                    args.extend(draft_args.clone().unwrap());
+                }
+                (Some(d), None) => {
+                    println!(
+                        "[MTP] draft file {} present but unsupported by this llama-server — skipped",
+                        d.file_name
+                    );
+                }
+                _ => {}
+            }
+            if draft_args.is_none()
+                && crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
+                    .unwrap_or(0)
+                    > 0
+            {
+                println!("[MTP] nextn head detected -> --spec-type draft-mtp");
+                args.push("--spec-type".to_string());
+                args.push("draft-mtp".to_string());
+                args.push("--spec-draft-n-max".to_string());
+                args.push("2".to_string());
+            }
         }
 
         // GPU placement args (--device/--split-mode/--tensor-split/--fit…).

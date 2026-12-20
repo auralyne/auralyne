@@ -282,6 +282,7 @@ impl LlamaClient {
         &self,
         model_path_abs: &std::path::Path,
         mmproj_sel: Option<&crate::vision::mmproj::MmprojCandidate>,
+        draft_sel: Option<&crate::models::draft::DraftFile>,
     ) -> Option<crate::gpu::fit::FitComputation> {
         if self.gpu_placement.is_some() || self.fit_disabled {
             return None;
@@ -290,6 +291,7 @@ impl LlamaClient {
         Some(crate::gpu::fit::compute(&crate::gpu::fit::FitRequest {
             model_path: model_path_abs.to_path_buf(),
             mmproj_path: mmproj_sel.map(|m| m.path.clone()),
+            draft_path: draft_sel.map(|d| d.path.clone()),
             requested_ctx: self.config.context_length,
             cache_type_k: self.perf_config.cache_type_k.clone(),
             cache_type_v: self.perf_config.cache_type_v.clone(),

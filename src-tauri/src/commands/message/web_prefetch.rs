@@ -113,6 +113,9 @@ pub(crate) async fn prefetch_web_sources_from_search(
             tool_call_id, e
         );
     }
+    // TaskFlow: the implicit open counts as plan work like any other call.
+    let taskflow_step =
+        crate::taskflow::tag_tool_call(state.db.as_ref(), conv_id, &tool_call_id);
     let _ = window.emit(
         "tool_call_detected",
         serde_json::json!({
@@ -121,7 +124,8 @@ pub(crate) async fn prefetch_web_sources_from_search(
             "description": description,
             "arguments": args_json,
             "state": "Running",
-            "conversation_id": conv_id
+            "conversation_id": conv_id,
+            "taskflow_step": taskflow_step
         }),
     );
 

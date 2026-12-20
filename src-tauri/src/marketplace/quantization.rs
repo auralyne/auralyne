@@ -146,6 +146,38 @@ pub fn is_mmproj(filename: &str) -> bool {
     filename.to_lowercase().contains("mmproj")
 }
 
+/// Speculative-decoding draft heads only (dflash/dspark/draft/dfly/
+/// eagle-N). Unlike `is_auxiliary_gguf` this excludes vision-tower
+/// encoders — drafts are downloaded as companions and passed to
+/// llama-server via -md/--model-draft.
+pub fn is_draft_gguf(filename: &str) -> bool {
+    let stem = filename
+        .rsplit('/')
+        .next()
+        .unwrap_or(filename)
+        .to_lowercase();
+    stem.starts_with("dflash-") || stem.starts_with("dspark-") || stem.starts_with("draft-")
+        || stem.contains("-dspark-") || stem.contains("-dflash-") || stem.contains("-draft-")
+        || stem.contains("dfly")
+        || stem.match_indices("eagle").any(|(i, _)| {
+            stem[i + 5..].chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false)
+        })
+}
+
+/// Quality rank for picking ONE draft companion out of a repo's
+/// variants: Q8_0 drafts give the best acceptance rate, then Q4_K_M,
+/// then mid quants, FP last (huge for a draft). Size breaks ties.
+pub fn draft_file_rank(filename: &str) -> u8 {
+    let n = filename.to_lowercase();
+    if n.contains("q8_0") { 0 }
+    else if n.contains("q4_k_m") { 1 }
+    else if n.contains("q4_k") { 2 }
+    else if n.contains("q4_0") || n.contains("q4_1") || n.contains("int4")
+        || n.contains("nvfp4") || n.contains("q5") || n.contains("q6") { 3 }
+    else if n.contains("bf16") || n.contains("f16") || n.contains("f32") { 5 }
+    else { 4 }
+}
+
 /// Auxiliary GGUF files that are NOT standalone model quants:
 /// speculative-decoding draft heads (dflash/dspark/draft/mtp/eagle/dfly),
 /// vision-tower encoders shipped next to the LLM, etc. They must not
@@ -181,16 +213,32 @@ pub struct RawRepoFile {
 
 /// Group raw GGUF files into quantization groups.
 /// Shards of the same model+quant are merged into one group.
-/// mmproj files are returned separately.
-pub fn group_gguf_files(files: &[RawRepoFile], repo_id: &str, revision: &str) -> (Vec<crate::marketplace::types::QuantInfo>, Vec<QuantFile>, Vec<RawRepoFile>) {
+/// mmproj and draft-head files are returned separately.
+/// Returns (quants, mmproj, drafts, others).
+pub fn group_gguf_files(files: &[RawRepoFile], repo_id: &str, revision: &str) -> (Vec<crate::marketplace::types::QuantInfo>, Vec<QuantFile>, Vec<QuantFile>, Vec<RawRepoFile>) {
     use crate::marketplace::types::QuantInfo;
     let mut groups: BTreeMap<String, (String, Vec<QuantFile>)> = BTreeMap::new();
     let mut mmproj: Vec<QuantFile> = Vec::new();
+    let mut drafts: Vec<QuantFile> = Vec::new();
     let mut others: Vec<RawRepoFile> = Vec::new();
 
     for f in files {
         if !is_gguf(&f.filename) {
             others.push(f.clone());
+            continue;
+        }
+        if is_draft_gguf(&f.filename) {
+            drafts.push(QuantFile {
+                filename: f.filename.clone(),
+                url: hf_resolve_url(repo_id, revision, &f.filename),
+                size_bytes: f.size_bytes,
+                revision: revision.to_string(),
+                sha256: None,
+                is_shard: false,
+                is_mmproj: false,
+                is_draft: true,
+                is_engram: false,
+            });
             continue;
         }
         if is_auxiliary_gguf(&f.filename) {
@@ -205,6 +253,7 @@ pub fn group_gguf_files(files: &[RawRepoFile], repo_id: &str, revision: &str) ->
             sha256: None,
             is_shard: shard_info(&f.filename).is_some(),
             is_mmproj: is_mmproj(&f.filename),
+            is_draft: false,
             is_engram: false,
         };
         if qf.is_mmproj {
@@ -223,12 +272,12 @@ pub fn group_gguf_files(files: &[RawRepoFile], repo_id: &str, revision: &str) ->
         .map(|(_, (name, mut files))| {
             files.sort_by(|a, b| a.filename.cmp(&b.filename));
             let total = files.iter().map(|f| f.size_bytes).sum();
-            QuantInfo { name, total_bytes: total, files, recommended: false, sha256: None, compatibility: None }
+            QuantInfo { name, total_bytes: total, files, recommended: false, sha256: None, companion_bytes: 0, compatibility: None }
         })
         .collect();
     // Sort: recognized quants first (by quality rank desc), unknown last.
     quants.sort_by(|a, b| quant_rank(&b.name).cmp(&quant_rank(&a.name)));
-    (quants, mmproj, others)
+    (quants, mmproj, drafts, others)
 }
 
 /// Higher = better quality tier. Used only for display ordering.
@@ -326,7 +375,7 @@ mod tests {
             RawRepoFile { filename: "gpt-oss-20b-UD-Q4_K_XL.gguf".into(), size_bytes: 115 },
             RawRepoFile { filename: "gpt-oss-20b-UD-Q6_K_XL.gguf".into(), size_bytes: 125 },
         ];
-        let (quants, _, _) = group_gguf_files(&files, "a/b", "main");
+        let (quants, _, _, _) = group_gguf_files(&files, "a/b", "main");
         assert_eq!(quants.len(), 7, "each GGUF file is its own quant: {:?}",
             quants.iter().map(|q| &q.name).collect::<Vec<_>>());
     }
@@ -338,9 +387,10 @@ mod tests {
             RawRepoFile { filename: "m-Q4_K_M-00002-of-00002.gguf".into(), size_bytes: 50 },
             RawRepoFile { filename: "m-Q5_K_M.gguf".into(), size_bytes: 200 },
         ];
-        let (quants, mmproj, others) = group_gguf_files(&files, "a/b", "main");
+        let (quants, mmproj, drafts, others) = group_gguf_files(&files, "a/b", "main");
         assert_eq!(quants.len(), 2);
         assert!(mmproj.is_empty());
+        assert!(drafts.is_empty());
         assert!(others.is_empty());
         let q4 = quants.iter().find(|q| q.name == "Q4_K_M").unwrap();
         assert_eq!(q4.files.len(), 2);
@@ -356,12 +406,14 @@ mod tests {
             RawRepoFile { filename: "dspark-Qwen3-8B-Q8_0.gguf".into(), size_bytes: 10 },
             RawRepoFile { filename: "Qwen3-8B-Q8_0.gguf".into(), size_bytes: 50 },
         ];
-        let (quants, _, others) = group_gguf_files(&files, "a/b", "main");
+        let (quants, _, drafts, others) = group_gguf_files(&files, "a/b", "main");
         assert_eq!(quants.len(), 2);
         let names: Vec<&str> = quants.iter().flat_map(|q| q.files.iter().map(|f| f.filename.as_str())).collect();
         assert!(names.contains(&"Qwen3-8B-BF16.gguf"));
         assert!(names.contains(&"Qwen3-8B-Q8_0.gguf"));
-        assert_eq!(others.len(), 2);
+        assert_eq!(drafts.len(), 2);
+        assert!(drafts.iter().all(|f| f.is_draft));
+        assert!(others.is_empty());
     }
 
     #[test]
@@ -370,7 +422,7 @@ mod tests {
             RawRepoFile { filename: "model.gguf".into(), size_bytes: 10 },
             RawRepoFile { filename: "mmproj-F16.gguf".into(), size_bytes: 5 },
         ];
-        let (quants, mmproj, _) = group_gguf_files(&files, "a/b", "main");
+        let (quants, mmproj, _, _) = group_gguf_files(&files, "a/b", "main");
         assert_eq!(quants.len(), 1);
         assert_eq!(mmproj.len(), 1);
         assert_eq!(mmproj[0].filename, "mmproj-F16.gguf");

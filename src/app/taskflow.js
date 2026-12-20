@@ -11,6 +11,12 @@
 import tauriClient from '../backend/TauriClient.js';
 
 const TF_MAX_RENDERED_OPS = 500;
+// Reserved taskflow_step prefix (mirrors STEP_OTHER in taskflow.rs): calls
+// made before the plan was declared group into the "Other operations"
+// section of the plan instead of the classic tool timeline. The persisted
+// plan row id is appended (`__other__:<plan_id>`); a bare `__other__` is
+// used when the plan failed to persist.
+const TF_OTHER = '__other__';
 const TF_STATUS_LABEL = {
     pending: 'Pending',
     in_progress: 'In progress',
@@ -74,14 +80,22 @@ export class TaskFlowMethods {
         if (!payload || payload.conversation_id !== this.currentConversationId) return;
         // Live view keeps ONE block per generation: a re-'set' plan creates a
         // new persisted row (history) but updates the same live block.
+        // The persisted id is kept aside: "other operations" tags carry it
+        // so they match the rows the backend retro-tagged on 'set'.
+        const hadLivePlan = !!(this._taskflowLivePlan && !this._taskflowLivePlan.ended);
+        payload._tfOtherTag = payload.plan_id ? `${TF_OTHER}:${payload.plan_id}` : TF_OTHER;
         payload.plan_id = 'live';
         this._taskflowLivePlan = payload;
         const contentDiv = this._taskflowLiveContentDiv();
         if (!contentDiv) return;
+        // First plan of the generation: tool calls made before it was
+        // declared already rendered as classic lines - pull them into the
+        // plan's "Other operations" section so nothing leaks outside it.
+        if (!hadLivePlan) this._tfSweepPrePlanCalls(contentDiv, payload);
         // A plan just went live: the floating working indicator is replaced
         // by the status row inside the block from now on.
         this.hideWorkingIndicator && this.hideWorkingIndicator();
-        this._renderTaskflowBlock(contentDiv, payload, this._tfLiveOpsByStep(payload), true);
+        this._renderTaskflowBlock(contentDiv, payload, this._tfLiveOpsByStep(payload), true, this._tfLiveOtherOps(payload));
         this.requestStreamScroll && this.requestStreamScroll();
     }
 
@@ -109,6 +123,72 @@ export class TaskFlowMethods {
         return byStep;
     }
 
+    // Live "other operations": records tagged __other__ (calls made before
+    // the plan was declared, swept in when the plan went live). The live
+    // view has a single plan per generation, so any __other__ tag matches.
+    _tfLiveOtherOps() {
+        const ops = [];
+        for (const rec of this.activeToolCalls.values()) {
+            const sid = rec.taskflowStep;
+            if (typeof sid !== 'string' || !sid.startsWith(TF_OTHER)) continue;
+            ops.push({
+                id: rec.id,
+                name: rec.name,
+                desc: rec.description || null,
+                state: rec.state,
+                durationMs: rec.durationMs,
+                startedAt: rec.startedAt,
+                rec,
+            });
+        }
+        ops.sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
+        return ops;
+    }
+
+    // Once the first plan of a generation goes live, tool calls that ran
+    // before it was declared already sit in the classic timeline as lines.
+    // Detach those lines and re-tag the records so they render inside the
+    // plan's "Other operations" section - the plan becomes the sole
+    // activity surface for the whole generation.
+    _tfSweepPrePlanCalls(contentDiv, plan) {
+        const tag = plan._tfOtherTag || TF_OTHER;
+        let swept = false;
+        for (const rec of this.activeToolCalls.values()) {
+            if (rec.taskflowStep) continue;
+            const line = rec.line;
+            if (!line || !line.isConnected || !contentDiv.contains(line)) continue;
+            if (rec.detail && rec.detail.isConnected) rec.detail.remove();
+            line.remove();
+            rec.line = null;
+            rec.detail = null;
+            rec.taskflowStep = tag;
+            swept = true;
+        }
+        if (swept) {
+            this._tfRemoveEmptyToolContainers(contentDiv);
+            if (this.currentToolGroup && !this.currentToolGroup.isConnected) {
+                this.currentToolGroup = null;
+                this._toolGroupOpen = false;
+            }
+        }
+    }
+
+    // Remove .tool-category/.tool-timeline shells left empty after lines
+    // were detached (sweep or late taskflow tagging).
+    _tfRemoveEmptyToolContainers(root) {
+        if (!root || !root.querySelectorAll) return;
+        root.querySelectorAll('.tool-category').forEach(cat => {
+            if (!cat.querySelector('.tool-line')) cat.remove();
+        });
+        root.querySelectorAll('.tool-timeline').forEach(tl => {
+            if (!tl.querySelector('.tool-category')) tl.remove();
+        });
+        if (this.currentToolGroup && !this.currentToolGroup.isConnected) {
+            this.currentToolGroup = null;
+            this._toolGroupOpen = false;
+        }
+    }
+
     // The live plan block lives in the last assistant message (the one
     // currently streaming).
     _taskflowLiveContentDiv() {
@@ -124,7 +204,7 @@ export class TaskFlowMethods {
         if (!plan) return;
         const contentDiv = this._taskflowLiveContentDiv();
         if (!contentDiv) return;
-        this._renderTaskflowBlock(contentDiv, plan, this._tfLiveOpsByStep(plan), true);
+        this._renderTaskflowBlock(contentDiv, plan, this._tfLiveOpsByStep(plan), true, this._tfLiveOtherOps());
     }
 
     // Called when a generation ends: mark the plan ended (ops already get
@@ -161,7 +241,7 @@ export class TaskFlowMethods {
         }
     }
 
-    _renderTaskflowBlock(contentDiv, plan, opsByStep, live) {
+    _renderTaskflowBlock(contentDiv, plan, opsByStep, live, otherOps = []) {
         if (!contentDiv || !plan || !plan.steps || plan.steps.length === 0) return;
         const steps = plan.steps;
         const planKey = String(plan.plan_id || plan.message_id || 'live');
@@ -282,6 +362,29 @@ export class TaskFlowMethods {
             stepsEl.appendChild(stepEl);
         });
 
+        // "Other operations": calls that ran before the plan was declared
+        // (tagged __other__:<plan_id>). Always open - there is no step
+        // status to wait for.
+        if (otherOps.length > 0) {
+            const sec = document.createElement('div');
+            sec.className = 'tf-step tf-step-other open';
+            sec.dataset.status = 'other';
+            const head = document.createElement('div');
+            head.className = 'tf-step-header';
+            head.innerHTML =
+                '<span class="tf-ic tf-ic-mut">•</span>' +
+                '<span class="tf-step-title">Other operations</span>' +
+                '<span class="tf-step-meta"></span>';
+            head.querySelector('.tf-step-meta').textContent =
+                `${otherOps.length} op${otherOps.length > 1 ? 's' : ''}`;
+            sec.appendChild(head);
+            const body = document.createElement('div');
+            body.className = 'tf-step-body';
+            body.appendChild(this._tfOpsElement(otherOps));
+            sec.appendChild(body);
+            stepsEl.appendChild(sec);
+        }
+
         // Insert at the flow frontier (before the stream marker / working
         // indicator) so the block stays last in the message, after any
         // pre-plan content and untagged tool lines.
@@ -400,27 +503,32 @@ export class TaskFlowMethods {
             for (const tc of (m.toolCalls || [])) allCalls.push(tc);
         }
 
-        for (const plan of plans) {
+        for (const [planIdx, plan] of plans.entries()) {
             if (!plan.steps || plan.steps.length === 0) continue;
             const stepIds = new Set(plan.steps.map(s => s.id));
+            // "Other operations" tags are scoped to the plan row id; a bare
+            // __other__ (unpersisted plan) attaches to the first plan only.
+            const otherTag = plan.plan_id ? `${TF_OTHER}:${plan.plan_id}` : TF_OTHER;
+            const isFirstPlan = planIdx === 0;
+            const anchorIds = new Set(stepIds);
+            anchorIds.add(otherTag);
+            if (isFirstPlan) anchorIds.add(TF_OTHER);
             const opsByStep = new Map();
+            const otherOps = [];
             for (const tc of allCalls) {
+                if (tc.taskflow_step === otherTag
+                    || (isFirstPlan && tc.taskflow_step === TF_OTHER)) {
+                    otherOps.push(this._tfPersistedOp(tc));
+                    continue;
+                }
                 if (!tc.taskflow_step || !stepIds.has(tc.taskflow_step)) continue;
                 if (!opsByStep.has(tc.taskflow_step)) opsByStep.set(tc.taskflow_step, []);
-                const created = tc.created_at ? new Date(tc.created_at) : null;
-                const completed = tc.completed_at ? new Date(tc.completed_at) : null;
-                opsByStep.get(tc.taskflow_step).push({
-                    id: tc.id,
-                    name: tc.tool_name,
-                    desc: tc.description || null,
-                    state: this._tfPersistedOpState(tc),
-                    durationMs: created && completed ? completed - created : null,
-                    startedAt: created ? created.getTime() : null,
-                });
+                opsByStep.get(tc.taskflow_step).push(this._tfPersistedOp(tc));
             }
             for (const ops of opsByStep.values()) {
                 ops.sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
             }
+            otherOps.sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
 
             // Anchor: the first assistant message whose tool calls carry
             // one of this plan's steps (tagged calls render no tool line,
@@ -429,7 +537,7 @@ export class TaskFlowMethods {
             let contentDiv = null;
             for (const el of messagesContent.querySelectorAll('.message.assistant')) {
                 const attr = el.dataset.tfSteps;
-                if (attr && attr.split(',').some(s => stepIds.has(s))) {
+                if (attr && attr.split(',').some(s => anchorIds.has(s))) {
                     contentDiv = el.querySelector('.message-content');
                     break;
                 }
@@ -439,9 +547,22 @@ export class TaskFlowMethods {
                 contentDiv = last && last.querySelector('.message-content');
             }
             if (contentDiv) {
-                this._renderTaskflowBlock(contentDiv, plan, opsByStep, false);
+                this._renderTaskflowBlock(contentDiv, plan, opsByStep, false, otherOps);
             }
         }
+    }
+
+    _tfPersistedOp(tc) {
+        const created = tc.created_at ? new Date(tc.created_at) : null;
+        const completed = tc.completed_at ? new Date(tc.completed_at) : null;
+        return {
+            id: tc.id,
+            name: tc.tool_name,
+            desc: tc.description || null,
+            state: this._tfPersistedOpState(tc),
+            durationMs: created && completed ? completed - created : null,
+            startedAt: created ? created.getTime() : null,
+        };
     }
 
     _tfPersistedOpState(tc) {

@@ -34,7 +34,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';
 export class ModelSelectMethods {
     _promptModelFit(fit, onAccept, onDecline) {
         const fmtGB = (b) => (b / 1024 ** 3).toFixed(1);
-        const total = (fit.weights_bytes || 0) + (fit.mmproj_bytes || 0);
+        const total = (fit.weights_bytes || 0) + (fit.mmproj_bytes || 0) + (fit.draft_bytes || 0);
         const parts = [];
         if (fit.ctx_reduced) {
             parts.push(t('context reduced from {from} to {to} tokens (min 4096)', { from: fit.requested_ctx, to: fit.ctx_size }));
@@ -53,7 +53,7 @@ export class ModelSelectMethods {
             title: t('Model too large for GPU'),
             description: t('Total weights: {gb} GB (GGUF{mmproj}). {parts} Do you want Auralyne to automatically adjust the inference parameters?', {
                 gb: fmtGB(total),
-                mmproj: fit.mmproj_bytes ? ' + mmproj' : '',
+                mmproj: (fit.mmproj_bytes ? ' + mmproj' : '') + (fit.draft_bytes ? ' + draft' : ''),
                 parts: parts.join('. '),
             }),
             persistent: true,

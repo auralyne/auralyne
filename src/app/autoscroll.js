@@ -194,6 +194,18 @@ export class AutoscrollMethods {
     // Smooth substitute for native wheel scrolling on the chat margins:
     // each wheel tick retargets a rAF-driven ease-out scroll instead of
     // jumping scrollTop instantly, so the motion has intermediate steps.
+    // Cancel an in-flight smooth-wheel animation. Native scrolling inside
+    // the messages container must always win: a stale rAF loop otherwise
+    // keeps dragging scrollTop back toward the old margin-wheel target
+    // every frame — the "scroll snaps back to the same spot" bug.
+    _cancelSmoothWheel() {
+        if (this._wheelScrollRaf) {
+            cancelAnimationFrame(this._wheelScrollRaf);
+            this._wheelScrollRaf = null;
+        }
+        this._wheelScrollTarget = null;
+    }
+
     _smoothWheelScroll(el, deltaPx) {
         // Clamp the target inside the scrollable range: an unclamped
         // target (fast flicks accumulate deltaPx past the bottom) makes
@@ -213,12 +225,18 @@ export class AutoscrollMethods {
             this._wheelScrollTarget = clampTarget(this._wheelScrollTarget);
             const diff = this._wheelScrollTarget - cur;
             if (Math.abs(diff) < 0.5) {
+                this._programmaticScrollTarget = this._wheelScrollTarget;
                 el.scrollTop = this._wheelScrollTarget;
                 this._wheelScrollTarget = null;
                 this._wheelScrollRaf = null;
                 return;
             }
-            el.scrollTop = cur + diff * 0.4;
+            // Mark each write as programmatic so the scroll handler does
+            // not mistake the animation for a user scroll (which would
+            // both arm/disarm stream follow AND cancel the animation).
+            const next = cur + diff * 0.4;
+            this._programmaticScrollTarget = next;
+            el.scrollTop = next;
             this._wheelScrollRaf = requestAnimationFrame(step);
         };
         this._wheelScrollRaf = requestAnimationFrame(step);

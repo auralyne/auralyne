@@ -35,6 +35,11 @@ pub struct QuantFile {
     pub is_shard: bool,
     /// True for mmproj / projector files (vision companion).
     pub is_mmproj: bool,
+    /// True for speculative-decoding draft models (dflash/dspark/eagle…)
+    /// shipped next to the main GGUF. Downloaded alongside, passed to
+    /// llama-server via -md/--model-draft when MTP is enabled.
+    #[serde(default)]
+    pub is_draft: bool,
     /// True for lazily-streamed auxiliary tensors shipped as a separate
     /// shard (e.g. Qwen4's 20B-param PLE n-gram "engram" table). The file
     /// is still downloaded, but llama.cpp reads it on demand from disk —
@@ -56,20 +61,32 @@ pub struct QuantInfo {
     pub recommended: bool,
     /// Catalog-provided sha256 for the primary file, when available.
     pub sha256: Option<String>,
+    /// Bytes of companion files always installed next to this quant and
+    /// loaded into memory at runtime: the mmproj projector (vision) and
+    /// the speculative-decoding draft head (dflash…). Resolved live from
+    /// the HF repo for HF-source models, or baked into the catalog entry
+    /// (`companion_bytes`) for catalog models. Counted in weight_bytes()
+    /// so compatibility estimates reflect the real memory footprint.
+    #[serde(default)]
+    pub companion_bytes: u64,
     /// Compatibility verdict computed against the user's hardware.
     pub compatibility: Option<CompatVerdict>,
 }
 
 impl QuantInfo {
     /// Bytes that must actually reside in RAM/VRAM: total size minus
-    /// lazily-streamed engram shards (is_engram). Falls back to
-    /// `total_bytes` semantics when nothing is flagged.
+    /// lazily-streamed engram shards (is_engram), plus companion files
+    /// (mmproj projector + draft head) always installed and loaded
+    /// next to the weights. Falls back to `total_bytes` semantics
+    /// when nothing is flagged.
     pub fn weight_bytes(&self) -> u64 {
         let engram: u64 = self.files.iter()
             .filter(|f| f.is_engram)
             .map(|f| f.size_bytes)
             .sum();
-        self.total_bytes.saturating_sub(engram)
+        self.total_bytes
+            .saturating_sub(engram)
+            .saturating_add(self.companion_bytes)
     }
 }
 
@@ -209,6 +226,11 @@ pub struct HfRepoDetail {
     pub other_files: Vec<RepoFile>,
     /// mmproj files detected (vision companions).
     pub mmproj_files: Vec<QuantFile>,
+    /// Speculative-decoding draft heads detected (dflash/dspark/eagle…).
+    /// Downloaded next to the main weights and passed via -md/--model-draft
+    /// when MTP speculative decoding is enabled.
+    #[serde(default)]
+    pub draft_files: Vec<QuantFile>,
     pub revision: String,
     pub gated: bool,
     pub private: bool,

@@ -230,7 +230,7 @@ mod tests {
             context_length: None,
             quantizations: quants.iter().map(|n| QuantInfo {
                 name: n.to_string(), total_bytes: 1_000_000_000,
-                files: vec![], recommended: false, sha256: None, compatibility: None,
+                files: vec![], recommended: false, sha256: None, companion_bytes: 0, compatibility: None,
             }).collect(),
             recommended_quant: None, vision: false, tool_calling: None,
             license: None, downloads: None, likes: None, last_modified: None,
