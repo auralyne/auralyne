@@ -15,7 +15,6 @@ import { initWhatsNew } from '../ui/components/WhatsNew.js';
 import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
 import { mountWildlife } from '../decor/PixelWildlife.js';
 import tauriClient from '../backend/TauriClient.js';
-import auralyneLogo from '../assets/auralyne-logo.png';
 import workspaceIcon from '../assets/workspace.png';
 import { marked } from 'marked';
 import hljs from 'highlight.js/lib/core';

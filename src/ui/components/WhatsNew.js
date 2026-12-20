@@ -4,7 +4,7 @@
 // forever from the footer checkbox.
 import { getVersion } from '@tauri-apps/api/app';
 import { t } from '../../i18n/index.js';
-import auralyneLogo from '../../assets/auralyne-logo.png';
+const auralyneLogo = '/auralyne-logo.png';
 import { WHATSNEW_RELEASES } from '../../whatsnew/releases.js';
 
 const STYLE_ID = 'auralyne-whatsnew-styles';

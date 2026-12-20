@@ -17,7 +17,6 @@ import { initWhatsNew } from '../ui/components/WhatsNew.js';
 import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
 import { mountWildlife } from '../decor/PixelWildlife.js';
 import tauriClient from '../backend/TauriClient.js';
-import auralyneLogo from '../assets/auralyne-logo.png';
 import workspaceIcon from '../assets/workspace.png';
 import { marked } from 'marked';
 import hljs from 'highlight.js/lib/core';
@@ -32,7 +31,8 @@ import 'highlight.js/styles/github-dark.css';
 import { renderMarkdown, fitTables } from '../utils/markdown.js';
 import { notifications } from '../ui/components/notifications/index.js';
 import { formatModelDisplayName } from '../utils/modelName.js';
-import { ToolTimelineMethods } from './tools-timeline.js';export class ToolTimelineDetailMethods {
+import { ToolTimelineMethods } from './tools-timeline.js';
+export class ToolTimelineDetailMethods {
     toggleToolDetail(record) {
         if (record.detail && record.detail.isConnected) {
             record.detail.remove();
