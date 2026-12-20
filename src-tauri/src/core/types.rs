@@ -297,6 +297,9 @@ pub struct ToolCall {
     /// edit_file, restore_file_version): {"added":N,"removed":M,"lines":[...]}.
     #[serde(default)]
     pub diff: Option<String>,
+    /// TaskFlow step id this call was assigned to (NULL = outside any plan).
+    #[serde(default)]
+    pub taskflow_step: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

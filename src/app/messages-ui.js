@@ -508,6 +508,10 @@ export class MessagesUiMethods {
                 }
             }
 
+            // TaskFlow: render persisted work plans anchored to their
+            // declaring assistant message (ops grouped from tool_calls).
+            this.loadTaskflowPlans && this.loadTaskflowPlans();
+
             // Update custom scrollbar after loading messages
             if (this.updateCustomScrollbar) {
                 this.updateCustomScrollbar();

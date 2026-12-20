@@ -155,6 +155,64 @@ impl Database {
         Ok(())
     }
 
+    /// Tag a tool call with its TaskFlow step id (NULL/empty clears it).
+    pub fn set_tool_call_taskflow_step(&self, id: &str, step: Option<&str>) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        conn.execute(
+            "UPDATE tool_calls SET taskflow_step = ?1 WHERE id = ?2",
+            params![step, id],
+        )?;
+        Ok(())
+    }
+
+    /// Persist a TaskFlow plan snapshot. Each plan is one row updated in
+    /// place as it mutates; returns the row id (existing id when plan_id>0,
+    /// otherwise the newly inserted row id).
+    pub fn save_taskflow_plan(
+        &self,
+        conversation_id: i64,
+        message_id: Option<i64>,
+        plan_id: i64,
+        plan_json: &str,
+        version: i64,
+    ) -> Result<i64> {
+        let conn = self.conn.lock().unwrap();
+        let now = Utc::now().to_rfc3339();
+        if plan_id > 0 {
+            conn.execute(
+                "UPDATE taskflow_plans SET plan_json = ?1, version = ?2, updated_at = ?3 WHERE id = ?4",
+                params![plan_json, version, now, plan_id],
+            )?;
+            Ok(plan_id)
+        } else {
+            conn.execute(
+                "INSERT INTO taskflow_plans (conversation_id, message_id, plan_json, version, created_at, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?5)",
+                params![conversation_id, message_id, plan_json, version, now],
+            )?;
+            Ok(conn.last_insert_rowid())
+        }
+    }
+
+    /// All TaskFlow plans of a conversation, oldest first. Returns
+    /// (id, message_id, plan_json, version) tuples.
+    pub fn get_taskflow_plans(
+        &self,
+        conversation_id: i64,
+    ) -> Result<Vec<(i64, Option<i64>, String, i64)>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT id, message_id, plan_json, version FROM taskflow_plans
+             WHERE conversation_id = ?1 ORDER BY id ASC",
+        )?;
+        let rows = stmt
+            .query_map(params![conversation_id], |row| {
+                Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(rows)
+    }
+
     /// Attach a compact line-diff JSON payload to a completed tool call
     /// (file-modifying tools only). Used by the UI diff badges/detail view.
     pub fn set_tool_call_diff(&self, id: &str, diff: &str) -> Result<()> {
@@ -178,7 +236,7 @@ impl Database {
     pub fn get_tool_calls_for_message(&self, message_id: i64) -> Result<Vec<ToolCall>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
-            "SELECT id, conversation_id, message_id, tool_name, description, arguments, state, result, error, created_at, completed_at, diff
+            "SELECT id, conversation_id, message_id, tool_name, description, arguments, state, result, error, created_at, completed_at, diff, taskflow_step
              FROM tool_calls WHERE message_id = ?1 ORDER BY created_at ASC"
         )?;
 
@@ -226,6 +284,7 @@ impl Database {
                     created_at,
                     completed_at,
                     diff: row.get(11)?,
+                    taskflow_step: row.get(12)?,
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;
@@ -406,7 +465,7 @@ impl Database {
         let conn = self.conn.lock().unwrap();
 
         let mut stmt = match conn.prepare(
-            "SELECT id, conversation_id, message_id, tool_name, description, arguments, state, result, error, created_at, completed_at, diff
+            "SELECT id, conversation_id, message_id, tool_name, description, arguments, state, result, error, created_at, completed_at, diff, taskflow_step
              FROM tool_calls WHERE conversation_id = ?1 ORDER BY created_at ASC"
         ) {
             Ok(s) => s,
@@ -455,6 +514,7 @@ impl Database {
                 created_at,
                 completed_at,
                 diff: row.get(11)?,
+                taskflow_step: row.get(12)?,
             })
         });
 

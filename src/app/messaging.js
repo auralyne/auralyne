@@ -429,6 +429,7 @@ export class MessagingMethods {
             if (this._genSeq === genSeq) {
                 if (this.currentConversationId === genConvId) {
                     this.finalizeToolTimeline('interrupted');
+                    this.finalizeTaskflow && this.finalizeTaskflow();
                 } else {
                     this.resetToolTimeline();
                 }

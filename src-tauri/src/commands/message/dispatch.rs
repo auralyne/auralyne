@@ -618,6 +618,12 @@ pub(crate) async fn dispatch_tool_call(
         "ask_user" => {
             ask_user_blocking(args_json, window, conv_id, &state.generation_cancelled).await
         }
+        "task_plan" => crate::taskflow::handle_task_plan(
+            args_json,
+            state.db.as_ref(),
+            conv_id,
+            Some(window),
+        ),
         _ => {
             // Route remaining tools (write_file, edit_file, run_command,
             // search_in_files, create_directory, ...) to the ToolExecutor

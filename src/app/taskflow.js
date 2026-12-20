@@ -1,0 +1,359 @@
+// AuralyneApp — TaskFlow: dynamic work-plan block fed by real tool execution.
+// Methods are mixed into AuralyneApp.prototype (see mixins.js).
+//
+// Data flow:
+//  - Live: `taskflow_plan` events carry the plan snapshot (steps/statuses);
+//    ops come from the existing tool_call records which carry
+//    `taskflow_step`. Nothing is invented client-side.
+//  - Reload: `get_taskflow_plans` returns persisted plans; ops are grouped
+//    from tool_calls.taskflow_step.
+
+import tauriClient from '../backend/TauriClient.js';
+
+const TF_MAX_RENDERED_OPS = 500;
+const TF_STATUS_LABEL = {
+    pending: 'Pending',
+    in_progress: 'In progress',
+    completed: 'Completed',
+    failed: 'Failed',
+    blocked: 'Blocked',
+    skipped: 'Skipped',
+    interrupted: 'Interrupted',
+};
+
+export class TaskFlowMethods {
+    _tfLivePlan() {
+        return this._taskflowLivePlan || null;
+    }
+
+    // ---- Live event entry point (streaming.js listener) ----
+    handleTaskflowPlan(payload) {
+        if (!payload || payload.conversation_id !== this.currentConversationId) return;
+        // Live view keeps ONE block per generation: a re-'set' plan creates a
+        // new persisted row (history) but updates the same live block.
+        payload.plan_id = 'live';
+        this._taskflowLivePlan = payload;
+        const contentDiv = this._taskflowLiveContentDiv();
+        if (!contentDiv) return;
+        this._renderTaskflowBlock(contentDiv, payload, this._tfLiveOpsByStep(payload), true);
+        this.requestStreamScroll && this.requestStreamScroll();
+    }
+
+    // Ops for the live plan, grouped by step id, from activeToolCalls records.
+    _tfLiveOpsByStep(plan) {
+        const byStep = new Map();
+        const stepIds = new Set((plan.steps || []).map(s => s.id));
+        for (const rec of this.activeToolCalls.values()) {
+            const sid = rec.taskflowStep;
+            if (!sid || !stepIds.has(sid)) continue;
+            if (!byStep.has(sid)) byStep.set(sid, []);
+            byStep.get(sid).push({
+                id: rec.id,
+                name: rec.name,
+                desc: rec.description || null,
+                state: rec.state, // running | completed | failed | interrupted
+                durationMs: rec.durationMs,
+                startedAt: rec.startedAt,
+            });
+        }
+        for (const ops of byStep.values()) {
+            ops.sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
+        }
+        return byStep;
+    }
+
+    // The live plan block lives in the last assistant message (the one
+    // currently streaming).
+    _taskflowLiveContentDiv() {
+        const messagesContent = document.getElementById('messages-content');
+        const last = messagesContent && messagesContent.querySelector('.message.assistant:last-child');
+        return last ? last.querySelector('.message-content') : null;
+    }
+
+    // Called after any live tool record changes: re-render ops sections of
+    // the live TaskFlow block (cheap - steps are few, ops capped).
+    refreshTaskflowOps() {
+        const plan = this._tfLivePlan();
+        if (!plan) return;
+        const contentDiv = this._taskflowLiveContentDiv();
+        if (!contentDiv) return;
+        this._renderTaskflowBlock(contentDiv, plan, this._tfLiveOpsByStep(plan), true);
+    }
+
+    // Called when a generation ends: mark the plan ended (ops already get
+    // 'interrupted' via finalizeToolTimeline).
+    finalizeTaskflow() {
+        const plan = this._tfLivePlan();
+        if (plan) {
+            plan.ended = true;
+            this.refreshTaskflowOps();
+        }
+    }
+
+    // ---- Rendering ----
+
+    _tfStatusIcon(status) {
+        switch (status) {
+            case 'completed': return '<span class="tf-ic tf-ic-ok">✓</span>';
+            case 'failed': return '<span class="tf-ic tf-ic-err">✕</span>';
+            case 'blocked': return '<span class="tf-ic tf-ic-err">!</span>';
+            case 'skipped': return '<span class="tf-ic tf-ic-mut">–</span>';
+            case 'interrupted': return '<span class="tf-ic tf-ic-mut">‖</span>';
+            case 'in_progress': return '<span class="tf-ic tf-ic-run"><span class="model-loading-spinner"></span></span>';
+            default: return '<span class="tf-ic tf-ic-mut">○</span>';
+        }
+    }
+
+    _tfOpStateIcon(state) {
+        switch (state) {
+            case 'completed': return '<span class="tf-op-state tf-op-ok">✓</span>';
+            case 'failed': return '<span class="tf-op-state tf-op-err">✕</span>';
+            case 'interrupted': return '<span class="tf-op-state tf-op-mut">‖</span>';
+            default: return '<span class="tf-op-state tf-op-run"><span class="model-loading-spinner"></span></span>';
+        }
+    }
+
+    _renderTaskflowBlock(contentDiv, plan, opsByStep, live) {
+        if (!contentDiv || !plan || !plan.steps || plan.steps.length === 0) return;
+        const steps = plan.steps;
+        const planKey = String(plan.plan_id || plan.message_id || 'live');
+        const done = steps.filter(s => s.status === 'completed' || s.status === 'skipped').length;
+
+        let block = contentDiv.querySelector(`.taskflow[data-plan-key="${planKey}"]`);
+        const isNew = !block;
+        if (!block) {
+            block = document.createElement('div');
+            block.className = 'taskflow';
+            block.dataset.planKey = planKey;
+            block.dataset.live = live ? '1' : '0';
+            block._tfUserToggles = new Set();
+        }
+
+        // Header: title + progress + collapse toggle.
+        let header = block.querySelector('.taskflow-header');
+        if (!header) {
+            header = document.createElement('div');
+            header.className = 'taskflow-header';
+            header.innerHTML =
+                '<span class="tf-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>' +
+                '<span class="tf-title">Task plan</span>' +
+                '<span class="tf-progress"></span>' +
+                '<span class="tf-chevron">⌄</span>';
+            header.addEventListener('click', () => {
+                block.classList.toggle('collapsed');
+                header.querySelector('.tf-chevron').textContent = block.classList.contains('collapsed') ? '›' : '⌄';
+                this._refreshScrollLayoutAfterToggle && this._refreshScrollLayoutAfterToggle();
+            });
+            block.appendChild(header);
+        }
+        header.querySelector('.tf-progress').textContent = `${done}/${steps.length}`;
+
+        // Steps container (rebuilt on each update - steps are few).
+        let stepsEl = block.querySelector('.taskflow-steps');
+        if (!stepsEl) {
+            stepsEl = document.createElement('div');
+            stepsEl.className = 'taskflow-steps';
+            block.appendChild(stepsEl);
+        }
+        stepsEl.innerHTML = '';
+
+        steps.forEach((step, idx) => {
+            const ops = opsByStep ? (opsByStep.get(step.id) || []) : [];
+            const stepEl = document.createElement('div');
+            stepEl.className = 'tf-step';
+            stepEl.dataset.step = step.id;
+            stepEl.dataset.status = step.status;
+
+            // Auto-expand: in-progress and failed/blocked steps are open;
+            // everything else collapsed unless the user toggled it (the
+            // toggle inverts the auto state and is remembered per step).
+            const autoOpen = step.status === 'in_progress' || step.status === 'failed' || step.status === 'blocked';
+            const userFlipped = block._tfUserToggles.has(step.id);
+            stepEl.classList.toggle('open', userFlipped ? !autoOpen : autoOpen);
+
+            const head = document.createElement('div');
+            head.className = 'tf-step-header';
+            const opCount = ops.length;
+            const errCount = ops.filter(o => o.state === 'failed').length;
+            head.innerHTML =
+                this._tfStatusIcon(step.status) +
+                `<span class="tf-step-num">${idx + 1}</span>` +
+                `<span class="tf-step-title"></span>` +
+                `<span class="tf-step-meta"></span>`;
+            head.querySelector('.tf-step-title').textContent = step.title;
+            const metaParts = [TF_STATUS_LABEL[step.status] || step.status];
+            if (opCount > 0) metaParts.push(`${opCount} op${opCount > 1 ? 's' : ''}`);
+            if (errCount > 0) metaParts.push(`${errCount} failed`);
+            head.querySelector('.tf-step-meta').textContent = metaParts.join(' · ');
+            head.addEventListener('click', () => {
+                const nowOpen = !stepEl.classList.contains('open');
+                stepEl.classList.toggle('open', nowOpen);
+                // Remember only genuine deviations from the auto state.
+                if (nowOpen === autoOpen) block._tfUserToggles.delete(step.id);
+                else block._tfUserToggles.add(step.id);
+                this._refreshScrollLayoutAfterToggle && this._refreshScrollLayoutAfterToggle();
+            });
+            stepEl.appendChild(head);
+
+            const body = document.createElement('div');
+            body.className = 'tf-step-body';
+            if (step.description) {
+                const d = document.createElement('div');
+                d.className = 'tf-step-desc';
+                d.textContent = step.description;
+                body.appendChild(d);
+            }
+            if (step.summary) {
+                const s = document.createElement('div');
+                s.className = 'tf-step-summary';
+                s.textContent = step.summary;
+                body.appendChild(s);
+            }
+            if (opCount > 0) {
+                body.appendChild(this._tfOpsElement(ops));
+            }
+            stepEl.appendChild(body);
+            stepsEl.appendChild(stepEl);
+        });
+
+        // Insert before the tool timeline when present, else append.
+        if (isNew) {
+            const timeline = contentDiv.querySelector('.tool-timeline');
+            if (timeline) contentDiv.insertBefore(block, timeline);
+            else contentDiv.appendChild(block);
+        }
+    }
+
+    _tfOpsElement(ops) {
+        const wrap = document.createElement('div');
+        wrap.className = 'tf-ops';
+        const scroll = document.createElement('div');
+        scroll.className = 'tf-ops-scroll';
+
+        const total = ops.length;
+        const shown = ops.slice(-TF_MAX_RENDERED_OPS);
+        if (total > TF_MAX_RENDERED_OPS) {
+            const note = document.createElement('div');
+            note.className = 'tf-ops-note';
+            note.textContent = `… ${total - TF_MAX_RENDERED_OPS} earlier operations (showing last ${TF_MAX_RENDERED_OPS})`;
+            scroll.appendChild(note);
+        }
+
+        for (const op of shown) {
+            const row = document.createElement('div');
+            row.className = 'tf-op';
+            row.dataset.state = op.state;
+            const icon = document.createElement('span');
+            icon.className = 'tf-op-icon';
+            icon.innerHTML = this.toolIconSvg ? this.toolIconSvg(op.name) : '';
+            const name = document.createElement('span');
+            name.className = 'tf-op-name';
+            name.textContent = this.formatToolName ? this.formatToolName(op.name) : op.name;
+            const desc = document.createElement('span');
+            desc.className = 'tf-op-desc';
+            desc.textContent = op.desc || '';
+            const dur = document.createElement('span');
+            dur.className = 'tf-op-dur';
+            dur.textContent = (op.state === 'running' && op.startedAt)
+                ? this.formatToolDuration(Date.now() - op.startedAt)
+                : (op.durationMs != null ? this.formatToolDuration(op.durationMs) : '');
+            const st = document.createElement('span');
+            st.innerHTML = this._tfOpStateIcon(op.state);
+            row.append(icon, name, desc, dur, st);
+            scroll.appendChild(row);
+        }
+        wrap.appendChild(scroll);
+
+        // Auto-scroll to latest unless the user scrolled up manually.
+        const jump = document.createElement('button');
+        jump.className = 'tf-jump';
+        jump.textContent = '↓ latest';
+        jump.style.display = 'none';
+        jump.addEventListener('click', () => {
+            scroll.scrollTop = scroll.scrollHeight;
+            jump.style.display = 'none';
+        });
+        wrap.appendChild(jump);
+
+        scroll.addEventListener('scroll', () => {
+            const atBottom = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 24;
+            jump.style.display = atBottom ? 'none' : 'block';
+        });
+        requestAnimationFrame(() => { scroll.scrollTop = scroll.scrollHeight; });
+        return wrap;
+    }
+
+    // ---- Reload path ----
+
+    // Called at the end of renderMessages: fetch persisted plans and anchor
+    // each block to the assistant message that declared it.
+    async loadTaskflowPlans() {
+        if (!this.currentConversationId) return;
+        let plans;
+        try {
+            plans = await tauriClient.getTaskflowPlans(this.currentConversationId);
+        } catch (e) {
+            console.warn('[TASKFLOW] Failed to load plans:', e);
+            return;
+        }
+        if (!plans || plans.length === 0) return;
+
+        const messagesContent = document.getElementById('messages-content');
+        if (!messagesContent) return;
+
+        // Index persisted tool calls once: id -> call, for op lookup.
+        const allCalls = [];
+        for (const m of this.messages) {
+            for (const tc of (m.toolCalls || [])) allCalls.push(tc);
+        }
+
+        for (const plan of plans) {
+            if (!plan.steps || plan.steps.length === 0) continue;
+            const stepIds = new Set(plan.steps.map(s => s.id));
+            const opsByStep = new Map();
+            let anchorToolId = null;
+            for (const tc of allCalls) {
+                if (!tc.taskflow_step || !stepIds.has(tc.taskflow_step)) continue;
+                if (!opsByStep.has(tc.taskflow_step)) opsByStep.set(tc.taskflow_step, []);
+                const created = tc.created_at ? new Date(tc.created_at) : null;
+                const completed = tc.completed_at ? new Date(tc.completed_at) : null;
+                opsByStep.get(tc.taskflow_step).push({
+                    id: tc.id,
+                    name: tc.tool_name,
+                    desc: tc.description || null,
+                    state: this._tfPersistedOpState(tc),
+                    durationMs: created && completed ? completed - created : null,
+                    startedAt: created ? created.getTime() : null,
+                });
+                if (!anchorToolId) anchorToolId = tc.id;
+            }
+            for (const ops of opsByStep.values()) {
+                ops.sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
+            }
+
+            // Anchor: the message element containing the first op's tool
+            // line; fall back to the last assistant message.
+            let contentDiv = null;
+            if (anchorToolId) {
+                const line = messagesContent.querySelector(`.tool-line[data-tool-id="${anchorToolId}"]`);
+                const msgEl = line && line.closest('.message');
+                contentDiv = msgEl && msgEl.querySelector('.message-content');
+            }
+            if (!contentDiv) {
+                const last = messagesContent.querySelector('.message.assistant:last-child');
+                contentDiv = last && last.querySelector('.message-content');
+            }
+            if (contentDiv) {
+                this._renderTaskflowBlock(contentDiv, plan, opsByStep, false);
+            }
+        }
+    }
+
+    _tfPersistedOpState(tc) {
+        const s = String(tc.state || '').replace(/"/g, '');
+        if (s === 'Completed') return 'completed';
+        if (s === 'Failed') return 'failed';
+        if (s === 'Running') return 'running';
+        return 'interrupted'; // Pending rows from dead generations
+    }
+}

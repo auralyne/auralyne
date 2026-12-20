@@ -341,6 +341,7 @@ export class ComposerInputMethods {
         if (viewingGen) {
             this.hideWorkingIndicator();
             this.finalizeToolTimeline('cancelled');
+            this.finalizeTaskflow && this.finalizeTaskflow();
             this.markGenerationInterrupted();
 
             // Finalize whatever code blocks were streamed before the stop.

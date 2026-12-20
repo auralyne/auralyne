@@ -31,7 +31,8 @@ import json from 'highlight.js/lib/languages/json';
 import 'highlight.js/styles/github-dark.css';
 import { renderMarkdown, fitTables } from '../utils/markdown.js';
 import { notifications } from '../ui/components/notifications/index.js';
-import { formatModelDisplayName } from '../utils/modelName.js';export class ToolTimelineMethods {
+import { formatModelDisplayName } from '../utils/modelName.js';
+export class ToolTimelineMethods {
     // ---- Tool timeline (grouped tool calls) ----
 
     resetToolTimeline() {
@@ -44,6 +45,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
         this.currentToolGroup = null;
         this._toolGroupOpen = false;
         this._thinkingBlock = null;
+        this._taskflowLivePlan = null;
     }
 
     // Fold every open category section when a tool phase ends — the last
@@ -80,6 +82,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
                 description: toolCall.description || null,
                 category: this.toolCategoryFor(toolCall.tool_name), line: existingLine, detail: null,
             };
+            rec.taskflowStep = toolCall.taskflow_step || rec.taskflowStep || null;
             rec.line = existingLine;
             // A tool persisted as Pending/Running reloads as 'interrupted',
             // but the generation may still be live and its completion event
@@ -117,6 +120,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
             category: this.toolCategoryFor(toolCall.tool_name),
             line: null,
             detail: null,
+            taskflowStep: toolCall.taskflow_step || null,
         };
         const line = this.createToolLineElement(record);
         record.line = line;
@@ -128,6 +132,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
         this.refreshToolGroupMeta(groupEl);
         this._startToolDurationTicker();
         this.requestStreamScroll();
+        this.refreshTaskflowOps && this.refreshTaskflowOps();
     }
 
     // ---- Category "open time" counters ----
@@ -214,6 +219,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
             result: record.result,
         });
         this.updateToolDiffBadge(record);
+        this.refreshTaskflowOps && this.refreshTaskflowOps();
     }
 
     // Live: tool_call_failed - payload may be {id, error} or a tuple [name, error]
@@ -239,6 +245,7 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
             durationMs: record.completedAt - record.startedAt,
             error: errorText,
         });
+        this.refreshTaskflowOps && this.refreshTaskflowOps();
     }
 
     // Called when generation stops or ends: any line still "running" is
@@ -308,6 +315,9 @@ import { formatModelDisplayName } from '../utils/modelName.js';export class Too
         'get_project_memory',
         'search_project_knowledge',
         'read_workspace_file',
+        // TaskFlow plan management is meta-work: it renders inside the
+        // TaskFlow block itself, never as a timeline line.
+        'task_plan',
     ]);
 
     isToolCallHidden(name) {

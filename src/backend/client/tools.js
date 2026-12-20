@@ -33,6 +33,10 @@ async getToolCallsForConversation(conversationId) {
     return await this.__TAURI__.invoke('get_tool_calls_for_conversation', { conversationId });
 },
 
+async getTaskflowPlans(conversationId) {
+    return await this.__TAURI__.invoke('get_taskflow_plans', { conversationId });
+},
+
 // Web tools
 async openExternalUrl(url) {
     console.log('[TauriClient] Opening external URL:', url);

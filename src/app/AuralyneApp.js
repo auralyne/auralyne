@@ -68,6 +68,7 @@ import { ToolTimelineMethods } from './tools-timeline.js';
 import { ToolTimelineDetailMethods } from './tools-timeline-detail.js';
 import { MessagingMethods } from './messaging.js';
 import { MessagesUiMethods } from './messages-ui.js';
+import { TaskFlowMethods } from './taskflow.js';
 import { applyMixins } from '../utils/mixins.js';
 
 class AuralyneApp {
@@ -590,6 +591,7 @@ applyMixins(AuralyneApp, [
     ToolTimelineDetailMethods,
     MessagingMethods,
     MessagesUiMethods,
+    TaskFlowMethods,
 ]);
 
 

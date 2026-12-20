@@ -94,6 +94,10 @@ pub async fn send_message(
         .unwrap_or_else(|e| e.into_inner())
         .remove(&conv_id);
 
+    // TaskFlow: each send is a new generation - drop any previous in-memory
+    // plan (persisted plans stay in the DB for history).
+    crate::taskflow::begin_generation(conv_id, None);
+
     // --- Paste Vault: link documents referenced by this message ---------
     // The message only carries compact references; the model must read the
     // documents through the read_paste/search_paste/get_paste_info tools.
@@ -614,6 +618,7 @@ You have full agent access on the user's machine: read, create, modify and delet
 - Between tool calls, take a moment to reason about what the result means and what to do next — don't chain calls blindly; each step should follow from the previous result.
 - Copy values the user provides (emails, URLs, paths, names, ids) verbatim into tool arguments — character by character, with no spaces or extra characters; never claim they contain typos or invalid characters, and never ask the user to retype them, unless a tool result reported an error. If a tool rejects a value, its error echoes the exact text you sent: compare it with the user's message and resend the exact user-provided value — never describe a different value than the one the tool received.
 - Be helpful, precise and intellectually honest; match the user's language and tone; don't introduce yourself or list your capabilities unless asked.
+- For complex multi-step tasks (several files, investigation + fixes + verification), declare a work plan FIRST with the task_plan tool (op 'set', 3-8 concrete steps), keep it updated as you work (complete steps with a factual summary, add/remove steps when the work reveals new constraints), and only mark a step completed when its goal was actually achieved. Skip task_plan entirely for simple questions or single-tool tasks.
 - For questions about Auralyne itself (features, creator, technologies, tools), call the about_auralyne tool."#.to_string();
 
     // --- Session context: what is attached to THIS conversation ---
@@ -1236,6 +1241,11 @@ You have full agent access on the user's machine: read, create, modify and delet
     // Track if we entered multi-turn loop
     let mut entered_multi_turn = false;
     let mut search_queries_used: u32 = 0;
+    // TaskFlow: set when the tool loop exits abnormally (cancel, engine
+    // error, iteration/db failure) so in-progress steps are marked
+    // interrupted instead of looking falsely completed.
+    let mut taskflow_abnormal_end = false;
+
     // Tracks (tool name + arguments) already executed in this generation so the
     // model cannot loop on identical failing/redundant calls.
     let mut seen_tool_calls: std::collections::HashSet<String> = std::collections::HashSet::new();
@@ -1331,6 +1341,9 @@ You have full agent access on the user's machine: read, create, modify and delet
                 .add_message(conv_id, "assistant", "", None)
                 .unwrap_or(0)
         };
+        if assistant_msg_id > 0 {
+            crate::taskflow::note_message(conv_id, assistant_msg_id);
+        }
 
         // Execute initial tool calls
         let mut tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
@@ -1382,6 +1395,15 @@ You have full agent access on the user's machine: read, create, modify and delet
                 ),
             }
 
+            // TaskFlow: assign this call to the plan's active step (when a
+            // plan exists) and report the step id for the UI grouping.
+            // task_plan itself is plan management, never plan work.
+            let taskflow_step = if tool_name == "task_plan" {
+                None
+            } else {
+                crate::taskflow::tag_tool_call(state.db.as_ref(), conv_id, &tool_call_id)
+            };
+
             let _ = window.emit(
                 "tool_call_detected",
                 serde_json::json!({
@@ -1390,7 +1412,8 @@ You have full agent access on the user's machine: read, create, modify and delet
                     "description": description,
                     "arguments": args_json,
                     "state": "Pending",
-                    "conversation_id": conv_id
+                    "conversation_id": conv_id,
+                    "taskflow_step": taskflow_step
                 }),
             );
 
@@ -1653,6 +1676,7 @@ You have full agent access on the user's machine: read, create, modify and delet
             // don't start another generation round.
             if *state.generation_cancelled.lock().await {
                 println!("[CANCEL] Generation cancelled during tool execution, stopping loop");
+                taskflow_abnormal_end = true;
                 if response_content.trim().is_empty() {
                     final_response_content =
                         "Génération interrompue par l'utilisateur.".to_string();
@@ -1832,6 +1856,7 @@ You have full agent access on the user's machine: read, create, modify and delet
                         | GenerationEndReason::ContextExceeded
                 ) {
                     println!("[TOOLS] Generation ended abnormally: {:?}", end_reason);
+                    taskflow_abnormal_end = true;
                     final_response_content = if has_content {
                         response
                     } else {
@@ -1921,6 +1946,7 @@ You have full agent access on the user's machine: read, create, modify and delet
                     "[TOOLS] Warning: Hit max iterations {}, forcing stop",
                     MAX_TOOL_ITERATIONS
                 );
+                taskflow_abnormal_end = true;
                 final_response_content = response;
                 final_reasoning_content = reasoning;
                 break;
@@ -1942,9 +1968,12 @@ You have full agent access on the user's machine: read, create, modify and delet
                         "[DB ERROR] Failed to save assistant tool-call message (conv {}): {} - ending tool loop",
                         conv_id, e
                     );
+                    taskflow_abnormal_end = true;
                     break;
                 }
             };
+
+            crate::taskflow::note_message(conv_id, assistant_message_id);
 
             // Save tool_calls to database and execute them
             let mut new_tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
@@ -1986,6 +2015,17 @@ You have full agent access on the user's machine: read, create, modify and delet
                     ),
                 }
 
+                // TaskFlow: assign this call to the plan's active step.
+                let taskflow_step = if tool_call.name == "task_plan" {
+                    None
+                } else {
+                    crate::taskflow::tag_tool_call(
+                        state.db.as_ref(),
+                        conv_id,
+                        &tool_call.id,
+                    )
+                };
+
                 // Emit tool_call_detected event for UI
                 let _ = window.emit(
                     "tool_call_detected",
@@ -1995,7 +2035,8 @@ You have full agent access on the user's machine: read, create, modify and delet
                         "description": description,
                         "arguments": args_json,
                         "state": "Pending",
-                        "conversation_id": conv_id
+                        "conversation_id": conv_id,
+                        "taskflow_step": taskflow_step
                     }),
                 );
 
@@ -2399,6 +2440,21 @@ You have full agent access on the user's machine: read, create, modify and delet
     // Models sometimes include tool results in their response, but we display them separately
     if !tool_calls.is_empty() {
         final_response_content = clean_tool_result_artifacts(&final_response_content);
+    }
+
+    // TaskFlow: close the generation's plan. Abnormal endings (cancel,
+    // engine error, iteration/db failure) mark in-progress steps as
+    // interrupted; normal endings leave model-declared statuses untouched.
+    {
+        let abnormal = taskflow_abnormal_end
+            || *state.generation_cancelled.lock().await
+            || matches!(
+                end_reason,
+                GenerationEndReason::Error(_)
+                    | GenerationEndReason::Cancelled
+                    | GenerationEndReason::ContextExceeded
+            );
+        crate::taskflow::end_generation(conv_id, abnormal, state.db.as_ref(), Some(&window));
     }
 
     // Transfer generation stats from the active engine to AppState and send to frontend

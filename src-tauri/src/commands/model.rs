@@ -84,6 +84,21 @@ pub async fn get_tool_calls_for_conversation(
     }
 }
 
+/// TaskFlow plans persisted for a conversation (oldest first). Each entry
+/// is the plan JSON plus its message_id so the UI can anchor the block to
+/// the assistant message that declared it. Operations are not included -
+/// they are grouped client-side from tool_calls.taskflow_step.
+#[tauri::command]
+pub async fn get_taskflow_plans(
+    state: State<'_, AppState>,
+    conversation_id: i64,
+) -> Result<Vec<serde_json::Value>, String> {
+    Ok(crate::taskflow::plans_for_conversation(
+        state.db.as_ref(),
+        conversation_id,
+    ))
+}
+
 #[tauri::command]
 pub async fn get_model_capabilities(
     state: State<'_, AppState>,

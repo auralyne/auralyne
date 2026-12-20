@@ -88,6 +88,8 @@ export class StreamingMethods {
             } else if (ev.type === 'tool_failed') {
                 this.failLiveToolCall(ev.payload);
                 this.showWorkingIndicator('waiting');
+            } else if (ev.type === 'taskflow_plan') {
+                this.handleTaskflowPlan(ev.payload);
             } else if (ev.type === 'stats') {
                 this.updateGenerationStats(ev.payload);
             }
@@ -256,6 +258,17 @@ export class StreamingMethods {
                 console.log('[TOOLS] Tool call completed:', update);
                 this.completeLiveToolCall(update);
                 if (this.isGenerating) this.showWorkingIndicator('waiting');
+            });
+
+            // TaskFlow: plan snapshots (steps/statuses). Ops flow through the
+            // regular tool_call events which carry taskflow_step.
+            window.__TAURI__.event.listen('taskflow_plan', (event) => {
+                if (!this.isGenerating && !event.payload.ended) return;
+                if (!this._isViewingGeneration() && !event.payload.ended) {
+                    this._bufferGenEvent('taskflow_plan', event.payload);
+                    return;
+                }
+                this.handleTaskflowPlan(event.payload);
             });
 
             window.__TAURI__.event.listen('tool_call_failed', (event) => {

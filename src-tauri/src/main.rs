@@ -30,6 +30,7 @@ mod skills;
 mod tool_prefs;
 mod core;
 mod system;
+mod taskflow;
 mod vision;
 mod web;
 
@@ -604,6 +605,7 @@ fn main() {
                 model::get_registered_tools,
                 model::get_tool_calls_for_message,
                 model::get_tool_calls_for_conversation,
+                model::get_taskflow_plans,
                 sys_commands::get_system_info,
                 sys_commands::get_system_profile,
                 sys_commands::get_hardware_report,
@@ -1271,6 +1273,7 @@ fn main() {
             model::get_registered_tools,
             model::get_tool_calls_for_message,
             model::get_tool_calls_for_conversation,
+                model::get_taskflow_plans,
             // Download commands
             download::start_download,
             download::get_download_state,

@@ -154,6 +154,30 @@ impl Database {
         // Line-diff payload for file-modifying tool calls (UI badges/detail).
         conn.execute("ALTER TABLE tool_calls ADD COLUMN diff TEXT", [])
             .ok(); // Ignore error if column already exists
+        // TaskFlow: which plan step a tool call belongs to (NULL = unplanned).
+        conn.execute("ALTER TABLE tool_calls ADD COLUMN taskflow_step TEXT", [])
+            .ok(); // Ignore error if column already exists
+
+        // TaskFlow plans: one row per declared work plan. plan_json holds
+        // steps (id/title/description/status/summary) - operations are NOT
+        // duplicated here, they are linked through tool_calls.taskflow_step.
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS taskflow_plans (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                conversation_id INTEGER NOT NULL,
+                message_id INTEGER,
+                plan_json TEXT NOT NULL,
+                version INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+            )",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_taskflow_plans_conv ON taskflow_plans(conversation_id)",
+            [],
+        )?;
 
         // Tool calls table
         conn.execute(
@@ -169,6 +193,8 @@ impl Database {
                 error TEXT,
                 created_at TEXT NOT NULL,
                 completed_at TEXT,
+                diff TEXT,
+                taskflow_step TEXT,
                 FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
                 FOREIGN KEY(message_id) REFERENCES messages(id) ON DELETE CASCADE
             )",

@@ -155,6 +155,56 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
         };
         llama.register_tool(edit_file_tool);
 
+        // TaskFlow: structured work plan for complex multi-step tasks. The
+        // engine assigns every real tool call to the active step, so the UI
+        // shows a live, honest view of the work - never inferred success.
+        let task_plan_tool = crate::core::ToolDefinition {
+            name: "task_plan".to_string(),
+            description: "Manage your work plan for complex multi-step tasks. Call 'set' ONCE before starting real work with 3-8 concrete steps a non-technical user understands (e.g. 'Explore the project', 'Fix the chat bug', 'Run the tests'). Then keep it truthful: 'update' a step's status (in_progress/completed/failed/skipped/blocked) WITH a one-line summary of what was actually done when finishing it, 'add' steps you discover mid-work, 'move'/'remove' steps that became unnecessary. Ops: set{steps:[{title,description?}]}, add{title,description?,after_step_id?}, update{step_id,title?,description?,status?,summary?}, move{step_id,after_step_id}, remove{step_id}, skip|fail|block{step_id,summary?}. Do NOT use for simple questions or single-tool tasks. Do NOT mark a step completed unless its goal was actually achieved.".to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {
+                    "op": {
+                        "type": "string",
+                        "enum": ["set", "add", "update", "move", "remove", "skip", "fail", "block"],
+                        "description": "The plan operation to perform"
+                    },
+                    "steps": {
+                        "type": "array",
+                        "description": "For op 'set': the full step list [{title, description?}]",
+                        "items": {"type": "object"}
+                    },
+                    "step_id": {
+                        "type": "string",
+                        "description": "Target step id (s1, s2, ... returned in plan order) for update/move/remove/skip/fail/block"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Step title for 'add', or new title for 'update'"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Short step description for 'set'/'add'/'update'"
+                    },
+                    "after_step_id": {
+                        "type": "string",
+                        "description": "Insert/move after this step id ('add', 'move')"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": ["pending", "in_progress", "completed", "failed", "blocked", "skipped"],
+                        "description": "New status for 'update'"
+                    },
+                    "summary": {
+                        "type": "string",
+                        "description": "One-line factual summary of what was done - required mindset for 'update' status changes and skip/fail/block"
+                    }
+                },
+                "required": ["op"]
+            }),
+        };
+        llama.register_tool(task_plan_tool);
+
         let run_command_tool = crate::core::ToolDefinition {
             name: "run_command".to_string(),
             description: "Execute allowed commands: compilation, tests, dependency checks, error analysis — and general shell/system commands (which, --version, environment checks). Works WITHOUT an attached project (runs in the user's home directory); with a project, commands run at the project root by default.".to_string(),
