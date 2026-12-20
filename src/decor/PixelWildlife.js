@@ -676,8 +676,10 @@ function mountWildlife(host) {
         const z = chatZone;
         if (!z) return;
         const t = simTime;
-        for (const e of entities) {
-            if (e.leaving || e.bokeh) continue;
+        // Bokeh animals get the exact same treatment — big background
+        // creatures flee/dissolve too, not just the foreground ones.
+        for (const e of entities.concat(bokehs)) {
+            if (e.leaving) continue;
             if (e.A.zoneGhost) {
                 // Ghost cranes never flee — crossing the column is a
                 // positional dissolve (see step), not a scatter.
@@ -931,7 +933,8 @@ function mountWildlife(host) {
         // clear it once known: the layout can lose its rect during state
         // transitions, and dropping chatZone would switch off the whole
         // shy repulsion and let animals drift back inside.
-        if (chatZone || entities.some((e) => e.chatShy || e.A.zoneGhost) || fleePending > t) {
+        if (chatZone || entities.some((e) => e.chatShy || e.A.zoneGhost) ||
+            bokehs.some((e) => e.chatShy || e.A.zoneGhost) || fleePending > t) {
             const zr = chatZoneRect();
             if (zr) {
                 chatZone = { ...zr, cx: zr.x + zr.w / 2, cy: zr.y + zr.h / 2 };
@@ -981,7 +984,7 @@ function mountWildlife(host) {
             }
             // Chat-shy animals permanently bias their course away from the
             // message column — structural guarantee they never drift back in.
-            if (e.chatShy && chatZone && !e.bokeh) {
+            if (e.chatShy && chatZone) {
                 // Only bias while inside/near the exclusion bubble — applied
                 // globally it herded edge animals INTO the walls ("away from
                 // zone" at the left rim points at the left wall).
@@ -1091,14 +1094,14 @@ function mountWildlife(host) {
             // Ghost cranes dissolve crossing the chat column: fade out
             // on entry, invisible inside, re-form on exit — a portal
             // effect driven purely by position, on every pass.
-            if (A.zoneGhost && chatZone && !e.bokeh) {
+            if (A.zoneGhost && chatZone) {
                 const inside = e.x > chatZone.x && e.x < chatZone.x + chatZone.w &&
                                e.y > chatZone.y && e.y < chatZone.y + chatZone.h;
                 const gTarget = inside ? 0 : 1;
                 e.ghost = clamp(e.ghost + (gTarget > e.ghost ? dt : -dt) / 0.45, 0, 1);
             }
 
-            if (chatZone && e.chatShy && !e.bokeh) {
+            if (chatZone && e.chatShy) {
                 const zx = chatZone.x;
                 const zy = chatZone.y;
                 const zx1 = zx + chatZone.w;
@@ -1250,7 +1253,7 @@ function mountWildlife(host) {
             // net vector is ~0 and atan2 flips ~180°/frame — the animal
             // spins in place. Below the threshold keep the previous desired
             // heading so it keeps flying out of the pocket instead.
-            if (e.chatShy && !e.bokeh) {
+            if (e.chatShy) {
                 const fm = Math.hypot(dx, dy);
                 if (fm < 1.4) desired = e.heading;
             }
@@ -1275,7 +1278,7 @@ function mountWildlife(host) {
             e.y += Math.sin(e.heading) * v * dt;
 
             const m = reach + 4 * R.cell;
-            if (e.chatShy && !e.bokeh) {
+            if (e.chatShy) {
                 // Chat-shy animals never leave the screen: reflect off the
                 // edge instead of wrap-teleporting (which could also dump
                 // them straight back into the zone).
@@ -1542,6 +1545,11 @@ function mountWildlife(host) {
             fleeing: e.fleeUntil !== undefined && simTime < e.fleeUntil,
             shy: !!e.chatShy, leaving: e.leaving, bokeh: e.bokeh, ghost: +(e.ghost ?? 1).toFixed(2),
             goal: e.fleeGoal ? { x: Math.round(e.fleeGoal.x), y: Math.round(e.fleeGoal.y) } : null,
+        })),
+        bokehs: bokehs.map((e) => ({
+            id: e.A.id, x: e.x, y: e.y, heading: e.heading,
+            shy: !!e.chatShy, leaving: e.leaving, ghost: +(e.ghost ?? 1).toFixed(2),
+            fleeing: e.fleeUntil !== undefined && simTime < e.fleeUntil,
         })),
     });
 
