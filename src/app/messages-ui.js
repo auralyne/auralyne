@@ -1,0 +1,528 @@
+// AuralyneApp — Regenerate, message rendering helpers.
+// Methods are mixed into AuralyneApp.prototype (see mixins.js).
+
+import { conversationService } from '../services/conversation/ConversationService.js';
+import { workspaceService } from '../services/workspace/WorkspaceService.js';
+import { messageService } from '../services/message/MessageService.js';
+import { modelService } from '../services/model/ModelService.js';
+import { providerService } from '../services/provider/ProviderService.js';
+import { attachmentService } from '../services/attachment/AttachmentService.js';
+import { settingsPanel } from '../ui/components/SettingsPanel.js';
+import { marketplacePanel } from '../ui/components/MarketplacePanel.js';
+import { skillsPanel } from '../ui/components/SkillsPanel.js';
+import { onboardingPanel } from '../ui/components/OnboardingPanel.js';
+import { initWindowChrome, syncThemeWithOs } from '../ui/windowChrome.js';
+import { initUpdatePrompt } from '../ui/components/UpdatePrompt.js';
+import { initWhatsNew } from '../ui/components/WhatsNew.js';
+import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
+import { mountWildlife } from '../decor/PixelWildlife.js';
+import tauriClient from '../backend/TauriClient.js';
+import auralyneLogo from '../assets/auralyne-logo.png';
+import workspaceIcon from '../assets/workspace.png';
+import { marked } from 'marked';
+import hljs from 'highlight.js/lib/core';
+import xml from 'highlight.js/lib/languages/xml';
+import javascript from 'highlight.js/lib/languages/javascript';
+import python from 'highlight.js/lib/languages/python';
+import rust from 'highlight.js/lib/languages/rust';
+import css from 'highlight.js/lib/languages/css';
+import bash from 'highlight.js/lib/languages/bash';
+import json from 'highlight.js/lib/languages/json';
+import 'highlight.js/styles/github-dark.css';
+import { renderMarkdown, fitTables } from '../utils/markdown.js';
+import { notifications } from '../ui/components/notifications/index.js';
+import { formatModelDisplayName } from '../utils/modelName.js';
+export class MessagesUiMethods {
+    async regenerateLastResponse() {
+        if (this.isGenerating || !this.currentConversationId) return;
+
+        console.log('[REGENERATE] Regenerating last response for conversation:', this.currentConversationId);
+
+        // Additive regenerate: the previous exchange stays in the UI and in
+        // the DB. We re-render the user prompt (like resending it) and the
+        // backend appends a new user+assistant pair; the model context
+        // hides the previous answer via a horizon cutoff.
+        const lastUser = [...this.messages].reverse().find(m => m.role === 'user');
+        if (!lastUser) {
+            notifications.info({
+                title: t('Nothing to regenerate'),
+                description: t('No user message found in this conversation.'),
+            });
+            return;
+        }
+        this.addMessageToUI('user', lastUser.content || '');
+
+        // Fresh streaming placeholder + generation state (mirrors dispatchMessage,
+        // minus the user message which is replayed server-side).
+        const genConvId = this.currentConversationId;
+        this.generationConversationId = genConvId;
+        this._genEventQueue = [];
+        const genSeq = ++this._genSeq;
+        this.addMessageToUI('assistant', '');
+        this.resetToolTimeline();
+        this.setGenerating(true);
+        this.autoScrollEnabled = true;
+        this.streamScrollEnabled = true;
+        this._streamUpRecovery = false;
+        this.updateSendButtonState();
+        this.showWorkingIndicator('waiting');
+        this.generationTokens = 0;
+        this.generationStartTime = Date.now();
+        this.generationEndTime = null;
+        this.pendingGenerationStats = null;
+
+        const thinkingMode = this.thinkingMode;
+        try {
+            await this._trackGen(messageService.regenerate(genConvId, thinkingMode, this.currentMode));
+            const stillCurrent = this._genSeq === genSeq;
+            if (stillCurrent) {
+                this.setGenerating(false);
+                this.endStreamScroll();
+            }
+            if (stillCurrent && this.currentConversationId === genConvId) {
+                this.hideWorkingIndicator();
+                this.showGenerationStats();
+            }
+            if (stillCurrent) {
+                this.generationEndTime = Date.now();
+                this.updateSendButtonState();
+            }
+        } catch (error) {
+            console.error('[REGENERATE] Failed to regenerate message:', error);
+            if (this._genSeq === genSeq) {
+                this.setGenerating(false);
+                this.endStreamScroll();
+                this.updateSendButtonState();
+                if (this.currentConversationId === genConvId) {
+                    this.showWorkingIndicator('error');
+                }
+            }
+            notifications.error({
+                title: t('Regeneration failed'),
+                description: String(error && error.message ? error.message : error),
+                duration: 10000,
+            });
+        } finally {
+            if (this._genSeq === genSeq) {
+                if (this.currentConversationId === genConvId) {
+                    this.finalizeToolTimeline('interrupted');
+                } else {
+                    this.resetToolTimeline();
+                }
+                this._genEventQueue = null;
+                this.generationConversationId = null;
+                this.flushModelQueue();
+            }
+        }
+    }
+
+    updateGenerationStats(stats) {
+        // Store stats temporarily if DOM elements aren't ready yet
+        this.pendingGenerationStats = stats;
+
+        const messagesContent = document.getElementById('messages-content');
+        if (!messagesContent) return;
+
+        const lastMessage = messagesContent.querySelector('.message.assistant:last-child');
+        if (!lastMessage) return;
+
+        const tokensCountEl = lastMessage.querySelector('.tokens-count');
+        const tokensSpeedEl = lastMessage.querySelector('.tokens-speed');
+
+        if (tokensCountEl) {
+            tokensCountEl.textContent = `${stats.generated_tokens} tokens`;
+        }
+
+        const tps = stats && stats.tokens_per_second;
+        if (tokensSpeedEl) {
+            if (typeof tps === 'number' && tps > 0) {
+                tokensSpeedEl.textContent = `${tps.toFixed(1)} tok/s`;
+            } else {
+                tokensSpeedEl.remove();
+            }
+        } else if (typeof tps === 'number' && tps > 0) {
+            // Stats arrived after the actions bar was rendered without a
+            // speed reading — add the span now.
+            const statsBox = lastMessage.querySelector('.message-stats');
+            if (statsBox) {
+                const span = document.createElement('span');
+                span.className = 'stat-item tokens-speed';
+                span.textContent = `${tps.toFixed(1)} tok/s`;
+                statsBox.appendChild(span);
+            }
+        }
+    }
+
+    copyMessageContent(messageElement, copyBtn) {
+        const contentDiv = messageElement.querySelector('.message-content');
+        if (!contentDiv) return;
+
+        // Get text content (excluding tool calls)
+        const textContent = contentDiv.innerText || contentDiv.textContent;
+
+        navigator.clipboard.writeText(textContent).then(() => {
+            console.log('[COPY] Message copied to clipboard');
+            // Add animation class
+            if (copyBtn) {
+                copyBtn.classList.add('copied');
+                setTimeout(() => copyBtn.classList.remove('copied'), 300);
+            }
+        }).catch(err => {
+            console.error('[COPY] Failed to copy:', err);
+        });
+    }
+
+    addMessageToUI(role, content, reasoningContent = null, toolCalls = []) {
+        console.log('[FLOW] ENTER addMessageToUI');
+        toolCalls = this.visibleToolCalls(toolCalls);
+
+        console.log('[STATE] addMessageToUI() called');
+        console.log('[STATE] role:', role);
+        console.log('[STATE] content length:', content.length);
+        console.log('[STATE] reasoningContent:', reasoningContent ? reasoningContent.length : 'null');
+        console.log('[STATE] toolCalls:', toolCalls.length);
+        console.log('[STATE] currentConversationId:', this.currentConversationId);
+        console.log('[STATE] messages:', this.messages.length);
+        const chatArea = document.querySelector('.chat-area');
+        const inputBar = document.querySelector('.input-bar');
+        console.log('[STATE] welcomeState:', chatArea?.classList.contains('welcome-state'));
+        console.log('[STATE] conversationState:', chatArea?.classList.contains('conversation-state'));
+        console.log('[STATE] inputParent:', inputBar?.parentElement?.className || inputBar.parentElement?.tagName);
+
+        this.debugChatLayout('addMessageToUI');
+
+        // Clean up tool result artifacts from content when reloading
+        // Models sometimes include tool results in their response, but we display them separately
+        if (role === 'assistant' && toolCalls.length > 0) {
+            content = this.cleanToolResultArtifacts(content);
+            // Intermediate tool-loop messages were once saved with the literal
+            // string "null" - treat it as empty so it doesn't render as text.
+            if (content === 'null' || content === 'NULL') content = '';
+        }
+
+        // Add message to state
+        this.messages.push({ role, content, reasoningContent, toolCalls });
+        console.log('[STATE MUTATION] messages.push()');
+        console.log('  role:', role);
+        console.log('  content length:', content.length);
+        console.log('  messages.length AFTER:', this.messages.length);
+
+        const messagesContent = document.getElementById('messages-content');
+        const messagesContainer = document.getElementById('messages-container');
+        const bottomSpacer = document.getElementById('bottom-spacer');
+
+        if (!messagesContent || !messagesContainer || !bottomSpacer) return;
+
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${role}`;
+
+        // Build message content
+        let innerHTML = '<div class="message-content">';
+
+        // Thinking/reasoning blocks are intentionally not rendered: the working
+        // indicator covers the "thinking" status and reasoning_content stays
+        // available in this.messages for potential future use.
+
+        // Add content block (regular text) before tool calls
+        // This matches the most common pattern: thinking -> text -> tools
+        // Literal <think>…</think> markup is stripped for display (reasoning
+        // is never rendered, same as the reasoning_content channel).
+        const visibleContent = role === 'assistant' ? this._stripThinkMarkup(content).visible : content;
+        if (visibleContent && visibleContent.trim()) {
+            const parsedContent = renderMarkdown(visibleContent);
+            innerHTML += `<div class="content-block final-content">${parsedContent}</div>`;
+        }
+
+        innerHTML += '</div>';
+
+        // Action bar will be added after generation completes in showGenerationStats()
+        // No action bar during generation
+
+        messageDiv.innerHTML = innerHTML;
+
+        // Render persisted tool calls as a timeline group AFTER the content
+        // block: within an assistant turn the streamed text always precedes
+        // the tool_call_detected events, so content -> tools is chronological.
+        if (role === 'assistant' && toolCalls && toolCalls.length > 0) {
+            const messageContent = messageDiv.querySelector('.message-content');
+            if (messageContent) {
+                const timeline = this.createReloadToolTimeline(toolCalls);
+                const blocks = messageContent.querySelectorAll('.content-block');
+                const lastBlock = blocks.length > 0 ? blocks[blocks.length - 1] : null;
+                if (lastBlock) {
+                    lastBlock.after(timeline);
+                } else {
+                    messageContent.appendChild(timeline);
+                }
+            }
+        }
+
+        messagesContent.appendChild(messageDiv);
+
+        // Apply syntax highlighting to code blocks, then wrap them with the
+        // header bar (language label + copy button).
+        this.applySyntaxHighlighting(messageDiv);
+        this.enhanceCodeBlocks(messageDiv);
+        fitTables(messageDiv);
+        if (role === 'user') {
+            this.setupUserMessageCollapse(messageDiv);
+            this.attachUserMessageActions(messageDiv, content);
+        }
+        
+        // Anchor scrolling for user messages
+        if (role === 'user') {
+            this.lastUserMessageElement = messageDiv;
+            this.anchorMode = true;
+            this.userIsScrolling = false;
+            
+            // Wait for layout to complete before anchoring
+            requestAnimationFrame(() => {
+                this.anchorToUserMessage(messagesContainer, messageDiv, bottomSpacer);
+            });
+        } else if (content && content.trim() || reasoningContent || (toolCalls && toolCalls.length > 0)) {
+            // For assistant messages with real content, scroll to bottom.
+            // Empty streaming placeholders must NOT scroll: their rAF would
+            // override the user-message anchor and push it above the viewport.
+            requestAnimationFrame(() => {
+                this._programmaticScrollTarget = messagesContainer.scrollHeight - messagesContainer.clientHeight;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            });
+        }
+        
+        // Update custom scrollbar after adding message
+        if (this.updateCustomScrollbar) {
+            this.updateCustomScrollbar();
+        }
+        
+        console.log('[FLOW] EXIT addMessageToUI');
+    }
+    
+    anchorToUserMessage(container, messageElement, spacer) {
+        const TOP_OFFSET = 13; // Distance between container top and user message
+
+        const containerRect = container.getBoundingClientRect();
+        const messageRect = messageElement.getBoundingClientRect();
+
+        // Calculate offset needed to position message near top
+        const offset = messageRect.top - containerRect.top;
+        const targetScrollTop = container.scrollTop + (offset - TOP_OFFSET);
+
+        // Calculate and set bottom spacer height FIRST: the anchor target is
+        // only reachable once the spacer provides the scroll room. Setting it
+        // after scrollTop made the browser clamp scrollTop, the scroll event
+        // then looked "manual", armed the stream latch and the next
+        // generation frame yanked the view up over the history.
+        const viewportHeight = container.clientHeight;
+        const messageHeight = messageRect.height;
+        const spacerHeight = Math.max(0, viewportHeight - messageHeight - TOP_OFFSET - 100);
+
+        spacer.style.height = spacerHeight + 'px';
+
+        // Apply scroll clamped to the real bounds and record the exact value
+        // written so the scroll handler recognizes it as programmatic.
+        const maxScroll = container.scrollHeight - container.clientHeight;
+        const clamped = Math.max(0, Math.min(targetScrollTop, maxScroll));
+        this._programmaticScrollTarget = clamped;
+        container.scrollTop = clamped;
+        console.log('[SCROLL-DBG] anchor', { target: Math.round(targetScrollTop), clamped: Math.round(clamped), maxScroll: Math.round(maxScroll), spacer: spacerHeight });
+    }
+    
+    formatMessage(content) {
+        return renderMarkdown(content);
+    }
+
+    updateSendButton() {
+        const input = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        if (!sendBtn || !input) return;
+        
+        if (this.isGenerating) {
+            // Show loading icon during generation
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = `<span class="loading-icon">↻</span>`;
+            sendBtn.title = 'Click to stop generation';
+            sendBtn.classList.add('generating');
+        } else {
+            const hasText = input.value.trim().length > 0;
+            sendBtn.disabled = !hasText;
+            sendBtn.classList.remove('generating');
+
+            if (hasText) {
+                sendBtn.innerHTML = `<svg class="send-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>`;
+                sendBtn.title = 'Send message';
+            } else {
+                sendBtn.innerHTML = `<svg class="mic-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>`;
+                sendBtn.title = 'Voice input';
+            }
+        }
+    }
+
+    async renderMessages() {
+        console.log('[FLOW] ENTER renderMessages');
+        
+        console.log('[STATE] renderMessages() called');
+        console.log('[STATE] currentConversationId:', this.currentConversationId);
+        console.log('[STATE] messages:', this.messages.length);
+        const chatArea = document.querySelector('.chat-area');
+        const inputBar = document.querySelector('.input-bar');
+        console.log('[STATE] welcomeState:', chatArea?.classList.contains('welcome-state'));
+        console.log('[STATE] conversationState:', chatArea?.classList.contains('conversation-state'));
+        console.log('[STATE] inputParent:', inputBar?.parentElement?.className || inputBar?.parentElement?.tagName);
+        
+        this.debugChatLayout('BEFORE renderMessages');
+        
+        const messagesContent = document.getElementById('messages-content');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const welcomeInputContainer = document.querySelector('.welcome-input-container');
+        
+        if (!messagesContent) return;
+        
+        messagesContent.innerHTML = '';
+        
+        // Decision logic
+        console.log('[RENDER DECISION]');
+        console.log('  currentConversationId:', this.currentConversationId);
+        console.log('  messages.length:', this.messages.length);
+        console.log('  condition: !this.currentConversationId');
+        console.log('  condition result:', !this.currentConversationId);
+        
+        if (!this.currentConversationId) {
+            console.log('[RENDER DECISION] result: WELCOME');
+            // Show welcome screen when no conversation
+            console.log('[STATE] OLD LOGIC FOUND in renderMessages() - manipulating DOM directly');
+            console.log('[STATE] welcomeScreen.classList.add("active") will be called');
+            console.log('[STATE] welcomeInputContainer.appendChild(inputBar) will be called');
+            console.log('[STATE] This conflicts with the new CSS state architecture!');
+            
+            if (welcomeScreen) {
+                console.log('[CLASS MUTATION] welcome-screen BEFORE:', welcomeScreen.className);
+                welcomeScreen.classList.add('active');
+                console.log('[CLASS MUTATION] welcome-screen AFTER:', welcomeScreen.className);
+                console.log('[CLASS MUTATION] caller: renderMessages()');
+                // Move input bar to welcome screen ONLY if not already there
+                if (welcomeInputContainer && inputBar) {
+                    if (inputBar.parentElement !== welcomeInputContainer) {
+                        console.log('[DOM MUTATION] function: renderMessages');
+                        console.log('  element: input-bar');
+                        console.log('  operation: appendChild');
+                        console.log('  oldParent:', inputBar.parentElement?.className || inputBar.parentElement?.tagName);
+                        console.log('  newParent: welcome-input-container');
+                        welcomeInputContainer.appendChild(inputBar);
+                        
+                        console.log('[INPUT PARENT] BEFORE:', inputBar.parentElement?.className || inputBar.parentElement?.tagName);
+                        console.log('[INPUT PARENT] AFTER: welcome-input-container');
+                        console.log('[INPUT PARENT] caller: renderMessages()');
+                    } else {
+                        console.log('[DOM MUTATION] input-bar already in welcome-input-container, skipping');
+                    }
+                }
+            }
+            
+            this.debugChatLayout('AFTER renderMessages OLD LOGIC (welcome)');
+            console.log('[FLOW] EXIT renderMessages (WELCOME)');
+            return;
+        }
+        
+        console.log('[RENDER DECISION] result: CONVERSATION');
+
+        try {
+            const messages = await messageService.getByConversation(this.currentConversationId);
+            console.log('[RENDER] Loaded messages:', messages.length);
+
+            // Filter out tool messages - they should not be displayed as content
+            const filteredMessages = messages.filter(message => message.role !== 'tool');
+            console.log('[RENDER] Filtered messages (no tool):', filteredMessages.length);
+
+            // Try to load tool calls, but don't fail if it errors
+            let toolCallsByMessage = {};
+            try {
+                const toolCalls = await tauriClient.getToolCallsForConversation(this.currentConversationId);
+                console.log('[RENDER] Tool calls loaded:', toolCalls.length);
+                console.log('[RENDER] Tool calls data:', JSON.stringify(toolCalls, null, 2));
+
+                // Group tool calls by message_id
+                toolCalls.forEach(tc => {
+                    console.log('[RENDER] Processing tool call:', tc.id, 'for message:', tc.message_id);
+                    if (!toolCallsByMessage[tc.message_id]) {
+                        toolCallsByMessage[tc.message_id] = [];
+                    }
+                    toolCallsByMessage[tc.message_id].push(tc);
+                });
+                console.log('[RENDER] Tool calls grouped by message:', Object.keys(toolCallsByMessage));
+            } catch (toolError) {
+                console.warn('[RENDER] Failed to load tool calls:', toolError);
+                // Continue without tool calls
+            }
+
+            // Intermediate tool-loop messages (empty content, no reasoning,
+            // only tool_calls) are merged into ONE phase bubble per work
+            // session so reload matches the live single-group rendering.
+            let pendingPhaseCalls = [];
+            const flushPhaseCalls = () => {
+                if (pendingPhaseCalls.length === 0) return;
+                this.addMessageToUI('assistant', '', null, pendingPhaseCalls);
+                pendingPhaseCalls = [];
+            };
+
+            filteredMessages.forEach(message => {
+                console.log('[RENDER] Rendering message:', message.id, message.role);
+                const tcs = this.visibleToolCalls(toolCallsByMessage[message.id]);
+                const trimmed = message.content ? String(message.content).trim() : '';
+                const contentEmpty = !trimmed || trimmed === 'null';
+                const hasReasoning = !!(message.reasoning_content && String(message.reasoning_content).trim());
+
+                if (message.role === 'assistant' && contentEmpty && !hasReasoning) {
+                    if (tcs.length > 0) {
+                        console.log('[RENDER] Merging', tcs.length, 'tool calls into phase group for message:', message.id);
+                        pendingPhaseCalls.push(...tcs);
+                    } else {
+                        console.log('[RENDER] Skipping empty assistant message:', message.id);
+                    }
+                    return;
+                }
+
+                flushPhaseCalls();
+                console.log('[RENDER] Tool calls for this message:', tcs);
+                this.addMessageToUI(message.role, message.content, message.reasoning_content || null, tcs);
+            });
+            flushPhaseCalls();
+
+            // Restore the action bar (copy / regenerate) under the last
+            // assistant answer, like after a live generation. Generation
+            // stats are not persisted, so they are omitted on reload.
+            const assistantEls = [...messagesContent.querySelectorAll('.message.assistant')];
+            for (let i = assistantEls.length - 1; i >= 0; i--) {
+                const el = assistantEls[i];
+                const hasText = el.querySelector('.content-block.final-content')?.textContent.trim();
+                if (hasText) {
+                    this.attachMessageActions(el, null, { showStats: false });
+                    break;
+                }
+            }
+
+            // Update custom scrollbar after loading messages
+            if (this.updateCustomScrollbar) {
+                this.updateCustomScrollbar();
+            }
+        } catch (error) {
+            console.error('Failed to load messages:', error);
+        }
+
+        console.log('[FLOW] EXIT renderMessages (CONVERSATION)');
+    }
+
+    updateModelSelectButton(model) {
+        const button = document.getElementById('model-select-button');
+        if (button) {
+            button.textContent = model;
+        }
+    }
+}

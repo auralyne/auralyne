@@ -2,8 +2,8 @@
 //
 // Usage from any module:
 //   import { notifications } from '../ui/components/notifications/index.js';
-//   notifications.success({ title: 'Copié', description: '...' });
-//   notifications.show({ type: 'update', title: '...', actions: [{ label: 'Voir', onClick: fn }] });
+//   notifications.success({ title: 'Copied', description: '...' });
+//   notifications.show({ type: 'update', title: '...', actions: [{ label: 'View', onClick: fn }] });
 //   notifications.dismiss(id); notifications.dismissAll();
 //
 // The system is self-contained: store -> container -> cards, mounted on

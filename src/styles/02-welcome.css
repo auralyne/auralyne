@@ -1,0 +1,422 @@
+/* Welcome screen and ambient pixel decor */
+/* Welcome Screen */
+.welcome-screen {
+    display:none; flex:1; flex-direction:column;
+    align-items:center; justify-content:center; padding:40px 0;
+    width:100%; min-height:0; background:transparent;
+}
+
+.welcome-screen.active {
+    display:flex;
+}
+
+.welcome-content {
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:center; width:min(100%,800px); text-align:center;
+    opacity:0; animation:welcomeFadeIn .6s ease-out forwards; position:relative;
+    z-index:75;
+}
+
+@keyframes welcomeFadeIn {
+    0% {
+        opacity:0; transform:translateY(10px);
+    }
+    to {
+        opacity:1; transform:translateY(0);
+    }
+}
+
+.welcome-heading {
+    position:relative;
+}
+
+.welcome-heading:before {
+    content:""; position:absolute; top:-22%;
+    right:-14%; bottom:-22%; left:-14%;
+    /* Accent-tinted pixel-field wash: soft patches of the active accent
+       drifting across the heading zone, following the wildlife theme. */
+    background:
+        radial-gradient(in oklch ellipse 62% 55% at 50% 30%,
+            color-mix(in srgb, var(--accent) 13%, transparent) 0%,
+            color-mix(in srgb, var(--accent) 8%, transparent) 26%,
+            color-mix(in srgb, var(--accent) 4%, transparent) 48%,
+            color-mix(in srgb, var(--accent) 1.8%, transparent) 68%,
+            color-mix(in srgb, var(--accent) 0.6%, transparent) 82%, transparent 92%),
+        radial-gradient(in oklch ellipse 46% 42% at 72% 60%,
+            color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+            color-mix(in srgb, var(--accent) 6%, transparent) 28%,
+            color-mix(in srgb, var(--accent) 3%, transparent) 52%,
+            color-mix(in srgb, var(--accent) 1.2%, transparent) 72%,
+            transparent 86%),
+        radial-gradient(in oklch ellipse 34% 30% at 18% 66%,
+            color-mix(in srgb, var(--accent) 8%, transparent) 0%,
+            color-mix(in srgb, var(--accent) 4.5%, transparent) 34%,
+            color-mix(in srgb, var(--accent) 2%, transparent) 60%, transparent 80%);
+    filter:blur(30px); pointer-events:none;
+    z-index:-1;
+}
+
+/* Pixel sun removed: the welcome mark is typography + decor only. */
+
+.welcome-greeting {
+    font-size:12.5px; font-weight:600; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 18px;
+    opacity:0; animation:welcomeTextFadeIn .6s ease-out .3s forwards;
+}
+
+.welcome-title {
+    font-family:'Space Grotesk','Segoe UI',system-ui,-apple-system,sans-serif;
+    font-size:clamp(40px,5.2vw,56px); font-weight:600;
+    color:var(--text-primary); margin:0 0 14px; opacity:0;
+    animation:welcomeTextFadeIn .7s ease-out .45s forwards; letter-spacing:-.02em; line-height:1.12;
+}
+
+.welcome-subtitle {
+    font-size:16px; color:var(--text-secondary); margin:0 0 8px;
+    opacity:0; animation:welcomeTextFadeIn .6s ease-out .6s forwards;
+}
+
+.welcome-signature {
+    font-size:11.5px; font-weight:600;
+    background:linear-gradient(90deg,var(--accent) 0%,color-mix(in srgb, var(--accent) 55%, #ffd23f) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    letter-spacing:.32em; text-transform:uppercase; margin:0 0 10px;
+    opacity:0; animation:welcomeTextFadeIn .6s ease-out .72s forwards;
+}
+
+@keyframes welcomeTextFadeIn {
+    0% {
+        opacity:0; transform:translateY(10px);
+    }
+    to {
+        opacity:1; transform:translateY(0);
+    }
+}
+
+.welcome-input-container {
+    width:min(100%,750px); margin-inline:auto; opacity:0;
+    animation:welcomeInputFadeIn .6s ease-out .85s forwards;
+}
+
+@keyframes welcomeInputFadeIn {
+    0% {
+        opacity:0; transform:translateY(20px);
+    }
+    to {
+        opacity:1; transform:translateY(0);
+    }
+}
+
+.botanical-layer {
+    position:fixed; top:0; right:0;
+    bottom:0; left:0; z-index:1;
+    pointer-events:none;
+    transition:opacity 1.1s cubic-bezier(.4,0,.2,1);
+}
+
+/* Ambient atmosphere: deep ink field with Mistral-palette aurora patches —
+   orange lower-left, amber upper-right, lime center. Interpolating real
+   colors (not alpha over black) keeps every transition band-free. */
+.ambient-glow {
+    position:fixed; top:-2%; right:-2%;
+    bottom:-2%; left:-2%; z-index:2;
+    pointer-events:none;
+    background:
+        var(--noise-uri) 0 0 / 180px 180px repeat,
+        radial-gradient(in oklch 120% 90% at 12% 112%,
+            #1c130e 0%, #171310 30%, #12100d 55%, #0e0c0a 78%, #0b0a08 100%),
+        radial-gradient(in oklch 90% 70% at 88% -8%,
+            #181410 0%, #131109 38%, #0f0d08 68%, #0b0a07 100%),
+        radial-gradient(in oklch 80% 60% at 55% 45%,
+            color-mix(in srgb, var(--accent) 5%, transparent) 0%,
+            color-mix(in srgb, var(--accent) 2%, transparent) 40%, transparent 70%),
+        linear-gradient(in oklch 165deg,
+            #14151a 0%, #101116 30%, #0d0e12 62%, #0a0b0e 100%);
+}
+
+/* The ambient field is opaque: it must never paint above the overlay
+   pages (settings/marketplace, z-100) or it would hide their content.
+   It stays at z-2 — behind the pages' own opaque backgrounds. */
+#app.overlay-open .ambient-glow { z-index: 2; }
+
+/* Boot hold: the main window is created hidden and only shown once the
+   launcher pipeline finishes. Without this, the backdrop reveal runs to
+   completion while the window is still hidden. AuralyneApp removes
+   .auralyne-leaves-held on auralyne-window-shown (or visibility change)
+   and the reveal plays from frame 0. */
+html.auralyne-leaves-held .scene-backdrop {
+    animation-play-state:paused !important;
+}
+
+/* Conversation state: the garden recedes smoothly but stays alive —
+   the fauna and decor layers live at #app level so these selectors key
+   off .chat-area wherever it is. */
+.chat-container:has(.chat-area.conversation-state) .botanical-layer {
+    opacity:.65;
+}
+
+/* The global decor lives at #app level, outside chat-container: it stays
+   rendered while an overlay page fades in. visibility — not display —
+   so animations keep their phase on return. */
+#app.overlay-open > .ambient-glow {
+    visibility: hidden;
+}
+
+/* Pixel sky: the deep-ink base layer of the chat atmosphere — flat color
+   fields with a faint dither, no photo. Fades in with the scene. */
+.scene-backdrop {
+    position:absolute; top:0; right:0;
+    bottom:0; left:0; width:100%;
+    height:100%; opacity:0;
+    pointer-events:none; -webkit-user-select:none; user-select:none;
+    background:
+        var(--noise-uri) 0 0 / 180px 180px repeat,
+        radial-gradient(in oklch 130% 85% at 50% 118%,
+            #171310 0%, #131109 42%, #0f0d0a 72%, #0c0a08 100%),
+        linear-gradient(in oklch 168deg,
+            #101116 0%, #0e1014 45%, #0b0d11 100%);
+    animation:backdropReveal 2.4s ease-out .15s forwards;
+}
+
+@keyframes backdropReveal {
+    0% {
+        opacity:0;
+    }
+    to {
+        opacity:1;
+    }
+}
+
+/* Pixel aurora bands: chunky raster tiles (data-URI SVG pixel blocks) laid
+   as rotated stripes and masked into soft clouds — literal pixels of
+   Mistral orange/amber and lime/cyan drifting behind the sprites. */
+.pixel-band {
+    position:absolute; border-radius:50%;
+    pointer-events:none; -webkit-user-select:none; user-select:none;
+    -webkit-mask-image:radial-gradient(ellipse 75% 62% at 50% 50%, black 18%, transparent 74%);
+    mask-image:radial-gradient(ellipse 75% 62% at 50% 50%, black 18%, transparent 74%);
+}
+.pixel-band--a {
+    width:130vmax; height:80vmax; left:-38vmax; top:-30vmax;
+    transform:rotate(-16deg);
+    opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg%3E%3Crect x='8' y='12' width='18' height='18' fill='%23ff5a1f'/%3E%3Crect x='42' y='6' width='12' height='12' fill='%23ffb000'/%3E%3Crect x='70' y='22' width='20' height='16' fill='%23ff5a1f'/%3E%3Crect x='16' y='46' width='12' height='20' fill='%23ffb000'/%3E%3Crect x='52' y='42' width='16' height='16' fill='%23ff8a3d'/%3E%3Crect x='82' y='56' width='12' height='12' fill='%23ffb000'/%3E%3Crect x='28' y='74' width='20' height='16' fill='%23ff5a1f'/%3E%3Crect x='62' y='70' width='12' height='20' fill='%23ffb000'/%3E%3Crect x='4' y='34' width='10' height='10' fill='%23ffd23f'/%3E%3Crect x='88' y='8' width='8' height='14' fill='%23ff8a3d'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:96px 96px;
+}
+.pixel-band--b {
+    width:120vmax; height:74vmax; right:-36vmax; top:-20vmax;
+    transform:rotate(13deg);
+    opacity:.42;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg%3E%3Crect x='14' y='10' width='14' height='14' fill='%23ffb000'/%3E%3Crect x='48' y='4' width='20' height='16' fill='%23ff5a1f'/%3E%3Crect x='80' y='18' width='12' height='12' fill='%23ffb000'/%3E%3Crect x='6' y='44' width='18' height='16' fill='%23ff8a3d'/%3E%3Crect x='40' y='40' width='12' height='20' fill='%23ff5a1f'/%3E%3Crect x='70' y='52' width='16' height='16' fill='%23ffb000'/%3E%3Crect x='24' y='72' width='12' height='12' fill='%23ffd23f'/%3E%3Crect x='56' y='70' width='20' height='14' fill='%23ff5a1f'/%3E%3Crect x='88' y='40' width='8' height='18' fill='%23ff8a3d'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:96px 96px;
+}
+.pixel-band--c {
+    width:110vmax; height:70vmax; left:-20vmax; bottom:-34vmax;
+    transform:rotate(-9deg);
+    opacity:.38;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg%3E%3Crect x='10' y='14' width='16' height='16' fill='%2376b900'/%3E%3Crect x='44' y='6' width='12' height='12' fill='%2335e0d0'/%3E%3Crect x='72' y='24' width='18' height='14' fill='%2376b900'/%3E%3Crect x='18' y='48' width='12' height='18' fill='%2312a594'/%3E%3Crect x='50' y='44' width='16' height='16' fill='%2376b900'/%3E%3Crect x='82' y='58' width='12' height='12' fill='%2335e0d0'/%3E%3Crect x='30' y='76' width='18' height='14' fill='%2312a594'/%3E%3Crect x='64' y='72' width='12' height='18' fill='%2376b900'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:96px 96px;
+}
+
+/* Pixel floor: a faint perspective grid rising from the bottom edge —
+   scanlines receding toward a soft horizon glow. Neutral tint derived
+   from --text-primary so it adapts to dark and light themes. */
+.pixel-floor {
+    position:absolute; left:-25%; right:-25%; bottom:-8%;
+    height:38%; pointer-events:none;
+    -webkit-user-select:none; user-select:none;
+    background:
+        repeating-linear-gradient(to top,
+            color-mix(in srgb, var(--text-primary) 9%, transparent) 0 2px,
+            transparent 2px 44px),
+        radial-gradient(ellipse 62% 90% at 50% 0%,
+            color-mix(in srgb, var(--text-primary) 7%, transparent) 0%,
+            color-mix(in srgb, var(--text-primary) 3%, transparent) 46%,
+            transparent 74%);
+    transform:perspective(420px) rotateX(63deg);
+    transform-origin:50% 100%;
+    -webkit-mask-image:linear-gradient(to top, black 22%, transparent 90%);
+    mask-image:linear-gradient(to top, black 22%, transparent 90%);
+}
+
+/* Dedicated fauna layer: sits ABOVE the opaque .ambient-glow field (z-2)
+   which would otherwise hide the canvases, and BELOW the sprite scene
+   (65), conversation content (70) and sidebar (75). Mirrors the
+   botanical-layer conversation fade and overlay hide. */
+.wildlife-layer {
+    position:fixed; top:0; right:0; bottom:0; left:0; z-index:3;
+    pointer-events:none;
+    transition:opacity 1.1s cubic-bezier(.4,0,.2,1);
+}
+.wildlife-layer.wildlife-off {
+    display:none;
+}
+#app:has(.chat-area.conversation-state) .wildlife-layer {
+    opacity:.65;
+}
+#app.overlay-open .wildlife-layer {
+    visibility:hidden;
+}
+
+/* Pixel wildlife: two stacked canvases (crisp world + blurred bokeh
+   foreground). z-1 puts them above the sky/bands/floor and, inside
+   .app-background clones, above the opaque ambient field — while the
+   veil (z-2) and sprite scene (z-3) stay on top. */
+.pixel-wildlife-canvas {
+    position:absolute; top:0; right:0; bottom:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none; z-index:1;
+}
+.pixel-wildlife-bokeh {
+    filter:blur(10px);
+    opacity:.6;
+}
+/* Keep the drifting bits above the fauna. */
+.mote-field { z-index:2; }
+/* On the light theme the animals need a faint dark edge to read against
+   the pale field — the palettes were tuned for the ink background. */
+html[data-theme="light-nature"] .pixel-wildlife-main {
+    filter:drop-shadow(0 0 1.5px rgba(35, 28, 16, 0.5));
+}
+
+.mote-field {
+    position:absolute; top:0; right:0;
+    bottom:0; left:0;
+}
+
+/* Pixel bits: square data-motes drifting upward in the Mistral palette,
+   hue cycling per position. Choppy stepped drift keeps the 8-bit feel. */
+.mote {
+    position:absolute; background:var(--px-yellow);
+    box-shadow:0 0 6px rgba(255,176,0,.75); opacity:0;
+    animation:moteFloat steps(14) infinite;
+    pointer-events:none; -webkit-user-select:none; user-select:none;
+}
+.mote:nth-child(6n+1) { background:var(--px-orange); box-shadow:0 0 6px rgba(255,90,31,.75); }
+.mote:nth-child(6n+2) { background:var(--px-yellow); box-shadow:0 0 6px rgba(255,176,0,.75); }
+.mote:nth-child(6n+3) { background:var(--px-lime);   box-shadow:0 0 6px rgba(118,185,0,.7); }
+.mote:nth-child(6n+4) { background:var(--px-cyan);   box-shadow:0 0 6px rgba(53,224,208,.7); }
+.mote:nth-child(6n+5) { background:var(--px-orange-soft); box-shadow:0 0 6px rgba(255,138,61,.7); }
+.mote:nth-child(6n+0) { background:var(--px-yellow-soft); box-shadow:0 0 6px rgba(255,210,63,.7); }
+
+@keyframes moteFloat {
+    0% {
+        opacity:0; transform:translate(0);
+    }
+    15% {
+        opacity:.75;
+    }
+    55% {
+        opacity:.45;
+    }
+    85% {
+        opacity:.25;
+    }
+    to {
+        opacity:0; transform:translate(3vw,-18vh);
+    }
+}
+
+.welcome-chips {
+    display:flex; flex-wrap:wrap; justify-content:center;
+    gap:10px; margin-bottom:18px; width:100%;
+}
+
+.welcome-chip {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 17px; border-radius:999px; border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    background:color-mix(in srgb, var(--accent) 7%, transparent); color:var(--text-primary); font-family:inherit;
+    font-size:13px; font-weight:500; line-height:1.4;
+    cursor:pointer; transition:border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+
+.welcome-chip svg {
+    flex-shrink:0; opacity:.8;
+}
+
+.welcome-chip:hover {
+    border-color:color-mix(in srgb, var(--accent) 45%, transparent); background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--text-primary);
+    box-shadow:0 0 14px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.welcome-chip:hover svg {
+    opacity:1;
+}
+
+.welcome-chip:active {
+    transform:scale(.97);
+}
+
+/* Getting-started cards on the welcome screen */
+.welcome-cards {
+    width:100%; max-width:640px; margin:26px auto 0;
+    padding-top:18px; border-top:1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.welcome-cards-head {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:12px;
+}
+.welcome-cards-title {
+    font-size:11px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--text-secondary); opacity:.75;
+}
+.welcome-cards-dismiss {
+    border:none; background:none; padding:2px 6px; cursor:pointer;
+    color:var(--text-secondary); font-family:inherit; font-size:11px;
+    opacity:.6; transition:opacity .2s ease,color .2s ease;
+}
+.welcome-cards-dismiss:hover { opacity:1; color:var(--text-primary); }
+.welcome-cards-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+}
+.welcome-card {
+    display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+    padding:14px 14px 12px; border-radius:12px; text-align:left;
+    border:1px solid color-mix(in srgb, var(--accent) 22%, transparent); background:color-mix(in srgb, var(--accent) 5%, transparent);
+    color:var(--text-primary); font-family:inherit; cursor:pointer;
+    transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.welcome-card svg { color:var(--accent); opacity:.9; }
+.welcome-card-title { font-size:13px; font-weight:600; line-height:1.3; }
+.welcome-card-desc {
+    font-size:11.5px; line-height:1.45; color:var(--text-secondary);
+}
+.welcome-card:hover {
+    border-color:color-mix(in srgb, var(--accent) 45%, transparent); background:color-mix(in srgb, var(--accent) 8%, transparent);
+    box-shadow:0 0 16px color-mix(in srgb, var(--accent) 12%, transparent); transform:translateY(-2px);
+}
+.welcome-card:hover svg { opacity:1; }
+.welcome-card:active { transform:scale(.98); }
+.welcome-cards.hidden { display:none; }
+@media (max-width:720px) {
+    .welcome-cards-grid { grid-template-columns:1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mote,.scene-backdrop {
+        animation:none!important;
+    }
+    .mote {
+        opacity:.5;
+    }
+    .scene-backdrop {
+        opacity:1!important;
+    }
+    .botanical-layer {
+        transition:none!important;
+    }
+    .welcome-content,.welcome-greeting,.welcome-title,.welcome-subtitle,.welcome-signature,.welcome-input-container {
+        animation:none!important; opacity:1!important; transform:none!important;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

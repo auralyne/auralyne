@@ -1,0 +1,433 @@
+/* Onboarding wizard */
+/* ================= Onboarding (first-run setup) =================
+   Full-screen wizard over the app's own botanical decor (leaf scene,
+   mist, motes are mounted into .onboarding-root by AppBackground).
+   Phases: welcome -> runtime -> models -> done. */
+
+.onboarding-root {
+    position: fixed;
+    inset: 0;
+    z-index: 6000;
+    overflow: hidden;
+    /* Deliberately a plain themed surface: the wizard runs while the
+       backend is still warming up, so no leaves/motes/halos — just the
+       theme background. The botanical garden only lives in the app. */
+    background: var(--bg-primary);
+    /* The wizard surface itself fades up once — no fill mode so the
+       .onb-leaving exit fade keeps working afterwards. */
+    animation: onbRootIn .7s ease-out;
+}
+@keyframes onbRootIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+/* While the wizard runs (or may run — the head script pre-hides the
+   app when the onboarded flag is absent), the app stays mounted but
+   unpainted: the overlay carries its own botanical backdrop, so
+   compositing both was the arrival jank. visibility (not display)
+   keeps layout intact for the reveal crossfade. */
+html.onb-active #app {
+    visibility: hidden;
+}
+/* The wizard mounts no leaf scene — the rules below only matter if a
+   decor clone ever ends up inside #onboarding-root again. */
+.onboarding-root.onb-leaving {
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    pointer-events: none;
+}
+.onboarding-root.onb-leaving .onb-stage {
+    animation: onbArriveOut 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* The arrival is its own motion: the garden drifts a breath outward
+   while dissolving — never the same fade as the phase changes. */
+@keyframes onbArriveOut {
+    from { opacity: 1; transform: scale(1); }
+    to   { opacity: 0; transform: scale(1.035); }
+}
+
+.onb-stage {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    box-sizing: border-box;
+}
+.onb-stage.onb-phase-in {
+    animation: onbPhaseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes onbPhaseIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- welcome / done ---- */
+.onb-welcome {
+    text-align: center;
+    max-width: 760px;
+}
+.onb-heading {
+    position: relative;
+    padding: 30px 0 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+/* The welcome text reuses the app's own .welcome-* classes — identical
+   serif title, greeting and fade-in cadence as the New Chat screen. */
+.onb-enter {
+    opacity: 0;
+    animation: welcomeInputFadeIn 0.6s ease-out 0.85s forwards;
+}
+/* Choreographed arrival, scoped to the wizard: the fern leaves fly in
+   first (.6s–1.2s delays, ~3s flights from every edge), then the
+   headline settles line by line on a slower, longer fade than the New
+   Chat welcome, and Start arrives last. Dedicated keyframes — the
+   shared .welcome-* classes keep their own cadence elsewhere. */
+@keyframes onbTextIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.onboarding-root .welcome-greeting {
+    animation: onbTextIn 1.05s cubic-bezier(.22,1,.36,1) 1.25s both;
+}
+.onboarding-root .welcome-title {
+    animation: onbTextIn 1.25s cubic-bezier(.22,1,.36,1) 1.6s both;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+}
+.onboarding-root .welcome-subtitle {
+    animation: onbTextIn 1.05s cubic-bezier(.22,1,.36,1) 1.95s both;
+}
+.onboarding-root .onb-welcome .onb-enter {
+    animation: welcomeInputFadeIn 0.9s cubic-bezier(.22,1,.36,1) 2.6s both;
+}
+/* Start fades/rises in instead of popping when .onb-ready lands — same
+   property list as .onb-btn so hover feedback keeps its transitions. */
+#onb-start {
+    transition: background 0.25s ease, border-color 0.25s ease, opacity 0.6s ease,
+                transform 0.55s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+#onb-start.onb-ready {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translateY(0);
+}
+#onb-start:not(.onb-ready) { transform: translateY(8px); }
+/* Welcome actions sit close under the heading — the button belongs to
+   the text block, not floating far below it. */
+.onb-welcome .onb-actions {
+    position: relative;
+    margin-top: 10px;
+}
+.onb-actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ---- buttons ---- */
+.onb-btn {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 13px 38px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hover);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, opacity 0.6s ease,
+                transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.onb-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.onb-btn:active { transform: translateY(1px); }
+.onb-btn-primary {
+    /* Sober accent outline: colored border + text, no loud gradient —
+       the species accent (blue butterflies by default) carries it. */
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    color: var(--accent);
+    box-shadow: none;
+    text-shadow: none;
+}
+.onb-btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.onb-btn-ghost { color: var(--text-secondary); }
+.onb-btn:disabled { opacity: 0; cursor: default; pointer-events: none; }
+#onb-start.onb-ready { opacity: 1; pointer-events: auto; cursor: pointer; }
+
+/* ---- cards (runtime / models) ---- */
+.onb-card {
+    width: 100%;
+    max-width: 620px;
+    padding: 38px 40px 34px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-primary) 72%, transparent);
+    box-sizing: border-box;
+}
+.onb-card-wide { max-width: 760px; }
+.onb-h2 {
+    font-family: Iowan Old Style, Palatino Linotype, Palatino, Georgia, Times New Roman, serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+}
+.onb-msg {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 6px;
+    line-height: 1.5;
+}
+.onb-meta {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin: 10px 0 0;
+}
+.onb-error {
+    font-size: 12px;
+    color: #d98a8a;
+    margin: 12px 0 0;
+}
+.onb-badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+.onb-chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hover);
+    color: var(--text-secondary);
+    background: color-mix(in srgb, var(--bg-primary) 60%, transparent);
+}
+.onb-chip-vision {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.onb-chip-tag {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---- progress ---- */
+.onb-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    overflow: hidden;
+    margin: 20px 0 4px;
+}
+.onb-progress-bar {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 0.45s ease;
+}
+.onb-progress-bar.onb-indeterminate {
+    width: 38%;
+    animation: onbIndeterminate 1.5s ease-in-out infinite alternate;
+}
+@keyframes onbIndeterminate {
+    from { transform: translateX(-30%); }
+    to   { transform: translateX(260%); }
+}
+
+/* ---- model cards ---- */
+.onb-models {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+.onb-model-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 15px 18px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-primary) 62%, transparent);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+.onb-model-card:hover { border-color: var(--border-hover); }
+.onb-model-card.completed { border-color: var(--accent); }
+.onb-model-logo {
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 11px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; align-self: center;
+}
+.onb-model-info { min-width: 0; flex: 1; }
+.onb-model-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.onb-model-head b {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.onb-model-sub {
+    display: block;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 3px;
+}
+.onb-model-reason {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    margin-top: 5px;
+    font-style: italic;
+}
+.onb-dl-side {
+    min-width: 210px;
+    max-width: 260px;
+    flex-shrink: 0;
+    text-align: right;
+}
+.onb-dl-progress { margin: 0 0 4px; }
+.onb-dl-meta { margin: 0; text-align: right; }
+.onb-dl-ok { color: var(--accent); }
+.onb-dl-fail { color: #d98a8a; }
+
+/* ---- checkbox ---- */
+.onb-card-check {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.onb-card-check input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+}
+.onb-check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border-hover);
+    background: transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+.onb-card-check input:checked + .onb-check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.onb-card-check input:checked + .onb-check-box::after {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border: solid #221f1a;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.onb-card-check input:disabled + .onb-check-box { opacity: 0.4; }
+
+/* ---- done ---- */
+.onb-done {
+    position: relative;
+    width: 100%;
+    min-height: 42vh;
+}
+.onb-loading { margin-top: 4px; text-align: center; }
+.onb-offline {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, #d9a441 45%, transparent);
+    background: color-mix(in srgb, #d9a441 10%, transparent);
+    color: #e8c37a;
+    font-size: 13px;
+    text-align: center;
+}
+.onb-empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+.onb-skel {
+    border-radius: 8px;
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--text-primary) 6%, transparent) 25%,
+        color-mix(in srgb, var(--text-primary) 12%, transparent) 50%,
+        color-mix(in srgb, var(--text-primary) 6%, transparent) 75%);
+    background-size: 200% 100%;
+    animation: onbSkel 1.4s ease-in-out infinite;
+}
+@keyframes onbSkel {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+.onb-skel-title { width: 220px; height: 16px; margin: 6px auto 18px; }
+.onb-skel-line { width: 320px; max-width: 70%; height: 12px; margin: 0 auto 22px; }
+.onb-skel-card { height: 64px; border-radius: 13px; margin-bottom: 10px; }
+.onb-skel-name { width: 45%; height: 13px; margin-bottom: 10px; }
+
+.onb-actions-wide {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 720px) {
+    .onb-card { padding: 28px 22px 24px; }
+    .onb-model-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .onb-dl-side { min-width: 0; max-width: none; text-align: left; width: 100%; }
+    .onb-dl-meta { text-align: left; }
+}
+
+/* Boot guard: while the class is on <html> (first painted frames),
+   layout transitions stay off so state restore never animates. */
+html.auralyne-boot .sidebar,
+html.auralyne-boot .conversation-layout,
+html.auralyne-boot .chat-area {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .onb-enter, .onb-stage.onb-phase-in, .onboarding-root,
+    .onb-progress-bar.onb-indeterminate, .onb-skel {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+    .onboarding-root.onb-leaving, .onboarding-root.onb-leaving .onb-stage { transition: none; animation: none; }
+}

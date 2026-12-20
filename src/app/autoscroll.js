@@ -1,0 +1,410 @@
+// AuralyneApp — Stream auto-scroll and spacer logic.
+// Methods are mixed into AuralyneApp.prototype (see mixins.js).
+
+import { conversationService } from '../services/conversation/ConversationService.js';
+import { workspaceService } from '../services/workspace/WorkspaceService.js';
+import { messageService } from '../services/message/MessageService.js';
+import { modelService } from '../services/model/ModelService.js';
+import { providerService } from '../services/provider/ProviderService.js';
+import { attachmentService } from '../services/attachment/AttachmentService.js';
+import { settingsPanel } from '../ui/components/SettingsPanel.js';
+import { marketplacePanel } from '../ui/components/MarketplacePanel.js';
+import { skillsPanel } from '../ui/components/SkillsPanel.js';
+import { onboardingPanel } from '../ui/components/OnboardingPanel.js';
+import { initWindowChrome, syncThemeWithOs } from '../ui/windowChrome.js';
+import { initUpdatePrompt } from '../ui/components/UpdatePrompt.js';
+import { initWhatsNew } from '../ui/components/WhatsNew.js';
+import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
+import { mountWildlife } from '../decor/PixelWildlife.js';
+import tauriClient from '../backend/TauriClient.js';
+import auralyneLogo from '../assets/auralyne-logo.png';
+import workspaceIcon from '../assets/workspace.png';
+import { marked } from 'marked';
+import hljs from 'highlight.js/lib/core';
+import xml from 'highlight.js/lib/languages/xml';
+import javascript from 'highlight.js/lib/languages/javascript';
+import python from 'highlight.js/lib/languages/python';
+import rust from 'highlight.js/lib/languages/rust';
+import css from 'highlight.js/lib/languages/css';
+import bash from 'highlight.js/lib/languages/bash';
+import json from 'highlight.js/lib/languages/json';
+import 'highlight.js/styles/github-dark.css';
+import { renderMarkdown, fitTables } from '../utils/markdown.js';
+import { notifications } from '../ui/components/notifications/index.js';
+import { formatModelDisplayName } from '../utils/modelName.js';
+export class AutoscrollMethods {
+    // ---- Stream auto-scroll (75% viewport target) ----
+
+    ensureStreamMarker(contentDiv) {
+        if (!contentDiv) return null;
+        if (this.streamMarker && this.streamMarkerParent === contentDiv && this.streamMarker.isConnected) {
+            return this.streamMarker;
+        }
+        const marker = document.createElement('div');
+        marker.className = 'stream-marker';
+        contentDiv.appendChild(marker);
+        this.streamMarker = marker;
+        this.streamMarkerParent = contentDiv;
+        return marker;
+    }
+
+    pinStreamMarker(contentDiv) {
+        if (this.streamMarker && this.streamMarkerParent === contentDiv) {
+            contentDiv.appendChild(this.streamMarker);
+        }
+    }
+
+    // Insert a generated block (content/tool group) into the message flow,
+    // before the stream marker (= end of flow). The working indicator is
+    // pinned at the end of the flow too, so blocks land above it and it
+    // stays at the visible frontier.
+    insertStreamFlowElement(contentDiv, el) {
+        const marker = (this.streamMarker && this.streamMarkerParent === contentDiv)
+            ? this.streamMarker
+            : null;
+        const anchor = marker && marker.previousElementSibling === this.workingIndicator
+            ? this.workingIndicator
+            : marker;
+        if (anchor) {
+            contentDiv.insertBefore(el, anchor);
+        } else {
+            contentDiv.appendChild(el);
+        }
+    }
+
+    // Shrink the bottom spacer as generated content grows. It only needs to
+    // cover the scroll range that natural content cannot provide: the
+    // user-message anchor position and the 75% frontier line. The void below
+    // the conversation therefore disappears progressively during generation.
+    updateStreamSpacer(container, immediate = false) {
+        const spacer = document.getElementById('bottom-spacer');
+        if (!spacer) return;
+
+        const viewportH = container.clientHeight;
+        const cRect = container.getBoundingClientRect();
+        const scrollTop = container.scrollTop;
+        const spacerOld = spacer.offsetHeight;
+        const contentH = container.scrollHeight - spacerOld;
+        const naturalMax = contentH - viewportH;
+
+        let requiredScrollTop = -Infinity;
+
+        // Anchor constraint: keep the last user message reachable at the top.
+        const msgEl = this.lastUserMessageElement;
+        if (msgEl && msgEl.isConnected) {
+            const msgDocTop = msgEl.getBoundingClientRect().top - cRect.top + scrollTop;
+            requiredScrollTop = Math.max(requiredScrollTop, msgDocTop - 13);
+        }
+
+        // Frontier constraint: keep the 75% line reachable.
+        let frontierBottom = null;
+        const marker = this.streamMarker;
+        if (marker && marker.isConnected) {
+            frontierBottom = marker.getBoundingClientRect().bottom;
+        }
+        if (this.workingIndicator && !this.workingIndicator.classList.contains('hidden')) {
+            const ib = this.workingIndicator.getBoundingClientRect().bottom;
+            frontierBottom = frontierBottom === null ? ib : Math.max(frontierBottom, ib);
+        }
+        if (frontierBottom !== null) {
+            const frontierDocBottom = frontierBottom - cRect.top + scrollTop;
+            requiredScrollTop = Math.max(requiredScrollTop, frontierDocBottom - viewportH * this.streamScrollRatio);
+        }
+
+        // Never shrink below what the current view needs (avoids scrollTop
+        // clamps). The 56px margin absorbs the working-indicator hide (~45px)
+        // and small collapses so scrollHeight shrinking cannot clamp
+        // scrollTop and produce phantom scroll events.
+        const viewportFloor = scrollTop + viewportH + 56 - contentH;
+
+        const needed = requiredScrollTop === -Infinity ? 0 : Math.max(0, requiredScrollTop - naturalMax);
+        let target = Math.max(0, Math.ceil(Math.max(needed, viewportFloor)));
+        // Hard cap: the spacer only exists to keep the user-message anchor
+        // and the 75% frontier reachable — a few viewport heights at most.
+        // Without a cap, repeated "back to bottom" visits ratchet the
+        // +56px floor margin upward on every toggle, growing scrollHeight
+        // without bound: the conversation ends in a giant empty void and
+        // the scrollbar becomes effectively infinite.
+        const maxSpacer = Math.max(1200, Math.round(viewportH * 3));
+        if (target > maxSpacer) target = maxSpacer;
+        // The viewport floor must respect the same cap: when the spacer is
+        // already larger than maxSpacer (legacy void), floor ≈ spacerOld+56
+        // would force next ABOVE the old height on every call — the exact
+        // ratchet that created the void. Capping the floor lets the spacer
+        // shrink back; scrollTop clamps once and the phantom space collapses.
+        const floorCap = Math.min(viewportFloor, maxSpacer);
+        // Lerp toward the target instead of jumping: the spacer shrinks/grows
+        // smoothly as content streams in, avoiding visible height steps.
+        // Never let the lerp cross the viewport floor or overshoot the target.
+        // `immediate` snaps straight to the target - used when generation is
+        // over and a tool toggle must restore the scroll room in one step.
+        let next;
+        if (immediate || Math.abs(target - spacerOld) < 1) {
+            next = target;
+        } else {
+            const t = target > spacerOld ? 0.35 : 0.22;
+            next = Math.round(spacerOld + (target - spacerOld) * t);
+            if (target < spacerOld && next < target) next = target;       // don't overshoot downward
+            if (target > spacerOld && next > target) next = target;       // don't overshoot upward
+            if (next < floorCap) next = Math.ceil(floorCap);           // keep current view valid
+        }
+
+        // Intent-aware stabilizer (ported from unsloth's autoscroll): while
+        // the stream follow is live, keep scrollHeight monotonic so transient
+        // shrinks (thinking collapse, working-indicator hide, code-block
+        // finalize) cannot clamp scrollTop into phantom upward scroll events.
+        // Shrinks beyond 64px are real removals: accept them and release.
+        if (this.isGenerating && this.streamScrollEnabled) {
+            const prospective = contentH + next;
+            const seen = Math.max(this._streamMaxScrollH || 0, container.scrollHeight);
+            if (prospective < seen) {
+                if (seen - prospective <= 64) {
+                    next = Math.ceil(seen - contentH);
+                } else {
+                    this._streamMaxScrollH = prospective;
+                }
+            } else {
+                this._streamMaxScrollH = prospective;
+            }
+        }
+
+        if (next !== spacerOld) {
+            spacer.style.height = next + 'px';
+        }
+    }
+
+    // Suspend the generation auto-follow. Called on manual upward scroll
+    // intent (wheel, keyboard, scrollbar drag) because scroll events are
+    // delivered asynchronously and aggregated per frame - by the time they
+    // fire, a programmatic correction may already have masked the decrease.
+    suspendStreamScroll() {
+        if (!this.isGenerating) return;
+        this.streamScrollEnabled = false;
+        this.autoScrollEnabled = false;
+        this._streamUpRecovery = false;
+    }
+
+    // Pin the viewport to the bottom and re-arm the follow.
+    scrollToBottom() {
+        const container = document.getElementById('messages-container');
+        if (!container) return;
+        this._programmaticScrollTarget = container.scrollHeight - container.clientHeight;
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // Smooth substitute for native wheel scrolling on the chat margins:
+    // each wheel tick retargets a rAF-driven ease-out scroll instead of
+    // jumping scrollTop instantly, so the motion has intermediate steps.
+    _smoothWheelScroll(el, deltaPx) {
+        // Clamp the target inside the scrollable range: an unclamped
+        // target (fast flicks accumulate deltaPx past the bottom) makes
+        // the ease-out loop chase a position scrollTop can never reach —
+        // an infinite rAF that keeps writing scrollTop forever.
+        const clampTarget = (t) => {
+            const max = Math.max(0, el.scrollHeight - el.clientHeight);
+            return Math.max(0, Math.min(t, max));
+        };
+        const base = this._wheelScrollRaf ? this._wheelScrollTarget : el.scrollTop;
+        this._wheelScrollTarget = clampTarget(base + deltaPx);
+        if (this._wheelScrollRaf) return;
+        const step = () => {
+            const cur = el.scrollTop;
+            // Re-clamp every frame: scrollHeight can shrink mid-animation
+            // (spacer updates, collapses) and strand the target again.
+            this._wheelScrollTarget = clampTarget(this._wheelScrollTarget);
+            const diff = this._wheelScrollTarget - cur;
+            if (Math.abs(diff) < 0.5) {
+                el.scrollTop = this._wheelScrollTarget;
+                this._wheelScrollTarget = null;
+                this._wheelScrollRaf = null;
+                return;
+            }
+            el.scrollTop = cur + diff * 0.4;
+            this._wheelScrollRaf = requestAnimationFrame(step);
+        };
+        this._wheelScrollRaf = requestAnimationFrame(step);
+    }
+
+    requestStreamScroll() {
+        if (this._streamScrollRaf) return;
+        this._streamScrollRaf = requestAnimationFrame(() => {
+            this._streamScrollRaf = null;
+            this.correctStreamScroll();
+        });
+    }
+
+    correctStreamScroll() {
+        if (!this.isGenerating) return;
+
+        const container = document.getElementById('messages-container');
+        if (!container) return;
+        // The spacer must be re-planned on EVERY content resize during
+        // generation, even when the user scrolled up and the follow-scroll
+        // is suspended: tool details and category collapses change the
+        // content height, and without a symmetric spacer update the scroll
+        // room removed on expand is never restored on collapse.
+        this.updateStreamSpacer(container);
+        if (!this.streamScrollEnabled) return;
+        const marker = this.streamMarker;
+        if (!marker || !marker.isConnected) return;
+
+        // Generation frontier: end of streamed content, or the working
+        // indicator when it is visible (it sits below .message-content).
+        const containerRect = container.getBoundingClientRect();
+        let frontierBottom = marker.getBoundingClientRect().bottom;
+        if (this.workingIndicator && !this.workingIndicator.classList.contains('hidden')) {
+            frontierBottom = Math.max(frontierBottom, this.workingIndicator.getBoundingClientRect().bottom);
+        }
+
+        const targetY = containerRect.top + container.clientHeight * this.streamScrollRatio;
+        const delta = frontierBottom - targetY;
+
+        const maxScroll = container.scrollHeight - container.clientHeight;
+        if (maxScroll <= 0) return;
+
+        const current = container.scrollTop;
+        let next = null;
+
+        // Upward recovery latch: engaged ONLY by the scroll handler when the
+        // view genuinely arrives at the bottom (resume case). It must NOT be
+        // set here: spacer shrink passively reduces distanceToBottom while
+        // scrollTop is static, which would falsely trigger an upward yank
+        // right after the user-message anchor.
+        if (delta > 2) {
+            this._streamUpRecovery = false;
+            // Frontier below the 75% line: follow it down progressively.
+            next = current + delta * 0.4;
+        } else if (delta < -2 && this._streamUpRecovery) {
+            next = current + delta * 0.4;
+            console.log('[SCROLL-DBG] upward correction', { delta: Math.round(delta), from: Math.round(current), to: Math.round(next), frontier: Math.round(frontierBottom), targetY: Math.round(targetY) });
+        }
+        if (next === null) return;
+
+        next = Math.max(0, Math.min(next, maxScroll));
+        if (Math.abs(next - current) > 0.5) {
+            this._programmaticScrollTarget = next;
+            container.scrollTop = next;
+        }
+    }
+
+    endStreamScroll() {
+        this.streamScrollEnabled = false;
+        this._streamUpRecovery = false;
+        this._streamMaxScrollH = 0;
+        if (this._streamScrollRaf) {
+            cancelAnimationFrame(this._streamScrollRaf);
+            this._streamScrollRaf = null;
+        }
+    }
+
+    // Single place that flips generation state: also toggles the
+    // 'is-streaming' class on the scroll container so CSS can disable
+    // height-animated collapses while the stream auto-scroll is live.
+    setGenerating(value) {
+        this.isGenerating = value;
+        const mc = document.getElementById('messages-container');
+        if (mc) mc.classList.toggle('is-streaming', !!value);
+        if (value) {
+            this._streamMaxScrollH = 0;
+        } else {
+            // Generation over: every thinking preview animates closed
+            // and is removed — it cannot be reopened.
+            document.querySelectorAll('.thinking-block').forEach(el => {
+                this._closeThinkingBlock(el);
+            });
+            this._thinkingBlock = null;
+        }
+    }
+
+    appendStreamingChunk(chunk, isThinking) {
+        // Thinking content is not displayed: only the working indicator shows
+        // the "Thinking..." status. Reasoning is still persisted by the backend.
+        if (isThinking) return;
+
+        // Count tokens (approximate: divide by 4 for characters to tokens ratio)
+        if (chunk) {
+            this.generationTokens += Math.ceil(chunk.length / 4);
+        }
+
+        // Find the last assistant message and append the chunk
+        const messagesContent = document.getElementById('messages-content');
+        if (!messagesContent) return;
+        
+        const lastMessage = messagesContent.querySelector('.message.assistant:last-child');
+        if (lastMessage) {
+            const contentDiv = lastMessage.querySelector('.message-content');
+            if (contentDiv) {
+                // Visible content resumes: the thinking preview for this
+                // phase collapses to its header.
+                this._collapseThinkingBlocks(contentDiv);
+                this.ensureStreamMarker(contentDiv);
+
+                // Handle regular content
+                // Create or reuse a content block for this segment.
+                // The stream marker is always the last child of contentDiv, so
+                // position checks must ignore it. Reuse the last .content-block
+                // only when nothing comes after it - otherwise a new block
+                // preserves chronological order. _contentInterrupted is set
+                // when a tool call ran between two contents.
+                const flowChildren = [...contentDiv.children].filter(el => el !== this.streamMarker && el !== this.workingIndicator);
+                const lastFlowEl = flowChildren.length > 0 ? flowChildren[flowChildren.length - 1] : null;
+                const contentBlocks = contentDiv.querySelectorAll('.content-block');
+                const lastContentBlock = contentBlocks.length > 0 ? contentBlocks[contentBlocks.length - 1] : null;
+                const canReuseContentBlock = lastContentBlock && lastFlowEl === lastContentBlock;
+                const contentInterrupted = this._contentInterrupted;
+                this._contentInterrupted = false;
+
+                // Assistant text is streaming again: the tool phase is over,
+                // so freeze every category "open time" counter in this message.
+                if (contentInterrupted) {
+                    this._freezeTimelineCategoryTimers(contentDiv);
+                    contentDiv.querySelectorAll('.tool-timeline').forEach(tl => this._collapseToolCategories(tl));
+                    // Close the tool phase: a later tool call must open a NEW
+                    // timeline below this content block, not reuse the group
+                    // sitting above the text (chronological order).
+                    if (this.currentToolGroup && contentDiv.contains(this.currentToolGroup)) {
+                        this.currentToolGroup = null;
+                    }
+                    this._toolGroupOpen = false;
+                }
+
+                let currentContent;
+                if (canReuseContentBlock && !contentInterrupted) {
+                    currentContent = lastContentBlock;
+                } else {
+                    currentContent = document.createElement('div');
+                    currentContent.className = 'content-block final-content';
+                    this.insertStreamFlowElement(contentDiv, currentContent);
+                }
+
+                // Accumulate raw text first, then parse markdown. Literal
+                // <think> blocks are hidden: while one is open the working
+                // indicator covers the status instead of raw markup.
+                const rawText = (currentContent.dataset.rawText || '') + chunk;
+                currentContent.dataset.rawText = rawText;
+                const { visible, inThink } = this._stripThinkMarkup(rawText);
+                currentContent.innerHTML = renderMarkdown(visible);
+                if (inThink) {
+                    this.showWorkingIndicator('thinking');
+                }
+
+                // Wrap code blocks with the header (language + copy). Syntax
+                // highlighting is deferred to generation end: the markdown is
+                // re-parsed every chunk, so highlighting here would be O(n²).
+                this.enhanceCodeBlocks(currentContent, false);
+                fitTables(currentContent);
+
+                // Update custom scrollbar during streaming
+                if (this.updateCustomScrollbar) {
+                    this.updateCustomScrollbar();
+                }
+
+                // Progressive auto-scroll: keep the generation frontier
+                // near 75% of the visible height (never fights manual scroll).
+                this.pinStreamMarker(contentDiv);
+                this.requestStreamScroll();
+            }
+        }
+    }
+
+}

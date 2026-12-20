@@ -63,7 +63,7 @@ export function recommendedPool(discover, keep) {
 // best_coding / best_lightweight); fallbacks scan the scored pool by
 // category. Only flagship models from official editors/quantizers are
 // eligible — no random community merges or uncensored fine-tunes.
-// Returns [{ model, tag }] — tag is 'Généraliste' | 'Code' | 'Rapide'.
+// Returns [{ model, tag }] — tag is 'General' | 'Code' | 'Fast'.
 export function topRecommended(discover) {
     // unsloth only: it publishes the widest range of GGUF quants
     // per model, so it maximizes the chance a quant fits the
@@ -104,7 +104,7 @@ export function topRecommended(discover) {
         return s >= vramBytes - 6 * GB && s <= vramBytes + 4 * GB;
     };
 
-    // "Rapide" = MoE when the GPU has ≥12 GB VRAM (speed comes from
+    // "Fast" = MoE when the GPU has ≥12 GB VRAM (speed comes from
     // few active params, not small size — no category constraint);
     // below that, prefer light dense models.
     const fastIsMoe = vramGb >= 12;

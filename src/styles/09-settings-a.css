@@ -1,0 +1,428 @@
+/* App background, settings page, model cards, badges */
+/* ===== AppBackground: shared pixel atmosphere =====
+   Same pixel identity as the welcome screen, reusable on any page.
+   Decorative only — never intercepts interactions. */
+.app-background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    /* Extend under the sidebar strip: the decor must be seamless with the
+       transparent collapsed/rail bar, otherwise the strip shows the main
+       ambient field while the page shows the cloned one — a visible
+       color seam at the sidebar edge. --sidebar-w tracks the sidebar mode
+       (260px / 80px / 64px); the solid expanded sidebar hides the overlap. */
+    left: calc(-1 * var(--sidebar-w, 0px));
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.app-background-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.app-background-veil {
+    position: absolute;
+    inset: 0;
+    background:
+        var(--noise-uri) 0 0 / 180px 180px repeat,
+        radial-gradient(in oklch 120% 90% at 50% 0%, rgba(8, 8, 8, 0.28) 0%, rgba(8, 8, 8, 0.14) 30%, rgba(8, 8, 8, 0.06) 48%, transparent 62%),
+        radial-gradient(in oklch 140% 100% at 50% 110%, rgba(5, 6, 5, 0.32) 0%, rgba(5, 6, 5, 0.18) 32%, rgba(5, 6, 5, 0.075) 52%, transparent 68%),
+        radial-gradient(in oklch 60% 45% at 50% 100%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, color-mix(in srgb, var(--accent) 5%, transparent) 36%, color-mix(in srgb, var(--accent) 2%, transparent) 60%, transparent 76%);
+}
+
+/* Ambient field clone: the shared .ambient-glow class keeps every theme
+   variant, but inside a page it must be clipped to the page box —
+   position:absolute instead of fixed. Stacking inside .app-background
+   (z-0): backdrop/mist/motes (auto) < ambient (1) < veil (2),
+   matching the welcome screen where the glow covers the backdrop layer. */
+#app .app-background .ambient-glow {
+    position: absolute;
+    z-index: 1;
+}
+
+#app .app-background .app-background-veil {
+    z-index: 2;
+}
+
+/* Overlay clones mount when a page opens — long after app start. Without
+   this, the backdrop reveal replays and the whole sky fades in again on
+   each tab switch. A large negative delay finishes the one-shot reveal
+   immediately (fill:both keeps the end state). */
+#app .app-background .scene-backdrop {
+    animation-delay: -60s;
+}
+
+/* ===== Settings Page ===== */
+.settings-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Overlay pages stay rendered while hidden: display:none would reset every
+   CSS animation inside (leaf sway, motes, backdrop reveal) so the garden
+   replayed its entrance on every tab switch. visibility:hidden preserves
+   the render tree and the animation phase — the page is invisible and
+   non-interactive, and the decor animations are paused off-screen. */
+.settings-page.hidden,
+.marketplace-page.hidden,
+.skills-page.hidden {
+    display: flex !important;
+    visibility: hidden;
+    pointer-events: none;
+    /* Pages stay rendered, so `left` is live: without this they would
+       compute left:0 while hidden and slide in from the screen edge on
+       every open (the left transition animates the jump). */
+    left: var(--sidebar-w, 260px);
+}
+
+/* Same for the welcome rail's open panel offset (280px). */
+#app:has(.sidebar.rail.panel-open) .settings-page.hidden,
+#app:has(.sidebar.rail.panel-open) .marketplace-page.hidden,
+#app:has(.sidebar.rail.panel-open) .skills-page.hidden {
+    left: 280px;
+}
+
+.settings-page.hidden .mote,
+.settings-page.hidden .scene-backdrop,
+.marketplace-page.hidden .mote,
+.marketplace-page.hidden .scene-backdrop,
+.skills-page.hidden .mote,
+.skills-page.hidden .scene-backdrop {
+    animation-play-state: paused;
+}
+
+/* Settings & Marketplace are full-page overlays (z-index 100). The sidebar
+   stays visible and interactive on top of them for navigation. The
+   .overlay-open class is toggled by the panels themselves. */
+#app.overlay-open .sidebar,
+#app:has(.settings-page:not(.hidden)) .sidebar,
+#app:has(.marketplace-page:not(.hidden)) .sidebar,
+#app:has(.skills-page:not(.hidden)) .sidebar {
+    z-index: 250;
+}
+
+/* In welcome rail mode the icons carry a drop-shadow filter meant for the
+   transparent rail — lift it while an overlay page is open so they stay
+   crisp on the solid black bar. */
+#app.overlay-open .sidebar.rail .nav-icon {
+    filter: none;
+}
+
+/* The collapsed rail and slim rail stay transparent on every overlay
+   page (Settings, Marketplace/Extensions, Skills): each page carries its
+   own leaf scene, so leaves showing through the rail match the welcome
+   screen — same look everywhere, no solid-bar exception. */
+
+/* Overlay pages start after the visible sidebar so their headers and
+   content are not hidden underneath it. --sidebar-w tracks the current
+   sidebar mode (260px / 80px collapsed / 64px rail). */
+#app.overlay-open .settings-page,
+#app.overlay-open .marketplace-page,
+#app.overlay-open .skills-page {
+    left: var(--sidebar-w, 260px);
+}
+/* The welcome rail's open panel is a 280px absolute overlay. */
+#app.overlay-open:has(.sidebar.rail.panel-open) .settings-page,
+#app.overlay-open:has(.sidebar.rail.panel-open) .marketplace-page,
+#app.overlay-open:has(.sidebar.rail.panel-open) .skills-page {
+    left: 280px;
+}
+
+.settings-page-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 26px 40px 22px;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.settings-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.settings-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.settings-back-btn:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.settings-page-title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.settings-page-subtitle {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin: 0;
+}
+
+.settings-page-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    overflow-y: auto;
+    padding: 36px 40px 96px;
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+/* ===== Sections ===== */
+.settings-section {
+    background: rgba(22, 24, 22, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 26px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 10px 34px rgba(0, 0, 0, 0.28);
+}
+
+.settings-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.settings-section-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+}
+
+.settings-section-desc {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin: 0 0 22px;
+    line-height: 1.55;
+}
+
+.settings-section-head .settings-section-title {
+    margin-bottom: 0;
+}
+
+.settings-link-btn,
+.settings-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    border-radius: 999px;
+    color: color-mix(in srgb, var(--accent) 70%, var(--text-primary));
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.settings-link-btn:hover,
+.settings-back-link:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--text-primary);
+}
+
+/* ===== Model cards ===== */
+.settings-model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.settings-model-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-model-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.settings-model-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.settings-model-card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.settings-model-card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.settings-model-card-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.settings-model-card-stat-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-tertiary);
+}
+
+.settings-model-card-stat-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.settings-model-card-meta {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===== Badges ===== */
+.settings-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: #a9d394;
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    white-space: nowrap;
+}
+
+.settings-badge-muted {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-tertiary);
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+.settings-badge-warn {
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.22);
+}
+
+/* ===== Empty state & spinner ===== */
+.settings-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 44px 20px;
+    text-align: center;
+}
+
+.settings-empty-icon {
+    color: var(--text-tertiary);
+    opacity: 0.6;
+    margin-bottom: 4px;
+}
+
+.settings-empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.settings-empty-desc {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin: 0;
+    max-width: 380px;
+    line-height: 1.5;
+}
+
+.settings-spinner {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--accent) 15%, transparent);
+    border-top-color: var(--accent);
+    animation: settings-spin 0.8s linear infinite;
+    margin-bottom: 6px;
+}
+
+@keyframes settings-spin {
+    to { transform: rotate(360deg); }
+}

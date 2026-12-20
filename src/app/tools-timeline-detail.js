@@ -1,0 +1,532 @@
+// AuralyneApp — Tool timeline detail panels and builders.
+// Methods are mixed into AuralyneApp.prototype (see mixins.js).
+
+import { conversationService } from '../services/conversation/ConversationService.js';
+import { workspaceService } from '../services/workspace/WorkspaceService.js';
+import { messageService } from '../services/message/MessageService.js';
+import { modelService } from '../services/model/ModelService.js';
+import { providerService } from '../services/provider/ProviderService.js';
+import { attachmentService } from '../services/attachment/AttachmentService.js';
+import { settingsPanel } from '../ui/components/SettingsPanel.js';
+import { marketplacePanel } from '../ui/components/MarketplacePanel.js';
+import { skillsPanel } from '../ui/components/SkillsPanel.js';
+import { onboardingPanel } from '../ui/components/OnboardingPanel.js';
+import { initWindowChrome, syncThemeWithOs } from '../ui/windowChrome.js';
+import { initUpdatePrompt } from '../ui/components/UpdatePrompt.js';
+import { initWhatsNew } from '../ui/components/WhatsNew.js';
+import { initI18n, applyStaticI18n, setLang, getLang, LANGS, LANG_NAMES, t } from '../i18n/index.js';
+import { mountWildlife } from '../decor/PixelWildlife.js';
+import tauriClient from '../backend/TauriClient.js';
+import auralyneLogo from '../assets/auralyne-logo.png';
+import workspaceIcon from '../assets/workspace.png';
+import { marked } from 'marked';
+import hljs from 'highlight.js/lib/core';
+import xml from 'highlight.js/lib/languages/xml';
+import javascript from 'highlight.js/lib/languages/javascript';
+import python from 'highlight.js/lib/languages/python';
+import rust from 'highlight.js/lib/languages/rust';
+import css from 'highlight.js/lib/languages/css';
+import bash from 'highlight.js/lib/languages/bash';
+import json from 'highlight.js/lib/languages/json';
+import 'highlight.js/styles/github-dark.css';
+import { renderMarkdown, fitTables } from '../utils/markdown.js';
+import { notifications } from '../ui/components/notifications/index.js';
+import { formatModelDisplayName } from '../utils/modelName.js';
+import { ToolTimelineMethods } from './tools-timeline.js';export class ToolTimelineDetailMethods {
+    toggleToolDetail(record) {
+        if (record.detail && record.detail.isConnected) {
+            record.detail.remove();
+            record.line.classList.remove('open');
+            record.detail = null;
+            this._refreshScrollLayoutAfterToggle();
+            return;
+        }
+        const detail = this.ensureToolDetail(record);
+        record.line.parentNode.insertBefore(detail, record.line.nextSibling);
+        record.line.classList.add('open');
+        this._refreshScrollLayoutAfterToggle();
+    }
+
+    ensureToolDetail(record) {
+        if (record.detail && record.detail.isConnected) return record.detail;
+
+        const detail = document.createElement('div');
+        detail.className = 'tool-detail';
+
+        // Meta row: harmonized label/value pairs (Status, Duration, Started,
+        // Finished, ID) - same visual rhythm as the rest of the app.
+        const stateLabels = {
+            running: t('Running'), completed: t('Completed'), failed: t('Failed'),
+            cancelled: t('Cancelled'), interrupted: t('Interrupted'),
+        };
+        const meta = document.createElement('div');
+        meta.className = 'tool-detail-meta';
+        const addMeta = (label, value) => {
+            if (value === null || value === undefined || value === '') return;
+            const item = document.createElement('span');
+            item.className = 'tool-detail-meta-item';
+            const l = document.createElement('span');
+            l.className = 'tool-detail-meta-label';
+            l.textContent = label;
+            const v = document.createElement('span');
+            v.className = 'tool-detail-meta-value';
+            v.textContent = value;
+            item.appendChild(l);
+            item.appendChild(v);
+            meta.appendChild(item);
+        };
+        addMeta(t('Status'), stateLabels[record.state] || record.state);
+        addMeta(t('Duration'), this.formatToolDuration(record.durationMs));
+        addMeta(t('Started'), this.formatToolTimestamp(record.createdAt || record.startedAt));
+        addMeta(t('Finished'), this.formatToolTimestamp(record.completedAt));
+        if (record.id) {
+            const item = document.createElement('span');
+            item.className = 'tool-detail-meta-item';
+            const l = document.createElement('span');
+            l.className = 'tool-detail-meta-label';
+            l.textContent = 'ID';
+            const v = document.createElement('code');
+            v.className = 'tool-detail-meta-value tool-detail-id';
+            v.textContent = record.id;
+            v.title = t('Click to copy');
+            v.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigator.clipboard.writeText(record.id).then(() => {
+                    v.textContent = t('copied');
+                    setTimeout(() => { v.textContent = record.id; }, 1200);
+                }).catch(() => {});
+            });
+            item.appendChild(l);
+            item.appendChild(v);
+            meta.appendChild(item);
+        }
+        detail.appendChild(meta);
+
+        // Line diff for file-modifying tools: new lines on green, removed
+        // lines on red, a few context lines around the change.
+        const diffEl = this.buildDiffDetail(record);
+        if (diffEl) detail.appendChild(diffEl);
+
+        // Arguments (payload object or raw JSON string)
+        const argsIsObj = record.args && typeof record.args === 'object';
+        const argsText = argsIsObj
+            ? (Object.keys(record.args).length > 0 ? JSON.stringify(record.args, null, 2) : '(no arguments)')
+            : (record.args ? String(record.args) : '(no arguments)');
+        const argsLang = (argsIsObj || /^\s*[[{]/.test(argsText)) ? 'json' : null;
+        detail.appendChild(this.buildDetailSection(t('Arguments'), argsText, record.args !== null, '', argsLang));
+
+        // Result / error
+        if (record.error) {
+            detail.appendChild(this.buildDetailSection(t('Error'), record.error, true, 'tool-error-block'));
+        } else if (record.result !== null && record.result !== undefined) {
+            const isErr = record.state === 'failed' || this.isErrorToolResult(record.result);
+            const webpagesEl = !isErr ? this.buildWebpagesDetail(record) : null;
+            if (webpagesEl) {
+                detail.appendChild(webpagesEl);
+                // Keep the raw payload available but collapsed.
+                const rawText = typeof record.result === 'string'
+                    ? record.result
+                    : JSON.stringify(record.result, null, 2);
+                const raw = document.createElement('details');
+                raw.className = 'tool-raw-details';
+                const summary = document.createElement('summary');
+                summary.textContent = t('Raw result (JSON)');
+                const pre = document.createElement('pre');
+                if (/^\s*[[{]/.test(rawText) && hljs.getLanguage('json')) {
+                    try {
+                        pre.innerHTML = `<code class="hljs language-json">${hljs.highlight(rawText, { language: 'json' }).value}</code>`;
+                    } catch {
+                        pre.textContent = rawText;
+                    }
+                } else {
+                    pre.textContent = rawText;
+                }
+                raw.appendChild(summary);
+                raw.appendChild(pre);
+                detail.appendChild(raw);
+            } else {
+                const resultText = typeof record.result === 'string'
+                    ? record.result
+                    : JSON.stringify(record.result, null, 2);
+                const resultLang = !isErr && /^\s*[[{]/.test(resultText) ? 'json' : null;
+                detail.appendChild(this.buildDetailSection(
+                    t('Result'),
+                    resultText,
+                    true,
+                    isErr ? 'tool-error-block' : 'tool-result-block',
+                    resultLang
+                ));
+            }
+        }
+
+        record.detail = detail;
+        return detail;
+    }
+
+    // Render the stored line-diff of a file-modifying tool call as a
+    // read-only colored view: '+' lines green, '-' lines red.
+    buildDiffDetail(record) {
+        const d = this.parseToolDiff(record.diff);
+        if (!d) return null;
+
+        const section = document.createElement('div');
+        section.className = 'tool-detail-section tool-diff-section';
+
+        const labelEl = document.createElement('div');
+        labelEl.className = 'tool-detail-label';
+        labelEl.textContent = `Changes (+${d.added || 0} -${d.removed || 0})`;
+        section.appendChild(labelEl);
+
+        const body = document.createElement('div');
+        body.className = 'tool-diff-body';
+        for (const l of d.lines) {
+            const row = document.createElement('div');
+            const t = l.t === '+' ? 'add' : (l.t === '-' ? 'del' : 'ctx');
+            row.className = `tool-diff-line ${t}`;
+            const sign = document.createElement('span');
+            sign.className = 'tool-diff-sign';
+            sign.textContent = l.t === ' ' ? '·' : l.t;
+            const txt = document.createElement('span');
+            txt.className = 'tool-diff-text';
+            txt.textContent = l.x ?? '';
+            row.appendChild(sign);
+            row.appendChild(txt);
+            body.appendChild(row);
+        }
+        if (d.truncated) {
+            const note = document.createElement('div');
+            note.className = 'tool-diff-truncated';
+            note.textContent = t('… diff truncated (large file)');
+            body.appendChild(note);
+        }
+        section.appendChild(body);
+        return section;
+    }
+
+    buildDetailSection(label, text, copyable = true, preClass = '', lang = null) {
+        const section = document.createElement('div');
+        section.className = 'tool-detail-section';
+
+        const labelEl = document.createElement('div');
+        labelEl.className = 'tool-detail-label';
+        labelEl.textContent = label;
+
+        if (copyable) {
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'tool-detail-copy';
+            copyBtn.textContent = t('Copy');
+            copyBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigator.clipboard.writeText(text).then(() => {
+                    copyBtn.textContent = t('Copied');
+                    setTimeout(() => { copyBtn.textContent = t('Copy'); }, 1200);
+                }).catch(() => {});
+            });
+            labelEl.appendChild(copyBtn);
+        }
+
+        const pre = document.createElement('pre');
+        if (preClass) pre.classList.add(preClass);
+        if (lang && hljs.getLanguage(lang)) {
+            try {
+                pre.innerHTML = `<code class="hljs language-${lang}">${hljs.highlight(text, { language: lang }).value}</code>`;
+            } catch {
+                pre.textContent = text; // textContent: never interpret tool output as HTML
+            }
+        } else {
+            pre.textContent = text; // textContent: never interpret tool output as HTML
+        }
+
+        section.appendChild(labelEl);
+        section.appendChild(pre);
+        return section;
+    }
+
+    // Render open_webpage results (manual calls and the backend auto-prefetch)
+    // as readable page cards. Section bodies are loaded lazily from the
+    // backend content cache via read_webpage_section.
+    buildWebpagesDetail(record) {
+        if (!record.result || typeof record.result !== 'string') return null;
+        let data;
+        try {
+            data = JSON.parse(record.result);
+        } catch {
+            return null;
+        }
+
+        let sources = null;
+        let failedAttempts = null;
+        if (Array.isArray(data)) {
+            sources = data;
+        } else if (data && typeof data === 'object' && Array.isArray(data.sources)) {
+            sources = data.sources;
+            failedAttempts = Array.isArray(data.failed_attempts) ? data.failed_attempts : null;
+        }
+        if (!sources || sources.length === 0) return null;
+        const looksLikePages = sources.every(s => s && typeof s === 'object' && (s.document_id || s.url));
+        if (!looksLikePages) return null;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'tool-detail-section webpages-detail';
+
+        const labelEl = document.createElement('div');
+        labelEl.className = 'tool-detail-label';
+        labelEl.textContent = `Pages (${sources.length})`;
+        wrap.appendChild(labelEl);
+
+        for (const source of sources) {
+            wrap.appendChild(this.buildWebpageCard(source));
+        }
+
+        if (failedAttempts && failedAttempts.length > 0) {
+            const failedBox = document.createElement('div');
+            failedBox.className = 'webpage-failed';
+            const failedTitle = document.createElement('div');
+            failedTitle.className = 'webpage-failed-title';
+            failedTitle.textContent = `${failedAttempts.length} URL(s) could not be extracted`;
+            failedBox.appendChild(failedTitle);
+            for (const attempt of failedAttempts) {
+                const line = document.createElement('div');
+                line.className = 'webpage-failed-line';
+                line.textContent = `${attempt.url || 'unknown'} — ${attempt.error || 'error'}`;
+                failedBox.appendChild(line);
+            }
+            wrap.appendChild(failedBox);
+        }
+
+        return wrap;
+    }
+
+    buildWebpageCard(source) {
+        const card = document.createElement('div');
+        card.className = 'webpage-card';
+
+        const head = document.createElement('div');
+        head.className = 'webpage-card-head';
+
+        const title = document.createElement('div');
+        title.className = 'webpage-card-title';
+        title.textContent = source.title || source.url || '(untitled)';
+        head.appendChild(title);
+
+        if (source.url) {
+            const url = document.createElement('div');
+            url.className = 'webpage-card-url';
+            url.textContent = source.url;
+            url.title = source.url;
+            head.appendChild(url);
+        }
+
+        const badges = document.createElement('div');
+        badges.className = 'webpage-badges';
+        const addBadge = (text, cls = '') => {
+            const b = document.createElement('span');
+            b.className = `webpage-badge ${cls}`.trim();
+            b.textContent = text;
+            badges.appendChild(b);
+        };
+        if (source.extraction_status) {
+            addBadge(source.extraction_status, `status-${source.extraction_status}`);
+        }
+        if (typeof source.quality_score === 'number') {
+            addBadge(`quality ${source.quality_score}`);
+        }
+        if (typeof source.usable_chars === 'number') {
+            addBadge(`${source.usable_chars.toLocaleString()} chars`);
+        }
+        if (Array.isArray(source.warnings) && source.warnings.length > 0) {
+            addBadge(`${source.warnings.length} warning(s)`, 'warn');
+        }
+        if (badges.childElementCount > 0) head.appendChild(badges);
+        card.appendChild(head);
+
+        const sections = Array.isArray(source.sections) ? source.sections : [];
+        if (sections.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'webpage-no-sections';
+            empty.textContent = t('No sections available for this page.');
+            card.appendChild(empty);
+        }
+        sections.forEach((section, index) => {
+            card.appendChild(this.buildWebpageSection(source, section, index));
+        });
+
+        return card;
+    }
+
+    buildWebpageSection(source, section, index) {
+        const documentId = source.document_id;
+        const sectionId = typeof section === 'string' ? section : section && section.section_id;
+        const sectionTitle = typeof section === 'object' && section ? section.title : null;
+
+        const row = document.createElement('div');
+        row.className = 'webpage-section';
+
+        const head = document.createElement('button');
+        head.type = 'button';
+        head.className = 'webpage-section-head';
+        const chevron = document.createElement('span');
+        chevron.className = 'webpage-section-chevron';
+        chevron.textContent = '▸';
+        const label = document.createElement('span');
+        label.className = 'webpage-section-title';
+        label.textContent = sectionTitle || `Section ${index + 1}`;
+        head.appendChild(chevron);
+        head.appendChild(label);
+        row.appendChild(head);
+
+        const body = document.createElement('div');
+        body.className = 'webpage-section-body';
+        row.appendChild(body);
+
+        let loaded = false;
+        head.addEventListener('click', async () => {
+            const opening = !row.classList.contains('open');
+            row.classList.toggle('open', opening);
+            chevron.textContent = opening ? '▾' : '▸';
+            if (!opening || loaded || !documentId || !sectionId) return;
+            loaded = true;
+            body.innerHTML = `<div class="webpage-section-loading">${t('Loading…')}</div>`;
+            try {
+                const res = await tauriClient.readWebpageSection(documentId, sectionId);
+                const sectionData = res && res.section ? res.section : {};
+                const content = sectionData.content || '';
+                // Upgrade the row label once the real section title is known:
+                // cached title first, then the first markdown heading in content.
+                if (!sectionTitle) {
+                    const resolved = sectionData.title
+                        || (content.match(/^#{1,6}\s+(.+?)\s*$/m) || [])[1];
+                    if (resolved) label.textContent = resolved;
+                }
+                body.innerHTML = '';
+                const md = document.createElement('div');
+                md.className = 'message-content webpage-section-markdown';
+                md.innerHTML = renderMarkdown(content || '(empty section)');
+                body.appendChild(md);
+                fitTables(md);
+            } catch (err) {
+                body.innerHTML = '';
+                const errEl = document.createElement('div');
+                errEl.className = 'webpage-section-error';
+                errEl.textContent = `Could not load section: ${err && err.message ? err.message : err}`;
+                body.appendChild(errEl);
+                // Fallback: show the bounded page preview once, on the first
+                // section only (it covers the start of the document).
+                if (index === 0 && source.content_preview) {
+                    const preview = document.createElement('div');
+                    preview.className = 'message-content webpage-section-markdown';
+                    preview.innerHTML = renderMarkdown(source.content_preview);
+                    body.appendChild(preview);
+                    fitTables(preview);
+                }
+            }
+        });
+
+        return row;
+    }
+
+    formatToolTimestamp(value) {
+        if (!value) return '';
+        const d = value instanceof Date ? value : new Date(value);
+        if (isNaN(d.getTime())) return String(value);
+        return d.toLocaleTimeString();
+    }
+
+    // Reload path: render persisted tool calls as one timeline group inside
+    // this message. toolCalls are already grouped by message_id (= iteration).
+    createReloadToolTimeline(toolCalls) {
+        const sorted = [...toolCalls].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+        const timeline = this.createToolTimelineElement();
+
+        for (const tc of sorted) {
+            const durationMs = this.durationFromTimestamps(tc.created_at, tc.completed_at);
+            const stateStr = typeof tc.state === 'string' ? tc.state : String(tc.state || '');
+            let state;
+            if (stateStr === 'Completed') {
+                state = (tc.error || this.isErrorToolResult(tc.result)) ? 'failed' : 'completed';
+            } else if (stateStr === 'Failed') {
+                state = 'failed';
+            } else {
+                // Pending/Running after reload = interrupted (crash or cancel)
+                state = 'interrupted';
+            }
+
+            const record = {
+                id: tc.id,
+                name: tc.tool_name || '',
+                args: tc.arguments || null,
+                state,
+                result: tc.result ?? null,
+                error: tc.error ?? null,
+                durationMs,
+                startedAt: null,
+                createdAt: tc.created_at || null,
+                completedAt: tc.completed_at || null,
+                description: tc.description || null,
+                category: this.toolCategoryFor(tc.tool_name),
+                line: null,
+                detail: null,
+                diff: tc.diff || null,
+            };
+            const line = this.createToolLineElement(record);
+            record.line = line;
+            this.updateToolDiffBadge(record);
+            line._toolRecord = record; // lets refreshToolGroupMeta find it
+            const catEl = this.ensureToolCategory(timeline, record.category);
+            // Track the wall-clock span of each category run so the header can
+            // show how long the section stayed open (first tool start -> the
+            // moment the next section started, or the last tool completion).
+            if (!catEl._firstCreatedAt) catEl._firstCreatedAt = tc.created_at;
+            catEl._lastCompletedAt = tc.completed_at || catEl._lastCompletedAt || tc.created_at;
+            catEl.querySelector('.tool-category-body').appendChild(line);
+            line.addEventListener('click', () => this.toggleToolDetail(record));
+            this.applyToolLineFinalState(record);
+        }
+
+        // Freeze each category's "open time" from persisted timestamps.
+        const cats = [...timeline.querySelectorAll('.tool-category')];
+        cats.forEach((catEl, i) => {
+            const openTs = new Date(catEl._firstCreatedAt).getTime();
+            const closeRaw = i + 1 < cats.length
+                ? cats[i + 1]._firstCreatedAt
+                : (catEl._lastCompletedAt || catEl._firstCreatedAt);
+            const closeTs = new Date(closeRaw).getTime();
+            if (!isNaN(openTs) && !isNaN(closeTs) && closeTs >= openTs) {
+                catEl._catAccum = closeTs - openTs;
+            }
+            catEl._catStart = null;
+            catEl._catFrozen = true;
+        });
+
+        this.refreshToolGroupMeta(timeline);
+        return timeline;
+    }
+
+    applyToolLineFinalState(record) {
+        const line = record.line;
+        if (!line) return;
+        line.dataset.state = record.state;
+        const status = line.querySelector('.tool-line-status');
+        if (status) {
+            status.className = `tool-line-status ${record.state}`;
+            status.innerHTML = this.toolStatusIconSvg(record.state);
+        }
+        const duration = line.querySelector('.tool-line-duration');
+        if (duration) duration.textContent = this.formatToolDuration(record.durationMs);
+    }
+
+    durationFromTimestamps(createdAt, completedAt) {
+        if (!createdAt || !completedAt) return null;
+        const a = new Date(createdAt).getTime();
+        const b = new Date(completedAt).getTime();
+        if (isNaN(a) || isNaN(b) || b < a) return null;
+        return b - a;
+    }
+
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+}

@@ -1,0 +1,43 @@
+/* Base tokens, fonts, root variables */
+/* Auralyne Premium Style */
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('./assets/fonts/space-grotesk-var.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
+:root {
+    /* Pixel-decor palette (Mistral-inspired): warm orange, amber, lime,
+       cyan — used by the sprite scene, aurora bands and pixel bits. */
+    --px-orange: #ff5a1f;
+    --px-orange-soft: #ff8a3d;
+    --px-yellow: #ffb000;
+    --px-yellow-soft: #ffd23f;
+    --px-lime: #76b900;
+    --px-cyan: #35e0d0;
+    --px-ink: #0c0e13;
+    --bg-primary: #171717;
+    --bg-secondary: #171717;
+    --bg-tertiary: #262626;
+    --sidebar-bg: #202020;
+    --bg-hover: #262626;
+    --text-primary: #E8E8E8;
+    --text-secondary: rgba(232,232,232,0.65);
+    --text-tertiary: rgba(232,232,232,0.45);
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(255,255,255,0.10);
+    --accent: #8bc176;
+    --accent-subtle: rgba(139,193,118,0.15);
+    --bubble-bg: #262626;
+    --button-bubble: #262626;
+    --input-bg: #262626;
+    --message-bg: #262626;
+    --surface-elevated: #1C1C1D;
+    /* Native form controls (select popups, scrollbars…) follow the OS
+       color-scheme when unset — on dark themes that rendered white
+       dropdowns with white option text. Pin it per theme. */
+    color-scheme: dark;
+    /* Alpha-capped monochrome dithering noise (~5% max): kills 8-bit banding
+       on large dark gradients. Used as a background layer, never global. */
+    --noise-uri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}

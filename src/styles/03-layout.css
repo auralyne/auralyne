@@ -1,0 +1,185 @@
+/* Conversation layout and chat state transitions */
+/* Conversation Layout */
+.conversation-layout {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    /* Entry/exit fade+rise when the chat area swaps welcome<->conversation.
+       display is transitioned discretely (Chromium 117+) so the element
+       stays mounted for the 0.25s fade-out too. */
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease,
+                display 0.25s allow-discrete;
+}
+
+.conversation-layout.active {
+    display: flex;
+    opacity: 1;
+    transform: none;
+}
+
+@starting-style {
+    .conversation-layout.active {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* Chat Area States */
+.chat-area.welcome-state .welcome-screen {
+    display: flex;
+}
+
+.chat-area.welcome-state .conversation-layout {
+    display: none;
+}
+
+.chat-area.welcome-state {
+    width: 100%;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.chat-area.welcome-state .welcome-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 800px);
+    margin: auto;
+}
+
+.welcome-input-container {
+    width: min(100%, 750px);
+    margin: 40px auto 0 auto;
+}
+
+.chat-area.conversation-state .welcome-screen {
+    display: none;
+}
+
+.chat-area.conversation-state .conversation-layout {
+    display: flex;
+    opacity: 1;
+    transform: none;
+}
+
+.chat-area.conversation-state {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-area.conversation-state .conversation-layout {
+    max-width: min(760px, calc(100vw - var(--sidebar-w) - 200px));
+    margin-inline: auto;
+    width: 100%;
+    /* Keep messages fully above the botanical layer */
+    position: relative;
+    z-index: 70;
+}
+
+/* The input bar is a sibling of conversation-layout — its base
+   z-index:100 already keeps it above the botanical layer in chat. */
+
+.chat-container .conversation-input-container {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Welcome Screen fade out transition */
+.welcome-screen.fading-out {
+    animation: welcomeFadeOut 0.4s ease-out forwards;
+}
+
+@keyframes welcomeFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.welcome-screen.fading-out .welcome-heading {
+    animation: welcomeLogoFadeOut 0.3s ease-out forwards;
+}
+
+@keyframes welcomeLogoFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+.welcome-screen.fading-out .welcome-title,
+.welcome-screen.fading-out .welcome-subtitle {
+    animation: welcomeTextFadeOut 0.3s ease-out forwards;
+}
+
+@keyframes welcomeTextFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+}
+
+/* First message slide in from top */
+.message.user:first-of-type {
+    animation: messageSlideInFromTop 0.5s ease-out forwards;
+}
+
+@keyframes messageSlideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Input bar transition from welcome to conversation position */
+.conversation-input-container {
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.chat-area.welcome-state .conversation-input-container {
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.chat-area.conversation-state .conversation-input-container {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Hide messages container when welcome screen is active */
+.chat-area:has(.welcome-screen.active) #messages-container {
+    display: none;
+}
+
+/* Hide attachments container when welcome screen is active */
+.chat-area:has(.welcome-screen.active) #attachments-container {
+    display: none;
+}

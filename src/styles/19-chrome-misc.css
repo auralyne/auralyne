@@ -1,0 +1,513 @@
+/* Window chrome, composer tools/skills, BYOK, wildlife picker */
+/* ================= Custom window chrome =================
+   decorations:false removes the native title bar, so minimize /
+   maximize / close float top-right above every layer (the onboarding
+   wizard sits at z-index 6000). Dragging works via
+   data-tauri-drag-region on non-interactive surfaces. */
+
+#window-controls {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    /* Above notifications (10000) and menus (10001/10002): the window
+       buttons must stay clickable on every screen, including when a
+       toast is showing at the top-right corner. */
+    z-index: 10050;
+    height: 34px;
+    align-items: stretch;
+}
+html.has-tauri #window-controls { display: flex; }
+
+#window-controls button {
+    width: 44px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease, color .15s ease;
+    -webkit-app-region: no-drag;
+}
+#window-controls button:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+#window-controls #win-close:hover {
+    background: #e81123;
+    color: #fff;
+}
+
+.ws-transfer-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ===== Composer: tools + autonomy triggers ===== */
+.tools-trigger,
+.autonomy-trigger {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #4a4a4a;
+    background: #3a3a3a;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tools-trigger:hover,
+.autonomy-trigger:hover {
+    background: #4a4a4a;
+    border-color: #5a5a5a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tools-trigger[aria-expanded="true"],
+.autonomy-trigger[aria-expanded="true"] {
+    background: var(--accent-subtle);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Light themes: the hardcoded dark-gray circles become light chips.
+   The SVG icons stroke with currentColor, so they invert automatically
+   (dark glyph on light button / light glyph on dark button). */
+html[data-theme="light-nature"] .tools-trigger,
+html[data-theme="light-plain"] .tools-trigger,
+html[data-theme="light-nature"] .autonomy-trigger,
+html[data-theme="light-plain"] .autonomy-trigger {
+    background: var(--bg-primary);
+    border-color: var(--border);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(30, 30, 26, 0.10);
+}
+html[data-theme="light-nature"] .tools-trigger:hover,
+html[data-theme="light-plain"] .tools-trigger:hover,
+html[data-theme="light-nature"] .autonomy-trigger:hover,
+html[data-theme="light-plain"] .autonomy-trigger:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+    box-shadow: 0 2px 6px rgba(30, 30, 26, 0.14);
+}
+html[data-theme="light-nature"] .attach-button:hover,
+html[data-theme="light-plain"] .attach-button:hover {
+    background: rgba(30, 30, 26, 0.06);
+}
+
+/* ===== Composer: skill mentions (green names inline in the input) =====
+   #message-input is a contenteditable div; .skill-mention spans are
+   contenteditable=false islands inside its text flow, so prompt text
+   wraps around them and continues full-width on the next line. */
+.input-text-row {
+    width: 100%;
+}
+
+.skill-mention {
+    display: inline;
+    color: var(--accent);
+    font-weight: 500;
+    white-space: nowrap;
+    margin-right: 4px;
+    user-select: text;
+}
+
+/* ===== Composer: editable input (contenteditable, ex-textarea) ===== */
+.message-input {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    cursor: text;
+    position: relative;
+    /* The input bar is moved into .welcome-content (text-align:center) on
+       the welcome screen — the editable area itself stays left-aligned. */
+    text-align: left;
+}
+
+.message-input:empty::before,
+.message-input.is-empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-tertiary);
+    pointer-events: none;
+    /* Out of flow: an in-flow ::before makes Chromium map clicks onto the
+       placeholder glyphs, dropping the caret at the END of the hint text
+       instead of the start of the input. Absolute keeps hit-testing on
+       the real (empty) text box — caret always lands at position 0. */
+    position: absolute;
+    left: 5px;
+    top: 4px;
+}
+
+/* ===== Composer: tools sheet ===== */
+.tools-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 4px 6px;
+}
+
+.tool-group-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.tool-group-row:hover {
+    background: var(--bg-hover);
+}
+
+.tool-group-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.tool-group-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.tools-mcp-header.hidden {
+    display: none;
+}
+
+/* Tools sheet: two collapsible categories (Tools / MCP connectors). The
+   category head stays visible when collapsed and carries the master
+   toggle, so everything can be disabled without expanding. */
+.tools-cat + .tools-cat {
+    margin-top: 2px;
+}
+
+.tools-cat-head {
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+}
+
+.tools-cat:not(.open) .tools-cat-head {
+    border-bottom-color: transparent;
+}
+
+.tools-cat-chevron {
+    color: var(--text-tertiary);
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.tools-cat.open .tools-cat-chevron {
+    transform: rotate(90deg);
+}
+
+.tools-cat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 4px 6px;
+}
+
+.tools-cat-body.hidden {
+    display: none;
+}
+
+/* Toggle switch (sheet rows) */
+.sheet-toggle {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.sheet-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.sheet-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sheet-toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    left: 2px;
+    top: 2px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sheet-toggle input:checked + .sheet-toggle-slider {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.sheet-toggle input:checked + .sheet-toggle-slider::before {
+    transform: translateX(14px);
+    background: #111;
+}
+
+.sheet-toggle input:disabled + .sheet-toggle-slider {
+    opacity: 0.5;
+}
+
+/* ---- BYOK provider management (Settings) ---- */
+.providers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.provider-row {
+    border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--bg-secondary, rgba(255,255,255,0.02));
+}
+
+.provider-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.provider-row-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.provider-row-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.provider-row-meta {
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.provider-row-error {
+    font-size: 11px;
+    color: var(--danger, #e5534b);
+}
+
+.provider-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.provider-models {
+    margin-top: 10px;
+    border-top: 1px solid var(--border-color, rgba(255,255,255,0.06));
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.provider-model-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.provider-model-row:hover {
+    background: var(--bg-hover);
+}
+
+.provider-model-name {
+    font-size: 12px;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.provider-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+}
+
+.provider-preset-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.provider-preset-card:hover {
+    background: var(--bg-hover);
+}
+
+.provider-preset-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-subtle);
+}
+
+.provider-preset-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.provider-preset-desc {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    line-height: 1.3;
+}
+
+.provider-key-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.provider-key-link:hover {
+    text-decoration: underline;
+}
+
+/* --- API model filter chips (picker) --- */
+.model-picker-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 2px 4px 6px;
+}
+
+.model-picker-chip {
+    padding: 3px 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.model-picker-chip:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.model-picker-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg-primary);
+}
+
+/* ---- Onboarding: wildlife picker ---- */
+/* Wildlife picker phase: a live animal engine renders behind the whole
+   stage (position absolute inside .onb-stage's relative box) so the user
+   sees the real creatures while choosing — butterflies by default. */
+.onb-wild-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.onb-stage > .onb-welcome { position: relative; z-index: 1; }
+.onb-wild-preview--off {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+}
+
+.onb-wild-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    margin: 8px auto 20px;
+}
+.onb-wild-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    background: var(--bg-card, var(--bg-secondary));
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: onbWildReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: border-color 0.15s, transform 0.15s;
+}
+.onb-wild-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.onb-wild-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.onb-wild-preview {
+    width: 56px;
+    height: 56px;
+    image-rendering: pixelated;
+    border-radius: 8px;
+    background: var(--bg-tertiary, transparent);
+}
+.onb-wild-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+@keyframes onbWildReveal {
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 560px) {
+    .onb-wild-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,643 @@
+/* Workspaces */
+/* ==================== Workspaces ==================== */
+
+.workspace-group {
+    margin-bottom: 2px;
+}
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-secondary, #9ca3af);
+    font-size: 13px;
+    font-weight: 500;
+    user-select: none;
+    transition: background 0.15s ease;
+}
+
+.workspace-header:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary, #e5e7eb);
+}
+
+.workspace-chevron {
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+    opacity: 0.7;
+}
+
+.workspace-chevron.open {
+    transform: rotate(90deg);
+}
+
+.workspace-icon {
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+.sidebar-section-label {
+    padding: 8px 12px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary, #6b7280);
+    opacity: 0.8;
+    user-select: none;
+}
+
+.workspace-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace-action {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.workspace-header:hover .workspace-action {
+    opacity: 0.7;
+}
+
+.workspace-action:hover {
+    opacity: 1 !important;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.workspace-chats {
+    margin-left: 18px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 4px;
+}
+
+.history-item.in-workspace {
+    /* slightly tighter inside a workspace group */
+}
+
+/* ---------- Conversation options menu (move to workspace) ---------- */
+
+.conv-menu-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease;
+    padding: 0;
+}
+
+.history-item:hover .conv-menu-btn,
+.conv-menu-btn:focus-visible {
+    opacity: 1;
+}
+
+.conv-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+.conv-menu {
+    position: fixed;
+    z-index: 10001;
+    min-width: 200px;
+    max-width: 280px;
+    background: var(--bg-tertiary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    animation: dropdownFadeIn 0.15s ease-out;
+}
+
+.conv-menu-sub {
+    z-index: 10002;
+    max-width: 320px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+}
+
+.conv-menu-title {
+    padding: 6px 10px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.conv-menu-section {
+    padding: 6px 10px 2px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.conv-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+    white-space: nowrap;
+}
+
+.conv-menu-check {
+    width: 14px;
+    flex-shrink: 0;
+    text-align: center;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.conv-menu-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.conv-menu-has-sub {
+    cursor: default;
+    margin: 4px 0;
+}
+
+.conv-menu-has-sub .conv-menu-label {
+    flex: 1;
+}
+
+.conv-menu-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--text-tertiary);
+    font-size: 11px;
+}
+
+.conv-menu-sub-value {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 120px;
+    margin-left: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-tertiary);
+    font-size: 11px;
+}
+
+.conv-menu-has-sub.conv-menu-open,
+.conv-menu-has-sub:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+}
+
+.conv-menu-sep {
+    height: 1px;
+    margin: 4px 8px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.conv-menu-item:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+}
+
+.conv-menu-item:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.conv-menu-empty {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.conv-menu-item-danger {
+    color: #e5534b;
+}
+
+.conv-menu-item-danger:hover:not(:disabled) {
+    background: rgba(229, 83, 75, 0.12);
+    color: #ff7b72;
+}
+
+.conv-rename-input {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 6px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--input-bg, var(--bg-tertiary));
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+}
+
+/* ---------- Workspace modal ---------- */
+
+.ws-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.ws-modal-overlay.hidden {
+    display: none;
+}
+
+.ws-modal {
+    width: min(480px, calc(100vw - 48px));
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    background: var(--bg-secondary, #1a1d24);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ws-modal-title {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary, #e5e7eb);
+}
+
+.ws-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ws-modal-confirm {
+    width: min(400px, calc(100vw - 48px));
+}
+
+.confirm-modal-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-secondary, #9ca3af);
+    white-space: pre-line;
+}
+
+.ws-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ws-field > span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary, #9ca3af);
+}
+
+.ws-field > span em {
+    font-style: normal;
+    opacity: 0.6;
+    font-weight: 400;
+}
+
+.ws-field input,
+.ws-field textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--text-primary, #e5e7eb);
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ws-field input::placeholder,
+.ws-field textarea::placeholder {
+    color: var(--text-muted, rgba(255, 255, 255, 0.35));
+}
+
+.ws-field input:hover,
+.ws-field textarea:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ws-field input:focus,
+.ws-field textarea:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Dark-themed selects inside the workspace modal (native <select> would
+   otherwise render with the OS light theme). */
+.ws-field select,
+.ws-folder-add {
+    width: 100%;
+    padding: 9px 30px 9px 11px;
+    background-color: rgba(255, 255, 255, 0.05);
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-tertiary) 50%),
+        linear-gradient(135deg, var(--text-tertiary) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-primary, #e5e7eb);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ws-field select:hover,
+.ws-folder-add:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ws-field select:focus,
+.ws-folder-add:focus {
+    border-color: rgba(120, 180, 120, 0.5);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.ws-field select option,
+.ws-folder-add option {
+    background: var(--bg-secondary, #1a1d24);
+    color: var(--text-primary, #e5e7eb);
+}
+
+.ws-modal-danger {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ws-modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.ws-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.ws-btn-primary {
+    background: var(--accent);
+    color: #0d130c;
+}
+
+.ws-btn-primary:hover {
+    background: #9bd185;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.ws-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary, #e5e7eb);
+}
+
+.ws-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.ws-btn-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+}
+
+.ws-btn-danger:hover {
+    background: rgba(239, 68, 68, 0.28);
+}
+
+/* ---------- Workspace folders field ---------- */
+
+.ws-folders-list,
+.ws-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.ws-browse-btn {
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.ws-folder-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 7px;
+    font-size: 12.5px;
+}
+
+.ws-folder-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ws-folder-name em {
+    font-style: normal;
+    opacity: 0.55;
+}
+
+.ws-folder-remove {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-tertiary, #6b7280);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ws-folder-remove:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.ws-folder-add {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 7px;
+    padding: 6px 10px;
+    color: var(--text-secondary, #9ca3af);
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.ws-folders-empty {
+    font-size: 12px;
+    color: var(--text-tertiary, #6b7280);
+    padding: 4px 0;
+}
+
+/* ---------- Workspace memory (modal) ---------- */
+
+.ws-memory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.ws-memory-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 7px;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.ws-memory-row.ws-memory-proposal {
+    border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.ws-memory-content {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.ws-memory-key {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    opacity: 0.55;
+    margin-top: 2px;
+}
+
+.ws-memory-badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary, #9ca3af);
+    vertical-align: 1px;
+}
+
+.ws-memory-badge-confirmed {
+    background: rgba(52, 211, 153, 0.15);
+    color: #6ee7b7;
+}
+
+.ws-memory-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 4px;
+}
+
+.ws-memory-approve,
+.ws-memory-reject,
+.ws-memory-delete {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ws-memory-approve:hover {
+    background: rgba(52, 211, 153, 0.2);
+    color: #6ee7b7;
+}
+
+.ws-memory-reject:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.ws-memory-delete:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+}

@@ -1,0 +1,898 @@
+/* Notifications and message/markdown styling */
+/* ============================================================
+   Global floating notifications (notifications/index.js)
+   Mounted on document.body: independent of layouts, never
+   clipped by overflow, pointer-events only on the cards.
+   ============================================================ */
+.auralyne-notifications {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(380px, calc(100vw - 32px));
+    pointer-events: none; /* container never blocks the UI */
+}
+
+.ntf-card {
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 16px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.45;
+    overflow: hidden;
+    animation: ntf-slide-in 0.28s cubic-bezier(0.21, 1.02, 0.73, 1) backwards;
+}
+
+.ntf-card.ntf-leaving {
+    animation: ntf-slide-out 0.25s ease-in both;
+}
+
+@keyframes ntf-slide-in {
+    from { opacity: 0; transform: translateX(48px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ntf-slide-out {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(48px); }
+}
+
+/* Type accents: subtle left border + tinted icon, same layout for all. */
+.ntf-card { border-left: 3px solid var(--border-hover); }
+.ntf-info        { border-left-color: #6aa9ff; }
+.ntf-success     { border-left-color: var(--accent); }
+.ntf-warning     { border-left-color: #e5c07b; }
+.ntf-error       { border-left-color: #e06c75; }
+.ntf-update      { border-left-color: #61afef; }
+.ntf-news        { border-left-color: #c678dd; }
+.ntf-confirmation{ border-left-color: #d19a66; }
+.ntf-progress    { border-left-color: var(--text-secondary); }
+
+/* Background tints for each notification type */
+.ntf-info        { background: rgba(106, 169, 255, 0.08); }
+.ntf-success     { background: rgba(98, 186, 84, 0.08); }
+.ntf-warning     { background: rgba(229, 192, 123, 0.08); }
+.ntf-error       { background: rgba(224, 108, 117, 0.08); }
+.ntf-update      { background: rgba(97, 175, 239, 0.08); }
+.ntf-news        { background: rgba(198, 120, 221, 0.08); }
+.ntf-confirmation{ background: rgba(209, 154, 102, 0.08); }
+.ntf-progress    { background: rgba(153, 153, 153, 0.08); }
+
+.ntf-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    font-size: 17px;
+    font-weight: 700;
+}
+.ntf-success .ntf-icon { color: var(--accent); }
+.ntf-error .ntf-icon { color: #e06c75; }
+.ntf-warning .ntf-icon { color: #e5c07b; }
+.ntf-info .ntf-icon { color: #6aa9ff; }
+.ntf-update .ntf-icon { color: #61afef; }
+.ntf-news .ntf-icon { color: #c678dd; }
+.ntf-confirmation .ntf-icon { color: #d19a66; }
+
+.ntf-img {
+    flex: 0 0 auto;
+    max-width: 72px;
+    max-height: 72px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    align-self: center;
+}
+
+.ntf-body {
+    flex: 1 1 auto;
+    min-width: 0; /* allow text truncation inside flex */
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ntf-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.ntf-desc {
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: line-clamp;
+    overflow: hidden;
+}
+
+.ntf-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.ntf-btn {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.ntf-btn:hover:not(:disabled) { background: var(--border-hover); }
+.ntf-btn:disabled { opacity: 0.5; cursor: default; }
+.ntf-btn-primary {
+    background: var(--accent-subtle);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.ntf-close {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.ntf-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.ntf-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--bg-hover);
+}
+.ntf-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transition: width 0.2s linear;
+}
+
+/* Progress bar colors match notification type */
+.ntf-info .ntf-progress-bar { background: #6aa9ff; }
+.ntf-success .ntf-progress-bar { background: var(--accent); }
+.ntf-warning .ntf-progress-bar { background: #e5c07b; }
+.ntf-error .ntf-progress-bar { background: #e06c75; }
+.ntf-update .ntf-progress-bar { background: #61afef; }
+.ntf-news .ntf-progress-bar { background: #c678dd; }
+.ntf-confirmation .ntf-progress-bar { background: #d19a66; }
+.ntf-progress .ntf-progress-bar { background: var(--text-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+    .ntf-card,
+    .ntf-card.ntf-leaving {
+        animation: none;
+    }
+    .ntf-progress-bar { transition: none; }
+}
+
+/* Message Actions Bar */
+.message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: var(--text-tertiary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.action-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn.copied {
+    color: var(--success);
+    animation: copyFlash 0.3s ease;
+}
+
+@keyframes copyFlash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.message-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 6px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.message-stats.hidden {
+    display: none;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.generation-interrupted {
+    margin-top: 8px;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--text-tertiary);
+}
+
+/* Paragraphes */
+.message.assistant .message-content p {
+    margin: 0 0 12px 0;
+    line-height: 1.5;
+}
+
+.message.assistant .message-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Listes */
+.message.assistant .message-content ul,
+.message.assistant .message-content ol {
+    margin: 10px 0 12px 0;
+    padding-left: 22px;
+    gap: 0;
+}
+
+.message.assistant .message-content li {
+    margin: 0 0 6px 0;
+    padding: 0;
+}
+
+.message.assistant .message-content li:last-child {
+    margin-bottom: 0;
+}
+
+.message.assistant .message-content p {
+    margin: 0 0 6px 0;
+    line-height: 1.55;
+}
+
+.message.assistant .message-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* List spacing - compact and natural */
+.message.assistant .message-content ul,
+.message.assistant .message-content ol {
+    margin: 2px 0 6px 0;
+    padding-left: 24px;
+    gap: 0;
+}
+
+/* Reduce spacing between paragraph and list */
+.message.assistant .message-content p + ul,
+.message.assistant .message-content p + ol {
+    margin-top: 0;
+}
+
+/* Reduce spacing between list and paragraph */
+.message.assistant .message-content ul + p,
+.message.assistant .message-content ol + p {
+    margin-top: 2px;
+}
+
+.message.assistant .message-content li {
+    margin: 0 0 2px 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.message.assistant .message-content li:last-child {
+    margin-bottom: 0;
+}
+
+/* Nested lists - even more compact */
+.message.assistant .message-content ul ul,
+.message.assistant .message-content ol ol,
+.message.assistant .message-content ul ol,
+.message.assistant .message-content ol ul {
+    margin: 4px 0;
+}
+
+.message.assistant .message-content ul ul li,
+.message.assistant .message-content ol ol li,
+.message.assistant .message-content ul ol li,
+.message.assistant .message-content ol ul li {
+    margin: 0 0 2px 0;
+}
+
+.message.assistant .message-content li > ul,
+.message.assistant .message-content li > ol {
+    margin: 4px 0;
+    padding-left: 24px;
+}
+
+/* Content constraints - strict horizontal containment */
+.message-content {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Code blocks: card with a header bar (language + copy) - ChatGPT/Claude style */
+.code-block {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #161b22;
+    margin: 10px 0 14px 0;
+    overflow: hidden;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border);
+}
+
+.code-lang {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-family: 'Fira Code', 'Consolas', monospace;
+}
+
+.code-copy-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.code-copy-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+}
+
+.code-block pre {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 12px 16px;
+    margin: 0;
+    overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Fallback for <pre> rendered outside .code-block (shouldn't happen, but
+   keeps the old look rather than an unstyled box) */
+.message-content pre:not(.code-block pre) {
+    background: #161b22;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    max-width: 100%;
+    margin: 8px 0 12px 0;
+    min-width: 0;
+    position: relative;
+}
+
+.message-content pre::-webkit-scrollbar {
+    height: 6px;
+}
+
+.message-content pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.message-content pre::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+.message-content pre::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* Inline code - improved styling */
+.message-content code {
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 0.9em;
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+/* Code inside pre blocks should not have inline styling */
+.message-content pre code {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+    display: block;
+    white-space: pre;
+    min-width: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Override highlight.js theme colors for better dark mode */
+.message-content .hljs {
+    background: transparent !important;
+    color: #c9d1d9 !important;
+}
+
+/* Force highlight.js colors to override any other styling */
+.message-content .hljs-comment,
+.message-content .hljs-punctuation,
+.message-content .hljs-tag {
+    color: #8b949e !important;
+}
+
+.message-content .hljs-name,
+.message-content .hljs-strong,
+.message-content .hljs-quote,
+.message-content .hljs-template-variable,
+.message-content .hljs-variable {
+    color: #ffa657 !important;
+}
+
+.message-content .hljs-title,
+.message-content .hljs-type,
+.message-content .hljs-symbol,
+.message-content .hljs-bullet,
+.message-content .hljs-subst {
+    color: #79c0ff !important;
+}
+
+.message-content .hljs-literal,
+.message-content .hljs-number {
+    color: #79c0ff !important;
+}
+
+.message-content .hljs-keyword,
+.message-content .hljs-selector-tag,
+.message-content .hljs-literal,
+.message-content .hljs-built_in {
+    color: #ff7b72 !important;
+}
+
+.message-content .hljs-string,
+.message-content .hljs-doctag {
+    color: #a5d6ff !important;
+}
+
+.message-content .hljs-attr,
+.message-content .hljs-selector-attr,
+.message-content .hljs-selector-pseudo {
+    color: #ffa657 !important;
+}
+
+.message-content .hljs-selector-id {
+    color: #79c0ff !important;
+}
+
+.message-content .hljs-class {
+    color: #ffa657 !important;
+}
+
+.message-content .hljs-selector-class {
+    color: #ffa657 !important;
+}
+
+.message-content .hljs-regexp,
+.message-content .hljs-link {
+    color: #a5d6ff !important;
+}
+
+.message-content .hljs-meta {
+    color: #79c0ff !important;
+}
+
+.message-content .hljs-function {
+    color: #d2a8ff !important;
+}
+
+.message-content .hljs-params {
+    color: #c9d1d9 !important;
+}
+
+.message-content .hljs-comment,
+.message-content .hljs-punctuation,
+.message-content .hljs-tag {
+    color: #8b949e;
+}
+
+.message-content .hljs-name,
+.message-content .hljs-strong,
+.message-content .hljs-quote,
+.message-content .hljs-template-variable,
+.message-content .hljs-variable {
+    color: #ffa657;
+}
+
+.message-content .hljs-title,
+.message-content .hljs-type,
+.message-content .hljs-symbol,
+.message-content .hljs-bullet,
+.message-content .hljs-subst {
+    color: #79c0ff;
+}
+
+.message-content .hljs-literal,
+.message-content .hljs-number {
+    color: #79c0ff;
+}
+
+.message-content .hljs-keyword,
+.message-content .hljs-selector-tag,
+.message-content .hljs-literal,
+.message-content .hljs-built_in {
+    color: #ff7b72;
+}
+
+.message-content .hljs-string,
+.message-content .hljs-doctag {
+    color: #a5d6ff;
+}
+
+.message-content .hljs-attr,
+.message-content .hljs-selector-attr,
+.message-content .hljs-selector-pseudo {
+    color: #ffa657;
+}
+
+.message-content .hljs-selector-id {
+    color: #79c0ff;
+}
+
+.message-content .hljs-class {
+    color: #ffa657;
+}
+
+.message-content .hljs-selector-class {
+    color: #ffa657;
+}
+
+.message-content .hljs-regexp,
+.message-content .hljs-link {
+    color: #a5d6ff;
+}
+
+.message-content .hljs-meta {
+    color: #79c0ff;
+}
+
+.message-content .hljs-function {
+    color: #d2a8ff;
+}
+
+.message-content .hljs-params {
+    color: #c9d1d9;
+}
+
+/* Highlight.js syntax highlighting */
+.hljs {
+    color: #e0e0e0;
+}
+
+.hljs-comment,
+.hljs-quote {
+    color: #6a9955;
+    font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+    color: #569cd6;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+    color: #b5cea8;
+}
+
+.hljs-string,
+.hljs-doctag {
+    color: #ce9178;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+    color: #e4e1d4;
+}
+
+.hljs-type,
+.hljs-class .hljs-title {
+    color: #4ec9b0;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+    color: #569cd6;
+    font-weight: normal;
+}
+
+.hljs-regexp,
+.hljs-link {
+    color: #d16969;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+    color: #b5cea8;
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+    color: #4ec9b0;
+}
+
+.hljs-meta {
+    color: #b5cea8;
+}
+
+.hljs-deletion {
+    background: #f44336;
+}
+
+.hljs-addition {
+    background: #4caf50;
+}
+
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: bold;
+}
+
+/* Inline code */
+.message-content p code,
+.message-content li code,
+.message-content .inline-code {
+    background: #404040;
+    color: #e0e0e0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* Tables with internal scroll - improved styling */
+.message-content table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0 12px 0;
+    overflow-x: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.message-content table thead,
+.message-content table tbody,
+.message-content table tr,
+.message-content table td,
+.message-content table th {
+    display: table-cell;
+}
+
+.message-content table thead {
+    display: table-header-group;
+}
+
+.message-content table tbody {
+    display: table-row-group;
+}
+
+.message-content table tr {
+    display: table-row;
+}
+
+.message-content table th,
+.message-content table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    /* Let long unbroken strings (URLs, titles) wrap inside their column
+       instead of forcing the column wider than its assigned share. */
+    overflow-wrap: anywhere;
+}
+
+.message-content table th {
+    background: var(--bg-tertiary);
+    font-weight: 600;
+}
+
+/* Images - improved spacing */
+.message-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 8px 0 12px 0;
+    border-radius: 8px;
+}
+
+/* Links - improved styling */
+.message-content a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.message-content a:hover {
+    text-decoration: underline;
+}
+
+/* Lists - harmonized with assistant rules */
+.message-content ul,
+.message-content ol {
+    margin: 4px 0 8px 0;
+    padding-left: 24px;
+}
+
+.message-content li {
+    margin: 0 0 1px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Blockquotes - improved styling */
+.message-content blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    margin: 8px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Headings - improved spacing with lists */
+.message-content h1 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    margin: 18px 0 10px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.message-content h2 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    margin: 16px 0 10px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.message-content h3 {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    margin: 14px 0 8px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.message-content h4,
+.message-content h5,
+.message-content h6 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    margin: 14px 0 8px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Reduce spacing between heading and list */
+.message-content h1 + ul,
+.message-content h1 + ol,
+.message-content h2 + ul,
+.message-content h2 + ol,
+.message-content h3 + ul,
+.message-content h3 + ol,
+.message-content h4 + ul,
+.message-content h4 + ol,
+.message-content h5 + ul,
+.message-content h5 + ol,
+.message-content h6 + ul,
+.message-content h6 + ol {
+    margin-top: 4px;
+}
+
+.message-content strong,
+.message-content b {
+    font-weight: 600; /* Moderate bold */
+}
+
+/* Horizontal rule - improved spacing */
+.message-content hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 12px 0;
+}

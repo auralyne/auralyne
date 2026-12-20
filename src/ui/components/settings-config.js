@@ -1,0 +1,191 @@
+// SettingsPanel — Model config view, params, toggles, selects.
+// Methods are mixed into SettingsPanel.prototype (see utils/mixins.js).
+
+import * as _sh from './settingsShared.js';
+const { MODEL_PARAM_FIELDS, KV_CACHE_TYPES, MODEL_CONFIG_SECTIONS, FLOAT_PARAM_KEYS, DEFAULT_MODEL_SETTINGS } = _sh;
+
+import { settingsService } from '../../services/settings/SettingsService.js';
+import { modelService } from '../../services/model/ModelService.js';
+import { providerService } from '../../services/provider/ProviderService.js';
+import { gpuService, defaultGpuPlacement } from '../../services/gpu/GpuService.js';
+import { formatModelDisplayName } from '../../utils/modelName.js';
+import { mountAppBackground } from './AppBackground.js';
+import { tauriClient } from '../../backend/TauriClient.js';
+import { t, setLang, getLang, LANGS, LANG_NAMES } from '../../i18n/index.js';
+import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES, speciesPreviewDataURL } from '../../decor/PixelWildlife.js';
+
+export class SettingsConfigMethods {
+    renderModelConfigView() {
+        const name = this.displayModelName(this.configModel);
+        // context_size <= 0 means "inherit the global default context"
+        const globalCtx = this.effectiveDefaultContext();
+        const s = { ...DEFAULT_MODEL_SETTINGS, context_size: globalCtx, ...(this.configSettings || {}) };
+        // context_size = 0 means "inherit global default": display the
+        // effective value (the save logic preserves the 0 sentinel).
+        if (s.context_size <= 0) s.context_size = globalCtx;
+        const installed = this.installedModels.some(m => m.name === this.configModel);
+        const family = this.modelFamily(this.configModel);
+
+        return `
+            <div class="settings-config">
+                <div class="settings-config-head">
+                    <button class="settings-back-link" id="settings-config-back">← ${t('All models')}</button>
+                    <div class="settings-config-title">
+                        <h2 class="settings-config-name">${this.escapeHtml(name)}</h2>
+                        <p class="settings-config-sub">${family ? `${this.escapeHtml(family)} · ` : ''}${t('Settings specific to this model — they take priority over the global profile.')}</p>
+                    </div>
+                    ${installed
+                        ? `<div class="settings-config-head-actions">
+                            <button class="settings-btn settings-btn-secondary" id="settings-config-rename" type="button">${t('Rename')}</button>
+                            <button class="settings-btn settings-btn-danger" id="settings-config-delete" type="button">${t('Delete')}</button>
+                        </div>`
+                        : `<span class="settings-badge settings-badge-muted">${t('model removed')}</span>`}
+                </div>
+
+                <div class="settings-config-grid">
+                    ${MODEL_CONFIG_SECTIONS.map(section => this.renderConfigSection(section, s)).join('')}
+                </div>
+
+                <div class="settings-config-footer">
+                    <div class="settings-config-actions">
+                        <button class="settings-btn settings-btn-secondary" id="settings-config-reset" type="button">${t('Reset')}</button>
+                        <button class="settings-btn settings-btn-primary" id="settings-config-save" type="button">${t('Save & apply')}</button>
+                    </div>
+                </div>
+                <div class="settings-toast" id="settings-toast"></div>
+            </div>
+        `;
+    }
+
+    renderConfigSection(section, s) {
+        const badge = section.restart
+            ? `<span class="settings-badge settings-badge-warn">${t('Restart required')}</span>`
+            : `<span class="settings-badge settings-badge-muted">${t('No restart')}</span>`;
+        return `
+            <section class="settings-config-section">
+                <header class="settings-config-section-head">
+                    <h3 class="settings-config-section-title">${t(section.title)}</h3>
+                    ${badge}
+                </header>
+                <div class="settings-config-params">
+                    ${(section.fields || []).map(key => this.renderParamField(key, s[key])).join('')}
+                    ${(section.selects || []).map(sel => this.renderSelectParam(sel, s[sel.key])).join('')}
+                    ${section.toggle ? this.renderToggleParam(section.toggle, s[section.toggle.key], this.isFlashAttentionForced(s)) : ''}
+                </div>
+            </section>
+        `;
+    }
+
+    infoIcon(hint) {
+        return `<span class="settings-info">
+            <svg class="settings-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="settings-info-tip" role="tooltip">${this.escapeHtml(hint)}</span>
+        </span>`;
+    }
+
+    // Uniform value field width: fits 8+ digits; context_size gets extra room.
+    paramInputWidth(key) {
+        return key === 'context_size' ? 13 : 10;
+    }
+
+    renderParamField(key, value) {
+        const f = MODEL_PARAM_FIELDS[key];
+        const isFloat = FLOAT_PARAM_KEYS.has(key);
+        const display = isFloat ? parseFloat(Number(value).toFixed(3)) : Math.round(value);
+        const width = this.paramInputWidth(key);
+
+        const head = `
+            <div class="settings-param-head">
+                <span class="settings-param-name">
+                    <label class="settings-param-label" for="cfg-${key}">${t(f.label)}</label>
+                    ${this.infoIcon(t(f.hint))}
+                </span>
+                <input type="number" class="settings-number-input" id="cfg-${key}"
+                    style="width:${width}ch" value="${display}" min="${f.min}" max="${f.max}" step="${f.step}" />
+            </div>`;
+
+        if (f.slider === false) {
+            return `
+                <div class="settings-param" data-field="${key}">
+                    ${head}
+                </div>
+            `;
+        }
+
+        return `
+            <div class="settings-param" data-field="${key}">
+                ${head}
+                <input type="range" class="settings-range" id="cfg-${key}-slider"
+                    min="${f.min}" max="${f.max}" step="${f.step}" value="${display}" />
+            </div>
+        `;
+    }
+
+    // llama.cpp refuses quantized KV caches (q*/iq*) with flash attention
+    // disabled — the backend forces FA on in that case, so the UI must show
+    // it as enabled and locked to stay consistent with what actually runs.
+    isFlashAttentionForced(s) {
+        const quantized = (t) => typeof t === 'string' && (t.startsWith('q') || t.startsWith('iq'));
+        return quantized(s.cache_type_k) || quantized(s.cache_type_v);
+    }
+
+    renderToggleParam(toggle, checked, forced = false) {
+        const effective = checked || forced;
+        const hint = forced
+            ? `${t(toggle.hint)} ${t('Required: quantized KV cache cannot run without flash attention.')}`
+            : t(toggle.hint);
+        return `
+            <div class="settings-param settings-param-toggle" data-field="${toggle.key}">
+                <div class="settings-param-head">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label" for="cfg-${toggle.key}">${t(toggle.label)}</label>
+                        ${this.infoIcon(hint)}
+                    </span>
+                    <div class="settings-toggle">
+                        <input type="checkbox" id="cfg-${toggle.key}" class="settings-toggle-checkbox" ${effective ? 'checked' : ''} ${forced ? 'disabled' : ''} />
+                        <label for="cfg-${toggle.key}" class="settings-toggle-label"></label>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    renderSelectParam(sel, value) {
+        const current = KV_CACHE_TYPES.includes(value) ? value : 'q8_0';
+        const options = KV_CACHE_TYPES
+            .map(t => `<option value="${t}" ${t === current ? 'selected' : ''}>${t}</option>`)
+            .join('');
+        return `
+            <div class="settings-param" data-field="${sel.key}">
+                <div class="settings-param-head">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label" for="cfg-${sel.key}">${t(sel.label)}</label>
+                        ${this.infoIcon(t(sel.hint))}
+                    </span>
+                    <select class="settings-select" id="cfg-${sel.key}">${options}</select>
+                </div>
+            </div>
+        `;
+    }
+
+    // ---------- Events ----------
+
+    // ---------- BYOK providers ----------
+
+    protocolLabel(protocol) {
+        return {
+            openai_compat: 'OpenAI-compatible',
+            anthropic: 'Anthropic',
+            gemini: 'Gemini',
+        }[protocol] || protocol || '';
+    }
+
+    // Preset slug for a stored provider: preset connections reuse their
+    // slug as id; custom connections get a uuid.
+    presetSlugFor(provider) {
+        return this.providerPresets.some(p => p.slug === provider.id) ? provider.id : 'custom';
+    }
+
+}

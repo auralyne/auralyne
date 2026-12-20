@@ -1,0 +1,449 @@
+/* Composer panel and sheet menus */
+/* ===== Composer panel: unified surface above the input bar =====
+   Hosts attach actions context, ask_user questions and command
+   approvals. Anchored to .input-bar (position: relative). */
+/* Composer sheet: a contextual panel docked flush on top of the input
+   pill, forming ONE visual block with it. Same width, same background,
+   rounded top corners, hairline separation via the wrapper's top border.
+   .input-wrapper is position:relative so bottom:100% anchors here. */
+/* Floating sheet above the input bar — same detached-card look as the
+   "/" skill menu: gap below, full border, all-corner radius, drop shadow. */
+.composer-panel {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 14px 12px;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+    animation: composerSheetExpand 0.18s ease-out;
+    z-index: 30;
+    text-align: left; /* the input wrapper centers text for the welcome screen */
+}
+
+.composer-panel.hidden {
+    display: none !important;
+}
+
+@keyframes composerSheetExpand {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll area: height follows content up to a cap, scrolls beyond. */
+.composer-sheet-scroll {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.composer-sheet-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Embedded pickers inside the sheet: they lose their own floating
+   chrome and fill the panel width. Visibility is driven by the
+   .sheet-active class toggled by renderComposerPanel(). */
+.composer-panel .model-picker-popover,
+.composer-panel .mode-picker-popover,
+.composer-panel .thinking-effort-popover {
+    display: none;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.composer-panel .model-picker-popover.sheet-active,
+.composer-panel .mode-picker-popover.sheet-active,
+.composer-panel .thinking-effort-popover.sheet-active {
+    display: block;
+}
+
+/* Thinking-effort picker: hidden until moved into the composer sheet;
+   the trigger button sits right of the mode button. */
+.thinking-effort-popover {
+    display: none;
+}
+
+.thinking-effort-trigger {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #4a4a4a;
+    background: #3a3a3a;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.thinking-effort-trigger:hover {
+    background: #4a4a4a;
+    border-color: #5a5a5a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.thinking-effort-trigger[aria-expanded="true"] {
+    background: var(--accent-subtle);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.thinking-effort-header {
+    padding: 10px 14px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.thinking-effort-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 4px 6px;
+}
+
+.composer-panel .model-picker-list,
+.composer-panel .mode-picker-list {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+/* ===== Sheet menu items (ChatGPT-style rows) ===== */
+.sheet-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.sheet-item:hover {
+    background: var(--bg-hover);
+}
+
+.sheet-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.sheet-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.sheet-item-title {
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.sheet-item-desc {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    line-height: 1.3;
+}
+
+.composer-widget {
+    animation: composerWidgetIn 0.15s ease-out;
+}
+
+@keyframes composerWidgetIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.composer-widget-head {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+}
+
+.composer-widget-approval .approval-card,
+.composer-widget-ask {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+/* Pending placeholders inside message records */
+.ask-user-status-pending,
+.approval-status-pending {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+/* Records keep a quieter look than live widgets */
+.ask-user-record,
+.approval-record {
+    opacity: 0.85;
+}
+
+/* Approval preview: what the AI wants to write/apply, scrollable */
+.approval-preview {
+    margin-top: 8px;
+    padding: 8px 10px;
+    max-height: 180px;
+    overflow: auto;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ===== Composer sheet — consolidated design =====
+   Single source of truth for the floating panel. The embedded pickers
+   keep their DOM/logic; only their presentation is defined here. */
+.composer-sheet-scroll {
+    max-height: min(50vh, 480px);
+}
+
+/* --- Picker headers: readable title, left aligned --- */
+.composer-panel .model-picker-header,
+.composer-panel .mode-picker-header {
+    padding: 0 8px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--text-primary);
+    border-bottom: none;
+}
+
+/* --- Lists: compact constant-height rows --- */
+.composer-panel .model-picker-list,
+.composer-panel .mode-picker-list {
+    padding: 2px;
+    max-height: 320px;
+}
+
+.composer-panel .model-picker-item {
+    padding: 6px 9px;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 400;
+    border-radius: 7px;
+}
+
+.composer-panel .model-picker-glyph {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+}
+
+.composer-panel .model-picker-item .model-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.composer-panel .model-picker-item:hover {
+    background: var(--bg-hover);
+}
+
+.composer-panel .model-picker-item.active {
+    background: var(--accent-subtle);
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.composer-panel .model-picker-item.active .model-name {
+    font-weight: 600;
+}
+
+.composer-panel .model-picker-item.active .check-icon {
+    color: var(--accent);
+}
+
+.composer-panel .mode-option {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    gap: 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+}
+
+.composer-panel .mode-name {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.composer-panel .mode-description {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.composer-panel .mode-option.selected {
+    background: var(--accent-subtle);
+    border-color: transparent;
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* --- Permission levels (Code mode autonomy) --- */
+.composer-panel .permission-level-picker {
+    margin-top: 2px;
+    padding: 2px 4px 0;
+    border-top: none;
+}
+
+.composer-panel .permission-level-header {
+    padding: 0 6px 4px;
+    font-size: 9.5px;
+}
+
+/* Segmented control: the three autonomy levels share one row instead of
+   three stacked lines — descriptions live in the button tooltips. */
+.composer-panel .permission-level-list {
+    flex-direction: row;
+    gap: 6px;
+}
+
+.composer-panel .permission-level {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 6px 4px;
+    text-align: center;
+}
+
+.composer-panel .permission-level-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.composer-panel .permission-level-desc {
+    display: none;
+}
+
+/* --- Sheet menu rows (+ button) --- */
+.composer-panel .sheet-item {
+    padding: 6px 10px;
+    gap: 10px;
+}
+
+.composer-panel .sheet-item-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+}
+
+.composer-panel .sheet-item-title {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.composer-panel .sheet-item-desc {
+    font-size: 11.5px;
+}
+
+/* --- Model search (shown when the list is long) --- */
+.model-picker-search {
+    padding: 2px 4px 6px;
+}
+
+.model-picker-search-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.model-picker-search-input:focus {
+    border-color: var(--accent);
+}
+
+.model-picker-search-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* --- Widgets inside the sheet --- */
+.composer-panel .ask-user-question {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.composer-panel .approval-title {
+    font-size: 13px;
+}
+
+.composer-panel .approval-why {
+    font-size: 12px;
+}
+
+.composer-panel .approval-cmd {
+    font-size: 11.5px;
+}
+
+/* Keyboard focus inside the composer sheet */
+.composer-panel .model-picker-item:focus,
+.composer-panel .mode-option:focus,
+.composer-panel .sheet-item:focus-visible,
+.composer-panel .permission-level:focus {
+    outline: none;
+    background: var(--bg-hover);
+}

@@ -1,0 +1,707 @@
+/* Theme definitions and light-theme overrides */
+/* ==================== Themes ====================
+   dark-nature (default) = the :root palette above.
+   dark-plain         = same dark, pixel decor hidden.
+   light-nature       = light palette + pixel decor.
+   light-plain        = light palette, no decor. */
+
+/* Plain themes: absolutely no pixel decor — no sprites, bands, grid,
+   bits, backdrop sky or ambient field, in chat AND in overlays
+   (.app-background is the decor clone mounted inside settings/
+   marketplace pages). */
+html[data-theme="dark-plain"] .ambient-glow,
+html[data-theme="dark-plain"] .welcome-heading::before,
+html[data-theme="dark-plain"] .mote-field,
+html[data-theme="dark-plain"] .botanical-layer,
+html[data-theme="dark-plain"] .wildlife-layer,
+html[data-theme="dark-plain"] .app-background,
+html[data-theme="light-plain"] .ambient-glow,
+html[data-theme="light-plain"] .welcome-heading::before,
+html[data-theme="light-plain"] .mote-field,
+html[data-theme="light-plain"] .botanical-layer,
+html[data-theme="light-plain"] .wildlife-layer,
+html[data-theme="light-plain"] .app-background {
+    display: none;
+}
+
+html[data-theme="light-nature"],
+html[data-theme="light-plain"] {
+    /* Deep sage-paper ramp — matte, tinted, low-luminance light theme. */
+    --bg-primary: #d0cdc0;
+    --bg-secondary: #d8d5c9;
+    --bg-tertiary: #e0ddd1;
+    --sidebar-bg: #c8c4b8;
+    --bg-hover: #c4c0b2;
+    --text-primary: #1f211a;
+    --text-secondary: rgba(31,33,26,0.74);
+    --text-tertiary: rgba(31,33,26,0.56);
+    /* Borders must read against #edeae0 surfaces: the old #ccc9bd sat at
+       nearly the same luminance as card backgrounds, making settings
+       frames invisible in light themes. */
+    --border: #a29e8f;
+    --border-hover: #8a8577;
+    --accent: #8bc176;
+    --accent-subtle: rgba(139,193,118,0.20);
+    --bubble-bg: #e0ddd1;
+    --button-bubble: #d8d5c9;
+    --input-bg: #eae7db;
+    --message-bg: #e0ddd1;
+    --surface-elevated: #e0ddd1;
+    color-scheme: light;
+}
+
+/* The ambient field is an opaque gradient — in light themes it must be a
+   soft light field, otherwise its dark colors cover the whole UI. */
+html[data-theme="light-nature"] .ambient-glow,
+html[data-theme="light-plain"] .ambient-glow {
+    background:
+        var(--noise-uri) 0 0 / 180px 180px repeat,
+        radial-gradient(in oklch 120% 90% at 18% 108%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, color-mix(in srgb, var(--accent) 8%, transparent) 38%, color-mix(in srgb, var(--accent) 3%, transparent) 62%, transparent 78%),
+        radial-gradient(in oklch 140% 100% at 85% -12%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 40%, color-mix(in srgb, var(--accent) 3%, transparent) 64%, transparent 80%),
+        radial-gradient(in oklch 90% 60% at 50% 50%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, color-mix(in srgb, var(--accent) 3.5%, transparent) 46%, transparent 70%),
+        linear-gradient(in oklch 165deg,
+            #efe9d8 0%, #e9e2cf 42%, #e2dbc9 76%, #e3e0d2 100%);
+}
+
+/* Light-theme pixel bands: pastel-friendly variants of the aurora tiles. */
+html[data-theme="light-nature"] .pixel-band--a,
+html[data-theme="light-plain"] .pixel-band--a {
+    opacity: .5;
+}
+html[data-theme="light-nature"] .pixel-band--b,
+html[data-theme="light-plain"] .pixel-band--b {
+    opacity: .4;
+}
+html[data-theme="light-nature"] .pixel-band--c,
+html[data-theme="light-plain"] .pixel-band--c {
+    opacity: .45;
+}
+
+/* The pixel sky is a dark image — hide it on light. */
+html[data-theme="light-nature"] .scene-backdrop,
+html[data-theme="light-plain"] .scene-backdrop {
+    display: none;
+}
+
+/* Overlay veil: soft light edges instead of dark vignette. */
+html[data-theme="light-nature"] .app-background-veil,
+html[data-theme="light-plain"] .app-background-veil {
+    background:
+        var(--noise-uri) 0 0 / 180px 180px repeat,
+        radial-gradient(in oklch 120% 90% at 50% 0%, rgba(255, 240, 214, 0.45) 0%, rgba(255, 240, 214, 0.20) 34%, rgba(255, 240, 214, 0.08) 54%, transparent 70%),
+        radial-gradient(in oklch 140% 100% at 50% 110%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 36%, color-mix(in srgb, var(--accent) 3%, transparent) 58%, transparent 74%),
+        radial-gradient(in oklch 60% 45% at 50% 100%, color-mix(in srgb, var(--accent) 13%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 40%, color-mix(in srgb, var(--accent) 2.5%, transparent) 64%, transparent 80%);
+}
+
+/* Code surfaces: dark slate -> soft warm gray with dark text. */
+html[data-theme="light-nature"] .code-block,
+html[data-theme="light-plain"] .code-block,
+html[data-theme="light-nature"] .message-content pre:not(.code-block pre),
+html[data-theme="light-plain"] .message-content pre:not(.code-block pre) {
+    background: #e7e4d8;
+    border-color: var(--border);
+}
+
+/* highlight.js ships a dark palette — remap to readable dark-on-light
+   tones so code stays legible on the soft code surface. */
+html[data-theme="light-nature"] .message-content .hljs,
+html[data-theme="light-plain"] .message-content .hljs { color: #3a3a36 !important; }
+html[data-theme="light-nature"] .message-content .hljs-comment,
+html[data-theme="light-nature"] .message-content .hljs-punctuation,
+html[data-theme="light-nature"] .message-content .hljs-tag,
+html[data-theme="light-plain"] .message-content .hljs-comment,
+html[data-theme="light-plain"] .message-content .hljs-punctuation,
+html[data-theme="light-plain"] .message-content .hljs-tag { color: #8a8a80 !important; }
+html[data-theme="light-nature"] .message-content .hljs-name,
+html[data-theme="light-nature"] .message-content .hljs-strong,
+html[data-theme="light-nature"] .message-content .hljs-quote,
+html[data-theme="light-nature"] .message-content .hljs-template-variable,
+html[data-theme="light-nature"] .message-content .hljs-variable,
+html[data-theme="light-plain"] .message-content .hljs-name,
+html[data-theme="light-plain"] .message-content .hljs-strong,
+html[data-theme="light-plain"] .message-content .hljs-quote,
+html[data-theme="light-plain"] .message-content .hljs-template-variable,
+html[data-theme="light-plain"] .message-content .hljs-variable { color: #8a5a00 !important; }
+html[data-theme="light-nature"] .message-content .hljs-title,
+html[data-theme="light-nature"] .message-content .hljs-type,
+html[data-theme="light-nature"] .message-content .hljs-symbol,
+html[data-theme="light-nature"] .message-content .hljs-bullet,
+html[data-theme="light-nature"] .message-content .hljs-subst,
+html[data-theme="light-plain"] .message-content .hljs-title,
+html[data-theme="light-plain"] .message-content .hljs-type,
+html[data-theme="light-plain"] .message-content .hljs-symbol,
+html[data-theme="light-plain"] .message-content .hljs-bullet,
+html[data-theme="light-plain"] .message-content .hljs-subst { color: #1f5f9e !important; }
+html[data-theme="light-nature"] .message-content .hljs-literal,
+html[data-theme="light-nature"] .message-content .hljs-number,
+html[data-theme="light-plain"] .message-content .hljs-literal,
+html[data-theme="light-plain"] .message-content .hljs-number { color: #0b5cad !important; }
+html[data-theme="light-nature"] .message-content .hljs-keyword,
+html[data-theme="light-nature"] .message-content .hljs-selector-tag,
+html[data-theme="light-nature"] .message-content .hljs-built_in,
+html[data-theme="light-plain"] .message-content .hljs-keyword,
+html[data-theme="light-plain"] .message-content .hljs-selector-tag,
+html[data-theme="light-plain"] .message-content .hljs-built_in { color: #b3243a !important; }
+html[data-theme="light-nature"] .message-content .hljs-string,
+html[data-theme="light-nature"] .message-content .hljs-doctag,
+html[data-theme="light-nature"] .message-content .hljs-regexp,
+html[data-theme="light-nature"] .message-content .hljs-link,
+html[data-theme="light-plain"] .message-content .hljs-string,
+html[data-theme="light-plain"] .message-content .hljs-doctag,
+html[data-theme="light-plain"] .message-content .hljs-regexp,
+html[data-theme="light-plain"] .message-content .hljs-link { color: #146c2e !important; }
+html[data-theme="light-nature"] .message-content .hljs-attr,
+html[data-theme="light-nature"] .message-content .hljs-selector-attr,
+html[data-theme="light-nature"] .message-content .hljs-selector-pseudo,
+html[data-theme="light-nature"] .message-content .hljs-selector-id,
+html[data-theme="light-nature"] .message-content .hljs-class,
+html[data-theme="light-nature"] .message-content .hljs-selector-class,
+html[data-theme="light-nature"] .message-content .hljs-meta,
+html[data-theme="light-nature"] .message-content .hljs-function,
+html[data-theme="light-nature"] .message-content .hljs-params,
+html[data-theme="light-plain"] .message-content .hljs-attr,
+html[data-theme="light-plain"] .message-content .hljs-selector-attr,
+html[data-theme="light-plain"] .message-content .hljs-selector-pseudo,
+html[data-theme="light-plain"] .message-content .hljs-selector-id,
+html[data-theme="light-plain"] .message-content .hljs-class,
+html[data-theme="light-plain"] .message-content .hljs-selector-class,
+html[data-theme="light-plain"] .message-content .hljs-meta,
+html[data-theme="light-plain"] .message-content .hljs-function,
+html[data-theme="light-plain"] .message-content .hljs-params { color: #6f42a8 !important; }
+
+/* Paste preview modal: dark card -> light card. */
+html[data-theme="light-nature"] .paste-preview-modal,
+html[data-theme="light-plain"] .paste-preview-modal {
+    background: var(--bg-secondary);
+    border-color: var(--border);
+}
+html[data-theme="light-nature"] .paste-preview-title,
+html[data-theme="light-plain"] .paste-preview-title { color: var(--text-primary); }
+html[data-theme="light-nature"] .paste-chip-meta,
+html[data-theme="light-plain"] .paste-chip-meta { color: var(--text-tertiary); }
+html[data-theme="light-nature"] .paste-preview-body,
+html[data-theme="light-plain"] .paste-preview-body,
+html[data-theme="light-nature"] .paste-preview-text,
+html[data-theme="light-plain"] .paste-preview-text { color: var(--text-primary); }
+
+/* White-alpha fills are invisible on light — remap to ink alpha. */
+html[data-theme="light-nature"] .ws-field select,
+html[data-theme="light-nature"] .ws-field select:hover,
+html[data-theme="light-nature"] .ws-field select:focus,
+html[data-theme="light-nature"] .ws-folder-add,
+html[data-theme="light-nature"] .ws-folder-add:hover,
+html[data-theme="light-nature"] .ws-folder-add:focus,
+html[data-theme="light-plain"] .ws-field select,
+html[data-theme="light-plain"] .ws-field select:hover,
+html[data-theme="light-plain"] .ws-field select:focus,
+html[data-theme="light-plain"] .ws-folder-add,
+html[data-theme="light-plain"] .ws-folder-add:hover,
+html[data-theme="light-plain"] .ws-folder-add:focus {
+    background-color: rgba(30, 30, 26, 0.045);
+}
+
+/* Composer picker triggers: hardcoded dark gray -> theme surfaces. */
+html[data-theme="light-nature"] .model-picker-trigger,
+html[data-theme="light-plain"] .model-picker-trigger,
+html[data-theme="light-nature"] .mode-picker-trigger,
+html[data-theme="light-plain"] .mode-picker-trigger {
+    background: var(--bg-tertiary);
+    border-color: var(--border);
+    box-shadow: 0 1px 3px rgba(30, 30, 26, 0.08);
+}
+html[data-theme="light-nature"] .model-picker-trigger:hover,
+html[data-theme="light-plain"] .model-picker-trigger:hover,
+html[data-theme="light-nature"] .mode-picker-trigger:hover,
+html[data-theme="light-plain"] .mode-picker-trigger:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+}
+html[data-theme="light-nature"] #current-model-name,
+html[data-theme="light-plain"] #current-model-name {
+    color: var(--text-secondary);
+}
+
+/* Thinking-effort trigger: same surface as the picker triggers. */
+html[data-theme="light-nature"] .thinking-effort-trigger,
+html[data-theme="light-plain"] .thinking-effort-trigger {
+    background: var(--bg-tertiary);
+    border-color: var(--border);
+    box-shadow: 0 1px 3px rgba(30, 30, 26, 0.08);
+}
+html[data-theme="light-nature"] .thinking-effort-trigger:hover,
+html[data-theme="light-plain"] .thinking-effort-trigger:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+}
+
+/* User bubble + inline code: hardcoded dark -> soft light surfaces. */
+html[data-theme="light-nature"] .message.user .message-content,
+html[data-theme="light-plain"] .message.user .message-content {
+    background: var(--button-bubble);
+    color: var(--text-primary);
+}
+html[data-theme="light-nature"] .message-content p code,
+html[data-theme="light-nature"] .message-content li code,
+html[data-theme="light-nature"] .message-content .inline-code,
+html[data-theme="light-plain"] .message-content p code,
+html[data-theme="light-plain"] .message-content li code,
+html[data-theme="light-plain"] .message-content .inline-code {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Nav icons are white PNG glyphs — invert them for light surfaces.
+   The Extensions icon is an inline SVG stroked with currentColor, which
+   already adapts to the theme — inverting it too would make it invisible.
+   Specificity beats the rail drop-shadow rule. */
+html[data-theme="light-nature"] .sidebar .nav-icon:not(.nav-icon-vector),
+html[data-theme="light-plain"] .sidebar .nav-icon:not(.nav-icon-vector),
+html[data-theme="light-nature"] .workspace-icon,
+html[data-theme="light-plain"] .workspace-icon {
+    filter: invert(1) drop-shadow(0 1px 3px rgba(30, 30, 26, 0.30));
+}
+
+/* Settings cards: dark translucent glass -> soft light cards. */
+html[data-theme="light-nature"] .settings-section,
+html[data-theme="light-plain"] .settings-section,
+html[data-theme="light-nature"] .settings-config-section,
+html[data-theme="light-plain"] .settings-config-section {
+    background: var(--bg-tertiary);
+    border-color: var(--border);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 30px rgba(30, 30, 26, 0.10);
+}
+
+/* White-alpha fills are invisible on light — remap key surfaces to ink. */
+html[data-theme="light-nature"] .settings-model-card,
+html[data-theme="light-plain"] .settings-model-card,
+html[data-theme="light-nature"] .settings-profile-card,
+html[data-theme="light-plain"] .settings-profile-card,
+html[data-theme="light-nature"] .settings-model-card-stat,
+html[data-theme="light-plain"] .settings-model-card-stat,
+html[data-theme="light-nature"] .settings-text-input,
+html[data-theme="light-plain"] .settings-text-input,
+html[data-theme="light-nature"] .settings-number-input,
+html[data-theme="light-plain"] .settings-number-input,
+html[data-theme="light-nature"] .settings-select,
+html[data-theme="light-plain"] .settings-select,
+html[data-theme="light-nature"] .attached-file-card,
+html[data-theme="light-plain"] .attached-file-card,
+html[data-theme="light-nature"] .ask-user-card,
+html[data-theme="light-plain"] .ask-user-card,
+html[data-theme="light-nature"] .mp-chip,
+html[data-theme="light-plain"] .mp-chip {
+    background: rgba(30, 30, 26, 0.04);
+    border-color: var(--border);
+}
+html[data-theme="light-nature"] .settings-model-card:hover,
+html[data-theme="light-plain"] .settings-model-card:hover,
+html[data-theme="light-nature"] .settings-profile-card:hover,
+html[data-theme="light-plain"] .settings-profile-card:hover {
+    background: rgba(30, 30, 26, 0.06);
+}
+
+/* Toggles: the off-state track is a white-alpha fill — invisible on the
+   sage surfaces. Give it an ink-alpha track + hairline so on/off reads. */
+html[data-theme="light-nature"] .settings-toggle-label,
+html[data-theme="light-plain"] .settings-toggle-label {
+    background: rgba(32, 34, 26, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(32, 34, 26, 0.10);
+}
+html[data-theme="light-nature"] .settings-toggle-label:before,
+html[data-theme="light-plain"] .settings-toggle-label:before {
+    background: #f5f3ec;
+    box-shadow: 0 1px 2px rgba(32, 34, 26, 0.25);
+}
+html[data-theme="light-nature"] .settings-toggle-checkbox:checked + .settings-toggle-label:before,
+html[data-theme="light-plain"] .settings-toggle-checkbox:checked + .settings-toggle-label:before {
+    background: #2a2721;
+}
+/* Other switch tracks keyed off --border/--bg-hover are already visible;
+   keep their checked knob dark for contrast on the light-green track. */
+
+/* Shadows: replace harsh black drop-shadows with soft warm-ink ones.
+   (.composer-panel excluded — it uses a top-only ::before fade instead,
+   a box-shadow would bleed onto the input bar.) */
+html[data-theme="light-nature"] .model-picker-popover,
+html[data-theme="light-plain"] .model-picker-popover,
+html[data-theme="light-nature"] .mode-picker-popover,
+html[data-theme="light-plain"] .mode-picker-popover,
+html[data-theme="light-nature"] .modal,
+html[data-theme="light-plain"] .modal,
+html[data-theme="light-nature"] .delete-modal,
+html[data-theme="light-plain"] .delete-modal,
+html[data-theme="light-nature"] .paste-preview-modal,
+html[data-theme="light-plain"] .paste-preview-modal,
+html[data-theme="light-nature"] .webpage-card,
+html[data-theme="light-plain"] .webpage-card,
+html[data-theme="light-nature"] .mp-card,
+html[data-theme="light-plain"] .mp-card,
+html[data-theme="light-nature"] .attached-file-card,
+html[data-theme="light-plain"] .attached-file-card,
+html[data-theme="light-nature"] .ntf-card,
+html[data-theme="light-plain"] .ntf-card,
+
+html[data-theme="light-nature"] .sidebar.rail.panel-open,
+html[data-theme="light-plain"] .sidebar.rail.panel-open,
+html[data-theme="light-nature"] .context-menu,
+html[data-theme="light-plain"] .context-menu,
+html[data-theme="light-nature"] .model-dropdown,
+html[data-theme="light-plain"] .model-dropdown,
+html[data-theme="light-nature"] .search-dropdown,
+html[data-theme="light-plain"] .search-dropdown,
+html[data-theme="light-nature"] .settings-info-tip,
+html[data-theme="light-plain"] .settings-info-tip,
+html[data-theme="light-nature"] .settings-toast,
+html[data-theme="light-plain"] .settings-toast,
+html[data-theme="light-nature"] .settings-modal,
+html[data-theme="light-plain"] .settings-modal,
+html[data-theme="light-nature"] .conv-menu,
+html[data-theme="light-plain"] .conv-menu,
+html[data-theme="light-nature"] .ws-modal,
+html[data-theme="light-plain"] .ws-modal,
+html[data-theme="light-nature"] .approval-menu,
+html[data-theme="light-plain"] .approval-menu {
+    box-shadow: 0 14px 36px rgba(32, 34, 26, 0.10), 0 2px 8px rgba(32, 34, 26, 0.05);
+}
+
+/* Composer panel: no elevation effects in light themes either. */
+html[data-theme="light-nature"] .input-wrapper:focus-within .composer-panel,
+html[data-theme="light-plain"] .input-wrapper:focus-within .composer-panel {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Scrollbar thumb: white-alpha -> ink-alpha on light. */
+html[data-theme="light-nature"] .settings-page-content,
+html[data-theme="light-plain"] .settings-page-content,
+html[data-theme="light-nature"] .marketplace-content,
+html[data-theme="light-plain"] .marketplace-content {
+    scrollbar-color: rgba(30, 30, 26, 0.18) transparent;
+}
+
+/* Light theme: literal rgba(255,255,255,…) hairlines become invisible —
+   remap the main surfaces to the semantic border token. */
+html[data-theme="light-nature"] .input-wrapper,
+html[data-theme="light-plain"] .input-wrapper,
+html[data-theme="light-nature"] .composer-panel,
+html[data-theme="light-plain"] .composer-panel,
+html[data-theme="light-nature"] .model-picker-popover,
+html[data-theme="light-plain"] .model-picker-popover,
+html[data-theme="light-nature"] .mode-picker-popover,
+html[data-theme="light-plain"] .mode-picker-popover,
+html[data-theme="light-nature"] .sheet-item,
+html[data-theme="light-plain"] .sheet-item,
+html[data-theme="light-nature"] .permission-level,
+html[data-theme="light-plain"] .permission-level,
+html[data-theme="light-nature"] .settings-page,
+html[data-theme="light-plain"] .settings-page,
+html[data-theme="light-nature"] .input-wrapper:focus-within,
+html[data-theme="light-plain"] .input-wrapper:focus-within,
+html[data-theme="light-nature"] .input-wrapper:has(.composer-panel:not(.hidden)):focus-within,
+html[data-theme="light-plain"] .input-wrapper:has(.composer-panel:not(.hidden)):focus-within,
+html[data-theme="light-nature"] .input-wrapper:has(.composer-panel:not(.hidden)):focus-within .composer-panel,
+html[data-theme="light-plain"] .input-wrapper:has(.composer-panel:not(.hidden)):focus-within .composer-panel {
+    border-color: var(--border);
+}
+
+/* Composer pill: pure light surfaces read harsh — give it a soft
+   sage gradient, a top inner highlight and a gentle drop shadow so it
+   sits elevated above the chat instead of glowing. */
+html[data-theme="light-nature"] .input-wrapper,
+html[data-theme="light-plain"] .input-wrapper {
+    background: linear-gradient(180deg, #eae7db 0%, #dfdccf 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 28px rgba(30, 30, 26, 0.13);
+}
+html[data-theme="light-nature"] .composer-panel,
+html[data-theme="light-plain"] .composer-panel {
+    background: linear-gradient(180deg, #ebe8dc 0%, #e3e0d4 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 -8px 28px rgba(30, 30, 26, 0.16);
+}
+
+/* Remaining literal hairlines (white-alpha / #4a4a4a) on settings, GPU
+   and workspace surfaces are invisible on the sage paper background —
+   remap them to the semantic border token. */
+html[data-theme="light-nature"] .gpu-alloc-idle,
+html[data-theme="light-plain"] .gpu-alloc-idle,
+html[data-theme="light-nature"] .gpu-alloc-row,
+html[data-theme="light-plain"] .gpu-alloc-row,
+html[data-theme="light-nature"] .gpu-card,
+html[data-theme="light-plain"] .gpu-card,
+html[data-theme="light-nature"] .gpu-device-option,
+html[data-theme="light-plain"] .gpu-device-option,
+html[data-theme="light-nature"] .gpu-metric,
+html[data-theme="light-plain"] .gpu-metric,
+html[data-theme="light-nature"] .gpu-report,
+html[data-theme="light-plain"] .gpu-report,
+html[data-theme="light-nature"] .gpu-runtime-chip-off,
+html[data-theme="light-plain"] .gpu-runtime-chip-off,
+html[data-theme="light-nature"] .gpu-runtimes,
+html[data-theme="light-plain"] .gpu-runtimes,
+html[data-theme="light-nature"] .gpu-status-badge,
+html[data-theme="light-plain"] .gpu-status-badge,
+html[data-theme="light-nature"] .settings-back-btn,
+html[data-theme="light-plain"] .settings-back-btn,
+html[data-theme="light-nature"] .settings-badge-muted,
+html[data-theme="light-plain"] .settings-badge-muted,
+html[data-theme="light-nature"] .settings-btn-secondary,
+html[data-theme="light-plain"] .settings-btn-secondary,
+html[data-theme="light-nature"] .settings-danger-zone,
+html[data-theme="light-plain"] .settings-danger-zone,
+html[data-theme="light-nature"] .settings-global-context,
+html[data-theme="light-plain"] .settings-global-context,
+html[data-theme="light-nature"] .settings-model-card-meta,
+html[data-theme="light-plain"] .settings-model-card-meta,
+html[data-theme="light-nature"] .settings-profile-params,
+html[data-theme="light-plain"] .settings-profile-params,
+html[data-theme="light-nature"] .settings-textarea,
+html[data-theme="light-plain"] .settings-textarea,
+html[data-theme="light-nature"] .thinking-effort-trigger,
+html[data-theme="light-plain"] .thinking-effort-trigger,
+html[data-theme="light-nature"] .mode-picker-trigger,
+html[data-theme="light-plain"] .mode-picker-trigger,
+html[data-theme="light-nature"] .model-picker-trigger,
+html[data-theme="light-plain"] .model-picker-trigger,
+html[data-theme="light-nature"] .model-picker-footer,
+html[data-theme="light-plain"] .model-picker-footer,
+html[data-theme="light-nature"] .paste-preview-header,
+html[data-theme="light-plain"] .paste-preview-header,
+html[data-theme="light-nature"] .workspace-chats,
+html[data-theme="light-plain"] .workspace-chats,
+html[data-theme="light-nature"] .ws-field textarea,
+html[data-theme="light-plain"] .ws-field textarea,
+html[data-theme="light-nature"] .ws-folder-add,
+html[data-theme="light-plain"] .ws-folder-add,
+html[data-theme="light-nature"] .ws-modal-danger,
+html[data-theme="light-plain"] .ws-modal-danger {
+    border-color: var(--border);
+}
+html[data-theme="light-nature"] .settings-btn-secondary:hover,
+html[data-theme="light-plain"] .settings-btn-secondary:hover,
+html[data-theme="light-nature"] .thinking-effort-trigger:hover,
+html[data-theme="light-plain"] .thinking-effort-trigger:hover,
+html[data-theme="light-nature"] .mode-picker-trigger:hover,
+html[data-theme="light-plain"] .mode-picker-trigger:hover,
+html[data-theme="light-nature"] .model-picker-trigger:hover,
+html[data-theme="light-plain"] .model-picker-trigger:hover,
+html[data-theme="light-nature"] .ws-folder-add:hover,
+html[data-theme="light-plain"] .ws-folder-add:hover,
+html[data-theme="light-nature"] .settings-textarea:hover,
+html[data-theme="light-plain"] .settings-textarea:hover,
+html[data-theme="light-nature"] .ws-field textarea:hover,
+html[data-theme="light-plain"] .ws-field textarea:hover {
+    border-color: var(--border-hover);
+}
+
+/* Composer focus ring: dark halo -> light-appropriate ring, layered on
+   top of the resting elevation shadow. */
+html[data-theme="light-nature"] .input-wrapper:focus-within,
+html[data-theme="light-plain"] .input-wrapper:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 28px rgba(30, 30, 26, 0.13),
+        0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Light theme: pastel-on-pastel accents used across Settings cards were
+   unreadable (light green #a9d394, amber #fbbf24, red #ff8a80 on the sage
+   surfaces). Deepen them to ink-toned variants that keep the hue. */
+html[data-theme="light-nature"] .settings-badge,
+html[data-theme="light-plain"] .settings-badge {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: color-mix(in srgb, var(--accent) 55%, #1f211a);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+html[data-theme="light-nature"] .settings-badge-warn,
+html[data-theme="light-plain"] .settings-badge-warn {
+    background: rgba(150, 100, 20, 0.10);
+    color: #8a5f10;
+    border-color: rgba(150, 100, 20, 0.30);
+}
+html[data-theme="light-nature"] .settings-back-link,
+html[data-theme="light-plain"] .settings-back-link,
+html[data-theme="light-nature"] .settings-link-btn,
+html[data-theme="light-plain"] .settings-link-btn {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    color: color-mix(in srgb, var(--accent) 55%, #1f211a);
+}
+html[data-theme="light-nature"] .settings-back-link:hover,
+html[data-theme="light-plain"] .settings-back-link:hover,
+html[data-theme="light-nature"] .settings-link-btn:hover,
+html[data-theme="light-plain"] .settings-link-btn:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: color-mix(in srgb, var(--accent) 45%, #1f211a);
+}
+html[data-theme="light-nature"] .settings-btn-danger,
+html[data-theme="light-plain"] .settings-btn-danger {
+    background: rgba(178, 60, 52, 0.08);
+    color: #a83a30;
+    border-color: rgba(178, 60, 52, 0.32);
+}
+html[data-theme="light-nature"] .settings-btn-danger:hover,
+html[data-theme="light-plain"] .settings-btn-danger:hover {
+    background: rgba(178, 60, 52, 0.16);
+    border-color: rgba(178, 60, 52, 0.5);
+    color: #8f2f26;
+}
+html[data-theme="light-nature"] .settings-danger-title,
+html[data-theme="light-plain"] .settings-danger-title {
+    color: #a83a30;
+}
+html[data-theme="light-nature"] .settings-danger-row,
+html[data-theme="light-plain"] .settings-danger-row {
+    border-top-color: rgba(30, 30, 26, 0.08);
+}
+html[data-theme="light-nature"] .settings-danger-section,
+html[data-theme="light-plain"] .settings-danger-section {
+    border-color: rgba(178, 60, 52, 0.28);
+}
+html[data-theme="light-nature"] .settings-config-footer,
+html[data-theme="light-plain"] .settings-config-footer {
+    background: linear-gradient(to bottom, transparent, var(--bg-primary, #edeae0) 30%);
+}
+/* GPU cards / alloc rows / device options: same white-alpha problem. */
+html[data-theme="light-nature"] .gpu-card,
+html[data-theme="light-plain"] .gpu-card,
+html[data-theme="light-nature"] .gpu-alloc,
+html[data-theme="light-plain"] .gpu-alloc,
+html[data-theme="light-nature"] .gpu-alloc-row,
+html[data-theme="light-plain"] .gpu-alloc-row,
+html[data-theme="light-nature"] .gpu-device-option,
+html[data-theme="light-plain"] .gpu-device-option,
+html[data-theme="light-nature"] .gpu-metric,
+html[data-theme="light-plain"] .gpu-metric {
+    background: rgba(30, 30, 26, 0.045);
+    border-color: var(--border);
+}
+html[data-theme="light-nature"] .gpu-status-badge.gpu-status-ready,
+html[data-theme="light-plain"] .gpu-status-badge.gpu-status-ready {
+    color: #3f7d33;
+    border-color: rgba(63, 125, 51, 0.35);
+    background: rgba(63, 125, 51, 0.10);
+}
+html[data-theme="light-nature"] .gpu-status-badge.gpu-status-busy,
+html[data-theme="light-plain"] .gpu-status-badge.gpu-status-busy {
+    color: #8a5f10;
+    border-color: rgba(150, 100, 20, 0.35);
+    background: rgba(150, 100, 20, 0.10);
+}
+html[data-theme="light-nature"] .gpu-status-badge.gpu-status-unavailable,
+html[data-theme="light-plain"] .gpu-status-badge.gpu-status-unavailable {
+    color: #a83a30;
+    border-color: rgba(178, 60, 52, 0.35);
+    background: rgba(178, 60, 52, 0.10);
+}
+html[data-theme="light-nature"] .gpu-vram-bar,
+html[data-theme="light-plain"] .gpu-vram-bar {
+    background: rgba(30, 30, 26, 0.12);
+}
+
+/* Theme swipe switch: iOS-style pill, drag or click either half. */
+.theme-swipe {
+    position: relative;
+    display: flex;
+    width: 230px;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: none;
+}
+.theme-swipe:active { cursor: grabbing; }
+.theme-swipe-thumb {
+    position: absolute;
+    top: 4px; bottom: 4px; left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+}
+.theme-swipe-opt {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color .2s ease;
+}
+.theme-swipe-opt.active { color: var(--accent); }
+
+/* Pixel wildlife picker: one card per species with a live-rendered
+   pixel preview (generated from the animal samplers — no image assets). */
+.wildlife-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+.wildlife-card {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 10px 8px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.wildlife-card:hover { background: var(--bg-hover); transform: translateY(-1px); }
+.wildlife-card input {
+    position: absolute; opacity: 0; pointer-events: none;
+}
+.wildlife-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-subtle);
+}
+.wildlife-preview {
+    width: 100%; aspect-ratio: 1;
+    image-rendering: pixelated;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background:
+        repeating-conic-gradient(rgba(127,127,127,.08) 0% 25%, transparent 0% 50%) 0 0 / 12px 12px,
+        var(--bg-secondary, rgba(127,127,127,.06));
+    display: block;
+}
+.wildlife-card.selected .wildlife-preview { border-color: var(--accent); }
+.wildlife-name { font-size: 12px; font-weight: 500; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#attachments-container {
+    opacity: 0;
+    pointer-events: none;
+}

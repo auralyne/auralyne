@@ -1,0 +1,214 @@
+/* Extensions marketplace, skeletons, theme wipe */
+/* ===== Extensions marketplace (skills / MCP / packs / tools) ===== */
+.mp-ext-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.mp-ext-title { margin: 0 0 4px; font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.mp-ext-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.mp-ext-search {
+    display: flex; align-items: center; gap: 9px; padding: 9px 14px;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--bg-tertiary);
+    color: var(--text-tertiary); transition: border-color .15s;
+}
+.mp-ext-search:focus-within { border-color: var(--accent); }
+.mp-ext-search .mp-ico { width: 16px; height: 16px; flex-shrink: 0; }
+.mp-ext-search input {
+    flex: 1; background: none; border: none; outline: none; color: var(--text-primary);
+    font-size: 13.5px; font-family: inherit;
+}
+.mp-ext-search input::placeholder { color: var(--text-tertiary); }
+.mp-ext-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mp-ext-chip {
+    border: 1px solid var(--border); border-radius: 999px; padding: 5px 13px;
+    background: var(--bg-tertiary); color: var(--text-secondary); font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: all .15s; font-family: inherit;
+}
+.mp-ext-chip:hover { border-color: var(--border-hover); color: var(--text-primary); }
+.mp-ext-chip.on { background: var(--accent-subtle); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.mp-ext-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+    gap: 16px; margin-bottom: 8px; align-items: stretch;
+}
+.mp-ext-card {
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    background: var(--bg-tertiary); display: flex; flex-direction: column;
+    transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.mp-ext-card:hover { transform: translateY(-3px); border-color: var(--border-hover); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.mp-ext-art {
+    height: 110px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+}
+.mp-ext-logo {
+    height: 110px; display: flex; align-items: center; justify-content: center;
+    background: #0d0d0d; padding: 18px;
+}
+.mp-ext-logo img { width: 100%; height: 100%; max-width: 88px; max-height: 88px; object-fit: contain; }
+.mp-ext-art-img { background: #0d0d0d; }
+.mp-ext-art-img img { width: 100%; height: 100%; object-fit: cover; }
+.mp-ext-art-icon { width: 44px; height: 44px; color: rgba(255,255,255,0.85); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
+.mp-ext-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.mp-ext-tags { display: flex; align-items: center; gap: 7px; }
+.mp-ext-tags .mp-ext-status { margin-left: auto; max-width: 130px; }
+.mp-ext-kind {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 2px 8px; border-radius: 6px;
+}
+.mp-ext-kind.k-skill { background: color-mix(in srgb, var(--accent) 16%, transparent); color: #9fd48d; }
+.mp-ext-kind.k-mcp { background: rgba(96,165,250,0.16); color: #93c5fd; }
+.mp-ext-kind.k-pack { background: rgba(251,191,36,0.16); color: #fcd34d; }
+.mp-ext-kind.k-tool { background: rgba(167,139,250,0.16); color: #c4b5fd; }
+.mp-ext-ver { font-size: 10.5px; color: var(--text-tertiary); font-weight: 600; }
+.mp-ext-name { color: var(--text-primary); font-size: 15px; font-weight: 650; }
+.mp-ext-desc {
+    margin: 0; font-size: 12px; color: var(--text-secondary); line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 54px;
+}
+.mp-ext-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px; min-height: 32px; }
+.mp-ext-status { font-size: 11px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+.mp-ext-status.on { color: #6ee7b7; }
+.mp-ext-status.off { color: var(--text-tertiary); }
+.mp-ext-status.warn { color: #fcd34d; }
+.mp-ext-status.err { color: #f87171; }
+.mp-ext-tokens { font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.mp-ext-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
+.mp-ext-actions .mp-btn { padding: 4px 10px; font-size: 11.5px; white-space: nowrap; }
+.mp-ext-actions .mp-btn-primary { padding: 4px 12px; }
+.mp-ext-uninstall { color: var(--text-tertiary); }
+.mp-ext-uninstall:hover { color: #f87171; border-color: rgba(248,113,113,0.4); }
+.mp-ext-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 14px; }
+.mp-ext-manage { padding: 5px 12px; font-size: 12px; }
+
+/* ===== Generic skeleton system =====
+   Reusable shimmer placeholders for any async content.
+   Slow sweep (1.6s) — calm, not distracting. */
+.aur-skel {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+}
+.aur-skel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255,255,255,0.06) 45%,
+        rgba(255,255,255,0.10) 50%,
+        rgba(255,255,255,0.06) 55%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: aurSkelSweep 1.6s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes aurSkelSweep {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* Text-line skeletons (paragraph / list rows) */
+.aur-skel-line {
+    height: 12px;
+    margin: 7px 0;
+    border-radius: 6px;
+}
+.aur-skel-line.short { width: 55%; }
+.aur-skel-line.medium { width: 75%; }
+.aur-skel-line.long { width: 92%; }
+
+/* Card / block skeleton */
+.aur-skel-card {
+    height: 96px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+}
+
+/* Conversation-list row: avatar dot + two text lines */
+.aur-skel-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    margin: 2px 0;
+    border-radius: 10px;
+}
+.aur-skel-row .aur-skel-dot {
+    width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+}
+.aur-skel-row .aur-skel-lines { flex: 1; min-width: 0; }
+
+/* Avatar / icon circle */
+.aur-skel-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+/* Pill / button-shaped skeleton */
+.aur-skel-pill {
+    height: 28px;
+    width: 110px;
+    border-radius: 999px;
+}
+
+/* Message bubble skeleton (chat area) */
+.aur-skel-msg {
+    max-width: 72%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    margin: 10px 0;
+}
+.aur-skel-msg.user { margin-left: auto; border-bottom-right-radius: 4px; }
+.aur-skel-msg.assistant { border-bottom-left-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .aur-skel::after { animation: none; opacity: 0; }
+    .aur-skel { background: var(--bg-hover); }
+}
+
+/* No mount animation: any opacity fade lets the bare --bg-primary body
+   show through for ~0.3s before the opaque ambient decor settles — a
+   visible flicker on every tab switch. The garden is already grown
+   (no reveal replay), so an instant swap reads as a clean tab change.
+   Only `left` transitions, tracking the sidebar's own 0.22s pace. */
+.settings-page, .marketplace-page, .skills-page {
+    transition: left 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-page, .marketplace-page, .skills-page { transition: none; }
+    .sidebar { transition: none; }
+    .message.user:first-of-type { animation: none; }
+    .attached-file-card, .image-attachment, .folder-attachment { animation: none; }
+}
+
+/* ===== Theme-change gradient wipe =====
+   A soft diagonal sage gradient sweeps across the viewport when the
+   theme flips, masking the instant CSS-variable swap underneath.
+   pointer-events:none, ~700ms, reduced-motion safe. */
+.theme-wipe {
+    position: fixed;
+    inset: -15%;
+    z-index: 5000;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(42% 55% at 28% 38%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+        radial-gradient(42% 55% at 72% 62%, color-mix(in srgb, var(--text-primary) 8%, transparent), transparent 70%),
+        linear-gradient(112deg,
+            transparent 18%,
+            color-mix(in srgb, var(--accent) 7%, transparent) 40%,
+            color-mix(in srgb, var(--text-primary) 10%, transparent) 50%,
+            color-mix(in srgb, var(--accent) 7%, transparent) 60%,
+            transparent 82%);
+}
+.theme-wipe.play {
+    animation: themeWipe .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes themeWipe {
+    0%   { opacity: 0; transform: translateX(-16%) scale(1.03); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translateX(16%) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .theme-wipe.play { animation: none; }
+}

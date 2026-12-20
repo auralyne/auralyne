@@ -1,0 +1,431 @@
+/* Skills widgets: files list, modals, import view, slash menu, light tweaks, API settings */
+/* Files list */
+.sk-files {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.sk-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+}
+
+.sk-file:hover {
+    background: var(--bg-hover);
+}
+
+.sk-file-icon { flex-shrink: 0; }
+
+.sk-file-name {
+    flex: 1;
+    color: var(--text-primary);
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sk-file-view,
+.sk-file-del {
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.sk-file-view:hover { color: var(--accent); background: var(--accent-subtle); }
+.sk-file-del:hover { color: #e0705f; background: rgba(224, 112, 95, 0.12); }
+
+/* Modals */
+.sk-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 400;
+    animation: skFadeIn 0.15s ease-out;
+}
+
+@keyframes skFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sk-modal {
+    width: min(560px, 92vw);
+    max-height: 84vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    animation: skModalIn 0.18s ease-out;
+}
+
+.sk-modal-wide {
+    width: min(760px, 94vw);
+}
+
+@keyframes skModalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sk-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sk-modal-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: ui-monospace, monospace;
+    word-break: break-all;
+}
+
+.sk-modal-x {
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    line-height: 1;
+}
+
+.sk-modal-x:hover { color: var(--text-primary); background: var(--bg-hover); }
+
+.sk-modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.sk-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sk-modal-form input,
+.sk-modal-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+    outline: none;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.sk-modal-form input:focus,
+.sk-modal-form textarea:focus {
+    border-color: var(--accent);
+}
+
+.sk-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+}
+
+.sk-modal-form .sk-modal-actions {
+    padding: 0;
+    border-top: none;
+}
+
+/* Import view */
+.sk-import h2 {
+    font-size: 20px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+}
+
+.sk-import-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0 0 18px;
+}
+
+.sk-import-sources {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.sk-import-or {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.sk-import-actions {
+    margin-top: 18px;
+}
+
+.sk-overwrite {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 14px;
+    cursor: pointer;
+}
+
+/* Import candidates */
+.sk-candidate {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.sk-candidate-error {
+    border-color: rgba(224, 112, 95, 0.4);
+}
+
+.sk-candidate-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.sk-candidate-name {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+.sk-candidate-id {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    font-family: ui-monospace, monospace;
+    margin-top: 2px;
+}
+
+.sk-candidate-id em {
+    color: #e6be78;
+    font-style: normal;
+}
+
+.sk-candidate-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+
+.sk-candidate-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+}
+
+.sk-issues {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 12px;
+}
+
+.sk-issues-error { color: #e0705f; }
+.sk-issues-warn { color: #e6be78; }
+
+.sk-candidate-files {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.sk-candidate-files summary {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sk-candidate-files ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+}
+
+/* Empty / error states */
+.sk-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-tertiary);
+    font-size: 14px;
+}
+
+.sk-empty-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+
+.sk-error {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: rgba(224, 112, 95, 0.1);
+    border: 1px solid rgba(224, 112, 95, 0.3);
+    color: #e0705f;
+    font-size: 13px;
+}
+
+/* "/" slash menu (floating above the composer) */
+.skill-menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+    z-index: 60;
+    animation: composerSheetExpand 0.15s ease-out;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.skill-menu.hidden { display: none !important; }
+
+.skill-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.skill-menu-item:hover,
+.skill-menu-item.active {
+    background: var(--accent-subtle);
+}
+
+.skill-menu-cmd {
+    font-family: ui-monospace, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: fit-content;
+}
+
+.skill-menu-kind {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1px 7px;
+    flex-shrink: 0;
+}
+
+.skill-menu-desc {
+    color: var(--text-secondary);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Light theme tweaks for skills page surfaces */
+html[data-theme="light-nature"] .skills-content,
+html[data-theme="light-plain"] .skills-content {
+    scrollbar-color: rgba(30, 30, 26, 0.18) transparent;
+}
+
+/* ----- Auralyne API settings ----- */
+.settings-subtitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 14px 0 6px;
+}
+
+.settings-hint-error {
+    color: #d06060;
+}
+
+.api-scopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 4px 12px;
+    margin: 8px 0 12px;
+}
+
+.api-scope {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.api-log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.api-log-table th,
+.api-log-table td {
+    text-align: left;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.15);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.api-log-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.api-log-error { color: #d06060; font-weight: 600; }
+.api-log-warn { color: #d0a060; }
