@@ -493,11 +493,14 @@ fn copy_dir_all(src: &std::path::Path, dest: &std::path::Path, skip: Option<&std
 /// (models, runtime, database — hundreds of GB), `update/` and `backup/`
 /// itself. Recursing into those copied the user's entire model library
 /// on every update (~100 GB, minutes of dead time that looked like a
-/// crash) and nested old backups inside new ones.
+/// crash) and nested old backups inside new ones. `tools/` holds
+/// provisioned runtimes (ghidra/jdk/node/rea — ~1.6 GB) that the NSIS
+/// installer never ships or touches: same skip, the copy must stay
+/// small enough to finish before the window exits.
 #[cfg(not(target_os = "linux"))]
 fn backup_install() {
     /// Top-level dirs that are NOT install payload.
-    const SKIP_DIRS: [&str; 3] = ["data", "update", "backup"];
+    const SKIP_DIRS: [&str; 4] = ["data", "update", "backup", "tools"];
 
     let Ok(exe) = std::env::current_exe() else { return };
     let Some(install_dir) = exe.parent() else { return };
