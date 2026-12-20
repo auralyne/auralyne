@@ -857,11 +857,20 @@ function mountWildlife(host) {
     window.addEventListener("pointermove", onPointerMove);
     document.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("blur", onPointerLeave);
-    window.addEventListener("resize", resize);
+    // Coalesce resize storms: a window drag fires dozens of events per
+    // second — one relayout per animation frame is enough and avoids
+    // reallocating every buffer on each event.
+    let resizeQueued = false;
+    function scheduleResize() {
+        if (resizeQueued || destroyed) return;
+        resizeQueued = true;
+        requestAnimationFrame(() => { resizeQueued = false; resize(); });
+    }
+    window.addEventListener("resize", scheduleResize);
     // The clone host resizes when the sidebar mode changes (--sidebar-w)
     // without a window resize event.
     const hostObserver = typeof ResizeObserver === "function"
-        ? new ResizeObserver(() => resize())
+        ? new ResizeObserver(() => scheduleResize())
         : null;
     if (hostObserver) hostObserver.observe(host);
 
@@ -882,6 +891,7 @@ function mountWildlife(host) {
         // wider than the viewport (extends under the sidebar strip), so
         // window-sized bitmaps would stretch.
         const rect = host.getBoundingClientRect();
+        const oldW = R.W, oldH = R.H;
         R.dpr = Math.min(window.devicePixelRatio || 1, 2);
         R.W = Math.max(2, Math.round(rect.width * R.dpr));
         R.H = Math.max(2, Math.round(rect.height * R.dpr));
@@ -914,7 +924,20 @@ function mountWildlife(host) {
         R.font = `600 ${Math.round(R.cell * 1.02)}px ui-monospace, "Cascadia Mono", Consolas, monospace`;
         R.gridTheme = currentTheme();
         drawOverlay();
-        syncPopulation();
+
+        // Rescale entity positions into the new canvas: without this every
+        // animal near an edge wrap-teleports (or clamps) mid-drag, which
+        // reads as the whole scene flickering while the window resizes.
+        if (oldW > 2 && oldH > 2 && (oldW !== R.W || oldH !== R.H)) {
+            const sx = R.W / oldW, sy = R.H / oldH;
+            for (const e of entities.concat(bokehs)) {
+                e.x *= sx; e.y *= sy;
+                if (e.fleeGoal) { e.fleeGoal.x *= sx; e.fleeGoal.y *= sy; }
+            }
+        }
+        // No syncPopulation() here: step() already reconciles the count
+        // twice a second, and mass spawn/despawn on every drag frame was
+        // the main source of the resize flicker.
     }
 
     let lastPopSync = 0;
@@ -1557,6 +1580,7 @@ function mountWildlife(host) {
     });
 
     resize();
+    syncPopulation();
     rafId = requestAnimationFrame(frame);
 
     return {

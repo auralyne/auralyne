@@ -32,6 +32,10 @@
     --input-bg: #262626;
     --message-bg: #262626;
     --surface-elevated: #1C1C1D;
+    /* Native form controls (select popups, scrollbars…) follow the OS
+       color-scheme when unset — on dark themes that rendered white
+       dropdowns with white option text. Pin it per theme. */
+    color-scheme: dark;
     /* Alpha-capped monochrome dithering noise (~5% max): kills 8-bit banding
        on large dark gradients. Used as a background layer, never global. */
     --noise-uri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -6096,7 +6100,7 @@ mark {
     background: color-mix(in srgb, var(--accent) 7%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
     border-radius: 999px;
-    color: #a9d394;
+    color: color-mix(in srgb, var(--accent) 70%, var(--text-primary));
     font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
@@ -6271,6 +6275,7 @@ mark {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 14px;
+    margin-top: 16px;
 }
 
 .settings-profile-card {
@@ -6346,28 +6351,34 @@ mark {
 }
 
 .settings-profile-params {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 12px;
+    display: flex;
+    gap: 10px;
     padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .settings-profile-param {
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
 }
 
 .settings-profile-param-label {
     color: var(--text-tertiary);
+    font-size: 10px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .settings-profile-param-value {
     color: var(--text-primary);
     font-weight: 600;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -7017,7 +7028,11 @@ mark {
     }
 
     .settings-profile-params {
-        grid-template-columns: 1fr;
+        flex-wrap: wrap;
+    }
+
+    .settings-profile-param {
+        flex: 1 1 30%;
     }
 }
 /* Marketplace Page */
