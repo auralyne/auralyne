@@ -1,0 +1,60 @@
+{
+  "id": "ggml-org__devstral-2-123b-instruct-2512-gguf",
+  "name": "Devstral-2-123B-Instruct-2512-GGUF",
+  "publisher": "ggml-org",
+  "description": "Devstral-2-123B-Instruct-2512 GGUF",
+  "repo_id": "ggml-org/Devstral-2-123B-Instruct-2512-GGUF",
+  "categories": [
+    "coding",
+    "generalist"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:mistralai/Devstral-2-123B-Instruct-2512",
+    "base_model:quantized:mistralai/Devstral-2-123B-Instruct-2512",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 123.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Devstral-2-123B-Instruct-2512-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Devstral-2-123B-Instruct-2512-GGUF/resolve/9ebf2e37c73222b9e3f9ae5b8a5570e2f0fd6bda/Devstral-2-123B-Instruct-2512-Q8_0.gguf",
+          "size_bytes": 132854938656,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 132854938656
+    }
+  ],
+  "recommended_quant": "Q8_0",
+  "license": null,
+  "website": "https://huggingface.co/ggml-org/Devstral-2-123B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 510,
+  "likes": 2,
+  "last_modified": "2025-12-19T07:56:48.000Z",
+  "hardware_min_ram_gb": 134,
+  "hardware_rec_vram_gb": 136,
+  "notes": "HF: 510 downloads, 2 likes · curated"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "ggml-org__muse-glimmer-1.5-30b-gguf",
+  "name": "Muse-Glimmer-1.5-30B-GGUF",
+  "publisher": "ggml-org",
+  "description": "Run the model with image and video support using [llama.cpp #35153](https://github.com/ggml-org/llama.cpp/pull/35153) or later:",
+  "repo_id": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "quantized",
+    "image-text-to-text",
+    "base_model:meta-models/Muse-Glimmer-1.5-30B",
+    "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 30.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF/resolve/4d7120d7c9272fb8b6a99856c30d1a551dcbc2aa/Muse-Glimmer-1.5-30B-BF16.gguf",
+          "size_bytes": 55725521120,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 55725521120
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF/resolve/4d7120d7c9272fb8b6a99856c30d1a551dcbc2aa/Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "size_bytes": 29612982336,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29612982336
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF/resolve/4d7120d7c9272fb8b6a99856c30d1a551dcbc2aa/Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+          "size_bytes": 19246235712,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 19246235712
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 151342,
+  "likes": 11,
+  "last_modified": "2026-12-18T21:33:51.000Z",
+  "hardware_min_ram_gb": 21,
+  "hardware_rec_vram_gb": 23,
+  "notes": "HF: 151,342 downloads, 11 likes · curated"
+}

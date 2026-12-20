@@ -1,0 +1,94 @@
+{
+  "id": "lmstudio-community__magistral-small-2509-gguf",
+  "name": "Magistral-Small-2509-GGUF",
+  "publisher": "lmstudio-community",
+  "description": "💫 Community Model> Magistral-Small-2509 by mistralai",
+  "repo_id": "lmstudio-community/Magistral-Small-2509-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "base_model:mistralai/Magistral-Small-2509",
+    "base_model:quantized:mistralai/Magistral-Small-2509",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": null,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q8_0.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Magistral-Small-2509-GGUF/resolve/1f3eee6e5524c21714d0982cb5d227b180094de7/Magistral-Small-2509-Q8_0.gguf",
+          "size_bytes": 25054781504,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25054781504
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q6_K.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Magistral-Small-2509-GGUF/resolve/1f3eee6e5524c21714d0982cb5d227b180094de7/Magistral-Small-2509-Q6_K.gguf",
+          "size_bytes": 19345940544,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19345940544
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q4_K_M.gguf",
+          "url": "https://huggingface.co/lmstudio-community/Magistral-Small-2509-GGUF/resolve/1f3eee6e5524c21714d0982cb5d227b180094de7/Magistral-Small-2509-Q4_K_M.gguf",
+          "size_bytes": 14333911104,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14333911104
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/lmstudio-community/Magistral-Small-2509-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 2945,
+  "likes": 4,
+  "last_modified": "2025-09-18T02:26:22.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 2,945 downloads, 4 likes · curated"
+}

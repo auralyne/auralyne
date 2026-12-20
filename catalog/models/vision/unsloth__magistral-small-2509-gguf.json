@@ -1,0 +1,437 @@
+{
+  "id": "unsloth__magistral-small-2509-gguf",
+  "name": "Magistral-Small-2509-GGUF",
+  "publisher": "unsloth",
+  "description": "./llama.cpp/llama-cli -hf unsloth/Magistral-Small-2509-GGUF:UD-Q4_K_XL --jinja --temp 0.7 --top-k -1 --top-p 0.95 -ngl 99",
+  "repo_id": "unsloth/Magistral-Small-2509-GGUF",
+  "categories": [
+    "long-context",
+    "vision"
+  ],
+  "tags": [
+    "vllm",
+    "gguf",
+    "mistral-common",
+    "unsloth",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt",
+    "it",
+    "ja",
+    "ko"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 24.0,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-BF16.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-BF16.gguf",
+          "size_bytes": 47153522624,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47153522624
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q8_0.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q8_0.gguf",
+          "size_bytes": 25054783680,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25054783680
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q6_K.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q6_K.gguf",
+          "size_bytes": 19345942720,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19345942720
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-Q6_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-Q6_K_XL.gguf",
+          "size_bytes": 20788390080,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20788390080
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q5_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q5_K_M.gguf",
+          "size_bytes": 16763988160,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16763988160
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q5_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q5_K_S.gguf",
+          "size_bytes": 16304416960,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16304416960
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-Q5_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-Q5_K_XL.gguf",
+          "size_bytes": 16765831360,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16765831360
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q4_0.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q4_0.gguf",
+          "size_bytes": 13494233280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13494233280
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q4_1.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q4_1.gguf",
+          "size_bytes": 14873110720,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14873110720
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q4_K_M.gguf",
+          "size_bytes": 14333913280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14333913280
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q4_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q4_K_S.gguf",
+          "size_bytes": 13549283520,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13549283520
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-Q4_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-Q4_K_XL.gguf",
+          "size_bytes": 14505617600,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14505617600
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q3_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q3_K_M.gguf",
+          "size_bytes": 11474086080,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11474086080
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q3_K_S.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q3_K_S.gguf",
+          "size_bytes": 10400278720,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10400278720
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-Q3_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-Q3_K_XL.gguf",
+          "size_bytes": 11850877120,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11850877120
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-IQ4_NL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-IQ4_NL.gguf",
+          "size_bytes": 13468018880,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13468018880
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-IQ4_XS.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-IQ4_XS.gguf",
+          "size_bytes": 12779890880,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12779890880
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-IQ2_XXS.gguf",
+          "size_bytes": 6750906560,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 6750906560
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q2_K.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q2_K.gguf",
+          "size_bytes": 8890329280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8890329280
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q2_K_L.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-Q2_K_L.gguf",
+          "size_bytes": 9047615680,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9047615680
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-Q2_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-Q2_K_XL.gguf",
+          "size_bytes": 9292146880,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9292146880
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-IQ2_M.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-IQ2_M.gguf",
+          "size_bytes": 8243325120,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8243325120
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-IQ3_XXS.gguf",
+          "size_bytes": 9409210560,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9409210560
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-UD-Q8_K_XL.gguf",
+          "url": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF/resolve/77fe877ee8e44eadf97235a1ad77471678eed310/Magistral-Small-2509-UD-Q8_K_XL.gguf",
+          "size_bytes": 28991858880,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 28991858880
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/unsloth/Magistral-Small-2509-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 5,
+  "is_new": false,
+  "downloads": 17609,
+  "likes": 106,
+  "last_modified": "2025-09-17T15:46:26.000Z",
+  "hardware_min_ram_gb": 8,
+  "hardware_rec_vram_gb": 10,
+  "notes": "HF: 17,609 downloads, 106 likes · curated"
+}

@@ -69,6 +69,20 @@ REPOS = [
     "LoyalAI/Underdog-Saluki-27B-1.0",
     "bartowski/ManniX-ITA_Qwen4-27B-A3B-Coder-GGUF",
     "Zyphra/ZAC-1",
+    # Muse Glimmer 1.5 30B (Meta, Dec 2026 refresh — catalog has 1.0 only)
+    "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+    "bartowski/Muse-Glimmer-1.5-30B-GGUF",
+    # New Mistral releases: Magistral Small 1.2 (reasoning) + Devstral 2
+    # 123B + Mistral Small 4 official/community quants
+    "mistralai/Magistral-Small-2509-GGUF",
+    "unsloth/Magistral-Small-2509-GGUF",
+    "bartowski/mistralai_Magistral-Small-2509-GGUF",
+    "lmstudio-community/Magistral-Small-2509-GGUF",
+    "bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF",
+    "ggml-org/Devstral-2-123B-Instruct-2512-GGUF",
+    "bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF",
 ]
 
 
@@ -218,7 +232,7 @@ def main():
 
     index["models"].sort()
     index["model_count"] = len(index["models"])
-    index["version"] = "2.2.0"
+    index["version"] = "2.3.0"
     index["released_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n",
                      encoding="utf-8")

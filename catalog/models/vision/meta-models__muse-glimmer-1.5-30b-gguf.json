@@ -1,0 +1,65 @@
+{
+  "id": "meta-models__muse-glimmer-1.5-30b-gguf",
+  "name": "Muse-Glimmer-1.5-30B-GGUF",
+  "publisher": "meta-models",
+  "description": "> **This repository: `Muse-Glimmer-1.5-30B-GGUF`.** GGUF files for llama.cpp: the INT4 model as Q4_K, the vision projector (`mmproj`) and the INT4 DFlash-2 drafter. All variants are in the [Muse Glimmer 1.5 collection](https://huggingface.co/collections/meta-models/muse-glimmer-15).",
+  "repo_id": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+  "categories": [
+    "generalist",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "arxiv:2504.13181",
+    "arxiv:2609.19969",
+    "base_model:meta-models/Muse-Glimmer-1.5-30B",
+    "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+    "endpoints_compatible",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 30.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/916bf4e6737f6e99751310a7d4c569f21da516aa/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+          "size_bytes": 15686273440,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 15686273440
+    }
+  ],
+  "recommended_quant": "Q4_K",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 12,
+  "is_new": true,
+  "downloads": 600942,
+  "likes": 245,
+  "last_modified": "2026-12-18T21:19:48.000Z",
+  "hardware_min_ram_gb": 17,
+  "hardware_rec_vram_gb": 19,
+  "notes": "HF: 600,942 downloads, 245 likes · curated"
+}

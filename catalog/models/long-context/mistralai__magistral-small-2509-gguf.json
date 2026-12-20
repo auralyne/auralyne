@@ -1,0 +1,115 @@
+{
+  "id": "mistralai__magistral-small-2509-gguf",
+  "name": "Magistral-Small-2509-GGUF",
+  "publisher": "mistralai",
+  "description": "> To make our models more accesible to everyone, this repo provides a basic GGUF checkpoint compatible with llama.cpp",
+  "repo_id": "mistralai/Magistral-Small-2509-GGUF",
+  "categories": [
+    "generalist",
+    "long-context"
+  ],
+  "tags": [
+    "llama.cpp",
+    "gguf",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt",
+    "it",
+    "ja",
+    "ko",
+    "ru",
+    "zh"
+  ],
+  "architecture": "llama",
+  "is_moe": false,
+  "total_params_b": 24.0,
+  "active_params_b": null,
+  "context_length": 128000,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-BF16.gguf",
+          "url": "https://huggingface.co/mistralai/Magistral-Small-2509-GGUF/resolve/429b90d8a8f0037241db6fab46a20b0f90859b03/Magistral-Small-2509-BF16.gguf",
+          "size_bytes": 47154041856,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 47154041856
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q8_0.gguf",
+          "url": "https://huggingface.co/mistralai/Magistral-Small-2509-GGUF/resolve/429b90d8a8f0037241db6fab46a20b0f90859b03/Magistral-Small-2509-Q8_0.gguf",
+          "size_bytes": 25055302656,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 25055302656
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q5_K_M.gguf",
+          "url": "https://huggingface.co/mistralai/Magistral-Small-2509-GGUF/resolve/429b90d8a8f0037241db6fab46a20b0f90859b03/Magistral-Small-2509-Q5_K_M.gguf",
+          "size_bytes": 16764507136,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16764507136
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Magistral-Small-2509-Q4_K_M.gguf",
+          "url": "https://huggingface.co/mistralai/Magistral-Small-2509-GGUF/resolve/429b90d8a8f0037241db6fab46a20b0f90859b03/Magistral-Small-2509-Q4_K_M.gguf",
+          "size_bytes": 14334432256,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 14334432256
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/mistralai/Magistral-Small-2509-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 3,
+  "is_new": false,
+  "downloads": 4905,
+  "likes": 78,
+  "last_modified": "2025-09-18T15:21:05.000Z",
+  "hardware_min_ram_gb": 16,
+  "hardware_rec_vram_gb": 18,
+  "notes": "HF: 4,905 downloads, 78 likes · curated"
+}

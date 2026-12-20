@@ -1,0 +1,457 @@
+{
+  "id": "bartowski__muse-glimmer-1.5-30b-gguf",
+  "name": "Muse-Glimmer-1.5-30B-GGUF",
+  "publisher": "bartowski",
+  "description": "Llamacpp imatrix Quantizations of Muse-Glimmer-1.5-30B by meta-models",
+  "repo_id": "bartowski/Muse-Glimmer-1.5-30B-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "image-text-to-text",
+    "base_model:meta-models/Muse-Glimmer-1.5-30B",
+    "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+    "endpoints_compatible",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": null,
+  "is_moe": false,
+  "total_params_b": 30.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "BF16",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-bf16/Muse-Glimmer-1.5-30B-bf16-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-bf16/Muse-Glimmer-1.5-30B-bf16-00001-of-00002.gguf",
+          "size_bytes": 39802137600,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "Muse-Glimmer-1.5-30B-bf16/Muse-Glimmer-1.5-30B-bf16-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-bf16/Muse-Glimmer-1.5-30B-bf16-00002-of-00002.gguf",
+          "size_bytes": 15923397984,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 55725535584
+    },
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "size_bytes": 29612982656,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29612982656
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q6_K.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q6_K.gguf",
+          "size_bytes": 23414442880,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 23414442880
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q6_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q6_K_L.gguf",
+          "size_bytes": 24065845632,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 24065845632
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q5_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q5_K_M.gguf",
+          "size_bytes": 20105595520,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 20105595520
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q5_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q5_K_S.gguf",
+          "size_bytes": 19440714368,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 19440714368
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q4_0.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q4_0.gguf",
+          "size_bytes": 16265589376,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16265589376
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q4_1.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q4_1.gguf",
+          "size_bytes": 17828231808,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 17828231808
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q4_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q4_K_L.gguf",
+          "size_bytes": 18304465280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 18304465280
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+          "size_bytes": 17306348160,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 17306348160
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q4_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q4_K_S.gguf",
+          "size_bytes": 16320967296,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16320967296
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q3_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q3_K_L.gguf",
+          "size_bytes": 14782136704,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 14782136704
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q3_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q3_K_M.gguf",
+          "size_bytes": 13962543488,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13962543488
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q3_K_S.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q3_K_S.gguf",
+          "size_bytes": 12789223808,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12789223808
+    },
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ2_S.gguf",
+          "size_bytes": 10040039552,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10040039552
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ2_XS.gguf",
+          "size_bytes": 9582609280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 9582609280
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ2_XXS.gguf",
+          "size_bytes": 8920843136,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 8920843136
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ3_M.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ3_M.gguf",
+          "size_bytes": 13106262400,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 13106262400
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ4_NL.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ4_NL.gguf",
+          "size_bytes": 16238592640,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 16238592640
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ4_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ4_XS.gguf",
+          "size_bytes": 15435120256,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 15435120256
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q2_K.gguf",
+          "size_bytes": 11035604096,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11035604096
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ2_M.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ2_M.gguf",
+          "size_bytes": 10657503360,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 10657503360
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ3_XS.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ3_XS.gguf",
+          "size_bytes": 12315050368,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 12315050368
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-IQ3_XXS.gguf",
+          "size_bytes": 11546665088,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 11546665088
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "Muse-Glimmer-1.5-30B-imatrix.gguf",
+          "url": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/resolve/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-imatrix.gguf",
+          "size_bytes": 26804736,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26804736
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": true,
+  "downloads": 50795,
+  "likes": 9,
+  "last_modified": "2026-12-19T02:11:00.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 50,795 downloads, 9 likes · curated"
+}

@@ -1,0 +1,676 @@
+{
+  "id": "bartowski__mistralai_devstral-2-123b-instruct-2512-gguf",
+  "name": "mistralai_Devstral-2-123B-Instruct-2512-GGUF",
+  "publisher": "bartowski",
+  "description": "Llamacpp imatrix Quantizations of Devstral-2-123B-Instruct-2512 by mistralai",
+  "repo_id": "bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF",
+  "categories": [
+    "coding",
+    "lightweight"
+  ],
+  "tags": [
+    "gguf",
+    "mistral-common",
+    "text-generation",
+    "base_model:mistralai/Devstral-2-123B-Instruct-2512",
+    "base_model:quantized:mistralai/Devstral-2-123B-Instruct-2512",
+    "imatrix",
+    "conversational"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 123.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text"
+  ],
+  "capabilities": [
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00001-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00001-of-00004.gguf",
+          "size_bytes": 39824816096,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00002-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00002-of-00004.gguf",
+          "size_bytes": 39709620544,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00003-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00003-of-00004.gguf",
+          "size_bytes": 39709620544,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00004-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q8_0/mistralai_Devstral-2-123B-Instruct-2512-Q8_0-00004-of-00004.gguf",
+          "size_bytes": 13610881952,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 132854939136
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q6_K/mistralai_Devstral-2-123B-Instruct-2512-Q6_K-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q6_K/mistralai_Devstral-2-123B-Instruct-2512-Q6_K-00001-of-00003.gguf",
+          "size_bytes": 39833668064,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q6_K/mistralai_Devstral-2-123B-Instruct-2512-Q6_K-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q6_K/mistralai_Devstral-2-123B-Instruct-2512-Q6_K-00002-of-00003.gguf",
+          "size_bytes": 39742851584,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q6_K/mistralai_Devstral-2-123B-Instruct-2512-Q6_K-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q6_K/mistralai_Devstral-2-123B-Instruct-2512-Q6_K-00003-of-00003.gguf",
+          "size_bytes": 22999214784,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 102575734432
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M-00001-of-00003.gguf",
+          "size_bytes": 39795086784,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M-00002-of-00003.gguf",
+          "size_bytes": 39747573408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_M-00003-of-00003.gguf",
+          "size_bytes": 8774668864,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 88317329056
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S-00001-of-00003.gguf",
+          "size_bytes": 39777490912,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S-00002-of-00003.gguf",
+          "size_bytes": 39970625728,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q5_K_S-00003-of-00003.gguf",
+          "size_bytes": 6436802048,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 86184918688
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_0/mistralai_Devstral-2-123B-Instruct-2512-Q4_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_0/mistralai_Devstral-2-123B-Instruct-2512-Q4_0-00001-of-00002.gguf",
+          "size_bytes": 39945890400,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_0/mistralai_Devstral-2-123B-Instruct-2512-Q4_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_0/mistralai_Devstral-2-123B-Instruct-2512-Q4_0-00002-of-00002.gguf",
+          "size_bytes": 31054599136,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 71000489536
+    },
+    {
+      "name": "Q4_1",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_1/mistralai_Devstral-2-123B-Instruct-2512-Q4_1-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_1/mistralai_Devstral-2-123B-Instruct-2512-Q4_1-00001-of-00002.gguf",
+          "size_bytes": 39963484288,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_1/mistralai_Devstral-2-123B-Instruct-2512-Q4_1-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_1/mistralai_Devstral-2-123B-Instruct-2512-Q4_1-00002-of-00002.gguf",
+          "size_bytes": 38508109216,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 78471593504
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L-00001-of-00002.gguf",
+          "size_bytes": 39946084960,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_L-00002-of-00002.gguf",
+          "size_bytes": 36146944960,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 76093029920
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 39925785920,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 34971867392,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 74897653312
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S-00001-of-00002.gguf",
+          "size_bytes": 39904160096,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q4_K_S-00002-of-00002.gguf",
+          "size_bytes": 31344841920,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 71249002016
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L-00001-of-00002.gguf",
+          "size_bytes": 39978824384,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_L-00002-of-00002.gguf",
+          "size_bytes": 26093095776,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 66071920160
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M-00001-of-00002.gguf",
+          "size_bytes": 39904951392,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_M-00002-of-00002.gguf",
+          "size_bytes": 20715422176,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 60620373568
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S-00001-of-00002.gguf",
+          "size_bytes": 39939951360,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_S-00002-of-00002.gguf",
+          "size_bytes": 14427501344,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 54367452704
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL-00001-of-00002.gguf",
+          "size_bytes": 40005955328,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL/mistralai_Devstral-2-123B-Instruct-2512-Q3_K_XL-00002-of-00002.gguf",
+          "size_bytes": 27475250976,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 67481206304
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ1_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ1_M.gguf",
+          "size_bytes": 29620796768,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29620796768
+    },
+    {
+      "name": "IQ1_S",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ1_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ1_S.gguf",
+          "size_bytes": 27194260832,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 27194260832
+    },
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ2_S.gguf",
+          "size_bytes": 39741390176,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 39741390176
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ2_XS.gguf",
+          "size_bytes": 37315640672,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37315640672
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ2_XXS.gguf",
+          "size_bytes": 33665023328,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33665023328
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ3_M/mistralai_Devstral-2-123B-Instruct-2512-IQ3_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ3_M/mistralai_Devstral-2-123B-Instruct-2512-IQ3_M-00001-of-00002.gguf",
+          "size_bytes": 39995393216,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ3_M/mistralai_Devstral-2-123B-Instruct-2512-IQ3_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ3_M/mistralai_Devstral-2-123B-Instruct-2512-IQ3_M-00002-of-00002.gguf",
+          "size_bytes": 16798595456,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 56793988672
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL/mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL/mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL-00001-of-00002.gguf",
+          "size_bytes": 39872752320,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL/mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL/mistralai_Devstral-2-123B-Instruct-2512-IQ4_NL-00002-of-00002.gguf",
+          "size_bytes": 31023928160,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 70896680480
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 39967420704,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 27107200256,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 67074620960
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q2_K.gguf",
+          "size_bytes": 46591212896,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 46591212896
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-Q2_K_L.gguf",
+          "size_bytes": 48164076896,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 48164076896
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ2_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ2_M.gguf",
+          "size_bytes": 42976771424,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42976771424
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS-00001-of-00002.gguf",
+          "size_bytes": 39910413056,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XS-00002-of-00002.gguf",
+          "size_bytes": 11749354304,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 51659767360
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-IQ3_XXS.gguf",
+          "size_bytes": 48366189920,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 48366189920
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Devstral-2-123B-Instruct-2512-imatrix.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF/resolve/19239829ba3b52ef2f05c99db3cc73486fda768b/mistralai_Devstral-2-123B-Instruct-2512-imatrix.gguf",
+          "size_bytes": 36139488,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 36139488
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "other",
+  "website": "https://huggingface.co/bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 0,
+  "is_new": false,
+  "downloads": 5887,
+  "likes": 13,
+  "last_modified": "2025-12-10T03:44:23.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 5,887 downloads, 13 likes · curated"
+}

@@ -1,0 +1,726 @@
+{
+  "id": "bartowski__mistralai_mistral-small-4-119b-2603-gguf",
+  "name": "mistralai_Mistral-Small-4-119B-2603-GGUF",
+  "publisher": "bartowski",
+  "description": "Llamacpp imatrix Quantizations of Mistral-Small-4-119B-2603 by mistralai",
+  "repo_id": "bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF",
+  "categories": [
+    "lightweight",
+    "vision"
+  ],
+  "tags": [
+    "gguf",
+    "vLLM",
+    "image-text-to-text",
+    "ar",
+    "en",
+    "fr",
+    "es",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "ja"
+  ],
+  "architecture": "mistral",
+  "is_moe": false,
+  "total_params_b": 119.0,
+  "active_params_b": null,
+  "context_length": null,
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "capabilities": [
+    "vision",
+    "tools"
+  ],
+  "quantizations": [
+    {
+      "name": "Q8_0",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf",
+          "size_bytes": 39472081280,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00002-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00002-of-00004.gguf",
+          "size_bytes": 39454296704,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00003-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00003-of-00004.gguf",
+          "size_bytes": 38293522784,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00004-of-00004.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q8_0/mistralai_Mistral-Small-4-119B-2603-Q8_0-00004-of-00004.gguf",
+          "size_bytes": 9253089632,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 126472990400
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00001-of-00003.gguf",
+          "size_bytes": 38753721024,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00002-of-00003.gguf",
+          "size_bytes": 39115477408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00003-of-00003.gguf",
+          "size_bytes": 24939528672,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 102808727104
+    },
+    {
+      "name": "Q6_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q6_K_L/mistralai_Mistral-Small-4-119B-2603-Q6_K_L-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q6_K_L/mistralai_Mistral-Small-4-119B-2603-Q6_K_L-00001-of-00003.gguf",
+          "size_bytes": 39013767872,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q6_K_L/mistralai_Mistral-Small-4-119B-2603-Q6_K_L-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q6_K_L/mistralai_Mistral-Small-4-119B-2603-Q6_K_L-00002-of-00003.gguf",
+          "size_bytes": 39115477408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q6_K_L/mistralai_Mistral-Small-4-119B-2603-Q6_K_L-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q6_K_L/mistralai_Mistral-Small-4-119B-2603-Q6_K_L-00003-of-00003.gguf",
+          "size_bytes": 24939528672,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 103068773952
+    },
+    {
+      "name": "Q5_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_L/mistralai_Mistral-Small-4-119B-2603-Q5_K_L-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_L/mistralai_Mistral-Small-4-119B-2603-Q5_K_L-00001-of-00003.gguf",
+          "size_bytes": 39363502848,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_L/mistralai_Mistral-Small-4-119B-2603-Q5_K_L-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_L/mistralai_Mistral-Small-4-119B-2603-Q5_K_L-00002-of-00003.gguf",
+          "size_bytes": 39700093408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_L/mistralai_Mistral-Small-4-119B-2603-Q5_K_L-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_L/mistralai_Mistral-Small-4-119B-2603-Q5_K_L-00003-of-00003.gguf",
+          "size_bytes": 6306918752,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 85370515008
+    },
+    {
+      "name": "Q5_K_M",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00001-of-00003.gguf",
+          "size_bytes": 39032152832,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00002-of-00003.gguf",
+          "size_bytes": 39700093408,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00003-of-00003.gguf",
+          "size_bytes": 6306918752,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 85039164992
+    },
+    {
+      "name": "Q5_K_S",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_S/mistralai_Mistral-Small-4-119B-2603-Q5_K_S-00001-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_S/mistralai_Mistral-Small-4-119B-2603-Q5_K_S-00001-of-00003.gguf",
+          "size_bytes": 39273527808,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_S/mistralai_Mistral-Small-4-119B-2603-Q5_K_S-00002-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_S/mistralai_Mistral-Small-4-119B-2603-Q5_K_S-00002-of-00003.gguf",
+          "size_bytes": 39193574144,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q5_K_S/mistralai_Mistral-Small-4-119B-2603-Q5_K_S-00003-of-00003.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q5_K_S/mistralai_Mistral-Small-4-119B-2603-Q5_K_S-00003-of-00003.gguf",
+          "size_bytes": 3749460320,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 82216562272
+    },
+    {
+      "name": "Q4_0",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_0/mistralai_Mistral-Small-4-119B-2603-Q4_0-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_0/mistralai_Mistral-Small-4-119B-2603-Q4_0-00001-of-00002.gguf",
+          "size_bytes": 39924112032,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_0/mistralai_Mistral-Small-4-119B-2603-Q4_0-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_0/mistralai_Mistral-Small-4-119B-2603-Q4_0-00002-of-00002.gguf",
+          "size_bytes": 27785630592,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 67709742624
+    },
+    {
+      "name": "Q4_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_K_L/mistralai_Mistral-Small-4-119B-2603-Q4_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_K_L/mistralai_Mistral-Small-4-119B-2603-Q4_K_L-00001-of-00002.gguf",
+          "size_bytes": 39587900224,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_K_L/mistralai_Mistral-Small-4-119B-2603-Q4_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_K_L/mistralai_Mistral-Small-4-119B-2603-Q4_K_L-00002-of-00002.gguf",
+          "size_bytes": 33447330432,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 73035230656
+    },
+    {
+      "name": "Q4_K_M",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_K_M/mistralai_Mistral-Small-4-119B-2603-Q4_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_K_M/mistralai_Mistral-Small-4-119B-2603-Q4_K_M-00001-of-00002.gguf",
+          "size_bytes": 39189441344,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_K_M/mistralai_Mistral-Small-4-119B-2603-Q4_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_K_M/mistralai_Mistral-Small-4-119B-2603-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 33447330432,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": true,
+      "total_bytes": 72636771776
+    },
+    {
+      "name": "Q4_K_S",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_K_S/mistralai_Mistral-Small-4-119B-2603-Q4_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_K_S/mistralai_Mistral-Small-4-119B-2603-Q4_K_S-00001-of-00002.gguf",
+          "size_bytes": 39649264480,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q4_K_S/mistralai_Mistral-Small-4-119B-2603-Q4_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q4_K_S/mistralai_Mistral-Small-4-119B-2603-Q4_K_S-00002-of-00002.gguf",
+          "size_bytes": 30235093632,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 69884358112
+    },
+    {
+      "name": "Q3_K_L",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_L/mistralai_Mistral-Small-4-119B-2603-Q3_K_L-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_L/mistralai_Mistral-Small-4-119B-2603-Q3_K_L-00001-of-00002.gguf",
+          "size_bytes": 39780744128,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_L/mistralai_Mistral-Small-4-119B-2603-Q3_K_L-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_L/mistralai_Mistral-Small-4-119B-2603-Q3_K_L-00002-of-00002.gguf",
+          "size_bytes": 17117524512,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 56898268640
+    },
+    {
+      "name": "Q3_K_M",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_M/mistralai_Mistral-Small-4-119B-2603-Q3_K_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_M/mistralai_Mistral-Small-4-119B-2603-Q3_K_M-00001-of-00002.gguf",
+          "size_bytes": 39783027648,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_M/mistralai_Mistral-Small-4-119B-2603-Q3_K_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_M/mistralai_Mistral-Small-4-119B-2603-Q3_K_M-00002-of-00002.gguf",
+          "size_bytes": 14779537920,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 54562565568
+    },
+    {
+      "name": "Q3_K_S",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_S/mistralai_Mistral-Small-4-119B-2603-Q3_K_S-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_S/mistralai_Mistral-Small-4-119B-2603-Q3_K_S-00001-of-00002.gguf",
+          "size_bytes": 39641394144,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_S/mistralai_Mistral-Small-4-119B-2603-Q3_K_S-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_S/mistralai_Mistral-Small-4-119B-2603-Q3_K_S-00002-of-00002.gguf",
+          "size_bytes": 12354257376,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 51995651520
+    },
+    {
+      "name": "Q3_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_XL/mistralai_Mistral-Small-4-119B-2603-Q3_K_XL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_XL/mistralai_Mistral-Small-4-119B-2603-Q3_K_XL-00001-of-00002.gguf",
+          "size_bytes": 39775500960,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q3_K_XL/mistralai_Mistral-Small-4-119B-2603-Q3_K_XL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q3_K_XL/mistralai_Mistral-Small-4-119B-2603-Q3_K_XL-00002-of-00002.gguf",
+          "size_bytes": 17592529696,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 57368030656
+    },
+    {
+      "name": "IQ1_M",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ1_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ1_M.gguf",
+          "size_bytes": 29534629120,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 29534629120
+    },
+    {
+      "name": "IQ1_S",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ1_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ1_S.gguf",
+          "size_bytes": 26882944256,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 26882944256
+    },
+    {
+      "name": "IQ2_S",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ2_S.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ2_S.gguf",
+          "size_bytes": 38138359040,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 38138359040
+    },
+    {
+      "name": "IQ2_XS",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ2_XS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ2_XS.gguf",
+          "size_bytes": 37019921664,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 37019921664
+    },
+    {
+      "name": "IQ2_XXS",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ2_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ2_XXS.gguf",
+          "size_bytes": 33663298816,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 33663298816
+    },
+    {
+      "name": "IQ3_M",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ3_M/mistralai_Mistral-Small-4-119B-2603-IQ3_M-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ3_M/mistralai_Mistral-Small-4-119B-2603-IQ3_M-00001-of-00002.gguf",
+          "size_bytes": 39819803584,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ3_M/mistralai_Mistral-Small-4-119B-2603-IQ3_M-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ3_M/mistralai_Mistral-Small-4-119B-2603-IQ3_M-00002-of-00002.gguf",
+          "size_bytes": 17139806752,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 56959610336
+    },
+    {
+      "name": "IQ4_NL",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ4_NL/mistralai_Mistral-Small-4-119B-2603-IQ4_NL-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ4_NL/mistralai_Mistral-Small-4-119B-2603-IQ4_NL-00001-of-00002.gguf",
+          "size_bytes": 39664065120,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ4_NL/mistralai_Mistral-Small-4-119B-2603-IQ4_NL-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ4_NL/mistralai_Mistral-Small-4-119B-2603-IQ4_NL-00002-of-00002.gguf",
+          "size_bytes": 27796116352,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 67460181472
+    },
+    {
+      "name": "IQ4_XS",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ4_XS/mistralai_Mistral-Small-4-119B-2603-IQ4_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ4_XS/mistralai_Mistral-Small-4-119B-2603-IQ4_XS-00001-of-00002.gguf",
+          "size_bytes": 39857255296,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ4_XS/mistralai_Mistral-Small-4-119B-2603-IQ4_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ4_XS/mistralai_Mistral-Small-4-119B-2603-IQ4_XS-00002-of-00002.gguf",
+          "size_bytes": 23937497696,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 63794752992
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q2_K.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q2_K.gguf",
+          "size_bytes": 42069830912,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42069830912
+    },
+    {
+      "name": "Q2_K",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-Q2_K_L.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-Q2_K_L.gguf",
+          "size_bytes": 42594118912,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 42594118912
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ2_M.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ2_M.gguf",
+          "size_bytes": 41629199616,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 41629199616
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ3_XS/mistralai_Mistral-Small-4-119B-2603-IQ3_XS-00001-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ3_XS/mistralai_Mistral-Small-4-119B-2603-IQ3_XS-00001-of-00002.gguf",
+          "size_bytes": 39804895968,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        },
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ3_XS/mistralai_Mistral-Small-4-119B-2603-IQ3_XS-00002-of-00002.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ3_XS/mistralai_Mistral-Small-4-119B-2603-IQ3_XS-00002-of-00002.gguf",
+          "size_bytes": 11945388768,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": true,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 51750284736
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-IQ3_XXS.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-IQ3_XXS.gguf",
+          "size_bytes": 49867042048,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 49867042048
+    },
+    {
+      "name": "unknown",
+      "files": [
+        {
+          "filename": "mistralai_Mistral-Small-4-119B-2603-imatrix.gguf",
+          "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF/resolve/f569d04efea9546de10ec040819908fa4e8f1c92/mistralai_Mistral-Small-4-119B-2603-imatrix.gguf",
+          "size_bytes": 118807680,
+          "sha256": null,
+          "format": "gguf",
+          "is_shard": false,
+          "is_mmproj": false
+        }
+      ],
+      "recommended": false,
+      "total_bytes": 118807680
+    }
+  ],
+  "recommended_quant": "Q4_K_M",
+  "license": "apache-2.0",
+  "website": "https://huggingface.co/bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF",
+  "documentation": null,
+  "benchmarks": [],
+  "priority": 1,
+  "is_new": false,
+  "downloads": 15057,
+  "likes": 20,
+  "last_modified": "2026-03-22T17:12:32.000Z",
+  "hardware_min_ram_gb": 4,
+  "hardware_rec_vram_gb": 4,
+  "notes": "HF: 15,057 downloads, 20 likes · curated"
+}
