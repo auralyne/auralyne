@@ -128,6 +128,7 @@ export class ModelSelectMethods {
             this._visionCapable = null; // vision support is per-model
             this.modelStatus = 'loading';
             this.isSwitchingModel = true;
+            this.modelSwitchKind = 'local';
             this.updateCurrentModelDisplay();
             this.updateSendButtonState();
 
@@ -245,6 +246,7 @@ export class ModelSelectMethods {
             this.engineKind = 'api';
             this.modelStatus = 'loading';
             this.isSwitchingModel = true;
+            this.modelSwitchKind = 'api';
             this.updateCurrentModelDisplay();
             this.updateSendButtonState();
 

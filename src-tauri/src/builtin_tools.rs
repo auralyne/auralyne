@@ -72,7 +72,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
                     },
                     "content": {
                         "type": "string",
-                        "description": "The file content to write"
+                        "description": "The file content to write. PREFERRED for multi-line content: an ARRAY of lines (one string per line, no '\\n' escapes needed - the server joins them). A single string with '\\n' separators is also accepted."
                     },
                     "project": {
                         "type": "string",
@@ -101,11 +101,11 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
                     },
                     "old_string": {
                         "type": "string",
-                        "description": "Exact text to find and replace/remove (replace, delete). Must match the file exactly, including whitespace and indentation."
+                        "description": "Exact text to find and replace/remove (replace, delete). Must match the file exactly, including whitespace and indentation. Multi-line values may also be sent as an ARRAY of lines (one string per line)."
                     },
                     "new_string": {
                         "type": "string",
-                        "description": "The text that replaces old_string (replace, replace_lines) or the text to insert (insert). REQUIRED for every operation except delete."
+                        "description": "The text that replaces old_string (replace, replace_lines) or the text to insert (insert). REQUIRED for every operation except delete. Multi-line values may also be sent as an ARRAY of lines (one string per line, no '\\n' escapes needed)."
                     },
                     "replace_all": {
                         "type": "boolean",

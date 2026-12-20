@@ -8,6 +8,13 @@ pub(crate) async fn dispatch_tool_call(
     window: &tauri::Window,
     screen_image: &mut Option<String>,
 ) -> String {
+    // Content arguments may arrive as an array of lines (models use this to
+    // avoid escaping '\n' inside JSON strings) - join them into a string.
+    // Then repair degenerate mid-token line breaks instead of rejecting.
+    let normalized = normalize_line_array_args(tool_name, args_json);
+    let base_args = normalized.as_ref().or(args_json);
+    let repaired = base_args.and_then(|a| repair_token_split_breaks(tool_name, Some(a)));
+    let args_json = repaired.as_ref().or(base_args);
     if let Some(err) = sanitize_tool_arguments(tool_name, args_json) {
         return err;
     }

@@ -244,7 +244,12 @@ export class MessagingMethods {
         const note = document.createElement('div');
         note.id = 'model-loading-note';
         note.className = 'model-loading-note';
-        note.innerHTML = '<span class="model-loading-spinner"></span> The model is currently loading. Your message will be sent automatically.';
+        // API engines have no local model to load - the wait is the backend
+        // flipping engines (and stopping llama-server), so say that instead.
+        const text = this.modelSwitchKind === 'api'
+            ? 'Switching to the API model. Your message will be sent automatically.'
+            : 'The model is currently loading. Your message will be sent automatically.';
+        note.innerHTML = '<span class="model-loading-spinner"></span> ' + text;
         messagesContent.appendChild(note);
         // No scroll here: the user-message anchor already positioned the view,
         // and jumping to scrollHeight would land on the bottom spacer.

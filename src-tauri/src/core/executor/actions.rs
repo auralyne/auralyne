@@ -1050,6 +1050,14 @@ impl ToolExecutor {
         // Parse arguments
         let args_json: serde_json::Value = serde_json::from_str(arguments)
             .unwrap_or_else(|_| serde_json::json!({"raw": arguments}));
+        // Content args may arrive as an array of lines (models use this to
+        // avoid escaping '\n' inside JSON strings) - join them here as well
+        // so every caller path is covered, not only the chat dispatch.
+        let args_json = crate::commands::message::normalize_line_array_args(
+            tool_name,
+            Some(&args_json),
+        )
+        .unwrap_or(args_json);
 
         match tool_name {
             "list_files" => self.execute_list_files(&args_json, conv_id).await,
@@ -1143,4 +1151,114 @@ fn code_error_streak_bump(conv_id: i64, tool: &str, failed: bool) -> Option<Stri
          modeling skill with read_skill BEFORE the next attempt.",
         n, tool
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::core::{Database, SessionContext};
+    use crate::permissions::{PermissionMode, PermissionStore};
+    use serde_json::json;
+    use std::sync::Arc;
+    use tokio::sync::Mutex as TokioMutex;
+
+    struct TestProject {
+        _root: std::path::PathBuf,
+        _db_dir: std::path::PathBuf,
+        db: Arc<Database>,
+        conv_id: i64,
+    }
+
+    impl TestProject {
+        fn new(tag: &str) -> Self {
+            let base = std::env::temp_dir().join(format!(
+                "auralyne_tooltest_{}_{}",
+                tag,
+                std::process::id()
+            ));
+            let root = base.join("project");
+            let db_dir = base.join("db");
+            std::fs::create_dir_all(&root).unwrap();
+            std::fs::create_dir_all(&db_dir).unwrap();
+            let db = Arc::new(Database::new(db_dir.join("test.db")).unwrap());
+            let conv_id = db.create_conversation("test", "test-model").unwrap();
+            let project_id = db
+                .create_project("testproj", root.to_str().unwrap())
+                .unwrap();
+            db.link_project_to_conversation(conv_id, project_id)
+                .unwrap();
+            Self { _root: root, _db_dir: db_dir, db, conv_id }
+        }
+
+        fn executor(&self) -> ToolExecutor {
+            ToolExecutor::new(
+                self.db.clone(),
+                Arc::new(TokioMutex::new(SessionContext::default())),
+            )
+        }
+    }
+
+    #[tokio::test]
+    async fn write_file_accepts_line_array_content() {
+        PermissionStore::global().set_mode(PermissionMode::Bypass);
+        let tp = TestProject::new("array");
+        let ex = tp.executor();
+        let args = json!({
+            "relative_path": "gen/gen.py",
+            "content": ["import os", "", "def main():", "    print('ok')"]
+        });
+        let res = ex
+            .execute_by_name("write_file", &args.to_string(), tp.conv_id)
+            .await
+            .expect("write_file should succeed with array content");
+        assert!(res.contains("written"), "unexpected result: {}", res);
+        let written = std::fs::read_to_string(
+            tp._root.join("gen").join("gen.py"),
+        )
+        .unwrap();
+        assert_eq!(written, "import os\n\ndef main():\n    print('ok')");
+    }
+
+    #[tokio::test]
+    async fn write_file_still_accepts_plain_string_content() {
+        PermissionStore::global().set_mode(PermissionMode::Bypass);
+        let tp = TestProject::new("string");
+        let ex = tp.executor();
+        let args = json!({
+            "relative_path": "plain.txt",
+            "content": "a\nb\nc"
+        });
+        let res = ex
+            .execute_by_name("write_file", &args.to_string(), tp.conv_id)
+            .await
+            .expect("write_file should succeed with string content");
+        assert!(res.contains("written"), "unexpected result: {}", res);
+        assert_eq!(
+            std::fs::read_to_string(tp._root.join("plain.txt")).unwrap(),
+            "a\nb\nc"
+        );
+    }
+
+    #[tokio::test]
+    async fn edit_file_accepts_line_array_new_string() {
+        PermissionStore::global().set_mode(PermissionMode::Bypass);
+        let tp = TestProject::new("edit");
+        std::fs::write(tp._root.join("app.py"), "x = 1\ny = 2\n").unwrap();
+        let ex = tp.executor();
+        let args = json!({
+            "relative_path": "app.py",
+            "operation": "replace",
+            "old_string": "y = 2",
+            "new_string": ["y = 2", "z = 3"]
+        });
+        let res = ex
+            .execute_by_name("edit_file", &args.to_string(), tp.conv_id)
+            .await
+            .expect("edit_file should succeed with array new_string");
+        assert!(!res.starts_with("Error"), "edit failed: {}", res);
+        assert_eq!(
+            std::fs::read_to_string(tp._root.join("app.py")).unwrap(),
+            "x = 1\ny = 2\nz = 3\n"
+        );
+    }
 }
