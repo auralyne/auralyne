@@ -27,7 +27,11 @@ export const AUTO_DAY_START_HOUR = 7;
 export const AUTO_NIGHT_START_HOUR = 20;
 
 export function resolveAutoTheme() {
-    const variant = localStorage.getItem('auralyne_theme_variant') || 'nature';
+    // Binary themes only: a legacy 'plain' variant (selectable before the
+    // Dark/Light swipe) must never resurface — data-theme="*-plain" hides
+    // .wildlife-layer entirely, so upgrading users would lose the animals.
+    const stored = localStorage.getItem('auralyne_theme_variant');
+    const variant = stored === 'plain' ? 'nature' : (stored || 'nature');
     const h = new Date().getHours();
     const base = (h >= AUTO_DAY_START_HOUR && h < AUTO_NIGHT_START_HOUR) ? 'light' : 'dark';
     return `${base}-${variant}`;

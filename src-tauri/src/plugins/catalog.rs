@@ -574,7 +574,11 @@ pub async fn auto_install_official_mcp(host: &CatalogHost<'_>) -> usize {
         if installed.contains(&connector_id) {
             continue;
         }
-        match install_entry(host, &p.id).await {
+        // Silent installs land DISABLED: the user opts each connector in
+        // from Extensions. Auto-connecting every official MCP used to
+        // fill the prompt's connected-services directory and spawn
+        // sessions nobody asked for.
+        match install_inner(host, &p.id, &mut HashSet::new(), 0, true).await {
             Ok(msg) => {
                 count += 1;
                 println!("[PLUGINS] auto-installed MCP '{}': {}", p.id, msg);
@@ -603,7 +607,7 @@ const MAX_DEP_DEPTH: usize = 8;
 /// Install a catalog entry, resolving `depends_on` first (recursive,
 /// cycle-safe, depth-limited). Returns a human-readable summary.
 pub async fn install_entry(host: &CatalogHost<'_>, id: &str) -> Result<String> {
-    install_inner(host, id, &mut HashSet::new(), 0).await
+    install_inner(host, id, &mut HashSet::new(), 0, false).await
 }
 
 async fn install_inner(
@@ -611,6 +615,7 @@ async fn install_inner(
     id: &str,
     visiting: &mut HashSet<String>,
     depth: usize,
+    force_disabled: bool,
 ) -> Result<String> {
     if depth > MAX_DEP_DEPTH {
         bail!("Dependency chain too deep (>{}) at '{}'", MAX_DEP_DEPTH, id);
@@ -618,7 +623,7 @@ async fn install_inner(
     if !visiting.insert(id.to_string()) {
         bail!("Circular dependency detected at '{}'", id);
     }
-    let result = install_resolved(host, id, visiting, depth).await;
+    let result = install_resolved(host, id, visiting, depth, force_disabled).await;
     visiting.remove(id);
     result
 }
@@ -628,6 +633,7 @@ async fn install_resolved(
     id: &str,
     visiting: &mut HashSet<String>,
     depth: usize,
+    force_disabled: bool,
 ) -> Result<String> {
     let plugin = find_plugin(id).await?;
 
@@ -637,7 +643,7 @@ async fn install_resolved(
         if installed_kind(host, dep).await.is_none() {
             match find_plugin(dep).await {
                 Ok(_) => {
-                    Box::pin(install_inner(host, dep, visiting, depth + 1)).await?;
+                    Box::pin(install_inner(host, dep, visiting, depth + 1, force_disabled)).await?;
                 }
                 Err(_) => bail!(
                     "Plugin '{}' requires '{}' which is neither installed nor in the catalog",
@@ -670,6 +676,9 @@ async fn install_resolved(
                         obj.insert("website".to_string(), site.clone().into());
                     }
                 }
+            }
+            if force_disabled {
+                connector.enabled = false;
             }
             host.mcp.remove_connector(&connector.id).await;
             let enabled = connector.enabled;
@@ -761,6 +770,72 @@ async fn install_resolved(
         let _ = fs::remove_file(&local_path);
     }
     Ok(result)
+}
+
+/// One-time migration for installs created before silent MCP installs
+/// landed disabled: official connectors that are enabled but were never
+/// authorized (no stored OAuth tokens) were auto-installed `enabled:true`
+/// by the old code — they flooded the prompt's connected-services
+/// directory and spawned sessions nobody asked for. Flip them off once;
+/// connectors the user actually authorized keep running.
+///
+/// v2 also sweeps STALE connectors: entries removed from the catalog
+/// (discord, outlook, sqlite…) are no longer in `official_ids`, so the
+/// first pass missed them. Catalog installs carry `logo`/`website` keys
+/// injected into `config` at install time — that marker identifies them
+/// even after the catalog entry is gone. Connectors shipped by
+/// installed packs are user-installed and never touched.
+/// Marker file in the plugins dir makes this run exactly once; a failed
+/// catalog fetch leaves no marker so it retries next launch.
+pub async fn migrate_preconnected_mcp(mcp: &McpManager) -> usize {
+    let marker = mgr().root().join(".mcp-optin-v2");
+    if marker.is_file() {
+        return 0;
+    }
+    let official_ids: HashSet<String> = match load_all_plugins().await {
+        Ok(all) => all
+            .into_iter()
+            .filter(|(p, origin)| {
+                origin == "official" && p.kind.eq_ignore_ascii_case("mcp")
+            })
+            .filter_map(|(p, _)| {
+                p.connector.map(|c| {
+                    if c.id.trim().is_empty() { p.id.clone() } else { c.id }
+                })
+            })
+            .collect(),
+        Err(e) => {
+            println!("[PLUGINS] mcp migration skipped (catalog fetch failed): {}", e);
+            return 0;
+        }
+    };
+    // Connector ids provided by installed packs — user-installed, keep.
+    let pack_ids: HashSet<String> = crate::plugins::packs::list_packs()
+        .into_iter()
+        .flat_map(|p| p.mcp)
+        .collect();
+    let mut disabled = 0usize;
+    for c in mcp.get_connectors().await {
+        if !c.enabled || pack_ids.contains(&c.id) {
+            continue;
+        }
+        let catalog_sourced = official_ids.contains(&c.id)
+            || c.config.get("logo").is_some()
+            || c.config.get("website").is_some();
+        if !catalog_sourced {
+            continue;
+        }
+        // Authorized connectors stay on — the user explicitly connected.
+        if crate::mcp::oauth::has_tokens(&c.id) {
+            continue;
+        }
+        mcp.set_enabled(&c.id, false).await;
+        let _ = crate::mcp::runtime::stop(&c.id).await;
+        disabled += 1;
+        println!("[PLUGINS] migration: disabled never-authorized MCP '{}'", c.id);
+    }
+    let _ = fs::write(&marker, b"1");
+    disabled
 }
 
 fn parse_mcp_connectors_file(raw: &[u8]) -> Result<Vec<McpConnector>> {

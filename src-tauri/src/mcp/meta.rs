@@ -672,7 +672,17 @@ pub async fn connector_directory() -> String {
          listed here; drive them with search_mcp → describe_mcp → call_mcp_tool. \
          Check this list BEFORE claiming a service is unavailable.\n",
     );
+    let mut disabled_count = 0usize;
     for c in &connectors {
+        // Disabled connectors are not advertised: listing every installed
+        // MCP used to tell the model a dozen services "already exist"
+        // that the user never turned on. search_mcp still finds them
+        // (status "désactivé") so the model can point the user to
+        // Extensions when relevant.
+        if !c.enabled {
+            disabled_count += 1;
+            continue;
+        }
         let st = by_id.get(&c.id);
         let status = status_label(
             true,
@@ -694,6 +704,13 @@ pub async fn connector_directory() -> String {
          `blender-mcp` first); 'files in my Drive' → `gdrive`. Connector not \
          listed? It may exist in the catalog — search_mcp finds it.\n",
     );
+    if disabled_count > 0 {
+        out.push_str(&format!(
+            "{} connector(s) are installed but DISABLED — not shown above. \
+             search_mcp lists them; the user enables them from Extensions.\n",
+            disabled_count
+        ));
+    }
     // Catalog connectors not installed yet: count only — the full list is
     // what search_mcp is for, and injecting hundreds of lines would drown
     // the prompt.

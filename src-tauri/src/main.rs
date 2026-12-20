@@ -337,6 +337,11 @@ fn main() {
             let mcp = app_state.mcp_manager.clone();
             let llama = app_state.llama.clone();
             tauri::async_runtime::spawn(async move {
+                // One-time migration BEFORE any session starts: official
+                // connectors auto-installed enabled-but-never-authorized
+                // by older versions get switched off (new silent installs
+                // already land disabled).
+                plugins::catalog::migrate_preconnected_mcp(&mcp).await;
                 let connectors = mcp.get_connectors().await;
                 // Warn once at startup if Google Workspace connectors are
                 // installed but no shared OAuth client is configured.
@@ -880,6 +885,7 @@ fn main() {
         let mcp = app_state.mcp_manager.clone();
         let llama = app_state.llama.clone();
         tauri::async_runtime::spawn(async move {
+            plugins::catalog::migrate_preconnected_mcp(&mcp).await;
             mcp::runtime::start_all_and_sync(mcp.get_connectors().await, &llama).await;
         });
     }

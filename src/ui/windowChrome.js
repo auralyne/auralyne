@@ -45,9 +45,12 @@ export async function syncThemeWithOs() {
         const os = await tauriClient.invoke('os_theme');
         if (os !== 'light' && os !== 'dark') return;
         const stored = localStorage.getItem('auralyne_theme') || '';
-        const variant = stored.includes('-')
+        const rawVariant = stored.includes('-')
             ? stored.split('-').slice(1).join('-')
             : (localStorage.getItem('auralyne_theme_variant') || 'nature');
+        // Binary themes only: legacy 'plain' variants must not resurface —
+        // data-theme="*-plain" hides .wildlife-layer (no animals at all).
+        const variant = rawVariant === 'plain' ? 'nature' : rawVariant;
         const want = (os === 'light' ? 'light' : 'dark') + '-' + variant;
         if (!want.endsWith('-nature') && !want.endsWith('-plain')) return;
         localStorage.setItem('auralyne_theme', want);
