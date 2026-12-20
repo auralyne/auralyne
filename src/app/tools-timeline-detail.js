@@ -439,6 +439,9 @@ export class ToolTimelineDetailMethods {
         const timeline = this.createToolTimelineElement();
 
         for (const tc of sorted) {
+            // TaskFlow: calls tagged with a plan step render as ops inside
+            // the plan block - skip them in the classic timeline.
+            if (tc.taskflow_step) continue;
             const durationMs = this.durationFromTimestamps(tc.created_at, tc.completed_at);
             const stateStr = typeof tc.state === 'string' ? tc.state : String(tc.state || '');
             let state;

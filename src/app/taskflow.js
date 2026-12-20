@@ -26,6 +26,49 @@ export class TaskFlowMethods {
         return this._taskflowLivePlan || null;
     }
 
+    // A live (not yet ended) plan makes the TaskFlow block the SOLE
+    // activity surface of the generation: thinking, streamed text and
+    // tool ops all render inside it instead of the classic timeline.
+    _tfLiveActive() {
+        const p = this._taskflowLivePlan;
+        return !!(p && !p.ended);
+    }
+
+    // Container inside the live block that receives thinking previews and
+    // streamed text blocks. Null when no live plan is displayed.
+    _tfFlowRoot() {
+        if (!this._tfLiveActive()) return null;
+        const block = this._tfLiveBlockEl;
+        if (!block || !block.isConnected) return null;
+        let out = block.querySelector('.tf-output');
+        if (!out) {
+            out = document.createElement('div');
+            out.className = 'tf-output';
+            block.appendChild(out);
+        }
+        return out;
+    }
+
+    // Engine status line at the TOP of the block (Thinking… / Preparing
+    // tool call… / Executing X… / Working…). Replaces the floating
+    // working indicator while a plan is live.
+    _tfSetStatus(state, detail = '') {
+        const block = this._tfLiveBlockEl;
+        if (!block || !block.isConnected) return;
+        const el = block.querySelector('.tf-status');
+        // display:none = plan ended (persisted render) - never resurrect it.
+        if (!el || el.style.display === 'none') return;
+        el.dataset.state = state || '';
+        const label = el.querySelector('.tf-status-label');
+        if (label) {
+            const text = this.workingLabelFor
+                ? this.workingLabelFor(state, detail)
+                : 'Working…';
+            if (label.textContent !== text) label.textContent = text;
+        }
+        el.classList.remove('hidden');
+    }
+
     // ---- Live event entry point (streaming.js listener) ----
     handleTaskflowPlan(payload) {
         if (!payload || payload.conversation_id !== this.currentConversationId) return;
@@ -35,6 +78,9 @@ export class TaskFlowMethods {
         this._taskflowLivePlan = payload;
         const contentDiv = this._taskflowLiveContentDiv();
         if (!contentDiv) return;
+        // A plan just went live: the floating working indicator is replaced
+        // by the status row inside the block from now on.
+        this.hideWorkingIndicator && this.hideWorkingIndicator();
         this._renderTaskflowBlock(contentDiv, payload, this._tfLiveOpsByStep(payload), true);
         this.requestStreamScroll && this.requestStreamScroll();
     }
@@ -54,6 +100,7 @@ export class TaskFlowMethods {
                 state: rec.state, // running | completed | failed | interrupted
                 durationMs: rec.durationMs,
                 startedAt: rec.startedAt,
+                rec, // live record: enables the tool-detail expand on click
             });
         }
         for (const ops of byStep.values()) {
@@ -81,7 +128,8 @@ export class TaskFlowMethods {
     }
 
     // Called when a generation ends: mark the plan ended (ops already get
-    // 'interrupted' via finalizeToolTimeline).
+    // 'interrupted' via finalizeToolTimeline). The status row hides; the
+    // streamed content stays inside the block as the work record.
     finalizeTaskflow() {
         const plan = this._tfLivePlan();
         if (plan) {
@@ -128,6 +176,7 @@ export class TaskFlowMethods {
             block.dataset.live = live ? '1' : '0';
             block._tfUserToggles = new Set();
         }
+        if (live) this._tfLiveBlockEl = block;
 
         // Header: title + progress + collapse toggle.
         let header = block.querySelector('.taskflow-header');
@@ -147,6 +196,23 @@ export class TaskFlowMethods {
             block.appendChild(header);
         }
         header.querySelector('.tf-progress').textContent = `${done}/${steps.length}`;
+
+        // Engine status row under the header — only while the plan is live.
+        // It replaces the floating working indicator for the whole
+        // generation (Thinking… / Preparing tool call… / Executing X…).
+        let statusEl = block.querySelector('.tf-status');
+        const showStatus = live && !plan.ended;
+        if (showStatus && !statusEl) {
+            statusEl = document.createElement('div');
+            statusEl.className = 'tf-status';
+            statusEl.innerHTML =
+                '<span class="tf-status-dot"></span>' +
+                '<span class="tf-status-label">Working…</span>';
+            header.after(statusEl);
+        }
+        if (statusEl) {
+            statusEl.style.display = showStatus ? '' : 'none';
+        }
 
         // Steps container (rebuilt on each update - steps are few).
         let stepsEl = block.querySelector('.taskflow-steps');
@@ -216,11 +282,15 @@ export class TaskFlowMethods {
             stepsEl.appendChild(stepEl);
         });
 
-        // Insert before the tool timeline when present, else append.
+        // Insert at the flow frontier (before the stream marker / working
+        // indicator) so the block stays last in the message, after any
+        // pre-plan content and untagged tool lines.
         if (isNew) {
-            const timeline = contentDiv.querySelector('.tool-timeline');
-            if (timeline) contentDiv.insertBefore(block, timeline);
-            else contentDiv.appendChild(block);
+            if (this.insertStreamFlowElement) {
+                this.insertStreamFlowElement(contentDiv, block);
+            } else {
+                contentDiv.appendChild(block);
+            }
         }
     }
 
@@ -260,6 +330,29 @@ export class TaskFlowMethods {
             const st = document.createElement('span');
             st.innerHTML = this._tfOpStateIcon(op.state);
             row.append(icon, name, desc, dur, st);
+
+            // Live ops keep their tool record: clicking expands the same
+            // detail panel the classic timeline lines open (args, result,
+            // diff, timings). The record's `line` anchor is this row so
+            // setToolLineState/updateToolDiffBadge stay null-safe.
+            if (op.rec) {
+                row.classList.add('tf-op-clickable');
+                row.title = 'Click for details';
+                row.addEventListener('click', () => {
+                    const rec = op.rec;
+                    rec.line = row;
+                    const wasOpen = !!(rec.detail && rec.detail.isConnected);
+                    this.toggleToolDetail && this.toggleToolDetail(rec);
+                    rec._tfDetailOpen = !wasOpen && !!rec.detail;
+                });
+                // Restore an open detail across ops-list rebuilds: the old
+                // detail element is detached with the previous render but
+                // keeps its content, so re-inserting it is enough.
+                if (op.rec._tfDetailOpen && op.rec.detail) {
+                    row.classList.add('open');
+                    row.after(op.rec.detail);
+                }
+            }
             scroll.appendChild(row);
         }
         wrap.appendChild(scroll);
@@ -311,7 +404,6 @@ export class TaskFlowMethods {
             if (!plan.steps || plan.steps.length === 0) continue;
             const stepIds = new Set(plan.steps.map(s => s.id));
             const opsByStep = new Map();
-            let anchorToolId = null;
             for (const tc of allCalls) {
                 if (!tc.taskflow_step || !stepIds.has(tc.taskflow_step)) continue;
                 if (!opsByStep.has(tc.taskflow_step)) opsByStep.set(tc.taskflow_step, []);
@@ -325,19 +417,22 @@ export class TaskFlowMethods {
                     durationMs: created && completed ? completed - created : null,
                     startedAt: created ? created.getTime() : null,
                 });
-                if (!anchorToolId) anchorToolId = tc.id;
             }
             for (const ops of opsByStep.values()) {
                 ops.sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
             }
 
-            // Anchor: the message element containing the first op's tool
-            // line; fall back to the last assistant message.
+            // Anchor: the first assistant message whose tool calls carry
+            // one of this plan's steps (tagged calls render no tool line,
+            // so messages are tagged with data-tf-steps at creation).
+            // Fall back to the last assistant message.
             let contentDiv = null;
-            if (anchorToolId) {
-                const line = messagesContent.querySelector(`.tool-line[data-tool-id="${anchorToolId}"]`);
-                const msgEl = line && line.closest('.message');
-                contentDiv = msgEl && msgEl.querySelector('.message-content');
+            for (const el of messagesContent.querySelectorAll('.message.assistant')) {
+                const attr = el.dataset.tfSteps;
+                if (attr && attr.split(',').some(s => stepIds.has(s))) {
+                    contentDiv = el.querySelector('.message-content');
+                    break;
+                }
             }
             if (!contentDiv) {
                 const last = messagesContent.querySelector('.message.assistant:last-child');

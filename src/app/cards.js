@@ -350,6 +350,14 @@ export class CardsMethods {
     showWorkingIndicator(state = 'waiting', detail = '') {
         if (!this.isGenerating && state !== 'error') return;
 
+        // TaskFlow: while a plan is live the engine status lives INSIDE
+        // the plan block (top status row) - the floating indicator is
+        // never shown for plan generations.
+        if (this._tfLiveActive && this._tfLiveActive()) {
+            this._tfSetStatus(state, detail);
+            return;
+        }
+
         const messagesContent = document.getElementById('messages-content');
         if (!messagesContent) return;
         // Must stay INSIDE the last assistant .message: selectors like
@@ -446,6 +454,11 @@ export class CardsMethods {
     hideWorkingIndicator() {
         // First streamed chunk (or generation end) means the model is up.
         this._modelLoading = false;
+        // TaskFlow: streamed content also silences the in-block status row.
+        const tfStatus = this._tfLiveBlockEl && this._tfLiveBlockEl.isConnected
+            ? this._tfLiveBlockEl.querySelector('.tf-status')
+            : null;
+        if (tfStatus) tfStatus.classList.add('hidden');
         if (!this.workingIndicator) return;
         if (this.workingIndicator.classList.contains('hidden') ||
             this.workingIndicator.classList.contains('working-indicator-exit')) {

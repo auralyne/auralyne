@@ -338,6 +338,12 @@ export class AutoscrollMethods {
                 this._collapseThinkingBlocks(contentDiv);
                 this.ensureStreamMarker(contentDiv);
 
+                // TaskFlow: while a plan is live, generated text writes
+                // inside the plan block's output area. Everything below
+                // that targets the "flow" (content blocks) uses flowParent;
+                // timeline freezing / marker pinning stay on contentDiv.
+                const flowParent = (this._tfFlowRoot && this._tfFlowRoot()) || contentDiv;
+
                 // Handle regular content
                 // Create or reuse a content block for this segment.
                 // The stream marker is always the last child of contentDiv, so
@@ -345,9 +351,9 @@ export class AutoscrollMethods {
                 // only when nothing comes after it - otherwise a new block
                 // preserves chronological order. _contentInterrupted is set
                 // when a tool call ran between two contents.
-                const flowChildren = [...contentDiv.children].filter(el => el !== this.streamMarker && el !== this.workingIndicator);
+                const flowChildren = [...flowParent.children].filter(el => el !== this.streamMarker && el !== this.workingIndicator);
                 const lastFlowEl = flowChildren.length > 0 ? flowChildren[flowChildren.length - 1] : null;
-                const contentBlocks = contentDiv.querySelectorAll('.content-block');
+                const contentBlocks = flowParent.querySelectorAll('.content-block');
                 const lastContentBlock = contentBlocks.length > 0 ? contentBlocks[contentBlocks.length - 1] : null;
                 const canReuseContentBlock = lastContentBlock && lastFlowEl === lastContentBlock;
                 const contentInterrupted = this._contentInterrupted;
@@ -373,7 +379,7 @@ export class AutoscrollMethods {
                 } else {
                     currentContent = document.createElement('div');
                     currentContent.className = 'content-block final-content';
-                    this.insertStreamFlowElement(contentDiv, currentContent);
+                    this.insertStreamFlowElement(flowParent, currentContent);
                 }
 
                 // Accumulate raw text first, then parse markdown. Literal

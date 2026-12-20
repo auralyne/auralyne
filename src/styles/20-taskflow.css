@@ -1,19 +1,22 @@
-/* TaskFlow - dynamic work-plan block fed by real tool execution */
+/* TaskFlow - dynamic work-plan block fed by real tool execution.
+   While a plan is live the block is the SOLE activity surface: engine
+   status on top, thinking/text/tools inside .tf-output and the steps. */
 
 .taskflow {
-    margin: 6px 0 12px;
+    margin: 8px 0 14px;
     max-width: 100%;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
     overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .taskflow-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
+    padding: 9px 13px;
     cursor: pointer;
     user-select: none;
     font-size: 13px;
@@ -22,6 +25,7 @@
 
 .taskflow-header:hover {
     color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.025);
 }
 
 .taskflow-header .tf-icon {
@@ -47,6 +51,93 @@
     color: var(--text-secondary);
     font-size: 13px;
     transition: transform 0.15s ease;
+}
+
+/* ---- Engine status row (live plan only) ---- */
+
+.tf-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.12);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.tf-status.hidden {
+    display: none;
+}
+
+.tf-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    animation: tf-status-pulse 1.4s ease-in-out infinite;
+}
+
+.tf-status[data-state="error"] .tf-status-dot {
+    background: #ff6464;
+    animation: none;
+}
+
+@keyframes tf-status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.tf-status-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---- Activity output (thinking + streamed text while live) ---- */
+
+.tf-output {
+    padding: 4px 13px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tf-output:empty {
+    display: none;
+}
+
+.tf-output .thinking-block {
+    margin: 4px 0;
+}
+
+.tf-output .content-block {
+    margin: 2px 0;
+}
+
+.tf-output .content-block pre,
+.tf-output .content-block .code-block {
+    max-width: 100%;
+}
+
+/* Op rows are clickable: they expand the tool detail like timeline lines. */
+.tf-op-clickable {
+    cursor: pointer;
+}
+
+.tf-op-clickable:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.tf-op.open {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tf-ops .tool-detail {
+    margin: 4px 0 6px;
+    max-width: 100%;
 }
 
 .taskflow.collapsed .taskflow-steps {

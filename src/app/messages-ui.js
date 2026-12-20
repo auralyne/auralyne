@@ -215,6 +215,12 @@ export class MessagesUiMethods {
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${role}`;
 
+        // TaskFlow: remember which plan steps this message's tool calls
+        // belong to, so a persisted plan block can anchor to the right
+        // message on reload (tagged calls no longer render tool lines).
+        const tfSteps = [...new Set(toolCalls.filter(tc => tc.taskflow_step).map(tc => tc.taskflow_step))];
+        if (tfSteps.length > 0) messageDiv.dataset.tfSteps = tfSteps.join(',');
+
         // Build message content
         let innerHTML = '<div class="message-content">';
 

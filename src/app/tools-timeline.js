@@ -45,6 +45,7 @@ export class ToolTimelineMethods {
         this._toolGroupOpen = false;
         this._thinkingBlock = null;
         this._taskflowLivePlan = null;
+        this._tfLiveBlockEl = null;
     }
 
     // Fold every open category section when a tool phase ends — the last
@@ -121,6 +122,14 @@ export class ToolTimelineMethods {
             detail: null,
             taskflowStep: toolCall.taskflow_step || null,
         };
+        // TaskFlow: calls assigned to a plan step render as compact ops
+        // inside the plan block - no classic timeline line is created.
+        if (record.taskflowStep) {
+            this.activeToolCalls.set(toolCall.id, record);
+            this.refreshTaskflowOps && this.refreshTaskflowOps();
+            this.requestStreamScroll && this.requestStreamScroll();
+            return;
+        }
         const line = this.createToolLineElement(record);
         record.line = line;
         const catEl = this.ensureToolCategory(groupEl, record.category, true);

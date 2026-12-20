@@ -70,7 +70,10 @@ export class ThinkingMethods {
         // below it.
         this.showWorkingIndicator('thinking');
 
-        const blk = this._ensureThinkingBlock(contentDiv, episode);
+        // TaskFlow: while a plan is live, reasoning writes inside the
+        // plan block's output area instead of the message flow.
+        const flowParent = (this._tfFlowRoot && this._tfFlowRoot()) || contentDiv;
+        const blk = this._ensureThinkingBlock(flowParent, episode);
         blk.raw += text;
         // Bound the rendered source: the preview only ever shows the tail,
         // so keeping the last ~20k chars is plenty and caps markdown cost.
