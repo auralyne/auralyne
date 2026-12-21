@@ -9,7 +9,7 @@
    - `.github/workflows/release-windows-arm.yml` → `windows-11-arm` (ARM64)
    - `.github/workflows/release-linux.yml` → `ubuntu-22.04` (x86_64; must stay on 22.04 for webkit2gtk)
    - `.github/workflows/release-linux-arm.yml` → `ubuntu-22.04-arm` (ARM64)
-   - `.github/workflows/release-macos.yml` → `macos-14` (Apple Silicon only; produces `.app`+`.dmg` and the `*.app.zip` self-update payload)
+   - `.github/workflows/release-macos.yml` → `macos-26` (Apple Silicon only; produces `.app`+`.dmg` and the `*.app.zip` self-update payload)
 4. Download the `auralyne-windows`, `auralyne-windows-arm64`, `auralyne-linux`, `auralyne-linux-arm64` and `auralyne-macos` artifacts, unzip, create GitHub release for the tag, then upload assets. **The site "Download" buttons and the in-app updater use fixed/predictable asset names — every release MUST include these alias assets:**
    - `Auralyne-Setup.exe` (alias of `Auralyne_X.Y.Z_x64-setup.exe`, from the NSIS bundle)
    - `Auralyne_X.Y.Z_x64_en-US.msi` (MSI bundle, versioned name only)
@@ -29,7 +29,7 @@
 
 ## Build/test commands
 
-- `cargo check` / `cargo test` need MSVC env: `call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"` first (see `%TEMP%\cargo_check_blender.bat`).
+- `cargo check` / `cargo test` need MSVC env. The old BuildTools path is DEAD (2022 BuildTools vcvars is a 39-byte stub). Working setup: `call "C:\Users\Admin\AppData\Local\Temp\env_msvc.bat"` — it points PATH/INCLUDE/LIB at `C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231` + `Windows Kits\10` (SDK 10.0.26100.0) because `vsdevcmd.bat` itself errors on this machine. See `%TEMP%\cargo_check_ff2.bat` for the pattern.
 - Frontend dev server: `npm run dev` (vite :1420); Tauri dev via `dev-tauri.local.bat`.
 
 ## Architecture pointers
@@ -37,3 +37,4 @@
 - MCP connectors: meta-tools `search_mcp`/`describe_mcp`/`call_mcp_tool` in `src/mcp/meta.rs`; runtime in `src/mcp/runtime.rs`; connector→skill hints + auto-install in `src/core/executor/actions.rs`.
 - Skills: `src/skills.rs` (scan/materialize), `src/skills/tools.rs` (model-facing), `src/skills/catalog.rs` (remote catalog), `src/skills/builtin/*.md` (bundled, incl. `blender-mcp` + sub-skills).
 - Chat scroll/spacer logic: `src/app/AuralyneApp.js` (`updateStreamSpacer`, `_smoothWheelScroll`) — spacer is capped at 3 viewports, wheel target is clamped.
+- Free Fall extension: `src-tauri/src/freefall/` (provision/agent/state/commands/overlay/history), vendored MIT crates in `src-tauri/vendor/freefall/`, payload zip on release `ff-ext-0.1.0`, catalog entry kind `"extension"` (platform-gated `platforms:["windows"]`). Brain = `python -m freefall.cli serve` in `<plugins>/extensions/auralyne-freefall/venv`; provider = `openai-compatible:` (local llama-server) or `anthropic:`/`gemini:`; decider `local` (offline). Manual e2e: provision the venv with `uv pip install <ext>/brain` (NEVER bare `brain` — PyPI has an unrelated package), then `freefall-windows.exe --brain ws://127.0.0.1:PORT/v1/session --text "..." --mode dry-run --yes` with `FREEFALL_OWNER_TOKEN`+`FREEFALL_OWNER_BRAIN` set.

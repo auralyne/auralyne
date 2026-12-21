@@ -1,0 +1,406 @@
+//! Extension payload + Python runtime provisioning for Auralyne Free Fall.
+//!
+//! Layout under `<plugins>/extensions/auralyne-freefall/`:
+//!   extension.json   — manifest shipped inside the marketplace zip
+//!   brain/           — the freefall Python package source (pyproject + src)
+//!   venv/            — uv-managed CPython + `uv pip install ./brain`
+//!   data/  runs/     — FREEFALL_DATA_DIR / FREEFALL_RUNS_DIR at runtime
+//!
+//! Provisioning mirrors the Blender MCP bootstrap: a standalone `uv`
+//! binary lives in the shared tools dir (`<data>/Auralyne/tools/uv`),
+//! fetched once from the official astral-sh release when missing. `uv`
+//! then fetches a managed CPython — users never need Python installed.
+
+use std::path::{Path, PathBuf};
+use std::process::Stdio;
+use std::time::Duration;
+
+use anyhow::{bail, Context, Result};
+use serde::Deserialize;
+use tokio::process::Command;
+
+use crate::core::AppState;
+use crate::plugins::PluginManager;
+
+pub const EXTENSION_ID: &str = "auralyne-freefall";
+const READY_MARKER: &str = ".auralyne-ready";
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct ExtensionManifest {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub version: String,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub brain_version: String,
+}
+
+pub fn ext_dir() -> PathBuf {
+    PluginManager::global().root().join("extensions").join(EXTENSION_ID)
+}
+
+fn manifest_path() -> PathBuf {
+    ext_dir().join("extension.json")
+}
+
+pub fn is_installed_sync() -> bool {
+    manifest_path().is_file() && ext_dir().join("brain").join("pyproject.toml").is_file()
+}
+
+pub fn manifest() -> Option<ExtensionManifest> {
+    let raw = std::fs::read_to_string(manifest_path()).ok()?;
+    serde_json::from_str(&raw).ok()
+}
+
+/// True when the venv exists and was built for the installed payload.
+pub fn is_provisioned_sync() -> bool {
+    let Some(m) = manifest() else { return false };
+    let ready = ext_dir().join(READY_MARKER);
+    let Ok(tag) = std::fs::read_to_string(&ready) else { return false };
+    python_exe().is_file() && tag.trim() == format!("{}:{}", m.version, m.brain_version)
+}
+
+pub fn python_exe() -> PathBuf {
+    let venv = ext_dir().join("venv");
+    if cfg!(windows) {
+        venv.join("Scripts").join("python.exe")
+    } else {
+        venv.join("bin").join("python")
+    }
+}
+
+pub fn data_dir() -> PathBuf {
+    ext_dir().join("data")
+}
+
+pub fn runs_dir() -> PathBuf {
+    ext_dir().join("runs")
+}
+
+// ------------------------------------------------------------------
+// Model resolution — map Auralyne's engine selection onto a Freefall
+// provider spec + environment for the brain process.
+// ------------------------------------------------------------------
+
+#[derive(Debug, Clone)]
+pub struct BrainModel {
+    /// `vendor:model` spec passed as --provider/--decider.
+    pub provider_spec: String,
+    pub decider_spec: String,
+    /// Env vars injected into the brain process (keys, base URLs).
+    pub env: Vec<(String, String)>,
+    /// Human-readable label for the overlay/status.
+    pub label: String,
+    /// False when the chosen engine cannot see images — the planner
+    /// needs vision, so callers should warn before starting.
+    pub vision_ok: bool,
+    pub vision_warning: String,
+}
+
+async fn llama_spec(state: &AppState) -> Result<BrainModel> {
+    let llama = state.llama.lock().await;
+    let base = llama.base_url.clone();
+    let key = llama.api_key.clone();
+    let model_name = state.current_model.lock().await.clone();
+    // llama-server accepts any model string; use the GGUF name for
+    // legibility in logs.
+    let spec_model = if model_name.trim().is_empty() {
+        "auralyne-local".to_string()
+    } else {
+        model_name.trim().to_string()
+    };
+    let vision = llama.vision_detection();
+    let vision_ok = matches!(
+        vision.state,
+        crate::vision::VisionState::VisionExternal
+    );
+    // llama-server ignores auth, but the brain treats an empty key env as
+    // "no key" and may refuse the provider — send a placeholder instead.
+    let key = if key.trim().is_empty() {
+        "auralyne-local".to_string()
+    } else {
+        key
+    };
+    Ok(BrainModel {
+        provider_spec: format!("openai-compatible:{}", spec_model),
+        // The offline heuristic checker: free, private, no second model
+        // call per action. `structured:<spec>` exists upstream but adds
+        // latency + cost without improving the safety floor.
+        decider_spec: "local".to_string(),
+        env: vec![
+            ("FREEFALL_OPENAI_COMPATIBLE_BASE_URL".into(), format!("{}/v1", base.trim_end_matches('/'))),
+            ("OPENAI_COMPATIBLE_API_KEY".into(), key),
+        ],
+        label: format!("Local · {}", spec_model),
+        vision_ok,
+        vision_warning: if vision_ok {
+            String::new()
+        } else {
+            format!(
+                "Local model has no usable vision projector ({}). Free Fall needs a vision model — pick an API model with vision or a multimodal GGUF.",
+                vision.reason
+            )
+        },
+    })
+}
+
+async fn api_spec(state: &AppState, provider_id: &str, model_id: &str) -> Result<BrainModel> {
+    let conn = state
+        .db
+        .get_api_provider(provider_id)?
+        .ok_or_else(|| anyhow::anyhow!("provider {} not found", provider_id))?;
+    if !conn.enabled {
+        bail!("provider '{}' is disabled", conn.name);
+    }
+    if conn.protocol != crate::providers::ApiProtocol::OpenAiCompat
+        && conn.protocol != crate::providers::ApiProtocol::Anthropic
+        && conn.protocol != crate::providers::ApiProtocol::Gemini
+    {
+        bail!("unsupported protocol for Free Fall");
+    }
+    let caps = state
+        .db
+        .get_api_model(provider_id, model_id)?
+        .map(|m| m.capabilities)
+        .unwrap_or_default();
+    // Only an explicit "supported" counts: Unknown means the provider
+    // never advertised vision, and Free Fall's planner needs it.
+    let vision_ok = matches!(caps.vision, crate::core::CapabilityStatus::Supported);
+    let env = match conn.protocol {
+        crate::providers::ApiProtocol::OpenAiCompat => vec![
+            ("FREEFALL_OPENAI_COMPATIBLE_BASE_URL".to_string(), conn.base_url.clone()),
+            ("OPENAI_COMPATIBLE_API_KEY".to_string(), conn.api_key.clone()),
+        ],
+        crate::providers::ApiProtocol::Anthropic => {
+            vec![("ANTHROPIC_API_KEY".to_string(), conn.api_key.clone())]
+        }
+        crate::providers::ApiProtocol::Gemini => {
+            vec![("GEMINI_API_KEY".to_string(), conn.api_key.clone())]
+        }
+    };
+    let spec = match conn.protocol {
+        crate::providers::ApiProtocol::OpenAiCompat => format!("openai-compatible:{}", model_id),
+        crate::providers::ApiProtocol::Anthropic => format!("anthropic:{}", model_id),
+        crate::providers::ApiProtocol::Gemini => format!("gemini:{}", model_id),
+    };
+    Ok(BrainModel {
+        provider_spec: spec,
+        decider_spec: "local".to_string(),
+        env,
+        label: format!("{} · {}", conn.name, model_id),
+        vision_ok,
+        vision_warning: if vision_ok {
+            String::new()
+        } else {
+            format!("Model '{}' is not flagged as vision-capable — Free Fall may fail to understand the screen.", model_id)
+        },
+    })
+}
+
+/// Resolve the brain model from the persisted engine selection.
+pub async fn resolve_model(state: &AppState) -> Result<BrainModel> {
+    let sel = state.db.get_engine_selection()?;
+    match sel.kind {
+        crate::providers::EngineKind::Api => {
+            let pid = sel
+                .provider_id
+                .ok_or_else(|| anyhow::anyhow!("no API provider selected"))?;
+            let mid = sel
+                .model_id
+                .ok_or_else(|| anyhow::anyhow!("no API model selected"))?;
+            api_spec(state, &pid, &mid).await
+        }
+        crate::providers::EngineKind::Local => {
+            // The brain talks to llama-server over loopback — it must be
+            // up before the first planner call or every turn fails.
+            {
+                let llama = state.llama.lock().await;
+                llama.ensure_server_running().await?;
+            }
+            llama_spec(state).await
+        }
+    }
+}
+
+// ------------------------------------------------------------------
+// uv provisioning (shared tools dir, same as the Blender bootstrap)
+// ------------------------------------------------------------------
+
+fn tools_dir() -> PathBuf {
+    dirs::data_local_dir()
+        .map(|d| d.join("Auralyne").join("tools"))
+        .unwrap_or_else(|| PathBuf::from("tools"))
+}
+
+fn uv_candidates() -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    let name = if cfg!(windows) { "uv.exe" } else { "uv" };
+    out.push(tools_dir().join("uv").join(name));
+    if let Some(paths) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&paths) {
+            out.push(dir.join(name));
+        }
+    }
+    out
+}
+
+pub fn find_uv() -> Option<PathBuf> {
+    uv_candidates().into_iter().find(|p| p.is_file())
+}
+
+async fn ensure_uv() -> Result<PathBuf> {
+    if let Some(p) = find_uv() {
+        return Ok(p);
+    }
+    crate::logging::log_info_backend(
+        "[FreeFall] uv not found — downloading standalone uv (no Python needed)",
+    );
+    let dest = tools_dir().join("uv");
+    std::fs::create_dir_all(&dest)?;
+    let zip_path = dest.join("uv.zip");
+    let url = if cfg!(windows) {
+        "https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-pc-windows-msvc.zip"
+    } else if cfg!(target_arch = "aarch64") {
+        "https://github.com/astral-sh/uv/releases/latest/download/uv-aarch64-unknown-linux-gnu.zip"
+    } else {
+        "https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-unknown-linux-gnu.zip"
+    };
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(300))
+        .build()?;
+    let bytes = client
+        .get(url)
+        .send()
+        .await
+        .context("Failed to download uv release")?
+        .error_for_status()
+        .context("uv release download returned an error")?
+        .bytes()
+        .await
+        .context("Failed to read uv release body")?;
+    std::fs::write(&zip_path, &bytes)?;
+    crate::runtime::download::extract_zip_safe(&zip_path, &dest)
+        .map_err(|e| anyhow::anyhow!("Failed to extract uv: {}", e))?;
+    let _ = std::fs::remove_file(&zip_path);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        for name in ["uv", "uvx"] {
+            let p = dest.join(name);
+            if p.exists() {
+                let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755));
+            }
+        }
+    }
+    find_uv().context("uv download finished but the binary is missing")
+}
+
+async fn run_uv(uv: &Path, args: &[&str], what: &str) -> Result<()> {
+    let out = Command::new(uv)
+        .args(args)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .await
+        .with_context(|| format!("failed to run uv {}", what))?;
+    if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        bail!(
+            "uv {} failed ({}): {}{}",
+            what,
+            out.status,
+            stderr.trim(),
+            if stdout.trim().is_empty() { String::new() } else { format!(" | {}", stdout.trim()) }
+        );
+    }
+    Ok(())
+}
+
+/// Ensure the extension venv exists with the brain package installed.
+/// Idempotent: a `.auralyne-ready` marker skips everything when the
+/// installed payload version matches.
+pub async fn ensure_provisioned(on_progress: impl Fn(&str)) -> Result<()> {
+    if is_provisioned_sync() {
+        return Ok(());
+    }
+    if !is_installed_sync() {
+        bail!("Auralyne Free Fall is not installed — install it from the Marketplace (Extensions).");
+    }
+    let m = manifest().context("extension manifest unreadable")?;
+    let brain = ext_dir().join("brain");
+    if !brain.join("pyproject.toml").is_file() {
+        bail!("extension payload is incomplete (missing brain/pyproject.toml)");
+    }
+
+    on_progress("Downloading uv…");
+    let uv = ensure_uv().await?;
+
+    on_progress("Creating Python environment…");
+    let venv = ext_dir().join("venv");
+    if !python_exe().is_file() {
+        let _ = std::fs::remove_dir_all(&venv);
+        std::fs::create_dir_all(&venv)?;
+        run_uv(
+            &uv,
+            &["venv", "--python", "3.12", venv.to_str().unwrap_or("venv")],
+            "venv",
+        )
+        .await?;
+    }
+    if !python_exe().is_file() {
+        bail!("venv created but {} is missing", python_exe().display());
+    }
+
+    on_progress("Installing the Free Fall brain (first run downloads ~150 MB of dependencies)…");
+    let py = python_exe();
+    let py_str = py.to_string_lossy().to_string();
+    let brain_str = brain.to_string_lossy().to_string();
+    // `uv pip install` resolves the package's exact pins from pyproject.
+    run_uv(
+        &uv,
+        &[
+            "pip", "install", "--python", &py_str, &brain_str,
+        ],
+        "pip install",
+    )
+    .await?;
+
+    std::fs::create_dir_all(data_dir())?;
+    std::fs::create_dir_all(runs_dir())?;
+    std::fs::write(
+        ext_dir().join(READY_MARKER),
+        format!("{}:{}", m.version, m.brain_version),
+    )?;
+    on_progress("Ready.");
+    Ok(())
+}
+
+// ------------------------------------------------------------------
+// Sync accessors used by status()
+// ------------------------------------------------------------------
+
+static MODEL_LABEL: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+static VISION_OK: std::sync::Mutex<Option<bool>> = std::sync::Mutex::new(None);
+
+pub fn set_model_label(label: &str, vision_ok: bool) {
+    *MODEL_LABEL.lock().unwrap_or_else(|e| e.into_inner()) = Some(label.to_string());
+    *VISION_OK.lock().unwrap_or_else(|e| e.into_inner()) = Some(vision_ok);
+}
+
+pub fn model_label_sync() -> String {
+    MODEL_LABEL
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .clone()
+        .unwrap_or_default()
+}
+
+pub fn vision_ok_sync() -> bool {
+    VISION_OK
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .unwrap_or(false)
+}

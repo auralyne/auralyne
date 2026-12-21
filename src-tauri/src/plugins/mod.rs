@@ -52,6 +52,7 @@ impl PluginManager {
     pub fn new(base: PathBuf) -> Result<Self> {
         fs::create_dir_all(base.join("tools"))?;
         fs::create_dir_all(base.join("packs"))?;
+        fs::create_dir_all(base.join("extensions"))?;
         fs::create_dir_all(base.join(".staging"))?;
         Ok(Self { root: base })
     }

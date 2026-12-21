@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auralyne Free Fall</title>
+<script>
+    // Same theme resolution as splash.html / the main UI.
+    (function () {
+        var sel = localStorage.getItem('auralyne_theme');
+        if (!sel || sel === 'auto') {
+            try {
+                sel = window.matchMedia('(prefers-color-scheme: light)').matches
+                    ? 'light-nature' : 'dark-nature';
+            } catch (e) { sel = 'dark-nature'; }
+        }
+        document.documentElement.setAttribute(
+            'data-theme', sel.indexOf('light') === 0 ? 'light' : 'dark');
+        var ACCENTS = {
+            butterflies: '#3287ff', koi: '#f4c42c', dragonflies: '#32dc78',
+            frogs: '#68b84c', jellyfish: '#e838b6', cranes: '#de2a2a',
+            crabs: '#cc5234'
+        };
+        var sp = null;
+        try { sp = localStorage.getItem('auralyne_wildlife'); } catch (e) {}
+        var accent = (sp && sp !== 'off' && ACCENTS[sp]) ? ACCENTS[sp] : '#3287ff';
+        document.documentElement.style.setProperty('--accent', accent);
+    })();
+</script>
+<style>
+    :root {
+        --bg: rgba(23, 23, 23, 0.92);
+        --card: rgba(30, 32, 30, 0.96);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #e8eae4;
+        --muted: #8b8f85;
+        --accent: #3287ff;
+        --danger: #e5484d;
+        --ok: #46a758;
+    }
+    [data-theme="light"] {
+        --bg: rgba(228, 230, 220, 0.94);
+        --card: rgba(240, 242, 234, 0.97);
+        --border: rgba(40, 50, 30, 0.14);
+        --text: #2e3327;
+        --muted: #6d7261;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+        width: 100%; height: 100%;
+        background: transparent;
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+    body {
+        background:
+            radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.05) 0%, transparent 60%),
+            var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    [data-theme="light"] body {
+        box-shadow: 0 18px 50px rgba(60, 70, 40, 0.30);
+    }
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(10px) scale(0.98); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- header (drag region) ---------- */
+    .head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px 10px 16px;
+        border-bottom: 1px solid var(--border);
+        cursor: move;
+    }
+    .logo {
+        width: 22px; height: 22px;
+        border-radius: 7px;
+        flex: none;
+    }
+    .title { font-size: 13px; font-weight: 650; letter-spacing: 0.04em; }
+    .phase {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+        white-space: nowrap;
+    }
+    .phase.paused { background: rgba(240, 180, 41, 0.18); color: #d9a41f; }
+    .phase.stopping { background: rgba(229, 72, 77, 0.16); color: var(--danger); }
+    .spacer { flex: 1; }
+    .icon-btn {
+        width: 26px; height: 26px;
+        border: none; border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 14px;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(128,128,128,0.16); color: var(--text); }
+    .stop-btn {
+        border: none;
+        border-radius: 9px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #fff;
+        background: var(--danger);
+        cursor: pointer;
+        transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .stop-btn:hover { filter: brightness(1.1); }
+    .stop-btn:active { transform: scale(0.96); }
+
+    /* ---------- body ---------- */
+    .body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .body::-webkit-scrollbar { width: 6px; }
+    .body::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 3px; }
+
+    .task {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+    .task .state-chip {
+        display: inline-block;
+        margin-left: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(128,128,128,0.15);
+        color: var(--muted);
+        vertical-align: middle;
+    }
+    .task .state-chip.done { background: rgba(70,167,88,0.2); color: var(--ok); }
+
+    .card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: color-mix(in srgb, var(--card) 70%, transparent);
+    }
+    .card .k {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+    }
+    .card .v { font-size: 12.5px; line-height: 1.45; }
+    .card .v.muted { color: var(--muted); font-style: italic; }
+
+    .say {
+        border-left: 3px solid var(--accent);
+        padding: 6px 10px;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--text);
+        background: color-mix(in srgb, var(--accent) 7%, transparent);
+        border-radius: 0 10px 10px 0;
+    }
+
+    .paused-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(240, 180, 41, 0.4);
+        background: rgba(240, 180, 41, 0.10);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 12.5px;
+    }
+    .paused-banner .count {
+        font-weight: 800;
+        font-size: 15px;
+        color: #d9a41f;
+        font-variant-numeric: tabular-nums;
+        min-width: 22px;
+        text-align: center;
+    }
+
+    /* ---------- compose (no task yet) ---------- */
+    .compose { display: flex; flex-direction: column; gap: 10px; }
+    .compose textarea {
+        width: 100%;
+        min-height: 110px;
+        resize: none;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--card) 80%, transparent);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        padding: 10px 12px;
+        outline: none;
+    }
+    .compose textarea:focus { border-color: var(--accent); }
+    .compose .row { display: flex; gap: 8px; align-items: center; }
+    .compose .consent {
+        display: flex; gap: 9px; align-items: flex-start;
+        font-size: 11.5px; color: var(--muted); line-height: 1.45;
+        cursor: pointer; user-select: none; -webkit-user-select: none;
+    }
+    .compose .consent input { margin-top: 2px; accent-color: var(--accent); }
+    .compose .hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .primary-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--accent);
+        cursor: pointer;
+    }
+    .primary-btn:disabled { opacity: 0.5; cursor: default; }
+
+    /* ---------- confirm ---------- */
+    .confirm {
+        border: 1px solid rgba(240, 180, 41, 0.45);
+        background: rgba(240, 180, 41, 0.08);
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .confirm .q { font-size: 13px; font-weight: 600; line-height: 1.4; }
+    .confirm .row { display: flex; gap: 8px; }
+    .confirm .approve {
+        flex: 1; border: none; border-radius: 10px; padding: 9px;
+        font-weight: 700; font-size: 13px; color: #fff; background: var(--ok); cursor: pointer;
+    }
+    .confirm .deny {
+        flex: 1; border: none; border-radius: 10px; padding: 9px;
+        font-weight: 700; font-size: 13px; color: #fff; background: var(--danger); cursor: pointer;
+    }
+
+    .empty {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12.5px;
+        padding: 26px 10px;
+        line-height: 1.6;
+    }
+    .spinner {
+        width: 16px; height: 16px;
+        border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        display: inline-block;
+        vertical-align: -3px;
+        margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+    <div class="head" data-tauri-drag-region>
+        <img class="logo" src="auralyne-logo.png" alt="">
+        <span class="title">Free Fall</span>
+        <span class="phase" id="phase">idle</span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="hideBtn" title="Hide overlay">–</button>
+        <button class="stop-btn" id="stopBtn" style="display:none">STOP</button>
+    </div>
+    <div class="body" id="body"></div>
+
+<script>
+(function () {
+    var T = window.__TAURI__;
+    var body = document.getElementById('body');
+    var phaseEl = document.getElementById('phase');
+    var stopBtn = document.getElementById('stopBtn');
+    var hideBtn = document.getElementById('hideBtn');
+
+    var state = {
+        installed: false, provisioned: false,
+        phase: 'idle', phase_detail: '',
+        task_title: '', task_state: '',
+        label: '', label_detail: '',
+        current_action: '', last_say: '', last_error: '',
+        resume_in: 0, model_label: '', vision_ok: false,
+        confirm: null
+    };
+
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+    function invoke(cmd, args) {
+        return T && T.invoke ? T.invoke(cmd, args || {}) : Promise.resolve();
+    }
+    function active() {
+        return ['provisioning','starting','running','paused','stopping'].indexOf(state.phase) >= 0;
+    }
+
+    function render() {
+        phaseEl.textContent = state.phase === 'idle' ? (state.installed ? 'ready' : 'not installed') : state.phase;
+        phaseEl.className = 'phase' + (state.phase === 'paused' ? ' paused' : '') + (state.phase === 'stopping' ? ' stopping' : '');
+        stopBtn.style.display = active() && state.phase !== 'stopping' ? '' : 'none';
+
+        var h = '';
+
+        // Pending sensitive-action confirmation wins over everything.
+        if (state.confirm) {
+            h += '<div class="confirm">'
+               + '<div class="k">Confirmation required</div>'
+               + '<div class="q">' + esc(state.confirm.summary) + '</div>'
+               + '<div class="row">'
+               + '<button class="approve" id="cfYes">Approve</button>'
+               + '<button class="deny" id="cfNo">Deny</button>'
+               + '</div></div>';
+            body.innerHTML = h;
+            document.getElementById('cfYes').onclick = function () { invoke('freefall_confirm', { approved: true }); };
+            document.getElementById('cfNo').onclick = function () { invoke('freefall_confirm', { approved: false }); };
+            return;
+        }
+
+        if (state.phase === 'idle' || state.phase === '') {
+            if (!state.installed) {
+                h += '<div class="empty">Auralyne Free Fall is not installed.<br>'
+                   + 'Open <b>Extensions</b> in the Marketplace to install it.</div>';
+            } else {
+                h += '<div class="compose">'
+                   + '<div class="k" style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">New task</div>'
+                   + '<textarea id="taskInput" placeholder="Describe what the agent should do on your screen…"></textarea>'
+                   + '<div class="hint">The agent will watch your screen and act with real mouse &amp; keyboard input. Move your mouse or press a key at any time to take over — it pauses for 15 s, and STOP ends the session.</div>'
+                   + '<label class="consent"><input type="checkbox" id="consentBox"> '
+                   + 'I understand Free Fall will capture my screen'
+                   + (state.model_label && !state.vision_ok ? ' and my chosen model may not support vision' : '')
+                   + ', and may send screen contents to the configured model provider.</label>'
+                   + '<div class="row"><button class="primary-btn" id="startBtn" disabled>Start Free Fall</button></div>'
+                   + '</div>';
+            }
+            body.innerHTML = h;
+            var ta = document.getElementById('taskInput');
+            var btn = document.getElementById('startBtn');
+            var cb = document.getElementById('consentBox');
+            if (ta && btn && cb) {
+                var sync = function () {
+                    btn.disabled = !(cb.checked && ta.value.trim());
+                };
+                cb.onchange = sync;
+                ta.oninput = sync;
+                btn.onclick = function () {
+                    var t = ta.value.trim();
+                    if (!t || !cb.checked) return;
+                    btn.disabled = true;
+                    invoke('freefall_submit_task', { task: t });
+                };
+                ta.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) btn.click();
+                });
+            }
+            return;
+        }
+
+        // Provisioning / starting
+        if (state.phase === 'provisioning' || state.phase === 'starting') {
+            h += '<div class="card"><div class="k">Status</div>'
+               + '<div class="v"><span class="spinner"></span>' + esc(state.phase_detail || 'Working…') + '</div></div>';
+            if (state.model_label) {
+                h += '<div class="card"><div class="k">Model</div><div class="v">' + esc(state.model_label)
+                   + (state.vision_ok ? '' : ' <span style="color:#d9a41f">(no vision)</span>') + '</div></div>';
+            }
+            body.innerHTML = h;
+            return;
+        }
+
+        // Paused banner
+        if (state.phase === 'paused') {
+            h += '<div class="paused-banner"><span>✋</span><span>You took over — agent paused.</span>'
+               + '<span class="count" id="resumeCount">' + state.resume_in + '</span><span>s</span></div>';
+        }
+
+        // Task
+        if (state.task_title) {
+            h += '<div class="task">' + esc(state.task_title)
+               + (state.task_state ? '<span class="state-chip' + (state.task_state === 'done' ? ' done' : '') + '">' + esc(state.task_state) + '</span>' : '')
+               + '</div>';
+        }
+
+        // What it's doing
+        if (state.label || state.label_detail) {
+            h += '<div class="card"><div class="k">Now</div><div class="v">'
+               + esc(state.label) + (state.label_detail ? ' — ' + esc(state.label_detail) : '') + '</div></div>';
+        }
+        if (state.current_action) {
+            h += '<div class="card"><div class="k">Action</div><div class="v">' + esc(state.current_action) + '</div></div>';
+        }
+        if (state.last_say) {
+            h += '<div class="say">' + esc(state.last_say) + '</div>';
+        }
+        if (state.last_error) {
+            h += '<div class="card"><div class="k" style="color:var(--danger)">Error</div><div class="v">' + esc(state.last_error) + '</div></div>';
+        }
+        if (state.phase === 'stopping') {
+            h += '<div class="card"><div class="v"><span class="spinner"></span>Stopping…</div></div>';
+        }
+        if (!state.task_title && !state.label && !state.current_action && state.phase === 'running') {
+            h += '<div class="card"><div class="v muted">Connecting to the brain…</div></div>';
+        }
+        if (!h) h = '<div class="empty">Free Fall is running.</div>';
+        body.innerHTML = h;
+    }
+
+    // Events from the backend
+    if (T && T.event && T.event.listen) {
+        T.event.listen('freefall-event', function (e) {
+            var p = e.payload || {};
+            var k = p.kind;
+            if (k === 'state') {
+                Object.assign(state, p);
+                state.confirm = null;
+                render();
+            } else if (k === 'confirm') {
+                state.confirm = p;
+                render();
+            } else if (k === 'confirm_resolved') {
+                state.confirm = null;
+                render();
+            } else if (k === 'event') {
+                // fine-grained updates: refresh status
+                refresh();
+            } else if (k === 'user') {
+                refresh();
+            } else if (k === 'progress') {
+                state.phase_detail = p.message || '';
+                if (state.phase === 'idle') state.phase = 'provisioning';
+                render();
+            }
+        });
+    }
+
+    function refresh() {
+        invoke('freefall_status').then(function (s) {
+            if (s) { Object.assign(state, s); state.confirm = state.confirm; render(); }
+        }).catch(function () {});
+    }
+
+    stopBtn.onclick = function () { invoke('freefall_stop'); };
+    hideBtn.onclick = function () { invoke('freefall_hide_overlay'); };
+
+    // Esc = STOP when a session is live (mirrors the OS-level Esc×2).
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && active()) invoke('freefall_stop');
+    });
+
+    refresh();
+    // The resume countdown ticks locally between backend pushes.
+    setInterval(function () {
+        if (state.phase === 'paused' && state.resume_in > 0) {
+            state.resume_in -= 1;
+            var c = document.getElementById('resumeCount');
+            if (c) c.textContent = state.resume_in;
+        }
+    }, 1000);
+})();
+</script>
+</body>
+</html>

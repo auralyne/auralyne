@@ -15,6 +15,7 @@ import { marketplaceApi } from './client/marketplace.js';
 import { gpuApi } from './client/gpu.js';
 import { skillsApi } from './client/skills.js';
 import { runtimeApi } from './client/runtime.js';
+import { freefallApi } from './client/freefall.js';
 
 class TauriClient {
     constructor() {
@@ -47,6 +48,7 @@ Object.assign(
     gpuApi,
     skillsApi,
     runtimeApi,
+    freefallApi,
 );
 
 // Export singleton instance

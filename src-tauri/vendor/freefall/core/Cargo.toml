@@ -1,0 +1,15 @@
+[package]
+name = "freefall-client-core"
+description = "Shared core of the Freefall clients: protocol, session, safety, privacy filters, fakes (vendored, MIT)"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
+freefall-protocol = { path = "../protocol" }
+getrandom = "=0.4.4"

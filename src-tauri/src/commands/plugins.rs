@@ -134,6 +134,15 @@ pub async fn plugins_catalog_install(
         .map_err(|e| e.to_string())
 }
 
+/// Remove a kind="extension" payload (native components, venv included).
+/// The extension's own teardown runs first (stops any live session).
+#[tauri::command]
+pub async fn plugins_extension_uninstall(id: String) -> Result<(), String> {
+    crate::freefall::commands::uninstall_extension(&id)
+        .await
+        .map_err(|e| e.to_string())
+}
+
 // ------------------------------------------------------------------
 // File pickers (plugin sources)
 // ------------------------------------------------------------------

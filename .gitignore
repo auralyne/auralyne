@@ -10,6 +10,10 @@ dist-ssr/
 
 # Rust build artifacts
 src-tauri/target/
+# Vendored crates built standalone (cargo test inside vendor/) — the main
+# build uses src-tauri/target via path deps.
+src-tauri/vendor/**/target/
+src-tauri/vendor/**/Cargo.lock
 
 # llama.cpp is a separate upstream project — clone it yourself,
 # see README for the expected location and version.

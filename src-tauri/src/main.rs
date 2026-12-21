@@ -11,6 +11,7 @@ mod documents;
 mod downloads;
 mod edit_engine;
 mod file_safety;
+mod freefall;
 mod gpu;
 mod launcher;
 mod logging;
@@ -373,6 +374,7 @@ fn main() {
             .manage(app_state)
             .setup(|app| {
                 permissions::init_app_handle(&app.handle().clone());
+                freefall::FreefallManager::global().bind_app(&app.handle().clone());
                 updater::start_update_check(app.handle().clone());
                 let window = app.get_window("main").unwrap();
                 // tauri.conf.json uses decorations:false for the custom
@@ -581,8 +583,17 @@ fn main() {
                 commands::plugins::plugins_pack_delete,
                 commands::plugins::plugins_catalog_list,
                 commands::plugins::plugins_catalog_install,
+                commands::plugins::plugins_extension_uninstall,
                 commands::plugins::plugins_pick_files,
                 commands::plugins::plugins_pick_folder,
+                freefall::commands::freefall_status,
+                freefall::commands::freefall_check_runtime,
+                freefall::commands::freefall_start,
+                freefall::commands::freefall_submit_task,
+                freefall::commands::freefall_stop,
+                freefall::commands::freefall_confirm,
+                freefall::commands::freefall_open_overlay,
+                freefall::commands::freefall_hide_overlay,
                 model::discover_models,
                 model::select_model,
                 model::switch_model,
@@ -1278,8 +1289,17 @@ fn main() {
             commands::plugins::plugins_pack_delete,
             commands::plugins::plugins_catalog_list,
             commands::plugins::plugins_catalog_install,
+            commands::plugins::plugins_extension_uninstall,
             commands::plugins::plugins_pick_files,
             commands::plugins::plugins_pick_folder,
+            freefall::commands::freefall_status,
+            freefall::commands::freefall_check_runtime,
+            freefall::commands::freefall_start,
+            freefall::commands::freefall_submit_task,
+            freefall::commands::freefall_stop,
+            freefall::commands::freefall_confirm,
+            freefall::commands::freefall_open_overlay,
+            freefall::commands::freefall_hide_overlay,
             model::discover_models,
             model::select_model,
             model::switch_model,

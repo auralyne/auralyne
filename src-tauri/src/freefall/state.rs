@@ -1,0 +1,387 @@
+//! Shared state for the Free Fall session: phase machine, pending
+//! confirmations, event log for history, and the stop flag shared with
+//! the session thread.
+
+use std::collections::VecDeque;
+use std::sync::atomic::AtomicBool;
+use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Instant;
+
+use serde::Serialize;
+use serde_json::{json, Value};
+use tauri::{AppHandle, Manager};
+
+use super::provision;
+
+/// Lifecycle phases surfaced to the UI.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Phase {
+    /// Extension not installed or runtime not provisioned yet.
+    Idle,
+    /// Downloading uv / creating the venv / installing the brain package.
+    Provisioning,
+    /// Brain process starting (Python boot can take a few seconds).
+    Starting,
+    /// Session live: observing / thinking / acting.
+    Running,
+    /// User activity interrupted the agent; counting down to resume.
+    Paused,
+    /// User pressed STOP (or Esc twice): tearing down, no auto-resume.
+    Stopping,
+}
+
+impl Phase {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Phase::Idle => "idle",
+            Phase::Provisioning => "provisioning",
+            Phase::Starting => "starting",
+            Phase::Running => "running",
+            Phase::Paused => "paused",
+            Phase::Stopping => "stopping",
+        }
+    }
+}
+
+/// One structured session event — feeds both the overlay and, on
+/// completion, the Auralyne conversation history.
+#[derive(Debug, Clone, Serialize)]
+pub struct SessionEvent {
+    pub at: f64,
+    pub kind: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detail: Option<Value>,
+}
+
+/// What the overlay/status commands report.
+#[derive(Debug, Clone, Serialize)]
+pub struct Status {
+    pub installed: bool,
+    pub provisioned: bool,
+    pub phase: Phase,
+    pub phase_detail: String,
+    pub task_title: String,
+    pub task_state: String,
+    pub label: String,
+    pub label_detail: String,
+    pub current_action: String,
+    pub last_say: String,
+    pub last_error: String,
+    /// Seconds left before an interrupted agent may resume (0 = n/a).
+    pub resume_in: i64,
+    pub model_label: String,
+    pub vision_ok: bool,
+    pub events_count: usize,
+}
+
+struct Inner {
+    phase: Phase,
+    phase_detail: String,
+    task_title: String,
+    task_state: String,
+    label: String,
+    label_detail: String,
+    current_action: String,
+    last_say: String,
+    last_error: String,
+    /// Pending confirm_id -> responder for `ConfirmPolicy::Ask`.
+    confirm_tx: Option<std::sync::mpsc::Sender<bool>>,
+    /// Bounded log of session events (history + debug).
+    events: VecDeque<SessionEvent>,
+    started_at: Option<Instant>,
+    /// User-activity pause bookkeeping.
+    last_user_activity: Option<Instant>,
+    user_paused: bool,
+}
+
+pub struct FreefallManager {
+    inner: Mutex<Inner>,
+    /// Set by STOP / Esc×2 / errors — the session thread polls it.
+    pub stop: Arc<AtomicBool>,
+    /// Set when the user asked for a pause via overlay (rare; user-input
+    /// pause is automatic through the OS hooks).
+    pub manual_pause: Arc<AtomicBool>,
+    app: Mutex<Option<AppHandle>>,
+}
+
+impl FreefallManager {
+    pub fn global() -> &'static FreefallManager {
+        static M: OnceLock<FreefallManager> = OnceLock::new();
+        M.get_or_init(|| FreefallManager {
+            inner: Mutex::new(Inner {
+                phase: Phase::Idle,
+                phase_detail: String::new(),
+                task_title: String::new(),
+                task_state: String::new(),
+                label: String::new(),
+                label_detail: String::new(),
+                current_action: String::new(),
+                last_say: String::new(),
+                last_error: String::new(),
+                confirm_tx: None,
+                events: VecDeque::with_capacity(512),
+                started_at: None,
+                last_user_activity: None,
+                user_paused: false,
+            }),
+            stop: Arc::new(AtomicBool::new(false)),
+            manual_pause: Arc::new(AtomicBool::new(false)),
+            app: Mutex::new(None),
+        })
+    }
+
+    pub fn bind_app(&self, app: &AppHandle) {
+        *self.app.lock().unwrap_or_else(|e| e.into_inner()) = Some(app.clone());
+    }
+
+    fn app(&self) -> Option<AppHandle> {
+        self.app.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    pub fn set_phase(&self, phase: Phase, detail: impl Into<String>) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.phase = phase;
+        g.phase_detail = detail.into();
+        drop(g);
+        self.emit_state();
+    }
+
+    pub fn phase(&self) -> Phase {
+        self.inner.lock().unwrap_or_else(|e| e.into_inner()).phase
+    }
+
+    pub fn is_active(&self) -> bool {
+        matches!(
+            self.phase(),
+            Phase::Provisioning | Phase::Starting | Phase::Running | Phase::Paused | Phase::Stopping
+        )
+    }
+
+    /// Record a structured event (overlay + history).
+    pub fn record(&self, kind: &str, detail: Value) {
+        let at = self
+            .inner
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .started_at
+            .map(|t| t.elapsed().as_secs_f64())
+            .unwrap_or(0.0);
+        {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.events.push_back(SessionEvent {
+                at,
+                kind: kind.to_string(),
+                detail: Some(detail.clone()),
+            });
+            while g.events.len() > 512 {
+                g.events.pop_front();
+            }
+        }
+        self.emit("event", json!({ "kind": kind, "detail": detail, "at": at }));
+    }
+
+    /// Drain recorded events for history writing.
+    pub fn take_events(&self) -> Vec<SessionEvent> {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.events.drain(..).collect()
+    }
+
+    /// Push a confirm response to the session thread (freefall_confirm).
+    pub fn answer_confirm(&self, approved: bool) -> bool {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        match g.confirm_tx.take() {
+            Some(tx) => {
+                let _ = tx.send(approved);
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// Install the responder the session thread waits on.
+    pub fn set_confirm_tx(&self, tx: std::sync::mpsc::Sender<bool>) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.confirm_tx = Some(tx);
+    }
+
+    pub fn clear_confirm(&self) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.confirm_tx = None;
+    }
+
+    /// Note real user input activity (from the session loop's monitor).
+    /// Resets the 15 s resume countdown and flips the phase to Paused.
+    pub fn note_user_activity(&self) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        if matches!(g.phase, Phase::Running) {
+            g.user_paused = true;
+            g.last_user_activity = Some(Instant::now());
+            g.phase = Phase::Paused;
+        } else if g.user_paused {
+            g.last_user_activity = Some(Instant::now());
+        }
+        let paused = g.user_paused;
+        let phase = g.phase;
+        drop(g);
+        if paused {
+            self.emit("user", json!({ "state": "takeover" }));
+            self.emit_state();
+        }
+        let _ = phase;
+    }
+
+    /// Seconds until the agent may resume after the last user activity.
+    /// None when not paused.
+    pub fn resume_in(&self) -> Option<i64> {
+        let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        if !g.user_paused {
+            return None;
+        }
+        let last = g.last_user_activity?;
+        let elapsed = last.elapsed().as_secs();
+        Some((15i64 - elapsed as i64).max(0))
+    }
+
+    /// Call every loop tick: flips Paused -> Running 15 s after the last
+    /// user activity. The brain re-observes on fresh frames before acting,
+    /// so resuming here never replays a stale action.
+    pub fn tick_resume(&self) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        if g.user_paused && g.phase == Phase::Paused {
+            if let Some(last) = g.last_user_activity {
+                if last.elapsed().as_secs() >= 15 {
+                    g.user_paused = false;
+                    g.phase = Phase::Running;
+                    drop(g);
+                    self.emit("user", json!({ "state": "resumed" }));
+                    self.emit_state();
+                    return;
+                }
+            }
+        }
+    }
+
+    pub fn force_running(&self) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.user_paused = false;
+        if g.phase == Phase::Paused {
+            g.phase = Phase::Running;
+        }
+    }
+
+    pub fn update_task(&self, title: String, state: String) {
+        {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.task_title = title.clone();
+            g.task_state = state.clone();
+        }
+        self.record("task", json!({ "title": title, "state": state }));
+    }
+
+    pub fn update_label(&self, label: String, detail: Option<String>) {
+        {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.label = label.clone();
+            g.label_detail = detail.clone().unwrap_or_default();
+        }
+        self.record("label", json!({ "label": label, "detail": detail }));
+    }
+
+    pub fn update_action(&self, action: String) {
+        {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.current_action = action.clone();
+        }
+        self.record("action", json!({ "line": action }));
+    }
+
+    pub fn say(&self, text: String) {
+        {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.last_say = text.clone();
+        }
+        self.record("say", json!({ "text": text }));
+    }
+
+    pub fn error(&self, code: String, message: String) {
+        {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.last_error = format!("{code}: {message}");
+        }
+        self.record("error", json!({ "code": code, "message": message }));
+    }
+
+    pub fn result(&self, cmd_id: String, ok: bool, error: Option<String>) {
+        self.record(
+            "result",
+            json!({ "cmd_id": cmd_id, "ok": ok, "error": error }),
+        );
+    }
+
+    /// Emit a `freefall-event` payload to every window (main + overlay).
+    pub fn emit(&self, kind: &str, payload: Value) {
+        if let Some(app) = self.app() {
+            let mut p = payload;
+            if let Value::Object(ref mut m) = p {
+                m.insert("kind".into(), kind.into());
+            } else {
+                p = json!({ "kind": kind, "data": p });
+            }
+            let _ = app.emit_all("freefall-event", p);
+        }
+    }
+
+    pub fn emit_state(&self) {
+        let s = self.status();
+        self.emit("state", serde_json::to_value(&s).unwrap_or_default());
+    }
+
+    pub fn status(&self) -> Status {
+        let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        let provisioned = provision::is_provisioned_sync();
+        let installed = provision::is_installed_sync();
+        Status {
+            installed,
+            provisioned,
+            phase: g.phase,
+            phase_detail: g.phase_detail.clone(),
+            task_title: g.task_title.clone(),
+            task_state: g.task_state.clone(),
+            label: g.label.clone(),
+            label_detail: g.label_detail.clone(),
+            current_action: g.current_action.clone(),
+            last_say: g.last_say.clone(),
+            last_error: g.last_error.clone(),
+            resume_in: self.resume_in().unwrap_or(0),
+            model_label: provision::model_label_sync(),
+            vision_ok: provision::vision_ok_sync(),
+            events_count: g.events.len(),
+        }
+    }
+
+    /// Reset to Idle, clearing per-session fields but keeping events for
+    /// history (caller drains them first via `take_events`).
+    pub fn reset(&self) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.phase = Phase::Idle;
+        g.phase_detail.clear();
+        g.task_title.clear();
+        g.task_state.clear();
+        g.label.clear();
+        g.label_detail.clear();
+        g.current_action.clear();
+        g.last_say.clear();
+        g.user_paused = false;
+        g.last_user_activity = None;
+        g.confirm_tx = None;
+        drop(g);
+        self.emit_state();
+    }
+
+    pub fn begin_session(&self) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.started_at = Some(Instant::now());
+        g.events.clear();
+    }
+}

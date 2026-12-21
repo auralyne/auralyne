@@ -62,6 +62,14 @@ image = "0.24.9"
 windows = { version = "0.58", features = ["Win32_Security_Credentials", "Win32_Foundation", "Win32_Graphics_Dxgi", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation"] }
 keyring = { version = "3", default-features = false, features = ["windows-native"] }
 
+# Freefall desktop agent ("Auralyne Free Fall") — vendored MIT crates from
+# github.com/walidboulanouar/freefall (see vendor/freefall/LICENSE.freefall).
+# freefall-windows is Windows-only in practice: its real backends are
+# cfg(windows); elsewhere it exposes the fake backends.
+freefall-windows = { path = "vendor/freefall/windows" }
+freefall-client-core = { path = "vendor/freefall/core" }
+freefall-protocol = { path = "vendor/freefall/protocol" }
+
 # OS credential store: Keychain on macOS, Secret Service on Linux/*nix.
 # keyring v3 requires an explicit store feature per platform.
 [target.'cfg(target_os = "macos")'.dependencies]

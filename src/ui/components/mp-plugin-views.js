@@ -54,7 +54,7 @@ export class MpPluginViewsMethods {
             : [...catalog, ...installedOnly].filter(e => f === 'all' || e.kind === f);
         if (q) entries = entries.filter(e =>
             (e.name || '').toLowerCase().includes(q) || (e.description || '').toLowerCase().includes(q) || (e.id || '').toLowerCase().includes(q));
-        const chips = [['all', 'All'], ['skill', 'Skills'], ['mcp', 'MCP connectors'], ['pack', 'Packs'], ['tool', 'Tools'], ['installed', 'Installed']]
+        const chips = [['all', 'All'], ['extension', 'Agents'], ['skill', 'Skills'], ['mcp', 'MCP connectors'], ['pack', 'Packs'], ['tool', 'Tools'], ['installed', 'Installed']]
             .map(([id, label]) => `<button class="mp-ext-chip ${f === id ? 'on' : ''}" data-action="ext-kind" data-kind="${id}">${label}</button>`).join('');
         const cards = entries.map(e => this.pluginCardHTML(e)).join('');
         const previews = ['tool', 'skill', 'pack'].map(k => this.pluginPreviewHTML(k)).join('');

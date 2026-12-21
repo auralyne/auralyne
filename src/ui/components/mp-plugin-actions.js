@@ -104,6 +104,12 @@ export class MpPluginActionsMethods {
             } else if (kind === 'pack') {
                 p.packs = null; p.tools = null; p.skills = null;
                 await this.loadPluginPacks(); await this.loadPluginTools(true); await this.loadPluginSkills(true);
+            } else if (kind === 'extension') {
+                // Native payload installed — kick off runtime provisioning
+                // in the background so the first Launch is fast. Failures
+                // surface again on Launch, nothing is lost.
+                this.refreshExtCard(id);
+                tauriClient.freefallCheckRuntime().catch(() => {});
             } else {
                 p.connectors = null;
                 await this.loadPlugins();
@@ -178,6 +184,42 @@ export class MpPluginActionsMethods {
                 { label: t('Cancel') },
             ],
         });
+    }
+
+    // kind="extension" uninstall: stops any live session and removes the
+    // payload + provisioned venv (backend owns the teardown).
+    async deleteExtension(id) {
+        const entry = this.mergedCatalog().find(c => c.id === id);
+        const doDelete = async () => {
+            try {
+                await tauriClient.pluginsExtensionUninstall(id);
+                if (entry) entry.installed = false;
+                this.refreshExtCard(id);
+                notifications.success({ title: t('Extension removed'), description: entry?.name || id });
+            } catch (e) {
+                notifications.error({ title: t('Delete failed'), description: String(e?.message || e) });
+            }
+        };
+        notifications.confirmation({
+            title: t('Uninstall extension?'),
+            description: t('"{name}" and its downloaded runtime will be removed. Running sessions are stopped first.', { name: entry?.name || id }),
+            actions: [
+                { label: t('Uninstall'), onClick: doDelete, primary: true },
+                { label: t('Cancel') },
+            ],
+        });
+    }
+
+    // "Launch" on an extension card: opens its agent overlay. Free Fall is
+    // currently the only extension kind; the overlay handles provisioning,
+    // consent and task input itself.
+    async launchExtension(id) {
+        if (id !== 'auralyne-freefall') return;
+        try {
+            await tauriClient.freefallStart(null);
+        } catch (e) {
+            notifications.error({ title: t('Launch failed'), description: String(e?.message || e) });
+        }
     }
 
     async authorizePluginOAuth(id) {

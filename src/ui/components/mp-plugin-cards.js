@@ -84,6 +84,11 @@ export class MpPluginCardsMethods {
     extFootRight(e, inst) {
         const p = this.plugins;
         if (!inst) {
+            if (e.supported === false) {
+                return `<div class="mp-ext-actions">
+                    <button class="mp-btn mp-btn-primary" disabled title="${t('This extension is not available on your platform')}">${t('Install')}</button>
+                </div>`;
+            }
             return `<button class="mp-btn mp-btn-primary" data-action="catalog-install" data-id="${esc(e.id)}" ${p.busy ? 'disabled' : ''}>${t('Install')}</button>`;
         }
         const kind = e.kind;
@@ -103,6 +108,14 @@ export class MpPluginCardsMethods {
             return `<div class="mp-ext-actions">
                 ${showConnect ? `<button class="mp-btn mp-btn-primary" data-action="ext-connect" data-id="${esc(e.id)}">${t('Connect')}</button>` : ''}
                 <button class="mp-btn mp-btn-ghost mp-ext-uninstall" data-action="plugin-remove" data-id="${esc(e.id)}">${t('Uninstall')}</button>
+            </div>`;
+        }
+        if (kind === 'extension') {
+            // Native extension (e.g. Auralyne Free Fall): Launch opens the
+            // agent overlay; provisioning runs lazily on first launch.
+            return `<div class="mp-ext-actions">
+                <button class="mp-btn mp-btn-primary" data-action="ext-launch" data-id="${esc(e.id)}">${t('Launch')}</button>
+                <button class="mp-btn mp-btn-ghost mp-ext-uninstall" data-action="ext-delete" data-id="${esc(e.id)}">${t('Uninstall')}</button>
             </div>`;
         }
         if (kind === 'skill' && inst.kind === 'core') {
@@ -130,7 +143,7 @@ export class MpPluginCardsMethods {
     }
 
     pluginCardHTML(e) {
-        const kindLabel = t({ tool: 'Tool', skill: 'Skill', pack: 'Pack', mcp: 'MCP' }[e.kind] || e.kind);
+        const kindLabel = t({ tool: 'Tool', skill: 'Skill', pack: 'Pack', mcp: 'MCP', extension: 'Extension' }[e.kind] || e.kind);
         const ver = e.version ? `v${esc(e.version)}` : '';
         // Resolve the installed record (catalog flag may lag the lists).
         const p = this.plugins;
@@ -144,9 +157,12 @@ export class MpPluginCardsMethods {
         return `<div class="mp-ext-card" data-ext-id="${esc(e.id)}">
             ${this.pluginArtHTML(e)}
             <div class="mp-ext-body">
-                <div class="mp-ext-tags"><span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>${ver ? `<span class="mp-ext-ver">${ver}</span>` : ''}${this.extStatusTag(e, instObj)}</div>
+                <div class="mp-ext-tags"><span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>${ver ? `<span class="mp-ext-ver">${ver}</span>` : ''}${e.supported === false ? `<span class="mp-ext-ver">${t('Windows only')}</span>` : ''}${this.extStatusTag(e, instObj)}</div>
                 <b class="mp-ext-name">${esc(e.name)}</b>
                 <p class="mp-ext-desc">${esc(e.description || '')}</p>
+                ${e.kind === 'extension' && (e.permissions || []).length
+                    ? `<p class="mp-ext-desc mp-ext-perms">${t('Permissions')}: ${e.permissions.map(p => esc(p)).join(' · ')}</p>`
+                    : ''}
                 <div class="mp-ext-foot">
                     ${this.extFootLeft(e, instObj)}
                     ${this.extFootRight(e, instObj)}

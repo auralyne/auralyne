@@ -84,6 +84,13 @@ pub struct CatalogPlugin {
     /// Rough context-token estimate shown on the card before install.
     #[serde(default)]
     pub est_tokens: u64,
+    /// Capabilities the extension asks for (extensions only) — shown on
+    /// the card so the user knows what they install.
+    #[serde(default)]
+    pub permissions: Vec<String>,
+    /// OS allowlist ("windows" | "linux" | "macos"); empty = all platforms.
+    #[serde(default)]
+    pub platforms: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -143,10 +150,46 @@ pub struct CatalogEntry {
     /// Rough context-token estimate for the card.
     #[serde(skip_serializing_if = "is_zero")]
     pub est_tokens: u64,
+    /// Capabilities declared by extension payloads (kind = extension).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub permissions: Vec<String>,
+    /// false when the entry's `platforms` allowlist excludes this OS —
+    /// the card renders disabled with a platform notice.
+    #[serde(default = "default_true")]
+    pub supported: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 fn is_zero(v: &u64) -> bool {
     *v == 0
+}
+
+/// Does this machine's OS appear in the entry's `platforms` allowlist?
+/// Empty allowlist = every platform. Unknown OS names never match.
+fn platform_supported(platforms: &[String]) -> bool {
+    if platforms.is_empty() {
+        return true;
+    }
+    let current = if cfg!(target_os = "windows") {
+        "windows"
+    } else if cfg!(target_os = "macos") {
+        "macos"
+    } else {
+        "linux"
+    };
+    platforms.iter().any(|p| p.eq_ignore_ascii_case(current))
+}
+
+/// Read the `version` field of a JSON manifest file ("" on any failure).
+fn read_json_version(path: PathBuf) -> String {
+    fs::read_to_string(&path)
+        .ok()
+        .and_then(|raw| serde_json::from_str::<serde_json::Value>(&raw).ok())
+        .and_then(|v| v.get("version").and_then(|x| x.as_str()).map(str::to_string))
+        .unwrap_or_default()
 }
 
 fn mgr() -> &'static PluginManager {
@@ -370,6 +413,9 @@ async fn installed_kind(host: &CatalogHost<'_>, id: &str) -> Option<String> {
     if SkillManager::global().root().join(id).join("SKILL.md").is_file() {
         return Some("skill".to_string());
     }
+    if mgr().root().join("extensions").join(id).join("extension.json").is_file() {
+        return Some("extension".to_string());
+    }
     let connectors = host.mcp.get_connectors().await;
     if connectors.iter().any(|c| c.id == id) {
         return Some("mcp".to_string());
@@ -398,6 +444,9 @@ fn installed_version(host: &CatalogHost<'_>, kind: &str, id: &str) -> String {
                     .unwrap_or_default()
             })
             .unwrap_or_default(),
+        "extension" => read_json_version(
+            mgr().root().join("extensions").join(id).join("extension.json"),
+        ),
         _ => String::new(), // mcp connectors carry no version
     }
 }
@@ -418,7 +467,7 @@ pub async fn list_entries(host: &CatalogHost<'_>) -> Result<Vec<CatalogEntry>> {
     let mut out = Vec::new();
     for (p, origin) in all {
         let kind = match p.kind.to_lowercase().as_str() {
-            "tool" | "pack" | "skill" | "mcp" => p.kind.to_lowercase(),
+            "tool" | "pack" | "skill" | "mcp" | "extension" => p.kind.to_lowercase(),
             other => {
                 println!("[PLUGINS] catalog entry '{}' has unknown kind '{}'", p.id, other);
                 continue;
@@ -428,6 +477,12 @@ pub async fn list_entries(host: &CatalogHost<'_>) -> Result<Vec<CatalogEntry>> {
             "tool" => mgr().tools_dir().join(&p.id).join("tool.json").is_file(),
             "pack" => mgr().packs_dir().join(&p.id).join("pack.json").is_file(),
             "skill" => SkillManager::global().root().join(&p.id).join("SKILL.md").is_file(),
+            "extension" => mgr()
+                .root()
+                .join("extensions")
+                .join(&p.id)
+                .join("extension.json")
+                .is_file(),
             "mcp" => p
                 .connector
                 .as_ref()
@@ -435,6 +490,7 @@ pub async fn list_entries(host: &CatalogHost<'_>) -> Result<Vec<CatalogEntry>> {
                 .unwrap_or_else(|| connector_ids.contains(&p.id)),
             _ => false,
         };
+        let supported = platform_supported(&p.platforms);
         let inst_version = if installed {
             installed_version(host, &kind, &p.id)
         } else {
@@ -467,6 +523,8 @@ pub async fn list_entries(host: &CatalogHost<'_>) -> Result<Vec<CatalogEntry>> {
             logo: p.logo.clone(),
             website: p.website.clone(),
             est_tokens: p.est_tokens,
+            permissions: p.permissions.clone(),
+            supported,
         });
     }
     out.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
@@ -636,6 +694,19 @@ async fn install_resolved(
     force_disabled: bool,
 ) -> Result<String> {
     let plugin = find_plugin(id).await?;
+    if !platform_supported(&plugin.platforms) {
+        bail!(
+            "'{}' is not available on this platform ({})",
+            id,
+            if cfg!(target_os = "windows") {
+                "Windows"
+            } else if cfg!(target_os = "macos") {
+                "macOS"
+            } else {
+                "Linux"
+            }
+        );
+    }
 
     // Dependencies: install each missing dep first. A dep that is
     // neither installed nor in the catalog fails with a clear error.
@@ -763,6 +834,9 @@ async fn install_resolved(
             }
             format!("{} connecteur(s) MCP ajouté(s)", count)
         }
+        "extension" => {
+            install_extension_payload(&local_path, &plugin.id)?
+        }
         other => bail!("Unknown plugin kind '{}'", other),
     };
 
@@ -770,6 +844,85 @@ async fn install_resolved(
         let _ = fs::remove_file(&local_path);
     }
     Ok(result)
+}
+
+/// Install an "extension" payload: a zip containing `extension.json` at
+/// its root plus the extension's own directories (e.g. `brain/`).
+/// Extracted under `<plugins>/extensions/<id>/` with the same path
+/// sanitization as every other plugin source.
+fn install_extension_payload(zip_path: &Path, id: &str) -> Result<String> {
+    // Extension ids are slug-safe already (catalog ids); belt & braces.
+    if !id
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    {
+        bail!("Unsafe extension id '{}'", id);
+    }
+    let bytes = fs::read(zip_path)?;
+    let cursor = std::io::Cursor::new(bytes);
+    let mut archive = zip::ZipArchive::new(cursor).context("Not a valid ZIP archive")?;
+    if archive.len() > MAX_ZIP_ENTRIES {
+        bail!("Archive has too many entries ({})", archive.len());
+    }
+
+    let dest = mgr().root().join("extensions").join(id);
+    // Reinstall: wipe the old payload but keep the provisioned venv —
+    // rebuilding it costs a ~150 MB dependency download. The extension's
+    // own provisioner re-validates it against the new manifest version.
+    let venv = dest.join("venv");
+    let venv_bak = dest.with_extension("venv-bak");
+    if venv.exists() {
+        let _ = fs::remove_dir_all(&venv_bak);
+        let _ = fs::rename(&venv, &venv_bak);
+    }
+    if dest.exists() {
+        let _ = fs::remove_dir_all(&dest);
+    }
+    fs::create_dir_all(&dest)?;
+    if venv_bak.exists() {
+        let _ = fs::rename(&venv_bak, &venv);
+    }
+
+    let mut total = 0u64;
+    let mut saw_manifest = false;
+    for i in 0..archive.len() {
+        let mut entry = archive.by_index(i)?;
+        let name = match entry.name() {
+            Ok(n) => n.to_string(),
+            Err(_) => continue,
+        };
+        if name.ends_with('/') || name.starts_with("__MACOSX/") {
+            continue;
+        }
+        let rel = match sanitize_zip_name(&name) {
+            Some(r) => r,
+            None => continue,
+        };
+        // The payload may only contain top-level dirs + extension.json —
+        // no escaping, no hidden traversal.
+        let safe = sanitize_rel_path(&rel).ok_or_else(|| anyhow::anyhow!("unsafe path in archive: {}", rel))?;
+        if entry.size() > MAX_IMPORT_FILE_BYTES {
+            bail!("File too large in archive: {}", name);
+        }
+        total += entry.size();
+        if total > MAX_IMPORT_TOTAL_BYTES {
+            bail!("Archive contents exceed size limit");
+        }
+        let target = dest.join(&safe);
+        if let Some(parent) = target.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let mut out = fs::File::create(&target)?;
+        std::io::copy(&mut entry, &mut out)?;
+        if safe == Path::new("extension.json") {
+            saw_manifest = true;
+        }
+    }
+    if !saw_manifest {
+        let _ = fs::remove_dir_all(&dest);
+        bail!("Extension archive is missing extension.json at its root");
+    }
+    Ok(format!("Extension '{}' installée", id))
 }
 
 /// One-time migration for installs created before silent MCP installs

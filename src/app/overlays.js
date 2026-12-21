@@ -99,6 +99,14 @@ export class OverlaysMethods {
                 this.enterOverlayNavMode();
                 marketplacePanel.openPlugins();
                 break;
+            case 'freefall':
+                // Opens the transparent Free Fall overlay. With no task it
+                // shows the compose/consent screen; the session itself
+                // starts from the overlay (or deep-links with a task).
+                tauriClient.freefallStart().catch(e => {
+                    console.warn('[FreeFall] start failed:', e);
+                });
+                break;
             case 'settings':
                 this.enterOverlayNavMode();
                 this.openSettingsModal();
