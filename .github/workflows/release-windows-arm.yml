@@ -1,11 +1,20 @@
 name: Release Windows ARM64
 
-# Builds the Windows ARM64 bundles (NSIS .exe + MSI) on the
-# windows-11-arm runner — native aarch64-pc-windows-msvc build, no
-# emulation. `npm run tauri build` produces both since
-# tauri.conf.json uses targets: "all". Trigger manually from the
-# Actions tab, then attach the produced artifacts to the app release
-# next to the x64 and Linux bundles.
+# Builds the Windows ARM64 app on the windows-11-arm runner — native
+# aarch64-pc-windows-msvc build, no emulation.
+#
+# NOTE: this produces a PORTABLE zip, not an NSIS/MSI installer. The
+# tauri-bundler shipped in @tauri-apps/cli cannot download its WiX/NSIS
+# toolchains on aarch64-pc-windows-msvc ("no TLS backend is configured"
+# — rustls without a crypto provider on that target). The raw
+# auralyne-chatbot.exe is fully self-contained (frontend assets are
+# embedded), so we rename it Auralyne.exe and zip it. Users on ARM64
+# Windows run it directly; app data lives in %LOCALAPPDATA% as usual.
+# The in-app updater ignores .zip assets, so ARM64 Windows simply does
+# not self-update (documented limitation).
+#
+# Trigger manually from the Actions tab, then attach the produced
+# artifact to the app release next to the other bundles.
 on:
   workflow_dispatch:
 
@@ -44,16 +53,22 @@ jobs:
           AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
         run: |
           npm ci
-          # NSIS only: the MSI/WiX bundler cannot download its toolchain
-          # on aarch64-pc-windows-msvc ("no TLS backend is configured").
-          # The site only needs the ARM64 setup .exe anyway.
-          npm run tauri build -- --bundles nsis
+          # --no-bundle: skip NSIS/MSI (toolchain download is broken on
+          # this target — see header comment).
+          npm run tauri build -- --no-bundle
+
+      - name: Package portable build
+        shell: pwsh
+        run: |
+          $exe = "src-tauri/target/release/auralyne-chatbot.exe"
+          if (-not (Test-Path $exe)) { throw "binary not found: $exe" }
+          Copy-Item $exe "Auralyne.exe"
+          Compress-Archive -Path "Auralyne.exe" -DestinationPath "Auralyne-arm64-portable.zip" -Force
+          Get-Item "Auralyne-arm64-portable.zip" | Select-Object Name, Length
 
       - name: Upload bundles
         uses: actions/upload-artifact@v4
         with:
           name: auralyne-windows-arm64
-          path: |
-            src-tauri/target/release/bundle/msi/*.msi
-            src-tauri/target/release/bundle/nsis/*.exe
-          if-no-files-found: warn
+          path: Auralyne-arm64-portable.zip
+          if-no-files-found: error
