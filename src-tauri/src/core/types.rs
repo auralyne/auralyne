@@ -168,9 +168,10 @@ pub struct UserSettings {
     /// models run text-only and image attachments are rejected.
     #[serde(default = "default_vision_enabled")]
     pub vision_enabled: bool,
-    /// When true (default) and the loaded GGUF ships an MTP/NextN draft
+    /// When true and the loaded GGUF ships an MTP/NextN draft
     /// head, llama-server spawns with --spec-type draft-mtp for faster
-    /// generation at some extra VRAM cost.
+    /// generation at some extra VRAM cost. Off by default: speculative
+    /// decoding trades memory and load time for speed users may not want.
     #[serde(default = "default_mtp_enabled")]
     pub mtp_enabled: bool,
     /// UI/assistant language code ("en", "fr", ...). Empty = auto-detect.
@@ -211,7 +212,7 @@ pub(crate) fn default_vision_enabled() -> bool {
 }
 
 pub(crate) fn default_mtp_enabled() -> bool {
-    true
+    false
 }
 
 pub(crate) fn default_unlimited_max_tokens() -> i32 {

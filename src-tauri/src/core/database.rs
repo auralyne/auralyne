@@ -371,7 +371,7 @@ impl Database {
 
         // Migration for the MTP (speculative decoding) on/off toggle
         conn.execute(
-            "ALTER TABLE user_settings ADD COLUMN mtp_enabled INTEGER DEFAULT 1",
+            "ALTER TABLE user_settings ADD COLUMN mtp_enabled INTEGER DEFAULT 0",
             [],
         )
         .ok();

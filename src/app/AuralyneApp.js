@@ -97,7 +97,7 @@ class AuralyneApp {
         // Picker "MTP" toggle: when true (default) and the loaded GGUF has
         // a NextN draft head, the server spawns with draft-mtp speculative
         // decoding. Persisted backend-side in user_settings.
-        this.mtpEnabled = localStorage.getItem('mtpEnabled') !== 'false';
+        this.mtpEnabled = localStorage.getItem('mtpEnabled') === 'true';
         this.messages = [];
         this.maxInputHeight = 400;
         this.setGenerating(false);

@@ -258,7 +258,7 @@ async fn fit_report_for_model(
     // head costs no VRAM.
     let settings = state.db.get_user_settings().ok();
     let vision_on = settings.as_ref().map(|s| s.vision_enabled).unwrap_or(true);
-    let mtp_on = settings.as_ref().map(|s| s.mtp_enabled).unwrap_or(true);
+    let mtp_on = settings.as_ref().map(|s| s.mtp_enabled).unwrap_or(false);
     let mmproj = if vision_on {
         crate::vision::mmproj::select_mmproj(model_path, None)
     } else {

@@ -189,7 +189,39 @@ fn moe_gpu_weights_bytes(
 
 pub fn compute(req: &FitRequest) -> FitComputation {
     let model_path = req.model_path.clone();
-    let weights_bytes = allocation::model_total_bytes(&model_path);
+    let total_weights_bytes = allocation::model_total_bytes(&model_path);
+    // Qwen4 PLE "engram" table: shipped as a sibling -of- shard and kept
+    // OFF the GPU tensors (-ot per_layer_token_embd=CPU) while
+    // --lazy-mode streams its rows from the SSD/page-cache. It must not
+    // consume the VRAM budget — only transformer weights do. Without
+    // this exclusion a 28 GiB UD pack looks like 28 GiB of GPU weights
+    // and the engine wrongly offloads experts to CPU RAM.
+    let arch = crate::models::gguf_meta::read_architecture(&model_path)
+        .unwrap_or_default()
+        .to_lowercase();
+    let is_qwen4 = arch.starts_with("qwen4");
+    let mut engram_bytes = 0u64;
+    if is_qwen4 {
+        if let Some(dir) = model_path.parent() {
+            if let Ok(rd) = std::fs::read_dir(dir) {
+                for e in rd.flatten() {
+                    let p = e.path();
+                    if p == model_path {
+                        continue;
+                    }
+                    let name = p
+                        .file_name()
+                        .map(|n| n.to_string_lossy().to_lowercase())
+                        .unwrap_or_default();
+                    if name.ends_with(".gguf") && name.contains("-of-") {
+                        engram_bytes =
+                            engram_bytes.max(e.metadata().map(|m| m.len()).unwrap_or(0));
+                    }
+                }
+            }
+        }
+    }
+    let weights_bytes = total_weights_bytes.saturating_sub(engram_bytes);
     let mmproj_bytes = req
         .mmproj_path
         .as_ref()
@@ -243,15 +275,22 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         .saturating_mul(req.budget_milli.max(1) as u64)
         / 1000;
 
+    // Usable system RAM (available − OS/app headroom) — needed by every
+    // plan's CPU-resident estimate, including the cpu_only early return.
+    let (_, avail_ram) = crate::system::memory::get_memory_info();
+    let ram_usable = avail_ram.saturating_sub(3 * 1024 * 1024 * 1024);
+
     if gpus.is_empty() || budget == 0 {
         // No usable GPU: nothing to fit — llama.cpp runs on CPU anyway.
+        // Every weight byte then lives in RAM: report it honestly.
+        let cpu_bytes = weights_bytes.saturating_add(kv_at(req.requested_ctx));
         return FitComputation {
             ctx_size: req.requested_ctx.max(1),
             requested_ctx: req.requested_ctx,
             gpu_layers: -1,
             device_names: Vec::new(),
             tensor_split: Vec::new(),
-            weights_bytes,
+            weights_bytes: total_weights_bytes,
             mmproj_bytes,
             draft_bytes,
             kv_bytes: kv_at(req.requested_ctx),
@@ -264,8 +303,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             needs_fit: false,
             fits_on_gpu: false,
             cpu_only: true,
-            cpu_bytes_estimate: 0,
-            ram_exceeded: false,
+            cpu_bytes_estimate: cpu_bytes,
+            ram_exceeded: cpu_bytes > ram_usable,
         };
     }
 
@@ -294,7 +333,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                 gpu_layers: req.ngl_locked.unwrap_or(-1),
                 device_names: device_names.clone(),
                 tensor_split: fractions.clone(),
-                weights_bytes,
+                weights_bytes: total_weights_bytes,
                 mmproj_bytes,
                 draft_bytes,
                 kv_bytes: kv_at(ctx),
@@ -320,7 +359,12 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     // RAM. We size N so the GPU-resident share (dense + remaining experts
     // + mmproj + KV + buffers) fits the budget — the larger the requested
     // context, the fewer expert layers fit, but the plan adapts.
-    if req.ngl_locked.is_none() {
+    //
+    // Qwen4 is exempt: its engram table already streams from SSD and the
+    // product contract is "weights on GPU only" — expert weights are
+    // never deliberately parked in CPU RAM. Phase B (max GPU layers, or
+    // a full-offload attempt when within oversubscription range) applies.
+    if req.ngl_locked.is_none() && !is_qwen4 {
         if let Some(dense_gpu) =
             dims.as_ref().and_then(|d| moe_gpu_weights_bytes(d, weights_bytes))
         {
@@ -358,7 +402,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             gpu_layers: -1,
                             device_names: device_names.clone(),
                             tensor_split: fractions.clone(),
-                            weights_bytes,
+                            weights_bytes: total_weights_bytes,
                             mmproj_bytes,
                             draft_bytes,
                             kv_bytes: kv_at(ctx),
@@ -387,21 +431,29 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         companion_bytes.saturating_add(kv_final).saturating_add(compute_bytes),
     );
 
-    // Borderline case: the estimates say "almost fits" (deficit < ~3% of
-    // the weights). Partial offload is drastically slower than full
-    // offload on Vulkan (per-token CPU<->GPU sync), so prefer a real
-    // attempt at full residency: if VRAM truly runs out, the spawn fails
-    // and the caller retries automatically with a reduced budget.
-    if req.ngl_locked.is_none()
-        && weights_bytes.saturating_sub(avail_for_weights) <= weights_bytes / 33
-    {
+    // Borderline case: the estimates say "almost fits". Partial offload
+    // is drastically slower than full offload on Vulkan (per-token
+    // CPU<->GPU sync), so prefer a real attempt at full residency: if
+    // VRAM truly runs out, the spawn fails and the caller retries
+    // automatically with a reduced budget.
+    // Qwen4 gets a much wider band (~25% oversubscription): its weights
+    // are GPU-only by contract and Vulkan can spill into shared GPU
+    // memory, so a near-fit is worth a real full-offload attempt. The
+    // OOM retry shrinks the budget until the plan falls back to the
+    // max-GPU-layers partial below.
+    let borderline = if is_qwen4 {
+        weights_bytes.saturating_sub(avail_for_weights) <= avail_for_weights / 4
+    } else {
+        weights_bytes.saturating_sub(avail_for_weights) <= weights_bytes / 33
+    };
+    if req.ngl_locked.is_none() && borderline {
         return FitComputation {
             ctx_size: ctx_final,
             requested_ctx: req.requested_ctx,
             gpu_layers: -1,
             device_names: device_names.clone(),
             tensor_split: fractions.clone(),
-            weights_bytes,
+            weights_bytes: total_weights_bytes,
             mmproj_bytes,
             draft_bytes,
             kv_bytes: kv_final,
@@ -437,7 +489,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         gpu_layers,
         device_names: device_names.clone(),
         tensor_split: fractions.clone(),
-        weights_bytes,
+        weights_bytes: total_weights_bytes,
         mmproj_bytes,
         draft_bytes,
         kv_bytes: kv_final,
@@ -500,8 +552,6 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     } else {
         0
     };
-    let (_, avail_ram) = crate::system::memory::get_memory_info();
-    let ram_usable = avail_ram.saturating_sub(3 * 1024 * 1024 * 1024);
     out.cpu_bytes_estimate = cpu_bytes;
     out.ram_exceeded = cpu_bytes > 0 && cpu_bytes > ram_usable;
     if out.ram_exceeded {

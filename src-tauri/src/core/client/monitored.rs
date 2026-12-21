@@ -283,15 +283,16 @@ impl LlamaClient {
         //     but promoted to the GPU only on >=32 GiB VRAM machines
         //     when weights+table+overhead still fit — Q4-class quants
         //     never do, so they keep streaming.
-        //   - --lazy-mode follows RAM: >=24 GB lets the table live in
-        //     the page cache, below that rows stream from the SSD.
+        //   - --lazy-mode follows RAM: below 32 GB the engram table
+        //     streams rows from the SSD on demand; at 32 GB+ it can
+        //     live in the page cache instead.
         //   - draft-mtp enables the built-in MTP head when the GGUF
         //     actually carries nextn tensors (skipped otherwise so
         //     --no-mtp conversions still spawn cleanly).
         if let Some(arch) = crate::models::gguf_meta::read_architecture(&model_path_abs) {
             if arch.to_lowercase().starts_with("qwen4") {
                 let ram_gb = crate::core::detect_ram_gb();
-                let lazy = if ram_gb >= 24 { "off" } else { "on" };
+                let lazy = if ram_gb >= 32 { "off" } else { "on" };
                 let engram_dev =
                     self.qwen4_engram_device(&model_path_abs, gpu_resolved.as_ref());
                 println!(
