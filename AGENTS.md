@@ -15,7 +15,7 @@
    - `Auralyne_X.Y.Z_x64_en-US.msi` (MSI bundle, versioned name only)
    - `Auralyne.AppImage`, `auralyne.deb`, `auralyne.rpm` (aliases of the versioned Linux bundles)
    - `auralyne-linux.zip` (the workflow artifact zip)
-   - `Auralyne-Setup-arm64.exe` (alias of the Windows ARM64 NSIS bundle)
+   - `Auralyne-arm64-portable.zip` (Windows ARM64 portable build — the bundler cannot fetch NSIS/WiX on aarch64, so it ships `Auralyne.exe` zipped; no self-update on ARM64 Windows)
    - `Auralyne-arm64.AppImage`, `auralyne-arm64.deb`, `auralyne-arm64.rpm` (Linux ARM64 aliases)
    - `Auralyne-macOS-arm64.dmg` (alias of the macOS .dmg — this is what the site links)
    - `Auralyne_X.Y.Z_aarch64.app.zip` (macOS self-update payload; MUST contain `Auralyne.app` at zip root — produced by the workflow, upload as-is)
