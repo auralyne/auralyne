@@ -290,18 +290,30 @@ fn main() {
     // Packaged builds keep models under the app-data dir next to the
     // database/runtime; dev builds keep the legacy project llama.cpp tree.
     #[cfg(not(debug_assertions))]
-    let models_dir = {
+    let default_models_dir = {
         let dir = app_data_dir.join("models");
         let _ = std::fs::create_dir_all(&dir);
         dir
     };
     #[cfg(debug_assertions)]
-    let models_dir = project_root
+    let default_models_dir = project_root
         .join("llama.cpp")
         .join("models")
         .join("models")
         .canonicalize()
         .unwrap_or_else(|_| project_root.join("models"));
+
+    // User-configured models directory (Settings) wins over the platform
+    // default. Read it straight from the DB before any model work happens
+    // so downloads, imports and discovery all share one root.
+    let models_dir = crate::core::Database::new(db_path.clone())
+        .ok()
+        .and_then(|db| db.get_user_settings().ok())
+        .map(|s| s.models_dir.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| default_models_dir.clone());
+    let _ = std::fs::create_dir_all(&models_dir);
 
     logging::log_info_backend(&format!("llama.cpp path: {:?}", llama_path));
     logging::log_info_backend(&format!("Models directory: {:?}", models_dir));
@@ -318,7 +330,7 @@ fn main() {
         let db = Database::new(db_path.clone()).expect("Failed to initialize database");
 
         // Create minimal app state without llama client
-        let model_downloader = ModelDownloader::new(models_dir.clone());
+        let model_downloader = ModelDownloader::new(models_dir.clone(), default_models_dir.clone());
         let app_state = AppState::new_without_llama(db, model_downloader, llama_path.clone());
 
         // Register built-in tools on the placeholder client: switch_model
@@ -602,6 +614,8 @@ fn main() {
                 marketplace::commands::mp_gguf_probe,
                 marketplace::commands::mp_gguf_import,
                 marketplace::commands::mp_mmproj_import,
+                marketplace::commands::mp_model_license,
+                marketplace::commands::mp_model_metrics,
                 model::cancel_generation,
                 model::register_tool,
                 model::get_registered_tools,
@@ -636,6 +650,8 @@ fn main() {
                 // Settings commands
                 settings::get_user_settings,
                 settings::update_user_settings,
+                settings::get_models_dir,
+                settings::set_models_dir,
                 settings::set_vision_enabled,
                 settings::set_mtp_enabled,
                 settings::get_model_settings,
@@ -718,7 +734,7 @@ fn main() {
     let db = Database::new(db_path.clone()).expect("Failed to initialize database");
 
     // Initialize model downloader
-    let model_downloader = ModelDownloader::new(models_dir.clone());
+    let model_downloader = ModelDownloader::new(models_dir.clone(), default_models_dir.clone());
 
     // Use the selected model
     let model_path = PathBuf::from(&selected_model.path);
@@ -1317,6 +1333,8 @@ fn main() {
             marketplace::commands::mp_gguf_probe,
             marketplace::commands::mp_gguf_import,
             marketplace::commands::mp_mmproj_import,
+            marketplace::commands::mp_model_license,
+            marketplace::commands::mp_model_metrics,
             model::cancel_generation,
             sys_commands::get_system_profile,
             sys_commands::get_hardware_report,
@@ -1345,6 +1363,8 @@ fn main() {
             // Settings commands
             settings::get_user_settings,
             settings::update_user_settings,
+            settings::get_models_dir,
+            settings::set_models_dir,
             settings::set_vision_enabled,
             settings::set_mtp_enabled,
             settings::get_model_settings,

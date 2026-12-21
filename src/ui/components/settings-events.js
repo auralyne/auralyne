@@ -136,6 +136,12 @@ export class SettingsEventsMethods {
             });
         }
 
+        // Storage: models folder change/reset
+        const modelsDirChange = document.getElementById('setting-models-dir-change');
+        if (modelsDirChange) modelsDirChange.addEventListener('click', () => this.changeModelsDir());
+        const modelsDirReset = document.getElementById('setting-models-dir-reset');
+        if (modelsDirReset) modelsDirReset.addEventListener('click', () => this.resetModelsDir());
+
         // Inference engine: idle auto-unload delay (minutes)
         const idleSlider = document.getElementById('setting-llama-idle');
         const idleValue = document.getElementById('setting-llama-idle-value');

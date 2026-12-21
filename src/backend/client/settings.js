@@ -72,5 +72,13 @@ async getModelInferenceStats() {
 async getInferenceProfiles() {
     console.log('[TauriClient] Calling getInferenceProfiles');
     return await this.__TAURI__.invoke('get_inference_profiles');
+},
+
+async getModelsDir() {
+    return await this.__TAURI__.invoke('get_models_dir');
+},
+
+async setModelsDir(path) {
+    return await this.__TAURI__.invoke('set_models_dir', { path });
 }
 };

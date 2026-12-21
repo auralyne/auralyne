@@ -312,6 +312,14 @@ pub(crate) fn record_turn_metric(
         prompt_eval_ms: m.prompt_eval_ms,
         eval_ms: m.eval_ms,
         total_time_ms: m.total_time_ms,
+        // llama-server reports no reasoning-token split: estimate from the
+        // captured thinking text (~4 chars/token) so marketplace stats can
+        // show an average thinking length per generation.
+        reasoning_tokens: continuous
+            .reasoning
+            .as_ref()
+            .map(|r| (r.chars().count() / 4) as i32)
+            .unwrap_or(0),
         status: status.to_string(),
     };
     if let Err(e) = state.db.as_ref().record_inference_metric(&metric) {

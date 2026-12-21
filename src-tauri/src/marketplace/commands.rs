@@ -82,6 +82,43 @@ pub(crate) async fn models_dir_of(state: &State<'_, AppState>) -> PathBuf {
     state.models_dir.lock().await.clone()
 }
 
+/// License text downloaded alongside an installed model
+/// (`models/licenses/{model}.txt`). Returns the raw file content.
+#[tauri::command]
+pub async fn mp_model_license(state: State<'_, AppState>, model_name: String) -> Result<String, String> {
+    let dir = models_dir_of(&state).await.join("licenses");
+    let slug: String = model_name.chars()
+        .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' })
+        .take(80).collect();
+    let mut candidates = vec![dir.join(format!("{}.txt", slug))];
+    // Installed GGUF names carry quant/size suffixes the download slug may
+    // not — fall back to a prefix scan on the licenses folder.
+    if let Ok(rd) = std::fs::read_dir(&dir) {
+        let lower = slug.to_lowercase();
+        for e in rd.flatten() {
+            let name = e.file_name().to_string_lossy().to_lowercase();
+            if name.starts_with(&format!("{}.", lower)) || lower.starts_with(name.trim_end_matches(".txt")) {
+                candidates.push(e.path());
+            }
+        }
+    }
+    for c in candidates {
+        if let Ok(text) = std::fs::read_to_string(&c) {
+            if !text.trim().is_empty() {
+                return Ok(text);
+            }
+        }
+    }
+    Err("No license file found for this model".into())
+}
+
+/// Aggregated inference metrics for an installed model — avg tokens per
+/// response, generation/prefill speeds, run count, last use.
+#[tauri::command]
+pub async fn mp_model_metrics(state: State<'_, AppState>, model_name: String) -> Result<crate::core::ModelMetricsSummary, String> {
+    state.db.model_metrics_summary(&model_name).map_err(|e| e.to_string())
+}
+
 /// Some catalog entries contain several files detected under the same
 /// quant name (variants in different repo subdirs). Keep the largest —
 /// it is the real model file, not a stub/preview.

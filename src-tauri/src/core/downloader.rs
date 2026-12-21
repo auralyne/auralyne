@@ -2,14 +2,24 @@ use super::*;
 
 #[derive(Clone)]
 pub struct ModelDownloader {
+    /// Directory the downloader was constructed with (resolved at startup,
+    /// already honors the user's custom models_dir setting).
     pub models_dir: PathBuf,
+    /// Platform default models dir (app-data/models or the dev tree) —
+    /// used when the user clears their custom setting.
+    pub default_dir: PathBuf,
+    /// Live models directory — updated by `set_models_dir` when the user
+    /// changes the folder in Settings. All download/resolve paths must go
+    /// through `dir()` instead of reading `models_dir` directly.
+    pub active_dir: Arc<TokioMutex<PathBuf>>,
     pub cancel_tx: Arc<TokioMutex<Option<watch::Sender<bool>>>>,
     pub client: Client,
 }
 
 impl ModelDownloader {
-    pub fn new(models_dir: PathBuf) -> Self {
+    pub fn new(models_dir: PathBuf, default_dir: PathBuf) -> Self {
         fs::create_dir_all(&models_dir).ok();
+        let active_dir = Arc::new(TokioMutex::new(models_dir.clone()));
         let (tx, _) = watch::channel(false);
 
         // Configure HTTP client for optimal download performance
@@ -24,9 +34,21 @@ impl ModelDownloader {
 
         Self {
             models_dir,
+            default_dir,
+            active_dir,
             cancel_tx: Arc::new(TokioMutex::new(Some(tx))),
             client,
         }
+    }
+
+    /// Effective models directory (custom setting or startup default).
+    pub async fn dir(&self) -> PathBuf {
+        self.active_dir.lock().await.clone()
+    }
+
+    /// Point the downloader at a new models directory (Settings change).
+    pub async fn set_dir(&self, dir: PathBuf) {
+        *self.active_dir.lock().await = dir;
     }
 
     pub async fn cancel_download(&self) {
@@ -70,10 +92,10 @@ impl ModelDownloader {
             }
         }
 
-        let url = format!(
+        let url = crate::marketplace::huggingface::resolve_hf_url(&format!(
             "https://huggingface.co/{}/resolve/main/{}",
             repo_id, file_name
-        );
+        ));
 
         println!("Downloading model from: {}", url);
         println!("Target path: {:?}", target_path);
@@ -253,7 +275,7 @@ impl ModelDownloader {
             _ => return Err(anyhow::anyhow!("Unknown model ID: {}", model_id)),
         };
 
-        let target_path = self.models_dir.join(file_name);
+        let target_path = self.dir().await.join(file_name);
         self.download_model_from_hf(repo_id, file_name, &target_path, model_id, window)
             .await?;
         Ok(target_path.to_string_lossy().to_string())

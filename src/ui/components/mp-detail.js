@@ -18,6 +18,7 @@ import {
     baseModelKey as computeBaseModelKey,
 } from '../../services/marketplace/recommendations.js';
 import { notifications } from './notifications/index.js';
+import { settingsPanel } from './SettingsPanel.js';
 import { t, getLang } from '../../i18n/index.js';
 import { describeError } from '../../utils/errors.js';
 import logoGithub from '../../assets/marketplace/icons/github.svg';
@@ -67,6 +68,9 @@ export class MpDetailMethods {
                 <div class="mp-detail-foot">
                     <button class="mp-icon-btn ${marketplaceService.isFavorite(this.favorites, m) ? 'fav' : ''}" data-action="fav" data-model-id="${esc(m.id)}">${icon('star')} Favori</button>
                     <button class="mp-btn mp-btn-ghost" data-action="compare" data-model-id="${esc(m.id)}">${t('Compare')}</button>
+                    ${m.installed_file ? `<button class="mp-btn mp-btn-ghost" data-action="model-license" data-model="${esc(m.name)}">${t('License')}</button>
+                    <button class="mp-btn mp-btn-ghost" data-action="model-stats" data-model="${esc(String(m.installed_file).split(/[\\/]/).pop())}">${t('Stats')}</button>
+                    <button class="mp-btn mp-btn-ghost" data-action="model-settings" data-model="${esc(String(m.installed_file).split(/[\\/]/).pop())}">${t('Settings')}</button>` : ''}
                     ${m.website ? `<a class="mp-link" href="${esc(m.website)}" target="_blank" rel="noopener">Source ${icon('arrowUpRight')}</a>` : ''}
                 </div>`}
             </div>
@@ -166,6 +170,69 @@ export class MpDetailMethods {
                 </table>
             </div>
         </div>`;
+    }
+
+    // ---------- license / stats overlay ----------
+
+    infoOverlayHTML() {
+        const ov = this.infoOverlay;
+        if (!ov) return '';
+        return `<div class="mp-overlay" data-action="info-close">
+            <div class="mp-import-card mp-info-card" onclick="event.stopPropagation()">
+                <h3>${esc(ov.title)}</h3>
+                ${ov.loading ? `<p class="mp-note">${t('Loading…')}</p>` :
+                  ov.error ? `<div class="mp-import-error">${icon('alert')} ${esc(ov.error)}</div>` :
+                  `<pre class="mp-info-body">${esc(ov.text)}</pre>`}
+                <div class="mp-card-actions">
+                    <button class="mp-btn mp-btn-ghost" data-action="info-close">${t('Close')}</button>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    async showModelLicense(modelName) {
+        this.infoOverlay = { title: t('License'), loading: true, text: '', error: null };
+        this.render();
+        try {
+            const text = await marketplaceService.modelLicense(modelName);
+            this.infoOverlay = { title: `${t('License')} — ${modelName}`, loading: false, text, error: null };
+        } catch (e) {
+            this.infoOverlay = { title: t('License'), loading: false, text: '', error: e?.message || String(e) };
+        }
+        this.render();
+    }
+
+    /// Jump to the per-model inference settings — works without the model
+    /// ever having been launched (settings are keyed by GGUF filename).
+    async openModelSettings(modelFileName) {
+        try {
+            await settingsPanel.open();
+            await settingsPanel.openModelConfig(modelFileName);
+        } catch (e) {
+            console.error('[Marketplace] open model settings failed:', e);
+            notifications.error({ title: t('Settings'), description: String(e?.message || e) });
+        }
+    }
+
+    async showModelStats(modelName) {
+        this.infoOverlay = { title: t('Inference stats'), loading: true, text: '', error: null };
+        this.render();
+        try {
+            const s = await marketplaceService.modelMetrics(modelName);
+            const lines = [
+                `${t('Runs')}: ${s.runs}`,
+                `${t('Avg tokens / response')}: ${Math.round(s.avg_generated_tokens).toLocaleString()}`,
+                `${t('Avg thinking tokens (est.)')}: ${Math.round(s.avg_reasoning_tokens || 0).toLocaleString()}`,
+                `${t('Avg prompt tokens')}: ${Math.round(s.avg_prompt_tokens).toLocaleString()}`,
+                `${t('Avg generation speed')}: ${s.avg_generation_tps ? s.avg_generation_tps.toFixed(1) + ' t/s' : '—'}`,
+                `${t('Avg prompt speed')}: ${s.avg_prompt_tps ? s.avg_prompt_tps.toFixed(0) + ' t/s' : '—'}`,
+                s.last_used_at ? `${t('Last used')}: ${s.last_used_at}` : '',
+            ].filter(Boolean).join('\n');
+            this.infoOverlay = { title: `${t('Inference stats')} — ${modelName}`, loading: false, text: lines || t('No data yet'), error: null };
+        } catch (e) {
+            this.infoOverlay = { title: t('Inference stats'), loading: false, text: '', error: e?.message || String(e) };
+        }
+        this.render();
     }
 
     // ---------- events binding ----------

@@ -176,6 +176,10 @@ pub struct UserSettings {
     /// UI/assistant language code ("en", "fr", ...). Empty = auto-detect.
     #[serde(default)]
     pub language: String,
+    /// Custom directory hosting all model files (downloads, imports,
+    /// detection). Empty = platform default (app-data/models).
+    #[serde(default)]
+    pub models_dir: String,
 }
 
 pub(crate) fn default_chat_retention_days() -> i32 {
@@ -212,6 +216,20 @@ pub(crate) fn default_mtp_enabled() -> bool {
 
 pub(crate) fn default_unlimited_max_tokens() -> i32 {
     -1
+}
+
+/// Aggregated inference metrics for one model — powers the marketplace
+/// "performance" figures (avg tokens per response, speeds, run count).
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct ModelMetricsSummary {
+    pub model_name: String,
+    pub runs: i64,
+    pub avg_generated_tokens: f64,
+    pub avg_prompt_tokens: f64,
+    pub avg_generation_tps: f64,
+    pub avg_prompt_tps: f64,
+    pub avg_reasoning_tokens: f64,
+    pub last_used_at: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -325,6 +343,10 @@ pub struct InferenceMetric {
     pub prompt_eval_ms: f64,
     pub eval_ms: f64,
     pub total_time_ms: f64,
+    /// Estimated reasoning ("thinking") tokens — llama-server does not
+    /// split them out, so this is derived from the reasoning text length.
+    #[serde(default)]
+    pub reasoning_tokens: i32,
     /// "completed" | "cancelled" | "truncated" | "error"
     pub status: String,
 }

@@ -34,7 +34,7 @@ async fn model_estimate_for(
     state: &AppState,
     model_name: &str,
 ) -> Result<(std::path::PathBuf, ModelEstimate), String> {
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(model_path) = crate::core::resolve_model_file(&models_dir, model_name) else {
         return Err(format!("Model file not found: {}", model_name));
     };

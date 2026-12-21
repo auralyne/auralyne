@@ -31,7 +31,7 @@ impl Database {
     pub fn get_user_settings(&self) -> Result<UserSettings> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
-            "SELECT custom_instructions, use_default_instructions, developer_mode, inference_profile, default_context_size, paste_threshold, nickname, llama_autostart, llama_idle_timeout_minutes, chat_retention_days, max_image_dimension, vision_enabled, language, mtp_enabled FROM user_settings WHERE id = 1"
+            "SELECT custom_instructions, use_default_instructions, developer_mode, inference_profile, default_context_size, paste_threshold, nickname, llama_autostart, llama_idle_timeout_minutes, chat_retention_days, max_image_dimension, vision_enabled, language, mtp_enabled, models_dir FROM user_settings WHERE id = 1"
         )?;
 
         let result = stmt.query_row([], |row| {
@@ -58,6 +58,7 @@ impl Database {
                 vision_enabled: row.get::<_, Option<i32>>(11)?.unwrap_or(1) == 1,
                 language: row.get::<_, Option<String>>(12)?.unwrap_or_default(),
                 mtp_enabled: row.get::<_, Option<i32>>(13)?.unwrap_or(1) == 1,
+                models_dir: row.get::<_, Option<String>>(14)?.unwrap_or_default(),
             })
         });
 
@@ -80,6 +81,7 @@ impl Database {
                     vision_enabled: true,
                     language: String::new(),
                     mtp_enabled: true,
+                    models_dir: String::new(),
                 })
             }
             Err(e) => Err(e.into()),
@@ -96,7 +98,7 @@ impl Database {
                  default_context_size = ?5, paste_threshold = ?7, updated_at = ?6,
                  nickname = ?8, llama_autostart = ?9, llama_idle_timeout_minutes = ?10,
                  chat_retention_days = ?11, max_image_dimension = ?12, vision_enabled = ?13,
-                 language = ?14, mtp_enabled = ?15
+                 language = ?14, mtp_enabled = ?15, models_dir = ?16
              WHERE id = 1",
             params![
                 &settings.custom_instructions,
@@ -114,10 +116,40 @@ impl Database {
                 if settings.vision_enabled { 1 } else { 0 },
                 &settings.language,
                 if settings.mtp_enabled { 1 } else { 0 },
+                &settings.models_dir,
             ],
         )?;
 
         Ok(())
+    }
+
+    /// Aggregated inference stats for a single model (marketplace metrics).
+    pub fn model_metrics_summary(&self, model_name: &str) -> Result<crate::core::ModelMetricsSummary> {
+        let conn = self.conn.lock().unwrap();
+        conn.query_row(
+            "SELECT COUNT(*),
+                    COALESCE(AVG(generated_tokens), 0),
+                    COALESCE(AVG(prompt_tokens), 0),
+                    COALESCE(SUM(generated_tokens) * 1000.0 / NULLIF(SUM(eval_ms), 0), 0),
+                    COALESCE(SUM(prompt_tokens) * 1000.0 / NULLIF(SUM(prompt_eval_ms), 0), 0),
+                    COALESCE(AVG(reasoning_tokens), 0),
+                    MAX(created_at)
+             FROM inference_metrics
+             WHERE model_name = ?1 AND status = 'completed'",
+            params![model_name],
+            |row| {
+                Ok(crate::core::ModelMetricsSummary {
+                    model_name: model_name.to_string(),
+                    runs: row.get(0)?,
+                    avg_generated_tokens: row.get(1)?,
+                    avg_prompt_tokens: row.get(2)?,
+                    avg_generation_tps: row.get(3)?,
+                    avg_prompt_tps: row.get(4)?,
+                    avg_reasoning_tokens: row.get(5)?,
+                    last_used_at: row.get(6)?,
+                })
+            },
+        ).map_err(Into::into)
     }
 
     // Model Settings methods
@@ -277,8 +309,8 @@ impl Database {
         conn.execute(
             "INSERT INTO inference_metrics
              (model_name, conversation_id, prompt_tokens, generated_tokens,
-              prompt_eval_ms, eval_ms, total_time_ms, status, created_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+              prompt_eval_ms, eval_ms, total_time_ms, reasoning_tokens, status, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
             params![
                 &metric.model_name,
                 metric.conversation_id,
@@ -287,6 +319,7 @@ impl Database {
                 metric.prompt_eval_ms,
                 metric.eval_ms,
                 metric.total_time_ms,
+                metric.reasoning_tokens,
                 &metric.status,
                 now,
             ],

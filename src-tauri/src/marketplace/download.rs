@@ -224,6 +224,9 @@ async fn run_download<R: tauri::Runtime>(
         record.error = Some(format!("verification failed: {}", e));
     } else {
         record.status = "completed".into();
+        // Best-effort: fetch the repo LICENSE next to the model so the
+        // marketplace can show it later. Never fails the download.
+        fetch_model_license(&client, &models_dir, &spec, &hf_token).await;
     }
     record.finished_at = Some(chrono::Utc::now().to_rfc3339());
     state.downloads.lock().await.insert(id.clone(), record.clone());
@@ -291,9 +294,12 @@ async fn download_one_file<R: tauri::Runtime>(
     }
 
     // Resume via Range when a partial file exists
-    let mut req = client.get(&file.url);
+    // Resolve the endpoint first: the HF token is only forwarded when the
+    // request actually targets huggingface.co — never to a mirror host.
+    let resolved_url = crate::marketplace::huggingface::resolve_hf_url(&file.url);
+    let mut req = client.get(&resolved_url);
     if let Some(tok) = &hf_token {
-        if file.url.contains("huggingface.co") {
+        if resolved_url.starts_with("https://huggingface.co/") {
             req = req.header("Authorization", format!("Bearer {}", tok.trim()));
         }
     }
@@ -391,6 +397,65 @@ async fn download_one_file<R: tauri::Runtime>(
         return Err(FileFail::Failed(format!("{}: rename failed {}", file.filename, e)));
     }
     Ok((file_index, dest, file.sha256.clone()))
+}
+
+/// License file candidates tried at the repo root, in order.
+const LICENSE_CANDIDATES: &[&str] = &[
+    "LICENSE", "LICENSE.txt", "LICENSE.md", "LICENCE", "LICENCE.txt",
+    "COPYING", "COPYING.txt", "NOTICE", "NOTICE.txt",
+];
+
+/// Download the model repo's license file into `models_dir/licenses/`
+/// so the marketplace can display it for installed models. Best-effort:
+/// every failure is logged and swallowed — a missing license must never
+/// fail an otherwise-good download.
+async fn fetch_model_license(
+    client: &reqwest::Client,
+    models_dir: &std::path::Path,
+    spec: &DownloadSpec,
+    hf_token: &Option<String>,
+) {
+    // Derive "owner/repo" from any file URL (all share the same repo).
+    let repo = spec.files.iter().find_map(|f| {
+        let rest = f.url.strip_prefix("https://huggingface.co/")?;
+        let mut segs = rest.split('/');
+        let owner = segs.next()?;
+        let repo = segs.next()?;
+        if owner.is_empty() || repo.is_empty() { return None; }
+        Some(format!("{}/{}", owner, repo))
+    });
+    let Some(repo) = repo else { return };
+
+    let dir = models_dir.join("licenses");
+    if std::fs::create_dir_all(&dir).is_err() { return; }
+    let slug: String = spec.model_name.chars()
+        .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' })
+        .take(80).collect();
+    let dest = dir.join(format!("{}.txt", if slug.is_empty() { "model".into() } else { slug }));
+    if dest.exists() { return; }
+
+    let ep = crate::marketplace::huggingface::hf_endpoint();
+    for name in LICENSE_CANDIDATES {
+        let url = format!("{}/{}/resolve/main/{}", ep, repo, name);
+        let mut req = client.get(&url);
+        // Token only goes to huggingface.co itself, never to a mirror.
+        if url.starts_with("https://huggingface.co/") {
+            if let Some(tok) = hf_token {
+                req = req.header("Authorization", format!("Bearer {}", tok.trim()));
+            }
+        }
+        let Ok(resp) = req.send().await else { continue };
+        if !resp.status().is_success() { continue; }
+        let Ok(bytes) = resp.bytes().await else { continue };
+        // Sanity bound: licenses are small text files.
+        if bytes.is_empty() || bytes.len() > 512 * 1024 { continue; }
+        if std::fs::write(&dest, &bytes).is_ok() {
+            crate::logging::log_info_backend(&format!(
+                "[Marketplace] license saved for {} -> {:?}", spec.model_name, dest
+            ));
+            return;
+        }
+    }
 }
 
 async fn cleanup_cancel(state: &SharedMarketplace, id: &str) {

@@ -383,6 +383,13 @@ impl Database {
         )
         .ok();
 
+        // Custom models directory (downloads/imports/detection root)
+        conn.execute(
+            "ALTER TABLE user_settings ADD COLUMN models_dir TEXT DEFAULT ''",
+            [],
+        )
+        .ok();
+
         // Insert default user settings if not exists
         conn.execute(
             "INSERT OR IGNORE INTO user_settings (id, custom_instructions, use_default_instructions, developer_mode, inference_profile, updated_at)
@@ -523,6 +530,14 @@ impl Database {
             "CREATE INDEX IF NOT EXISTS idx_inference_metrics_model ON inference_metrics(model_name, created_at)",
             [],
         )?;
+
+        // Estimated thinking-token count per generation (chars/4 proxy —
+        // llama-server does not report a reasoning token split).
+        conn.execute(
+            "ALTER TABLE inference_metrics ADD COLUMN reasoning_tokens INTEGER DEFAULT 0",
+            [],
+        )
+        .ok();
 
         // Projects table for project mode
         conn.execute(

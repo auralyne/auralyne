@@ -43,7 +43,7 @@ import logoHealth from '../../assets/marketplace/icons/health.png';
 export class MpImportMethods {
     async probeGguf(path) {
         if (!path) return;
-        this.importState = { status: 'probing', path, info: null, error: null, importing: false, customName: '', progress: null, targetModel: '' };
+        this.importState = { status: 'probing', path, info: null, error: null, importing: false, customName: '', progress: null, targetModel: '', draftFile: '', mmprojFile: '' };
         if (this.isOpen) this.render();
         try {
             const info = await marketplaceService.ggufProbe(path);
@@ -51,10 +51,10 @@ export class MpImportMethods {
                 const stem = (info.name || info.file_name || 'model').replace(/\.gguf$/i, '');
                 this.importState = { status: 'ready', path, info, error: null, importing: false, customName: stem, progress: null, targetModel: '' };
             } else {
-                this.importState = { status: 'idle', path: '', info: null, error: info.error || t('Invalid GGUF file'), importing: false, customName: '' };
+                this.importState = { status: 'idle', path: '', info: null, error: info.error || t('Invalid GGUF file'), importing: false, customName: '', draftFile: '', mmprojFile: '' };
             }
         } catch (e) {
-            this.importState = { status: 'idle', path: '', info: null, error: e?.message || String(e), importing: false, customName: '' };
+            this.importState = { status: 'idle', path: '', info: null, error: e?.message || String(e), importing: false, customName: '', draftFile: '', mmprojFile: '' };
         }
         if (this.isOpen) this.render();
     }
@@ -83,9 +83,9 @@ export class MpImportMethods {
             } else {
                 const nameInput = document.getElementById('mp-import-name');
                 const customName = nameInput?.value?.trim() || null;
-                res = await marketplaceService.ggufImport(st.path, customName);
+                res = await marketplaceService.ggufImport(st.path, customName, st.draftFile || null, st.mmprojFile || null);
             }
-            this.importState = { status: 'idle', path: '', info: null, error: null, importing: false, customName: '', progress: null, targetModel: '' };
+            this.importState = { status: 'idle', path: '', info: null, error: null, importing: false, customName: '', progress: null, targetModel: '', draftFile: '', mmprojFile: '' };
             await this.loadInstalledModels();
             if (this.isOpen) {
                 // Brief confirmation then back to home.
@@ -100,8 +100,18 @@ export class MpImportMethods {
         }
     }
 
+    async pickCompanion(kind) {
+        try {
+            const path = await window.__TAURI__.dialog.open({
+                filters: [{ name: 'GGUF', extensions: ['gguf'] }],
+                multiple: false, directory: false,
+            });
+            if (path) { this.importState[kind] = path; if (this.isOpen) this.render(); }
+        } catch (e) { console.error('companion browse:', e); }
+    }
+
     cancelImport() {
-        this.importState = { status: 'idle', path: '', info: null, error: null, importing: false, customName: '', progress: null, targetModel: '' };
+        this.importState = { status: 'idle', path: '', info: null, error: null, importing: false, customName: '', progress: null, targetModel: '', draftFile: '', mmprojFile: '' };
         this.render();
     }
 

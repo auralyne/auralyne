@@ -160,8 +160,14 @@ export class MpEventsMethods {
                     this.navBack(() => this.openLibraryPage('home'));
                     break;
                 case 'gguf-browse': this.browseGguf(); break;
+                case 'gguf-pick-draft': this.pickCompanion('draftFile'); break;
+                case 'gguf-pick-mmproj': this.pickCompanion('mmprojFile'); break;
                 case 'gguf-confirm': this.confirmImport(); break;
                 case 'gguf-cancel': this.cancelImport(); break;
+                case 'model-license': this.showModelLicense(el.dataset.model); break;
+                case 'model-stats': this.showModelStats(el.dataset.model); break;
+                case 'model-settings': this.openModelSettings(el.dataset.model); break;
+                case 'info-close': this.infoOverlay = null; this.render(); break;
                 case 'gguf-cancel-overlay':
                     if (e.target === el) this.cancelImport();
                     break;

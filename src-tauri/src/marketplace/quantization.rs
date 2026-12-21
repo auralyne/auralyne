@@ -327,7 +327,9 @@ pub fn hf_resolve_url(repo_id: &str, revision: &str, filename: &str) -> String {
         .map(|seg| urlencoding::encode(seg).into_owned())
         .collect::<Vec<_>>()
         .join("/");
-    format!("https://huggingface.co/{}/resolve/{}/{}?download=true", repo_id, revision, enc)
+    crate::marketplace::huggingface::resolve_hf_url(
+        &format!("https://huggingface.co/{}/resolve/{}/{}?download=true", repo_id, revision, enc),
+    )
 }
 
 #[cfg(test)]

@@ -90,8 +90,48 @@ export class SettingsConfigMethods {
         return key === 'context_size' ? 13 : 10;
     }
 
+    // Context tiers: preset windows + "max supported". The backend clamps
+    // the effective n_ctx to the GGUF's own n_ctx_train, so picking 500k
+    // on a 128k model simply runs 128k.
+    CONTEXT_TIERS() {
+        return [128000, 250000, 500000, 1000000];
+    }
+    CONTEXT_MAX_SENTINEL() { return 2147483647; }
+
+    renderContextTierField(value) {
+        const f = MODEL_PARAM_FIELDS.context_size;
+        const tiers = this.CONTEXT_TIERS();
+        const sentinel = this.CONTEXT_MAX_SENTINEL();
+        const current = parseInt(value, 10) || 0;
+        const opts = [];
+        // Keep the effective value visible when it isn't a preset tier
+        // (e.g. the inherited global default or a legacy custom value).
+        if (current > 0 && current !== sentinel && !tiers.includes(current)) {
+            opts.push([current, `${current.toLocaleString(getLang() || 'en')} ${t('tokens')} (${t('custom')})`]);
+        }
+        for (const tier of tiers) {
+            opts.push([tier, `${tier >= 1000000 ? (tier / 1000000) + 'M' : Math.round(tier / 1000) + 'k'} ${t('tokens')}`]);
+        }
+        opts.push([sentinel, t('Maximum supported by the model')]);
+        const selected = current === sentinel ? sentinel : (tiers.includes(current) ? current : (opts[0]?.[0] ?? tiers[0]));
+        return `
+            <div class="settings-param" data-field="context_size">
+                <div class="settings-param-head">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label" for="cfg-context_size">${t(f.label)}</label>
+                        ${this.infoIcon(t('Preset context windows. The model never runs above its own trained context — a larger pick is capped automatically. Larger windows need more VRAM and slow down prefill.'))}
+                    </span>
+                    <select class="settings-select" id="cfg-context_size" style="min-width:16ch">
+                        ${opts.map(([v, label]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${label}</option>`).join('')}
+                    </select>
+                </div>
+            </div>
+        `;
+    }
+
     renderParamField(key, value) {
         const f = MODEL_PARAM_FIELDS[key];
+        if (key === 'context_size') return this.renderContextTierField(value);
         const isFloat = FLOAT_PARAM_KEYS.has(key);
         const display = isFloat ? parseFloat(Number(value).toFixed(3)) : Math.round(value);
         const width = this.paramInputWidth(key);

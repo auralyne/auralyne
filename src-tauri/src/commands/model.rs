@@ -19,7 +19,7 @@ pub async fn discover_models(state: State<'_, AppState>) -> Result<Vec<Discovere
 
     // If cache is empty, discover and cache them
     println!("[Backend] Cache empty, discovering models...");
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let models = crate::core::discover_local_models(&models_dir);
 
     // Update cache
@@ -148,7 +148,7 @@ pub async fn get_model_capabilities(
     }
 
     let current_model = state.current_model.lock().await.clone();
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let model_path =
         crate::core::resolve_model_file(&models_dir, &current_model);
 
@@ -314,7 +314,7 @@ pub async fn get_model_vision_capability(
         }
     }
     let model_name = state.current_model.lock().await.clone();
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(model_path) =
         crate::core::resolve_model_file(&models_dir, &model_name)
     else {
@@ -346,7 +346,7 @@ pub async fn check_model_fit(
     model_name: String,
     state: State<'_, AppState>,
 ) -> Result<serde_json::Value, String> {
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(model_path) =
         crate::core::resolve_model_file(&models_dir, &model_name)
     else {
@@ -388,7 +388,7 @@ pub(crate) async fn switch_model_impl(
     println!("[MODEL SWITCH] Current: {}", current_model);
     println!("[MODEL SWITCH] Requested: {}", model_name);
 
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(model_path) =
         crate::core::resolve_model_file(&models_dir, &model_name)
     else {
@@ -939,7 +939,7 @@ pub async fn delete_model(model_id: String, state: State<'_, AppState>) -> Resul
         (model_id.clone(), model_id.as_str().to_string())
     };
 
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(target_path) =
         crate::core::resolve_model_file(&models_dir, &target_path)
     else {
@@ -1033,7 +1033,7 @@ pub async fn rename_model(
     new_name: String,
     state: State<'_, AppState>,
 ) -> Result<String, String> {
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(old_path) = crate::core::resolve_model_file(&models_dir, &old_name) else {
         return Err(format!("Model file not found: {}", old_name));
     };
@@ -1140,7 +1140,7 @@ pub async fn delete_all_models(state: State<'_, AppState>) -> Result<usize, Stri
         let _ = llama.stop_server().await;
     }
 
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let mut deleted = 0usize;
     let mut first_err: Option<String> = None;
 
@@ -1244,7 +1244,7 @@ pub async fn factory_reset(state: State<'_, AppState>) -> Result<(), String> {
     // 3. Delete every file/dir under the data dir — runtime, ffmpeg,
     //    models, skills, everything. The only survivors are the live
     //    SQLite files (still open — the tables are already empty).
-    let models_dir = state.model_downloader.models_dir.clone();
+    let models_dir = state.model_downloader.dir().await;
     let Some(data_dir) = models_dir.parent().map(|p| p.to_path_buf()) else {
         return Err("Cannot resolve data directory".to_string());
     };

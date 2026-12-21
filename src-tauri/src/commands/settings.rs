@@ -14,6 +14,50 @@ pub async fn get_user_settings(state: State<'_, AppState>) -> Result<UserSetting
     result
 }
 
+/// Effective models directory (custom setting or platform default).
+#[tauri::command]
+pub async fn get_models_dir(state: State<'_, AppState>) -> Result<String, String> {
+    Ok(state.models_dir.lock().await.to_string_lossy().to_string())
+}
+
+/// Change the models directory. All downloads, imports and model
+/// detection use it immediately; the choice persists across restarts.
+/// Pass an empty string to restore the platform default.
+#[tauri::command]
+pub async fn set_models_dir(
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<String, String> {
+    let trimmed = path.trim();
+    let resolved = if trimmed.is_empty() {
+        // Restore default: app-data/models (release) or the dev tree.
+        state.model_downloader.default_dir.clone()
+    } else {
+        let p = std::path::PathBuf::from(trimmed);
+        std::fs::create_dir_all(&p)
+            .map_err(|e| format!("Cannot create directory: {}", e))?;
+        p
+    };
+
+    // Persist in user_settings so the next launch resolves the same dir.
+    let mut settings = state.db.get_user_settings().map_err(|e| e.to_string())?;
+    settings.models_dir = if trimmed.is_empty() {
+        String::new()
+    } else {
+        resolved.to_string_lossy().to_string()
+    };
+    state.db.update_user_settings(&settings).map_err(|e| e.to_string())?;
+
+    // Hot-swap the live paths: marketplace + settings discovery read
+    // state.models_dir, the downloader keeps its own active_dir.
+    *state.models_dir.lock().await = resolved.clone();
+    state.model_downloader.set_dir(resolved.clone()).await;
+    // Invalidate cached discovery so the new folder is scanned.
+    *state.discovered_models.lock().await = None;
+
+    Ok(resolved.to_string_lossy().to_string())
+}
+
 #[tauri::command]
 pub async fn update_user_settings(
     settings: UserSettings,

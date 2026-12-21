@@ -54,6 +54,28 @@ impl LlamaClient {
         self.stop_server().await.ok();
 
         let mut ctx_size = self.config.context_length;
+        // Honor the model's own trained context: never spawn n_ctx above
+        // the GGUF's n_ctx_train. The "max supported" tier sends a huge
+        // sentinel (>= 1_000_000_000) which resolves to the model max;
+        // smaller picks are clamped the same way (500k request on a
+        // 128k model effectively runs 128k).
+        if let Some(model_max) = crate::models::gguf_meta::read_info(&model_path_abs)
+            .and_then(|i| i.context_length)
+            .map(|c| c as usize)
+            .filter(|c| *c > 0)
+        {
+            ctx_size = if ctx_size >= 1_000_000_000 {
+                model_max
+            } else {
+                ctx_size.min(model_max)
+            };
+            if ctx_size != self.config.context_length {
+                println!(
+                    "[LLAMA] Context clamped to model max: requested {} -> {} (GGUF n_ctx_train)",
+                    self.config.context_length, ctx_size
+                );
+            }
+        }
         let gpu_layers_str = if self.gpu_layers == -1 {
             "all (auto)".to_string()
         } else {

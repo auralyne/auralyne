@@ -624,11 +624,24 @@ impl RuntimeManager {
                 *state.llama_path.lock().await = active;
                 // A running server still executes the OLD runtime binary —
                 // stop it so the next message cold-starts on the new one.
-                let running = {
+                // NEVER kill mid-generation: an in-flight stream would die
+                // with a bare TCP reset ("Failed to read chunk … os error
+                // 10054"). The path is already repointed, so the old server
+                // simply keeps serving until the idle watchdog (or the next
+                // model/context change) replaces it on the new runtime.
+                let (running, in_flight) = {
                     let llama = state.llama.lock().await;
-                    matches!(llama.health_check().await, Ok(true))
+                    let running = matches!(llama.health_check().await, Ok(true));
+                    let in_flight = llama
+                        .in_flight
+                        .load(std::sync::atomic::Ordering::SeqCst);
+                    (running, in_flight)
                 };
-                if running {
+                if running && in_flight > 0 {
+                    crate::logging::log_info_backend(
+                        "[Runtime] llama-server kept alive — generation in flight; swap deferred to next restart",
+                    );
+                } else if running {
                     let llama = state.llama.lock().await;
                     if let Err(e) = llama.stop_server().await {
                         crate::logging::log_info_backend(&format!(

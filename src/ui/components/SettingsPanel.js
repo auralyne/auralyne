@@ -254,6 +254,39 @@ export class SettingsPanel {
         if (savedLang && LANGS.includes(savedLang) && savedLang !== getLang()) {
             setLang(savedLang);
         }
+        try {
+            this.modelsDir = await tauriClient.getModelsDir();
+        } catch (e) {
+            this.modelsDir = '';
+        }
+    }
+
+    async changeModelsDir() {
+        try {
+            const picked = await window.__TAURI__.dialog.open({
+                directory: true, multiple: false,
+                defaultPath: this.modelsDir || undefined,
+            });
+            if (!picked) return;
+            this.modelsDir = await tauriClient.setModelsDir(picked);
+            this.showToast?.(t('Models folder updated — applies to new downloads and imports'));
+            window.dispatchEvent(new CustomEvent('auralyne:models-changed'));
+            this.render();
+        } catch (e) {
+            console.error('[Settings] set models dir failed:', e);
+            this.showToast?.(t('Could not change models folder: ') + (e?.message || e), true);
+        }
+    }
+
+    async resetModelsDir() {
+        try {
+            this.modelsDir = await tauriClient.setModelsDir('');
+            this.showToast?.(t('Models folder reset to default'));
+            window.dispatchEvent(new CustomEvent('auralyne:models-changed'));
+            this.render();
+        } catch (e) {
+            console.error('[Settings] reset models dir failed:', e);
+        }
     }
 
     async loadInferenceData() {

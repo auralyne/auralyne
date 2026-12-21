@@ -64,7 +64,8 @@ export class MpShellMethods {
             </main>
         </div>
         ${this.detailHTML()}
-        ${this.compareHTML()}`;
+        ${this.compareHTML()}
+        ${this.infoOverlayHTML()}`;
     }
 
     catalogStatusLine() {
@@ -427,14 +428,22 @@ export class MpShellMethods {
                 ${!installed.length ? `<div class="mp-import-warn">${icon('alert')} ${t('No model installed: import the main GGUF model first.')}</div>` : ''}` :
             `<div class="mp-plugin-field"><label>${t('Custom name')}</label>
                     <input class="mp-search" id="mp-import-name" value="${esc(st.customName || '')}" placeholder="${t('GGUF filename')}"></div>`;
+        const companionRow = (label, file, action) => `<div class="mp-import-row"><span>${esc(label)}</span>
+            <b>${file ? esc(file.split(/[\\/]/).pop()) : `<button class="mp-btn mp-btn-ghost" data-action="${action}">${t('Choose file…')}</button>`}</b></div>`;
+        const companionsHtml = isMmproj ? '' : `
+            <div class="mp-plugin-field"><label>${t('Companion files (optional)')}</label>
+                ${companionRow(t('Draft / MTP model'), st.draftFile, 'gguf-pick-draft')}
+                ${companionRow(t('Vision projector (mmproj)'), st.mmprojFile, 'gguf-pick-mmproj')}
+            </div>
+            <p class="mp-plugin-note">${t('Draft/speculative-decoding and vision files are copied next to the model. Support depends on the engine build.')}</p>`;
         return `<div class="mp-overlay" data-action="gguf-cancel-overlay">
             <div class="mp-import-card">
                 <h3>${isMmproj ? t('Import mmproj') : t('Import model')}</h3>
                 <div class="mp-import-rows">
                     ${rows.map(([k, v]) => `<div class="mp-import-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
                 </div>
-                ${!i.llama_supported && !isMmproj ? `<div class="mp-import-warn">${icon('alert')} ${t("Architecture '{arch}' may not be supported by llama.cpp.", { arch: esc(i.architecture || '?') })}</div>` : ''}
                 ${targetHtml}
+                ${companionsHtml}
                 ${progressHtml}
                 <p class="mp-plugin-note">${isMmproj
                     ? t('The vision projector will be copied into the chosen model folder (models/{model}/).', { model: '…' })

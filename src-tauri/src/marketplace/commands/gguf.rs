@@ -153,10 +153,38 @@ pub struct GgufImportResult {
 /// Copy a probed GGUF into its own per-model subdirectory
 /// (`models/{slug}/file.gguf`, same layout as marketplace downloads),
 /// optionally renaming it, then refresh the model cache.
+/// Copy `src` into `dest_dir` (used for companion files picked in the
+/// import dialog: MTP/zflash draft heads, mmproj projectors). Keeps the
+/// source basename; mmproj files get the "mmproj-" prefix when missing.
+async fn copy_companion(
+    app: &tauri::AppHandle,
+    src_path: &str,
+    dest_dir: &std::path::Path,
+    force_mmproj_prefix: bool,
+) -> Result<String, String> {
+    let src = PathBuf::from(src_path);
+    let meta = std::fs::metadata(&src).map_err(|e| format!("Fichier compagnon inaccessible : {}", e))?;
+    if !meta.is_file() { return Err("Le fichier compagnon n'est pas un fichier".into()); }
+    let mut name = src.file_name().and_then(|n| n.to_str()).unwrap_or("companion.gguf").to_string();
+    if force_mmproj_prefix && !name.to_lowercase().contains("mmproj") {
+        name = format!("mmproj-{}", name);
+    }
+    let dest = dest_dir.join(&name);
+    if dest.exists() {
+        let same = std::fs::metadata(&dest).ok().map(|m| m.len()) == Some(meta.len());
+        if same { return Ok(name); }
+        return Err(format!("'{}' existe déjà dans le dossier du modèle", name));
+    }
+    copy_with_progress(app, &src, &dest, meta.len()).await?;
+    Ok(name)
+}
+
 #[tauri::command]
 pub async fn mp_gguf_import(
     path: String,
     custom_name: Option<String>,
+    draft_path: Option<String>,
+    mmproj_path: Option<String>,
     app: tauri::AppHandle,
     state: State<'_, AppState>,
 ) -> Result<GgufImportResult, String> {
@@ -221,6 +249,15 @@ pub async fn mp_gguf_import(
         copy_with_progress(&app, &src, &dest, probe.size_bytes).await?;
         dest_name
     };
+
+    // Companion files picked in the import dialog (MTP/zflash draft,
+    // mmproj projector) land in the same per-model folder.
+    if let Some(d) = draft_path.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        copy_companion(&app, d, &dest_dir, false).await?;
+    }
+    if let Some(m) = mmproj_path.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        copy_companion(&app, m, &dest_dir, true).await?;
+    }
 
     // Refresh discovery so the model appears immediately.
     *state.discovered_models.lock().await = None;

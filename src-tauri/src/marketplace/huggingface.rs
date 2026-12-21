@@ -19,6 +19,30 @@ use std::time::Duration;
 const HF_BASE: &str = "https://huggingface.co";
 const TIMEOUT_SECS: u64 = 30;
 
+/// Effective Hugging Face endpoint. `AURALYNE_HF_ENDPOINT` overrides the
+/// default (e.g. `https://hf-mirror.com`) for users whose route to HF is
+/// slow — a common complaint from regions far from HF's CDN edges.
+pub fn hf_endpoint() -> &'static str {
+    static EP: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    EP.get_or_init(|| {
+        std::env::var("AURALYNE_HF_ENDPOINT")
+            .ok()
+            .map(|s| s.trim().trim_end_matches('/').to_string())
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| HF_BASE.to_string())
+    })
+}
+
+/// Rewrite a `https://huggingface.co/...` URL onto the configured endpoint.
+/// Non-HF URLs pass through unchanged.
+pub fn resolve_hf_url(url: &str) -> String {
+    let ep = hf_endpoint();
+    if ep == HF_BASE {
+        return url.to_string();
+    }
+    url.replacen(HF_BASE, ep, 1)
+}
+
 pub struct HuggingFaceProvider {
     client: Client,
 }
@@ -34,7 +58,8 @@ impl HuggingFaceProvider {
     }
 
     fn get<'a>(&'a self, url: &str, token: Option<&'a str>) -> reqwest::RequestBuilder {
-        let mut req = self.client.get(url);
+        let url = resolve_hf_url(url);
+        let mut req = self.client.get(&url);
         if let Some(t) = token {
             req = req.header("Authorization", format!("Bearer {}", t.trim()));
         }
@@ -53,7 +78,7 @@ impl HuggingFaceProvider {
     ) -> Result<Vec<HfRepoSummary>> {
         let mut url = format!(
             "{}/api/models?search={}&limit={}&full=false&config=false",
-            HF_BASE,
+            hf_endpoint(),
             urlencoding::encode(query),
             limit.clamp(1, 100)
         );
@@ -101,7 +126,7 @@ impl HuggingFaceProvider {
     /// git tree API.
     pub async fn repo_detail(&self, repo_id: &str, token: Option<&str>) -> Result<HfRepoDetail> {
         let repo_id = validate_repo_id(repo_id)?;
-        let url = format!("{}/api/models/{}?blobs=true&full=true", HF_BASE, repo_id);
+        let url = format!("{}/api/models/{}?blobs=true&full=true", hf_endpoint(), repo_id);
         let resp = self.get(&url, token)
             .header("Accept", "application/json")
             .send().await

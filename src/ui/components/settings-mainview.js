@@ -211,6 +211,26 @@ export class SettingsMainViewMethods {
             </div>
 
             <div class="settings-section">
+                <h2 class="settings-section-title">${t('Storage')}</h2>
+                <p class="settings-section-desc">${t('Where model files live on disk. Applies to downloads, imports and detection.')}</p>
+                <div class="settings-global-context">
+                    <div class="settings-param-head">
+                        <span class="settings-param-name">
+                            <label class="settings-param-label" for="setting-models-dir">${t('Models folder')}</label>
+                            ${this.infoIcon(t('All GGUF files — downloaded, imported or detected — are stored in this folder. Choose a drive with enough free space (models are tens of GB).'))}
+                        </span>
+                        <span class="settings-param-actions">
+                            <button type="button" class="settings-btn settings-btn-secondary" id="setting-models-dir-change">${t('Change…')}</button>
+                            <button type="button" class="settings-btn settings-btn-ghost" id="setting-models-dir-reset">${t('Reset')}</button>
+                        </span>
+                    </div>
+                    <input type="text" class="settings-text-input" id="setting-models-dir" readonly
+                        value="${this.escapeHtml(this.modelsDir || '')}" />
+                    <p class="settings-hint" id="setting-models-dir-hint">${this.escapeHtml(this.modelsDir || '…')}</p>
+                </div>
+            </div>
+
+            <div class="settings-section">
                 <h2 class="settings-section-title">${t('Command permissions')}</h2>
                 <p class="settings-section-desc">${t('Categories the assistant is allowed to run without asking. Grants are per command type (npm, git, python…) and scoped to a chat, a workspace or the whole app.')}</p>
                 <div id="permissions-list" class="permissions-list">

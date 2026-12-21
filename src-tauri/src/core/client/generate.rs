@@ -473,11 +473,14 @@ impl LlamaClient {
         // call (write_file payload) is then cut mid-JSON and fails to parse.
         // Cap max_tokens to the real headroom (minus a margin) so generation
         // stops cleanly, and never exceed the user's own configured cap.
+        // params.max_tokens = -1 means "no explicit cap" -> the headroom is
+        // the only limit (long thinking chains are NOT cut at an arbitrary
+        // 8192 anymore; that hard ceiling used to kill deep-reasoning runs).
         if let Some(prompt_tokens) = known_prompt_tokens {
             let ctx = self.effective_ctx();
             if prompt_tokens < ctx {
                 let headroom = ctx - prompt_tokens;
-                let mut gen_budget = headroom.saturating_sub(64).min(8192);
+                let mut gen_budget = headroom.saturating_sub(64);
                 if self.params.max_tokens > 0 {
                     gen_budget = gen_budget.min(self.params.max_tokens as usize);
                 }
@@ -689,7 +692,34 @@ impl LlamaClient {
                 break;
             }
 
-            let chunk = chunk_result.map_err(|e| anyhow::anyhow!("Failed to read chunk: {}", e))?;
+            let chunk = match chunk_result {
+                Ok(c) => c,
+                Err(e) => {
+                    // A mid-stream read failure is almost always the server
+                    // going away (process crash, runtime swap, kill). Probe
+                    // /health once so the user sees the real cause instead of
+                    // a bare "os error 10054".
+                    let server_alive = tokio::time::timeout(
+                        std::time::Duration::from_secs(2),
+                        self.health_check(),
+                    )
+                    .await
+                    .ok()
+                    .and_then(|r| r.ok())
+                    .unwrap_or(false);
+                    if server_alive {
+                        return Err(anyhow::anyhow!(
+                            "Connection to llama-server lost mid-generation: {}",
+                            e
+                        ));
+                    }
+                    println!("[STREAM] llama-server unreachable after stream error: {}", e);
+                    return Err(anyhow::anyhow!(
+                        "llama-server stopped during generation — the model server crashed or was restarted. Send the message again to reload it. ({})",
+                        e
+                    ));
+                }
+            };
 
             chunk_count += 1;
 

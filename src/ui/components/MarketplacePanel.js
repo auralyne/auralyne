@@ -12,6 +12,7 @@ import {
     baseModelKey as computeBaseModelKey,
 } from '../../services/marketplace/recommendations.js';
 import { notifications } from './notifications/index.js';
+import { settingsPanel } from './SettingsPanel.js';
 import { t, getLang } from '../../i18n/index.js';
 import { describeError } from '../../utils/errors.js';
 import logoGithub from '../../assets/marketplace/icons/github.svg';
@@ -79,6 +80,7 @@ export class MarketplacePanel {
 
         // Detail / compare overlays
         this.detail = null;        // { model, loading, error, tab }
+        this.infoOverlay = null;   // { title, loading, text, error }
         this.compareSet = [];      // MarketplaceModel[]
         this.compareOpen = false;
 

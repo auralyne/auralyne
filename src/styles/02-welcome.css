@@ -273,11 +273,9 @@ html.auralyne-leaves-held .scene-backdrop {
 }
 /* Keep the drifting bits above the fauna. */
 .mote-field { z-index:2; }
-/* On the light theme the animals need a faint dark edge to read against
-   the pale field — the palettes were tuned for the ink background. */
-html[data-theme="light-nature"] .pixel-wildlife-main {
-    filter:drop-shadow(0 0 1.5px rgba(35, 28, 16, 0.5));
-}
+/* On the light theme the engine bakes a dark silhouette edge into the
+   low-res buffer itself (PixelWildlife render) — a CSS drop-shadow on the
+   full-screen canvas forced a costly GPU recomposite every frame. */
 
 .mote-field {
     position:absolute; top:0; right:0;
