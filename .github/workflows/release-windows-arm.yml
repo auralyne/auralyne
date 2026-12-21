@@ -53,14 +53,18 @@ jobs:
           AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
         run: |
           npm ci
-          # --no-bundle: skip NSIS/MSI (toolchain download is broken on
-          # this target — see header comment).
-          npm run tauri build -- --no-bundle
+          npm run build
+          # cargo build directly: `tauri build` would invoke the bundler,
+          # whose NSIS/WiX toolchain download is broken on this target
+          # (see header comment). tauri-build still embeds dist/ into
+          # the binary at compile time.
+          cd src-tauri
+          cargo build --release --target aarch64-pc-windows-msvc
 
       - name: Package portable build
         shell: pwsh
         run: |
-          $exe = "src-tauri/target/release/auralyne-chatbot.exe"
+          $exe = "src-tauri/target/aarch64-pc-windows-msvc/release/auralyne-chatbot.exe"
           if (-not (Test-Path $exe)) { throw "binary not found: $exe" }
           Copy-Item $exe "Auralyne.exe"
           Compress-Archive -Path "Auralyne.exe" -DestinationPath "Auralyne-arm64-portable.zip" -Force
