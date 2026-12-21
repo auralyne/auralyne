@@ -409,6 +409,26 @@ pub fn query_gpu_memory() -> Vec<GpuMemorySnapshot> {
     }).collect()
 }
 
+/// macOS / Apple Silicon: unified memory means the whole RAM pool is
+/// the GPU budget (same convention as `detect_gpus` above). There is
+/// no public per-adapter VRAM counter — dynamic fields stay None
+/// rather than invented values.
+#[cfg(target_os = "macos")]
+pub fn query_gpu_memory() -> Vec<GpuMemorySnapshot> {
+    let ram = sysctl_u64("hw.memsize").unwrap_or(0);
+    if ram == 0 {
+        return Vec::new();
+    }
+    vec![GpuMemorySnapshot {
+        gpu_index: 0,
+        gpu_name: None,
+        budget_bytes: Some(ram),
+        current_usage_bytes: None,
+        available_for_reservation_bytes: None,
+        current_reservation_bytes: None,
+    }]
+}
+
 #[cfg(all(not(windows), not(target_os = "macos"), not(unix)))]
 pub fn query_gpu_memory() -> Vec<GpuMemorySnapshot> {
     Vec::new()
