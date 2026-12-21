@@ -88,6 +88,15 @@ pub struct FitComputation {
     pub fits_on_gpu: bool,
     /// No usable GPU — inference stays on CPU.
     pub cpu_only: bool,
+    /// Estimated bytes that must stay in CPU RAM for this plan: weights
+    /// not offloaded to the GPU (CPU-MoE experts, partial layer
+    /// offload). The VRAM budget says nothing about system RAM — on a
+    /// 16 GB machine a "fitting" VRAM plan can still demand 20+ GB of
+    /// RAM and degenerate into paging (multi-minute loads, stalls).
+    pub cpu_bytes_estimate: u64,
+    /// cpu_bytes_estimate exceeds usable RAM (avail − OS/app headroom).
+    /// Load will page heavily — surfaced to the user, not blocked.
+    pub ram_exceeded: bool,
 }
 
 /// Usable GPUs with a llama.cpp backend, in priority order.
@@ -255,6 +264,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             needs_fit: false,
             fits_on_gpu: false,
             cpu_only: true,
+            cpu_bytes_estimate: 0,
+            ram_exceeded: false,
         };
     }
 
@@ -296,6 +307,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                 needs_fit: ctx < req.requested_ctx,
                 fits_on_gpu: true,
                 cpu_only: false,
+                cpu_bytes_estimate: 0,
+                ram_exceeded: false,
             };
         }
     }
@@ -358,6 +371,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             needs_fit: true,
                             fits_on_gpu: false,
                             cpu_only: false,
+                            cpu_bytes_estimate: 0,
+                            ram_exceeded: false,
                         };
                     }
                 }
@@ -399,6 +414,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             needs_fit: ctx_final < req.requested_ctx,
             fits_on_gpu: false,
             cpu_only: false,
+            cpu_bytes_estimate: 0,
+            ram_exceeded: false,
         };
     }
 
@@ -433,6 +450,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         needs_fit: ctx_reduced || partial,
         fits_on_gpu: false,
         cpu_only: false,
+        cpu_bytes_estimate: 0,
+        ram_exceeded: false,
     }
     };
 
@@ -448,6 +467,49 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     if req.ctx_locked && out.gpu_layers == 0 {
         let open_candidates = ctx_candidates(req.requested_ctx, false);
         out = solve(&open_candidates);
+    }
+
+    // CPU-resident weight estimate: the VRAM budget ignores system RAM,
+    // but CPU-offloaded tensors (MoE experts, partial layers, CPU-only)
+    // must live in RAM — or page from disk, which is brutally slow.
+    // Compare against CURRENTLY available RAM minus headroom for the OS
+    // and the app itself; exceeding it does not block the plan (Windows
+    // pagefile may absorb it) but is reported so the UI can warn.
+    let cpu_bytes = if out.cpu_only {
+        weights_bytes.saturating_add(out.kv_bytes)
+    } else if out.n_cpu_moe > 0 {
+        // Expert bytes of the first n_cpu_moe layers stay in RAM.
+        match (
+            total_layers,
+            dims.as_ref().and_then(|d| moe_gpu_weights_bytes(d, weights_bytes)),
+        ) {
+            (Some(layers), Some(dense_gpu)) if layers > 0 => {
+                let per_layer_expert = weights_bytes.saturating_sub(dense_gpu) / layers;
+                per_layer_expert.saturating_mul(out.n_cpu_moe as u64)
+            }
+            _ => 0,
+        }
+    } else if out.partial_offload && out.gpu_layers >= 0 {
+        match total_layers {
+            Some(tl) if tl > 0 => {
+                let cpu_layers = (tl as i64 - out.gpu_layers as i64).max(0) as u64;
+                weights_bytes.saturating_mul(cpu_layers) / tl as u64
+            }
+            _ => weights_bytes / 2,
+        }
+    } else {
+        0
+    };
+    let (_, avail_ram) = crate::system::memory::get_memory_info();
+    let ram_usable = avail_ram.saturating_sub(3 * 1024 * 1024 * 1024);
+    out.cpu_bytes_estimate = cpu_bytes;
+    out.ram_exceeded = cpu_bytes > 0 && cpu_bytes > ram_usable;
+    if out.ram_exceeded {
+        println!(
+            "[FIT] WARNING: plan needs ~{:.1} GiB in CPU RAM but only ~{:.1} GiB usable — expect heavy paging",
+            cpu_bytes as f64 / 1073741824.0,
+            ram_usable as f64 / 1073741824.0
+        );
     }
     out
 }

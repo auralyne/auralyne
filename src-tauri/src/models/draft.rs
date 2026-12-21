@@ -56,7 +56,10 @@ impl DraftFile {
         if self.kind != "dflash" {
             return None;
         }
-        if !server_supports_dflash(server_path) {
+        if !crate::core::client::monitored::server_supports_flags(
+            server_path,
+            &["--model-draft", "draft-dflash2"],
+        ) {
             return None;
         }
         Some(vec![
@@ -67,27 +70,6 @@ impl DraftFile {
             "--spec-draft-n-max".to_string(),
             "15".to_string(),
         ])
-    }
-}
-
-/// Probe `llama-server --help` for -md/--model-draft AND the
-/// draft-dflash2 spec type. Runs once per spawn (~100 ms) — cheap next
-/// to a multi-GB model load, and prevents passing flags that would
-/// abort startup on older runtimes.
-fn server_supports_dflash(server_path: &Path) -> bool {
-    let mut probe = std::process::Command::new(server_path);
-    probe.arg("--help");
-    crate::core::shell::no_console(&mut probe);
-    match probe.output() {
-        Ok(out) => {
-            let text = format!(
-                "{}{}",
-                String::from_utf8_lossy(&out.stdout),
-                String::from_utf8_lossy(&out.stderr)
-            );
-            text.contains("--model-draft") && text.contains("draft-dflash2")
-        }
-        Err(_) => false,
     }
 }
 

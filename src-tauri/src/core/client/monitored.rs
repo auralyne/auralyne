@@ -1,4 +1,5 @@
 use super::*;
+use std::path::Path;
 
 impl LlamaClient {
 
@@ -48,6 +49,54 @@ impl LlamaClient {
         println!("[LLAMA] Starting model: {}", model_name);
         println!("[LLAMA] Executable: {}", server_path_abs.display());
         println!("[LLAMA] Model: {}", model_path_abs.display());
+
+        // Readiness deadline scales with model size. A fixed 60 s cap used
+        // to fail large GGUFs (e.g. a 30 GB sharded MoE on modest
+        // hardware) while llama-server was still legitimately loading —
+        // the process kept running in the background but the UI already
+        // showed "Something went wrong". Budget ~80 MiB/s of effective
+        // load (disk + dequant + offload), floored at 2 min and capped at
+        // 15 min so a wedged server still fails instead of hanging forever.
+        let model_bytes = crate::gpu::allocation::model_total_bytes(&model_path_abs);
+        let ready_secs = ((model_bytes / (80 * 1024 * 1024)).max(120)).min(900);
+
+        // Adopt an in-flight spawn for the SAME model instead of killing
+        // it: after a readiness timeout the child keeps loading, and a
+        // retry used to stop_server() it and restart from zero — minutes
+        // of progress lost on every big-model load.
+        let target_key = model_path_abs.display().to_string().to_lowercase();
+        let adopt_loading = {
+            let mut proc_guard = self.server_process.lock().await;
+            let alive = match proc_guard.as_mut() {
+                Some(c) => matches!(c.try_wait(), Ok(None)),
+                None => false,
+            };
+            drop(proc_guard);
+            alive
+                && self
+                    .loading_target
+                    .lock()
+                    .await
+                    .as_deref()
+                    .map(|t| t.eq_ignore_ascii_case(&target_key))
+                    .unwrap_or(false)
+        };
+        if adopt_loading {
+            println!(
+                "[LLAMA] In-flight spawn for this model still running - waiting instead of restarting"
+            );
+            return self
+                .wait_for_server_ready(
+                    model_name,
+                    ready_secs,
+                    oom_retries,
+                    false,
+                    Arc::new(std::sync::atomic::AtomicBool::new(false)),
+                    Arc::new(TokioMutex::new(false)),
+                    Arc::new(TokioMutex::new(Vec::new())),
+                )
+                .await;
+        }
 
         // Fast kill any existing llama-server process — also frees VRAM so
         // the fit computation below sees the real free GPU memory.
@@ -214,10 +263,10 @@ impl LlamaClient {
         // Media staging dir for input_video/input_audio `file://` URLs.
         // --media-path only exists on recent llama.cpp builds — an
         // unknown flag would abort startup entirely, so probe --help
-        // (fast, local) and omit it on older runtimes. file:// parts
-        // then fail server-side with a clear error instead of breaking
-        // the whole server.
-        if server_supports_media_path(&server_path) {
+        // (cached: ~100 ms once per runtime) and omit it on older runtimes.
+        // file:// parts then fail server-side with a clear error instead
+        // of breaking the whole server.
+        if server_supports_flags(&server_path_abs, &["--media-path"]) {
             let media_dir = crate::vision::media_dir();
             let _ = std::fs::create_dir_all(&media_dir);
             args.push("--media-path".to_string());
@@ -318,6 +367,28 @@ impl LlamaClient {
         println!("[LLAMA] Spawning process...");
         println!("[LLAMA] arguments: {:?}", args);
 
+        // Persistent diagnostic log (GUI exe has no console): rotate at
+        // 4 MiB, then record the spawn header so a failed load can be
+        // diagnosed after the fact.
+        let log_path = llama_server_log_path(&model_path_abs);
+        if let Some(lp) = &log_path {
+            if let Some(dir) = lp.parent() {
+                let _ = std::fs::create_dir_all(dir);
+            }
+            if std::fs::metadata(lp).map(|m| m.len() > 4 * 1024 * 1024).unwrap_or(false) {
+                let _ = std::fs::rename(lp, lp.with_file_name("llama-server.old.log"));
+            }
+            llama_server_log_write(
+                lp,
+                &format!(
+                    "=== spawn {} model={} ===\nargs: {:?}",
+                    chrono::Local::now().format("%Y-%m-%d %H:%M:%S"),
+                    model_path_abs.display(),
+                    args
+                ),
+            );
+        }
+
         let mut cmd = TokioCommand::new(&server_path);
         cmd.args(&args)
             .stdout(Stdio::piped())
@@ -355,6 +426,7 @@ impl LlamaClient {
 
         // Capture stderr for error detection
         let stderr = child.stderr.take();
+        let log_path_for_stderr = log_path.clone();
         let error_detected = Arc::new(TokioMutex::new(false));
         let error_detected_clone = error_detected.clone();
         // Keep the last error-looking stderr lines so a failed load can
@@ -374,6 +446,9 @@ impl LlamaClient {
 
                 while let Ok(Some(line)) = lines.next_line().await {
                     println!("[LLAMA STDERR] {}", line);
+                    if let Some(lp) = &log_path_for_stderr {
+                        llama_server_log_write(lp, &line);
+                    }
                     {
                         let mut rt = runtime_stats_ref.lock().await;
                         crate::system::parse_llama_log_line(&mut rt, &line);
@@ -459,11 +534,47 @@ impl LlamaClient {
         }
 
         *self.server_process.lock().await = Some(child);
+        *self.loading_target.lock().await = Some(target_key);
 
+        self.wait_for_server_ready(
+            model_name,
+            ready_secs,
+            oom_retries,
+            managed_fit_active,
+            oom_detected,
+            error_detected,
+            load_errors,
+        )
+        .await
+    }
+
+    /// Poll /health until llama-server answers, the child dies, or the
+    /// size-scaled deadline expires. Shared by the spawn path and the
+    /// adopt-in-flight-spawn path (which has no fresh stderr reader —
+    /// error detection flags are simply inert there).
+    #[allow(clippy::too_many_arguments)]
+    async fn wait_for_server_ready(
+        &self,
+        model_name: &str,
+        ready_secs: u64,
+        oom_retries: u32,
+        managed_fit_active: bool,
+        oom_detected: Arc<std::sync::atomic::AtomicBool>,
+        error_detected: Arc<TokioMutex<bool>>,
+        load_errors: Arc<TokioMutex<Vec<String>>>,
+    ) -> Result<()> {
         println!("[LLAMA] Waiting for server to become ready...");
+        println!(
+            "[LLAMA] Readiness deadline: {}s",
+            ready_secs
+        );
+        let ready_deadline =
+            std::time::Instant::now() + std::time::Duration::from_secs(ready_secs);
+        let mut attempt: u32 = 0;
 
         // Wait for HTTP server with fast 100ms health check polling
-        for attempt in 1..=600 {
+        loop {
+            attempt += 1;
             tokio::time::sleep(tokio::time::Duration::from_millis(100)).await;
 
             // Check if process exited early
@@ -554,10 +665,19 @@ impl LlamaClient {
 
                 return Ok(());
             }
+
+            if std::time::Instant::now() >= ready_deadline {
+                break;
+            }
         }
 
+        // The child is intentionally LEFT RUNNING: llama-server may just
+        // be slow on a huge model, and the next ensure_server_running()
+        // health check will adopt it once /health answers. Killing it
+        // here would throw away minutes of loading progress.
         Err(anyhow::anyhow!(
-            "HTTP server did not become ready after 10 seconds"
+            "Model still loading after {}s — the server keeps loading in the background; send again shortly",
+            ready_secs
         ))
     }
 
@@ -634,25 +754,81 @@ impl LlamaClient {
     }
 }
 
-/// Probe `llama-server --help` for --media-path support. Runs once per
-/// spawn (~100 ms) — cheap next to a multi-GB model load, and prevents
-/// passing an unknown flag that would abort startup on old runtimes.
-fn server_supports_media_path(server_path: &std::path::Path) -> bool {
+/// Probe `llama-server --help` for a set of flags, cached per binary.
+///
+/// Every spawn used to pay TWO extra process launches (~30 DLL loads
+/// each on Windows) just to check --media-path / -md support — hundreds
+/// of milliseconds to seconds of pure overhead on every model load.
+/// The answer only changes when the runtime binary changes, so cache it
+/// keyed by (path, size, mtime): a runtime swap re-probes automatically.
+pub(crate) fn server_supports_flags(server_path: &Path, flags: &[&str]) -> bool {
+    use std::collections::HashMap;
+    use std::sync::{Mutex, OnceLock};
+    static CACHE: OnceLock<Mutex<HashMap<String, bool>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+
+    let meta = std::fs::metadata(server_path).ok();
+    let len = meta.as_ref().map(|m| m.len()).unwrap_or(0);
+    let mtime = meta
+        .and_then(|m| m.modified().ok())
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let key = format!("{}|{}|{}|{}", server_path.display(), len, mtime, flags.join(","));
+    if let Some(v) = cache.lock().unwrap().get(&key) {
+        return *v;
+    }
+
     let mut probe = std::process::Command::new(server_path);
     probe.arg("--help");
     // llama-server.exe is a console-subsystem binary: without this flag
-    // Windows pops a console window on EVERY server spawn — most visible
-    // as a flashing cmd right after the idle watchdog restarts the server.
+    // Windows pops a console window on EVERY probe — most visible as a
+    // flashing cmd right after the idle watchdog restarts the server.
     crate::core::shell::no_console(&mut probe);
-    match probe.output() {
+    let result = match probe.output() {
         Ok(out) => {
             let text = format!(
                 "{}{}",
                 String::from_utf8_lossy(&out.stdout),
                 String::from_utf8_lossy(&out.stderr)
             );
-            text.contains("--media-path")
+            flags.iter().all(|f| text.contains(f))
         }
         Err(_) => false,
+    };
+    cache.lock().unwrap().insert(key, result);
+    result
+}
+
+/// Persistent llama-server diagnostic log.
+///
+/// The release exe is a GUI-subsystem binary: all the `[LLAMA]` /
+/// `[LLAMA STDERR]` println! diagnostics go nowhere, so a failed model
+/// load leaves zero evidence. Mirror the spawn header and every stderr
+/// line to `<data>/logs/llama-server.log` (rotated at 4 MiB per spawn).
+fn llama_server_log_path(model_path_abs: &Path) -> Option<PathBuf> {
+    // Models live under <data>/models/<slug>/file.gguf — walk up to the
+    // "models" directory, then take its parent as the data dir.
+    let mut dir = model_path_abs.parent()?;
+    loop {
+        if dir
+            .file_name()
+            .map(|n| n.eq_ignore_ascii_case("models"))
+            .unwrap_or(false)
+        {
+            return Some(dir.parent()?.join("logs").join("llama-server.log"));
+        }
+        dir = dir.parent()?;
+    }
+}
+
+fn llama_server_log_write(path: &Path, line: &str) {
+    use std::io::Write;
+    if let Ok(mut f) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = writeln!(f, "{}", line);
     }
 }

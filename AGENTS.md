@@ -38,3 +38,11 @@
 - Skills: `src/skills.rs` (scan/materialize), `src/skills/tools.rs` (model-facing), `src/skills/catalog.rs` (remote catalog), `src/skills/builtin/*.md` (bundled, incl. `blender-mcp` + sub-skills).
 - Chat scroll/spacer logic: `src/app/AuralyneApp.js` (`updateStreamSpacer`, `_smoothWheelScroll`) — spacer is capped at 3 viewports, wheel target is clamped.
 - Free Fall extension: `src-tauri/src/freefall/` (provision/agent/state/commands/overlay/history), vendored MIT crates in `src-tauri/vendor/freefall/`, payload zip on release `ff-ext-0.1.0`, catalog entry kind `"extension"` (platform-gated `platforms:["windows"]`). Brain = `python -m freefall.cli serve` in `<plugins>/extensions/auralyne-freefall/venv`; provider = `openai-compatible:` (local llama-server) or `anthropic:`/`gemini:`; decider `local` (offline). Manual e2e: provision the venv with `uv pip install <ext>/brain` (NEVER bare `brain` — PyPI has an unrelated package), then `freefall-windows.exe --brain ws://127.0.0.1:PORT/v1/session --text "..." --mode dry-run --yes` with `FREEFALL_OWNER_TOKEN`+`FREEFALL_OWNER_BRAIN` set.
+
+## llama.cpp spawn path (perf/diagnostics notes)
+
+- `discover_local_models` (`core/capabilities.rs`) hides draft/mmproj/aux GGUFs via `marketplace::quantization::{is_draft_gguf,is_auxiliary_gguf}` — same rules as repo grouping.
+- Readiness deadline in `core/client/monitored.rs` scales with model bytes (~80 MiB/s, 2–15 min). On timeout the child is LEFT RUNNING and `loading_target` lets the next call adopt the in-flight spawn instead of restarting it.
+- `llama-server --help`/`--list-devices` probes are cached per binary (path+size+mtime) — do not re-add uncached spawns on the load path.
+- Diagnostics: `data/logs/llama-server.log` (next to `auralyne.db`) mirrors spawn args + stderr, rotated at 4 MiB. The release exe is GUI-subsystem — println! goes nowhere.
+- `gpu/fit.rs` FitComputation carries `cpu_bytes_estimate`/`ram_exceeded` (VRAM budget ignores system RAM); frontend warns in `_promptModelFit`.

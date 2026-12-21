@@ -334,6 +334,7 @@ export default {
     "part of the weights will stay in RAM — the GPU will still compute at maximum": "重みの一部は RAM に残ります。GPU は引き続き最大値で計算します。",
     "the model does not fully fit in VRAM": "モデルが VRAM に完全に収まりません",
     "inference parameters adjusted automatically": "推論パラメータが自動的に調整される",
+    "estimated CPU-side weights (~{gb} GB) exceed your available RAM — the model may load very slowly or fail": "推定CPU側ウェイト（約{gb} GB）が利用可能RAMを超過 — モデルの読み込みが非常に遅いか失敗する可能性があります",
     "Model too large for GPU": "モデルが GPU に対して大きすぎる",
     "Total weights: {gb} GB (GGUF{mmproj}). {parts} Do you want Auralyne to automatically adjust the inference parameters?": "総重量: {gb} GB (GGUF{mmproj})。 {parts} Auralyne に推論パラメータを自動的に調整させますか?",
     "Yes, auto-fit": "はい、自動フィット",

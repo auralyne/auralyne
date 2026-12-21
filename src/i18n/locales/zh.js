@@ -455,6 +455,7 @@ export default {
     "part of the weights will stay in RAM — the GPU will still compute at maximum": "部分权重将保留在 RAM 中——GPU 仍将最大程度地计算",
     "the model does not fully fit in VRAM": "该模型不完全适合 VRAM",
     "inference parameters adjusted automatically": "自动调整推理参数",
+    "estimated CPU-side weights (~{gb} GB) exceed your available RAM — the model may load very slowly or fail": "估计的 CPU 端权重（约 {gb} GB）超出可用内存 — 模型可能加载非常慢或失败",
     "Model too large for GPU": "模型对于 GPU 来说太大",
     "Total weights: {gb} GB (GGUF{mmproj}). {parts} Do you want Auralyne to automatically adjust the inference parameters?": "总重量：{gb} GB (GGUF{mmproj})。 {parts} 是否希望 Auralyne 自动调整推理参数？",
     "Yes, auto-fit": "是的，自动适应",

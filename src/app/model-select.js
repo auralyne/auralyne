@@ -49,6 +49,9 @@ export class ModelSelectMethods {
         if (fit.ctx_size === fit.requested_ctx && fit.fits_on_gpu) {
             parts.push(t('inference parameters adjusted automatically'));
         }
+        if (fit.ram_exceeded) {
+            parts.push(t('estimated CPU-side weights (~{gb} GB) exceed your available RAM — the model may load very slowly or fail', { gb: fmtGB(fit.cpu_bytes_estimate || 0) }));
+        }
         notifications.confirmation({
             title: t('Model too large for GPU'),
             description: t('Total weights: {gb} GB (GGUF{mmproj}). {parts} Do you want Auralyne to automatically adjust the inference parameters?', {

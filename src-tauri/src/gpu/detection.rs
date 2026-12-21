@@ -90,17 +90,43 @@ fn parse_mib_pair(s: &str) -> (Option<u64>, Option<u64>) {
 
 /// Run `llama-server --list-devices` and parse the result.
 /// Returns an empty vec when the binary is missing or the flag is unsupported.
+///
+/// Cached per binary (path+size+mtime): detect_devices() runs on every
+/// model spawn, and each call used to pay a full llama-server process
+/// launch (~30 DLL loads on Windows) for an answer that only changes
+/// when the runtime itself changes.
 pub fn query_llama_devices(server_path: &Path) -> Vec<LlamaDevice> {
+    use std::sync::{Mutex, OnceLock};
+    static CACHE: OnceLock<Mutex<std::collections::HashMap<String, Vec<LlamaDevice>>>> =
+        OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(std::collections::HashMap::new()));
+
+    let meta = std::fs::metadata(server_path).ok();
+    let key = format!(
+        "{}|{}|{}",
+        server_path.display(),
+        meta.as_ref().map(|m| m.len()).unwrap_or(0),
+        meta.and_then(|m| m.modified().ok())
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|d| d.as_secs())
+            .unwrap_or(0)
+    );
+    if let Some(v) = cache.lock().unwrap().get(&key) {
+        return v.clone();
+    }
+
     let mut cmd = std::process::Command::new(server_path);
     cmd.arg("--list-devices");
     crate::core::shell::no_console(&mut cmd);
     let output = cmd.output();
-    match output {
+    let devices = match output {
         Ok(o) if o.status.success() => {
             parse_list_devices(&String::from_utf8_lossy(&o.stdout))
         }
         _ => Vec::new(),
-    }
+    };
+    cache.lock().unwrap().insert(key, devices.clone());
+    devices
 }
 
 /// nvidia-smi per-GPU telemetry. Returns rows keyed by GPU name (lowercased)

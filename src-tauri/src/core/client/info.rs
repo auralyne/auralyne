@@ -4,6 +4,7 @@ impl LlamaClient {
     pub async fn stop_server(&self) -> Result<()> {
         let mut process = self.server_process.lock().await;
         if let Some(mut child) = process.take() {
+            *self.loading_target.lock().await = None;
             // Tell the frontend BEFORE the port dies: every stop_server
             // call is intentional (idle watchdog, model switch, vision /
             // placement / context reloads), so the health check must not

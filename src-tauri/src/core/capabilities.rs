@@ -346,6 +346,17 @@ pub fn discover_local_models(models_dir: &std::path::Path) -> Vec<DiscoveredMode
                     if lower.contains("mmproj") {
                         continue;
                     }
+                    // Speculative-decoding drafts (dflash-*, dspark-*,
+                    // eagleN-*, mtp-*, …) and other auxiliary GGUFs are
+                    // companions of a main model — the download flow puts
+                    // them next to it and llama-server consumes them via
+                    // -md/--mmproj, never as standalone chat models. Same
+                    // classification the marketplace applies to repo files.
+                    if crate::marketplace::quantization::is_draft_gguf(&lower)
+                        || crate::marketplace::quantization::is_auxiliary_gguf(&lower)
+                    {
+                        continue;
+                    }
                     // Sharded GGUFs: only the first shard (-00001-of-*) is
                     // a loadable entry point — the rest are parts of it.
                     if lower.contains("-of-") && !lower.contains("-00001-of-") {
@@ -473,3 +484,53 @@ pub fn resolve_model_file(
 }
 
 // --- Model Downloader ---
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    /// Draft heads (dflash-*, …) and mmproj projectors downloaded next to
+    /// a model must never surface as standalone entries in the local
+    /// model picker — they are companions consumed via -md/--mmproj.
+    #[test]
+    fn discover_local_models_skips_draft_and_mmproj() {
+        let dir = std::env::temp_dir().join(format!("auralyne-disc-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        for name in [
+            "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+            "mmproj-F16.gguf",
+            "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+            "Real-Model-Q4_K_M.gguf",
+        ] {
+            let mut f = std::fs::File::create(dir.join(name)).unwrap();
+            f.write_all(b"GGUF").unwrap();
+        }
+        let models = discover_local_models(&dir);
+        let names: Vec<String> = models.iter().map(|m| m.name.clone()).collect();
+        let _ = std::fs::remove_dir_all(&dir);
+
+        assert!(
+            names.iter().any(|n| n.contains("Real-Model")),
+            "main model missing from picker: {:?}",
+            names
+        );
+        assert!(
+            names.iter().any(|n| n.contains("00001-of-00002")),
+            "first shard of a sharded model must be listed: {:?}",
+            names
+        );
+        assert!(
+            !names.iter().any(|n| n.to_lowercase().contains("dflash")),
+            "draft head leaked into picker: {:?}",
+            names
+        );
+        assert!(
+            !names.iter().any(|n| n.to_lowercase().contains("mmproj")),
+            "mmproj leaked into picker: {:?}",
+            names
+        );
+        assert_eq!(models.len(), 2, "unexpected picker entries: {:?}", names);
+    }
+}
