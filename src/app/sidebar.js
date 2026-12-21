@@ -178,6 +178,17 @@ export class SidebarMethods {
 
     // Sidebar navigation
     initSidebarNavigation() {
+        // Platform-gated entries: Free Fall's agent stack is Windows-only.
+        // Hide its nav item off-Windows (the marketplace card already shows
+        // "Windows only" via the catalog `supported` flag).
+        tauriClient.invoke('os_name').then(os => {
+            if (os !== 'windows') {
+                document.querySelectorAll('[data-action="freefall"]').forEach(el => {
+                    el.style.display = 'none';
+                });
+            }
+        }).catch(() => {});
+
         document.querySelectorAll('.nav-item[data-action]').forEach(btn => {
             btn.addEventListener('click', () => {
                 this.handleNavAction(btn.dataset.action);

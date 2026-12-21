@@ -1,21 +1,35 @@
 //! Tauri commands for Auralyne Free Fall.
+//!
+//! The agent stack (agent/provision/overlay/state/history) is Windows-only.
+//! On other platforms this module still registers the same command names as
+//! stubs that return a clear "requires Windows" error, so the frontend never
+//! hits an unknown-command failure.
 
-use anyhow::{bail, Result};
+#[cfg(windows)]
+use anyhow::Result;
+#[cfg(not(windows))]
+use anyhow::Result;
 use tauri::{AppHandle, State};
 
 use crate::core::AppState;
+#[cfg(windows)]
 use crate::freefall::agent;
+#[cfg(windows)]
 use crate::freefall::overlay;
+#[cfg(windows)]
 use crate::freefall::provision;
+#[cfg(windows)]
 use crate::freefall::state::{FreefallManager, Phase, Status};
 
 /// Current state for the overlay + marketplace card + main UI button.
+#[cfg(windows)]
 #[tauri::command]
 pub fn freefall_status() -> Status {
     FreefallManager::global().status()
 }
 
 /// One-shot provisioning check used by the Marketplace "check deps" button.
+#[cfg(windows)]
 #[tauri::command]
 pub async fn freefall_check_runtime() -> Result<Status, String> {
     if !provision::is_installed_sync() {
@@ -42,6 +56,7 @@ pub async fn freefall_check_runtime() -> Result<Status, String> {
 /// Start a Free Fall session. `task` is optional — when empty the overlay
 /// stays on its consent/task screen and the session only begins after the
 /// user submits the task from the overlay (`freefall_submit_task`).
+#[cfg(windows)]
 #[tauri::command]
 pub async fn freefall_start(
     app: AppHandle,
@@ -62,6 +77,7 @@ pub async fn freefall_start(
 }
 
 /// Submit the task typed in the overlay (consent screen → task input).
+#[cfg(windows)]
 #[tauri::command]
 pub async fn freefall_submit_task(
     app: AppHandle,
@@ -79,6 +95,7 @@ pub async fn freefall_submit_task(
 
 /// Permanent STOP: kills the session, releases held input, hides the
 /// overlay, restores the main window, writes history. Never resumes.
+#[cfg(windows)]
 #[tauri::command]
 pub fn freefall_stop(_app: AppHandle) -> Result<(), String> {
     let mgr = FreefallManager::global();
@@ -94,18 +111,21 @@ pub fn freefall_stop(_app: AppHandle) -> Result<(), String> {
 }
 
 /// Answer a pending sensitive-action confirmation from the overlay.
+#[cfg(windows)]
 #[tauri::command]
 pub fn freefall_confirm(approved: bool) -> Result<bool, String> {
     Ok(FreefallManager::global().answer_confirm(approved))
 }
 
 /// Reopen the overlay for a running session (it may have been closed).
+#[cfg(windows)]
 #[tauri::command]
 pub fn freefall_open_overlay(app: AppHandle) -> Result<(), String> {
     overlay::ensure(&app).map_err(|e| e.to_string())
 }
 
 /// Hide the overlay without stopping the session.
+#[cfg(windows)]
 #[tauri::command]
 pub fn freefall_hide_overlay(app: AppHandle) -> Result<(), String> {
     overlay::hide(&app);
@@ -113,16 +133,21 @@ pub fn freefall_hide_overlay(app: AppHandle) -> Result<(), String> {
 }
 
 /// Marketplace uninstall hook: stop any live session, then remove the
-/// extension directory. Called by the catalog "extension" kind.
+/// extension directory. Called by the catalog "extension" kind. Runs on
+/// every platform — off-Windows there is no live session to stop, but the
+/// payload directory is still removed.
 pub async fn uninstall_extension(id: &str) -> Result<()> {
-    if id != provision::EXTENSION_ID {
-        bail!("unknown extension {}", id);
-    }
-    let mgr = FreefallManager::global();
-    if mgr.is_active() {
-        mgr.stop.store(true, std::sync::atomic::Ordering::SeqCst);
-        // Give the thread a moment to release input before deleting files.
-        tokio::time::sleep(std::time::Duration::from_millis(700)).await;
+    #[cfg(windows)]
+    {
+        if id != provision::EXTENSION_ID {
+            anyhow::bail!("unknown extension {}", id);
+        }
+        let mgr = FreefallManager::global();
+        if mgr.is_active() {
+            mgr.stop.store(true, std::sync::atomic::Ordering::SeqCst);
+            // Give the thread a moment to release input before deleting files.
+            tokio::time::sleep(std::time::Duration::from_millis(700)).await;
+        }
     }
     let dir = crate::plugins::PluginManager::global()
         .root()
@@ -131,5 +156,89 @@ pub async fn uninstall_extension(id: &str) -> Result<()> {
     if dir.exists() {
         std::fs::remove_dir_all(&dir)?;
     }
+    Ok(())
+}
+
+// ------------------------------------------------------------------
+// Non-Windows stubs
+// ------------------------------------------------------------------
+// Free Fall's agent stack only exists on Windows. Keeping these command
+// names registered off-Windows lets the UI surface a clear error instead
+// of an "unknown command" invoke failure.
+
+#[cfg(not(windows))]
+fn unsupported_error() -> String {
+    "Free Fall requires Windows".to_string()
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_status() -> serde_json::Value {
+    serde_json::json!({
+        "installed": false,
+        "provisioned": false,
+        "phase": "idle",
+        "phase_detail": unsupported_error(),
+        "task_title": "",
+        "task_state": "",
+        "label": "",
+        "label_detail": "",
+        "current_action": "",
+        "last_say": "",
+        "last_error": "",
+        "resume_in": 0,
+        "model_label": "",
+        "vision_ok": false,
+        "events_count": 0,
+    })
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub async fn freefall_check_runtime() -> Result<serde_json::Value, String> {
+    Err(unsupported_error())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub async fn freefall_start(
+    _app: AppHandle,
+    _state: State<'_, AppState>,
+    _task: Option<String>,
+) -> Result<(), String> {
+    Err(unsupported_error())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub async fn freefall_submit_task(
+    _app: AppHandle,
+    _state: State<'_, AppState>,
+    _task: String,
+) -> Result<(), String> {
+    Err(unsupported_error())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_stop(_app: AppHandle) -> Result<(), String> {
+    Ok(())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_confirm(_approved: bool) -> Result<bool, String> {
+    Ok(false)
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_open_overlay(_app: AppHandle) -> Result<(), String> {
+    Err(unsupported_error())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_hide_overlay(_app: AppHandle) -> Result<(), String> {
     Ok(())
 }

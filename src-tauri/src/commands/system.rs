@@ -2,6 +2,28 @@
 use crate::core::AppState;
 use tauri::State;
 
+/// Host OS family ("windows" | "macos" | "linux"). Used by the frontend to
+/// gate platform-specific UI (e.g. the Free Fall nav entry is Windows-only).
+#[tauri::command]
+pub fn os_name() -> &'static str {
+    #[cfg(target_os = "windows")]
+    {
+        "windows"
+    }
+    #[cfg(target_os = "macos")]
+    {
+        "macos"
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        "linux"
+    }
+    #[cfg(not(any(windows, target_os = "macos", unix)))]
+    {
+        "unknown"
+    }
+}
+
 /// OS light/dark mode. Windows reads the personalization registry
 /// (WebView2's `prefers-color-scheme` does not always track the app-mode
 /// toggle). Other platforms return "" so the frontend keeps its

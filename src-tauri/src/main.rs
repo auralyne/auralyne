@@ -374,6 +374,7 @@ fn main() {
             .manage(app_state)
             .setup(|app| {
                 permissions::init_app_handle(&app.handle().clone());
+                #[cfg(windows)]
                 freefall::FreefallManager::global().bind_app(&app.handle().clone());
                 updater::start_update_check(app.handle().clone());
                 let window = app.get_window("main").unwrap();
@@ -645,6 +646,7 @@ fn main() {
                 sys_commands::path_metadata,
                 sys_commands::os_theme,
                 sys_commands::os_lang,
+                sys_commands::os_name,
                 sys_commands::toggle_maximize,
                 sys_commands::window_minimize,
                 sys_commands::window_close,
@@ -1367,6 +1369,7 @@ fn main() {
             sys_commands::path_metadata,
             sys_commands::os_theme,
             sys_commands::os_lang,
+            sys_commands::os_name,
             sys_commands::toggle_maximize,
             sys_commands::window_minimize,
             sys_commands::window_close,

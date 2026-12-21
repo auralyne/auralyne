@@ -22,11 +22,21 @@
 //! and never triggers it), Esc twice kills the session, and the overlay
 //! STOP button does the same on demand.
 
+// The agent stack is Windows-only (vendored client backends are
+// Windows.Graphics.Capture / SendInput / UIA). `commands` stays compiled
+// on every platform and exposes stubs off-Windows so the frontend gets a
+// clean "requires Windows" error instead of an unknown-command failure.
+#[cfg(windows)]
 pub mod agent;
 pub mod commands;
+#[cfg(windows)]
 pub mod history;
+#[cfg(windows)]
 pub mod overlay;
+#[cfg(windows)]
 pub mod provision;
+#[cfg(windows)]
 mod state;
 
+#[cfg(windows)]
 pub use state::FreefallManager;

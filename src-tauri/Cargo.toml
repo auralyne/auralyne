@@ -64,11 +64,15 @@ keyring = { version = "3", default-features = false, features = ["windows-native
 
 # Freefall desktop agent ("Auralyne Free Fall") — vendored MIT crates from
 # github.com/walidboulanouar/freefall (see vendor/freefall/LICENSE.freefall).
-# freefall-windows is Windows-only in practice: its real backends are
-# cfg(windows); elsewhere it exposes the fake backends.
-freefall-windows = { path = "vendor/freefall/windows" }
-freefall-client-core = { path = "vendor/freefall/core" }
-freefall-protocol = { path = "vendor/freefall/protocol" }
+# Windows-only: the client uses Windows.Graphics.Capture / SendInput / UIA.
+[target.'cfg(windows)'.dependencies.freefall-windows]
+path = "vendor/freefall/windows"
+
+[target.'cfg(windows)'.dependencies.freefall-client-core]
+path = "vendor/freefall/core"
+
+[target.'cfg(windows)'.dependencies.freefall-protocol]
+path = "vendor/freefall/protocol"
 
 # OS credential store: Keychain on macOS, Secret Service on Linux/*nix.
 # keyring v3 requires an explicit store feature per platform.
