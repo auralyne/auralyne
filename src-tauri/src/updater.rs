@@ -170,13 +170,27 @@ fn pick_windows_asset<'a>(
     let is_setup = |a: &&crate::runtime::github::GithubAsset| {
         is_win(&a.name) && a.name.to_lowercase().contains("setup")
     };
+    // Releases ship both x64 and ARM64 installers — never hand an
+    // aarch64 binary to an x64 machine (it cannot run) or vice versa.
+    let arch_ok = |n: &str| {
+        let l = n.to_lowercase();
+        if cfg!(target_arch = "aarch64") {
+            l.contains("arm64") || l.contains("aarch64")
+        } else {
+            !l.contains("arm64") && !l.contains("aarch64")
+        }
+    };
     assets
         .iter()
-        .filter(is_setup)
+        .filter(|a| is_setup(a) && arch_ok(&a.name))
         .find(|a| parse_version(&a.name).is_some())
-        .or_else(|| assets.iter().find(is_setup))
-        .or_else(|| assets.iter().find(|a| is_win(&a.name) && a.name.to_lowercase().contains("x64")))
-        .or_else(|| assets.iter().find(|a| is_win(&a.name)))
+        .or_else(|| assets.iter().find(|a| is_setup(a) && arch_ok(&a.name)))
+        .or_else(|| {
+            assets
+                .iter()
+                .find(|a| is_win(&a.name) && a.name.to_lowercase().contains("x64") && arch_ok(&a.name))
+        })
+        .or_else(|| assets.iter().find(|a| is_win(&a.name) && arch_ok(&a.name)))
 }
 
 fn current_version() -> (u64, u64, u64) {
@@ -242,9 +256,15 @@ fn pick_linux_asset<'a>(
     assets: &'a [crate::runtime::github::GithubAsset],
 ) -> Option<&'a crate::runtime::github::GithubAsset> {
     let kind = linux_install_kind()?;
+    // Same arch guard as Windows: releases carry both x86_64 and
+    // arm64/aarch64 packages — match the running architecture.
     let arch_ok = |n: &str| {
         let l = n.to_lowercase();
-        l.contains("x86_64") || l.contains("amd64") || l.contains("x64")
+        if cfg!(target_arch = "aarch64") {
+            l.contains("arm64") || l.contains("aarch64")
+        } else {
+            l.contains("x86_64") || l.contains("amd64") || l.contains("x64")
+        }
     };
     match kind {
         LinuxInstall::AppImage => assets
@@ -265,8 +285,8 @@ fn pick_linux_asset<'a>(
 }
 
 /// Platform dispatch: Windows picks the NSIS installer, Linux picks
-/// AppImage or .deb depending on how the app is installed, everything
-/// else (macOS for now) reports "up to date".
+/// AppImage or .deb depending on how the app is installed, macOS picks
+/// the zipped .app bundle.
 #[cfg(target_os = "linux")]
 fn pick_platform_asset<'a>(
     assets: &'a [crate::runtime::github::GithubAsset],
@@ -281,7 +301,54 @@ fn pick_platform_asset<'a>(
     pick_windows_asset(assets)
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "windows")))]
+/// macOS: the release ships `Auralyne_X.Y.Z_aarch64.app.zip` (zipped
+/// .app bundle — directly applicable) next to a `.dmg` for manual
+/// installs. The .zip is preferred because it can be swapped in place;
+/// a .dmg would need hdiutil attach + drag-install and cannot be
+/// applied silently.
+#[cfg(target_os = "macos")]
+fn pick_macos_asset<'a>(
+    assets: &'a [crate::runtime::github::GithubAsset],
+) -> Option<&'a crate::runtime::github::GithubAsset> {
+    let l = |a: &&crate::runtime::github::GithubAsset| a.name.to_lowercase();
+    // Releases are arm64-only for now — an x86_64 Mac must not be
+    // offered an Apple-Silicon bundle it cannot run.
+    let arch_ok = |n: &str| {
+        let l = n.to_lowercase();
+        if cfg!(target_arch = "aarch64") {
+            l.contains("aarch64") || l.contains("arm64") || !l.contains("x86_64")
+        } else {
+            l.contains("x86_64") || l.contains("amd64") || l.contains("x64") || l.contains("universal")
+        }
+    };
+    // Zipped .app is the only self-applicable payload.
+    assets
+        .iter()
+        .filter(|a| l(a).ends_with(".app.zip") && arch_ok(&a.name))
+        .max_by_key(|a| a.size)
+        .or_else(|| {
+            assets.iter().filter(|a| {
+                let n = l(a);
+                n.ends_with(".zip")
+                    && arch_ok(&a.name)
+                    && (n.contains("macos")
+                        || n.contains("mac-os")
+                        || n.contains("darwin")
+                        || n.contains("aarch64")
+                        || n.contains("arm64"))
+            })
+            .max_by_key(|a| a.size)
+        })
+}
+
+#[cfg(target_os = "macos")]
+fn pick_platform_asset<'a>(
+    assets: &'a [crate::runtime::github::GithubAsset],
+) -> Option<&'a crate::runtime::github::GithubAsset> {
+    pick_macos_asset(assets)
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
 fn pick_platform_asset<'a>(
     _assets: &'a [crate::runtime::github::GithubAsset],
 ) -> Option<&'a crate::runtime::github::GithubAsset> {
@@ -448,7 +515,7 @@ fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
     r
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
 fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
     backup_install();
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -467,7 +534,82 @@ fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
 /// complete restore point, not just the top-level binaries. `skip` is
 /// never copied (the backup dir itself can live inside the install dir
 /// for per-user installs — recursing into it would never terminate).
-#[cfg(not(target_os = "linux"))]
+// ---------- macOS apply ----------
+
+/// Single-quote a path for POSIX shell embedding (macOS update script).
+#[cfg(target_os = "macos")]
+fn sq(p: &std::path::Path) -> String {
+    format!("'{}'", p.display().to_string().replace('\'', "'\\''"))
+}
+
+/// Locate the `.app` bundle containing the running executable:
+/// `…/Auralyne.app/Contents/MacOS/<bin>` → `…/Auralyne.app`.
+#[cfg(target_os = "macos")]
+fn current_app_bundle() -> Result<std::path::PathBuf, String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let mut dir = exe.parent();
+    while let Some(d) = dir {
+        if d.extension().map(|e| e == "app").unwrap_or(false) {
+            return Ok(d.to_path_buf());
+        }
+        dir = d.parent();
+    }
+    Err("running executable is not inside a .app bundle".to_string())
+}
+
+/// macOS update: the payload is a zip containing `Auralyne.app`. A
+/// detached shell waits for this process to exit, extracts the bundle
+/// with `ditto`, swaps it next to the old one (kept as `.bak` for
+/// manual restore), strips the quarantine xattr and relaunches with
+/// `open`. The swap runs AFTER our exit — APFS happily renames a
+/// running .app, but the new bundle must not be opened while the old
+/// binary is still mapped.
+#[cfg(target_os = "macos")]
+fn apply_macos_app_zip(zip: &std::path::Path) -> Result<(), String> {
+    let app = current_app_bundle()?;
+    let pid = std::process::id();
+    let zip = sq(zip);
+    let app = sq(&app);
+    let script = format!(
+        "while kill -0 {pid} 2>/dev/null; do sleep 0.2; done; \
+         TMP=$(mktemp -d /tmp/auralyne-update.XXXXXX) || exit 1; \
+         ditto -x -k {zip} \"$TMP\" 2>/dev/null; \
+         NEW=\"$TMP/Auralyne.app\"; \
+         if [ -d \"$NEW\" ]; then \
+           xattr -dr com.apple.quarantine \"$NEW\" 2>/dev/null; \
+           BAK={app}.bak; \
+           rm -rf \"$BAK\"; \
+           if mv {app} \"$BAK\" 2>/dev/null; then \
+             mv \"$NEW\" {app} 2>/dev/null || mv \"$BAK\" {app}; \
+           fi; \
+           if [ -d {app} ]; then open {app}; fi; \
+         fi; \
+         rm -rf \"$TMP\""
+    );
+    std::process::Command::new("/bin/sh")
+        .args(["-c", &script])
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .map_err(|e| format!("update script spawn: {}", e))?;
+    Ok(())
+}
+
+/// Hand off to the macOS .app swap, then consume the pending marker —
+/// same contract as the Linux/Windows handoffs.
+#[cfg(target_os = "macos")]
+fn handoff_pending(pending: &PendingUpdate) -> Result<(), String> {
+    let r = apply_macos_app_zip(&pending.setup_path);
+    if r.is_ok() {
+        if let Some(pp) = pending_path() {
+            let _ = std::fs::remove_file(pp);
+        }
+    }
+    r
+}
+
+#[cfg(target_os = "windows")]
 fn copy_dir_all(src: &std::path::Path, dest: &std::path::Path, skip: Option<&std::path::Path>) {
     let _ = std::fs::create_dir_all(dest);
     let Ok(entries) = std::fs::read_dir(src) else { return };
@@ -497,7 +639,7 @@ fn copy_dir_all(src: &std::path::Path, dest: &std::path::Path, skip: Option<&std
 /// provisioned runtimes (ghidra/jdk/node/rea — ~1.6 GB) that the NSIS
 /// installer never ships or touches: same skip, the copy must stay
 /// small enough to finish before the window exits.
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
 fn backup_install() {
     /// Top-level dirs that are NOT install payload.
     const SKIP_DIRS: [&str; 4] = ["data", "update", "backup", "tools"];
@@ -534,7 +676,7 @@ fn backup_install() {
 /// `current_exe()` can return a `\\?\` verbatim path that `cmd start`
 /// and ShellExecute cannot parse (surfaces as a "cannot find //"
 /// dialog). Strip the prefix — safe for ordinary local paths.
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
 fn display_path(p: &std::path::Path) -> String {
     let s = p.display().to_string();
     if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
@@ -547,7 +689,7 @@ fn display_path(p: &std::path::Path) -> String {
 /// Per-machine installs live under Program Files — the NSIS installer
 /// needs elevation to overwrite binaries there, otherwise /S uninstalls
 /// the old version and then fails to write the new one.
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
 fn is_per_machine_install(exe: &str) -> bool {
     let l = exe.to_lowercase().replace('/', "\\");
     l.starts_with(r"c:\program files\") || l.starts_with(r"c:\program files (x86)\")
@@ -561,7 +703,7 @@ fn is_per_machine_install(exe: &str) -> bool {
 /// script, no sleeps, no tasklist races (the old .bat failed because
 /// `timeout` does not wait without a console and fixed delays race
 /// process teardown).
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
 fn spawn_update_helper(setup: &std::path::Path, exe: &std::path::Path) -> Result<(), String> {
     let setup = display_path(setup).replace('"', "");
     let exe = display_path(exe).replace('"', "");
@@ -923,7 +1065,7 @@ pub fn start_update_check(app: AppHandle) {
                                 continue;
                             }
                             let ext = p.extension().map(|x| x.to_string_lossy().to_lowercase());
-                            if matches!(ext.as_deref(), Some("exe") | Some("part") | Some("msi")) {
+                            if matches!(ext.as_deref(), Some("exe") | Some("part") | Some("msi") | Some("zip") | Some("dmg")) {
                                 let _ = std::fs::remove_file(&p);
                             }
                         }

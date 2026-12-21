@@ -1,0 +1,66 @@
+name: Release Linux ARM64
+
+# Builds the Linux ARM64 bundles (AppImage + .deb + .rpm) on the
+# ubuntu-22.04-arm runner — native aarch64 build. Same webkit2gtk
+# constraint as x64: must stay on Ubuntu 22.04 (webkit2gtk was removed
+# from 24.04+). Trigger manually from the Actions tab, then attach the
+# produced artifacts to the app release next to the other bundles.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-gnu
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev \
+            libsoup2.4-dev \
+            libappindicator3-dev librsvg2-dev patchelf \
+            libssl-dev libxdo-dev build-essential \
+            curl wget file rpm libfuse2
+
+      - name: Build Auralyne
+        env:
+          # Google OAuth desktop client — PUBLIC by design (PKCE is the
+          # protection; the same values are already compiled into the
+          # x64 Linux bundles). Needed so Gmail / Calendar / Drive
+          # connectors work in the ARM64 build.
+          # Values live in repo Variables (Settings → Secrets and
+          # variables → Actions → Variables): AURALYNE_GOOGLE_CLIENT_ID
+          # and AURALYNE_GOOGLE_CLIENT_SECRET.
+          AURALYNE_GOOGLE_CLIENT_ID: ${{ vars.AURALYNE_GOOGLE_CLIENT_ID }}
+          AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
+        run: |
+          npm ci
+          npm run tauri build
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: auralyne-linux-arm64
+          path: |
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/rpm/*.rpm
+          if-no-files-found: warn

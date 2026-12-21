@@ -375,6 +375,12 @@ fn main() {
                 permissions::init_app_handle(&app.handle().clone());
                 updater::start_update_check(app.handle().clone());
                 let window = app.get_window("main").unwrap();
+                // tauri.conf.json uses decorations:false for the custom
+                // frameless chrome — but macOS has no in-app window
+                // controls, so the traffic lights must stay. Restore the
+                // native frame there.
+                #[cfg(target_os = "macos")]
+                let _ = window.set_decorations(true);
                 window_corners::apply(&window);
                 if launcher::disabled() {
                     spawn_show_window_when_settled(window.clone());

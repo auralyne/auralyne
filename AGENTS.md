@@ -1,16 +1,31 @@
 # Auralyne — agent notes
 
-## Release checklist (Windows + Linux)
+## Release checklist (Windows + Linux + macOS + ARM64)
 
 1. Bump version in `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` (+ `Cargo.lock` via `cargo check`).
 2. Commit, push `main`, tag `auralyne-release-X.Y.Z`, push tag.
-3. Trigger `.github/workflows/release-windows.yml` AND `.github/workflows/release-linux.yml` (`workflow_dispatch` on windows-latest / ubuntu-22.04) — installers are built by GitHub Actions, NOT locally. Both read the Google OAuth client from repo Variables `AURALYNE_GOOGLE_CLIENT_ID` / `AURALYNE_GOOGLE_CLIENT_SECRET` (same values as `dev-tauri.local.bat`).
-4. Download the `auralyne-windows` and `auralyne-linux` artifacts, unzip, create GitHub release for the tag, then upload assets. **The README "Download" buttons use `releases/latest/download/<fixed-name>` — every release MUST include these unversioned alias assets:**
+3. Trigger ALL of these workflows (`workflow_dispatch`) — installers are built by GitHub Actions, NOT locally. All read the Google OAuth client from repo Variables `AURALYNE_GOOGLE_CLIENT_ID` / `AURALYNE_GOOGLE_CLIENT_SECRET` (same values as `dev-tauri.local.bat`):
+   - `.github/workflows/release-windows.yml` → `windows-latest` (x64)
+   - `.github/workflows/release-windows-arm.yml` → `windows-11-arm` (ARM64)
+   - `.github/workflows/release-linux.yml` → `ubuntu-22.04` (x86_64; must stay on 22.04 for webkit2gtk)
+   - `.github/workflows/release-linux-arm.yml` → `ubuntu-22.04-arm` (ARM64)
+   - `.github/workflows/release-macos.yml` → `macos-14` (Apple Silicon only; produces `.app`+`.dmg` and the `*.app.zip` self-update payload)
+4. Download the `auralyne-windows`, `auralyne-windows-arm64`, `auralyne-linux`, `auralyne-linux-arm64` and `auralyne-macos` artifacts, unzip, create GitHub release for the tag, then upload assets. **The site "Download" buttons and the in-app updater use fixed/predictable asset names — every release MUST include these alias assets:**
    - `Auralyne-Setup.exe` (alias of `Auralyne_X.Y.Z_x64-setup.exe`, from the NSIS bundle)
    - `Auralyne_X.Y.Z_x64_en-US.msi` (MSI bundle, versioned name only)
    - `Auralyne.AppImage`, `auralyne.deb`, `auralyne.rpm` (aliases of the versioned Linux bundles)
    - `auralyne-linux.zip` (the workflow artifact zip)
+   - `Auralyne-Setup-arm64.exe` (alias of the Windows ARM64 NSIS bundle)
+   - `Auralyne-arm64.AppImage`, `auralyne-arm64.deb`, `auralyne-arm64.rpm` (Linux ARM64 aliases)
+   - `Auralyne-macOS-arm64.dmg` (alias of the macOS .dmg — this is what the site links)
+   - `Auralyne_X.Y.Z_aarch64.app.zip` (macOS self-update payload; MUST contain `Auralyne.app` at zip root — produced by the workflow, upload as-is)
    Versioned names are uploaded alongside for archival.
+
+## Platform notes
+
+- **macOS**: `updater.rs` self-updates by swapping `Auralyne.app` from the `.app.zip` (detached `ditto`/`mv`/`open` script, old bundle kept as `.bak`). Unsigned build → first launch needs right-click → Open. `main.rs` restores native decorations on macOS (config is frameless for Windows). ffmpeg is NOT bundled on macOS — PATH fallback only.
+- **ARM64**: `updater.rs` filters release assets by `cfg!(target_arch)` — x64 machines never get arm64 installers and vice versa. The llama.cpp runtime classifier (`runtime/assets.rs`) already handles `macos`/`arm64`/`metal` asset names.
+- Cross-checking macOS/ARM code locally is not possible (no SDK) — rely on the CI workflows; `cargo check` on Windows only covers Windows cfg paths.
 
 ## Build/test commands
 

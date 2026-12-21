@@ -1,0 +1,75 @@
+name: Release macOS
+
+# Builds the macOS bundles (.app + .dmg) on macos-14 — Apple Silicon
+# (aarch64) only for now. The runner's default Rust target is already
+# aarch64-apple-darwin. Trigger manually from the Actions tab, then
+# attach the produced artifacts to the app release next to the Windows
+# and Linux bundles.
+#
+# Produces TWO payloads per build:
+#   - Auralyne_X.Y.Z_aarch64.dmg          → manual install (drag to /Applications)
+#   - Auralyne_X.Y.Z_aarch64.app.zip      → in-app self-update payload
+#                                            (updater.rs swaps the .app
+#                                            bundle in place)
+# The .app.zip MUST contain `Auralyne.app` at the archive root —
+# updater.rs extracts it with `ditto -x -k` and looks for
+# `$TMP/Auralyne.app`.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Build Auralyne
+        env:
+          # Google OAuth desktop client — PUBLIC by design (PKCE is the
+          # protection; the same values are already compiled into the
+          # Windows MSI via dev-tauri.local.bat). Needed so Gmail /
+          # Calendar / Drive connectors work in the macOS build.
+          # Values live in repo Variables (Settings → Secrets and
+          # variables → Actions → Variables): AURALYNE_GOOGLE_CLIENT_ID
+          # and AURALYNE_GOOGLE_CLIENT_SECRET.
+          AURALYNE_GOOGLE_CLIENT_ID: ${{ vars.AURALYNE_GOOGLE_CLIENT_ID }}
+          AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
+        run: |
+          npm ci
+          npm run tauri build
+
+      - name: Package .app for self-update
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          APP="src-tauri/target/release/bundle/macos/Auralyne.app"
+          test -d "$APP"
+          # --keepParent keeps `Auralyne.app/` at the zip root, which is
+          # exactly what the updater expects after `ditto -x -k`.
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "Auralyne_${VERSION}_aarch64.app.zip"
+          ls -lh "Auralyne_${VERSION}_aarch64.app.zip"
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: auralyne-macos
+          path: |
+            src-tauri/target/release/bundle/dmg/*.dmg
+            Auralyne_*_aarch64.app.zip
+          if-no-files-found: warn
