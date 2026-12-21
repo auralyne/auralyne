@@ -44,7 +44,10 @@ jobs:
           AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
         run: |
           npm ci
-          npm run tauri build
+          # NSIS only: the MSI/WiX bundler cannot download its toolchain
+          # on aarch64-pc-windows-msvc ("no TLS backend is configured").
+          # The site only needs the ARM64 setup .exe anyway.
+          npm run tauri build -- --bundles nsis
 
       - name: Upload bundles
         uses: actions/upload-artifact@v4
