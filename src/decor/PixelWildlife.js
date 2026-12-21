@@ -60,6 +60,8 @@ function mountWildlife(host) {
         cell: 9, cols: 0, rows: 0, line: 1,
         lo: document.createElement("canvas"),
         loCtx: null, img: null, buf: null,
+        slo: document.createElement("canvas"),
+        sloCtx: null, simg: null,
         blo: document.createElement("canvas"),
         bloCtx: null, bimg: null, bbuf: null,
         overlay: document.createElement("canvas"),
@@ -68,6 +70,7 @@ function mountWildlife(host) {
         gridTheme: "",
     };
     R.loCtx = R.lo.getContext("2d");
+    R.sloCtx = R.slo.getContext("2d");
     R.bloCtx = R.blo.getContext("2d");
 
     let mix = mixFor(currentSpecies());
@@ -378,6 +381,7 @@ function mountWildlife(host) {
         // window-sized bitmaps would stretch.
         const rect = host.getBoundingClientRect();
         const oldW = R.W, oldH = R.H;
+        const oldCell = R.cell, oldCols = R.cols, oldRows = R.rows;
         R.dpr = Math.min(window.devicePixelRatio || 1, 2);
         R.W = Math.max(2, Math.round(rect.width * R.dpr));
         R.H = Math.max(2, Math.round(rect.height * R.dpr));
@@ -388,15 +392,23 @@ function mountWildlife(host) {
         R.cols = Math.ceil(R.W / R.cell) + 1;
         R.rows = Math.ceil(R.H / R.cell) + 1;
 
+        // Mobile scroll fires resize events in bursts (URL bar collapse)
+        // while the host size is unchanged — skip the full buffer realloc
+        // and entity rescale when the grid is identical.
+        if (R.W === oldW && R.H === oldH && R.cell === oldCell && R.cols === oldCols && R.rows === oldRows) {
+            return;
+        }
+
         for (const c of [world, bokehCanvas]) {
             c.width = R.W;
             c.height = R.H;
         }
 
-        R.lo.width = R.blo.width = R.cols;
-        R.lo.height = R.blo.height = R.rows;
+        R.lo.width = R.blo.width = R.slo.width = R.cols;
+        R.lo.height = R.blo.height = R.slo.height = R.rows;
         R.img = R.loCtx.createImageData(R.cols, R.rows);
         R.buf = new Uint32Array(R.img.data.buffer);
+        R.simg = R.sloCtx.createImageData(R.cols, R.rows);
         R.bimg = R.bloCtx.createImageData(R.cols, R.rows);
         R.bbuf = new Uint32Array(R.bimg.data.buffer);
 
@@ -975,6 +987,21 @@ function mountWildlife(host) {
         R.loCtx.putImageData(R.img, 0, 0);
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, R.W, R.H);
+        if (isLightTheme()) {
+            // Light theme: bake a dark edge into the low-res silhouette instead
+            // of a full-canvas CSS drop-shadow (which forces a costly GPU
+            // recomposite of the whole layer every frame).
+            const sd = R.simg.data;
+            sd.set(R.img.data);
+            for (let k = 0; k < sd.length; k += 4) {
+                if (sd[k + 3] === 0) continue;
+                sd[k] = 42; sd[k + 1] = 35; sd[k + 2] = 26;
+            }
+            R.sloCtx.putImageData(R.simg, 0, 0);
+            ctx.globalAlpha = 0.5;
+            ctx.drawImage(R.slo, R.cell * 0.7, R.cell * 0.7, R.cols * R.cell, R.rows * R.cell);
+            ctx.globalAlpha = 1;
+        }
         ctx.drawImage(R.lo, 0, 0, R.cols * R.cell, R.rows * R.cell);
         ctx.drawImage(R.overlay, 0, 0);
 
@@ -1020,6 +1047,12 @@ function mountWildlife(host) {
 
     function hostVisible() {
         if (destroyed || !world.isConnected) return false;
+        // checkVisibility() ignores viewport occlusion: a host scrolled
+        // off-screen (site hero is one viewport tall) kept rendering every
+        // frame — wasted GPU and visible scroll jank on phones. Bail when
+        // the canvas rect no longer intersects the viewport.
+        const r = world.getBoundingClientRect();
+        if (r.bottom <= 0 || r.right <= 0 || r.top >= window.innerHeight || r.left >= window.innerWidth) return false;
         if (typeof world.checkVisibility === "function") {
             return world.checkVisibility({ checkVisibilityCSS: true, checkOpacity: false });
         }
@@ -1055,7 +1088,10 @@ function mountWildlife(host) {
         step(dt);
         render(dt);
         frameCost = lerp(frameCost, performance.now() - t0, 0.05);
-        if (!throttled && frameCost > 11) throttled = true;
+        // Wider hysteresis than before: phones hover near the threshold and
+        // the throttle flag was oscillating every other frame, which read as
+        // the animals flickering.
+        if (!throttled && frameCost > 14) throttled = true;
         else if (throttled && frameCost < 6) throttled = false;
     }
 
