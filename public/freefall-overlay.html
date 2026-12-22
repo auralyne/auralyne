@@ -294,6 +294,25 @@
         display: inline-block; vertical-align: -2px; margin-right: 7px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- compact bar (auto-collapse while waiting) ---------- */
+    .mini { display: none; }
+    body.compact .head, body.compact .body { display: none; }
+    body.compact .mini {
+        display: flex; align-items: center; gap: 9px;
+        height: 100%; padding: 0 14px;
+        cursor: pointer;
+    }
+    body.compact .mini .mtitle { font-size: 12px; font-weight: 650; letter-spacing: 0.04em; }
+    body.compact .mini .mstate {
+        font-size: 10.5px; font-weight: 600; color: var(--muted);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    body.compact .mini .mdot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--accent); flex: none;
+        animation: pulse 1.8s ease-in-out infinite;
+    }
 </style>
 </head>
 <body>
@@ -306,6 +325,15 @@
         <button class="stop-btn" id="stopBtn" style="display:none">STOP</button>
     </div>
     <div class="body" id="body"></div>
+    <div class="mini" id="mini">
+        <span data-tauri-drag-region style="display:flex;align-items:center;gap:9px;flex:1;min-width:0">
+            <span class="mdot"></span>
+            <span class="mtitle">Free Fall</span>
+            <span class="mstate" id="miniState"></span>
+        </span>
+        <button class="icon-btn" id="miniStop" title="Stop session" style="width:20px;height:20px;font-size:10px;color:var(--danger)">■</button>
+        <span style="font-size:10px;color:var(--muted);padding-right:8px">click to expand</span>
+    </div>
 
 <script>
 (function () {
@@ -529,6 +557,11 @@
         }
         var feed = document.getElementById('ffFeed');
         if (feed && act && act.open) feed.scrollTop = feed.scrollHeight;
+        var miniState = document.getElementById('miniState');
+        if (miniState) {
+            miniState.textContent = (PILL_LABEL[u.pill] || '') +
+                (state.task_title ? ' · ' + state.task_title : '');
+        }
         var chat = document.getElementById('ffChat');
         var send = document.getElementById('ffSend');
         if (chat && send) {
@@ -609,6 +642,21 @@
 
     stopBtn.onclick = function () { invoke('freefall_stop'); };
     hideBtn.onclick = function () { invoke('freefall_hide_overlay'); };
+
+    // Auto-collapse: the backend shrinks the window to a slim bar while
+    // the agent waits for the next instruction; the bar expands on click.
+    function syncCompact() {
+        document.body.classList.toggle('compact', window.innerHeight < 120);
+    }
+    window.addEventListener('resize', syncCompact);
+    document.getElementById('mini').addEventListener('click', function () {
+        invoke('freefall_expand_overlay');
+    });
+    document.getElementById('miniStop').addEventListener('click', function (e) {
+        e.stopPropagation();
+        invoke('freefall_stop');
+    });
+    syncCompact();
 
     // Esc = STOP when a session is live (mirrors the OS-level Esc×2).
     document.addEventListener('keydown', function (e) {

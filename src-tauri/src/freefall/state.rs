@@ -327,6 +327,7 @@ impl FreefallManager {
             g.task_state = state.clone();
         }
         self.record("task", json!({ "title": title, "state": state }));
+        self.sync_overlay_size();
     }
 
     pub fn update_label(&self, label: String, detail: Option<String>) {
@@ -394,6 +395,23 @@ impl FreefallManager {
     pub fn emit_state(&self) {
         let s = self.status();
         self.emit("state", serde_json::to_value(&s).unwrap_or_default());
+        self.sync_overlay_size();
+    }
+
+    /// Auto-collapse the overlay to a slim bar while the agent idles
+    /// waiting for the user's next instruction (task done/failed/stopped
+    /// but the session still alive). Any other state expands it again.
+    fn sync_overlay_size(&self) {
+        let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        let compact = g.phase == Phase::Running
+            && matches!(
+                g.task_state.as_str(),
+                "done" | "failed" | "stopped" | "error"
+            );
+        drop(g);
+        if let Some(app) = self.app() {
+            super::overlay::set_compact(&app, compact);
+        }
     }
 
     pub fn status(&self) -> Status {

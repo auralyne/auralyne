@@ -3,9 +3,29 @@
 //! same mechanism as the startup splash (`launcher.rs`).
 
 use anyhow::Result;
+use std::sync::Mutex;
 use tauri::{AppHandle, Manager, PhysicalPosition, PhysicalSize};
 
 pub const OVERLAY_LABEL: &str = "freefall-overlay";
+
+/// Compact ("waiting") height in physical px — a slim bar, not a window.
+const COMPACT_H: u32 = 64;
+/// Expanded fallback when nothing was saved yet.
+const DEFAULT_W: u32 = 400;
+const DEFAULT_H: u32 = 600;
+
+/// Geometry to restore when leaving compact mode.
+struct SavedRect {
+    pos: PhysicalPosition<i32>,
+    size: PhysicalSize<u32>,
+}
+
+static SAVED: Mutex<Option<SavedRect>> = Mutex::new(None);
+/// User clicked the compact bar to expand manually — don't snap back
+/// until the session state changes (task resumes / resets).
+static MANUAL_EXPAND: Mutex<bool> = Mutex::new(false);
+/// Last compact value applied, to make set_compact idempotent.
+static LAST: Mutex<Option<bool>> = Mutex::new(None);
 
 /// Create (or focus) the overlay window. Idempotent.
 pub fn show(app: &AppHandle) -> Result<()> {
@@ -20,8 +40,8 @@ pub fn show(app: &AppHandle) -> Result<()> {
         tauri::WindowUrl::App("freefall-overlay.html".into()),
     )
     .title("Auralyne Free Fall")
-    .inner_size(400.0, 600.0)
-    .min_inner_size(320.0, 420.0)
+    .inner_size(DEFAULT_W as f64, DEFAULT_H as f64)
+    .min_inner_size(300.0, COMPACT_H as f64 + 8.0)
     .decorations(false)
     .transparent(true)
     .always_on_top(true)
@@ -64,6 +84,77 @@ pub fn hide(app: &AppHandle) {
     if let Some(w) = app.get_window(OVERLAY_LABEL) {
         let _ = w.close();
     }
+}
+
+/// Auto-collapse: while the agent waits for the user's next instruction
+/// the overlay shrinks to a slim bar; it expands again as soon as work
+/// resumes. The bar's bottom edge stays anchored so the window doesn't
+/// jump around the screen corner.
+pub fn set_compact(app: &AppHandle, compact: bool) {
+    if *LAST.lock().unwrap_or_else(|e| e.into_inner()) == Some(compact) {
+        return;
+    }
+    let Some(w) = app.get_window(OVERLAY_LABEL) else { return };
+    if compact {
+        if *MANUAL_EXPAND.lock().unwrap_or_else(|e| e.into_inner()) {
+            return; // user expanded it by hand — respect that
+        }
+        let size = w.inner_size().unwrap_or(PhysicalSize::new(DEFAULT_W, DEFAULT_H));
+        if size.height <= COMPACT_H + 8 {
+            *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(true);
+            return;
+        }
+        let pos = w.outer_position().unwrap_or(PhysicalPosition::new(0, 0));
+        *SAVED.lock().unwrap_or_else(|e| e.into_inner()) = Some(SavedRect {
+            pos,
+            size,
+        });
+        // Keep the bottom edge where it was: shrink upward.
+        let _ = w.set_size(PhysicalSize::new(size.width, COMPACT_H));
+        let _ = w.set_position(PhysicalPosition::new(
+            pos.x,
+            pos.y + (size.height as i32 - COMPACT_H as i32),
+        ));
+        *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(true);
+    } else {
+        *MANUAL_EXPAND.lock().unwrap_or_else(|e| e.into_inner()) = false;
+        let saved = SAVED.lock().unwrap_or_else(|e| e.into_inner()).take();
+        let (w_px, h_px) = saved
+            .as_ref()
+            .map(|r| (r.size.width, r.size.height))
+            .unwrap_or((DEFAULT_W, DEFAULT_H));
+        let _ = w.set_size(PhysicalSize::new(w_px, h_px));
+        if let Some(r) = saved {
+            let _ = w.set_position(r.pos);
+        }
+        *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(false);
+    }
+}
+
+/// Compact-bar click: expand now and stay expanded until the session
+/// state next changes (new task / stop / reset).
+pub fn expand(app: &AppHandle) {
+    *MANUAL_EXPAND.lock().unwrap_or_else(|e| e.into_inner()) = true;
+    let Some(w) = app.get_window(OVERLAY_LABEL) else { return };
+    let size = w.inner_size().unwrap_or(PhysicalSize::new(DEFAULT_W, DEFAULT_H));
+    if size.height > COMPACT_H + 8 {
+        return; // already expanded
+    }
+    let saved = SAVED.lock().unwrap_or_else(|e| e.into_inner()).take();
+    let (w_px, h_px) = saved
+        .as_ref()
+        .map(|r| (r.size.width, r.size.height))
+        .unwrap_or((DEFAULT_W, DEFAULT_H));
+    let _ = w.set_size(PhysicalSize::new(w_px, h_px));
+    if saved.is_some() {
+        // Re-anchor the bottom edge where the bar was sitting.
+        let pos = w.outer_position().unwrap_or(PhysicalPosition::new(0, 0));
+        let _ = w.set_position(PhysicalPosition::new(
+            pos.x,
+            pos.y - (h_px as i32 - COMPACT_H as i32),
+        ));
+    }
+    *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(false);
 }
 
 /// Ensure the window exists — used by `freefall_open_overlay` so the user

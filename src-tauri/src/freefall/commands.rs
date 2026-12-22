@@ -134,6 +134,14 @@ pub fn freefall_hide_overlay(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Expand a compacted (waiting) overlay — the slim bar's click target.
+#[cfg(windows)]
+#[tauri::command]
+pub fn freefall_expand_overlay(app: AppHandle) -> Result<(), String> {
+    overlay::expand(&app);
+    Ok(())
+}
+
 /// Send a follow-up instruction to the live session: the brain stops any
 /// running task and starts this one (input.text.append). Works both while
 /// a task runs and after it finished — the session stays alive for chat.
@@ -259,6 +267,12 @@ pub fn freefall_open_overlay(_app: AppHandle) -> Result<(), String> {
 #[cfg(not(windows))]
 #[tauri::command]
 pub fn freefall_hide_overlay(_app: AppHandle) -> Result<(), String> {
+    Ok(())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_expand_overlay(_app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
