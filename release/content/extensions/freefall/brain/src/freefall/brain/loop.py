@@ -1938,9 +1938,21 @@ class Brain:
                     self._log("stream_gap", turn=turn, waiting=guard.missing)
                     self.feedback.append("Part of your reply was lost in transit; the lines after it did not run.")
                 elif not guard.text.strip() and not self._stopping():
-                    # A stream of role or usage events can end normally. Sending
-                    # the screen again with command feedback would waste a turn.
-                    raise ProviderError("the planner returned no text")
+                    if getattr(getattr(self.provider, "timing", None), "truncated", False):
+                        # The whole token budget went to reasoning (or the
+                        # stream was cut before any text): nothing ran, but
+                        # the turn can be replanned — tell the model to
+                        # answer with command lines instead of failing.
+                        self.print("reply used the whole token budget before any text")
+                        self._log("reply_reasoning_only", turn=turn)
+                        self.feedback.append(
+                            "Your last reply spent the whole token budget thinking and wrote nothing. "
+                            "Answer with command lines only, no reasoning."
+                        )
+                    else:
+                        # A stream of role or usage events can end normally. Sending
+                        # the screen again with command feedback would waste a turn.
+                        raise ProviderError("the planner returned no text")
                 elif getattr(getattr(self.provider, "timing", None), "truncated", False) and parser.buffer.strip():
                     # The reply stopped at the token limit in the middle of a
                     # line: `click 640 300` cut to `click 640 3` is a valid

@@ -7,3 +7,7 @@
 max_turns = -1
 # Per-task wall clock: generous enough for real desktop work.
 max_seconds = 900.0
+# The planner writes command lines, not essays: keep the model's
+# reasoning off so a turn cannot spend the whole token budget thinking
+# and return no text (llama-server honours reasoning_effort=none).
+reasoning_effort = "none"
