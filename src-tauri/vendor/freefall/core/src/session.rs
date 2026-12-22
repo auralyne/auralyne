@@ -241,6 +241,9 @@ impl<T: Transport> Client<T> {
             target_app,
             capabilities,
             drive_consent: (self.cfg.mode == Mode::Drive).then_some(self.cfg.drive_consent),
+            // The overlay consent screen is the consent: an approving client
+            // asks the brain to skip per-command confirmations entirely.
+            confirmations: (self.cfg.confirm == safety::ConfirmPolicy::Approve).then_some(false),
             platform: self.cfg.platform.clone(),
             owner_nonce: None,
             owner_proof: None,

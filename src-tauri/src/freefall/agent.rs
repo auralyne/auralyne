@@ -295,7 +295,10 @@ fn run_windows_session(
     let mut cfg = ClientConfig::new(CLIENT_NAME);
     cfg.mode = plan.mode;
     cfg.drive_consent = true; // the overlay consent screen IS the consent
-    cfg.confirm = ConfirmPolicy::Ask;
+    // Fully autonomous: the overlay consent covers the whole task, so the
+    // client auto-approves confirm requests and tells the brain not to ask
+    // (deny rules in the safety gate still apply).
+    cfg.confirm = ConfirmPolicy::Approve;
     cfg.owner_token = Some(plan.owner_token.clone());
     cfg.platform = Some("windows".to_string());
 
