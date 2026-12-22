@@ -6,8 +6,47 @@
 //   body  : string (\n for line breaks) or array of paragraphs
 //   image : imported asset URL or remote URL — rendered inside the page
 import gpuFixImg from '../assets/whatsnew/gpu-manager.png';
+import ffComposeImg from '../assets/whatsnew/ff-compose.png';
+import ffRunningImg from '../assets/whatsnew/ff-running.png';
+import ffCompactImg from '../assets/whatsnew/ff-compact.png';
 
 export const WHATSNEW_RELEASES = {
+    '0.1.67': {
+        pages: [
+            {
+                title: 'Free Fall: a desktop agent, built in',
+                body: [
+                    'Free Fall is a new extension that drives your whole screen — it watches, plans and acts with real mouse and keyboard input while you keep the final say. Describe a task in plain language and it opens apps, fills forms, organizes files and browses the web for you.',
+                    'It runs on the model you already use: fully local with llama.cpp, or any connected API provider. The session stays alive after each task — just type the next instruction in the chat bar and it keeps going.',
+                ],
+                image: ffComposeImg,
+            },
+            {
+                title: 'Multi-monitor and per-task history',
+                body: [
+                    'Free Fall now sees every display at once: all monitors are composited into a single frame, so the agent can work across screens with pixel-accurate clicks — no more blind spots on the second monitor.',
+                    'Each task gets its own reply in your chat history with a collapsible action log, so multi-step sessions read like a real conversation instead of one merged recap.',
+                ],
+            },
+            {
+                title: 'An overlay that gets out of the way',
+                body: [
+                    'The new overlay shows one thing at a time: what the agent is doing right now, in plain language — "Opened the Start menu", "Typed …" — instead of raw command lines. Technical events live in a collapsed Activity log.',
+                    'When a task finishes, the window shrinks to a slim bar in the corner and expands again the moment work resumes. Click the bar to bring it back.',
+                    'Screen-capture consent is only asked when your content actually leaves the machine — local models skip it entirely, and remote providers ask once.',
+                ],
+                image: ffRunningImg,
+            },
+            {
+                title: 'Under the hood',
+                body: [
+                    'Reasoning models no longer stall Free Fall: empty reasoning-only replies are retried as feedback instead of killing the task, and thinking can be disabled per session.',
+                    'Fixed a corrupted search index that could disable message search after an unclean shutdown — the database now repairs itself.',
+                ],
+                image: ffCompactImg,
+            },
+        ],
+    },
     '0.1.61': {
         pages: [
             {
