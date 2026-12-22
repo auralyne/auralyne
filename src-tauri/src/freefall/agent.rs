@@ -80,6 +80,13 @@ fn brain_command(python: &PathBuf, port: u16, token: &str, model: &BrainModel) -
     .stdin(Stdio::null())
     .stdout(Stdio::piped())
     .stderr(Stdio::piped());
+    // python.exe is a console binary — keep its window hidden; the app
+    // is GUI-subsystem so a console would pop up on every launch.
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+    }
     for (k, v) in &model.env {
         cmd.env(k, v);
     }
@@ -107,6 +114,14 @@ pub async fn start_session(
     provision::set_model_label(&model.label, model.vision_ok);
     if !model.vision_warning.is_empty() {
         mgr.record("warning", serde_json::json!({ "message": model.vision_warning }));
+    }
+    // Definitive vision blocker (local engine without mmproj): the
+    // brain's first screenshot call would 500 anyway — surface the
+    // reason on the overlay and refuse before provisioning/spawning.
+    if let Some(reason) = &model.vision_blocker {
+        mgr.error("vision".into(), reason.clone());
+        mgr.set_phase(Phase::Idle, "");
+        bail!("{}", reason);
     }
 
     // Runtime provisioning (uv + venv + pip install) — progress events

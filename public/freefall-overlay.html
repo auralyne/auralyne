@@ -361,6 +361,9 @@
                    + 'I understand Free Fall will capture my screen'
                    + (state.model_label && !state.vision_ok ? ' and my chosen model may not support vision' : '')
                    + ', and may send screen contents to the configured model provider.</label>'
+                   + (state.last_error
+                       ? '<div class="card"><div class="k" style="color:var(--danger)">Error</div><div class="v">' + esc(state.last_error) + '</div></div>'
+                       : '')
                    + '<div class="row"><button class="primary-btn" id="startBtn" disabled>Start Free Fall</button></div>'
                    + '</div>';
             }
@@ -378,7 +381,16 @@
                     var t = ta.value.trim();
                     if (!t || !cb.checked) return;
                     btn.disabled = true;
-                    invoke('freefall_submit_task', { task: t });
+                    invoke('freefall_submit_task', { task: t }).then(function () {
+                        btn.disabled = false;
+                        sync();
+                    }).catch(function (err) {
+                        // The backend already emitted the error state; just
+                        // re-arm the form so the user can retry or fix the
+                        // model selection.
+                        btn.disabled = false;
+                        sync();
+                    });
                 };
                 ta.addEventListener('keydown', function (e) {
                     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) btn.click();

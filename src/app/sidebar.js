@@ -178,16 +178,30 @@ export class SidebarMethods {
 
     // Sidebar navigation
     initSidebarNavigation() {
-        // Platform-gated entry: Free Fall's agent stack is Windows-only.
-        // The button is visible by default (Windows is the primary target)
-        // and hidden only when the backend reports another OS — if the
-        // invoke fails, a stray click lands on the Marketplace card which
-        // already explains the platform restriction.
-        const hideFreefall = () => document.getElementById('freefall-button')?.classList.add('hidden');
+        // The composer button only exists once the extension payload is
+        // actually installed — before that there is nothing to launch,
+        // and the Marketplace Extensions card is the install path.
+        // Polled lightly so install/uninstall reflects without a restart.
+        const ffBtn = document.getElementById('freefall-button');
+        const refreshFreefall = async () => {
+            if (!ffBtn) return;
+            try {
+                const st = await tauriClient.freefallStatus();
+                ffBtn.classList.toggle('hidden', !(st && st.installed));
+            } catch (e) {
+                ffBtn.classList.add('hidden');
+            }
+        };
+        const armFreefall = () => {
+            refreshFreefall();
+            window.setInterval(refreshFreefall, 15000);
+        };
         tauriClient.invoke('os_name').then(os => {
-            if (os !== 'windows') hideFreefall();
+            if (os !== 'windows') { ffBtn?.classList.add('hidden'); return; }
+            armFreefall();
         }).catch(() => {
-            if (!/Windows/i.test(navigator.userAgent)) hideFreefall();
+            if (/Windows/i.test(navigator.userAgent)) armFreefall();
+            else ffBtn?.classList.add('hidden');
         });
 
         // Free Fall composer button: opens the agent overlay when the

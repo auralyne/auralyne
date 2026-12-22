@@ -97,6 +97,11 @@ pub struct BrainModel {
     /// needs vision, so callers should warn before starting.
     pub vision_ok: bool,
     pub vision_warning: String,
+    /// Hard blocker: vision is definitively impossible (local engine
+    /// without a projector — llama-server rejects image input outright).
+    /// Starting anyway guarantees the brain's first screenshot call fails,
+    /// so start_session refuses early with this message instead.
+    pub vision_blocker: Option<String>,
 }
 
 async fn llama_spec(state: &AppState) -> Result<BrainModel> {
@@ -142,6 +147,17 @@ async fn llama_spec(state: &AppState) -> Result<BrainModel> {
                 "Local model has no usable vision projector ({}). Free Fall needs a vision model — pick an API model with vision or a multimodal GGUF.",
                 vision.reason
             )
+        },
+        // Local engine without a confirmed projector can never accept the
+        // brain's screenshots — llama-server answers HTTP 500 "image
+        // input is not supported". Fail fast instead of a dead session.
+        vision_blocker: if vision_ok {
+            None
+        } else {
+            Some(format!(
+                "The local model has no vision projector ({}), so Free Fall cannot understand the screen. Pick a vision-capable API model in the model picker, or use a multimodal GGUF with its mmproj.",
+                vision.reason
+            ))
         },
     })
 }
@@ -196,6 +212,8 @@ async fn api_spec(state: &AppState, provider_id: &str, model_id: &str) -> Result
         } else {
             format!("Model '{}' is not flagged as vision-capable — Free Fall may fail to understand the screen.", model_id)
         },
+        // API models flagged Unknown may still accept images — warn only.
+        vision_blocker: None,
     })
 }
 
@@ -213,13 +231,17 @@ pub async fn resolve_model(state: &AppState) -> Result<BrainModel> {
             api_spec(state, &pid, &mid).await
         }
         crate::providers::EngineKind::Local => {
-            // The brain talks to llama-server over loopback — it must be
-            // up before the first planner call or every turn fails.
-            {
+            // Spec resolution needs no running server — do it first so a
+            // vision-blocked run fails BEFORE paying the model-load cost
+            // (a 28 GB GGUF takes minutes to come up).
+            let spec = llama_spec(state).await?;
+            if spec.vision_blocker.is_none() {
+                // The brain talks to llama-server over loopback — it must
+                // be up before the first planner call or every turn fails.
                 let llama = state.llama.lock().await;
                 llama.ensure_server_running().await?;
             }
-            llama_spec(state).await
+            Ok(spec)
         }
     }
 }
@@ -298,10 +320,15 @@ async fn ensure_uv() -> Result<PathBuf> {
 }
 
 async fn run_uv(uv: &Path, args: &[&str], what: &str) -> Result<()> {
-    let out = Command::new(uv)
-        .args(args)
+    let mut cmd = Command::new(uv);
+    cmd.args(args)
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
+        .stderr(Stdio::piped());
+    // uv.exe is a console binary — without this every provisioning step
+    // pops a visible terminal window over the app.
+    #[cfg(windows)]
+    cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+    let out = cmd
         .output()
         .await
         .with_context(|| format!("failed to run uv {}", what))?;
