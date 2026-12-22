@@ -160,12 +160,22 @@ pub fn finish_session(
         .and_then(|v| v.as_str())
         .unwrap_or("")
         .to_string();
+    // A "stop" event is only recorded on real user stops (STOP button,
+    // double-Esc) — the brain never emits that kind.
+    let user_stopped = events.iter().any(|e| e.kind == "stop");
     let outcome_text = match outcome {
+        Ok(()) if user_stopped => "stopped by user",
         Ok(()) => "completed",
         Err(e) => {
             let m = e.to_string();
-            if m.contains("stopped") || m.contains("Esc") {
+            // Only the app's own stop paths mean "by user". The brain marks
+            // a task "stopped" for ANY failure (provider errors included —
+            // session.py adds every non-done task to its stopped set), so
+            // a bare "stopped" substring must not blame the user.
+            if user_stopped || m == "stopped by user" || m.contains("Esc") {
                 "stopped by user"
+            } else if m.contains("stopped") {
+                "stopped"
             } else {
                 "failed"
             }

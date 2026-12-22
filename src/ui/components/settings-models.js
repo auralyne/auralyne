@@ -116,6 +116,25 @@ export class SettingsModelsMethods {
         return Number.isFinite(v) && v > 0 ? v : 12000;
     }
 
+    // Slider position for the default-context cursor: index into the
+    // shared context ladder, snapped to the nearest rung when the stored
+    // value isn't one (legacy customs like 128 000 are rungs anyway).
+    contextSliderIndex() {
+        const ladder = this.contextLadder();
+        const target = this.effectiveDefaultContext();
+        let best = 0;
+        for (let i = 0; i < ladder.length; i++) {
+            if (Math.abs(ladder[i] - target) < Math.abs(ladder[best] - target)) best = i;
+        }
+        return best;
+    }
+
+    contextAtSliderIndex(idx) {
+        const ladder = this.contextLadder();
+        const i = Math.min(ladder.length - 1, Math.max(0, parseInt(idx, 10) || 0));
+        return ladder[i];
+    }
+
     formatContextSize(value) {
         const parsed = parseInt(value, 10);
         const v = Number.isFinite(parsed) && parsed > 0 ? parsed : 12000;

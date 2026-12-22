@@ -80,6 +80,12 @@ class ProviderError(RuntimeError):
 BLIP_STATUS = frozenset({429, 500, 502, 503, 504})
 BLIP_WAIT_S = 1.0
 BLIP_MAX_WAIT_S = 5.0
+# A 429 is a rate limit, not a crash: retrying after 1 s fails again every
+# time (free-tier pools need tens of seconds). Wait longer and let the turn
+# retry several times — see blip_attempts.
+BLIP_429_WAIT_S = 20.0
+BLIP_429_MAX_WAIT_S = 90.0
+BLIP_429_ATTEMPTS = 4
 _HTTP_STATUS = re.compile(r"\bHTTP (\d{3})\b")
 
 
@@ -121,10 +127,19 @@ def _network(e: BaseException) -> bool:
 
 def blip_delay(exc: BaseException) -> float | None:
     """Seconds to wait before planning the turn once more, or None when the
-    failure is not a blip. Retry-After is honoured up to BLIP_MAX_WAIT_S."""
+    failure is not a blip. Retry-After is honoured up to BLIP_MAX_WAIT_S —
+    or BLIP_429_MAX_WAIT_S for a rate limit, which needs real spacing."""
     for e in _chain(exc):
-        if _status(e) in BLIP_STATUS:
+        status = _status(e)
+        if status in BLIP_STATUS:
             wait = getattr(e, "retry_after", None)
+            if status == 429:
+                if wait is not None and wait > BLIP_429_MAX_WAIT_S:
+                    # The server said the quota is out for longer than we
+                    # are willing to wait — fail fast instead of burning
+                    # minutes on retries that cannot succeed.
+                    return None
+                return min(BLIP_429_MAX_WAIT_S, wait) if wait is not None else BLIP_429_WAIT_S
             return min(BLIP_MAX_WAIT_S, wait) if wait is not None else BLIP_WAIT_S
         if _network(e):
             return BLIP_WAIT_S
@@ -135,6 +150,16 @@ def blip_delay(exc: BaseException) -> float | None:
             # once more is safe, exactly like a transport blip.
             return BLIP_WAIT_S
     return None
+
+
+def blip_attempts(exc: BaseException) -> int:
+    """How many times the turn may be replanned after this failure. A rate
+    limit gets several spaced tries; every other blip keeps the single
+    retry upstream intended."""
+    for e in _chain(exc):
+        if _status(e) == 429:
+            return BLIP_429_ATTEMPTS
+    return 1
 
 
 def next_step(exc: BaseException) -> str | None:

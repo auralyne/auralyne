@@ -1,6 +1,9 @@
 // Professional logging system for Auralyne
 // Clean, readable, and colored logs with human-readable timestamps
 
+use std::io::Write;
+use std::path::PathBuf;
+use std::sync::OnceLock;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -32,6 +35,38 @@ const RESET: &str = "\x1b[0m";
 const TIMESTAMP_COLOR: &str = "\x1b[90m";
 const CATEGORY_COLOR: &str = "\x1b[36m"; // Cyan for categories
 
+/// Persistent log file (`<data>/logs/app.log`), set once at startup via
+/// `init_file_logging`. The release exe is GUI-subsystem: println! goes
+/// nowhere, so without this every backend diagnostic is lost. Rotated at
+/// 4 MiB (single .1 backup).
+static LOG_PATH: OnceLock<PathBuf> = OnceLock::new();
+const LOG_MAX_BYTES: u64 = 4 * 1024 * 1024;
+
+pub fn init_file_logging(data_dir: &std::path::Path) {
+    let _ = LOG_PATH.set(data_dir.join("logs").join("app.log"));
+}
+
+fn file_log(line: &str) {
+    let Some(path) = LOG_PATH.get() else { return };
+    // Rotate once per call site check — cheap metadata stat, and logs are
+    // not hot enough to need a buffered writer.
+    if let Ok(meta) = std::fs::metadata(path) {
+        if meta.len() > LOG_MAX_BYTES {
+            let _ = std::fs::rename(path, path.with_extension("log.1"));
+        }
+    }
+    if let Some(dir) = path.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    if let Ok(mut f) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = writeln!(f, "{}", line);
+    }
+}
+
 fn get_timestamp() -> String {
     let duration = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -50,6 +85,7 @@ pub fn log(category: &str, level: LogLevel, message: &str) {
     let timestamp = get_timestamp();
     let level_color = level.color_code();
 
+    let plain = format!("[{}] [{}] {}", timestamp, level.as_str(), message);
     println!(
         "{}{}{} [{}{}{}] [{}{}{}] {}",
         TIMESTAMP_COLOR,
@@ -63,6 +99,7 @@ pub fn log(category: &str, level: LogLevel, message: &str) {
         RESET,
         message
     );
+    file_log(&format!("{} [{}] {}", plain, category, message));
 }
 
 // Convenience functions for common categories

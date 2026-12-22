@@ -195,6 +195,17 @@ impl LlamaClient {
             fit_args = managed_fit_args(&fit);
             *self.last_fit.lock().await = Some(fit);
         }
+        // Learned ceiling from a previous KV-cache OOM on this model: the
+        // KV buffers scale with ctx, so retrying at the same size would
+        // just fail again (and each failure costs a full model load).
+        let ctx_cap = self.oom_ctx_cap.load(std::sync::atomic::Ordering::Relaxed);
+        if ctx_cap > 0 && ctx_size > ctx_cap {
+            println!(
+                "[LLAMA] ctx capped at {} (learned from a KV-cache OOM; requested {})",
+                ctx_cap, ctx_size
+            );
+            ctx_size = ctx_cap;
+        }
         self.spawn_ctx_size
             .store(ctx_size, std::sync::atomic::Ordering::Relaxed);
         let ctx_size_arg = ctx_size.to_string();
@@ -589,25 +600,59 @@ impl LlamaClient {
             };
 
             if is_exited {
-                // Managed-fit spawn died on VRAM allocation: shrink the fit
-                // budget ~15% and retry (bounded). Estimates are best-effort;
-                // this makes borderline full-offload attempts self-correcting
-                // instead of failing the load.
+                // GPU allocation failure: shrink and retry (bounded).
+                // Estimates are best-effort; this makes borderline
+                // full-offload attempts self-correcting instead of
+                // failing the load. Two levers, picked by the stderr:
+                //  - weights/activations OOM -> reduce the fit budget
+                //    (fewer layers on GPU) when a managed fit is active;
+                //  - KV-cache OOM ("buffer for kv cache") -> the buffers
+                //    scale with --ctx-size, so ratchet the learned ctx
+                //    cap down ~25% — this also covers spawns WITHOUT a
+                //    managed fit, which used to die permanently here.
                 if oom_detected.load(std::sync::atomic::Ordering::Relaxed)
-                    && managed_fit_active
                     && oom_retries < 3
                 {
-                    let milli = self
-                        .fit_budget_milli
-                        .load(std::sync::atomic::Ordering::Relaxed);
-                    let next = milli.saturating_sub(150).max(500);
-                    if next < milli {
-                        self.fit_budget_milli
-                            .store(next, std::sync::atomic::Ordering::Relaxed);
-                        println!(
-                            "[FIT] GPU allocation failed - retrying with reduced budget ({} per-mille)",
-                            next
-                        );
+                    let errs = load_errors.lock().await.clone();
+                    let kv_fail = errs
+                        .iter()
+                        .any(|l| l.to_lowercase().contains("kv"));
+                    let mut retry_ctx: Option<usize> = None;
+                    let mut retry_budget = false;
+                    if !kv_fail && managed_fit_active {
+                        let milli = self
+                            .fit_budget_milli
+                            .load(std::sync::atomic::Ordering::Relaxed);
+                        let next = milli.saturating_sub(150).max(500);
+                        if next < milli {
+                            self.fit_budget_milli
+                                .store(next, std::sync::atomic::Ordering::Relaxed);
+                            retry_budget = true;
+                        }
+                    }
+                    if !retry_budget {
+                        let cur = self
+                            .spawn_ctx_size
+                            .load(std::sync::atomic::Ordering::Relaxed);
+                        let next = (cur.saturating_mul(3) / 4).max(4096);
+                        if next < cur {
+                            self.oom_ctx_cap
+                                .store(next, std::sync::atomic::Ordering::Relaxed);
+                            retry_ctx = Some(next);
+                        }
+                    }
+                    if retry_budget || retry_ctx.is_some() {
+                        match retry_ctx {
+                            Some(ctx) => println!(
+                                "[LLAMA] KV allocation failed - retrying with ctx {} (was {})",
+                                ctx,
+                                self.spawn_ctx_size.load(std::sync::atomic::Ordering::Relaxed)
+                            ),
+                            None => println!(
+                                "[FIT] GPU allocation failed - retrying with reduced budget ({} per-mille)",
+                                self.fit_budget_milli.load(std::sync::atomic::Ordering::Relaxed)
+                            ),
+                        }
                         let _ = self.stop_server().await;
                         return Box::pin(
                             self.start_server_monitored_inner(model_name, oom_retries + 1),

@@ -90,11 +90,20 @@ export class SettingsConfigMethods {
         return key === 'context_size' ? 13 : 10;
     }
 
-    // Context tiers: preset windows + "max supported". The backend clamps
-    // the effective n_ctx to the GGUF's own n_ctx_train, so picking 500k
+    // Context ladder shared by the per-model select and the global default
+    // slider: 1 024 steps up to 24 000 (incl. the 12 000 default), then
+    // 4 096 steps up to 64 000, then the big presets. The backend clamps
+    // the effective n_ctx to the GGUF's own n_ctx_train, so picking 1M
     // on a 128k model simply runs 128k.
+    contextLadder() {
+        const vals = [12000];
+        for (let v = 1024; v <= 24000; v += 1024) vals.push(v);
+        for (let v = 24576; v <= 64000; v += 4096) vals.push(v);
+        vals.push(128000, 256000, 512000, 1000000);
+        return [...new Set(vals)].sort((a, b) => a - b);
+    }
     CONTEXT_TIERS() {
-        return [128000, 250000, 500000, 1000000];
+        return this.contextLadder();
     }
     CONTEXT_MAX_SENTINEL() { return 2147483647; }
 
@@ -110,7 +119,10 @@ export class SettingsConfigMethods {
             opts.push([current, `${current.toLocaleString(getLang() || 'en')} ${t('tokens')} (${t('custom')})`]);
         }
         for (const tier of tiers) {
-            opts.push([tier, `${tier >= 1000000 ? (tier / 1000000) + 'M' : Math.round(tier / 1000) + 'k'} ${t('tokens')}`]);
+            const rounded = tier >= 1000000 ? (tier / 1000000) + 'M'
+                : tier % 1000 === 0 ? Math.round(tier / 1000) + 'k'
+                : tier.toLocaleString(getLang() || 'en');
+            opts.push([tier, `${rounded} ${t('tokens')}`]);
         }
         opts.push([sentinel, t('Maximum supported by the model')]);
         const selected = current === sentinel ? sentinel : (tiers.includes(current) ? current : (opts[0]?.[0] ?? tiers[0]));

@@ -348,6 +348,7 @@ fn run_windows_session(
 
     let mut last_frame = std::time::Instant::now() - FRAME_INTERVAL;
     let mut last_log_drain = std::time::Instant::now();
+    let mut brain_log_pos = 0usize;
     let mut outcome: Result<()> = Ok(());
 
     loop {
@@ -411,8 +412,23 @@ fn run_windows_session(
             for line in client.log.drain(..) {
                 mgr.record("log", serde_json::json!({ "line": line }));
             }
+            // Brain stdout/stderr (provider retries, warnings, crashes):
+            // forward only the new tail so app.log + the overlay log stay
+            // live instead of surfacing brain output only on failure.
+            let lines = brain.lines();
+            for line in lines.iter().skip(brain_log_pos) {
+                crate::logging::log_info_backend(&format!("[FreeFall:brain] {}", line));
+                mgr.record("log", serde_json::json!({ "line": format!("brain: {}", line) }));
+            }
+            brain_log_pos = lines.len();
             last_log_drain = now;
         }
+    }
+
+    // Last brain lines printed during teardown (final errors, tracebacks).
+    for line in brain.lines().iter().skip(brain_log_pos) {
+        crate::logging::log_info_backend(&format!("[FreeFall:brain] {}", line));
+        mgr.record("log", serde_json::json!({ "line": format!("brain: {}", line) }));
     }
 
     // Results the agent produced, then guaranteed release of held input

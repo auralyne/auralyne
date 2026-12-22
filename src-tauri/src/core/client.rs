@@ -59,6 +59,11 @@ pub struct LlamaClient {
     /// Fit budget scale (per-mille). Shrinks automatically when a spawn
     /// dies on GPU allocation failure; reset to 1000 on each new spawn.
     pub fit_budget_milli: Arc<std::sync::atomic::AtomicU32>,
+    /// Learned ctx ceiling after a KV-cache OOM: llama-server sizes its
+    /// KV buffers from --ctx-size, so a spawn that dies on "failed to
+    /// allocate buffer for kv cache" retries at ~75% of the attempted
+    /// ctx, ratcheting down until it fits. 0 = no cap learned yet.
+    pub oom_ctx_cap: Arc<std::sync::atomic::AtomicUsize>,
     /// User toggle (model picker): when false, spawns skip --mmproj so
     /// vision-capable models run text-only.
     pub vision_enabled: bool,
@@ -251,6 +256,7 @@ impl LlamaClient {
             spawn_ctx_size: Arc::new(std::sync::atomic::AtomicUsize::new(spawn_ctx)),
             last_fit: Arc::new(TokioMutex::new(None)),
             fit_budget_milli: Arc::new(std::sync::atomic::AtomicU32::new(1000)),
+            oom_ctx_cap: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
             vision_enabled: true,
             mtp_enabled: false,
             chat_template: std::sync::OnceLock::new(),

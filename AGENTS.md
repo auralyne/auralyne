@@ -44,5 +44,6 @@
 - `discover_local_models` (`core/capabilities.rs`) hides draft/mmproj/aux GGUFs via `marketplace::quantization::{is_draft_gguf,is_auxiliary_gguf}` — same rules as repo grouping.
 - Readiness deadline in `core/client/monitored.rs` scales with model bytes (~80 MiB/s, 2–15 min). On timeout the child is LEFT RUNNING and `loading_target` lets the next call adopt the in-flight spawn instead of restarting it.
 - `llama-server --help`/`--list-devices` probes are cached per binary (path+size+mtime) — do not re-add uncached spawns on the load path.
-- Diagnostics: `data/logs/llama-server.log` (next to `auralyne.db`) mirrors spawn args + stderr, rotated at 4 MiB. The release exe is GUI-subsystem — println! goes nowhere.
+- Diagnostics: `data/logs/llama-server.log` (next to `auralyne.db`) mirrors spawn args + stderr, rotated at 4 MiB. `data/logs/app.log` (same dir, 4 MiB rotate) is the persistent app log — the release exe is GUI-subsystem so println! goes nowhere; Free Fall forwards brain stdout/stderr lines there as `[FreeFall:brain]`. Session transcripts: `<ext>/runs/s_*.jsonl`.
+- Context-size ladder (`settings-config.js` `CONTEXT_TIERS`, shared by the per-model select and the global slider mapped by index): 1024-step up to 24000, 4096-step up to 64000, then 128000/256000/512000/1000000/unlimited. Default `llama_context_size` = 12000; a KV-cache OOM at spawn retries once at half ctx (`monitored.rs`).
 - `gpu/fit.rs` FitComputation carries `cpu_bytes_estimate`/`ram_exceeded` (VRAM budget ignores system RAM); frontend warns in `_promptModelFit`.

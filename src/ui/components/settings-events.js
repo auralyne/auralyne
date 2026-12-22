@@ -233,10 +233,12 @@ export class SettingsEventsMethods {
             });
         });
 
-        // Global default context slider (steps of 4000, saved on release)
+        // Global default context slider: position indexes the shared
+        // context ladder (1k steps to 24k, 4k to 64k, then big presets).
         const ctxSlider = document.getElementById('setting-default-context-slider');
         const ctxValue = document.getElementById('setting-default-context-value');
         if (ctxSlider) {
+            const sliderCtx = () => this.contextAtSliderIndex(ctxSlider.value);
             const setFill = (val) => {
                 const min = parseFloat(ctxSlider.min);
                 const max = parseFloat(ctxSlider.max);
@@ -245,14 +247,14 @@ export class SettingsEventsMethods {
             };
             setFill(ctxSlider.value);
             ctxSlider.addEventListener('input', () => {
-                if (ctxValue) ctxValue.textContent = this.formatContextSize(ctxSlider.value);
+                if (ctxValue) ctxValue.textContent = this.formatContextSize(sliderCtx());
                 setFill(ctxSlider.value);
             });
             ctxSlider.addEventListener('change', async () => {
                 if (!this.userSettings) return;
-                this.userSettings.default_context_size = parseInt(ctxSlider.value, 10);
+                this.userSettings.default_context_size = sliderCtx();
                 await this.saveSettings(); // hot-applied by backend
-                this.showToast(`${t('Default context set to')} ${this.formatContextSize(ctxSlider.value)}`);
+                this.showToast(`${t('Default context set to')} ${this.formatContextSize(sliderCtx())}`);
             });
         }
 

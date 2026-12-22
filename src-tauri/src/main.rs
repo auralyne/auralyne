@@ -271,6 +271,10 @@ fn main() {
         std::fs::create_dir_all(&app_data_dir).expect("Failed to create data directory");
     }
 
+    // Persistent log file next to the database — the GUI-subsystem exe has
+    // no console, so println! alone loses every diagnostic.
+    logging::init_file_logging(&app_data_dir);
+
     // Initialize database path in data directory (outside src-tauri)
     let db_path = app_data_dir.join("auralyne.db");
 
