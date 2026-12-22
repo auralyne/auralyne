@@ -952,4 +952,6 @@ export default {
     "Publication date": "प्रकाशन तिथि",
     "Invalid GGUF file": "अमान्य GGUF फ़ाइल",
     "A llama.cpp update is ready. It will be applied the next time Auralyne starts.": "llama.cpp अपडेट तैयार है। यह Auralyne के अगले बार शुरू होने पर लागू होगा।",
+    "Launch from the input bar": "इनपुट बार से लॉन्च करें",
+    "Launch Free Fall from the button in the message input": "मैसेज इनपुट के बटन से Free Fall लॉन्च करें",
 };

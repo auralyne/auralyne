@@ -22,9 +22,11 @@ use crate::freefall::provision;
 use crate::freefall::state::{FreefallManager, Phase, Status};
 
 /// Current state for the overlay + marketplace card + main UI button.
+/// Async on purpose: status() touches the filesystem and must never run
+/// on the main thread.
 #[cfg(windows)]
 #[tauri::command]
-pub fn freefall_status() -> Status {
+pub async fn freefall_status() -> Status {
     FreefallManager::global().status()
 }
 
@@ -173,7 +175,7 @@ fn unsupported_error() -> String {
 
 #[cfg(not(windows))]
 #[tauri::command]
-pub fn freefall_status() -> serde_json::Value {
+pub async fn freefall_status() -> serde_json::Value {
     serde_json::json!({
         "installed": false,
         "provisioned": false,

@@ -47,9 +47,10 @@ html.has-tauri #window-controls { display: flex; }
     flex-wrap: wrap;
 }
 
-/* ===== Composer: tools + autonomy triggers ===== */
+/* ===== Composer: tools + autonomy + freefall triggers ===== */
 .tools-trigger,
-.autonomy-trigger {
+.autonomy-trigger,
+.freefall-button {
     width: 32px;
     height: 32px;
     border: 1px solid #4a4a4a;
@@ -66,7 +67,8 @@ html.has-tauri #window-controls { display: flex; }
 }
 
 .tools-trigger:hover,
-.autonomy-trigger:hover {
+.autonomy-trigger:hover,
+.freefall-button:hover {
     background: #4a4a4a;
     border-color: #5a5a5a;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -85,7 +87,9 @@ html.has-tauri #window-controls { display: flex; }
 html[data-theme="light-nature"] .tools-trigger,
 html[data-theme="light-plain"] .tools-trigger,
 html[data-theme="light-nature"] .autonomy-trigger,
-html[data-theme="light-plain"] .autonomy-trigger {
+html[data-theme="light-plain"] .autonomy-trigger,
+html[data-theme="light-nature"] .freefall-button,
+html[data-theme="light-plain"] .freefall-button {
     background: var(--bg-primary);
     border-color: var(--border);
     color: var(--text-primary);
@@ -94,7 +98,9 @@ html[data-theme="light-plain"] .autonomy-trigger {
 html[data-theme="light-nature"] .tools-trigger:hover,
 html[data-theme="light-plain"] .tools-trigger:hover,
 html[data-theme="light-nature"] .autonomy-trigger:hover,
-html[data-theme="light-plain"] .autonomy-trigger:hover {
+html[data-theme="light-plain"] .autonomy-trigger:hover,
+html[data-theme="light-nature"] .freefall-button:hover,
+html[data-theme="light-plain"] .freefall-button:hover {
     background: var(--bg-hover);
     border-color: var(--border-hover);
     box-shadow: 0 2px 6px rgba(30, 30, 26, 0.14);
@@ -102,6 +108,18 @@ html[data-theme="light-plain"] .autonomy-trigger:hover {
 html[data-theme="light-nature"] .attach-button:hover,
 html[data-theme="light-plain"] .attach-button:hover {
     background: rgba(30, 30, 26, 0.06);
+}
+
+/* Free Fall gets a subtle accent ring so the agent entry point stands
+   out from the utility buttons — it launches a whole desktop session. */
+.freefall-button {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    color: var(--accent);
+}
+.freefall-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-subtle, rgba(50, 135, 255, 0.12));
 }
 
 /* ===== Composer: skill mentions (green names inline in the input) =====

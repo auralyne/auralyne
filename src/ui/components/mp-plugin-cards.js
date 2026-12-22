@@ -111,10 +111,11 @@ export class MpPluginCardsMethods {
             </div>`;
         }
         if (kind === 'extension') {
-            // Native extension (e.g. Auralyne Free Fall): Launch opens the
-            // agent overlay; provisioning runs lazily on first launch.
+            // Native extension (e.g. Auralyne Free Fall): sessions launch
+            // from the Free Fall button in the composer input bar — the
+            // card only manages install/uninstall here.
             return `<div class="mp-ext-actions">
-                <button class="mp-btn mp-btn-primary" data-action="ext-launch" data-id="${esc(e.id)}">${t('Launch')}</button>
+                <span class="mp-ext-tokens" title="${t('Launch Free Fall from the button in the message input')}">${t('Launch from the input bar')}</span>
                 <button class="mp-btn mp-btn-ghost mp-ext-uninstall" data-action="ext-delete" data-id="${esc(e.id)}">${t('Uninstall')}</button>
             </div>`;
         }

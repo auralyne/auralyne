@@ -191,7 +191,6 @@ export class MpEventsMethods {
                 case 'skill-delete': this.deletePluginSkill(el.dataset.id); break;
                 case 'pack-delete': this.deletePluginPack(el.dataset.id); break;
                 case 'ext-delete': this.deleteExtension(el.dataset.id); break;
-                case 'ext-launch': this.launchExtension(el.dataset.id); break;
                 case 'catalog-install': this.installCatalogEntry(el.dataset.id); break;
                 case 'catalog-reload': this.plugins.catalog = null; this.loadPluginCatalog(); break;
                 case 'open-installed': {

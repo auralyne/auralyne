@@ -408,11 +408,11 @@ fn handle_brain_event(mgr: &FreefallManager, event: &BrainEvent) -> Option<Resul
             }
         }
         BrainEvent::Label(l) => {
-            // "Paused"/"Listening" labels mean the task ended upstream.
-            if matches!(l.label.as_str(), "Paused" | "Listening") {
-                mgr.record("label_end", serde_json::json!({ "label": l.label }));
-                return Some(Err(anyhow::anyhow!("task ended ({})", l.label)));
-            }
+            // "Listening"/"Paused" are the brain's idle labels — it emits
+            // "Listening" on session start and between tasks, so they are
+            // NOT terminal here (upstream only pumps during a single CLI
+            // task). Real endings arrive as TaskUpdated done/failed or a
+            // brain Error/disconnect.
             mgr.update_label(l.label.clone(), l.detail.clone());
         }
         BrainEvent::Commands(c) => {

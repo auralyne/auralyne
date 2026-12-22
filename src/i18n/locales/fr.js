@@ -1010,4 +1010,6 @@ export default {
     "Publication date": "Date de publication",
     "Invalid GGUF file": "Fichier GGUF invalide",
     "A llama.cpp update is ready. It will be applied the next time Auralyne starts.": "Une mise à jour llama.cpp est prête. Elle sera appliquée au prochain démarrage d'Auralyne.",
+    "Launch from the input bar": "Lancer depuis la barre de saisie",
+    "Launch Free Fall from the button in the message input": "Lancez Free Fall depuis le bouton dans le champ de message",
 };

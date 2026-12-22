@@ -210,18 +210,6 @@ export class MpPluginActionsMethods {
         });
     }
 
-    // "Launch" on an extension card: opens its agent overlay. Free Fall is
-    // currently the only extension kind; the overlay handles provisioning,
-    // consent and task input itself.
-    async launchExtension(id) {
-        if (id !== 'auralyne-freefall') return;
-        try {
-            await tauriClient.freefallStart(null);
-        } catch (e) {
-            notifications.error({ title: t('Launch failed'), description: String(e?.message || e) });
-        }
-    }
-
     async authorizePluginOAuth(id) {
         const name = (this.plugins.connectors || []).find(c => c.id === id)?.name || id;
         const doAuth = async () => {

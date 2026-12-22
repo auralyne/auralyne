@@ -956,4 +956,6 @@ export default {
     "Publication date": "公開日",
     "Invalid GGUF file": "無効なGGUFファイル",
     "A llama.cpp update is ready. It will be applied the next time Auralyne starts.": "llama.cppの更新が準備できました。次回Auralyne起動時に適用されます。",
+    "Launch from the input bar": "入力バーから起動",
+    "Launch Free Fall from the button in the message input": "メッセージ入力のボタンから Free Fall を起動",
 };

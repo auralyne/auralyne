@@ -95,6 +95,18 @@ struct Inner {
     user_paused: bool,
 }
 
+/// Resume countdown computed from an already-held lock guard — `status()`
+/// must NOT call `self.resume_in()` here: std Mutex is not reentrant and
+/// the nested lock deadlocked the whole UI (sync command on main thread).
+fn resume_in_inner(g: &Inner) -> Option<i64> {
+    if !g.user_paused {
+        return None;
+    }
+    let last = g.last_user_activity?;
+    let elapsed = last.elapsed().as_secs();
+    Some((15i64 - elapsed as i64).max(0))
+}
+
 pub struct FreefallManager {
     inner: Mutex<Inner>,
     /// Set by STOP / Esc×2 / errors — the session thread polls it.
@@ -235,12 +247,7 @@ impl FreefallManager {
     /// None when not paused.
     pub fn resume_in(&self) -> Option<i64> {
         let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
-        if !g.user_paused {
-            return None;
-        }
-        let last = g.last_user_activity?;
-        let elapsed = last.elapsed().as_secs();
-        Some((15i64 - elapsed as i64).max(0))
+        resume_in_inner(&g)
     }
 
     /// Call every loop tick: flips Paused -> Running 15 s after the last
@@ -353,7 +360,7 @@ impl FreefallManager {
             current_action: g.current_action.clone(),
             last_say: g.last_say.clone(),
             last_error: g.last_error.clone(),
-            resume_in: self.resume_in().unwrap_or(0),
+            resume_in: resume_in_inner(&g).unwrap_or(0),
             model_label: provision::model_label_sync(),
             vision_ok: provision::vision_ok_sync(),
             events_count: g.events.len(),
@@ -383,5 +390,42 @@ impl FreefallManager {
         let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         g.started_at = Some(Instant::now());
         g.events.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Regression: status() used to lock `inner` and then call
+    /// self.resume_in() which locked it again — std Mutex is not
+    /// reentrant, so every status()/emit_state() call deadlocked the
+    /// calling thread (the sync freefall_status command froze the UI).
+    #[test]
+    fn status_does_not_deadlock() {
+        let mgr = FreefallManager::global();
+        // Reaching this line at all is the regression check — the old
+        // code deadlocked inside status() before returning.
+        let _ = mgr.status();
+        mgr.emit_state(); // exercises status() through the emit path too
+        mgr.set_phase(Phase::Idle, "test");
+        mgr.note_user_activity();
+        mgr.tick_resume();
+        mgr.reset();
+    }
+
+    #[test]
+    fn resume_countdown_math() {
+        let mgr = FreefallManager::global();
+        {
+            let mut g = mgr.inner.lock().unwrap();
+            g.user_paused = true;
+            g.last_user_activity = Some(Instant::now());
+        }
+        let r = mgr.resume_in().unwrap();
+        assert!((14..=15).contains(&r));
+        let mut g = mgr.inner.lock().unwrap();
+        g.user_paused = false;
+        g.last_user_activity = None;
     }
 }

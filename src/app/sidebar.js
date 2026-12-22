@@ -178,16 +178,36 @@ export class SidebarMethods {
 
     // Sidebar navigation
     initSidebarNavigation() {
-        // Platform-gated entries: Free Fall's agent stack is Windows-only.
-        // Hide its nav item off-Windows (the marketplace card already shows
-        // "Windows only" via the catalog `supported` flag).
+        // Platform-gated entry: Free Fall's agent stack is Windows-only.
+        // The button is visible by default (Windows is the primary target)
+        // and hidden only when the backend reports another OS — if the
+        // invoke fails, a stray click lands on the Marketplace card which
+        // already explains the platform restriction.
+        const hideFreefall = () => document.getElementById('freefall-button')?.classList.add('hidden');
         tauriClient.invoke('os_name').then(os => {
-            if (os !== 'windows') {
-                document.querySelectorAll('[data-action="freefall"]').forEach(el => {
-                    el.style.display = 'none';
-                });
-            }
-        }).catch(() => {});
+            if (os !== 'windows') hideFreefall();
+        }).catch(() => {
+            if (!/Windows/i.test(navigator.userAgent)) hideFreefall();
+        });
+
+        // Free Fall composer button: opens the agent overlay when the
+        // extension is installed, otherwise deep-links to the Marketplace
+        // Extensions view where the payload can be downloaded.
+        document.getElementById('freefall-button')?.addEventListener('click', async () => {
+            try {
+                const st = await tauriClient.freefallStatus();
+                if (st && st.installed) {
+                    if (['provisioning', 'starting', 'running', 'paused', 'stopping'].includes(st.phase)) {
+                        await tauriClient.freefallOpenOverlay();
+                    } else {
+                        await tauriClient.freefallStart(null);
+                    }
+                    return;
+                }
+            } catch (e) { /* fall through to marketplace */ }
+            this.enterOverlayNavMode();
+            marketplacePanel.openPlugins();
+        });
 
         document.querySelectorAll('.nav-item[data-action]').forEach(btn => {
             btn.addEventListener('click', () => {
