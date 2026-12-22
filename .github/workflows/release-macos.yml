@@ -1,6 +1,6 @@
 name: Release macOS
 
-# Builds the macOS bundles (.app + .dmg) on macos-14 — Apple Silicon
+# Builds the macOS bundles (.app + .dmg) on macos-15 — Apple Silicon
 # (aarch64) only for now. The runner's default Rust target is already
 # aarch64-apple-darwin. Trigger manually from the Actions tab, then
 # attach the produced artifacts to the app release next to the Windows
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
