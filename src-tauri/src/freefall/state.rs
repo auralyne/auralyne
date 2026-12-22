@@ -72,6 +72,11 @@ pub struct Status {
     pub resume_in: i64,
     pub model_label: String,
     pub vision_ok: bool,
+    /// True when the selected engine sends screen content off-machine
+    /// (remote API provider). Loopback providers (llama-server, local
+    /// gateways) count as local — the overlay only asks for consent
+    /// when data actually leaves the computer.
+    pub external_provider: bool,
     pub events_count: usize,
 }
 
@@ -433,8 +438,42 @@ impl FreefallManager {
             resume_in: resume_in_inner(&g).unwrap_or(0),
             model_label: provision::model_label_sync(),
             vision_ok: provision::vision_ok_sync(),
+            external_provider: self
+                .app()
+                .map(|a| Self::provider_external(&a))
+                .unwrap_or(false),
             events_count: g.events.len(),
         }
+    }
+
+    /// Does the persisted engine selection send screen data off-machine?
+    /// API engine + non-loopback base_url = external; everything else
+    /// (local GGUF, llama-server, localhost gateways) stays private.
+    fn provider_external(app: &AppHandle) -> bool {
+        let Some(st) = app.try_state::<crate::core::AppState>() else {
+            return false;
+        };
+        let Ok(sel) = st.db.get_engine_selection() else {
+            return false;
+        };
+        if sel.kind != crate::providers::EngineKind::Api {
+            return false;
+        }
+        let Some(pid) = sel.provider_id.as_deref() else {
+            return false;
+        };
+        let Ok(Some(conn)) = st.db.get_api_provider(pid) else {
+            return false;
+        };
+        conn.enabled && !Self::is_loopback_url(&conn.base_url)
+    }
+
+    fn is_loopback_url(url: &str) -> bool {
+        let u = url.to_ascii_lowercase();
+        u.contains("localhost")
+            || u.contains("127.")
+            || u.contains("::1")
+            || u.contains("0.0.0.0")
     }
 
     /// Reset to Idle, clearing per-session fields but keeping events for

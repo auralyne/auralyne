@@ -216,6 +216,7 @@ pub async fn freefall_status() -> serde_json::Value {
         "resume_in": 0,
         "model_label": "",
         "vision_ok": false,
+        "external_provider": false,
         "events_count": 0,
     })
 }

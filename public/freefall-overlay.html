@@ -242,7 +242,8 @@
     .q-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
     .q-sub { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
     .compose textarea {
-        width: 100%; height: 68px; flex: none; resize: none;
+        width: 100%; height: auto; min-height: 68px; max-height: 104px;
+        flex: none; resize: none; overflow-y: auto;
         border: 1px solid var(--border); border-radius: 10px;
         background: var(--card); color: var(--text);
         font: inherit; font-size: 13px; line-height: 1.5; padding: 10px 12px; outline: none;
@@ -593,6 +594,12 @@
             if (!state.installed) {
                 h += '<div class="empty">' + t('not_installed') + '</div>';
             } else {
+                // Consent + privacy details only matter when screen
+                // content actually leaves the machine. A remote API
+                // provider asks once — the choice is persisted.
+                var consented = false;
+                try { consented = localStorage.getItem('auralyne_ff_consent') === '1'; } catch (e) {}
+                var needConsent = !!state.external_provider && !consented;
                 h += '<div class="compose">'
                    + '<div class="q-title">' + esc(t('compose_title')) + '</div>'
                    + '<div class="q-sub">' + esc(t('compose_sub')) + '</div>'
@@ -611,12 +618,14 @@
                            + '<span>' + esc(t(s[0])) + '</span></button>';
                    }).join('')
                    + '</div></div>'
-                   + '<details class="privacy"><summary><span class="chev">▶</span>' + esc(t('privacy_title')) + '</summary>'
-                   + '<div class="pv">' + esc(t('privacy_body')) + '</div></details>'
-                   + '<label class="consent"><input type="checkbox" id="consentBox"> '
-                   + '<span>' + t('consent')
-                   + (state.model_label && !state.vision_ok ? ' ' + esc(t('consent_vision')) : '')
-                   + '</span></label>'
+                   + (needConsent
+                       ? '<details class="privacy"><summary><span class="chev">▶</span>' + esc(t('privacy_title')) + '</summary>'
+                         + '<div class="pv">' + esc(t('privacy_body')) + '</div></details>'
+                         + '<label class="consent"><input type="checkbox" id="consentBox"> '
+                         + '<span>' + t('consent')
+                         + (state.model_label && !state.vision_ok ? ' ' + esc(t('consent_vision')) : '')
+                         + '</span></label>'
+                       : '')
                    + (state.last_error
                        ? '<div class="err">' + esc(state.last_error) + '</div>'
                        : '')
@@ -629,13 +638,30 @@
             var btn = document.getElementById('startBtn');
             var cb = document.getElementById('consentBox');
             var cc = document.getElementById('charCount');
-            if (ta && btn && cb) {
-                var sync = function () {
-                    btn.disabled = !(cb.checked && ta.value.trim());
-                    if (cc) cc.textContent = ta.value.length.toLocaleString('en-US') + ' / 2 000';
+            if (ta && btn) {
+                var autosize = function () {
+                    ta.style.height = 'auto';
+                    ta.style.height = Math.min(ta.scrollHeight, 104) + 'px';
                 };
-                cb.onchange = sync;
+                var sync = function () {
+                    btn.disabled = !(ta.value.trim() && (!cb || cb.checked));
+                    if (cc) cc.textContent = ta.value.length.toLocaleString('en-US') + ' / 2 000';
+                    autosize();
+                };
+                if (cb) {
+                    cb.onchange = function () {
+                        if (cb.checked) {
+                            // Consent is remembered — the row disappears
+                            // for good once given.
+                            try { localStorage.setItem('auralyne_ff_consent', '1'); } catch (e) {}
+                            render();
+                        } else {
+                            sync();
+                        }
+                    };
+                }
                 ta.oninput = sync;
+                autosize();
                 body.querySelectorAll('.sug').forEach(function (chip) {
                     chip.onclick = function () {
                         ta.value = chip.getAttribute('data-sug');
