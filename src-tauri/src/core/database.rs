@@ -1052,7 +1052,39 @@ impl Database {
         for t in triggers {
             let _ = conn.execute(&format!("DROP TRIGGER IF EXISTS {}", t), []);
         }
-        let _ = conn.execute("DROP TABLE IF EXISTS messages_fts", []);
+        // Corrupt shadow tables make even DROP TABLE messages_fts fail
+        // ("vtable constructor failed"): drop them explicitly first.
+        for shadow in [
+            "messages_fts_idx",
+            "messages_fts_data",
+            "messages_fts_docsize",
+            "messages_fts_config",
+            "messages_fts_content",
+        ] {
+            let _ = conn.execute(&format!("DROP TABLE IF EXISTS {}", shadow), []);
+        }
+        if conn.execute("DROP TABLE IF EXISTS messages_fts", []).is_err() {
+            // The vtable shell itself is wedged in sqlite_master: only a
+            // schema-level delete removes it. Same transaction keeps the
+            // schema consistent if anything fails halfway.
+            println!("[WORKSPACE] messages_fts vtable drop failed — purging schema row");
+            let _ = conn.execute("PRAGMA writable_schema=ON", []);
+            let purged = conn.execute_batch(
+                "BEGIN IMMEDIATE;
+                 DELETE FROM sqlite_master WHERE name='messages_fts' OR name LIKE 'messages_fts_%';
+                 COMMIT;",
+            );
+            let _ = conn.execute("PRAGMA writable_schema=OFF", []);
+            if purged.is_err() {
+                return;
+            }
+            // writable_schema edits bypass the schema cookie: bump
+            // schema_version or this connection keeps the stale schema
+            // and CREATE VIRTUAL TABLE reports "already exists".
+            if let Ok(v) = conn.query_row("PRAGMA schema_version", [], |r| r.get::<_, i64>(0)) {
+                let _ = conn.execute(&format!("PRAGMA schema_version={}", v + 1), []);
+            }
+        }
         if conn.execute(fts_create, []).is_err() {
             return;
         }
