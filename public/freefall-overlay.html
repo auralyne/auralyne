@@ -233,32 +233,77 @@
     .chatbar button:disabled { opacity: 0.45; cursor: default; }
 
     /* ---------- compose (no task yet) ---------- */
-    .compose { display: flex; flex-direction: column; gap: 12px; padding: 10px 0; }
-    .compose .k {
+    .compose { display: flex; flex-direction: column; gap: 14px; padding: 12px 0 4px; }
+    .q-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .q-sub { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 5px; }
+    .compose textarea {
+        width: 100%; min-height: 84px; resize: none;
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--card); color: var(--text);
+        font: inherit; font-size: 13px; line-height: 1.5; padding: 12px 13px; outline: none;
+    }
+    .compose textarea:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .compose-foot { display: flex; justify-content: flex-end; margin-top: -8px; }
+    .compose-foot .count { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .suggest { display: flex; flex-direction: column; gap: 7px; }
+    .suggest .sk {
         font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
         text-transform: uppercase; color: var(--muted);
     }
-    .compose textarea {
-        width: 100%; min-height: 100px; resize: none;
-        border: 1px solid var(--border); border-radius: 12px;
-        background: var(--card); color: var(--text);
-        font: inherit; font-size: 13px; padding: 11px 13px; outline: none;
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+        border: 1px solid var(--border); border-radius: 999px;
+        background: transparent; color: var(--text);
+        font: inherit; font-size: 11.5px;
+        padding: 6px 12px; cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .compose textarea:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-    .compose .hint { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .chip:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+    .privacy {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+    }
+    .privacy > summary {
+        list-style: none; cursor: pointer;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--muted);
+        display: flex; align-items: center; gap: 7px;
+        user-select: none; -webkit-user-select: none;
+    }
+    .privacy > summary::-webkit-details-marker { display: none; }
+    .privacy > summary .chev { transition: transform 0.18s ease; font-size: 9px; }
+    .privacy[open] > summary .chev { transform: rotate(90deg); }
+    .privacy .pv { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+
     .compose .consent {
-        display: flex; gap: 9px; align-items: flex-start;
-        font-size: 11.5px; color: var(--muted); line-height: 1.45;
+        display: flex; gap: 10px; align-items: flex-start;
+        font-size: 12px; color: var(--text); line-height: 1.5;
         cursor: pointer; user-select: none; -webkit-user-select: none;
+        border: 1px solid var(--border); border-radius: 12px;
+        padding: 11px 13px;
+        background: color-mix(in srgb, var(--accent) 5%, transparent);
     }
-    .compose .consent input { margin-top: 2px; accent-color: var(--accent); }
+    .compose .consent input { margin-top: 2px; accent-color: var(--accent); flex: none; }
+    .compose .consent b { font-weight: 650; }
+
     .primary-btn {
-        border: none; border-radius: 10px;
-        padding: 10px 18px;
-        font-size: 13px; font-weight: 700; color: #fff;
-        background: var(--accent); cursor: pointer; align-self: flex-start;
+        border: none; border-radius: 11px;
+        padding: 12px 18px;
+        font-size: 13.5px; font-weight: 700; color: #fff;
+        background: var(--accent); cursor: pointer; align-self: stretch;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        letter-spacing: 0.01em;
+        box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 30%, transparent);
     }
-    .primary-btn:disabled { opacity: 0.45; cursor: default; }
+    .primary-btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+    .ff-brand {
+        text-align: center; font-size: 10.5px; color: var(--muted);
+        letter-spacing: 0.06em; padding-bottom: 4px;
+    }
+    .enter { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
     /* ---------- confirm ---------- */
     .confirm {
@@ -332,7 +377,7 @@
             <span class="mstate" id="miniState"></span>
         </span>
         <button class="icon-btn" id="miniStop" title="Stop session" style="width:20px;height:20px;font-size:10px;color:var(--danger)">■</button>
-        <span style="font-size:10px;color:var(--muted);padding-right:8px">click to expand</span>
+        <span style="font-size:10px;color:var(--muted);padding-right:8px" id="miniHint"></span>
     </div>
 
 <script>
@@ -354,6 +399,94 @@
         resume_in: 0, model_label: '', vision_ok: false,
         confirm: null
     };
+
+    var LANG = (function () {
+        try {
+            var l = (localStorage.getItem('auralyne_lang') || 'en').toLowerCase();
+            return l.indexOf('fr') === 0 ? 'fr' : 'en';
+        } catch (e) { return 'en'; }
+    })();
+    var I18N = {
+        en: {
+            pill_working: 'Working', pill_waiting: 'Waiting', pill_paused: 'Paused',
+            pill_boot: 'Starting', pill_stopping: 'Stopping', pill_error: 'Error',
+            st_working: 'Working', st_thinking: 'Thinking', st_checking: 'Checking',
+            st_waiting: 'Waiting for you', st_stopped: 'Stopped', st_paused: 'Paused — you’re in control',
+            st_ready: 'Ready', st_getting: 'Getting ready', st_starting: 'Starting',
+            st_stopping: 'Stopping',
+            sub_thinking: 'Analysing your request and the screen…',
+            sub_safety: 'Verifying the next action is safe…',
+            sub_waiting: 'Task finished — give the next instruction below.',
+            sub_stopped: 'The task stopped before finishing.',
+            sub_paused: 'Resuming soon unless you keep using the mouse or keyboard.',
+            sub_ready: 'Describe what Free Fall should do on your screen.',
+            sub_boot: 'Preparing the Free Fall runtime…',
+            sub_starting: 'Connecting to the brain…',
+            sub_stopping: 'Ending the session and releasing control…',
+            sub_reach: 'Reaching the brain…',
+            compose_title: 'What would you like to accomplish?',
+            compose_sub: 'Describe a task and Free Fall takes care of it on your computer.',
+            compose_ph: 'e.g. Open Chrome, look up the latest AI news and summarize it…',
+            suggest_label: 'To get started',
+            sug1: 'Open my browser and look up the latest AI news, then summarize it',
+            sug2: 'Organize the files on my desktop by type',
+            sug3: 'Fill out the form on the current page',
+            sug4: 'Prepare a short document for my presentation',
+            privacy_title: 'How does Free Fall work?',
+            privacy_body: 'Free Fall captures your screen and sends what the model needs to the configured provider. Nothing is kept beyond the current session. You stay in control at all times: move the mouse or press a key and the agent pauses; press Esc twice or STOP and the session ends.',
+            consent: 'I allow Free Fall to <b>capture my screen</b> and send the necessary content to the configured model.',
+            consent_vision: ' and my chosen model may not support vision',
+            start: 'Start Free Fall',
+            not_installed: 'Auralyne Free Fall is not installed.<br>Open <b>Extensions</b> in the Marketplace to install it.',
+            send: 'Send',
+            activity: 'Activity',
+            click_expand: 'click to expand',
+            stop_title: 'Stop session',
+            chat_done: 'Anything else? Give a new instruction…',
+            chat_live: 'New instruction or question…',
+            approve: 'Approve', deny: 'Deny'
+        },
+        fr: {
+            pill_working: 'En cours', pill_waiting: 'En attente', pill_paused: 'En pause',
+            pill_boot: 'Démarrage', pill_stopping: 'Arrêt', pill_error: 'Erreur',
+            st_working: 'En cours', st_thinking: 'En réflexion', st_checking: 'Vérification',
+            st_waiting: 'En attente de vous', st_stopped: 'Arrêté', st_paused: 'En pause — vous avez la main',
+            st_ready: 'Prêt', st_getting: 'Préparation', st_starting: 'Démarrage',
+            st_stopping: 'Arrêt en cours',
+            sub_thinking: 'Analyse de votre demande et de l’écran…',
+            sub_safety: 'Vérification de la prochaine action…',
+            sub_waiting: 'Tâche terminée — donnez la prochaine instruction ci-dessous.',
+            sub_stopped: 'La tâche s’est arrêtée avant la fin.',
+            sub_paused: 'Reprise imminente sauf si vous continuez à utiliser la souris ou le clavier.',
+            sub_ready: 'Décrivez ce que Free Fall doit faire sur votre écran.',
+            sub_boot: 'Préparation de l’environnement Free Fall…',
+            sub_starting: 'Connexion au modèle…',
+            sub_stopping: 'Fermeture de la session et restitution du contrôle…',
+            sub_reach: 'Connexion au modèle…',
+            compose_title: 'Que souhaitez-vous accomplir ?',
+            compose_sub: 'Décrivez une tâche et Free Fall s’en charge sur votre ordinateur.',
+            compose_ph: 'ex. Ouvre Chrome, cherche les dernières actus IA et fais un résumé…',
+            suggest_label: 'Pour commencer',
+            sug1: 'Ouvre mon navigateur et cherche les dernières actus IA, puis fais un résumé',
+            sug2: 'Organise les fichiers de mon bureau par type',
+            sug3: 'Remplis le formulaire de la page actuelle',
+            sug4: 'Prépare un document court pour ma présentation',
+            privacy_title: 'Comment fonctionne Free Fall ?',
+            privacy_body: 'Free Fall capture votre écran et transmet au modèle configuré ce dont il a besoin. Rien n’est conservé au-delà de la session. Vous gardez le contrôle en permanence : bougez la souris ou appuyez sur une touche et l’agent se met en pause ; deux fois Échap ou STOP et la session se termine.',
+            consent: 'J’autorise Free Fall à <b>capturer mon écran</b> et à transmettre les contenus nécessaires au modèle configuré.',
+            consent_vision: ' et mon modèle choisi ne prend peut-être pas en charge la vision',
+            start: 'Démarrer Free Fall',
+            not_installed: 'Auralyne Free Fall n’est pas installé.<br>Ouvrez <b>Extensions</b> dans le Marketplace pour l’installer.',
+            send: 'Envoyer',
+            activity: 'Activité',
+            click_expand: 'cliquer pour agrandir',
+            stop_title: 'Arrêter la session',
+            chat_done: 'Autre chose ? Donnez une nouvelle instruction…',
+            chat_live: 'Nouvelle instruction ou question…',
+            approve: 'Approuver', deny: 'Refuser'
+        }
+    };
+    function t(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
     function esc(s) {
         return String(s == null ? '' : s)
@@ -403,35 +536,30 @@
     // animation pretending to be a state.
     function uiState() {
         var p = state.phase;
-        if (p === 'provisioning') return { pill: 'boot', title: 'Getting ready', sub: state.phase_detail || 'Preparing the Free Fall runtime…' };
-        if (p === 'starting')   return { pill: 'boot', title: 'Starting', sub: state.phase_detail || 'Connecting to the brain…' };
-        if (p === 'stopping')   return { pill: 'stopping', title: 'Stopping', sub: 'Ending the session and releasing control…' };
-        if (p === 'paused')     return { pill: 'paused', title: 'Paused — you’re in control', sub: 'Resuming in ' + state.resume_in + 's unless you keep using the mouse or keyboard.' };
-        if (p !== 'running')    return { pill: 'waiting', title: 'Ready', sub: 'Describe what Free Fall should do on your screen.' };
+        if (p === 'provisioning') return { pill: 'boot', title: t('st_getting'), sub: state.phase_detail || t('sub_boot') };
+        if (p === 'starting')   return { pill: 'boot', title: t('st_starting'), sub: state.phase_detail || t('sub_starting') };
+        if (p === 'stopping')   return { pill: 'stopping', title: t('st_stopping'), sub: t('sub_stopping') };
+        if (p === 'paused')     return { pill: 'paused', title: t('st_paused'), sub: 'Resuming in ' + state.resume_in + 's — ' + t('sub_paused') };
+        if (p !== 'running')    return { pill: 'waiting', title: t('st_ready'), sub: t('sub_ready') };
         // running:
         if (state.task_state === 'done')
-            return { pill: 'waiting', title: 'Waiting for you', sub: 'Task finished — give the next instruction below.' };
-        if (state.task_state === 'failed' || state.task_state === 'stopped')
-            return { pill: 'error', title: 'Stopped', sub: state.last_error || 'The task stopped before finishing.' };
+            return { pill: 'waiting', title: t('st_waiting'), sub: t('sub_waiting') };
+        if (state.task_state === 'failed' || state.task_state === 'stopped' || state.task_state === 'error')
+            return { pill: 'error', title: t('st_stopped'), sub: state.last_error || t('sub_stopped') };
         if (/think/i.test(state.label || ''))
-            return { pill: 'working', title: 'Thinking', cls: 'thinking', sub: 'Analysing your request and the screen…' };
+            return { pill: 'working', title: t('st_thinking'), cls: 'thinking', sub: t('sub_thinking') };
         if (state._safety)
-            return { pill: 'working', title: 'Checking', cls: 'thinking', sub: 'Verifying the next action is safe…' };
+            return { pill: 'working', title: t('st_checking'), cls: 'thinking', sub: t('sub_safety') };
         var doing = state.current_action || state.label;
         if (doing)
-            return { pill: 'working', title: 'Working', sub: humanize(doing) };
-        return { pill: 'working', title: 'Working', cls: 'thinking', sub: 'Reaching the brain…' };
+            return { pill: 'working', title: t('st_working'), sub: humanize(doing) };
+        return { pill: 'working', title: t('st_working'), cls: 'thinking', sub: t('sub_reach') };
     }
-
-    var PILL_LABEL = {
-        working: 'Working', waiting: 'Waiting', paused: 'Paused',
-        boot: 'Starting', stopping: 'Stopping', error: 'Error'
-    };
 
     function render() {
         var u = uiState();
         phasePill.className = 'state-pill ' + u.pill;
-        phaseText.textContent = PILL_LABEL[u.pill] || u.pill;
+        phaseText.textContent = t('pill_' + u.pill) || u.pill;
         stopBtn.style.display = active() && state.phase !== 'stopping' ? '' : 'none';
 
         var h = '';
@@ -445,8 +573,8 @@
             h += '<div class="confirm">'
                + '<div class="q">' + esc(state.confirm.summary) + '</div>'
                + '<div class="row">'
-               + '<button class="approve" id="cfYes">Approve</button>'
-               + '<button class="deny" id="cfNo">Deny</button>'
+               + '<button class="approve" id="cfYes">' + esc(t('approve') || 'Approve') + '</button>'
+               + '<button class="deny" id="cfNo">' + esc(t('deny') || 'Deny') + '</button>'
                + '</div></div>';
             body.innerHTML = h;
             document.getElementById('cfYes').onclick = function () { invoke('freefall_confirm', { approved: true }); };
@@ -456,37 +584,56 @@
 
         if (state.phase === 'idle' || state.phase === '') {
             if (!state.installed) {
-                h += '<div class="empty">Auralyne Free Fall is not installed.<br>'
-                   + 'Open <b>Extensions</b> in the Marketplace to install it.</div>';
+                h += '<div class="empty">' + t('not_installed') + '</div>';
             } else {
                 h += '<div class="compose">'
-                   + '<div class="k">New task</div>'
-                   + '<textarea id="taskInput" placeholder="Describe what the agent should do on your screen…"></textarea>'
-                   + '<div class="hint">The agent watches your screen and acts with real mouse &amp; keyboard input. '
-                   + 'Move your mouse or press a key at any time to take over — it pauses for 15 s, and STOP ends the session.</div>'
+                   + '<div class="q-title">' + esc(t('compose_title')) + '</div>'
+                   + '<div class="q-sub">' + esc(t('compose_sub')) + '</div>'
+                   + '<textarea id="taskInput" maxlength="2000" placeholder="' + esc(t('compose_ph')) + '"></textarea>'
+                   + '<div class="compose-foot"><span class="count" id="charCount">0 / 2 000</span></div>'
+                   + '<div class="suggest"><span class="sk">' + esc(t('suggest_label')) + '</span>'
+                   + '<div class="chips">'
+                   + ['sug1','sug2','sug3','sug4'].map(function (k) {
+                       return '<button class="chip" data-sug="' + esc(t(k)) + '">' + esc(t(k)) + '</button>';
+                   }).join('')
+                   + '</div></div>'
+                   + '<details class="privacy"><summary><span class="chev">▶</span>' + esc(t('privacy_title')) + '</summary>'
+                   + '<div class="pv">' + esc(t('privacy_body')) + '</div></details>'
                    + '<label class="consent"><input type="checkbox" id="consentBox"> '
-                   + 'I understand Free Fall will capture my screen'
-                   + (state.model_label && !state.vision_ok ? ' and my chosen model may not support vision' : '')
-                   + ', and may send screen contents to the configured model provider.</label>'
+                   + t('consent')
+                   + (state.model_label && !state.vision_ok ? esc(t('consent_vision')) : '')
+                   + '</label>'
                    + (state.last_error
                        ? '<div class="err">' + esc(state.last_error) + '</div>'
                        : '')
-                   + '<button class="primary-btn" id="startBtn" disabled>Start Free Fall</button>'
+                   + '<button class="primary-btn" id="startBtn" disabled>▶ ' + esc(t('start')) + '</button>'
+                   + '<div class="ff-brand">Free Fall · Auralyne</div>'
                    + '</div>';
             }
             body.innerHTML = h;
             var ta = document.getElementById('taskInput');
             var btn = document.getElementById('startBtn');
             var cb = document.getElementById('consentBox');
+            var cc = document.getElementById('charCount');
             if (ta && btn && cb) {
-                var sync = function () { btn.disabled = !(cb.checked && ta.value.trim()); };
+                var sync = function () {
+                    btn.disabled = !(cb.checked && ta.value.trim());
+                    if (cc) cc.textContent = ta.value.length.toLocaleString('en-US') + ' / 2 000';
+                };
                 cb.onchange = sync;
                 ta.oninput = sync;
+                body.querySelectorAll('.chip').forEach(function (chip) {
+                    chip.onclick = function () {
+                        ta.value = chip.getAttribute('data-sug');
+                        sync();
+                        ta.focus();
+                    };
+                });
                 btn.onclick = function () {
-                    var t = ta.value.trim();
-                    if (!t || !cb.checked) return;
+                    var t2 = ta.value.trim();
+                    if (!t2 || !cb.checked) return;
                     btn.disabled = true;
-                    invoke('freefall_submit_task', { task: t }).then(function () {
+                    invoke('freefall_submit_task', { task: t2 }).then(function () {
                         btn.disabled = false; sync();
                     }).catch(function () {
                         btn.disabled = false; sync();
@@ -500,7 +647,8 @@
         }
 
         // ---- live session: one state hero, task line, chat, activity ----
-        h += '<div class="hero">'
+        var anim = Date.now() < (state._animUntil || 0) ? ' enter' : '';
+        h += '<div class="hero' + anim + '">'
            + '<div class="state-title' + (u.cls ? ' ' + u.cls : '') + '">' + esc(u.title) + '</div>'
            + '<div class="state-sub">' + esc(u.sub) + '</div>'
            + '</div>';
@@ -531,7 +679,7 @@
             return '<div class="fitem ' + cls + '">' + (label ? '<span class="fk">' + esc(label) + '</span>' : '') + esc(txt) + '</div>';
         }).join('');
         if (feedHtml) {
-            h += '<details class="activity" id="ffActivity"><summary><span class="chev">▶</span>Activity'
+            h += '<details class="activity" id="ffActivity"><summary><span class="chev">▶</span>' + esc(t('activity'))
                + '<span class="count" id="ffCount"></span></summary>'
                + '<div class="feed" id="ffFeed">' + feedHtml + '</div></details>';
         }
@@ -540,12 +688,10 @@
         if (state.phase === 'running' || state.phase === 'paused') {
             var done = state.task_state === 'done';
             h += '<div class="chatbar">'
-               + '<input id="ffChat" placeholder="' + esc(done
-                    ? 'Anything else? Give a new instruction…'
-                    : 'New instruction or question…') + '">'
-               + '<button id="ffSend">Send</button></div>';
+               + '<input id="ffChat" placeholder="' + esc(done ? t('chat_done') : t('chat_live')) + '">'
+               + '<button id="ffSend">' + esc(t('send')) + '</button></div>';
         }
-        if (!h) h = '<div class="empty">Free Fall is running.</div>';
+        if (!h) h = '<div class="empty">Free Fall</div>';
         body.innerHTML = h;
 
         var act = document.getElementById('ffActivity');
@@ -559,9 +705,11 @@
         if (feed && act && act.open) feed.scrollTop = feed.scrollHeight;
         var miniState = document.getElementById('miniState');
         if (miniState) {
-            miniState.textContent = (PILL_LABEL[u.pill] || '') +
+            miniState.textContent = (t('pill_' + u.pill) || '') +
                 (state.task_title ? ' · ' + state.task_title : '');
         }
+        var miniHint = document.getElementById('miniHint');
+        if (miniHint) miniHint.textContent = t('click_expand');
         var chat = document.getElementById('ffChat');
         var send = document.getElementById('ffSend');
         if (chat && send) {
@@ -589,9 +737,14 @@
             var p = e.payload || {};
             var k = p.kind;
             if (k === 'state') {
+                var wasIdle = state.phase === 'idle' || state.phase === '';
                 Object.assign(state, p);
                 state.confirm = null;
                 if (p.phase === 'idle' || p.phase === '') { state._plan = null; state._safety = false; state._feed = []; }
+                // Soft transition compose → session view.
+                if (wasIdle && !['idle', ''].includes(p.phase)) {
+                    state._animUntil = Date.now() + 700;
+                }
                 render();
             } else if (k === 'confirm') {
                 state.confirm = p;
