@@ -957,5 +957,5 @@ export default {
     "Invalid GGUF file": "Archivo GGUF no válido",
     "A llama.cpp update is ready. It will be applied the next time Auralyne starts.": "Hay una actualización de llama.cpp lista. Se aplicará la próxima vez que Auralyne se inicie.",
     "Launch from the input bar": "Lanzar desde la barra de entrada",
-    "Launch Free Fall from the button in the message input": "Inicia Free Fall desde el botón del campo de mensaje",
+    "Launch Auralyne Flow from the button in the message input": "Inicia Auralyne Flow desde el botón del campo de mensaje",
 };

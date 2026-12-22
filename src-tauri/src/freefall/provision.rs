@@ -1,4 +1,4 @@
-//! Extension payload + Python runtime provisioning for Auralyne Free Fall.
+//! Extension payload + Python runtime provisioning for Auralyne Flow.
 //!
 //! Layout under `<plugins>/extensions/auralyne-freefall/`:
 //!   extension.json   — manifest shipped inside the marketplace zip
@@ -23,6 +23,13 @@ use crate::plugins::PluginManager;
 
 pub const EXTENSION_ID: &str = "auralyne-freefall";
 const READY_MARKER: &str = ".auralyne-ready";
+/// Written next to `extensions/` when the user uninstalls Auralyne Flow —
+/// the first-launch auto-installer must never resurrect it.
+const REMOVED_MARKER: &str = ".auralyne-flow-removed";
+/// The extension payload ships INSIDE the app binary (1.4 MB zip) so a
+/// fresh install gets Auralyne Flow without a Marketplace round-trip.
+/// Refresh this file whenever the payload version changes.
+const BUNDLED_ZIP: &[u8] = include_bytes!("../../resources/freefall-extension.zip");
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct ExtensionManifest {
@@ -101,6 +108,74 @@ pub fn runs_dir() -> PathBuf {
 }
 
 // ------------------------------------------------------------------
+// Bundled first-launch install
+// ------------------------------------------------------------------
+
+fn removed_marker() -> PathBuf {
+    PluginManager::global().root().join(REMOVED_MARKER)
+}
+
+/// True once the user uninstalled Auralyne Flow from Extensions — the
+/// bundled installer stays out of the way forever after.
+pub fn was_removed_by_user() -> bool {
+    removed_marker().is_file()
+}
+
+/// Extract the bundled payload into the extensions dir. Runs once per
+/// install: skipped when files already exist (any version — updates stay
+/// a Marketplace concern) or when the user removed the extension.
+/// Synchronous + blocking — call from `spawn_blocking`.
+pub fn ensure_bundled_installed() -> Result<()> {
+    if is_installed_sync() || was_removed_by_user() {
+        return Ok(());
+    }
+    let plugins = PluginManager::global().root();
+    let staging = plugins.join("extensions").join(".freefall-bundled-tmp");
+    let _ = std::fs::remove_dir_all(&staging);
+    std::fs::create_dir_all(&staging)?;
+    let zip_path = plugins.join(".freefall-bundled.zip");
+    std::fs::write(&zip_path, BUNDLED_ZIP)?;
+    let res = crate::runtime::download::extract_zip_safe(&zip_path, &staging)
+        .map_err(|e| anyhow::anyhow!("bundled Auralyne Flow payload: {}", e));
+    let _ = std::fs::remove_file(&zip_path);
+    res?;
+    // Only swap in when the payload looks complete — a half-extracted
+    // staging dir must never masquerade as an install.
+    if !staging.join("extension.json").is_file()
+        || !staging.join("brain").join("pyproject.toml").is_file()
+    {
+        let _ = std::fs::remove_dir_all(&staging);
+        bail!("bundled Auralyne Flow payload is incomplete");
+    }
+    let target = ext_dir();
+    if target.exists() {
+        std::fs::remove_dir_all(&target)?;
+    }
+    std::fs::rename(&staging, &target).or_else(|_| -> Result<()> {
+        // Cross-volume rename can fail — fall back to a copy.
+        copy_dir_all(&staging, &target)?;
+        std::fs::remove_dir_all(&staging)?;
+        Ok(())
+    })?;
+    crate::logging::log_info_backend("[FreeFall] bundled Auralyne Flow installed");
+    Ok(())
+}
+
+fn copy_dir_all(src: &Path, dst: &Path) -> Result<()> {
+    std::fs::create_dir_all(dst)?;
+    for entry in std::fs::read_dir(src)? {
+        let entry = entry?;
+        let to = dst.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_dir_all(&entry.path(), &to)?;
+        } else {
+            std::fs::copy(entry.path(), &to)?;
+        }
+    }
+    Ok(())
+}
+
+// ------------------------------------------------------------------
 // Model resolution — map Auralyne's engine selection onto a Freefall
 // provider spec + environment for the brain process.
 // ------------------------------------------------------------------
@@ -165,7 +240,7 @@ async fn llama_spec(state: &AppState) -> Result<BrainModel> {
             String::new()
         } else {
             format!(
-                "Local model has no usable vision projector ({}). Free Fall needs a vision model — pick an API model with vision or a multimodal GGUF.",
+                "Local model has no usable vision projector ({}). Auralyne Flow needs a vision model — pick an API model with vision or a multimodal GGUF.",
                 vision.reason
             )
         },
@@ -176,7 +251,7 @@ async fn llama_spec(state: &AppState) -> Result<BrainModel> {
             None
         } else {
             Some(format!(
-                "The local model has no vision projector ({}), so Free Fall cannot understand the screen. Pick a vision-capable API model in the model picker, or use a multimodal GGUF with its mmproj.",
+                "The local model has no vision projector ({}), so Auralyne Flow cannot understand the screen. Pick a vision-capable API model in the model picker, or use a multimodal GGUF with its mmproj.",
                 vision.reason
             ))
         },
@@ -195,7 +270,7 @@ async fn api_spec(state: &AppState, provider_id: &str, model_id: &str) -> Result
         && conn.protocol != crate::providers::ApiProtocol::Anthropic
         && conn.protocol != crate::providers::ApiProtocol::Gemini
     {
-        bail!("unsupported protocol for Free Fall");
+        bail!("unsupported protocol for Auralyne Flow");
     }
     let caps = state
         .db
@@ -203,7 +278,7 @@ async fn api_spec(state: &AppState, provider_id: &str, model_id: &str) -> Result
         .map(|m| m.capabilities)
         .unwrap_or_default();
     // Only an explicit "supported" counts: Unknown means the provider
-    // never advertised vision, and Free Fall's planner needs it.
+    // never advertised vision, and Auralyne Flow's planner needs it.
     let vision_ok = matches!(caps.vision, crate::core::CapabilityStatus::Supported);
     let env = match conn.protocol {
         crate::providers::ApiProtocol::OpenAiCompat => vec![
@@ -231,7 +306,7 @@ async fn api_spec(state: &AppState, provider_id: &str, model_id: &str) -> Result
         vision_warning: if vision_ok {
             String::new()
         } else {
-            format!("Model '{}' is not flagged as vision-capable — Free Fall may fail to understand the screen.", model_id)
+            format!("Model '{}' is not flagged as vision-capable — Auralyne Flow may fail to understand the screen.", model_id)
         },
         // API models flagged Unknown may still accept images — warn only.
         vision_blocker: None,
@@ -378,7 +453,7 @@ pub async fn ensure_provisioned(on_progress: impl Fn(&str)) -> Result<()> {
         return Ok(());
     }
     if !is_installed_sync() {
-        bail!("Auralyne Free Fall is not installed — install it from the Marketplace (Extensions).");
+        bail!("Auralyne Flow is not installed — install it from the Marketplace (Extensions).");
     }
     let m = manifest().context("extension manifest unreadable")?;
     let brain = ext_dir().join("brain");
@@ -405,7 +480,7 @@ pub async fn ensure_provisioned(on_progress: impl Fn(&str)) -> Result<()> {
         bail!("venv created but {} is missing", python_exe().display());
     }
 
-    on_progress("Installing the Free Fall brain (first run downloads ~150 MB of dependencies)…");
+    on_progress("Installing the Auralyne Flow brain (first run downloads ~150 MB of dependencies)…");
     let py = python_exe();
     let py_str = py.to_string_lossy().to_string();
     // Prefer the prebuilt wheel shipped in the payload (brain/dist/*.whl):

@@ -1,4 +1,4 @@
-// Auralyne Free Fall — desktop agent extension commands.
+// Auralyne Auralyne Flow — desktop agent extension commands.
 
 export const freefallApi = {
 async freefallStatus() {

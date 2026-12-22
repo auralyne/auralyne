@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auralyne Free Fall</title>
+<title>Auralyne Flow</title>
 <script>
-    // Same theme resolution as splash.html / the main UI. Free Fall keeps
-    // one accent — the Auralyne green — whatever wildlife skin is active.
+    // Same theme resolution as splash.html / the main UI — the accent
+    // follows the user's wildlife species like everywhere else.
     (function () {
         var sel = localStorage.getItem('auralyne_theme');
         if (!sel || sel === 'auto') {
@@ -17,7 +17,20 @@
         }
         document.documentElement.setAttribute(
             'data-theme', sel.indexOf('light') === 0 ? 'light' : 'dark');
-        document.documentElement.style.setProperty('--accent', '#2fbf71');
+        // Mirrors src/decor/wildlife/species.js exactly: missing/invalid
+        // species defaults to butterflies, "off" restores the theme
+        // accent (#8bc176). The Start button and all accents follow the
+        // user's chosen species color.
+        var ACCENTS = {
+            butterflies: '#3287ff', koi: '#f4c42c', dragonflies: '#32dc78',
+            frogs: '#68b84c', jellyfish: '#e838b6', cranes: '#de2a2a',
+            crabs: '#cc5234'
+        };
+        var sp = null;
+        try { sp = localStorage.getItem('auralyne_wildlife'); } catch (e) {}
+        if (sp === null || (sp !== 'off' && !ACCENTS[sp])) sp = 'butterflies';
+        var accent = (sp !== 'off') ? ACCENTS[sp] : '#8bc176';
+        document.documentElement.style.setProperty('--accent', accent);
     })();
 </script>
 <style>
@@ -27,7 +40,7 @@
         --border: rgba(255, 255, 255, 0.07);
         --text: #eceee8;
         --muted: #8a8f83;
-        --accent: #2fbf71;
+        --accent: #8bc176;
         --danger: #e5484d;
         --warn: #d9a41f;
     }
@@ -242,13 +255,26 @@
     .q-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
     .q-sub { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
     .compose textarea {
-        width: 100%; height: auto; min-height: 68px; max-height: 104px;
+        width: 100%; height: auto; min-height: 68px; max-height: 220px;
         flex: none; resize: none; overflow-y: auto;
         border: 1px solid var(--border); border-radius: 10px;
         background: var(--card); color: var(--text);
         font: inherit; font-size: 13px; line-height: 1.5; padding: 10px 12px; outline: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(128,128,128,0.35) transparent;
     }
+    .compose textarea::-webkit-scrollbar { width: 8px; }
+    .compose textarea::-webkit-scrollbar-track { background: transparent; }
+    .compose textarea::-webkit-scrollbar-thumb {
+        background: rgba(128,128,128,0.35); border-radius: 4px;
+    }
+    .compose textarea::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.55); }
     .compose textarea:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .submit-err {
+        font-size: 12px; color: var(--danger); line-height: 1.5;
+        display: none;
+    }
+    .submit-err.show { display: block; }
     .compose-foot { display: flex; justify-content: flex-end; margin-top: -9px; }
     .compose-foot .count { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
@@ -371,7 +397,7 @@
 <body>
     <div class="head" data-tauri-drag-region>
         <img class="logo" src="auralyne-logo.png" alt="">
-        <span class="title">Free Fall</span>
+        <span class="title">Auralyne Flow</span>
         <span class="spacer"></span>
         <span class="state-pill" id="phasePill"><span class="dot"></span><span id="phaseText">idle</span></span>
         <button class="icon-btn" id="hideBtn" title="Hide overlay">–</button>
@@ -381,7 +407,7 @@
     <div class="mini" id="mini">
         <span data-tauri-drag-region style="display:flex;align-items:center;gap:9px;flex:1;min-width:0">
             <span class="mdot"></span>
-            <span class="mtitle">Free Fall</span>
+            <span class="mtitle">Auralyne Flow</span>
             <span class="mstate" id="miniState"></span>
         </span>
         <button class="icon-btn" id="miniStop" title="Stop session" style="width:20px;height:20px;font-size:10px;color:var(--danger)">■</button>
@@ -427,25 +453,25 @@
             sub_waiting: 'Task finished — give the next instruction below.',
             sub_stopped: 'The task stopped before finishing.',
             sub_paused: 'Resuming soon unless you keep using the mouse or keyboard.',
-            sub_ready: 'Describe what Free Fall should do on your screen.',
-            sub_boot: 'Preparing the Free Fall runtime…',
+            sub_ready: 'Describe what Auralyne Flow should do on your screen.',
+            sub_boot: 'Preparing the Auralyne Flow runtime…',
             sub_starting: 'Connecting to the brain…',
             sub_stopping: 'Ending the session and releasing control…',
             sub_reach: 'Reaching the brain…',
             compose_title: 'What would you like to do?',
-            compose_sub: 'Describe it — Free Fall handles the rest on your PC.',
+            compose_sub: 'Describe it — Auralyne Flow handles the rest on your PC.',
             compose_ph: 'e.g. Open Chrome, look up the latest AI news and summarize it…',
             suggest_label: 'Try one',
             sug1: 'Browse the web', sug1t: 'Open my browser and look up the latest AI news, then summarize it',
             sug2: 'Organize files', sug2t: 'Organize the files on my desktop by type',
             sug3: 'Fill out a form', sug3t: 'Fill out the form on the current page',
             sug4: 'Create a document', sug4t: 'Prepare a short document for my presentation',
-            privacy_title: 'How does Free Fall work?',
-            privacy_body: 'Free Fall captures your screen and sends what the model needs to the configured provider. Nothing is kept beyond the current session. You stay in control at all times: move the mouse or press a key and the agent pauses; press Esc twice or STOP and the session ends.',
-            consent: 'I allow Free Fall to <b>capture my screen</b> and send the necessary content to the configured model.',
+            privacy_title: 'How does Auralyne Flow work?',
+            privacy_body: 'Auralyne Flow captures your screen and sends what the model needs to the configured provider. Nothing is kept beyond the current session. You stay in control at all times: move the mouse or press a key and the agent pauses; press Esc twice or STOP and the session ends.',
+            consent: 'I allow Auralyne Flow to <b>capture my screen</b> and send the necessary content to the configured model.',
             consent_vision: ' and my chosen model may not support vision',
-            start: 'Start Free Fall',
-            not_installed: 'Auralyne Free Fall is not installed.<br>Open <b>Extensions</b> in the Marketplace to install it.',
+            start: 'Start Auralyne Flow',
+            not_installed: 'Auralyne Flow is not installed.<br>Open <b>Extensions</b> in the Marketplace to install it.',
             send: 'Send',
             activity: 'Activity',
             click_expand: 'click to expand',
@@ -466,25 +492,25 @@
             sub_waiting: 'Tâche terminée — donnez la prochaine instruction ci-dessous.',
             sub_stopped: 'La tâche s’est arrêtée avant la fin.',
             sub_paused: 'Reprise imminente sauf si vous continuez à utiliser la souris ou le clavier.',
-            sub_ready: 'Décrivez ce que Free Fall doit faire sur votre écran.',
-            sub_boot: 'Préparation de l’environnement Free Fall…',
+            sub_ready: 'Décrivez ce que Auralyne Flow doit faire sur votre écran.',
+            sub_boot: 'Préparation de l’environnement Auralyne Flow…',
             sub_starting: 'Connexion au modèle…',
             sub_stopping: 'Fermeture de la session et restitution du contrôle…',
             sub_reach: 'Connexion au modèle…',
             compose_title: 'Que souhaitez-vous faire ?',
-            compose_sub: 'Décrivez-le — Free Fall s’en charge sur votre PC.',
+            compose_sub: 'Décrivez-le — Auralyne Flow s’en charge sur votre PC.',
             compose_ph: 'ex. Ouvre Chrome, cherche les dernières actus IA et fais un résumé…',
             suggest_label: 'Essayer',
             sug1: 'Naviguer sur le web', sug1t: 'Ouvre mon navigateur et cherche les dernières actus IA, puis fais un résumé',
             sug2: 'Organiser des fichiers', sug2t: 'Organise les fichiers de mon bureau par type',
             sug3: 'Remplir un formulaire', sug3t: 'Remplis le formulaire de la page actuelle',
             sug4: 'Créer un document', sug4t: 'Prépare un document court pour ma présentation',
-            privacy_title: 'Comment fonctionne Free Fall ?',
-            privacy_body: 'Free Fall capture votre écran et transmet au modèle configuré ce dont il a besoin. Rien n’est conservé au-delà de la session. Vous gardez le contrôle en permanence : bougez la souris ou appuyez sur une touche et l’agent se met en pause ; deux fois Échap ou STOP et la session se termine.',
-            consent: 'J’autorise Free Fall à <b>capturer mon écran</b> et à transmettre les contenus nécessaires au modèle configuré.',
+            privacy_title: 'Comment fonctionne Auralyne Flow ?',
+            privacy_body: 'Auralyne Flow capture votre écran et transmet au modèle configuré ce dont il a besoin. Rien n’est conservé au-delà de la session. Vous gardez le contrôle en permanence : bougez la souris ou appuyez sur une touche et l’agent se met en pause ; deux fois Échap ou STOP et la session se termine.',
+            consent: 'J’autorise Auralyne Flow à <b>capturer mon écran</b> et à transmettre les contenus nécessaires au modèle configuré.',
             consent_vision: ' et mon modèle choisi ne prend peut-être pas en charge la vision',
-            start: 'Démarrer Free Fall',
-            not_installed: 'Auralyne Free Fall n’est pas installé.<br>Ouvrez <b>Extensions</b> dans le Marketplace pour l’installer.',
+            start: 'Démarrer Auralyne Flow',
+            not_installed: 'Auralyne Flow n’est pas installé.<br>Ouvrez <b>Extensions</b> dans le Marketplace pour l’installer.',
             send: 'Envoyer',
             activity: 'Activité',
             click_expand: 'cliquer pour agrandir',
@@ -629,8 +655,9 @@
                    + (state.last_error
                        ? '<div class="err">' + esc(state.last_error) + '</div>'
                        : '')
+                   + '<div class="submit-err" id="submitErr"></div>'
                    + '<button class="primary-btn" id="startBtn" disabled>▶ ' + esc(t('start')) + '</button>'
-                   + '<div class="ff-brand">Free Fall · Auralyne</div>'
+                   + '<div class="ff-brand">Auralyne Flow</div>'
                    + '</div>';
             }
             body.innerHTML = h;
@@ -640,8 +667,20 @@
             var cc = document.getElementById('charCount');
             if (ta && btn) {
                 var autosize = function () {
+                    var prevH = ta.clientHeight;
+                    ta.style.maxHeight = 'none';
                     ta.style.height = 'auto';
-                    ta.style.height = Math.min(ta.scrollHeight, 104) + 'px';
+                    var full = Math.max(ta.scrollHeight, 68);
+                    var shown = Math.min(full, 220);
+                    ta.style.height = shown + 'px';
+                    ta.style.maxHeight = '220px';
+                    // Grow/shrink the WINDOW with the input instead of
+                    // clipping: delta between what the text needs and
+                    // what the box currently shows.
+                    var target = Math.min(Math.max(window.innerHeight + (full - prevH), 600), 860);
+                    if (Math.abs(target - window.innerHeight) > 4) {
+                        invoke('freefall_overlay_resize', { height: target });
+                    }
                 };
                 var sync = function () {
                     btn.disabled = !(ta.value.trim() && (!cb || cb.checked));
@@ -671,12 +710,18 @@
                 });
                 btn.onclick = function () {
                     var t2 = ta.value.trim();
-                    if (!t2 || !cb.checked) return;
+                    if (!t2) return;
                     btn.disabled = true;
+                    var errEl = document.getElementById('submitErr');
+                    if (errEl) { errEl.className = 'submit-err'; errEl.textContent = ''; }
                     invoke('freefall_submit_task', { task: t2 }).then(function () {
                         btn.disabled = false; sync();
-                    }).catch(function () {
+                    }).catch(function (err) {
                         btn.disabled = false; sync();
+                        if (errEl) {
+                            errEl.textContent = String(err && err.message ? err.message : err);
+                            errEl.className = 'submit-err show';
+                        }
                     });
                 };
                 ta.addEventListener('keydown', function (e) {
@@ -731,7 +776,7 @@
                + '<input id="ffChat" placeholder="' + esc(done ? t('chat_done') : t('chat_live')) + '">'
                + '<button id="ffSend">' + esc(t('send')) + '</button></div>';
         }
-        if (!h) h = '<div class="empty">Free Fall</div>';
+        if (!h) h = '<div class="empty">Auralyne Flow</div>';
         body.innerHTML = h;
 
         var act = document.getElementById('ffActivity');

@@ -1,4 +1,4 @@
-//! Auralyne Free Fall — desktop agent extension ("observe, understand, act").
+//! Auralyne Flow — desktop agent extension ("observe, understand, act").
 //!
 //! Integrates the MIT-licensed Freefall project
 //! (github.com/walidboulanouar/freefall) as a marketplace extension:

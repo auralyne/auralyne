@@ -1,4 +1,4 @@
-//! The Free Fall overlay window: transparent, always-on-top, draggable,
+//! The Auralyne Flow overlay window: transparent, always-on-top, draggable,
 //! skip-taskbar. Loads `freefall-overlay.html` from the frontend dist —
 //! same mechanism as the startup splash (`launcher.rs`).
 
@@ -39,7 +39,7 @@ pub fn show(app: &AppHandle) -> Result<()> {
         OVERLAY_LABEL,
         tauri::WindowUrl::App("freefall-overlay.html".into()),
     )
-    .title("Auralyne Free Fall")
+    .title("Auralyne Flow")
     .inner_size(DEFAULT_W as f64, DEFAULT_H as f64)
     .min_inner_size(300.0, COMPACT_H as f64 + 8.0)
     .decorations(false)
@@ -129,6 +129,26 @@ pub fn set_compact(app: &AppHandle, compact: bool) {
         }
         *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(false);
     }
+}
+
+/// Grow/shrink the window for the compose input — the task textarea
+/// asks for more room as the user types multi-line instructions. The
+/// bottom edge stays anchored so the bar doesn't jump around the corner.
+pub fn resize_height(app: &AppHandle, height: f64) {
+    let Some(w) = app.get_window(OVERLAY_LABEL) else { return };
+    // The webview reports CSS pixels; window APIs want physical ones.
+    let scale = w.scale_factor().unwrap_or(1.0);
+    let h = (height * scale).round().clamp(420.0, 920.0 * scale) as u32;
+    let size = w.inner_size().unwrap_or(PhysicalSize::new(DEFAULT_W, DEFAULT_H));
+    if (size.height as i32 - h as i32).abs() <= 4 {
+        return;
+    }
+    let pos = w.outer_position().unwrap_or(PhysicalPosition::new(0, 0));
+    let _ = w.set_size(PhysicalSize::new(size.width, h));
+    let _ = w.set_position(PhysicalPosition::new(
+        pos.x,
+        pos.y + (size.height as i32 - h as i32),
+    ));
 }
 
 /// Compact-bar click: expand now and stay expanded until the session

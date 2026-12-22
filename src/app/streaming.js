@@ -98,7 +98,7 @@ export class StreamingMethods {
     setupStreaming() {
         // Listen for streaming chunks from backend
         if (window.__TAURI__) {
-            // A Free Fall session ended: its recap was written into a
+            // A Auralyne Flow session ended: its recap was written into a
             // conversation — refresh the list and open it so the user lands
             // on the agent's report instead of a bare home screen.
             window.__TAURI__.event.listen('freefall-session-finished', async (event) => {

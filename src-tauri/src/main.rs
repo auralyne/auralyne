@@ -600,6 +600,7 @@ fn main() {
                 freefall::commands::freefall_open_overlay,
                 freefall::commands::freefall_hide_overlay,
                 freefall::commands::freefall_expand_overlay,
+                freefall::commands::freefall_overlay_resize,
                 freefall::commands::freefall_send_text,
                 model::discover_models,
                 model::select_model,
@@ -1094,6 +1095,19 @@ fn main() {
                 });
             }
 
+            // Auralyne Flow ships inside the binary — drop the payload into
+            // the extensions dir on first launch so it works without a
+            // Marketplace trip. Skipped forever once the user uninstalls it.
+            // File copy only; the ~150 MB Python runtime still provisions
+            // lazily on the first session start.
+            #[cfg(windows)]
+            tauri::async_runtime::spawn(async move {
+                let _ = tokio::task::spawn_blocking(|| {
+                    crate::freefall::provision::ensure_bundled_installed()
+                })
+                .await;
+            });
+
             let window = app.get_window("main").unwrap();
             window_corners::apply(&window);
             if launcher::disabled() {
@@ -1309,6 +1323,7 @@ fn main() {
             freefall::commands::freefall_open_overlay,
             freefall::commands::freefall_hide_overlay,
             freefall::commands::freefall_expand_overlay,
+            freefall::commands::freefall_overlay_resize,
             freefall::commands::freefall_send_text,
             model::discover_models,
             model::select_model,

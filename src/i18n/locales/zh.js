@@ -957,5 +957,5 @@ export default {
     "Invalid GGUF file": "无效的 GGUF 文件",
     "A llama.cpp update is ready. It will be applied the next time Auralyne starts.": "llama.cpp 更新已就绪，将在下次启动 Auralyne 时应用。",
     "Launch from the input bar": "从输入栏启动",
-    "Launch Free Fall from the button in the message input": "从消息输入框中的按钮启动 Free Fall",
+    "Launch Auralyne Flow from the button in the message input": "从消息输入框中的按钮启动 Auralyne Flow",
 };

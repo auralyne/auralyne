@@ -1,6 +1,6 @@
 //! Session → Auralyne conversation history (Phase 5).
 //!
-//! When a Free Fall session ends, its structured events become a normal
+//! When a Auralyne Flow session ends, its structured events become a normal
 //! Auralyne conversation: the task as the user message, then a readable
 //! assistant recap (objective, actions, interruptions, result). No screen
 //! captures are stored — events carry text only.
@@ -19,7 +19,7 @@ use super::state::{FreefallManager, SessionEvent};
 /// readable: objective, notable actions, interruptions, outcome.
 fn summarize(events: &[SessionEvent], task_text: &str, outcome: &str) -> String {
     let mut out = String::new();
-    out.push_str("**Free Fall session** — desktop agent run.\n\n");
+    out.push_str("**Auralyne Flow session** — desktop agent run.\n\n");
 
     // Collect the meaningful lines in order.
     let mut actions: Vec<String> = Vec::new();
@@ -170,7 +170,7 @@ fn assistant_message(events: &[SessionEvent], outcome: &str) -> String {
     };
     let mut msg = format!("free fall: {}\n\n", headline);
     msg.push_str(&format!(
-        "<details>\n<summary>Free Fall run — {} action(s)</summary>\n\n",
+        "<details>\n<summary>Auralyne Flow run — {} action(s)</summary>\n\n",
         action_count
     ));
     msg.push_str(&summarize(events, &first_task, outcome));
@@ -197,9 +197,9 @@ fn conversation_title(task_text: &str) -> String {
         .take(60)
         .collect::<String>();
     if first.is_empty() {
-        "Free Fall session".to_string()
+        "Auralyne Flow session".to_string()
     } else {
-        format!("Free Fall — {}", first)
+        format!("Auralyne Flow — {}", first)
     }
 }
 

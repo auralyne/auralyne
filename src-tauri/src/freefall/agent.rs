@@ -181,7 +181,7 @@ fn brain_command(python: &PathBuf, port: u16, token: &str, model: &BrainModel) -
 /// Run one brain `tool.call` through Auralyne's own tool stack. Today the
 /// only tool is `shell` → the same `run_command` executor the chat uses,
 /// so the permission gate (denylist, Ask/Standard/Bypass, grants) applies
-/// unchanged. `conv_id` scopes approvals/grants to the Free Fall
+/// unchanged. `conv_id` scopes approvals/grants to the Auralyne Flow
 /// conversation created for this session.
 async fn run_tool_call(
     exec: &Arc<crate::core::ToolExecutor>,
@@ -225,10 +225,10 @@ pub async fn start_session(
 ) -> Result<()> {
     let mgr = FreefallManager::global();
     if mgr.is_active() {
-        bail!("Auralyne Free Fall is already running.");
+        bail!("Auralyne Flow is already running.");
     }
     if !provision::is_installed_sync() {
-        bail!("Auralyne Free Fall is not installed — install it from the Marketplace (Extensions).");
+        bail!("Auralyne Flow is not installed — install it from the Marketplace (Extensions).");
     }
 
     // Local engine: resolve_model awaits ensure_server_running — a
@@ -273,11 +273,11 @@ pub async fn start_session(
         .await?;
     }
 
-    mgr.set_phase(Phase::Starting, "Starting the Free Fall brain…");
+    mgr.set_phase(Phase::Starting, "Starting the Auralyne Flow brain…");
 
     let python = provision::brain_python();
     if !python.is_file() {
-        bail!("Free Fall brain is not provisioned ({} missing) — try installing the extension again.", python.display());
+        bail!("Auralyne Flow brain is not provisioned ({} missing) — try installing the extension again.", python.display());
     }
 
     let port = free_port()?;
@@ -368,7 +368,7 @@ pub async fn start_session(
                 }
             }
         })
-        .context("cannot spawn the Free Fall session thread")?;
+        .context("cannot spawn the Auralyne Flow session thread")?;
 
     Ok(())
 }
@@ -390,7 +390,7 @@ fn run_client_thread(
     let outcome = {
         let _ = (&app, &db, &plan, brain);
         Err(anyhow::anyhow!(
-            "Auralyne Free Fall currently supports Windows only."
+            "Auralyne Flow currently supports Windows only."
         ))
     };
 
@@ -497,7 +497,7 @@ fn run_windows_session(
     // The Auralyne conversation this session writes into: created up front
     // so tool-call approvals and the final recap attach to it.
     let conv_title = format!(
-        "Free Fall — {}",
+        "Auralyne Flow — {}",
         plan.task_text.lines().next().unwrap_or("").trim().chars().take(60).collect::<String>()
     );
     if let Ok(id) = db.create_conversation(&conv_title, &provision::model_label_sync()) {

@@ -1,4 +1,4 @@
-//! Tauri commands for Auralyne Free Fall.
+//! Tauri commands for Auralyne Flow.
 //!
 //! The agent stack (agent/provision/overlay/state/history) is Windows-only.
 //! On other platforms this module still registers the same command names as
@@ -38,7 +38,7 @@ pub async fn freefall_check_runtime() -> Result<Status, String> {
         return Err("not_installed".into());
     }
     let mgr = FreefallManager::global();
-    mgr.set_phase(Phase::Provisioning, "Checking the Free Fall runtime…");
+    mgr.set_phase(Phase::Provisioning, "Checking the Auralyne Flow runtime…");
     let res = provision::ensure_provisioned(|msg| {
         mgr.set_phase(Phase::Provisioning, msg);
     })
@@ -55,7 +55,7 @@ pub async fn freefall_check_runtime() -> Result<Status, String> {
     }
 }
 
-/// Start a Free Fall session. `task` is optional — when empty the overlay
+/// Start a Auralyne Flow session. `task` is optional — when empty the overlay
 /// stays on its consent/task screen and the session only begins after the
 /// user submits the task from the overlay (`freefall_submit_task`).
 #[cfg(windows)]
@@ -142,6 +142,14 @@ pub fn freefall_expand_overlay(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Resize the overlay height (compose input autogrow). Width untouched.
+#[cfg(windows)]
+#[tauri::command]
+pub fn freefall_overlay_resize(app: AppHandle, height: f64) -> Result<(), String> {
+    overlay::resize_height(&app, height);
+    Ok(())
+}
+
 /// Send a follow-up instruction to the live session: the brain stops any
 /// running task and starts this one (input.text.append). Works both while
 /// a task runs and after it finished — the session stays alive for chat.
@@ -155,7 +163,7 @@ pub fn freefall_send_text(text: String) -> Result<bool, String> {
     if FreefallManager::global().send_user_text(t) {
         Ok(true)
     } else {
-        Err("no active Free Fall session".into())
+        Err("no active Auralyne Flow session".into())
     }
 }
 
@@ -183,19 +191,28 @@ pub async fn uninstall_extension(id: &str) -> Result<()> {
     if dir.exists() {
         std::fs::remove_dir_all(&dir)?;
     }
+    // Remember the user's choice: the bundled first-launch installer must
+    // not silently bring Auralyne Flow back on the next start.
+    #[cfg(windows)]
+    if id == provision::EXTENSION_ID {
+        let marker = crate::plugins::PluginManager::global()
+            .root()
+            .join(".auralyne-flow-removed");
+        let _ = std::fs::write(marker, b"removed");
+    }
     Ok(())
 }
 
 // ------------------------------------------------------------------
 // Non-Windows stubs
 // ------------------------------------------------------------------
-// Free Fall's agent stack only exists on Windows. Keeping these command
+// Auralyne Flow's agent stack only exists on Windows. Keeping these command
 // names registered off-Windows lets the UI surface a clear error instead
 // of an "unknown command" invoke failure.
 
 #[cfg(not(windows))]
 fn unsupported_error() -> String {
-    "Free Fall requires Windows".to_string()
+    "Auralyne Flow requires Windows".to_string()
 }
 
 #[cfg(not(windows))]
@@ -274,6 +291,12 @@ pub fn freefall_hide_overlay(_app: AppHandle) -> Result<(), String> {
 #[cfg(not(windows))]
 #[tauri::command]
 pub fn freefall_expand_overlay(_app: AppHandle) -> Result<(), String> {
+    Ok(())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_overlay_resize(_app: AppHandle, _height: f64) -> Result<(), String> {
     Ok(())
 }
 

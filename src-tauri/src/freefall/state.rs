@@ -1,4 +1,4 @@
-//! Shared state for the Free Fall session: phase machine, pending
+//! Shared state for the Auralyne Flow session: phase machine, pending
 //! confirmations, event log for history, and the stop flag shared with
 //! the session thread.
 

@@ -204,7 +204,7 @@ export class SidebarMethods {
             else ffBtn?.classList.add('hidden');
         });
 
-        // Free Fall composer button: opens the agent overlay when the
+        // Auralyne Flow composer button: opens the agent overlay when the
         // extension is installed, otherwise deep-links to the Marketplace
         // Extensions view where the payload can be downloaded.
         document.getElementById('freefall-button')?.addEventListener('click', async () => {

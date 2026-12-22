@@ -11,12 +11,31 @@ import ffRunningImg from '../assets/whatsnew/ff-running.png';
 import ffCompactImg from '../assets/whatsnew/ff-compact.png';
 
 export const WHATSNEW_RELEASES = {
+    '0.1.68': {
+        pages: [
+            {
+                title: 'Auralyne Flow — your desktop agent, built in',
+                body: [
+                    'Auralyne Flow drives your whole screen: it watches, plans and acts with real mouse and keyboard input while you keep the final say. Describe a task in plain language — "organize my downloads", "fill out this form" — and it opens apps, fills forms and browses the web for you.',
+                    'It comes with Auralyne: no install step, no Marketplace detour — it is already there on first launch. It runs on the model you already use, local or API, and stays alive between tasks so you can just type the next instruction.',
+                ],
+                image: ffComposeImg,
+            },
+            {
+                title: 'Small touches, solid feel',
+                body: [
+                    'The input box grows with what you type — multi-line instructions expand the window instead of clipping, with a styled scrollbar.',
+                    'The Start button wears your accent color, and errors finally show up: if something goes wrong, the message appears right under the button instead of silently doing nothing.',
+                ],
+            },
+        ],
+    },
     '0.1.67': {
         pages: [
             {
-                title: 'Free Fall: a desktop agent, built in',
+                title: 'Auralyne Flow: a desktop agent, built in',
                 body: [
-                    'Free Fall is a new extension that drives your whole screen — it watches, plans and acts with real mouse and keyboard input while you keep the final say. Describe a task in plain language and it opens apps, fills forms, organizes files and browses the web for you.',
+                    'Auralyne Flow is a new extension that drives your whole screen — it watches, plans and acts with real mouse and keyboard input while you keep the final say. Describe a task in plain language and it opens apps, fills forms, organizes files and browses the web for you.',
                     'It runs on the model you already use: fully local with llama.cpp, or any connected API provider. The session stays alive after each task — just type the next instruction in the chat bar and it keeps going.',
                 ],
                 image: ffComposeImg,
@@ -24,7 +43,7 @@ export const WHATSNEW_RELEASES = {
             {
                 title: 'Multi-monitor and per-task history',
                 body: [
-                    'Free Fall now sees every display at once: all monitors are composited into a single frame, so the agent can work across screens with pixel-accurate clicks — no more blind spots on the second monitor.',
+                    'Auralyne Flow now sees every display at once: all monitors are composited into a single frame, so the agent can work across screens with pixel-accurate clicks — no more blind spots on the second monitor.',
                     'Each task gets its own reply in your chat history with a collapsible action log, so multi-step sessions read like a real conversation instead of one merged recap.',
                 ],
             },
@@ -40,7 +59,7 @@ export const WHATSNEW_RELEASES = {
             {
                 title: 'Under the hood',
                 body: [
-                    'Reasoning models no longer stall Free Fall: empty reasoning-only replies are retried as feedback instead of killing the task, and thinking can be disabled per session.',
+                    'Reasoning models no longer stall Auralyne Flow: empty reasoning-only replies are retried as feedback instead of killing the task, and thinking can be disabled per session.',
                     'Fixed a corrupted search index that could disable message search after an unclean shutdown — the database now repairs itself.',
                 ],
                 image: ffCompactImg,

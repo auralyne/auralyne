@@ -34,11 +34,11 @@ Auralyne is a desktop app that puts a genuinely capable AI assistant on your com
 
 You get a real workspace, not just a chat box: the assistant can read and edit your files, search your projects, attach documents, and connect to external tools when you ask it to. There's even a little pixel-art companion that reacts to your conversations if you feel like having one around.
 
-## Meet Free Fall
+## Meet Auralyne Flow
 
-Free Fall is the part people don't expect: a built-in desktop agent that *does things* for you.
+Auralyne Flow is the part people don't expect: a built-in desktop agent that *does things* for you.
 
-Describe a task in plain words — "organize my downloads", "fill out this form", "research this and write a summary" — and Free Fall watches your screen, plans the steps, and carries them out with real mouse and keyboard input. It sees all your monitors at once, keeps working after each task until you tell it to stop, and writes a clean summary of everything it did into your chat history.
+Describe a task in plain words — "organize my downloads", "fill out this form", "research this and write a summary" — and Auralyne Flow watches your screen, plans the steps, and carries them out with real mouse and keyboard input. It sees all your monitors at once, keeps working after each task until you tell it to stop, and writes a clean summary of everything it did into your chat history.
 
 A few things worth knowing:
 
@@ -48,7 +48,7 @@ A few things worth knowing:
 - **It's open source too.** The agent core and its Python brain ship under the MIT license, same as the app.
 
 <p align="center">
-  <img width="100%" alt="Free Fall overlay" src="docs/assets/freefall.png" />
+  <img width="100%" alt="Auralyne Flow overlay" src="docs/assets/freefall.png" />
 </p>
 
 ## What it can do
@@ -68,7 +68,7 @@ A few things worth knowing:
 
 ## Try it
 
-Grab an installer for your platform using the buttons above, open Auralyne, pick a model in the Marketplace (it downloads itself), and start chatting. Free Fall lives in the Extensions panel whenever you want it.
+Grab an installer for your platform using the buttons above, open Auralyne, pick a model in the Marketplace (it downloads itself), and start chatting. Auralyne Flow lives in the Extensions panel whenever you want it.
 
 Curious how it works inside? The architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -108,7 +108,7 @@ cd src-tauri && cargo test       # Rust test suite
 ```
 src/               Frontend — app core, UI components, services
 src-tauri/         Rust backend — commands, database, inference, MCP runtime
-release/content/   Catalog payloads shipped to the Marketplace (incl. Free Fall)
+release/content/   Catalog payloads shipped to the Marketplace (incl. Auralyne Flow)
 tools/             Catalog & skills build pipeline
 scripts/           Dev tooling
 ```
@@ -117,7 +117,7 @@ scripts/           Dev tooling
 
 ## License
 
-[MIT](LICENSE). Auralyne, the Free Fall agent core and its brain are all MIT-licensed; every third-party component is credited in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+[MIT](LICENSE). Auralyne, the Auralyne Flow agent core and its brain are all MIT-licensed; every third-party component is credited in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Support
 
