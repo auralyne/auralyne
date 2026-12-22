@@ -12,63 +12,34 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe"><kbd>&nbsp;Windows&nbsp;</kbd></a>&nbsp;
-  <a href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-arm64-portable.zip"><kbd>&nbsp;Windows ARM64&nbsp;</kbd></a>&nbsp;
-  <a href="https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage"><kbd>&nbsp;Linux&nbsp;</kbd></a>&nbsp;
-  <a href="https://github.com/auralyne/auralyne/releases/latest/download/auralyne-linux-arm64.AppImage"><kbd>&nbsp;Linux ARM64&nbsp;</kbd></a>&nbsp;
-  <a href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-macOS-arm64.dmg"><kbd>&nbsp;macOS&nbsp;</kbd></a>
-</p>
-
-<p align="center">
-  <sub>All releases on <a href="https://github.com/auralyne/auralyne/releases">GitHub Releases</a> ·
-  Linux also ships as <code>.deb</code> and <code>.rpm</code></sub>
-</p>
-
-<p align="center">
   <img width="100%" alt="Auralyne screenshot" src="docs/assets/screenshot.png" />
 </p>
 
-## What is this?
+## Get it
 
-Auralyne is a desktop app that puts a genuinely capable AI assistant on your computer. Instead of sending your questions to someone else's server, it runs open-weight models right on your hardware — and once they're downloaded, everything works offline.
+Each link grabs the latest release automatically:
 
-You get a real workspace, not just a chat box: the assistant can read and edit your files, search your projects, attach documents, and connect to external tools when you ask it to. There's even a little pixel-art companion that reacts to your conversations if you feel like having one around.
+- **[Windows (x64)](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe)** — classic installer
+- **[Windows ARM64](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-arm64-portable.zip)** — portable zip
+- **[Linux](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage)** — AppImage (`.deb` and `.rpm` on the [releases page](https://github.com/auralyne/auralyne/releases))
+- **[Linux ARM64](https://github.com/auralyne/auralyne/releases/latest/download/auralyne-linux-arm64.AppImage)** — AppImage
+- **[macOS (Apple Silicon)](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-macOS-arm64.dmg)** — disk image
 
-## Meet Auralyne Flow
+## What it does
 
-Auralyne Flow is the part people don't expect: a built-in desktop agent that *does things* for you.
+- **Sets up models for you.** The Marketplace recommends models and quants that actually fit your GPU and RAM, downloads them, and warns *before* you pick something your machine can't handle. The right llama.cpp runtime for your hardware is fetched automatically and swapped in live — no restarts.
+- **Keeps long conversations sharp.** When a chat grows too big for the context window, Auralyne compacts it automatically — a summary carries the important parts forward instead of losing the thread.
+- **Works offline.** It detects your connection at startup: internet features hide when you're offline and come back on their own. Local models, files and tools don't care either way.
+- **Gets real work done.** Reads, searches, creates and edits files in your projects; attaches PDFs, DOCX, EPUB, PPTX; searches the web; connects GitHub, Google Workspace, Notion, Figma, Blender and dozens more through MCP connectors, skills and plugins.
+- **Stays on your machine.** Prompts and files never leave your computer with local models. Everything lives on disk, remote providers are opt-in, and there's no account, telemetry or subscription.
 
-Describe a task in plain words — "organize my downloads", "fill out this form", "research this and write a summary" — and Auralyne Flow watches your screen, plans the steps, and carries them out with real mouse and keyboard input. It sees all your monitors at once, keeps working after each task until you tell it to stop, and writes a clean summary of everything it did into your chat history.
+## And then there's Auralyne Flow
 
-A few things worth knowing:
-
-- **You stay in control.** Touch the mouse or keyboard and it pauses; Esc twice or STOP and it's done. The overlay shrinks to a small bar while it waits for you, and pops back when there's work.
-- **It asks before risky moves.** Sensitive actions go through a confirmation, and screen-capture consent only appears when your content would actually leave the machine — fully local models never see it.
-- **It uses the model you already picked.** Run it on a local GGUF through llama.cpp, or plug in any supported API provider.
-- **It's open source too.** The agent core and its Python brain ship under the MIT license, same as the app.
-
-<p align="center">
-  <img width="100%" alt="Auralyne Flow overlay" src="docs/assets/freefall.png" />
-</p>
-
-## What it can do
-
-- **Chat with strong local models** — browse, download and pick models from the built-in Marketplace; the app fetches the right llama.cpp runtime for your GPU automatically
-- **Work on real files** — the agent reads, searches, creates and edits files in your projects, with backups and version history
-- **Read your documents** — PDF, DOCX, EPUB, PPTX and more, attached straight into the conversation
-- **Connect your tools** — GitHub, Google Workspace, Notion, Figma, Blender and dozens more via MCP connectors, plus installable skills and plugins
-- **Run on what you have** — integrated GPUs work fine, discrete GPUs are faster; the app warns you *before* you download a model your machine can't handle
-
-## Your stuff stays yours
-
-- Local models mean prompts and files never leave your machine
-- Everything is stored locally — conversations, settings, the works
-- Remote providers and connectors are opt-in, and only see what you send them
-- No account, no telemetry, no subscription
+When chatting isn't enough, Auralyne Flow takes the wheel: a desktop agent that watches your screen and carries out real tasks with actual mouse and keyboard input — while you stay in control. It started life as the open-source [Free Fall](https://github.com/walidboulanouar/freefall) project and has been reworked and adapted for Auralyne, with its agent core and Python brain shipped under the same MIT license.
 
 ## Try it
 
-Grab an installer for your platform using the buttons above, open Auralyne, pick a model in the Marketplace (it downloads itself), and start chatting. Auralyne Flow lives in the Extensions panel whenever you want it.
+Grab an installer above, open Auralyne, pick a model in the Marketplace (it downloads itself), and start chatting.
 
 Curious how it works inside? The architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
