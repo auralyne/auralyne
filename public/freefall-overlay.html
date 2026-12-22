@@ -178,6 +178,24 @@
     }
     .card .v { font-size: 12.5px; line-height: 1.45; }
     .card .v.muted { color: var(--muted); font-style: italic; }
+    .card .v.thinking { animation: ffThink 1.1s ease-in-out infinite; }
+    @keyframes ffThink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .plan {
+        display: flex; flex-direction: column; gap: 3px;
+        max-height: 140px; overflow-y: auto;
+    }
+    .plan::-webkit-scrollbar { width: 5px; }
+    .plan::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 3px; }
+    .pline {
+        font-family: ui-monospace, Consolas, "Courier New", monospace;
+        font-size: 11.5px; line-height: 1.4;
+        color: var(--muted);
+        white-space: pre-wrap; word-break: break-word;
+    }
+    .safety-line {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 12px; color: var(--muted);
+    }
 
     .say {
         border-left: 3px solid var(--accent);
@@ -310,6 +328,7 @@
         task_title: '', task_state: '',
         label: '', label_detail: '',
         current_action: '', last_say: '', last_error: '',
+        _plan: null, _safety: false,
         resume_in: 0, model_label: '', vision_ok: false,
         confirm: null
     };
@@ -424,13 +443,25 @@
                + '</div>';
         }
 
+        // Safety gate running on the current command batch
+        if (state._safety) {
+            h += '<div class="card"><div class="safety-line"><span class="spinner"></span>'
+               + 'Safety check — verifying the next action…</div></div>';
+        }
+
         // What it's doing
         if (state.label || state.label_detail) {
-            h += '<div class="card"><div class="k">Now</div><div class="v">'
+            var thinking = /think/i.test(state.label || '');
+            h += '<div class="card"><div class="k">Now</div><div class="v' + (thinking ? ' thinking' : '') + '">'
                + esc(state.label) + (state.label_detail ? ' — ' + esc(state.label_detail) : '') + '</div></div>';
         }
         if (state.current_action) {
             h += '<div class="card"><div class="k">Action</div><div class="v">' + esc(state.current_action) + '</div></div>';
+        }
+        if (state._plan && state._plan.length) {
+            h += '<div class="card"><div class="k">Plan</div><div class="plan">'
+               + state._plan.map(function (l) { return '<div class="pline">' + esc(l) + '</div>'; }).join('')
+               + '</div></div>';
         }
         if (state.last_say) {
             h += '<div class="say">' + esc(state.last_say) + '</div>';
@@ -456,6 +487,7 @@
             if (k === 'state') {
                 Object.assign(state, p);
                 state.confirm = null;
+                if (p.phase === 'idle' || p.phase === '') { state._plan = null; state._safety = false; }
                 render();
             } else if (k === 'confirm') {
                 state.confirm = p;
@@ -464,7 +496,14 @@
                 state.confirm = null;
                 render();
             } else if (k === 'event') {
-                // fine-grained updates: refresh status
+                // Structured session events: latest command batch → Plan
+                // card; safety gate transitions → transient chip.
+                var d = (p.detail && p.detail.kind) ? p.detail : null;
+                if (d && d.kind === 'commands' && d.detail && d.detail.lines) {
+                    state._plan = d.detail.lines.slice(0, 14);
+                } else if (d && d.kind === 'safety' && d.detail) {
+                    state._safety = d.detail.state === 'started';
+                }
                 refresh();
             } else if (k === 'user') {
                 refresh();

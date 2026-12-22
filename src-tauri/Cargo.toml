@@ -1,6 +1,6 @@
 [package]
 name = "auralyne-chatbot"
-version = "0.1.65"
+version = "0.1.66"
 description = "Auralyne Local AI Chatbot"
 authors = ["Auralyne contributors"]
 license = "MIT"
@@ -59,7 +59,7 @@ image = "0.24.9"
 
 # GPU detection (Windows-specific)
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.58", features = ["Win32_Security_Credentials", "Win32_Foundation", "Win32_Graphics_Dxgi", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation"] }
+windows = { version = "0.58", features = ["Win32_Security_Credentials", "Win32_Security", "Win32_Foundation", "Win32_Graphics_Dxgi", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Pipes"] }
 keyring = { version = "3", default-features = false, features = ["windows-native"] }
 
 # Freefall desktop agent ("Auralyne Free Fall") — vendored MIT crates from

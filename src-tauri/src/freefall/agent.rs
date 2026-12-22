@@ -77,16 +77,16 @@ fn brain_command(python: &PathBuf, port: u16, token: &str, model: &BrainModel) -
     .env("FREEFALL_RUNS_DIR", provision::runs_dir())
     .env("PYTHONIOENCODING", "utf-8")
     .env("PYTHONUTF8", "1")
+    // When `python` is the base interpreter (brain_python), this makes it
+    // adopt the venv — same effect as running the venv redirector, but
+    // without the redirector's extra child process and console window.
+    .env("__PYVENV_LAUNCHER__", provision::python_exe())
     .stdin(Stdio::null())
     .stdout(Stdio::piped())
     .stderr(Stdio::piped());
     // python.exe is a console binary — keep its window hidden; the app
     // is GUI-subsystem so a console would pop up on every launch.
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
-    }
+    crate::core::shell::no_console(&mut cmd);
     for (k, v) in &model.env {
         cmd.env(k, v);
     }
@@ -107,6 +107,20 @@ pub async fn start_session(
     }
     if !provision::is_installed_sync() {
         bail!("Auralyne Free Fall is not installed — install it from the Marketplace (Extensions).");
+    }
+
+    // Local engine: resolve_model awaits ensure_server_running — a
+    // minutes-long model load for big GGUFs. Show progress on the overlay
+    // instead of leaving the compose screen looking dead.
+    let engine_is_local = matches!(
+        state.db.get_engine_selection().map(|s| s.kind),
+        Ok(crate::providers::EngineKind::Local)
+    );
+    if engine_is_local {
+        mgr.set_phase(
+            Phase::Starting,
+            "Loading the model — large models can take a few minutes…",
+        );
     }
 
     // Model resolution needs the engine selection + provider store.
@@ -139,7 +153,7 @@ pub async fn start_session(
 
     mgr.set_phase(Phase::Starting, "Starting the Free Fall brain…");
 
-    let python = provision::python_exe();
+    let python = provision::brain_python();
     if !python.is_file() {
         bail!("Free Fall brain is not provisioned ({} missing) — try installing the extension again.", python.display());
     }
@@ -184,9 +198,27 @@ pub async fn start_session(
     std::thread::Builder::new()
         .name("auralyne-freefall-session".into())
         .spawn(move || {
-            if let Err(e) = run_client_thread(app2, db2, plan, brain) {
-                crate::logging::log_error_backend(&format!("[FreeFall] session error: {}", e));
-                FreefallManager::global().error("session".into(), e.to_string());
+            // A panic must never leave the manager stuck "running" with
+            // held input: catch it, report it, and let normal teardown
+            // paths (Client::drop releases held keys) run during unwind.
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                run_client_thread(app2, db2, plan, brain)
+            }));
+            match result {
+                Ok(Ok(())) => {}
+                Ok(Err(e)) => {
+                    crate::logging::log_error_backend(&format!("[FreeFall] session error: {}", e));
+                    FreefallManager::global().error("session".into(), e.to_string());
+                }
+                Err(panic) => {
+                    let msg = panic
+                        .downcast_ref::<&str>()
+                        .map(|s| s.to_string())
+                        .or_else(|| panic.downcast_ref::<String>().cloned())
+                        .unwrap_or_else(|| "unknown panic".into());
+                    crate::logging::log_error_backend(&format!("[FreeFall] session panic: {}", msg));
+                    FreefallManager::global().error("panic".into(), format!("session crashed: {}", msg));
+                }
             }
         })
         .context("cannot spawn the Free Fall session thread")?;
@@ -451,7 +483,18 @@ fn handle_brain_event(mgr: &FreefallManager, event: &BrainEvent) -> Option<Resul
         BrainEvent::ConfirmRequest(_) | BrainEvent::AxQuery(_) => {
             // Handled inside Client::handle (confirm_handler / ax reply).
         }
-        BrainEvent::SessionCreated(_) | BrainEvent::Other(_) => {}
+        BrainEvent::Other(kind) => match kind.as_str() {
+            // Per-command safety-gate checks: surface them so the overlay
+            // can show "checking…" instead of looking frozen mid-plan.
+            "computer.safety.started" => {
+                mgr.record("safety", serde_json::json!({ "state": "started" }));
+            }
+            "computer.safety.finished" => {
+                mgr.record("safety", serde_json::json!({ "state": "finished" }));
+            }
+            _ => {}
+        },
+        BrainEvent::SessionCreated(_) => {}
     }
     None
 }

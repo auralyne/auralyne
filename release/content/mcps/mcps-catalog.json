@@ -1,280 +1,304 @@
 {
-  "version": 2,
-  "plugins": [
-    {
-      "id": "github",
-      "name": "GitHub",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Repositories, issues, pull requests and code search — official GitHub MCP server (HTTPS, OAuth or token).  Needs a GitHub account — one-click OAuth sign-in in the browser, or a personal access token in the connector config.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/github",
-      "website": "https://github.com/features/copilot",
-      "est_tokens": 4500,
-      "connector": {
-        "id": "github",
-        "name": "GitHub",
-        "description": "Repositories, issues, pull requests and code search — official GitHub MCP server (HTTPS, OAuth or token).",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://api.githubcopilot.com/mcp/"
-        }
-      }
-    },
-    {
-      "id": "memory",
-      "name": "Memory",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.  No prerequisites — works offline.",
-      "author": "Model Context Protocol",
-      "logo": "https://github.com/modelcontextprotocol.png",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 800,
-      "connector": {
-        "id": "memory",
-        "name": "Memory",
-        "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@modelcontextprotocol/server-memory"
-          ],
-          "auth_subcommand": false
-        }
-      }
-    },
-    {
-      "id": "puppeteer",
-      "name": "Puppeteer",
-      "kind": "mcp",
-      "version": "1.0.0",
-      "description": "Browser automation: navigate, screenshot, scrape and test web pages.  Needs a Chromium browser — downloaded automatically on first use.",
-      "author": "Model Context Protocol",
-      "logo": "https://cdn.simpleicons.org/puppeteer",
-      "website": "https://github.com/modelcontextprotocol/servers",
-      "est_tokens": 1500,
-      "connector": {
-        "id": "puppeteer",
-        "name": "Puppeteer",
-        "description": "Browser automation: navigate, screenshot, scrape and test web pages.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@modelcontextprotocol/server-puppeteer"
-          ],
-          "auth_subcommand": false
-        }
-      }
-    },
-    {
-      "id": "gdrive",
-      "name": "Google Drive",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Google Drive official: search and read files and documents. One-click Google authorization.  Needs a Google account — one-click OAuth sign-in opens in the browser on Connect.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/googledrive",
-      "website": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
-      "est_tokens": 1500,
-      "connector": {
-        "id": "gdrive",
-        "name": "Google Drive",
-        "description": "Google Drive official: search and read files and documents. One-click Google authorization.",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://drivemcp.googleapis.com/mcp/v1",
-          "scopes": [
-            "https://www.googleapis.com/auth/drive"
-          ]
-        }
-      }
-    },
-    {
-      "id": "gmail",
-      "name": "Gmail",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Gmail official Google: search, read, draft and send emails. One-click Google authorization.  Needs a Google account — one-click OAuth sign-in opens in the browser on Connect.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/gmail",
-      "website": "https://workspace.google.com/products/gmail/",
-      "est_tokens": 1000,
-      "connector": {
-        "id": "gmail",
-        "name": "Gmail",
-        "description": "Gmail official Google: search, read, draft and send emails. One-click Google authorization.",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://gmailmcp.googleapis.com/mcp/v1",
-          "scopes": [
-            "https://www.googleapis.com/auth/gmail.modify"
-          ],
-          "optional_scopes": [
-            "https://www.googleapis.com/auth/gmail.settings.basic"
-          ],
-          "oauth_optional_scopes": false
-        }
-      }
-    },
-    {
-      "id": "calendar",
-      "name": "Google Calendar",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Google Calendar official: events, availability, scheduling. One-click Google authorization.  Needs a Google account — one-click OAuth sign-in opens in the browser on Connect.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/googlecalendar",
-      "website": "https://workspace.google.com/products/calendar/",
-      "est_tokens": 1300,
-      "connector": {
-        "id": "calendar",
-        "name": "Google Calendar",
-        "description": "Google Calendar official: events, availability, scheduling. One-click Google authorization.",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://calendarmcp.googleapis.com/mcp/v1",
-          "scopes": [
-            "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
-            "https://www.googleapis.com/auth/calendar.events.freebusy",
-            "https://www.googleapis.com/auth/calendar.events"
-          ]
-        }
-      }
-    },
-    {
-      "id": "notion",
-      "name": "Notion",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Notion pages, databases and comments — official MCP server (HTTPS, OAuth).  Needs a Notion account — OAuth sign-in opens in the browser on Connect.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/notion",
-      "website": "https://www.notion.so/product",
-      "est_tokens": 2000,
-      "connector": {
-        "id": "notion",
-        "name": "Notion",
-        "description": "Notion pages, databases and comments — official MCP server (HTTPS, OAuth).",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://mcp.notion.com/mcp"
-        }
-      }
-    },
-    {
-      "id": "dropbox",
-      "name": "Dropbox",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Dropbox files and folders — official MCP server (beta), HTTPS + OAuth.  Needs a Dropbox account — OAuth sign-in opens in the browser on Connect.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/dropbox",
-      "website": "https://www.dropbox.com/developers",
-      "est_tokens": 1300,
-      "connector": {
-        "id": "dropbox",
-        "name": "Dropbox",
-        "description": "Dropbox files and folders — official MCP server (beta), HTTPS + OAuth.",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://mcp.dropbox.com/mcp"
-        }
-      }
-    },
-    {
-      "id": "canva",
-      "name": "Canva",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Canva designs: create and manage visuals — official server, HTTPS + OAuth.  Needs a Canva account — OAuth sign-in opens in the browser on Connect.",
-      "author": "Auralyne",
-      "website": "https://www.canva.com/developers",
-      "est_tokens": 1500,
-      "connector": {
-        "id": "canva",
-        "name": "Canva",
-        "description": "Canva designs: create and manage visuals — official server, HTTPS + OAuth.",
-        "enabled": true,
-        "config": {
-          "transport": "http",
-          "url": "https://mcp.canva.com/mcp"
-        }
-      }
-    },
-    {
-      "id": "figma",
-      "name": "Figma",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Mockups to code — Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).  Needs the Figma desktop app running with Dev Mode MCP server enabled (Figma → Preferences → Enable Dev Mode MCP Server). No OAuth — it is a local server on 127.0.0.1:3845.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/figma",
-      "website": "https://www.figma.com/developers",
-      "est_tokens": 1500,
-      "connector": {
-        "id": "figma",
-        "name": "Figma",
-        "description": "Mockups to code — Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).",
-        "enabled": false,
-        "config": {
-          "transport": "http",
-          "url": "http://127.0.0.1:3845/mcp"
-        }
-      }
-    },
-    {
-      "id": "creative-blender",
-      "name": "Creative (Blender)",
-      "kind": "mcp",
-      "version": "1.1.0",
-      "description": "Blender: 3D scenes, objects, materials and automated renders.  Needs Blender installed — auto-provisioned on first use if missing.",
-      "author": "Auralyne",
-      "logo": "https://cdn.simpleicons.org/blender",
-      "website": "https://www.blender.org/",
-      "est_tokens": 2000,
-      "connector": {
-        "id": "creative-blender",
-        "name": "Creative (Blender)",
-        "description": "Blender: 3D scenes, objects, materials and automated renders.",
-        "enabled": false,
-        "config": {
-          "transport": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "blender-mcp"
-          ],
-          "auth_subcommand": false
-        }
-      }
-    },
-    {
-      "id": "rea",
-      "name": "REA — Reverse Engineer Anything",
-      "kind": "pack",
-      "version": "7.1.0",
-      "description": "Analyze and recreate any app: reverse-engineer native binaries, JS/Electron apps, .NET assemblies, Android apps, websites and captures — screenshots, UI scenarios and instruction-level analysis to rebuild behavior. Runtime auto-provisioned (Node.js + JDK + Ghidra + package, one-time ~1.1 GB, no user install needed); screenshot/UI-analysis tools need a vision-capable model (local or cloud).  Auto-provisions its runtime on first use (Node.js + JDK + Ghidra, ~1.1 GB one-time). No user install needed.",
-      "author": "morluto (REA)",
-      "website": "https://rea.tools",
-      "est_tokens": 3000,
-      "source": {
-        "type": "url",
-        "value": "https://github.com/auralyne/auralyne/releases/download/MCPs/rea-pack.zip",
-        "sha256": "3104ead25bea9f1a55146927d2880a1dd3e1a63a1e8fe96a5f127bc17eb3e1a3"
-      }
+ "version": 2,
+ "plugins": [
+  {
+   "id": "auralyne-freefall",
+   "name": "Auralyne Free Fall",
+   "kind": "extension",
+   "version": "0.1.1",
+   "description": "Desktop agent that watches your screen, understands it and acts with real mouse and keyboard input. You stay in control: any manual input pauses it instantly, Esc twice or STOP ends the session. Based on the open-source Freefall project (MIT).",
+   "author": "Auralyne",
+   "website": "https://github.com/walidboulanouar/freefall",
+   "permissions": [
+    "screen_capture",
+    "mouse_keyboard_input",
+    "accessibility_tree",
+    "local_python_runtime",
+    "model_provider_network"
+   ],
+   "source": {
+    "type": "url",
+    "value": "https://github.com/auralyne/auralyne/releases/download/ff-ext-0.1.0/freefall-extension-0.1.1.zip",
+    "sha256": "891a4d01fee04b40e0fdab38fc72a954b4208601e50cb5bbe505e191cb33554b"
+   },
+   "platforms": [
+    "windows"
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Repositories, issues, pull requests and code search â€” official GitHub MCP server (HTTPS, OAuth or token).  Needs a GitHub account â€” one-click OAuth sign-in in the browser, or a personal access token in the connector config.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/github",
+   "website": "https://github.com/features/copilot",
+   "est_tokens": 4500,
+   "connector": {
+    "id": "github",
+    "name": "GitHub",
+    "description": "Repositories, issues, pull requests and code search â€” official GitHub MCP server (HTTPS, OAuth or token).",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://api.githubcopilot.com/mcp/"
     }
-  ]
+   }
+  },
+  {
+   "id": "memory",
+   "name": "Memory",
+   "kind": "mcp",
+   "version": "1.0.0",
+   "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.  No prerequisites â€” works offline.",
+   "author": "Model Context Protocol",
+   "logo": "https://github.com/modelcontextprotocol.png",
+   "website": "https://github.com/modelcontextprotocol/servers",
+   "est_tokens": 800,
+   "connector": {
+    "id": "memory",
+    "name": "Memory",
+    "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.",
+    "enabled": false,
+    "config": {
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "@modelcontextprotocol/server-memory"
+     ],
+     "auth_subcommand": false
+    }
+   }
+  },
+  {
+   "id": "puppeteer",
+   "name": "Puppeteer",
+   "kind": "mcp",
+   "version": "1.0.0",
+   "description": "Browser automation: navigate, screenshot, scrape and test web pages.  Needs a Chromium browser â€” downloaded automatically on first use.",
+   "author": "Model Context Protocol",
+   "logo": "https://cdn.simpleicons.org/puppeteer",
+   "website": "https://github.com/modelcontextprotocol/servers",
+   "est_tokens": 1500,
+   "connector": {
+    "id": "puppeteer",
+    "name": "Puppeteer",
+    "description": "Browser automation: navigate, screenshot, scrape and test web pages.",
+    "enabled": false,
+    "config": {
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "@modelcontextprotocol/server-puppeteer"
+     ],
+     "auth_subcommand": false
+    }
+   }
+  },
+  {
+   "id": "gdrive",
+   "name": "Google Drive",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Google Drive official: search and read files and documents. One-click Google authorization.  Needs a Google account â€” one-click OAuth sign-in opens in the browser on Connect.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/googledrive",
+   "website": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+   "est_tokens": 1500,
+   "connector": {
+    "id": "gdrive",
+    "name": "Google Drive",
+    "description": "Google Drive official: search and read files and documents. One-click Google authorization.",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://drivemcp.googleapis.com/mcp/v1",
+     "scopes": [
+      "https://www.googleapis.com/auth/drive"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gmail",
+   "name": "Gmail",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Gmail official Google: search, read, draft and send emails. One-click Google authorization.  Needs a Google account â€” one-click OAuth sign-in opens in the browser on Connect.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/gmail",
+   "website": "https://workspace.google.com/products/gmail/",
+   "est_tokens": 1000,
+   "connector": {
+    "id": "gmail",
+    "name": "Gmail",
+    "description": "Gmail official Google: search, read, draft and send emails. One-click Google authorization.",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://gmailmcp.googleapis.com/mcp/v1",
+     "scopes": [
+      "https://www.googleapis.com/auth/gmail.modify"
+     ],
+     "optional_scopes": [
+      "https://www.googleapis.com/auth/gmail.settings.basic"
+     ],
+     "oauth_optional_scopes": false
+    }
+   }
+  },
+  {
+   "id": "calendar",
+   "name": "Google Calendar",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Google Calendar official: events, availability, scheduling. One-click Google authorization.  Needs a Google account â€” one-click OAuth sign-in opens in the browser on Connect.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/googlecalendar",
+   "website": "https://workspace.google.com/products/calendar/",
+   "est_tokens": 1300,
+   "connector": {
+    "id": "calendar",
+    "name": "Google Calendar",
+    "description": "Google Calendar official: events, availability, scheduling. One-click Google authorization.",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://calendarmcp.googleapis.com/mcp/v1",
+     "scopes": [
+      "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+      "https://www.googleapis.com/auth/calendar.events.freebusy",
+      "https://www.googleapis.com/auth/calendar.events"
+     ]
+    }
+   }
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Notion pages, databases and comments â€” official MCP server (HTTPS, OAuth).  Needs a Notion account â€” OAuth sign-in opens in the browser on Connect.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/notion",
+   "website": "https://www.notion.so/product",
+   "est_tokens": 2000,
+   "connector": {
+    "id": "notion",
+    "name": "Notion",
+    "description": "Notion pages, databases and comments â€” official MCP server (HTTPS, OAuth).",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://mcp.notion.com/mcp"
+    }
+   }
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Dropbox files and folders â€” official MCP server (beta), HTTPS + OAuth.  Needs a Dropbox account â€” OAuth sign-in opens in the browser on Connect.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/dropbox",
+   "website": "https://www.dropbox.com/developers",
+   "est_tokens": 1300,
+   "connector": {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "description": "Dropbox files and folders â€” official MCP server (beta), HTTPS + OAuth.",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://mcp.dropbox.com/mcp"
+    }
+   }
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Canva designs: create and manage visuals â€” official server, HTTPS + OAuth.  Needs a Canva account â€” OAuth sign-in opens in the browser on Connect.",
+   "author": "Auralyne",
+   "website": "https://www.canva.com/developers",
+   "est_tokens": 1500,
+   "connector": {
+    "id": "canva",
+    "name": "Canva",
+    "description": "Canva designs: create and manage visuals â€” official server, HTTPS + OAuth.",
+    "enabled": true,
+    "config": {
+     "transport": "http",
+     "url": "https://mcp.canva.com/mcp"
+    }
+   }
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Mockups to code â€” Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).  Needs the Figma desktop app running with Dev Mode MCP server enabled (Figma â†’ Preferences â†’ Enable Dev Mode MCP Server). No OAuth â€” it is a local server on 127.0.0.1:3845.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/figma",
+   "website": "https://www.figma.com/developers",
+   "est_tokens": 1500,
+   "connector": {
+    "id": "figma",
+    "name": "Figma",
+    "description": "Mockups to code â€” Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).",
+    "enabled": false,
+    "config": {
+     "transport": "http",
+     "url": "http://127.0.0.1:3845/mcp"
+    }
+   }
+  },
+  {
+   "id": "creative-blender",
+   "name": "Creative (Blender)",
+   "kind": "mcp",
+   "version": "1.1.0",
+   "description": "Blender: 3D scenes, objects, materials and automated renders.  Needs Blender installed â€” auto-provisioned on first use if missing.",
+   "author": "Auralyne",
+   "logo": "https://cdn.simpleicons.org/blender",
+   "website": "https://www.blender.org/",
+   "est_tokens": 2000,
+   "connector": {
+    "id": "creative-blender",
+    "name": "Creative (Blender)",
+    "description": "Blender: 3D scenes, objects, materials and automated renders.",
+    "enabled": false,
+    "config": {
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "blender-mcp"
+     ],
+     "auth_subcommand": false
+    }
+   }
+  },
+  {
+   "id": "rea",
+   "name": "REA â€” Reverse Engineer Anything",
+   "kind": "pack",
+   "version": "7.1.0",
+   "description": "Analyze and recreate any app: reverse-engineer native binaries, JS/Electron apps, .NET assemblies, Android apps, websites and captures â€” screenshots, UI scenarios and instruction-level analysis to rebuild behavior. Runtime auto-provisioned (Node.js + JDK + Ghidra + package, one-time ~1.1 GB, no user install needed); screenshot/UI-analysis tools need a vision-capable model (local or cloud).  Auto-provisions its runtime on first use (Node.js + JDK + Ghidra, ~1.1 GB one-time). No user install needed.",
+   "author": "morluto (REA)",
+   "website": "https://rea.tools",
+   "est_tokens": 3000,
+   "source": {
+    "type": "url",
+    "value": "https://github.com/auralyne/auralyne/releases/download/MCPs/rea-pack.zip",
+    "sha256": "3104ead25bea9f1a55146927d2880a1dd3e1a63a1e8fe96a5f127bc17eb3e1a3"
+   }
+  }
+ ]
 }

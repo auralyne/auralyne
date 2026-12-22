@@ -12,7 +12,6 @@
 //! then fetches a managed CPython — users never need Python installed.
 
 use std::path::{Path, PathBuf};
-use std::process::Stdio;
 use std::time::Duration;
 
 use anyhow::{bail, Context, Result};
@@ -69,6 +68,28 @@ pub fn python_exe() -> PathBuf {
     } else {
         venv.join("bin").join("python")
     }
+}
+
+/// The REAL interpreter behind the venv, for spawning the brain process.
+/// uv-created venvs place a tiny redirector at `Scripts/python.exe` which
+/// re-executes the base interpreter as a CHILD process — and that child
+/// allocates its own visible console when we spawn the redirector with
+/// CREATE_NO_WINDOW (the popup users saw on every launch). Spawning the
+/// base interpreter directly with `__PYVENV_LAUNCHER__` pointing at the
+/// venv launcher yields the identical environment with zero children.
+pub fn brain_python() -> PathBuf {
+    let venv = ext_dir().join("venv");
+    if let Ok(cfg) = std::fs::read_to_string(venv.join("pyvenv.cfg")) {
+        for line in cfg.lines() {
+            if let Some(val) = line.trim().strip_prefix("home").and_then(|r| r.trim_start().strip_prefix('=')) {
+                let py = PathBuf::from(val.trim()).join(if cfg!(windows) { "python.exe" } else { "python" });
+                if py.is_file() {
+                    return py;
+                }
+            }
+        }
+    }
+    python_exe()
 }
 
 pub fn data_dir() -> PathBuf {
@@ -320,25 +341,28 @@ async fn ensure_uv() -> Result<PathBuf> {
 }
 
 async fn run_uv(uv: &Path, args: &[&str], what: &str) -> Result<()> {
-    let mut cmd = Command::new(uv);
-    cmd.args(args)
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    // uv.exe is a console binary — without this every provisioning step
-    // pops a visible terminal window over the app.
-    #[cfg(windows)]
-    cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
-    let out = cmd
-        .output()
-        .await
-        .with_context(|| format!("failed to run uv {}", what))?;
-    if !out.status.success() {
+    // output_hidden_console gives uv a HIDDEN console: uv spawns python
+    // interpreters for discovery and (for source trees) PEP 517 builds —
+    // with CREATE_NO_WINDOW those grandchildren would each pop a visible
+    // terminal. Blocking FFI, so it runs on the blocking pool.
+    let uv = uv.to_path_buf();
+    let args: Vec<String> = args.iter().map(|s| s.to_string()).collect();
+    let what = what.to_string();
+    let out = tokio::task::spawn_blocking(move || {
+        let mut cmd = Command::new(&uv);
+        cmd.args(&args);
+        crate::core::shell::output_hidden_console(cmd.as_std_mut())
+    })
+    .await
+    .map_err(|e| anyhow::anyhow!("uv {} task failed: {}", what, e))?
+    .with_context(|| format!("failed to run uv {}", what))?;
+    if !out.success {
         let stderr = String::from_utf8_lossy(&out.stderr);
         let stdout = String::from_utf8_lossy(&out.stdout);
         bail!(
             "uv {} failed ({}): {}{}",
             what,
-            out.status,
+            out.code,
             stderr.trim(),
             if stdout.trim().is_empty() { String::new() } else { format!(" | {}", stdout.trim()) }
         );
@@ -384,13 +408,29 @@ pub async fn ensure_provisioned(on_progress: impl Fn(&str)) -> Result<()> {
     on_progress("Installing the Free Fall brain (first run downloads ~150 MB of dependencies)…");
     let py = python_exe();
     let py_str = py.to_string_lossy().to_string();
-    let brain_str = brain.to_string_lossy().to_string();
-    // `uv pip install` resolves the package's exact pins from pyproject.
+    // Prefer the prebuilt wheel shipped in the payload (brain/dist/*.whl):
+    // a wheel install never builds, so uv spawns nothing beyond its one
+    // interpreter probe. Older payloads only carry the source tree —
+    // installing that makes uv run a PEP 517 build (hidden console keeps
+    // it silent, just slower).
+    let wheel = std::fs::read_dir(brain.join("dist"))
+        .ok()
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| p.extension().and_then(|x| x.to_str()) == Some("whl"));
+    let target_storage;
+    let target: &str = match &wheel {
+        Some(w) => {
+            target_storage = w.to_string_lossy().to_string();
+            &target_storage
+        }
+        None => brain.to_str().unwrap_or("brain"),
+    };
     run_uv(
         &uv,
-        &[
-            "pip", "install", "--python", &py_str, &brain_str,
-        ],
+        &["pip", "install", "--python", &py_str, target],
         "pip install",
     )
     .await?;

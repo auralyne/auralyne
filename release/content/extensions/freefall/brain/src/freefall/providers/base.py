@@ -128,6 +128,12 @@ def blip_delay(exc: BaseException) -> float | None:
             return min(BLIP_MAX_WAIT_S, wait) if wait is not None else BLIP_WAIT_S
         if _network(e):
             return BLIP_WAIT_S
+        if isinstance(e, ProviderError) and "returned no text" in str(e).lower():
+            # The stream ended normally but carried no text (only role or
+            # usage events — a flaky empty completion, e.g. a reasoning-only
+            # or filtered reply). Nothing of the turn ran, so planning it
+            # once more is safe, exactly like a transport blip.
+            return BLIP_WAIT_S
     return None
 
 

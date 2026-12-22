@@ -143,6 +143,170 @@ pub(crate) fn no_console(cmd: &mut std::process::Command) {
 #[cfg(not(windows))]
 pub(crate) fn no_console(_cmd: &mut std::process::Command) {}
 
+/// Captured result of [`output_hidden_console`].
+pub(crate) struct HiddenOutput {
+    pub success: bool,
+    pub code: u32,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+}
+
+/// Like `Command::output`, but the child is given a HIDDEN console
+/// (STARTF_USESHOWWINDOW + SW_HIDE) rather than no console at all.
+/// Console-subsystem grandchildren then inherit that hidden console
+/// instead of each allocating a visible one — `uv` spawns python
+/// interpreters for discovery/builds, and CREATE_NO_WINDOW on uv alone
+/// still pops a window per grandchild. No-op semantics elsewhere:
+/// callers should prefer this over `no_console` + `output` whenever the
+/// child may spawn its own console children.
+#[cfg(windows)]
+pub(crate) fn output_hidden_console(
+    cmd: &mut std::process::Command,
+) -> std::io::Result<HiddenOutput> {
+    use std::ffi::{OsStr, OsString};
+    use std::os::windows::ffi::OsStrExt;
+    use std::os::windows::io::FromRawHandle;
+    use std::ptr::null_mut;
+    use windows::core::{PCWSTR, PWSTR};
+    use windows::Win32::Foundation::{CloseHandle, HANDLE};
+    use windows::Win32::Security::SECURITY_ATTRIBUTES;
+    use windows::Win32::System::Pipes::CreatePipe;
+    use windows::Win32::System::Threading::{
+        CreateProcessW, GetExitCodeProcess, INFINITE, PROCESS_INFORMATION, STARTF_USESHOWWINDOW,
+        STARTF_USESTDHANDLES, STARTUPINFOW, WaitForSingleObject,
+    };
+
+    fn wide(s: &OsStr) -> Vec<u16> {
+        s.encode_wide().chain(std::iter::once(0)).collect()
+    }
+    fn quote(arg: &OsStr) -> String {
+        let s = arg.to_string_lossy();
+        if !s.is_empty() && !s.contains([' ', '\t', '"']) {
+            return s.into_owned();
+        }
+        let mut out = String::with_capacity(s.len() + 2);
+        out.push('"');
+        let mut bs = 0usize;
+        for c in s.chars() {
+            match c {
+                '\\' => bs += 1,
+                '"' => {
+                    out.push_str(&"\\".repeat(bs * 2 + 1));
+                    out.push('"');
+                    bs = 0;
+                }
+                _ => {
+                    out.push_str(&"\\".repeat(bs));
+                    out.push(c);
+                    bs = 0;
+                }
+            }
+        }
+        out.push_str(&"\\".repeat(bs * 2));
+        out.push('"');
+        out
+    }
+    unsafe fn pipe() -> std::io::Result<(HANDLE, HANDLE)> {
+        let sa = SECURITY_ATTRIBUTES {
+            nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
+            lpSecurityDescriptor: null_mut(),
+            bInheritHandle: true.into(),
+        };
+        let (mut r, mut w) = (HANDLE::default(), HANDLE::default());
+        CreatePipe(&mut r, &mut w, Some(&sa), 0)
+            .map_err(|e| std::io::Error::other(format!("CreatePipe: {e}")))?;
+        Ok((r, w))
+    }
+
+    let (stdin_r, stdin_w) = unsafe { pipe()? };
+    let (stdout_r, stdout_w) = unsafe { pipe()? };
+    let (stderr_r, stderr_w) = unsafe { pipe()? };
+
+    // lpCommandLine must be a mutable buffer; lpApplicationName stays NULL
+    // so the usual search/quoting rules apply to the first token.
+    let mut cmdline = OsString::from(quote(cmd.get_program()));
+    for a in cmd.get_args() {
+        cmdline.push(" ");
+        cmdline.push(quote(a));
+    }
+    let mut cmdline_w = wide(&cmdline);
+    let cwd_w = cmd.get_current_dir().map(|d| wide(d.as_os_str()));
+
+    let mut si = STARTUPINFOW::default();
+    si.cb = std::mem::size_of::<STARTUPINFOW>() as u32;
+    si.dwFlags = STARTF_USESHOWWINDOW | STARTF_USESTDHANDLES;
+    si.wShowWindow = 0; // SW_HIDE
+    si.hStdInput = stdin_r;
+    si.hStdOutput = stdout_w;
+    si.hStdError = stderr_w;
+    let mut pi = PROCESS_INFORMATION::default();
+
+    unsafe {
+        CreateProcessW(
+            PCWSTR::null(),
+            PWSTR(cmdline_w.as_mut_ptr()),
+            None,
+            None,
+            true, // bInheritHandles: the std handles must reach the child
+            windows::Win32::System::Threading::PROCESS_CREATION_FLAGS(0), // a console IS allocated, hidden via SW_HIDE
+            None,  // inherit environment
+            cwd_w.as_deref().map(|w| PCWSTR(w.as_ptr())).unwrap_or(PCWSTR::null()),
+            &si,
+            &mut pi,
+        )
+        .map_err(|e| std::io::Error::other(format!("CreateProcessW: {e}")))?;
+        // Parent keeps only the read ends; the child owns its copies.
+        let _ = CloseHandle(stdin_r);
+        let _ = CloseHandle(stdout_w);
+        let _ = CloseHandle(stderr_w);
+        let _ = CloseHandle(stdin_w); // EOF on the child's stdin immediately
+        let _ = CloseHandle(pi.hThread);
+
+        let out_file = std::fs::File::from_raw_handle(stdout_r.0 as std::os::windows::io::RawHandle);
+        let err_file = std::fs::File::from_raw_handle(stderr_r.0 as std::os::windows::io::RawHandle);
+        let out_reader = std::thread::spawn(move || {
+            use std::io::Read;
+            let mut v = Vec::new();
+            let mut f = out_file;
+            let _ = f.read_to_end(&mut v);
+            v
+        });
+        let err_reader = std::thread::spawn(move || {
+            use std::io::Read;
+            let mut v = Vec::new();
+            let mut f = err_file;
+            let _ = f.read_to_end(&mut v);
+            v
+        });
+
+        WaitForSingleObject(pi.hProcess, INFINITE);
+        let mut code = 0u32;
+        let _ = GetExitCodeProcess(pi.hProcess, &mut code);
+        let _ = CloseHandle(pi.hProcess);
+        let stdout = out_reader.join().unwrap_or_default();
+        let stderr = err_reader.join().unwrap_or_default();
+        Ok(HiddenOutput {
+            success: code == 0,
+            code,
+            stdout,
+            stderr,
+        })
+    }
+}
+
+#[cfg(not(windows))]
+pub(crate) fn output_hidden_console(
+    cmd: &mut std::process::Command,
+) -> std::io::Result<HiddenOutput> {
+    let out = cmd.output()?;
+    Ok(HiddenOutput {
+        success: out.status.success(),
+        code: out.status.code().unwrap_or(-1) as u32,
+        stdout: out.stdout,
+        stderr: out.stderr,
+    })
+}
+
 /// Platform shell used for agent/user commands: `cmd /C` on Windows,
 /// `/bin/sh -c` elsewhere.
 #[cfg(windows)]
@@ -280,5 +444,32 @@ pub(crate) fn last_user_request(db: &Database, conv_id: i64) -> Option<String> {
         None
     } else {
         Some(truncated)
+    }
+}
+
+#[cfg(all(test, windows))]
+mod tests {
+    use super::*;
+
+    /// The hidden-console spawn must capture piped output and the exit
+    /// code — and a console grandchild (cmd -> another console exe) must
+    /// not break the pipes.
+    #[test]
+    fn hidden_console_captures_output() {
+        let mut cmd = std::process::Command::new("cmd");
+        cmd.args(["/c", "echo", "hello-ff", "&", "echo", "err-line", "1>&2"]);
+        let out = output_hidden_console(&mut cmd).expect("spawn");
+        assert!(out.success, "exit code {}", out.code);
+        assert!(String::from_utf8_lossy(&out.stdout).contains("hello-ff"));
+        assert!(String::from_utf8_lossy(&out.stderr).contains("err-line"));
+    }
+
+    #[test]
+    fn hidden_console_reports_failure() {
+        let mut cmd = std::process::Command::new("cmd");
+        cmd.args(["/c", "exit", "3"]);
+        let out = output_hidden_console(&mut cmd).expect("spawn");
+        assert!(!out.success);
+        assert_eq!(out.code, 3);
     }
 }
