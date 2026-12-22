@@ -1,3 +1,9 @@
 # Auralyne Free Fall — isolated brain config.
 # An explicit --config replaces the user config search path, so nothing
 # outside this extension can reroute providers, keys or safety checks.
+
+# The session stays alive after each task so the user can keep giving
+# orders; -1 = no per-task turn cap (Esc twice / STOP / errors still end it).
+max_turns = -1
+# Per-task wall clock: generous enough for real desktop work.
+max_seconds = 900.0

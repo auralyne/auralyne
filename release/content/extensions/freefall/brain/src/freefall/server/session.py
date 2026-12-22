@@ -809,6 +809,12 @@ class Session:
                     await self.heard(d["text"])
                 else:
                     self.request_pointer = _point(d.get("pointer"))
+                    if self.turn_busy():
+                        # A typed follow-up is a new order: stop the running
+                        # task (its partial work is marked stopped) and start
+                        # this one in the same session, instead of failing
+                        # with "busy" and losing the instruction.
+                        await self.stop(notify=False)
                     # Typed by the user, unless it is a History replay: a replayed
                     # title may be model text, so it never becomes a user task.
                     await self.start(d["text"], user=not replay)
@@ -870,6 +876,11 @@ class Session:
                 await self.live_stop()
             case "ax.result":
                 self.resolve(d["query_id"], d)
+            case "tool.result":
+                # Answer to a tool.call request: the whole envelope goes back
+                # to WireSink._tool_call ({id, ok, output, error}).
+                if isinstance(d.get("id"), str):
+                    self.resolve(d["id"], d)
             case "ax.elements":
                 # Only from a client bound to one target app: its tables hold
                 # that app's elements and nothing else (PROTOCOL.md).

@@ -205,7 +205,7 @@ class Config:
     # file, FREEFALL_MAX_TURNS or --max-turns, is used in every mode.
     max_turns: int = 0
     max_seconds: float = 120.0
-    max_tokens: int = 600
+    max_tokens: int = 512
     frames_per_turn: int = 1
     app_response_timeout_s: float = 1.5
     coordinate_space: str = "auto"  # how the planner writes X Y: auto (per provider) | pixels | norm1000
@@ -353,9 +353,9 @@ class Config:
 
     def turns_for(self, mode: str) -> int:
         """The turn limit for a run in `mode` (dry-run, background, drive,
-        guide). The user's own max_turns wins; otherwise Drive gets more
-        turns than the other modes."""
-        if self.max_turns > 0:
+        guide). The user's own max_turns wins (-1 = no limit); otherwise
+        Drive gets more turns than the other modes."""
+        if self.max_turns != 0:
             return self.max_turns
         return DRIVE_MAX_TURNS if mode == "drive" else DEFAULT_MAX_TURNS
 
@@ -599,9 +599,9 @@ def load_config(
         raise ConfigError(
             f"ring_size must be between 1 and {sys.maxsize} (check FREEFALL_RING_SIZE or the config file)"
         )
-    if cfg.max_turns < 0:
+    if cfg.max_turns < -1:
         raise ConfigError(
-            "max_turns must be 0 (the mode's default) or more "
+            "max_turns must be -1 (no limit), 0 (the mode's default) or more "
             "(check --max-turns, FREEFALL_MAX_TURNS or the config file)"
         )
     if cfg.frames_per_turn < 1:

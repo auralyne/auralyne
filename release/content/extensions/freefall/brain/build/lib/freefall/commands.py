@@ -65,6 +65,7 @@ VERBS = {
     "open",
     "ink",
     "copy",
+    "tool",
 } | INK_VERBS
 VERB_ALIASES = {
     "doubleclick": "double",
@@ -85,7 +86,7 @@ VERB_ALIASES = {
 # Element commands (internal verbs; the wire line is `press #N`, `type #N "..."`,
 # `focus #N`). They act on an accessibility element by its id in the table.
 ELEMENT_VERBS = {"el_press", "el_type", "el_focus"}
-MUTATING = {"click", "double", "drag", "type", "press", "hold", "scroll", "open", "copy"} | ELEMENT_VERBS
+MUTATING = {"click", "double", "drag", "type", "press", "hold", "scroll", "open", "copy", "tool"} | ELEMENT_VERBS
 POINTER = {"move", "click", "double", "drag", "scroll", "inspect"}
 # Mouse drawing in one turn, enforced by the brain where lines run (not only
 # said in the prompt): at most this many strokes (a `drag` line, or a `hold
@@ -413,6 +414,19 @@ def parse_line(
 
     if verb in INK_VERBS:
         return draw.parse(verb, verb_word, rest, raw, index, in_bounds, (width, height), elements, Command)
+
+    if verb == "tool":
+        # tool <name> <argument>: runs an Auralyne app tool through the
+        # client (tool.call/tool.result), never screen input. `shell`
+        # maps to run_command; the argument is one quoted or bare string.
+        tm = re.match(r"([A-Za-z_]+)\s*(.*)$", rest, re.S)
+        name = tm.group(1).lower() if tm else ""
+        arg = _unquote(tm.group(2)) if tm else ""
+        if not name:
+            return bad('tool needs a name: tool shell "dir"')
+        if len(arg) > 4000:
+            return bad("tool argument too long (max 4000 chars)")
+        return Command("tool", {"name": name, "arg": arg}, raw, index)
 
     if verb in STRING_VERBS:
         quoted = len(rest) >= 2 and rest[0] in "\"'" and rest[-1] == rest[0]

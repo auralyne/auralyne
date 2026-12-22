@@ -61,6 +61,7 @@ wait MS                   (max 10000)
 inspect X Y W H           (zoom into a region; you get it next turn)
 say "short reply"         (spoken/printed to the user, keep it brief)
 note "text"               (remember something for later turns)
+tool shell "command"      (run a shell command on this computer and read its output; e.g. tool shell "dir")
 task add "..." | task activate ID | task done ID
 done "summary"            (the whole task is complete)
 {draw}
@@ -68,6 +69,7 @@ How to work:
 - Start with the single most useful command immediately; speed matters.
 - Emit only the next few commands you are confident about (at most 6), then stop. You will get a fresh screenshot showing the result.
 - End the turn after anything that changes the screen a lot (opening an app, loading a page, a dialog).
+- After a key or click that opens a menu, launcher or page (win, alt+tab, return on a search result), put wait 400-800 before typing into it — the UI needs a moment to be ready.
 {shortcuts}
 - Click the center of targets. Never guess coordinates outside the screenshot.
 {draw_in_app}
@@ -375,5 +377,9 @@ def build_context(
             "original screen. Assume every confirmed command worked. Do NOT repeat confirmed commands: "
             'continue with the next steps of the task, and write done "summary" once all steps are emitted.'
         )
-    lines.append(f"Turn {turn} of {max_turns}. Reply with command lines only.")
+    lines.append(
+        f"Turn {turn}. Reply with command lines only."
+        if max_turns < 0
+        else f"Turn {turn} of {max_turns}. Reply with command lines only."
+    )
     return "\n".join(lines)

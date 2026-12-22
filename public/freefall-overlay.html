@@ -225,6 +225,35 @@
     .feed .fitem.say { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); }
     .feed .fitem.text { color: var(--text); }
     .feed .fitem.action { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+    .feed .fitem.user { color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+    .feed .fitem.tool { color: var(--ok); font-family: ui-monospace, monospace; font-size: 11px; }
+
+    /* Follow-up chat: the session stays alive after a task ends, so the
+       user can keep giving orders or chatting from the overlay. */
+    .chatbar {
+        display: flex; gap: 8px; align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+    }
+    .chatbar input {
+        flex: 1; min-width: 0;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--card) 80%, transparent);
+        color: var(--text);
+        font: inherit; font-size: 12.5px;
+        padding: 8px 11px; outline: none;
+    }
+    .chatbar input:focus { border-color: var(--accent); }
+    .chatbar button {
+        border: none; border-radius: 10px;
+        padding: 8px 13px;
+        font-size: 12.5px; font-weight: 700; color: #fff;
+        background: var(--accent); cursor: pointer;
+        white-space: nowrap;
+    }
+    .chatbar button:disabled { opacity: 0.5; cursor: default; }
+    .chatbar .chat-hint { font-size: 10.5px; color: var(--muted); }
 
     .paused-banner {
         display: flex;
@@ -488,8 +517,8 @@
         if (state._feed && state._feed.length) {
             h += '<div class="feed" id="ffFeed">'
                + state._feed.map(function (f) {
-                   var cls = (f.k === 'thinking' || f.k === 'text' || f.k === 'say' || f.k === 'action') ? f.k : 'text';
-                   var label = f.k === 'thinking' ? 'thinking' : f.k === 'text' ? 'wrote' : f.k === 'say' ? 'said' : f.k === 'action' ? 'action' : f.k;
+                   var cls = (f.k === 'thinking' || f.k === 'text' || f.k === 'say' || f.k === 'action' || f.k === 'user' || f.k === 'tool') ? f.k : 'text';
+                   var label = f.k === 'thinking' ? 'thinking' : f.k === 'text' ? 'wrote' : f.k === 'say' ? 'said' : f.k === 'action' ? 'action' : f.k === 'user' ? 'you' : f.k === 'tool' ? 'tool' : f.k;
                    return '<div class="fitem ' + cls + '"><span class="fk">' + esc(label) + '</span>' + esc(f.text) + '</div>';
                }).join('')
                + '</div>';
@@ -503,10 +532,44 @@
         if (!state.task_title && !state.label && !state.current_action && state.phase === 'running') {
             h += '<div class="card"><div class="v muted">Connecting to the brain…</div></div>';
         }
+        // Follow-up chat: visible for the whole live session — mid-task it
+        // interrupts with a new order, after "done" it keeps the agent
+        // iterating. STOP in the header is the only way out.
+        if (state.phase === 'running' || state.phase === 'paused') {
+            var done = state.task_state === 'done';
+            h += '<div class="chatbar">'
+               + '<input id="ffChat" placeholder="' + esc(done
+                    ? 'Done — anything else? Give a new order or ask a question…'
+                    : 'New order or question — sent as a new task…') + '">'
+               + '<button id="ffSend">Send</button></div>'
+               + '<div class="chat-hint">' + (done
+                    ? 'The agent is still watching — describe the next step.'
+                    : 'Sending now stops the current task and starts this instruction.') + '</div>';
+        }
         if (!h) h = '<div class="empty">Free Fall is running.</div>';
         body.innerHTML = h;
         var feed = document.getElementById('ffFeed');
         if (feed) feed.scrollTop = feed.scrollHeight;
+        var chat = document.getElementById('ffChat');
+        var send = document.getElementById('ffSend');
+        if (chat && send) {
+            var submit = function () {
+                var t = chat.value.trim();
+                if (!t) return;
+                send.disabled = true;
+                invoke('freefall_send_text', { text: t }).then(function () {
+                    chat.value = '';
+                    send.disabled = false;
+                    chat.focus();
+                }).catch(function () {
+                    send.disabled = false;
+                });
+            };
+            send.onclick = submit;
+            chat.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
+            });
+        }
     }
 
     // Events from the backend
@@ -534,15 +597,24 @@
                 } else if (d && d.kind === 'safety' && d.detail) {
                     state._safety = d.detail.state === 'started';
                 } else if (d && d.detail) {
-                    // Live content feed: model thinking/prose, agent say lines
-                    // and each dispatched action line.
+                    // Live content feed: model thinking/prose, agent say lines,
+                    // each dispatched action line and client tool calls.
                     if (d.kind === 'model_content' && d.detail.text) {
                         state._feed.push({ k: d.detail.channel === 'thinking' ? 'thinking' : 'text', text: String(d.detail.text).slice(0, 4000) });
                     } else if (d.kind === 'say' && d.detail.text) {
                         state._feed.push({ k: 'say', text: String(d.detail.text) });
                     } else if (d.kind === 'action' && d.detail.line) {
                         state._feed.push({ k: 'action', text: String(d.detail.line) });
+                    } else if (d.kind === 'tool' && d.detail.name) {
+                        state._feed.push({ k: 'tool', text: 'tool ' + d.detail.name + ' ' + String(d.detail.arg || '') });
                     }
+                    if (state._feed.length > 40) state._feed = state._feed.slice(-40);
+                }
+                refresh();
+            } else if (k === 'user_task') {
+                // A follow-up instruction the user sent from this overlay.
+                if (p.text) {
+                    state._feed.push({ k: 'user', text: String(p.text) });
                     if (state._feed.length > 40) state._feed = state._feed.slice(-40);
                 }
                 refresh();

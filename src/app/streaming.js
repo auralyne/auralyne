@@ -98,6 +98,21 @@ export class StreamingMethods {
     setupStreaming() {
         // Listen for streaming chunks from backend
         if (window.__TAURI__) {
+            // A Free Fall session ended: its recap was written into a
+            // conversation — refresh the list and open it so the user lands
+            // on the agent's report instead of a bare home screen.
+            window.__TAURI__.event.listen('freefall-session-finished', async (event) => {
+                const p = event.payload || {};
+                try {
+                    await this.loadConversations();
+                    if (p.conversation_id) {
+                        await this.selectConversation(p.conversation_id);
+                    }
+                } catch (e) {
+                    console.warn('[FreeFall] open session chat failed:', e);
+                }
+            });
+
             window.__TAURI__.event.listen('message_chunk', (event) => {
                 if (!this.isGenerating) return; // drop late chunks after stop
                 const chunk = event.payload;

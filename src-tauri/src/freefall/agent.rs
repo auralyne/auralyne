@@ -30,10 +30,86 @@ use super::provision::{self, BrainModel};
 use super::state::{FreefallManager, Phase};
 
 const CLIENT_NAME: &str = "auralyne-freefall/0.1";
-/// Frames go out about once a second — same cadence as the upstream CLI.
+/// Frames go out about once a second while commands are flowing — same
+/// cadence as the upstream CLI. While the model thinks (no recent
+/// commands) frames drop to IDLE_FRAME_INTERVAL, and every
+/// `screenshot_every_actions` dispatched lines forces one regardless.
 const FRAME_INTERVAL: Duration = Duration::from_millis(900);
+/// While no command batch arrived recently (planner thinking, idle
+/// session) a heartbeat frame keeps the brain fed without streaming
+/// screenshots continuously.
+const IDLE_FRAME_INTERVAL: Duration = Duration::from_secs(6);
+/// Commands must land on screen before the "every N actions" frame is
+/// worth sending — the brain plans the next turn on it.
+const POST_COMMAND_GRACE: Duration = Duration::from_millis(700);
+/// A command batch counts as "recent" for this long after it arrived.
+const COMMANDS_RECENT: Duration = Duration::from_secs(3);
+/// Never let the brain starve: a frame at least this often, always.
+const MAX_FRAME_GAP: Duration = Duration::from_secs(15);
 /// Pump granularity: stop/user events stay responsive.
 const PUMP_SLICE: Duration = Duration::from_millis(50);
+
+/// User-tunable session knobs from `freefall-settings.json` in the
+/// extension dir (missing file/keys fall back to the defaults).
+#[derive(Clone)]
+pub struct SessionSettings {
+    /// Send a fresh screenshot every N dispatched command lines.
+    pub screenshot_every_actions: u32,
+    /// End the session after this long with no brain activity while the
+    /// agent waits for the user's next instruction.
+    pub idle_timeout: Duration,
+}
+
+impl Default for SessionSettings {
+    fn default() -> Self {
+        Self {
+            screenshot_every_actions: 3,
+            idle_timeout: Duration::from_secs(30 * 60),
+        }
+    }
+}
+
+fn load_settings() -> SessionSettings {
+    let mut s = SessionSettings::default();
+    let path = provision::ext_dir().join("freefall-settings.json");
+    if !path.exists() {
+        // Seed the tunables file so users can discover/edit them.
+        let seeded = serde_json::json!({
+            "screenshot_every_actions": s.screenshot_every_actions,
+            "idle_timeout_minutes": s.idle_timeout.as_secs() / 60,
+        });
+        let _ = std::fs::write(&path, serde_json::to_string_pretty(&seeded).unwrap_or_default());
+    }
+    if let Ok(text) = std::fs::read_to_string(&path) {
+        if let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) {
+            if let Some(n) = v.get("screenshot_every_actions").and_then(|x| x.as_u64()) {
+                if n >= 1 {
+                    s.screenshot_every_actions = n.min(100) as u32;
+                }
+            }
+            if let Some(m) = v.get("idle_timeout_minutes").and_then(|x| x.as_u64()) {
+                s.idle_timeout = Duration::from_secs((m.max(1) * 60).min(24 * 3600));
+            }
+        }
+    }
+    s
+}
+
+/// A `tool.call` the brain asked the client to run (bridged to the
+/// async side where ToolExecutor lives).
+pub struct ToolRequest {
+    pub id: String,
+    pub name: String,
+    pub arg: String,
+}
+
+/// The answer sent back as `tool.result`.
+pub struct ToolResult {
+    pub id: String,
+    pub ok: bool,
+    pub output: String,
+    pub error: Option<String>,
+}
 
 /// Everything the session thread needs, resolved on the async side.
 pub struct SessionPlan {
@@ -45,6 +121,14 @@ pub struct SessionPlan {
     /// focus. Drive is the default — the user asked for real desktop
     /// control and the hooks pause on any manual input.
     pub mode: Mode,
+    pub settings: SessionSettings,
+    /// Follow-up instructions typed in the overlay chat; the session
+    /// thread drains this and forwards them as input.text.append.
+    pub text_rx: mpsc::Receiver<String>,
+    /// Brain tool.call requests -> the async tool bridge task.
+    pub tool_req_tx: tokio::sync::mpsc::UnboundedSender<ToolRequest>,
+    /// Tool results coming back from the async bridge.
+    pub tool_res_rx: mpsc::Receiver<ToolResult>,
 }
 
 /// Pick a free loopback port for the brain WS server.
@@ -91,6 +175,43 @@ fn brain_command(python: &PathBuf, port: u16, token: &str, model: &BrainModel) -
         cmd.env(k, v);
     }
     cmd
+}
+
+/// Run one brain `tool.call` through Auralyne's own tool stack. Today the
+/// only tool is `shell` → the same `run_command` executor the chat uses,
+/// so the permission gate (denylist, Ask/Standard/Bypass, grants) applies
+/// unchanged. `conv_id` scopes approvals/grants to the Free Fall
+/// conversation created for this session.
+async fn run_tool_call(
+    exec: &Arc<crate::core::ToolExecutor>,
+    req: ToolRequest,
+) -> ToolResult {
+    // Surface tool usage in the overlay feed + history like any action.
+    FreefallManager::global().record(
+        "tool",
+        serde_json::json!({
+            "name": req.name,
+            "arg": req.arg.chars().take(200).collect::<String>(),
+        }),
+    );
+    let conv_id = FreefallManager::global().conv_id().unwrap_or(0);
+    let mk = |ok: bool, output: String, error: Option<String>| ToolResult {
+        id: req.id.clone(),
+        ok,
+        output,
+        error,
+    };
+    if req.name != "shell" {
+        return mk(false, String::new(), Some(format!("unknown tool {:?} (available: shell)", req.name)));
+    }
+    if req.arg.trim().is_empty() {
+        return mk(false, String::new(), Some("empty command".into()));
+    }
+    let args = serde_json::json!({ "command": req.arg, "timeout": 120 });
+    match exec.execute_run_command(&args, conv_id).await {
+        Ok(out) => mk(true, out.chars().take(20000).collect(), None),
+        Err(e) => mk(false, String::new(), Some(e.to_string())),
+    }
 }
 
 /// Start the whole session. Async side: resolves the model, spawns the
@@ -180,12 +301,37 @@ pub async fn start_session(
     mgr.stop.store(false, Ordering::SeqCst);
     mgr.manual_pause.store(false, Ordering::SeqCst);
 
+    // Overlay chat -> session thread; brain tool.call -> async bridge ->
+    // session thread. The bridge lives on the tokio runtime because
+    // ToolExecutor (permissions, shell) is async; it exits when the
+    // session thread drops its sender at teardown.
+    let (text_tx, text_rx) = mpsc::channel::<String>();
+    let (tool_req_tx, mut tool_req_rx) =
+        tokio::sync::mpsc::unbounded_channel::<ToolRequest>();
+    let (tool_res_tx, tool_res_rx) = mpsc::channel::<ToolResult>();
+    mgr.set_text_tx(text_tx);
+    {
+        let tool_exec = state.tool_executor.clone();
+        tokio::spawn(async move {
+            while let Some(req) = tool_req_rx.recv().await {
+                let res = run_tool_call(&tool_exec, req).await;
+                if tool_res_tx.send(res).is_err() {
+                    break; // session thread gone
+                }
+            }
+        });
+    }
+
     let plan = SessionPlan {
         brain_url,
         owner_token: token,
         model,
         task_text,
         mode: Mode::Drive,
+        settings: load_settings(),
+        text_rx,
+        tool_req_tx,
+        tool_res_rx,
     };
 
     // Show the overlay BEFORE the session thread starts capturing, and
@@ -276,7 +422,7 @@ fn restore_main_window(app: &AppHandle) {
 #[cfg(windows)]
 fn run_windows_session(
     _app: &AppHandle,
-    _db: &Arc<Database>,
+    db: &Arc<Database>,
     plan: &SessionPlan,
     mut brain: StartedBrain,
     mgr: &FreefallManager,
@@ -341,6 +487,16 @@ fn run_windows_session(
         serde_json::json!({ "session": created.session, "provider": created.provider, "decider": created.decider }),
     );
 
+    // The Auralyne conversation this session writes into: created up front
+    // so tool-call approvals and the final recap attach to it.
+    let conv_title = format!(
+        "Free Fall — {}",
+        plan.task_text.lines().next().unwrap_or("").trim().chars().take(60).collect::<String>()
+    );
+    if let Ok(id) = db.create_conversation(&conv_title, &provision::model_label_sync()) {
+        mgr.set_conv_id(id);
+    }
+
     client
         .capture_once()
         .map_err(|e| anyhow::anyhow!("first capture: {}", e))?;
@@ -349,10 +505,21 @@ fn run_windows_session(
         .map_err(|e| anyhow::anyhow!("task submit: {}", e))?;
     mgr.record("task_start", serde_json::json!({ "text": plan.task_text }));
 
+    let settings = &plan.settings;
     let mut last_frame = std::time::Instant::now() - FRAME_INTERVAL;
     let mut last_log_drain = std::time::Instant::now();
     let mut brain_log_pos = 0usize;
     let mut outcome: Result<()> = Ok(());
+    // Session keep-alive bookkeeping: the brain stays connected after a
+    // task ends so the user can chat / give new orders. The session only
+    // closes on STOP, Esc×2, a brain-level error, process exit, or this
+    // much silence while waiting for the next instruction.
+    let mut last_activity = std::time::Instant::now();
+    let mut awaiting_input = false;
+    // Screenshot cadence: a frame every N dispatched command lines, a
+    // heartbeat while the model thinks, and never a gap beyond MAX.
+    let mut actions_since_frame = 0u32;
+    let mut last_commands_at: Option<std::time::Instant> = None;
 
     loop {
         if mgr.stop.load(Ordering::SeqCst) {
@@ -392,6 +559,27 @@ fn run_windows_session(
 
         match client.pump(PUMP_SLICE) {
             Ok(Some(event)) => {
+                last_activity = std::time::Instant::now();
+                match &event {
+                    BrainEvent::Commands(c) => {
+                        actions_since_frame += c.cmds.len() as u32;
+                        last_commands_at = Some(std::time::Instant::now());
+                    }
+                    BrainEvent::TaskUpdated(t) => {
+                        awaiting_input =
+                            matches!(t.state.as_str(), "done" | "failed" | "stopped");
+                    }
+                    BrainEvent::ToolCall(tc) => {
+                        // The async bridge runs it (permissions, shell) and
+                        // answers with tool.result on the next ticks.
+                        let _ = plan.tool_req_tx.send(ToolRequest {
+                            id: tc.id.clone(),
+                            name: tc.name.clone(),
+                            arg: tc.arg.clone(),
+                        });
+                    }
+                    _ => {}
+                }
                 if let Some(done) = handle_brain_event(mgr, &event) {
                     outcome = done;
                     break;
@@ -404,11 +592,65 @@ fn run_windows_session(
             }
         }
 
+        // Follow-up instructions from the overlay chat become new tasks
+        // in the same brain session (the brain stops the running one
+        // first when one is active).
+        while let Ok(text) = plan.text_rx.try_recv() {
+            let t = text.trim().to_string();
+            if t.is_empty() {
+                continue;
+            }
+            match client.send_text(&t) {
+                Ok(()) => {
+                    mgr.record("task_start", serde_json::json!({ "text": t.clone() }));
+                    mgr.emit("user_task", serde_json::json!({ "text": t }));
+                    last_activity = std::time::Instant::now();
+                    awaiting_input = false;
+                }
+                Err(e) => mgr.error("send".into(), e),
+            }
+        }
+
+        // Tool answers from the async bridge.
+        while let Ok(res) = plan.tool_res_rx.try_recv() {
+            let output = if res.ok { Some(res.output) } else { None };
+            if let Err(e) =
+                client.send_tool_result(&res.id, res.ok, output, res.error.clone())
+            {
+                crate::logging::log_error_backend(&format!("[FreeFall] tool.result: {}", e));
+            }
+        }
+
+        // Idle keep-alive: only while the agent waits for the user's next
+        // instruction — an active task is bounded by the brain's own
+        // max_seconds and its event stream.
         let now = std::time::Instant::now();
-        if now.duration_since(last_frame) >= FRAME_INTERVAL {
+        if awaiting_input && now.duration_since(last_activity) >= settings.idle_timeout {
+            mgr.record("end", serde_json::json!({ "reason": "idle_timeout" }));
+            outcome = Ok(());
+            break;
+        }
+
+        // Screenshot cadence (see the consts above).
+        let gap = now.duration_since(last_frame);
+        let recent_cmds = last_commands_at
+            .map(|t| now.duration_since(t) < COMMANDS_RECENT)
+            .unwrap_or(false);
+        let grace_ok = last_commands_at
+            .map(|t| now.duration_since(t) >= POST_COMMAND_GRACE)
+            .unwrap_or(true);
+        // While commands are flowing a fresh frame every ~1 s keeps the
+        // brain's app-response wait (1.5 s timeout) satisfied instead of
+        // timing out on every batch.
+        let due = (actions_since_frame >= settings.screenshot_every_actions.max(1) && grace_ok)
+            || (recent_cmds && gap >= Duration::from_millis(1000))
+            || (!recent_cmds && gap >= IDLE_FRAME_INTERVAL)
+            || gap >= MAX_FRAME_GAP;
+        if due {
             if let Err(e) = client.capture_once() {
                 crate::logging::log_info_backend(&format!("[FreeFall] capture: {}", e));
             }
+            actions_since_frame = 0;
             last_frame = now;
         }
         if now.duration_since(last_log_drain) > Duration::from_secs(2) {
@@ -463,12 +705,16 @@ fn handle_brain_event(mgr: &FreefallManager, event: &BrainEvent) -> Option<Resul
         BrainEvent::TaskUpdated(t) => {
             mgr.update_task(t.title.clone(), t.state.clone());
             match t.state.as_str() {
+                // Task endings no longer end the SESSION: the brain stays
+                // connected and the overlay chat / follow-up texts start
+                // the next task. Only STOP, Esc×2, brain-level errors,
+                // process exit or the idle timeout close it.
                 "done" => {
                     mgr.record("done", serde_json::json!({}));
-                    return Some(Ok(()));
+                    mgr.emit("task_done", serde_json::json!({}));
                 }
                 "failed" | "stopped" | "error" => {
-                    return Some(Err(anyhow::anyhow!("task {}", t.state)));
+                    mgr.emit("task_done", serde_json::json!({ "state": t.state }));
                 }
                 _ => {}
             }
@@ -500,8 +746,9 @@ fn handle_brain_event(mgr: &FreefallManager, event: &BrainEvent) -> Option<Resul
                 return Some(Err(anyhow::anyhow!("{}: {}", e.code, e.message)));
             }
         }
-        BrainEvent::ConfirmRequest(_) | BrainEvent::AxQuery(_) => {
-            // Handled inside Client::handle (confirm_handler / ax reply).
+        BrainEvent::ConfirmRequest(_) | BrainEvent::AxQuery(_) | BrainEvent::ToolCall(_) => {
+            // ConfirmRequest/AxQuery are handled inside Client::handle;
+            // ToolCall is forwarded to the async tool bridge by the loop.
         }
         BrainEvent::Other(kind) => match kind.as_str() {
             // Per-command safety-gate checks: surface them so the overlay

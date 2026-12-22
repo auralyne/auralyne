@@ -518,6 +518,7 @@ class Brain:
         self._turn_actions: list[str] = []
         self._prev_actions: list[str] = []
         self._repeat_streak = 0
+        self._identical_streak = 0  # turns in a row with the same actions, screen changing or not
         self._refused_streak = 0  # turns in a row that ran nothing because every line was refused
         self.replans_skipped = 0  # stale-plan checks the element table answered without a frame upload
         # Areas (changed_rect) that changed on their own during this task, not
@@ -1499,6 +1500,10 @@ class Brain:
             status += ", would ask user" if self.cfg.dry_run else ""
         self.confirmed.append(f"{cmd.as_written} ({status})")
         self._report(cmd, res.events, verdict, timing)
+        if res.output:
+            # A client tool's stdout/stderr: the planner needs the actual
+            # text (dir listings, command output), not just "ok".
+            self.feedback.append(f"{cmd.as_written} output:\n{res.output[:2000]}")
         if cmd.verb == "note" and res.error is None:
             self.tasks.note_for(note_task_id, cmd.args["text"])
         if cmd.verb == "open" and res.error is None:
@@ -2060,10 +2065,18 @@ class Brain:
         # Counted, not timed: a changed frame pushed during the turn can carry
         # the same clock reading as the turn's start where the clock is coarse.
         moved = changes0 is not None and getattr(self.ring, "changes", changes0) > changes0
-        if acts == self._prev_actions and not moved:
+        same_actions = acts == self._prev_actions
+        if same_actions and not moved:
             self._repeat_streak += 1
         else:
             self._repeat_streak = 0
+        # The screen may keep changing (a menu toggling open/closed) while the
+        # same commands accomplish nothing: count identical turns anyway and
+        # warn the planner instead of letting it loop until max_seconds.
+        if same_actions:
+            self._identical_streak += 1
+        else:
+            self._identical_streak = 0
         self._prev_actions = list(acts)
         if len(self._repeat_blocked) == len(acts):
             result.status = "stuck"
@@ -2074,6 +2087,13 @@ class Brain:
                 "You wrote exactly the same actions as last turn: " + "; ".join(acts) + ". They did not finish "
                 "the task. Do something different, or say what is blocking you. The same actions again will be "
                 "skipped."
+            )
+        elif self._identical_streak == 3:
+            self.feedback.append(
+                "You already ran these exact commands " + str(self._identical_streak) + " turns in a row and the "
+                "task is still not done: the screen changes but nothing progresses. Look carefully at the latest "
+                "screenshot, change approach (wait for the UI to settle, click the right result, use another "
+                "shortcut), or finish with done if it actually is complete."
             )
         return False
 
@@ -2385,7 +2405,7 @@ class Brain:
         turn = 0
         reread = False  # this turn was already planned again after an unreadable reply (#1060)
         blip_retried = 0  # model-blip replans used by the current turn (429s get several)
-        while turn < self.cfg.max_turns:
+        while self.cfg.max_turns < 0 or turn < self.cfg.max_turns:
             if self.killswitch.stopped:
                 result.status = "stopped"
                 result.summary = self.killswitch.reason or "stopped"
@@ -2544,7 +2564,7 @@ class Brain:
                     )
                     if self._after_repeat(changes0, result):
                         break
-                    if turn < self.cfg.max_turns:
+                    if self.cfg.max_turns < 0 or turn < self.cfg.max_turns:
                         self._done_summary = None
                         continue
                     result.status, result.summary = "unverified", summary
@@ -2567,7 +2587,7 @@ class Brain:
                     # attempt before a retry, including a skipped last turn.
                     if not self.cfg.dry_run and self._after_repeat(changes0, result):
                         break
-                    if not self.cfg.dry_run and turn < self.cfg.max_turns:
+                    if not self.cfg.dry_run and (self.cfg.max_turns < 0 or turn < self.cfg.max_turns):
                         self.print(f"not done yet: step_done p={p:.2f} < {self.cfg.done_threshold}, continuing")
                         self.feedback.append(
                             f"Verifier thinks the task is not done yet (p={p:.2f}). Check the screen and continue."

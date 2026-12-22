@@ -134,6 +134,23 @@ pub fn freefall_hide_overlay(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Send a follow-up instruction to the live session: the brain stops any
+/// running task and starts this one (input.text.append). Works both while
+/// a task runs and after it finished — the session stays alive for chat.
+#[cfg(windows)]
+#[tauri::command]
+pub fn freefall_send_text(text: String) -> Result<bool, String> {
+    let t = text.trim().to_string();
+    if t.is_empty() {
+        return Err("empty message".into());
+    }
+    if FreefallManager::global().send_user_text(t) {
+        Ok(true)
+    } else {
+        Err("no active Free Fall session".into())
+    }
+}
+
 /// Marketplace uninstall hook: stop any live session, then remove the
 /// extension directory. Called by the catalog "extension" kind. Runs on
 /// every platform — off-Windows there is no live session to stop, but the
@@ -243,4 +260,10 @@ pub fn freefall_open_overlay(_app: AppHandle) -> Result<(), String> {
 #[tauri::command]
 pub fn freefall_hide_overlay(_app: AppHandle) -> Result<(), String> {
     Ok(())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_send_text(_text: String) -> Result<bool, String> {
+    Err(unsupported_error())
 }

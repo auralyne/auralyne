@@ -41,6 +41,9 @@ class ExecResult:
     opened_app: str | None = None
     # What an `open` opened, as the client reports it: app | folder | url | draft.
     opened_kind: str | None = None
+    # stdout/stderr text a client tool (tool.call) returned; shown back to
+    # the planner as feedback so `tool shell "dir"` results are usable.
+    output: str | None = None
 
 
 class Executor:

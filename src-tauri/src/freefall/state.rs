@@ -87,6 +87,12 @@ struct Inner {
     last_error: String,
     /// Pending confirm_id -> responder for `ConfirmPolicy::Ask`.
     confirm_tx: Option<std::sync::mpsc::Sender<bool>>,
+    /// Overlay chat -> session thread: follow-up instructions become
+    /// input.text.append (a new task in the same brain session).
+    text_tx: Option<std::sync::mpsc::Sender<String>>,
+    /// The Auralyne conversation this session writes into (created when
+    /// the session goes live; used for tool-call permissions + history).
+    conv_id: Option<i64>,
     /// Bounded log of session events (history + debug).
     events: VecDeque<SessionEvent>,
     started_at: Option<Instant>,
@@ -132,6 +138,8 @@ impl FreefallManager {
                 last_say: String::new(),
                 last_error: String::new(),
                 confirm_tx: None,
+                text_tx: None,
+                conv_id: None,
                 events: VecDeque::with_capacity(512),
                 started_at: None,
                 last_user_activity: None,
@@ -220,6 +228,41 @@ impl FreefallManager {
     pub fn clear_confirm(&self) {
         let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         g.confirm_tx = None;
+    }
+
+    /// Install the channel the session thread drains for follow-up text.
+    pub fn set_text_tx(&self, tx: std::sync::mpsc::Sender<String>) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.text_tx = Some(tx);
+    }
+
+    /// Queue a follow-up instruction for the running session. Returns
+    /// false when no session thread is listening.
+    pub fn send_user_text(&self, text: String) -> bool {
+        let tx = self
+            .inner
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .text_tx
+            .clone();
+        match tx {
+            Some(tx) => tx.send(text).is_ok(),
+            None => false,
+        }
+    }
+
+    /// The conversation this session's history lands in (0 until the
+    /// session thread creates it).
+    pub fn conv_id(&self) -> Option<i64> {
+        self.inner
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .conv_id
+    }
+
+    pub fn set_conv_id(&self, id: i64) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.conv_id = Some(id);
     }
 
     /// Note real user input activity (from the session loop's monitor).
@@ -391,6 +434,8 @@ impl FreefallManager {
         g.user_paused = false;
         g.last_user_activity = None;
         g.confirm_tx = None;
+        g.text_tx = None;
+        g.conv_id = None;
         drop(g);
         self.emit_state();
     }

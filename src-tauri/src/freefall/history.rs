@@ -111,8 +111,71 @@ fn summarize(events: &[SessionEvent], task_text: &str, outcome: &str) -> String 
             out.push_str(&format!("- {}\n", e));
         }
     }
-    out.push_str("\n---\nYou can continue this conversation — ask the model to continue the work or start a new Free Fall session.");
     out
+}
+
+/// Every instruction the user sent this session (initial task + overlay
+/// follow-ups), in order.
+fn user_texts(events: &[SessionEvent]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for e in events {
+        if e.kind == "task_start" {
+            if let Some(t) = e
+                .detail
+                .as_ref()
+                .and_then(|d| d.get("text"))
+                .and_then(|v| v.as_str())
+            {
+                let t = t.trim().to_string();
+                if !t.is_empty() && out.last() != Some(&t) {
+                    out.push(t);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The assistant reply: a one-line `free fall:` answer (the agent's last
+/// spoken line when it said something, else the outcome) plus the full
+/// run inside a collapsible block.
+fn assistant_message(events: &[SessionEvent], outcome: &str) -> String {
+    let last_say = events
+        .iter()
+        .rev()
+        .find(|e| e.kind == "say")
+        .and_then(|e| e.detail.as_ref())
+        .and_then(|d| d.get("text"))
+        .and_then(|v| v.as_str())
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    let action_count = events
+        .iter()
+        .filter(|e| e.kind == "action" || e.kind == "commands" || e.kind == "tool")
+        .count();
+    let first_task = events
+        .iter()
+        .find(|e| e.kind == "task_start")
+        .and_then(|e| e.detail.as_ref())
+        .and_then(|d| d.get("text"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let headline = match last_say {
+        Some(s) => shorten(&s, 300),
+        None => match outcome {
+            "completed" => "done.".to_string(),
+            other => format!("{} — see details below.", other),
+        },
+    };
+    let mut msg = format!("free fall: {}\n\n", headline);
+    msg.push_str(&format!(
+        "<details>\n<summary>Free Fall run — {} action(s)</summary>\n\n",
+        action_count
+    ));
+    msg.push_str(&summarize(events, &first_task, outcome));
+    msg.push_str("\n</details>");
+    msg
 }
 
 fn shorten(s: &str, max: usize) -> String {
@@ -149,21 +212,43 @@ pub fn finish_session(
     outcome: &Result<()>,
 ) {
     let events = mgr.take_events();
+    // The session thread creates the conversation up front (tool-call
+    // approvals need its id); reuse it, or create one now as fallback.
+    let conv_id = match mgr.conv_id() {
+        Some(id) => id,
+        None => {
+            if events.is_empty() {
+                return;
+            }
+            let texts = user_texts(&events);
+            let first = texts.first().map(|s| s.as_str()).unwrap_or("desktop task");
+            let title = conversation_title(first);
+            match db.create_conversation(&title, &provision_model_label()) {
+                Ok(id) => id,
+                Err(e) => {
+                    crate::logging::log_error_backend(&format!(
+                        "[FreeFall] history: create conversation failed: {}",
+                        e
+                    ));
+                    return;
+                }
+            }
+        }
+    };
     if events.is_empty() {
+        // Session produced nothing — drop the empty conversation.
+        let _ = db.delete_conversation(conv_id);
         return;
     }
-    let task_text = events
-        .iter()
-        .find(|e| e.kind == "task_start")
-        .and_then(|e| e.detail.as_ref())
-        .and_then(|d| d.get("text"))
-        .and_then(|v| v.as_str())
-        .unwrap_or("")
-        .to_string();
+    let texts = user_texts(&events);
     // A "stop" event is only recorded on real user stops (STOP button,
     // double-Esc) — the brain never emits that kind.
     let user_stopped = events.iter().any(|e| e.kind == "stop");
+    let idle_ended = events
+        .iter()
+        .any(|e| e.kind == "end" && e.detail.as_ref().and_then(|d| d.get("reason")).and_then(|v| v.as_str()) == Some("idle_timeout"));
     let outcome_text = match outcome {
+        _ if idle_ended => "idle timeout — session closed",
         Ok(()) if user_stopped => "stopped by user",
         Ok(()) => "completed",
         Err(e) => {
@@ -182,34 +267,28 @@ pub fn finish_session(
         }
     };
 
-    let model_label = provision_model_label();
-    let title = conversation_title(if task_text.is_empty() { "desktop task" } else { &task_text });
-    let conv_id = match db.create_conversation(&title, &model_label) {
-        Ok(id) => id,
-        Err(e) => {
-            crate::logging::log_error_backend(&format!("[FreeFall] history: create conversation failed: {}", e));
-            return;
-        }
-    };
-
-    // User message: what was asked.
-    let user_text = if task_text.is_empty() {
-        "(Free Fall session)".to_string()
-    } else {
-        task_text
-    };
-    let _ = db.add_message(conv_id, "user", &user_text, None);
-
-    // Assistant message: the readable recap.
-    let recap = summarize(&events, &user_text, outcome_text);
+    // One user message per instruction (right-aligned bubbles), then a
+    // single assistant reply: "free fall: …" + the collapsible run detail.
+    for text in &texts {
+        let _ = db.add_message(conv_id, "user", text, None);
+    }
+    if texts.is_empty() {
+        let _ = db.add_message(conv_id, "user", "(Free Fall session)", None);
+    }
+    let recap = assistant_message(&events, outcome_text);
     let _ = db.add_message(conv_id, "assistant", &recap, None);
 
     crate::logging::log_info_backend(&format!(
         "[FreeFall] session history saved as conversation {}",
         conv_id
     ));
-    // Tell the frontend a new conversation exists (it refetches its list).
+    // Tell the frontend a new conversation exists and which one — the
+    // main window opens it once the session is over.
     if let Some(w) = app.get_window("main") {
+        let _ = w.emit(
+            "freefall-session-finished",
+            serde_json::json!({ "conversation_id": conv_id, "outcome": outcome_text }),
+        );
         let _ = w.emit("conversation-updated", serde_json::json!({ "id": conv_id }));
     }
 }

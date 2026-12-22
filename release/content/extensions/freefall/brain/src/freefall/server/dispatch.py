@@ -165,6 +165,43 @@ class WireGate(SafetyGate):
     def mouse_held(self, held=()):
         return super().mouse_held(set(held) | self.reported_held())
 
+    async def _tool_call(self, cmd):
+        """Run one `tool <name> <arg>` line through the client's tool bridge.
+
+        Only `shell` exists today (the Auralyne run_command tool). Dry-run
+        plans but never runs; Guide already refused above. The reply is a
+        `tool.result` envelope resolved by Session.handle."""
+        s = self.s
+        res = ExecResult(cmd)
+        if s.local:
+            res.error = "tool needs the Freefall app client"
+            return res
+        try:
+            s.validate_mode(s.mode)
+        except ValueError as exc:
+            res.error = str(exc)
+            return res
+        if s.mode == "dry-run":
+            res.error = "tool refused: dry-run plans only, nothing runs"
+            return res
+        name = str(cmd.args.get("name") or "")
+        arg = str(cmd.args.get("arg") or "")
+        if name != "shell":
+            res.error = f"unknown tool {name!r} (available: shell)"
+            return res
+        # Unique key: two tool lines in one batch must not share a pending slot.
+        reply = await s.request(
+            uuid.uuid4().hex, "tool.call", 240, cmd_id=s.cmd_id, name=name, arg=arg
+        )
+        if not isinstance(reply, dict):
+            res.error = "no tool reply"
+            return res
+        if reply.get("ok"):
+            res.output = str(reply.get("output") or "")
+        else:
+            res.error = str(reply.get("error") or "tool failed")
+        return res
+
     async def ask(self, cmd, verdict):
         s = self.s
         key = uuid.uuid4().hex
@@ -277,6 +314,11 @@ class WireSink(Executor):
         if s.mode == "guide" and cmd.verb not in GUIDE_VERBS:
             # The brain refuses these first; this holds even if a caller skips it.
             return ExecResult(cmd, error="guide_mode: Guide never acts")
+        if cmd.verb == "tool":
+            # Auralyne app tool (shell, ...): runs on the client through
+            # tool.call/tool.result, outside the screen-input path. The
+            # client's own permission gate decides what may run.
+            return await self._tool_call(cmd)
         if cmd.verb == "say":
             await s.emit("say", text=cmd.args["text"])
         if cmd.verb == "task":
@@ -385,6 +427,22 @@ RECOVERY_HINTS = {
 }
 MAX_RECOVERIES = 2  # refusals in a row before the task stops
 FOCUS_REPORT_LAG_S = 1.2  # a client.state this long after a focus move reflects it
+
+# Client errors that are interruptions, not refusals: the user touched the
+# keyboard/mouse or the front window changed while the line was in flight.
+# Nothing harmful was posted; in Drive mode the planner gets a hint and the
+# task goes on (still capped by MAX_RECOVERIES, so a real takeover stops it).
+TRANSIENT_ERRORS = frozenset({"interrupted", "off_target_window"})
+
+
+def transient_hint(error):
+    """Planner hint for a transient client interruption, else None."""
+    if isinstance(error, str) and error.split(":")[0].strip() in TRANSIENT_ERRORS:
+        return (
+            "the line was interrupted by user input or a window change before it "
+            "finished. Look at the new screenshot, then continue the task."
+        )
+    return None
 
 
 def _cmd_serial(cmd_id) -> int:
@@ -563,9 +621,12 @@ class SessionBrain(Brain):
             if error == "stale_target":
                 if not await s.ring.wait_for(lambda f: f.seq > frame.seq, 5):
                     self.killswitch.trigger("no fresh frame")
-            elif (hint := recoverable(error, s.mode)) and self._recoveries < MAX_RECOVERIES:
-                # The client refused the line and posted nothing: tell the
-                # planner why and let it try another way on the next turn.
+            elif (
+                hint := (recoverable(error, s.mode) or transient_hint(error))
+            ) and self._recoveries < MAX_RECOVERIES:
+                # The client refused the line and posted nothing, or a
+                # transient interruption aborted it: tell the planner why and
+                # let it try another way on the next turn.
                 self._recoveries += 1
                 self.feedback.append(f"{cmd.raw} did not run ({error.split(':')[0]}): {hint}")
             else:

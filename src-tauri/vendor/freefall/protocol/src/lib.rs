@@ -36,6 +36,9 @@ pub mod ev {
     pub const MEMORY_SET: &str = "memory.set";
     pub const ROUTINES_SET: &str = "routines.set";
     pub const ANSWER_INSERT: &str = "answer.insert";
+    /// Answer to a brain `tool.call`: the client ran the named tool and
+    /// reports {id, ok, output, error}.
+    pub const TOOL_RESULT: &str = "tool.result";
     /// TODO(draw): drawing feedback (docs/draw.md); sent only by clients with
     /// the `draw` capability, which this client does not have yet.
     pub const DRAW_EVENT: &str = "draw.event";
@@ -58,9 +61,12 @@ pub mod ev {
     /// Model-generated text for display only (kind "thinking" | "text"): the
     /// planner's reasoning and its non-command prose. Never acted on.
     pub const MODEL_CONTENT: &str = "model.content";
+    /// The planner asks the client to run an app tool (Auralyne extension):
+    /// `tool shell "dir"` -> {id, name, arg}. Answer with `tool.result`.
+    pub const TOOL_CALL: &str = "tool.call";
 }
 
-pub const CLIENT_TO_BRAIN: [&str; 19] = [
+pub const CLIENT_TO_BRAIN: [&str; 20] = [
     ev::SESSION_CREATE,
     ev::INPUT_TEXT_APPEND,
     ev::INPUT_AUDIO_END,
@@ -80,8 +86,9 @@ pub const CLIENT_TO_BRAIN: [&str; 19] = [
     ev::ROUTINES_SET,
     ev::ANSWER_INSERT,
     ev::DRAW_EVENT,
+    ev::TOOL_RESULT,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 16] = [
+pub const BRAIN_TO_CLIENT: [&str; 17] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -98,6 +105,7 @@ pub const BRAIN_TO_CLIENT: [&str; 16] = [
     ev::LIVE_ACTIVITY,
     ev::AX_QUERY,
     ev::MODEL_CONTENT,
+    ev::TOOL_CALL,
 ];
 
 /// Capabilities this skeleton implements. `live` and `voice.out` come later.
@@ -448,6 +456,18 @@ pub struct TaskUpdated {
     pub title: String,
 }
 
+/// `tool.call`: the planner wants the client to run an app tool. `name` is
+/// the tool ("shell"), `arg` its single string argument.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct ToolCall {
+    pub id: String,
+    #[serde(default)]
+    pub cmd_id: Option<String>,
+    pub name: String,
+    #[serde(default)]
+    pub arg: String,
+}
+
 /// A decoded brain event. Events this skeleton does not act on stay `Other`.
 #[derive(Debug, Clone, PartialEq)]
 pub enum BrainEvent {
@@ -460,6 +480,7 @@ pub enum BrainEvent {
     AxQuery(AxQuery),
     TaskUpdated(TaskUpdated),
     ModelContent(ModelContent),
+    ToolCall(ToolCall),
     Other(String),
 }
 
@@ -489,6 +510,7 @@ impl BrainEvent {
             ev::AX_QUERY => BrainEvent::AxQuery(data(&env)?),
             ev::TASK_UPDATED => BrainEvent::TaskUpdated(data(&env)?),
             ev::MODEL_CONTENT => BrainEvent::ModelContent(data(&env)?),
+            ev::TOOL_CALL => BrainEvent::ToolCall(data(&env)?),
             other if BRAIN_TO_CLIENT.contains(&other) => BrainEvent::Other(other.to_string()),
             other => return Err(format!("unknown event {other}")),
         })

@@ -87,6 +87,9 @@ pub type UserMonitor = Box<dyn FnMut() -> Vec<UserEvent>>;
 
 const KEEP_FRAMES: usize = 16;
 const KEEP_TABLES: usize = 8;
+/// Pause between two queued command lines so the UI can react (menus,
+/// app launches). `wait` lines may add more on top.
+const SETTLE_GAP: Duration = Duration::from_millis(120);
 
 const POINTER_REFUSAL_HINT: &str =
     "Background pointer input refused. Check that the requested point is inside the target window and unobstructed.";
@@ -297,6 +300,20 @@ impl<T: Transport> Client<T> {
         self.send(ev::INPUT_TEXT_APPEND, &json!({ "text": text }))
     }
 
+    /// Answer a brain `tool.call`: `ok` with `output`, or `error`.
+    pub fn send_tool_result(
+        &mut self,
+        id: &str,
+        ok: bool,
+        output: Option<String>,
+        error: Option<String>,
+    ) -> Result<(), String> {
+        self.send(
+            ev::TOOL_RESULT,
+            &json!({ "id": id, "ok": ok, "output": output, "error": error }),
+        )
+    }
+
     /// Capture and send one frame if the scope allows it, then the target's
     /// element table (Private mode). Returns whether a frame was sent.
     pub fn capture_once(&mut self) -> Result<bool, String> {
@@ -476,8 +493,12 @@ impl<T: Transport> Client<T> {
                 )?;
             }
             // ModelContent is display-only: the caller surfaces it, the
-            // session itself never acts on it.
-            BrainEvent::TaskUpdated(_) | BrainEvent::ModelContent(_) | BrainEvent::Other(_) => {}
+            // session itself never acts on it. ToolCall is answered by the
+            // app through send_tool_result (it may take seconds).
+            BrainEvent::TaskUpdated(_)
+            | BrainEvent::ModelContent(_)
+            | BrainEvent::ToolCall(_)
+            | BrainEvent::Other(_) => {}
         }
         Ok(())
     }
@@ -503,6 +524,22 @@ impl<T: Transport> Client<T> {
             let result = self.execute(&c);
             self.finished.push(result);
             self.queue.pop_front();
+            if !self.queue.is_empty() && !self.stopped {
+                // Settle gap: menus, launches and page loads need a beat
+                // before the next line fires, or a fast batch races the UI
+                // (e.g. typing into the Start menu before it is ready).
+                // A `wait` next keeps its own, longer deadline instead.
+                let next_is_wait = self
+                    .queue
+                    .front()
+                    .and_then(|n| lines::parse(&n.line).ok())
+                    .is_some_and(|l| matches!(l, Line::Wait { .. }));
+                if !next_is_wait {
+                    let settle = Instant::now() + SETTLE_GAP;
+                    self.wake = Some(self.wake.map_or(settle, |w| w.min(settle)));
+                    break;
+                }
+            }
         }
         self.send_results()
     }

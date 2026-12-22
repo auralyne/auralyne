@@ -413,13 +413,34 @@ pub async fn ensure_provisioned(on_progress: impl Fn(&str)) -> Result<()> {
     // interpreter probe. Older payloads only carry the source tree —
     // installing that makes uv run a PEP 517 build (hidden console keeps
     // it silent, just slower).
+    // Several payloads may have left wheels behind in brain/dist — pick the
+    // highest version (filenames are freefall-X.Y.Z-*.whl), never the first
+    // one read_dir happens to return.
     let wheel = std::fs::read_dir(brain.join("dist"))
         .ok()
         .into_iter()
         .flatten()
         .flatten()
         .map(|e| e.path())
-        .find(|p| p.extension().and_then(|x| x.to_str()) == Some("whl"));
+        .filter(|p| p.extension().and_then(|x| x.to_str()) == Some("whl"))
+        .filter_map(|p| {
+            let name = p.file_name()?.to_string_lossy().to_string();
+            let ver = name
+                .strip_prefix("freefall-")?
+                .split('-')
+                .next()?
+                .to_string();
+            Some((ver, p))
+        })
+        .max_by(|a, b| {
+            let pa = |s: &str| {
+                s.split('.')
+                    .map(|x| x.parse::<u64>().unwrap_or(0))
+                    .collect::<Vec<_>>()
+            };
+            pa(&a.0).cmp(&pa(&b.0))
+        })
+        .map(|(_, p)| p);
     let target_storage;
     let target: &str = match &wheel {
         Some(w) => {
