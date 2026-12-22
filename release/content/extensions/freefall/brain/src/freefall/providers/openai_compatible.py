@@ -67,7 +67,13 @@ class OpenAICompatibleProvider:
         self._key = api_key
         self.base_url = base_url
         self.timing = StreamTiming()
+        self._reasoning: list[str] = []
         self.coordinate_space = model_space(model)
+
+    @property
+    def reasoning_text(self) -> str:
+        """Reasoning deltas of the current/last stream, for display only."""
+        return "".join(self._reasoning)
 
     def headers(self) -> dict[str, str]:
         h = {"content-type": "application/json"}
@@ -94,6 +100,7 @@ class OpenAICompatibleProvider:
         if not self.base_url:
             raise ProviderError(f"no base URL for {self.vendor}")
         self.timing = StreamTiming()
+        self._reasoning: list[str] = []
         async for ev in sse_json(
             f"{self.base_url}/chat/completions",
             headers=self.headers(),
@@ -107,10 +114,17 @@ class OpenAICompatibleProvider:
                 msg = err.get("message", "") if isinstance(err, dict) else str(err)
                 raise ProviderError(f"{self.vendor} error: {redact_provider_text(msg)[:200]}")
             for choice in ev.get("choices") or []:
-                text = (choice.get("delta") or {}).get("content")
+                delta = choice.get("delta") or {}
+                text = delta.get("content")
                 if text:
                     self.timing.mark_token()
                     yield text
+                # Reasoning streams beside content (llama.cpp sends
+                # `reasoning_content`, some gateways `reasoning`): kept for
+                # display only, never parsed as commands.
+                think = delta.get("reasoning_content") or delta.get("reasoning")
+                if isinstance(think, str) and think:
+                    self._reasoning.append(think)
                 if choice.get("finish_reason") == "length":
                     self.timing.truncated = True
             usage = ev.get("usage")

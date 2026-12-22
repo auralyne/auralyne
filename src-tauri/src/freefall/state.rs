@@ -311,6 +311,15 @@ impl FreefallManager {
         self.record("say", json!({ "text": text }));
     }
 
+    /// Display-only model text (reasoning / prose) — forwarded live to the
+    /// overlay feed and kept in the session event log for history.
+    pub fn model_content(&self, channel: String, text: String) {
+        self.record(
+            "model_content",
+            json!({ "channel": channel, "text": text }),
+        );
+    }
+
     pub fn error(&self, code: String, message: String) {
         {
             let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());

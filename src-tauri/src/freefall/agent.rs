@@ -492,6 +492,7 @@ fn handle_brain_event(mgr: &FreefallManager, event: &BrainEvent) -> Option<Resul
             );
         }
         BrainEvent::Say(s) => mgr.say(s.text.clone()),
+        BrainEvent::ModelContent(m) => mgr.model_content(m.channel.clone(), m.text.clone()),
         BrainEvent::Error(e) => {
             mgr.error(e.code.clone(), e.message.clone());
             // A refused request before any task = terminal for this run.

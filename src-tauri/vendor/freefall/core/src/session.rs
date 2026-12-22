@@ -475,7 +475,9 @@ impl<T: Transport> Client<T> {
                     },
                 )?;
             }
-            BrainEvent::TaskUpdated(_) | BrainEvent::Other(_) => {}
+            // ModelContent is display-only: the caller surfaces it, the
+            // session itself never acts on it.
+            BrainEvent::TaskUpdated(_) | BrainEvent::ModelContent(_) | BrainEvent::Other(_) => {}
         }
         Ok(())
     }

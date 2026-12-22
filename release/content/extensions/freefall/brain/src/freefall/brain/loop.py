@@ -1993,6 +1993,7 @@ class Brain:
             reordered_chunks=guard.reordered,
             restarts=guard.restarts,
         )
+        await self._emit_model_content(parser)
         if skipped:
             shown = "; ".join(repr(raw[:80]) for raw in skipped[:5]) + ("; ..." if len(skipped) > 5 else "")
             self.feedback.append(
@@ -2007,6 +2008,22 @@ class Brain:
         # fill in clocks, and the loop waits for the screen to react itself.
         # The dispatcher may have stopped after the provider's last chunk.
         return n_cmds, stopped or self.killswitch.stopped
+
+    async def _emit_model_content(self, parser):
+        """Forward display-only model text to the client: the provider's
+        reasoning stream and the prose lines the model wrote next to its
+        commands. Server runs only — a CLI executor has no session to emit
+        on. Never feeds back into planning."""
+        sess = getattr(self.executor, "s", None)
+        emit = getattr(sess, "emit", None)
+        if emit is None:
+            return
+        think = (getattr(self.provider, "reasoning_text", "") or "").strip()
+        if think:
+            await emit("model.content", channel="thinking", text=think[:8000])
+        prose = "\n".join(p.strip() for p in parser.prose if p.strip())
+        if prose:
+            await emit("model.content", channel="text", text=prose[:4000])
 
     def _asked(self) -> bool:
         """This turn said something and did nothing else: no action, no wait,

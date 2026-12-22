@@ -55,6 +55,9 @@ pub mod ev {
     pub const LIVE_TRANSCRIPT: &str = "live.transcript";
     pub const LIVE_ACTIVITY: &str = "live.activity";
     pub const AX_QUERY: &str = "ax.query";
+    /// Model-generated text for display only (kind "thinking" | "text"): the
+    /// planner's reasoning and its non-command prose. Never acted on.
+    pub const MODEL_CONTENT: &str = "model.content";
 }
 
 pub const CLIENT_TO_BRAIN: [&str; 19] = [
@@ -78,7 +81,7 @@ pub const CLIENT_TO_BRAIN: [&str; 19] = [
     ev::ANSWER_INSERT,
     ev::DRAW_EVENT,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 15] = [
+pub const BRAIN_TO_CLIENT: [&str; 16] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -94,6 +97,7 @@ pub const BRAIN_TO_CLIENT: [&str; 15] = [
     ev::LIVE_TRANSCRIPT,
     ev::LIVE_ACTIVITY,
     ev::AX_QUERY,
+    ev::MODEL_CONTENT,
 ];
 
 /// Capabilities this skeleton implements. `live` and `voice.out` come later.
@@ -411,6 +415,15 @@ pub struct Say {
     pub text: String,
 }
 
+/// `model.content`: display-only model text. `channel` is "thinking" (the
+/// provider's reasoning stream) or "text" (prose the model wrote alongside
+/// its command lines).
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct ModelContent {
+    pub channel: String,
+    pub text: String,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct ErrorEvent {
     pub code: String,
@@ -446,6 +459,7 @@ pub enum BrainEvent {
     Error(ErrorEvent),
     AxQuery(AxQuery),
     TaskUpdated(TaskUpdated),
+    ModelContent(ModelContent),
     Other(String),
 }
 
@@ -474,6 +488,7 @@ impl BrainEvent {
             ev::ERROR => BrainEvent::Error(data(&env)?),
             ev::AX_QUERY => BrainEvent::AxQuery(data(&env)?),
             ev::TASK_UPDATED => BrainEvent::TaskUpdated(data(&env)?),
+            ev::MODEL_CONTENT => BrainEvent::ModelContent(data(&env)?),
             other if BRAIN_TO_CLIENT.contains(&other) => BrainEvent::Other(other.to_string()),
             other => return Err(format!("unknown event {other}")),
         })

@@ -207,6 +207,25 @@
         border-radius: 0 10px 10px 0;
     }
 
+    /* Live content feed: what the model says, thinks and writes. */
+    .feed {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--card) 60%, transparent);
+        max-height: 220px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 8px;
+    }
+    .feed .fitem { font-size: 12px; line-height: 1.5; padding: 4px 8px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+    .feed .fitem .fk { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 1px; }
+    .feed .fitem.thinking { color: var(--muted); font-style: italic; background: color-mix(in srgb, var(--muted) 6%, transparent); }
+    .feed .fitem.say { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    .feed .fitem.text { color: var(--text); }
+    .feed .fitem.action { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+
     .paused-banner {
         display: flex;
         align-items: center;
@@ -328,7 +347,7 @@
         task_title: '', task_state: '',
         label: '', label_detail: '',
         current_action: '', last_say: '', last_error: '',
-        _plan: null, _safety: false,
+        _plan: null, _safety: false, _feed: [],
         resume_in: 0, model_label: '', vision_ok: false,
         confirm: null
     };
@@ -466,6 +485,15 @@
         if (state.last_say) {
             h += '<div class="say">' + esc(state.last_say) + '</div>';
         }
+        if (state._feed && state._feed.length) {
+            h += '<div class="feed" id="ffFeed">'
+               + state._feed.map(function (f) {
+                   var cls = (f.k === 'thinking' || f.k === 'text' || f.k === 'say' || f.k === 'action') ? f.k : 'text';
+                   var label = f.k === 'thinking' ? 'thinking' : f.k === 'text' ? 'wrote' : f.k === 'say' ? 'said' : f.k === 'action' ? 'action' : f.k;
+                   return '<div class="fitem ' + cls + '"><span class="fk">' + esc(label) + '</span>' + esc(f.text) + '</div>';
+               }).join('')
+               + '</div>';
+        }
         if (state.last_error) {
             h += '<div class="card"><div class="k" style="color:var(--danger)">Error</div><div class="v">' + esc(state.last_error) + '</div></div>';
         }
@@ -477,6 +505,8 @@
         }
         if (!h) h = '<div class="empty">Free Fall is running.</div>';
         body.innerHTML = h;
+        var feed = document.getElementById('ffFeed');
+        if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
     // Events from the backend
@@ -487,7 +517,7 @@
             if (k === 'state') {
                 Object.assign(state, p);
                 state.confirm = null;
-                if (p.phase === 'idle' || p.phase === '') { state._plan = null; state._safety = false; }
+                if (p.phase === 'idle' || p.phase === '') { state._plan = null; state._safety = false; state._feed = []; }
                 render();
             } else if (k === 'confirm') {
                 state.confirm = p;
@@ -503,6 +533,17 @@
                     state._plan = d.detail.lines.slice(0, 14);
                 } else if (d && d.kind === 'safety' && d.detail) {
                     state._safety = d.detail.state === 'started';
+                } else if (d && d.detail) {
+                    // Live content feed: model thinking/prose, agent say lines
+                    // and each dispatched action line.
+                    if (d.kind === 'model_content' && d.detail.text) {
+                        state._feed.push({ k: d.detail.channel === 'thinking' ? 'thinking' : 'text', text: String(d.detail.text).slice(0, 4000) });
+                    } else if (d.kind === 'say' && d.detail.text) {
+                        state._feed.push({ k: 'say', text: String(d.detail.text) });
+                    } else if (d.kind === 'action' && d.detail.line) {
+                        state._feed.push({ k: 'action', text: String(d.detail.line) });
+                    }
+                    if (state._feed.length > 40) state._feed = state._feed.slice(-40);
                 }
                 refresh();
             } else if (k === 'user') {
