@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Auralyne Free Fall</title>
 <script>
-    // Same theme resolution as splash.html / the main UI.
+    // Same theme resolution as splash.html / the main UI. Free Fall keeps
+    // one accent — the Auralyne green — whatever wildlife skin is active.
     (function () {
         var sel = localStorage.getItem('auralyne_theme');
         if (!sel || sel === 'auto') {
@@ -16,32 +17,24 @@
         }
         document.documentElement.setAttribute(
             'data-theme', sel.indexOf('light') === 0 ? 'light' : 'dark');
-        var ACCENTS = {
-            butterflies: '#3287ff', koi: '#f4c42c', dragonflies: '#32dc78',
-            frogs: '#68b84c', jellyfish: '#e838b6', cranes: '#de2a2a',
-            crabs: '#cc5234'
-        };
-        var sp = null;
-        try { sp = localStorage.getItem('auralyne_wildlife'); } catch (e) {}
-        var accent = (sp && sp !== 'off' && ACCENTS[sp]) ? ACCENTS[sp] : '#3287ff';
-        document.documentElement.style.setProperty('--accent', accent);
+        document.documentElement.style.setProperty('--accent', '#2fbf71');
     })();
 </script>
 <style>
     :root {
-        --bg: rgba(23, 23, 23, 0.92);
-        --card: rgba(30, 32, 30, 0.96);
-        --border: rgba(255, 255, 255, 0.09);
-        --text: #e8eae4;
-        --muted: #8b8f85;
-        --accent: #3287ff;
+        --bg: rgba(18, 19, 18, 0.94);
+        --card: rgba(26, 28, 26, 0.9);
+        --border: rgba(255, 255, 255, 0.07);
+        --text: #eceee8;
+        --muted: #8a8f83;
+        --accent: #2fbf71;
         --danger: #e5484d;
-        --ok: #46a758;
+        --warn: #d9a41f;
     }
     [data-theme="light"] {
-        --bg: rgba(228, 230, 220, 0.94);
-        --card: rgba(240, 242, 234, 0.97);
-        --border: rgba(40, 50, 30, 0.14);
+        --bg: rgba(232, 234, 226, 0.95);
+        --card: rgba(242, 244, 236, 0.95);
+        --border: rgba(40, 50, 30, 0.12);
         --text: #2e3327;
         --muted: #6d7261;
     }
@@ -56,297 +49,249 @@
         -webkit-user-select: none;
     }
     body {
-        background:
-            radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.05) 0%, transparent 60%),
-            var(--bg);
+        background: var(--bg);
         border: 1px solid var(--border);
-        border-radius: 18px;
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        border-radius: 16px;
         display: flex;
         flex-direction: column;
-        animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    [data-theme="light"] body {
-        box-shadow: 0 18px 50px rgba(60, 70, 40, 0.30);
+        animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes cardIn {
-        from { opacity: 0; transform: translateY(10px) scale(0.98); }
+        from { opacity: 0; transform: translateY(8px) scale(0.99); }
         to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ---------- header (drag region) ---------- */
+    /* ---------- header ---------- */
     .head {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 12px 12px 10px 16px;
-        border-bottom: 1px solid var(--border);
+        padding: 14px 14px 12px 18px;
         cursor: move;
     }
-    .logo {
-        width: 22px; height: 22px;
-        border-radius: 7px;
-        flex: none;
-    }
-    .title { font-size: 13px; font-weight: 650; letter-spacing: 0.04em; }
-    .phase {
-        font-size: 10.5px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
+    .logo { width: 20px; height: 20px; border-radius: 6px; flex: none; }
+    .title { font-size: 13px; font-weight: 650; letter-spacing: 0.05em; }
+    .spacer { flex: 1; }
+
+    .state-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em;
         text-transform: uppercase;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        padding: 4px 11px; border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
         color: var(--accent);
         white-space: nowrap;
     }
-    .phase.paused { background: rgba(240, 180, 41, 0.18); color: #d9a41f; }
-    .phase.stopping { background: rgba(229, 72, 77, 0.16); color: var(--danger); }
-    .spacer { flex: 1; }
+    .state-pill .dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: currentColor;
+    }
+    .state-pill.working .dot { animation: pulse 1.6s ease-in-out infinite; }
+    .state-pill.waiting { background: rgba(128,128,128,0.14); color: var(--muted); }
+    .state-pill.paused, .state-pill.boot { background: rgba(217,164,31,0.15); color: var(--warn); }
+    .state-pill.stopping, .state-pill.error { background: rgba(229,72,77,0.14); color: var(--danger); }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
     .icon-btn {
-        width: 26px; height: 26px;
-        border: none; border-radius: 8px;
-        background: transparent;
-        color: var(--muted);
-        font-size: 14px;
-        cursor: pointer;
+        width: 26px; height: 26px; border: none; border-radius: 8px;
+        background: transparent; color: var(--muted);
+        font-size: 14px; cursor: pointer;
         display: flex; align-items: center; justify-content: center;
     }
-    .icon-btn:hover { background: rgba(128,128,128,0.16); color: var(--text); }
+    .icon-btn:hover { background: rgba(128,128,128,0.14); color: var(--text); }
     .stop-btn {
-        border: none;
-        border-radius: 9px;
+        border: none; border-radius: 8px;
         padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: #fff;
-        background: var(--danger);
-        cursor: pointer;
-        transition: filter 0.15s ease, transform 0.1s ease;
+        font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em;
+        color: #fff; background: var(--danger); cursor: pointer;
     }
-    .stop-btn:hover { filter: brightness(1.1); }
-    .stop-btn:active { transform: scale(0.96); }
+    .stop-btn:hover { filter: brightness(1.12); }
 
     /* ---------- body ---------- */
     .body {
-        flex: 1;
-        overflow-y: auto;
-        padding: 14px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        flex: 1; overflow-y: auto;
+        padding: 4px 22px 14px;
+        display: flex; flex-direction: column;
     }
     .body::-webkit-scrollbar { width: 6px; }
-    .body::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 3px; }
+    .body::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.25); border-radius: 3px; }
 
-    .task {
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.35;
+    /* State hero: the one thing that matters right now. */
+    .hero { padding: 14px 0 10px; }
+    .hero .state-title {
+        font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+        line-height: 1.25;
     }
-    .task .state-chip {
-        display: inline-block;
-        margin-left: 6px;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: rgba(128,128,128,0.15);
-        color: var(--muted);
-        vertical-align: middle;
+    .hero .state-title.thinking { animation: think 1.1s ease-in-out infinite; }
+    @keyframes think { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .hero .state-sub {
+        margin-top: 5px;
+        font-size: 12.5px; color: var(--muted); line-height: 1.5;
     }
-    .task .state-chip.done { background: rgba(70,167,88,0.2); color: var(--ok); }
+    .hero .state-sub .mono {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11.5px;
+    }
 
-    .card {
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 10px 12px;
-        background: color-mix(in srgb, var(--card) 70%, transparent);
+    /* Task line under the hero. */
+    .taskline {
+        display: flex; align-items: baseline; gap: 8px;
+        margin-top: 12px; padding-top: 12px;
+        border-top: 1px solid var(--border);
     }
-    .card .k {
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
+    .taskline .t {
+        font-size: 12.5px; font-weight: 600; line-height: 1.4;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .taskline .chip {
+        flex: none;
+        font-size: 10px; font-weight: 700; letter-spacing: 0.07em;
         text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 4px;
+        padding: 2px 8px; border-radius: 999px;
+        background: rgba(128,128,128,0.15); color: var(--muted);
     }
-    .card .v { font-size: 12.5px; line-height: 1.45; }
-    .card .v.muted { color: var(--muted); font-style: italic; }
-    .card .v.thinking { animation: ffThink 1.1s ease-in-out infinite; }
-    @keyframes ffThink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .plan {
-        display: flex; flex-direction: column; gap: 3px;
-        max-height: 140px; overflow-y: auto;
+    .taskline .chip.done { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+    .taskline .chip.failed, .taskline .chip.stopped { background: rgba(229,72,77,0.14); color: var(--danger); }
+
+    /* The agent's own words — the human-readable result. */
+    .say {
+        margin-top: 12px;
+        font-size: 13px; line-height: 1.55;
+        color: var(--text);
+        padding-left: 12px;
+        border-left: 2px solid var(--accent);
     }
-    .plan::-webkit-scrollbar { width: 5px; }
-    .plan::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 3px; }
-    .pline {
-        font-family: ui-monospace, Consolas, "Courier New", monospace;
-        font-size: 11.5px; line-height: 1.4;
+
+    .err {
+        margin-top: 12px;
+        font-size: 12.5px; line-height: 1.5; color: var(--danger);
+    }
+
+    /* Collapsible activity log — technical detail stays secondary. */
+    .activity { margin-top: 14px; }
+    .activity > summary {
+        list-style: none; cursor: pointer;
+        display: flex; align-items: center; gap: 7px;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--muted);
+        padding: 6px 2px;
+        user-select: none; -webkit-user-select: none;
+    }
+    .activity > summary::-webkit-details-marker { display: none; }
+    .activity > summary .chev { transition: transform 0.18s ease; font-size: 10px; }
+    .activity[open] > summary .chev { transform: rotate(90deg); }
+    .activity > summary .count {
+        font-weight: 600; letter-spacing: 0; text-transform: none;
+        color: color-mix(in srgb, var(--muted) 75%, transparent);
+    }
+    .feed {
+        margin-top: 6px;
+        display: flex; flex-direction: column; gap: 1px;
+        max-height: 240px; overflow-y: auto;
+        padding: 4px 2px;
+    }
+    .feed::-webkit-scrollbar { width: 5px; }
+    .feed::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.25); border-radius: 3px; }
+    .feed .fitem {
+        font-size: 11.5px; line-height: 1.5;
+        padding: 4px 8px; border-radius: 7px;
         color: var(--muted);
         white-space: pre-wrap; word-break: break-word;
     }
-    .safety-line {
-        display: flex; align-items: center; gap: 8px;
-        font-size: 12px; color: var(--muted);
+    .feed .fitem .fk {
+        font-size: 9px; font-weight: 700; letter-spacing: 0.07em;
+        text-transform: uppercase; color: var(--muted);
+        display: inline-block; margin-right: 6px; opacity: 0.7;
     }
+    .feed .fitem.say, .feed .fitem.text, .feed .fitem.user { color: var(--text); }
+    .feed .fitem.user { font-weight: 600; }
+    .feed .fitem.tool { color: var(--accent); }
+    .feed .fitem.thinking { font-style: italic; opacity: 0.75; }
+    .feed .fitem.action { font-family: ui-monospace, monospace; font-size: 10.5px; }
 
-    .say {
-        border-left: 3px solid var(--accent);
-        padding: 6px 10px;
-        font-size: 12.5px;
-        line-height: 1.45;
-        color: var(--text);
-        background: color-mix(in srgb, var(--accent) 7%, transparent);
-        border-radius: 0 10px 10px 0;
-    }
-
-    /* Live content feed: what the model says, thinks and writes. */
-    .feed {
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: color-mix(in srgb, var(--card) 60%, transparent);
-        max-height: 220px;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        padding: 6px 8px;
-    }
-    .feed .fitem { font-size: 12px; line-height: 1.5; padding: 4px 8px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
-    .feed .fitem .fk { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 1px; }
-    .feed .fitem.thinking { color: var(--muted); font-style: italic; background: color-mix(in srgb, var(--muted) 6%, transparent); }
-    .feed .fitem.say { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); }
-    .feed .fitem.text { color: var(--text); }
-    .feed .fitem.action { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
-    .feed .fitem.user { color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
-    .feed .fitem.tool { color: var(--ok); font-family: ui-monospace, monospace; font-size: 11px; }
-
-    /* Follow-up chat: the session stays alive after a task ends, so the
-       user can keep giving orders or chatting from the overlay. */
+    /* Chat input — the conversation interface. */
     .chatbar {
         display: flex; gap: 8px; align-items: center;
-        border-top: 1px solid var(--border);
-        padding-top: 10px;
+        margin-top: auto; padding-top: 14px;
     }
     .chatbar input {
         flex: 1; min-width: 0;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: color-mix(in srgb, var(--card) 80%, transparent);
+        border: 1px solid var(--border); border-radius: 10px;
+        background: var(--card);
         color: var(--text);
         font: inherit; font-size: 12.5px;
-        padding: 8px 11px; outline: none;
+        padding: 9px 12px; outline: none;
     }
-    .chatbar input:focus { border-color: var(--accent); }
+    .chatbar input:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
     .chatbar button {
         border: none; border-radius: 10px;
-        padding: 8px 13px;
+        padding: 9px 14px;
         font-size: 12.5px; font-weight: 700; color: #fff;
         background: var(--accent); cursor: pointer;
         white-space: nowrap;
     }
-    .chatbar button:disabled { opacity: 0.5; cursor: default; }
-    .chatbar .chat-hint { font-size: 10.5px; color: var(--muted); }
-
-    .paused-banner {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        border: 1px solid rgba(240, 180, 41, 0.4);
-        background: rgba(240, 180, 41, 0.10);
-        border-radius: 12px;
-        padding: 10px 12px;
-        font-size: 12.5px;
-    }
-    .paused-banner .count {
-        font-weight: 800;
-        font-size: 15px;
-        color: #d9a41f;
-        font-variant-numeric: tabular-nums;
-        min-width: 22px;
-        text-align: center;
-    }
+    .chatbar button:disabled { opacity: 0.45; cursor: default; }
 
     /* ---------- compose (no task yet) ---------- */
-    .compose { display: flex; flex-direction: column; gap: 10px; }
-    .compose textarea {
-        width: 100%;
-        min-height: 110px;
-        resize: none;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: color-mix(in srgb, var(--card) 80%, transparent);
-        color: var(--text);
-        font: inherit;
-        font-size: 13px;
-        padding: 10px 12px;
-        outline: none;
+    .compose { display: flex; flex-direction: column; gap: 12px; padding: 10px 0; }
+    .compose .k {
+        font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--muted);
     }
-    .compose textarea:focus { border-color: var(--accent); }
-    .compose .row { display: flex; gap: 8px; align-items: center; }
+    .compose textarea {
+        width: 100%; min-height: 100px; resize: none;
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--card); color: var(--text);
+        font: inherit; font-size: 13px; padding: 11px 13px; outline: none;
+    }
+    .compose textarea:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .compose .hint { font-size: 11px; color: var(--muted); line-height: 1.5; }
     .compose .consent {
         display: flex; gap: 9px; align-items: flex-start;
         font-size: 11.5px; color: var(--muted); line-height: 1.45;
         cursor: pointer; user-select: none; -webkit-user-select: none;
     }
     .compose .consent input { margin-top: 2px; accent-color: var(--accent); }
-    .compose .hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
     .primary-btn {
-        border: none;
-        border-radius: 10px;
-        padding: 9px 16px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #fff;
-        background: var(--accent);
-        cursor: pointer;
+        border: none; border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 13px; font-weight: 700; color: #fff;
+        background: var(--accent); cursor: pointer; align-self: flex-start;
     }
-    .primary-btn:disabled { opacity: 0.5; cursor: default; }
+    .primary-btn:disabled { opacity: 0.45; cursor: default; }
 
     /* ---------- confirm ---------- */
     .confirm {
-        border: 1px solid rgba(240, 180, 41, 0.45);
-        background: rgba(240, 180, 41, 0.08);
-        border-radius: 14px;
+        margin: 10px 0;
+        border: 1px solid rgba(217,164,31,0.4); border-radius: 14px;
         padding: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+        display: flex; flex-direction: column; gap: 10px;
+        background: rgba(217,164,31,0.07);
     }
     .confirm .q { font-size: 13px; font-weight: 600; line-height: 1.4; }
     .confirm .row { display: flex; gap: 8px; }
     .confirm .approve {
         flex: 1; border: none; border-radius: 10px; padding: 9px;
-        font-weight: 700; font-size: 13px; color: #fff; background: var(--ok); cursor: pointer;
+        font-weight: 700; font-size: 13px; color: #fff;
+        background: var(--accent); cursor: pointer;
     }
     .confirm .deny {
         flex: 1; border: none; border-radius: 10px; padding: 9px;
-        font-weight: 700; font-size: 13px; color: #fff; background: var(--danger); cursor: pointer;
+        font-weight: 700; font-size: 13px; color: #fff;
+        background: var(--danger); cursor: pointer;
     }
 
     .empty {
-        text-align: center;
-        color: var(--muted);
-        font-size: 12.5px;
-        padding: 26px 10px;
-        line-height: 1.6;
+        text-align: center; color: var(--muted);
+        font-size: 12.5px; padding: 30px 10px; line-height: 1.6;
     }
     .spinner {
-        width: 16px; height: 16px;
+        width: 14px; height: 14px;
         border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
         border-top-color: var(--accent);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
-        display: inline-block;
-        vertical-align: -3px;
-        margin-right: 8px;
+        display: inline-block; vertical-align: -2px; margin-right: 7px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 </style>
@@ -355,8 +300,8 @@
     <div class="head" data-tauri-drag-region>
         <img class="logo" src="auralyne-logo.png" alt="">
         <span class="title">Free Fall</span>
-        <span class="phase" id="phase">idle</span>
         <span class="spacer"></span>
+        <span class="state-pill" id="phasePill"><span class="dot"></span><span id="phaseText">idle</span></span>
         <button class="icon-btn" id="hideBtn" title="Hide overlay">–</button>
         <button class="stop-btn" id="stopBtn" style="display:none">STOP</button>
     </div>
@@ -366,7 +311,8 @@
 (function () {
     var T = window.__TAURI__;
     var body = document.getElementById('body');
-    var phaseEl = document.getElementById('phase');
+    var phasePill = document.getElementById('phasePill');
+    var phaseText = document.getElementById('phaseText');
     var stopBtn = document.getElementById('stopBtn');
     var hideBtn = document.getElementById('hideBtn');
 
@@ -393,17 +339,82 @@
         return ['provisioning','starting','running','paused','stopping'].indexOf(state.phase) >= 0;
     }
 
+    // Command line -> one human sentence. The raw line stays in Activity.
+    function humanize(line) {
+        var s = String(line || '').trim();
+        var m;
+        if ((m = s.match(/^type\s+"([^"]*)"/))) {
+            var t = m[1];
+            return 'Typed “' + (t.length > 40 ? t.slice(0, 40) + '…' : t) + '”';
+        }
+        if ((m = s.match(/^press\s+(.+)$/))) {
+            var k = m[1].trim();
+            if (/^win$/i.test(k)) return 'Opened the Start menu';
+            if (/^(return|enter)$/i.test(k)) return 'Pressed Enter';
+            if (/^esc$/i.test(k)) return 'Pressed Esc';
+            if (/^tab$/i.test(k)) return 'Pressed Tab';
+            return 'Pressed ' + k.toUpperCase();
+        }
+        if ((m = s.match(/^click\s+\S+/))) return 'Clicked on screen';
+        if ((m = s.match(/^double\s+\S+/))) return 'Double-clicked';
+        if ((m = s.match(/^right\s+\S+/))) return 'Right-clicked';
+        if ((m = s.match(/^scroll/))) return 'Scrolled';
+        if ((m = s.match(/^wait\s+(\d+)/))) return 'Waited ' + Math.round(parseInt(m[1], 10) / 1000 * 10) / 10 + 's';
+        if ((m = s.match(/^drag\s/))) return 'Dragged';
+        if ((m = s.match(/^move\s/))) return 'Moved the pointer';
+        if ((m = s.match(/^done\s+"([^"]*)"/))) return 'Finished — ' + m[1];
+        if ((m = s.match(/^say\s+"([^"]*)"/))) return 'Said “' + m[1] + '”';
+        if (/^label\s|^box\s|^arrow\s|^circle\s|^step\s|^answer\s/.test(s)) return 'Annotated the screen';
+        if (/^point\s/.test(s)) return 'Pointed at the screen';
+        if (/^tool\s/.test(s)) return 'Ran a tool';
+        if (/^open\s|^launch\s|^start\s/.test(s)) return 'Opened an application';
+        return s.length > 90 ? s.slice(0, 90) + '…' : s;
+    }
+
+    // One coherent UI state derived from real backend fields — never an
+    // animation pretending to be a state.
+    function uiState() {
+        var p = state.phase;
+        if (p === 'provisioning') return { pill: 'boot', title: 'Getting ready', sub: state.phase_detail || 'Preparing the Free Fall runtime…' };
+        if (p === 'starting')   return { pill: 'boot', title: 'Starting', sub: state.phase_detail || 'Connecting to the brain…' };
+        if (p === 'stopping')   return { pill: 'stopping', title: 'Stopping', sub: 'Ending the session and releasing control…' };
+        if (p === 'paused')     return { pill: 'paused', title: 'Paused — you’re in control', sub: 'Resuming in ' + state.resume_in + 's unless you keep using the mouse or keyboard.' };
+        if (p !== 'running')    return { pill: 'waiting', title: 'Ready', sub: 'Describe what Free Fall should do on your screen.' };
+        // running:
+        if (state.task_state === 'done')
+            return { pill: 'waiting', title: 'Waiting for you', sub: 'Task finished — give the next instruction below.' };
+        if (state.task_state === 'failed' || state.task_state === 'stopped')
+            return { pill: 'error', title: 'Stopped', sub: state.last_error || 'The task stopped before finishing.' };
+        if (/think/i.test(state.label || ''))
+            return { pill: 'working', title: 'Thinking', cls: 'thinking', sub: 'Analysing your request and the screen…' };
+        if (state._safety)
+            return { pill: 'working', title: 'Checking', cls: 'thinking', sub: 'Verifying the next action is safe…' };
+        var doing = state.current_action || state.label;
+        if (doing)
+            return { pill: 'working', title: 'Working', sub: humanize(doing) };
+        return { pill: 'working', title: 'Working', cls: 'thinking', sub: 'Reaching the brain…' };
+    }
+
+    var PILL_LABEL = {
+        working: 'Working', waiting: 'Waiting', paused: 'Paused',
+        boot: 'Starting', stopping: 'Stopping', error: 'Error'
+    };
+
     function render() {
-        phaseEl.textContent = state.phase === 'idle' ? (state.installed ? 'ready' : 'not installed') : state.phase;
-        phaseEl.className = 'phase' + (state.phase === 'paused' ? ' paused' : '') + (state.phase === 'stopping' ? ' stopping' : '');
+        var u = uiState();
+        phasePill.className = 'state-pill ' + u.pill;
+        phaseText.textContent = PILL_LABEL[u.pill] || u.pill;
         stopBtn.style.display = active() && state.phase !== 'stopping' ? '' : 'none';
 
         var h = '';
+        // Keep the activity log open across re-renders — feed events arrive
+        // constantly during a run and would collapse it every time.
+        var prevAct = document.getElementById('ffActivity');
+        var actWasOpen = prevAct ? prevAct.open : false;
 
         // Pending sensitive-action confirmation wins over everything.
         if (state.confirm) {
             h += '<div class="confirm">'
-               + '<div class="k">Confirmation required</div>'
                + '<div class="q">' + esc(state.confirm.summary) + '</div>'
                + '<div class="row">'
                + '<button class="approve" id="cfYes">Approve</button>'
@@ -421,17 +432,18 @@
                    + 'Open <b>Extensions</b> in the Marketplace to install it.</div>';
             } else {
                 h += '<div class="compose">'
-                   + '<div class="k" style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">New task</div>'
+                   + '<div class="k">New task</div>'
                    + '<textarea id="taskInput" placeholder="Describe what the agent should do on your screen…"></textarea>'
-                   + '<div class="hint">The agent will watch your screen and act with real mouse &amp; keyboard input. Move your mouse or press a key at any time to take over — it pauses for 15 s, and STOP ends the session.</div>'
+                   + '<div class="hint">The agent watches your screen and acts with real mouse &amp; keyboard input. '
+                   + 'Move your mouse or press a key at any time to take over — it pauses for 15 s, and STOP ends the session.</div>'
                    + '<label class="consent"><input type="checkbox" id="consentBox"> '
                    + 'I understand Free Fall will capture my screen'
                    + (state.model_label && !state.vision_ok ? ' and my chosen model may not support vision' : '')
                    + ', and may send screen contents to the configured model provider.</label>'
                    + (state.last_error
-                       ? '<div class="card"><div class="k" style="color:var(--danger)">Error</div><div class="v">' + esc(state.last_error) + '</div></div>'
+                       ? '<div class="err">' + esc(state.last_error) + '</div>'
                        : '')
-                   + '<div class="row"><button class="primary-btn" id="startBtn" disabled>Start Free Fall</button></div>'
+                   + '<button class="primary-btn" id="startBtn" disabled>Start Free Fall</button>'
                    + '</div>';
             }
             body.innerHTML = h;
@@ -439,9 +451,7 @@
             var btn = document.getElementById('startBtn');
             var cb = document.getElementById('consentBox');
             if (ta && btn && cb) {
-                var sync = function () {
-                    btn.disabled = !(cb.checked && ta.value.trim());
-                };
+                var sync = function () { btn.disabled = !(cb.checked && ta.value.trim()); };
                 cb.onchange = sync;
                 ta.oninput = sync;
                 btn.onclick = function () {
@@ -449,14 +459,9 @@
                     if (!t || !cb.checked) return;
                     btn.disabled = true;
                     invoke('freefall_submit_task', { task: t }).then(function () {
-                        btn.disabled = false;
-                        sync();
-                    }).catch(function (err) {
-                        // The backend already emitted the error state; just
-                        // re-arm the form so the user can retry or fix the
-                        // model selection.
-                        btn.disabled = false;
-                        sync();
+                        btn.disabled = false; sync();
+                    }).catch(function () {
+                        btn.disabled = false; sync();
                     });
                 };
                 ta.addEventListener('keydown', function (e) {
@@ -466,90 +471,64 @@
             return;
         }
 
-        // Provisioning / starting
-        if (state.phase === 'provisioning' || state.phase === 'starting') {
-            h += '<div class="card"><div class="k">Status</div>'
-               + '<div class="v"><span class="spinner"></span>' + esc(state.phase_detail || 'Working…') + '</div></div>';
-            if (state.model_label) {
-                h += '<div class="card"><div class="k">Model</div><div class="v">' + esc(state.model_label)
-                   + (state.vision_ok ? '' : ' <span style="color:#d9a41f">(no vision)</span>') + '</div></div>';
-            }
-            body.innerHTML = h;
-            return;
-        }
+        // ---- live session: one state hero, task line, chat, activity ----
+        h += '<div class="hero">'
+           + '<div class="state-title' + (u.cls ? ' ' + u.cls : '') + '">' + esc(u.title) + '</div>'
+           + '<div class="state-sub">' + esc(u.sub) + '</div>'
+           + '</div>';
 
-        // Paused banner
-        if (state.phase === 'paused') {
-            h += '<div class="paused-banner"><span>✋</span><span>You took over — agent paused.</span>'
-               + '<span class="count" id="resumeCount">' + state.resume_in + '</span><span>s</span></div>';
-        }
-
-        // Task
         if (state.task_title) {
-            h += '<div class="task">' + esc(state.task_title)
-               + (state.task_state ? '<span class="state-chip' + (state.task_state === 'done' ? ' done' : '') + '">' + esc(state.task_state) + '</span>' : '')
+            h += '<div class="taskline"><span class="t">' + esc(state.task_title) + '</span>'
+               + (state.task_state ? '<span class="chip' + (state.task_state === 'done' ? ' done' : (state.task_state === 'failed' || state.task_state === 'stopped' ? ' ' + state.task_state : '')) + '">' + esc(state.task_state) + '</span>' : '')
                + '</div>';
         }
-
-        // Safety gate running on the current command batch
-        if (state._safety) {
-            h += '<div class="card"><div class="safety-line"><span class="spinner"></span>'
-               + 'Safety check — verifying the next action…</div></div>';
-        }
-
-        // What it's doing
-        if (state.label || state.label_detail) {
-            var thinking = /think/i.test(state.label || '');
-            h += '<div class="card"><div class="k">Now</div><div class="v' + (thinking ? ' thinking' : '') + '">'
-               + esc(state.label) + (state.label_detail ? ' — ' + esc(state.label_detail) : '') + '</div></div>';
-        }
-        if (state.current_action) {
-            h += '<div class="card"><div class="k">Action</div><div class="v">' + esc(state.current_action) + '</div></div>';
-        }
-        if (state._plan && state._plan.length) {
-            h += '<div class="card"><div class="k">Plan</div><div class="plan">'
-               + state._plan.map(function (l) { return '<div class="pline">' + esc(l) + '</div>'; }).join('')
-               + '</div></div>';
-        }
-        if (state.last_say) {
+        if (state.last_say && state.phase === 'running') {
             h += '<div class="say">' + esc(state.last_say) + '</div>';
         }
-        if (state._feed && state._feed.length) {
-            h += '<div class="feed" id="ffFeed">'
-               + state._feed.map(function (f) {
-                   var cls = (f.k === 'thinking' || f.k === 'text' || f.k === 'say' || f.k === 'action' || f.k === 'user' || f.k === 'tool') ? f.k : 'text';
-                   var label = f.k === 'thinking' ? 'thinking' : f.k === 'text' ? 'wrote' : f.k === 'say' ? 'said' : f.k === 'action' ? 'action' : f.k === 'user' ? 'you' : f.k === 'tool' ? 'tool' : f.k;
-                   return '<div class="fitem ' + cls + '"><span class="fk">' + esc(label) + '</span>' + esc(f.text) + '</div>';
-               }).join('')
-               + '</div>';
+        if (state.last_error && (state.task_state === 'failed' || state.task_state === 'stopped')) {
+            h += '<div class="err">' + esc(state.last_error) + '</div>';
         }
-        if (state.last_error) {
-            h += '<div class="card"><div class="k" style="color:var(--danger)">Error</div><div class="v">' + esc(state.last_error) + '</div></div>';
+
+        // Activity: technical detail, collapsed by default.
+        var feedHtml = '';
+        if (state._plan && state._plan.length) {
+            feedHtml += state._plan.map(function (l) {
+                return '<div class="fitem action">' + esc(humanize(l)) + '</div>';
+            }).join('');
         }
-        if (state.phase === 'stopping') {
-            h += '<div class="card"><div class="v"><span class="spinner"></span>Stopping…</div></div>';
+        feedHtml += (state._feed || []).map(function (f) {
+            var cls = (f.k === 'thinking' || f.k === 'text' || f.k === 'say' || f.k === 'action' || f.k === 'user' || f.k === 'tool') ? f.k : 'text';
+            var label = f.k === 'thinking' ? 'thinking' : f.k === 'text' ? 'wrote' : f.k === 'say' ? 'said' : f.k === 'action' ? '' : f.k === 'user' ? 'you' : f.k === 'tool' ? 'tool' : f.k;
+            var txt = f.k === 'action' ? humanize(f.text) : String(f.text);
+            return '<div class="fitem ' + cls + '">' + (label ? '<span class="fk">' + esc(label) + '</span>' : '') + esc(txt) + '</div>';
+        }).join('');
+        if (feedHtml) {
+            h += '<details class="activity" id="ffActivity"><summary><span class="chev">▶</span>Activity'
+               + '<span class="count" id="ffCount"></span></summary>'
+               + '<div class="feed" id="ffFeed">' + feedHtml + '</div></details>';
         }
-        if (!state.task_title && !state.label && !state.current_action && state.phase === 'running') {
-            h += '<div class="card"><div class="v muted">Connecting to the brain…</div></div>';
-        }
-        // Follow-up chat: visible for the whole live session — mid-task it
-        // interrupts with a new order, after "done" it keeps the agent
-        // iterating. STOP in the header is the only way out.
+
+        // Follow-up chat: the session stays alive — this is the interface.
         if (state.phase === 'running' || state.phase === 'paused') {
             var done = state.task_state === 'done';
             h += '<div class="chatbar">'
                + '<input id="ffChat" placeholder="' + esc(done
-                    ? 'Done — anything else? Give a new order or ask a question…'
-                    : 'New order or question — sent as a new task…') + '">'
-               + '<button id="ffSend">Send</button></div>'
-               + '<div class="chat-hint">' + (done
-                    ? 'The agent is still watching — describe the next step.'
-                    : 'Sending now stops the current task and starts this instruction.') + '</div>';
+                    ? 'Anything else? Give a new instruction…'
+                    : 'New instruction or question…') + '">'
+               + '<button id="ffSend">Send</button></div>';
         }
         if (!h) h = '<div class="empty">Free Fall is running.</div>';
         body.innerHTML = h;
+
+        var act = document.getElementById('ffActivity');
+        if (act && actWasOpen) act.open = true;
+        var cnt = document.getElementById('ffCount');
+        if (cnt) {
+            var n = (state._plan ? state._plan.length : 0) + (state._feed ? state._feed.length : 0);
+            cnt.textContent = n ? '· ' + n + ' events' : '';
+        }
         var feed = document.getElementById('ffFeed');
-        if (feed) feed.scrollTop = feed.scrollHeight;
+        if (feed && act && act.open) feed.scrollTop = feed.scrollHeight;
         var chat = document.getElementById('ffChat');
         var send = document.getElementById('ffSend');
         if (chat && send) {
@@ -561,14 +540,13 @@
                     chat.value = '';
                     send.disabled = false;
                     chat.focus();
-                }).catch(function () {
-                    send.disabled = false;
-                });
+                }).catch(function () { send.disabled = false; });
             };
             send.onclick = submit;
             chat.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
             });
+            chat.focus();
         }
     }
 
@@ -589,16 +567,12 @@
                 state.confirm = null;
                 render();
             } else if (k === 'event') {
-                // Structured session events: latest command batch → Plan
-                // card; safety gate transitions → transient chip.
                 var d = (p.detail && p.detail.kind) ? p.detail : null;
                 if (d && d.kind === 'commands' && d.detail && d.detail.lines) {
                     state._plan = d.detail.lines.slice(0, 14);
                 } else if (d && d.kind === 'safety' && d.detail) {
                     state._safety = d.detail.state === 'started';
                 } else if (d && d.detail) {
-                    // Live content feed: model thinking/prose, agent say lines,
-                    // each dispatched action line and client tool calls.
                     if (d.kind === 'model_content' && d.detail.text) {
                         state._feed.push({ k: d.detail.channel === 'thinking' ? 'thinking' : 'text', text: String(d.detail.text).slice(0, 4000) });
                     } else if (d.kind === 'say' && d.detail.text) {
@@ -612,7 +586,6 @@
                 }
                 refresh();
             } else if (k === 'user_task') {
-                // A follow-up instruction the user sent from this overlay.
                 if (p.text) {
                     state._feed.push({ k: 'user', text: String(p.text) });
                     if (state._feed.length > 40) state._feed = state._feed.slice(-40);
@@ -630,7 +603,7 @@
 
     function refresh() {
         invoke('freefall_status').then(function (s) {
-            if (s) { Object.assign(state, s); state.confirm = state.confirm; render(); }
+            if (s) { Object.assign(state, s); render(); }
         }).catch(function () {});
     }
 
@@ -647,8 +620,7 @@
     setInterval(function () {
         if (state.phase === 'paused' && state.resume_in > 0) {
             state.resume_in -= 1;
-            var c = document.getElementById('resumeCount');
-            if (c) c.textContent = state.resume_in;
+            render();
         }
     }, 1000);
 })();
