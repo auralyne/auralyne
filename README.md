@@ -5,126 +5,74 @@
 </p>
 
 <p align="center">
-  <b>Auralyne is a local AI workspace for your machine.</b><br>
-  Run open-weight models on your own hardware, give the assistant real tools,
-  and keep your data yours — no mandatory cloud, no subscription.
+  <b>Your own AI, on your own machine.</b><br>
+  Auralyne runs powerful open models locally, gives them real tools,
+  and even lets one drive your desktop for you — no subscription,
+  no account, no cloud required.
 </p>
 
 <p align="center">
-  <a href="https://github.com/auralyne/auralyne/releases"><img alt="Release" src="https://img.shields.io/github/v/release/auralyne/auralyne?label=release"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/auralyne/auralyne/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/auralyne/auralyne/ci.yml?label=CI"></a>
-  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows%20x64-lightgrey">
-  <img alt="Linux" src="https://img.shields.io/badge/platform-Linux%20x86_64-lightgrey">
+  <a href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe"><kbd>&nbsp;Windows&nbsp;</kbd></a>&nbsp;
+  <a href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-arm64-portable.zip"><kbd>&nbsp;Windows ARM64&nbsp;</kbd></a>&nbsp;
+  <a href="https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage"><kbd>&nbsp;Linux&nbsp;</kbd></a>&nbsp;
+  <a href="https://github.com/auralyne/auralyne/releases/latest/download/auralyne-linux-arm64.AppImage"><kbd>&nbsp;Linux ARM64&nbsp;</kbd></a>&nbsp;
+  <a href="https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-macOS-arm64.dmg"><kbd>&nbsp;macOS&nbsp;</kbd></a>
+</p>
+
+<p align="center">
+  <sub>All releases on <a href="https://github.com/auralyne/auralyne/releases">GitHub Releases</a> ·
+  Linux also ships as <code>.deb</code> and <code>.rpm</code></sub>
 </p>
 
 <p align="center">
   <img width="100%" alt="Auralyne screenshot" src="docs/assets/screenshot.png" />
 </p>
 
-## Get started
+## What is this?
 
-Download the latest Auralyne desktop app:
+Auralyne is a desktop app that puts a genuinely capable AI assistant on your computer. Instead of sending your questions to someone else's server, it runs open-weight models right on your hardware — and once they're downloaded, everything works offline.
 
-| Platform | Link |
-| --- | --- |
-| **Windows** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe) |
-| **Linux (AppImage)** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage) |
-| **Linux (deb)** | [Download](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.deb) |
+You get a real workspace, not just a chat box: the assistant can read and edit your files, search your projects, attach documents, and connect to external tools when you ask it to. There's even a little pixel-art companion that reacts to your conversations if you feel like having one around.
 
-All releases: [GitHub Releases](https://github.com/auralyne/auralyne/releases)
+## Meet Free Fall
 
-After installing, launch Auralyne, pick a model from the built-in Marketplace (it downloads and verifies the files automatically), and start chatting. The app manages its own `llama-server` runtime — the right llama.cpp build for your hardware is fetched on first launch, no manual setup required.
+Free Fall is the part people don't expect: a built-in desktop agent that *does things* for you.
 
-## Why local AI
+Describe a task in plain words — "organize my downloads", "fill out this form", "research this and write a summary" — and Free Fall watches your screen, plans the steps, and carries them out with real mouse and keyboard input. It sees all your monitors at once, keeps working after each task until you tell it to stop, and writes a clean summary of everything it did into your chat history.
 
-Cloud assistants are convenient, but they come with trade-offs: your prompts, files and conversations live on someone else's servers, usage is metered, and the model is whatever the provider chose to serve that week.
+A few things worth knowing:
 
-Auralyne takes the opposite approach. Models run on **your** CPU or GPU through llama.cpp, conversations are stored in a local SQLite database, and the app works fully offline once a model is installed. You choose the model, the quantization, the context size — and you can still plug in remote providers or external tools whenever you want to.
+- **You stay in control.** Touch the mouse or keyboard and it pauses; Esc twice or STOP and it's done. The overlay shrinks to a small bar while it waits for you, and pops back when there's work.
+- **It asks before risky moves.** Sensitive actions go through a confirmation, and screen-capture consent only appears when your content would actually leave the machine — fully local models never see it.
+- **It uses the model you already picked.** Run it on a local GGUF through llama.cpp, or plug in any supported API provider.
+- **It's open source too.** The agent core and its Python brain ship under the MIT license, same as the app.
 
-**Local AI. Real hardware. Your ideas.**
+<p align="center">
+  <img width="100%" alt="Free Fall overlay" src="docs/assets/freefall.png" />
+</p>
 
-## Features
+## What it can do
 
-### Local inference
-- GGUF model execution via llama.cpp, with automatic runtime selection (CPU, CUDA, Vulkan on Windows/Linux)
-- Built-in Marketplace to browse, download and verify models, with hardware-aware recommendations based on your GPU and RAM
-- Model profiles (Fast / Balanced / Code) and thinking mode for extended reasoning
-- Import your own GGUF files — anything llama.cpp supports
+- **Chat with strong local models** — browse, download and pick models from the built-in Marketplace; the app fetches the right llama.cpp runtime for your GPU automatically
+- **Work on real files** — the agent reads, searches, creates and edits files in your projects, with backups and version history
+- **Read your documents** — PDF, DOCX, EPUB, PPTX and more, attached straight into the conversation
+- **Connect your tools** — GitHub, Google Workspace, Notion, Figma, Blender and dozens more via MCP connectors, plus installable skills and plugins
+- **Run on what you have** — integrated GPUs work fine, discrete GPUs are faster; the app warns you *before* you download a model your machine can't handle
 
-### A workspace, not just a chat window
-- Workspaces and projects to organize conversations around the folders you work in
-- File tools: the agent can read, search, create and edit files in your projects, with backups and version history
-- Document attachments with text extraction (PDF, DOCX, ODT, EPUB, PPTX, RTF, EML, SQLite, …)
-- Conversation management: search, organization and long-context handling via automatic compaction
+## Your stuff stays yours
 
-### Extensible by design
-- **MCP servers** — connect external tools through the Model Context Protocol (GitHub, Google Workspace, Notion, Dropbox, Canva, Figma, Blender, browser automation, and more), with OAuth support for remote connectors
-- **Skills** — installable capability packs that teach the agent new workflows
-- **Plugins & packs** — extend the app with community packages; the official catalog ships curated, working connectors plus the **REA** reverse-engineering pack (auto-provisions its own runtime)
+- Local models mean prompts and files never leave your machine
+- Everything is stored locally — conversations, settings, the works
+- Remote providers and connectors are opt-in, and only see what you send them
+- No account, no telemetry, no subscription
 
-### Built for real use
-- Guided first-run onboarding with live model downloads
-- Ambient pixel-art wildlife that reacts to your conversations (7 species, per-species accent themes)
-- Granular permission system: the agent asks before running sensitive commands
-- Clean, dark, keyboard-friendly interface
-- Local-first: no account required, no telemetry
+## Try it
 
-## Extending Auralyne
+Grab an installer for your platform using the buttons above, open Auralyne, pick a model in the Marketplace (it downloads itself), and start chatting. Free Fall lives in the Extensions panel whenever you want it.
 
-Auralyne is designed as a platform, not a fixed product:
+Curious how it works inside? The architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-- **MCP (Model Context Protocol)** gives the model access to external tools and data sources. Connectors are browsable from the built-in catalog and authenticated individually — GitHub, Google Drive/Gmail/Calendar, Notion, Dropbox, Canva, Figma Dev Mode, Blender, browser automation (Puppeteer), persistent memory, and packs such as **REA** for reverse engineering.
-- **Skills** are packaged instructions and resources that specialize the agent for a domain (engineering, research, writing, security review…).
-- **Plugins** bundle tools and UI extensions distributed as packages.
-
-All three are opt-in: nothing is loaded or sent anywhere unless you install and enable it.
-
-## Tech stack
-
-| Layer | Technology | Role |
-| --- | --- | --- |
-| Desktop shell | [Tauri](https://tauri.app/) | Native window, system integration, auto-updater |
-| Backend | [Rust](https://www.rust-lang.org/) | Commands, SQLite storage, inference orchestration, MCP runtime |
-| Frontend | [Vanilla JS](https://developer.mozilla.org/en-US/docs/Web/JavaScript) + [Vite](https://vite.dev/) | UI, state management, services |
-| Database | [SQLite](https://www.sqlite.org/) | Conversations, settings, workspace data |
-| Inference | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local GGUF model serving |
-| Extensibility | [MCP](https://modelcontextprotocol.io/) · [Skills](https://agentskills.io/) · Plugins | Tools, workflows, ecosystem |
-| Theme & motion | [ASCII Animals](https://github.com/Pawan-webdeveloper/Ascii-Animals-extension) by Pawan-webdeveloper (MIT) | Ambient pixel-art wildlife engine, adapted |
-
-The backend/frontend split keeps the UI responsive while Rust handles model processes, file operations and protocol runtimes.
-
-## Privacy & data
-
-- Local models: prompts and files never leave your machine.
-- Conversations and settings are stored locally (SQLite in the app data directory).
-- Remote model providers and MCP connectors are **optional** — if you configure one, your data goes to that provider under its own policy.
-- Catalog sync only downloads public metadata from this repository's releases.
-- No telemetry, no analytics, no account.
-
-Full details: [PRIVACY.md](PRIVACY.md)
-
-## Installation & first run
-
-1. **Download** the installer for your platform (table above).
-2. **Install** — on Windows run `Auralyne-Setup.exe`; on Linux use the `.deb` (`sudo apt install ./auralyne_*.deb`) or make the AppImage executable (`chmod +x` then run it).
-3. **Launch** — on first start Auralyne detects your hardware and offers compatible models.
-4. **Pick a model** in the Marketplace; it downloads in the background.
-5. **Chat** — create a workspace, attach files, connect MCP servers from Settings if needed.
-
-Requirements: a 64-bit Windows 10/11 or Linux x86_64 machine. Local models need RAM/VRAM proportional to the model size — the app's compatibility engine warns you before you download something your hardware can't run. Integrated GPUs work; discrete GPUs are faster.
-
-## Development
-
-### Prerequisites
-
-- Node.js 18+
-- Rust (stable toolchain)
-- Tauri CLI (`npm i -g @tauri-apps/cli` or use `npx tauri`)
-- Windows: Visual Studio Build Tools with "Desktop development with C++"
-- Linux: WebKitGTK dev packages (see platform notes below)
-
-### Run from source
+## Hacking on it
 
 ```bash
 git clone https://github.com/auralyne/auralyne.git
@@ -133,80 +81,50 @@ npm install
 npm run tauri dev
 ```
 
-`dev` starts the Vite dev server and launches the app with hot reload.
+You'll need Node.js 18+, a stable Rust toolchain and the Tauri CLI. `npm run tauri build` produces installers under `src-tauri/target/release/bundle/`. More detail — including Linux WebKitGTK packages — is in the sections below if you want the full story.
+
+<details>
+<summary><b>Development details</b></summary>
 
 ### Build
 
 ```bash
-npm run tauri build
+npm run tauri build   # installers land in src-tauri/target/release/bundle/
 ```
-
-Output: `src-tauri/target/release/bundle/`
 
 Platform notes:
-- **Windows**: `npm run tauri` needs the MSVC environment; `scripts/windows/dev-tauri.bat` loads it automatically.
-- **Linux**: install `libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libsoup2.4-dev libappindicator3-dev librsvg2-dev patchelf` (Debian/Ubuntu). `cargo check`/`cargo test` in `src-tauri/` works without them.
-
-### Project structure
-
-```
-src/               Frontend — app core, UI components, services
-src-tauri/         Rust backend — commands, database, inference, MCP runtime
-src-tauri/src/     commands/ · core/ · database via commands · runtime/ (llama.cpp) · mcp/ · skills/ · marketplace/ · plugins/ · permissions/ · documents/ · edit_engine/ · file_safety/
-sdk/               TypeScript SDK
-sdk-python/        Python SDK
-catalog/           Marketplace catalog source (models, media, categories)
-release/content/   Built catalog payloads shipped to the Marketplace
-tools/             Catalog & skills build pipeline
-scripts/           Dev tooling (Windows launcher, i18n sync, icons)
-internal/          Internal one-off patches and skill sources
-assets/            Branding assets
-```
+- **Windows**: run through `scripts/windows/dev-tauri.bat` or have the MSVC environment loaded.
+- **Linux**: install `libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libsoup2.4-dev libappindicator3-dev librsvg2-dev patchelf` on Debian/Ubuntu. `cargo check`/`cargo test` in `src-tauri/` works without them.
 
 ### Verify
 
 ```bash
-npm run build          # frontend production build
-cd src-tauri && cargo test   # Rust test suite
+npm run build                    # frontend production build
+cd src-tauri && cargo test       # Rust test suite
 ```
 
-## Roadmap
+### Project layout
 
-Directions the project is exploring — not committed features:
+```
+src/               Frontend — app core, UI components, services
+src-tauri/         Rust backend — commands, database, inference, MCP runtime
+release/content/   Catalog payloads shipped to the Marketplace (incl. Free Fall)
+tools/             Catalog & skills build pipeline
+scripts/           Dev tooling
+```
 
-- **Hardware compatibility**: broader GPU/backend coverage and better low-end guidance
-- **Models & engines**: more architectures, vision/multimodal models, alternative inference engines
-- **Agents**: deeper tool-use loops, planning, and multi-step autonomy
-- **Ecosystem**: more MCP connectors, skills and plugins; a possible public plugin registry
-- **Reverse engineering**: richer REA-powered workflows (binary analysis, app recreation)
-- **Ambient UX**: more wildlife species, themes and interactive behaviors
-- **Platforms**: macOS build, ARM64 Linux, package-manager distribution
-
-## Contributing
-
-Contributions are welcome — bug reports, documentation, skills, MCP connectors and code.
-
-1. Open an issue for larger changes first
-2. Fork, branch, implement
-3. Verify with `npm run build` and `cargo test`
-4. Submit a pull request
-
-Code style: match existing conventions; Rust should stay `cargo fmt`/`clippy` clean.
+</details>
 
 ## License
 
-[MIT](LICENSE) — see the license file for details. Every third-party component (Tauri, llama.cpp, the pixel-wildlife engine, fonts, icons, crates and libraries) is credited with its license in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
-
-## Security
-
-Auralyne is local-first, but it executes agent commands and connects to external services — review [SECURITY.md](SECURITY.md) for the security model and how to report vulnerabilities responsibly.
+[MIT](LICENSE). Auralyne, the Free Fall agent core and its brain are all MIT-licensed; every third-party component is credited in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/auralyne/auralyne/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/auralyne/auralyne/discussions)
-- **Architecture**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Bugs & ideas**: [GitHub Issues](https://github.com/auralyne/auralyne/issues)
+- **Chat**: [GitHub Discussions](https://github.com/auralyne/auralyne/discussions)
+- **Security**: see [SECURITY.md](SECURITY.md) — please report vulnerabilities responsibly
 
 ---
 
-**Auralyne** — Local AI. Real hardware. Your ideas.
+**Auralyne** — your models, your machine, your call.
