@@ -324,14 +324,46 @@ impl<T: Transport> Client<T> {
         // with the OS right now, not with startup coordinates.
         self.b.capture.refresh();
         let display = self.cfg.scope.display();
-        let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
-        let windows = self.b.capture.windows();
-        let plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
-            Ok(p) => p,
-            Err(why) => {
-                self.log.push(format!("no frame: {why:?}"));
-                return Ok(false);
+        let all_displays =
+            display == privacy::ALL_DISPLAYS && matches!(self.cfg.scope, CaptureScope::FullScreen { .. });
+        let (plan, meta_region) = if all_displays {
+            // Every monitor in one frame: the capture region is the
+            // bounding box of the display list; the backend paints each
+            // screen at its own offset inside it.
+            let ds = self.b.capture.displays();
+            if ds.is_empty() {
+                return Err("no display".into());
             }
+            let (mut x1, mut y1, mut x2, mut y2) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
+            for d in &ds {
+                x1 = x1.min(d.origin[0]);
+                y1 = y1.min(d.origin[1]);
+                x2 = x2.max(d.origin[0] + d.width_pt);
+                y2 = y2.max(d.origin[1] + d.height_pt);
+            }
+            let region = [x1, y1, x2 - x1, y2 - y1];
+            (
+                privacy::CapturePlan {
+                    region,
+                    keep: None,
+                    windows: None,
+                },
+                // The brain's pointer mapping reads `region` as the global
+                // rect this frame shows — the bounding box is exactly that.
+                Some(region),
+            )
+        } else {
+            let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
+            let windows = self.b.capture.windows();
+            let plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
+                Ok(p) => p,
+                Err(why) => {
+                    self.log.push(format!("no frame: {why:?}"));
+                    return Ok(false);
+                }
+            };
+            let meta_region = plan.keep.is_some().then_some(plan.region);
+            (plan, meta_region)
         };
         // Commands run in this same loop, so every input acknowledged so far
         // was posted before this instant and none during the grab.
@@ -347,7 +379,6 @@ impl<T: Transport> Client<T> {
         let size = [frame.width, frame.height];
         self.t
             .send_binary(media::encode(MediaKind::ScreenFrame, self.now(), seq, &frame.jpeg))?;
-        let private = plan.keep.is_some();
         let meta = FrameMeta {
             seq,
             width: frame.width,
@@ -355,7 +386,7 @@ impl<T: Transport> Client<T> {
             display,
             scale: frame.width as f64 / plan.region[2],
             changed_rect: None,
-            region: private.then_some(plan.region),
+            region: meta_region,
             windows: plan.windows,
             captured: Some(captured),
         };

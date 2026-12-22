@@ -203,6 +203,57 @@ fn conversation_title(task_text: &str) -> String {
     }
 }
 
+/// Write one finished task into the conversation right away: its user
+/// instruction(s) as bubbles, then a `free fall:` reply with that task's
+/// own collapsible run. Called mid-session on every TaskUpdated
+/// done/failed/stopped so multi-task sessions read as a real conversation.
+/// Returns true when something was written.
+pub fn flush_task(db: &Arc<Database>, mgr: &FreefallManager, outcome: &str) -> bool {
+    let events = mgr.take_events();
+    if events.is_empty() {
+        return false;
+    }
+    let conv_id = match mgr.conv_id() {
+        Some(id) => id,
+        None => {
+            let texts = user_texts(&events);
+            let first = texts.first().map(|s| s.as_str()).unwrap_or("desktop task");
+            match db.create_conversation(&conversation_title(first), &provision_model_label()) {
+                Ok(id) => {
+                    mgr.set_conv_id(id);
+                    id
+                }
+                Err(e) => {
+                    crate::logging::log_error_backend(&format!(
+                        "[FreeFall] history: create conversation failed: {}",
+                        e
+                    ));
+                    // Put the events back is not possible (drained); still
+                    // report the failure through the log.
+                    return false;
+                }
+            }
+        }
+    };
+    let texts = user_texts(&events);
+    if texts.is_empty() {
+        // Session-level events only (no instruction in this slice) — drop
+        // them rather than writing an empty task recap.
+        return false;
+    }
+    for text in &texts {
+        let _ = db.add_message(conv_id, "user", text, None);
+    }
+    let recap = assistant_message(&events, outcome);
+    let _ = db.add_message(conv_id, "assistant", &recap, None);
+    crate::logging::log_info_backend(&format!(
+        "[FreeFall] task history flushed to conversation {} ({})",
+        conv_id,
+        outcome
+    ));
+    true
+}
+
 /// Called by the session thread at teardown. `outcome` is the session
 /// result; Ok = done, Err = stopped/failed (still recorded).
 pub fn finish_session(
@@ -267,13 +318,27 @@ pub fn finish_session(
         }
     };
 
+    if texts.is_empty() {
+        // Every task already wrote its own user+assistant pair via
+        // flush_task — only session-level events remain, nothing to add.
+        crate::logging::log_info_backend(&format!(
+            "[FreeFall] session ended ({}), history already flushed",
+            outcome_text
+        ));
+        if let Some(w) = app.get_window("main") {
+            let _ = w.emit(
+                "freefall-session-finished",
+                serde_json::json!({ "conversation_id": conv_id, "outcome": outcome_text }),
+            );
+            let _ = w.emit("conversation-updated", serde_json::json!({ "id": conv_id }));
+        }
+        return;
+    }
+
     // One user message per instruction (right-aligned bubbles), then a
     // single assistant reply: "free fall: …" + the collapsible run detail.
     for text in &texts {
         let _ = db.add_message(conv_id, "user", text, None);
-    }
-    if texts.is_empty() {
-        let _ = db.add_message(conv_id, "user", "(Free Fall session)", None);
     }
     let recap = assistant_message(&events, outcome_text);
     let _ = db.add_message(conv_id, "assistant", &recap, None);

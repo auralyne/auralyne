@@ -41,6 +41,10 @@ use crate::winlist;
 
 const FORMAT: DirectXPixelFormat = DirectXPixelFormat::B8G8R8A8UIntNormalized;
 const FIRST_FRAME_WAIT: Duration = Duration::from_secs(2);
+/// Long-edge cap for the all-displays composite: each screen keeps about
+/// half the pixels a single-display frame would, so it needs more room
+/// than `frame::MAX_EDGE` to stay readable.
+const COMPOSITE_MAX_EDGE: u32 = 2560;
 
 fn err(what: &'static str) -> impl Fn(windows::core::Error) -> String {
     move |e| format!("capture: {what}: {e}")
@@ -332,13 +336,50 @@ impl WinCapture {
     }
 
     fn encode(&self, img: Bgra, owner: Option<TargetBinding>) -> Result<Frame, String> {
-        let img = frame::fit(img, frame::MAX_EDGE);
+        self.encode_with(img, owner, frame::MAX_EDGE)
+    }
+
+    fn encode_with(&self, img: Bgra, owner: Option<TargetBinding>, max_edge: u32) -> Result<Frame, String> {
+        let img = frame::fit(img, max_edge);
         Ok(Frame {
             jpeg: self.jpeg.encode(&img)?,
             width: img.width,
             height: img.height,
             owner,
         })
+    }
+
+    /// Every monitor into `region` (the displays' bounding box): each
+    /// screen painted at its own offset, gaps black. The result is one
+    /// affine frame — the usual region mapping lands clicks on whichever
+    /// display they belong to.
+    fn grab_all(&mut self, region: [f64; 4]) -> Result<Frame, String> {
+        let count = self.monitors.len();
+        let mut shots = Vec::with_capacity(count);
+        for i in 1..=count as u32 {
+            let (img, rect) = self.monitor_stream(i)?;
+            shots.push((
+                img.clone(),
+                [
+                    rect[0] as f64,
+                    rect[1] as f64,
+                    (rect[2] - rect[0]) as f64,
+                    (rect[3] - rect[1]) as f64,
+                ],
+            ));
+        }
+        let layers: Vec<Layer> = shots
+            .iter()
+            .map(|(image, r)| Layer {
+                image,
+                origin: [r[0], r[1]],
+                keep: *r,
+            })
+            .collect();
+        let img = frame::composite(region, &layers);
+        // Two screens need more pixels than one to stay readable; still
+        // far under the brain's 16 MP frame limit.
+        self.encode_with(img, None, COMPOSITE_MAX_EDGE)
     }
 }
 
@@ -388,6 +429,9 @@ impl Capture for WinCapture {
 
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String> {
         let Some(keep) = &plan.keep else {
+            if display == freefall_client_core::privacy::ALL_DISPLAYS {
+                return self.grab_all(plan.region);
+            }
             // Full screen: the monitor, cropped to the plan's region.
             let (img, rect) = self.monitor_stream(display)?;
             let img = frame::crop(img, [rect[0] as f64, rect[1] as f64], plan.region)?;

@@ -15,6 +15,7 @@ use anyhow::{bail, Context, Result};
 use tauri::{AppHandle, Manager};
 
 use freefall_client_core::owner;
+use freefall_client_core::privacy::CaptureScope;
 use freefall_client_core::protocol::Mode;
 use freefall_client_core::safety::ConfirmPolicy;
 use freefall_client_core::session::{Client, ClientConfig};
@@ -447,6 +448,12 @@ fn run_windows_session(
     cfg.confirm = ConfirmPolicy::Approve;
     cfg.owner_token = Some(plan.owner_token.clone());
     cfg.platform = Some("windows".to_string());
+    // Every monitor in each frame (composited bounding box): with two or
+    // more screens the model sees and can act on all of them. One screen
+    // produces the same frame as before.
+    cfg.scope = CaptureScope::FullScreen {
+        display: freefall_client_core::privacy::ALL_DISPLAYS,
+    };
 
     let mut client = Client::new(cfg, t, backends);
     client.set_user_monitor(Box::new(move || monitor.drain()));
@@ -560,6 +567,7 @@ fn run_windows_session(
         match client.pump(PUMP_SLICE) {
             Ok(Some(event)) => {
                 last_activity = std::time::Instant::now();
+                let mut task_terminal: Option<&str> = None;
                 match &event {
                     BrainEvent::Commands(c) => {
                         actions_since_frame += c.cmds.len() as u32;
@@ -568,6 +576,13 @@ fn run_windows_session(
                     BrainEvent::TaskUpdated(t) => {
                         awaiting_input =
                             matches!(t.state.as_str(), "done" | "failed" | "stopped");
+                        if awaiting_input {
+                            task_terminal = Some(match t.state.as_str() {
+                                "done" => "completed",
+                                "failed" => "failed",
+                                _ => "stopped",
+                            });
+                        }
                     }
                     BrainEvent::ToolCall(tc) => {
                         // The async bridge runs it (permissions, shell) and
@@ -583,6 +598,12 @@ fn run_windows_session(
                 if let Some(done) = handle_brain_event(mgr, &event) {
                     outcome = done;
                     break;
+                }
+                // A task reached a terminal state: write its own user+assistant
+                // pair into the conversation now, so multi-task sessions read
+                // as a real conversation instead of one merged recap.
+                if let Some(outcome_text) = task_terminal {
+                    super::history::flush_task(db, mgr, outcome_text);
                 }
             }
             Ok(None) => {}

@@ -40,11 +40,14 @@ from ..safety.gate import TypedLine
 from ..tasks import TaskStore
 from ..tasks.routines import Recording
 from ..elements import ElementStore
-from ..types import Frame
+from ..types import DisplayGeometry, Frame
 from .dispatch import DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, scripted
 from . import routines
 
 HEADER = struct.Struct(">BdI")
+# FrameMeta.display value for a frame compositing every monitor (the
+# client sends the displays' bounding box as the frame's `region`).
+ALL_DISPLAYS = 0xFFFFFFFF
 OVERLAY_CHARS = 40  # the app's overlay label (CompanionNotice.limit)
 ACTION_TIMES_KEPT = 200
 MODES = {"dry-run", "background", "drive", "guide"}
@@ -761,6 +764,14 @@ class Session:
                         # The JPEG comes first: until this arrives, _settle
                         # cannot tell whether the frame says when it was captured.
                         f.meta["meta_received"] = True
+                        # Give the frame its display geometry so cursor and
+                        # coordinate math see the real global rect. Private
+                        # (region-cropped) frames keep the old behaviour.
+                        did = f.meta.get("display")
+                        if did == ALL_DISPLAYS:
+                            f.display = self._all_displays_geometry()
+                        elif "region" not in f.meta:
+                            f.display = self._display_geometry(did)
                 # Readers wake on a push; this frame may only match now that
                 # its capture time is known (_settle, ring.shows_after).
                 self.ring.notify()
@@ -1349,6 +1360,41 @@ class Session:
         self.current = t.id
         self.job = asyncio.create_task(self.run_instant(t, intent, decider))
         return self.describe(t)
+
+    def _display_geometry(self, did: int) -> DisplayGeometry | None:
+        """session.create display info -> the geometry a frame of it maps
+        through (None for an unknown id or malformed entry)."""
+        d = self.displays.get(did)
+        if not d:
+            return None
+        try:
+            ox, oy = float(d["origin"][0]), float(d["origin"][1])
+            w, h = float(d["width_pt"]), float(d["height_pt"])
+        except (KeyError, IndexError, TypeError, ValueError):
+            return None
+        return DisplayGeometry(
+            display_id=did,
+            x=ox,
+            y=oy,
+            width_pt=w,
+            height_pt=h,
+            scale=float(d.get("scale") or 1.0),
+            is_main=did == self.display,
+        )
+
+    def _all_displays_geometry(self) -> DisplayGeometry | None:
+        """Geometry of a composite frame holding every monitor: the
+        displays' bounding box in global points (display_id 0 = "all")."""
+        if not self.displays:
+            return None
+        try:
+            x0 = min(float(d["origin"][0]) for d in self.displays.values())
+            y0 = min(float(d["origin"][1]) for d in self.displays.values())
+            x1 = max(float(d["origin"][0]) + float(d["width_pt"]) for d in self.displays.values())
+            y1 = max(float(d["origin"][1]) + float(d["height_pt"]) for d in self.displays.values())
+        except (KeyError, IndexError, TypeError, ValueError):
+            return None
+        return DisplayGeometry(display_id=0, x=x0, y=y0, width_pt=x1 - x0, height_pt=y1 - y0, scale=1.0, is_main=False)
 
     def pointer_px(self, frame):
         """The pointer sent with this request (push to talk), in `frame`

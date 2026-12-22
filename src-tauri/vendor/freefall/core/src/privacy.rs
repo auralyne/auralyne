@@ -21,6 +21,13 @@ pub struct TargetBinding {
     pub start_time: u64,
 }
 
+/// `CaptureScope::FullScreen` display value meaning "every monitor at
+/// once": the frame is the bounding box of all displays with each screen
+/// at its own offset (gaps black), so one affine mapping still lands
+/// clicks on the right monitor. The wire `display` field carries the
+/// same sentinel so the brain knows the frame is a composite.
+pub const ALL_DISPLAYS: u32 = u32::MAX;
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum CaptureScope {
     FullScreen {
