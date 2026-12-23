@@ -57,7 +57,7 @@ jobs:
       - name: Package .app for self-update
         run: |
           set -euo pipefail
-          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').package.version")
           APP="src-tauri/target/release/bundle/macos/Auralyne.app"
           test -d "$APP"
           # --keepParent keeps `Auralyne.app/` at the zip root, which is
