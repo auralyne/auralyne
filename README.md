@@ -22,7 +22,7 @@ Each link grabs the latest release automatically:
 - **[Windows (x64)](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-Setup.exe)** — classic installer
 - **[Windows ARM64](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-arm64-portable.zip)** — portable zip
 - **[Linux](https://github.com/auralyne/auralyne/releases/latest/download/auralyne.AppImage)** — AppImage (`.deb` and `.rpm` on the [releases page](https://github.com/auralyne/auralyne/releases))
-- **[Linux ARM64](https://github.com/auralyne/auralyne/releases/latest/download/auralyne-linux-arm64.AppImage)** — AppImage
+- **[Linux ARM64](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-arm64.AppImage)** — AppImage
 - **[macOS (Apple Silicon)](https://github.com/auralyne/auralyne/releases/latest/download/Auralyne-macOS-arm64.dmg)** — disk image
 
 ## What it does
