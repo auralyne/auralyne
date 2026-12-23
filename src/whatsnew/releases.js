@@ -11,6 +11,27 @@ import ffRunningImg from '../assets/whatsnew/ff-running.png';
 import ffCompactImg from '../assets/whatsnew/ff-compact.png';
 
 export const WHATSNEW_RELEASES = {
+    '0.2.0': {
+        title: 'Auralyne 0.2.0',
+        pages: [
+            {
+                title: 'A desktop agent that lives in your chat',
+                body: [
+                    'Auralyne Flow turns your assistant into a pair of hands: describe a task in plain language and it watches the screen, plans the steps and acts with real mouse and keyboard input — fully local, MIT licensed, with you in control the whole time.',
+                    'It sees its own work: fresh screenshots whenever it needs them, a pointer that glides to its targets like a real hand, and full task history you can replay.',
+                ],
+                image: ffRunningImg,
+            },
+            {
+                title: 'Local AI, zero friction',
+                body: [
+                    'Auralyne picks the right model for your GPU and RAM, downloads the matching llama.cpp runtime automatically, and manages conversation compaction so long chats never lose context. Reasoning levels and vision support are detected the moment you select a model.',
+                    'No subscription, no account, no telemetry. Your chats and files stay on your machine — connect Gmail, Drive or Calendar only if you want to, with encrypted, revocable tokens.',
+                ],
+                image: ffCompactImg,
+            },
+        ],
+    },
     '0.1.69': {
         pages: [
             {
