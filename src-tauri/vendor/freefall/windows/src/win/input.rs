@@ -209,6 +209,42 @@ fn layout_fn(layout: HKL) -> impl Fn(char) -> Option<i16> {
     }
 }
 
+/// Expands each `MouseMove` into a short glide of interpolated moves so the
+/// cursor visibly travels to its target before the click lands — easier to
+/// follow than a teleport. ~60 steps/sec, duration scales with distance,
+/// smoothstep easing, and a beat of settle on arrival. `origin` is where the
+/// pointer actually is when the batch starts.
+fn glide_pointer(events: &[PlannedEvent], origin: (f64, f64)) -> Vec<PlannedEvent> {
+    let mut out = Vec::with_capacity(events.len() * 2);
+    let (mut cx, mut cy) = origin;
+    for e in events {
+        if let PlannedEvent::MouseMove { x, y } = *e {
+            let (dx, dy) = (x - cx, y - cy);
+            let dist = (dx * dx + dy * dy).sqrt();
+            if dist > 1.0 {
+                let dur = (dist * 0.35).clamp(120.0, 800.0);
+                let steps = ((dur / 16.0).round() as u32).max(2);
+                for i in 1..=steps {
+                    let t = i as f64 / steps as f64;
+                    let s = t * t * (3.0 - 2.0 * t);
+                    out.push(PlannedEvent::MouseMove {
+                        x: cx + dx * s,
+                        y: cy + dy * s,
+                    });
+                    out.push(PlannedEvent::Sleep { ms: 16 });
+                }
+                // A beat on target before whatever follows (usually a click).
+                out.push(PlannedEvent::Sleep { ms: 40 });
+            }
+            cx = x;
+            cy = y;
+        } else {
+            out.push(e.clone());
+        }
+    }
+    out
+}
+
 impl WinInput {
     fn drive(&mut self, events: &[PlannedEvent], target: Option<TargetBinding>) -> Result<&'static str, String> {
         // SAFETY: GetAsyncKeyState only reads key state.
@@ -244,6 +280,22 @@ impl WinInput {
                 owned_by(front, target),
             )?;
         }
+        // Glide the pointer to each move target before clicking. Private
+        // mode keeps the strict endpoint-only model (no intermediate points
+        // are checked against the bound window), so it stays a teleport.
+        let mut cursor_now = POINT::default();
+        // SAFETY: plain read.
+        let origin = unsafe {
+            let _ = GetCursorPos(&mut cursor_now);
+            (cursor_now.x as f64, cursor_now.y as f64)
+        };
+        let glided;
+        let events: &[PlannedEvent] = if target.is_none() {
+            glided = glide_pointer(events, origin);
+            &glided
+        } else {
+            events
+        };
         let (screen, front_layout) = screen_and_layout();
         let layout = self.held_layout.for_batch(front_layout);
         // Checked again before each typed character after the first (#939
