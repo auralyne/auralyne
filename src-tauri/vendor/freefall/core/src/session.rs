@@ -85,7 +85,11 @@ fn another_freefall(error: String) -> String {
 /// Drains the user's input since the last call (the OS monitor).
 pub type UserMonitor = Box<dyn FnMut() -> Vec<UserEvent>>;
 
-const KEEP_FRAMES: usize = 16;
+// A turn's command batch can stream for a minute or more on a slow local
+// model, and every frame the client captures evicts the oldest mapping.
+// 16 used to lose the turn's frame mid-batch ("no_frame_mapping" killed
+// runs); a mapping is a few dozen bytes, so keep a wide margin instead.
+const KEEP_FRAMES: usize = 1024;
 const KEEP_TABLES: usize = 8;
 /// Pause between two queued command lines so the UI can react (menus,
 /// app launches). `wait` lines may add more on top.
@@ -715,9 +719,9 @@ impl<T: Transport> Client<T> {
     }
 
     /// `open "name"`: no input events. A session with a target app opens only
-    /// that app (`Notepad` is `notepad.exe`). Dry-run plans it; the clients
-    /// have no launcher yet, so acting says so instead of acknowledging it.
-    fn open(&self, name: &str) -> Result<Value, String> {
+    /// that app (`Notepad` is `notepad.exe`). Dry-run plans it; clients
+    /// without a launcher still refuse the line.
+    fn open(&mut self, name: &str) -> Result<Value, String> {
         let app = |s: &str| s.trim().to_lowercase().trim_end_matches(".exe").to_string();
         if let CaptureScope::Private { name: target, .. } = &self.cfg.scope
             && app(name) != app(target)
@@ -727,7 +731,10 @@ impl<T: Transport> Client<T> {
         if self.cfg.mode == Mode::DryRun {
             return Ok(json!({ "via": "dry-run", "planned": ["open"] }));
         }
-        Err("bad_command: this client cannot open apps or folders yet".into())
+        match self.b.launcher.as_mut() {
+            Some(l) => l.open(name).map(|via| json!({ "via": via })),
+            None => Err("bad_command: this client cannot open apps or folders yet".into()),
+        }
     }
 
     fn run_element(&mut self, c: &WireCommand, line: &Line) -> Result<Value, String> {

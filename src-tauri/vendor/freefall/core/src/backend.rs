@@ -83,10 +83,18 @@ pub trait Input {
     }
 }
 
+/// `open "Name"`: launch an app, folder, file or URL through the OS.
+/// Returns the `observed.via` value. Clients without a launcher leave
+/// `Backends::launcher` as None and `open` keeps refusing the line.
+pub trait Launcher {
+    fn open(&mut self, target: &str) -> Result<&'static str, String>;
+}
+
 /// Every OS seam a client needs, boxed so the session is OS-neutral.
 pub struct Backends {
     pub capture: Box<dyn Capture>,
     pub ax: Box<dyn Accessibility>,
     pub input: Box<dyn Input>,
     pub probe: Box<dyn ProcessProbe>,
+    pub launcher: Option<Box<dyn Launcher>>,
 }
