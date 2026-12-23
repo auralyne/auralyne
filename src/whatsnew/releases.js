@@ -11,6 +11,34 @@ import ffRunningImg from '../assets/whatsnew/ff-running.png';
 import ffCompactImg from '../assets/whatsnew/ff-compact.png';
 
 export const WHATSNEW_RELEASES = {
+    '0.1.69': {
+        pages: [
+            {
+                title: 'Auralyne Flow lives inside your chat',
+                body: [
+                    'Start a Flow task from any conversation and it already knows what you were talking about — the recent messages travel with the task as context, and everything Flow does streams back into that same chat as it happens. No more jumping between windows to see what it accomplished.',
+                    'Tasks also remember each other: follow-ups like "that window" or "do it again" work, because Flow keeps a running history of what it did — commands included — for the last hour.',
+                ],
+                image: ffComposeImg,
+            },
+            {
+                title: 'It sees its own work',
+                body: [
+                    'Flow can now grab a fresh screenshot whenever it wants — before planning a tricky step or right after acting — instead of working from stale frames. Tune how often it looks in Settings → Auralyne Flow: every 1 to 10 actions, plus JPEG quality Low/Medium/High to balance detail vs. speed.',
+                    'And the pointer finally moves like a real hand: the cursor glides to its target and settles before clicking, so you can actually follow what it is doing.',
+                ],
+                image: ffRunningImg,
+            },
+            {
+                title: 'Instant answers, fewer false alarms',
+                body: [
+                    'Picking a model now shows its reasoning levels immediately — no more waiting for the model to finish loading first. Auralyne Flow also checks vision support up front: if the selected model cannot see images, it tells you instantly instead of failing minutes into the task.',
+                    'Toggling Vision no longer restart-loops the engine, and Flow patiently waits out long model loads instead of erroring out after a few seconds.',
+                ],
+                image: ffCompactImg,
+            },
+        ],
+    },
     '0.1.68': {
         pages: [
             {
