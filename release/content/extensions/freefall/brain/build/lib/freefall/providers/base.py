@@ -86,7 +86,20 @@ BLIP_MAX_WAIT_S = 5.0
 BLIP_429_WAIT_S = 20.0
 BLIP_429_MAX_WAIT_S = 90.0
 BLIP_429_ATTEMPTS = 4
+# llama-server answers 503 "Loading model" while a multi-GB GGUF is still
+# streaming into memory — on big models that lasts minutes, far beyond the
+# single 1 s blip retry. Give loading-blips their own budget: spaced
+# retries for ~5 minutes. The user can always STOP; a server that is
+# genuinely wedged still fails once the budget runs out.
+LOADING_WAIT_S = 8.0
+LOADING_MAX_WAIT_S = 30.0
+LOADING_ATTEMPTS = 40
 _HTTP_STATUS = re.compile(r"\bHTTP (\d{3})\b")
+
+
+def _loading_model_blip(e: BaseException) -> bool:
+    """503 whose body says the model is still loading (llama-server)."""
+    return _status(e) == 503 and "loading model" in str(e).lower()
 
 
 def parse_retry_after(value: str | None) -> float | None:
@@ -133,6 +146,10 @@ def blip_delay(exc: BaseException) -> float | None:
         status = _status(e)
         if status in BLIP_STATUS:
             wait = getattr(e, "retry_after", None)
+            if status == 503 and "loading model" in str(e).lower():
+                if wait is not None and wait > LOADING_MAX_WAIT_S:
+                    return None
+                return min(LOADING_MAX_WAIT_S, wait) if wait is not None else LOADING_WAIT_S
             if status == 429:
                 if wait is not None and wait > BLIP_429_MAX_WAIT_S:
                     # The server said the quota is out for longer than we
@@ -159,6 +176,8 @@ def blip_attempts(exc: BaseException) -> int:
     for e in _chain(exc):
         if _status(e) == 429:
             return BLIP_429_ATTEMPTS
+        if _loading_model_blip(e):
+            return LOADING_ATTEMPTS
     return 1
 
 

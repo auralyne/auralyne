@@ -413,18 +413,16 @@ pub async fn set_vision_enabled(
         None,
     )
     .is_some();
-    let running = llama.health_check().await.unwrap_or(false);
-    if has_mmproj && running {
-        let model_name = llama
-            .current_model_path()
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("unknown")
-            .to_string();
+    // Schedule whenever an mmproj exists — even while the server is
+    // still loading or fully stopped. The background task waits on
+    // server_start_lock, so it always sees a stable state: a finished
+    // spawn gets its /props vision compared against the flag and
+    // restarted once if they disagree; a dead/absent server needs no
+    // restart (the next lazy spawn already picks up the flag).
+    if has_mmproj {
         println!(
-            "[Settings] vision_enabled = {} - restarting llama-server in background (mmproj {})",
-            enabled,
-            if enabled { "attach" } else { "detach" }
+            "[Settings] vision_enabled = {} - scheduling llama-server vision sync",
+            enabled
         );
         // Reloading a multi-GB model takes minutes — do NOT make the UI
         // wait. The toggle is persisted + applied to the client flag
@@ -434,8 +432,66 @@ pub async fn set_vision_enabled(
         drop(llama);
         tauri::async_runtime::spawn(async move {
             let llama = llama_arc.lock().await;
+            // Serialize with in-flight spawns/switches: server_start_lock
+            // is held for the whole health-check → spawn → ready
+            // sequence, so once we hold it the server state is stable.
+            // The old code stopped the server OUTSIDE the lock — it could
+            // kill a spawn that was still loading, after which every
+            // waiting ensure_server_running spawned another one: the
+            // repeated VRAM unload/reload the user saw.
+            let _guard = llama.server_start_lock.lock().await;
+            if !llama.health_check().await.unwrap_or(false) {
+                // Server down (or an in-flight spawn just died): the next
+                // send spawns lazily and reads the CURRENT vision_enabled
+                // flag — nothing to restart here.
+                return;
+            }
+            // Server is up: restart only when /props modalities disagree
+            // with the desired flag (re-read — a newer toggle may have
+            // landed while we waited on the lock).
+            let want = llama.vision_enabled;
+            let server_has_vision = llama
+                .get_server_capabilities()
+                .await
+                .ok()
+                .flatten()
+                .map(|c| {
+                    matches!(
+                        c.vision.status,
+                        crate::core::CapabilityStatus::Supported
+                    )
+                })
+                .unwrap_or(false);
+            if server_has_vision == want {
+                println!(
+                    "[Settings] llama-server already matches vision_enabled={}",
+                    want
+                );
+                return;
+            }
+            // Re-check mmproj for the model ACTUALLY loaded now — a model
+            // switch may have landed while we waited.
+            let has_mmproj_now = crate::vision::mmproj::select_mmproj(
+                llama.current_model_path(),
+                None,
+            )
+            .is_some();
+            if !has_mmproj_now {
+                return;
+            }
+            let model_name = llama
+                .current_model_path()
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or("unknown")
+                .to_string();
+            println!(
+                "[Settings] vision_enabled = {} - restarting llama-server (mmproj {})",
+                want,
+                if want { "attach" } else { "detach" }
+            );
             let _ = llama.stop_server().await;
-            if let Err(e) = llama.start_server_monitored(&model_name).await {
+            if let Err(e) = llama.start_server_monitored_inner(&model_name, 0).await {
                 crate::logging::log_error_backend(&format!(
                     "[Settings] vision toggle server reload failed: {}",
                     e

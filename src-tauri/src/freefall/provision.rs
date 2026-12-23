@@ -200,6 +200,81 @@ pub struct BrainModel {
     pub vision_blocker: Option<String>,
 }
 
+fn vision_verdict(vision_ok: bool, reason: &str) -> (String, Option<String>) {
+    let warning = if vision_ok {
+        String::new()
+    } else {
+        format!(
+            "Local model has no usable vision projector ({}). Auralyne Flow needs a vision model — pick an API model with vision or a multimodal GGUF.",
+            reason
+        )
+    };
+    // Local engine without a confirmed projector can never accept the
+    // brain's screenshots — llama-server answers HTTP 500 "image
+    // input is not supported". Fail fast instead of a dead session.
+    let blocker = if vision_ok {
+        None
+    } else {
+        Some(format!(
+            "The local model has no vision projector ({}), so Auralyne Flow cannot understand the screen. Pick a vision-capable API model in the model picker, or use a multimodal GGUF with its mmproj.",
+            reason
+        ))
+    };
+    (warning, blocker)
+}
+
+/// Effective vision verdict for a local model: the GGUF must have a
+/// usable projector AND the user's Vision toggle must be on — the spawn
+/// path passes `--mmproj` only when both hold, so either failure means
+/// llama-server answers HTTP 500 to the brain's screenshots.
+fn local_vision_ok(detection: &crate::vision::VisionDetection, vision_enabled: bool) -> bool {
+    vision_enabled
+        && matches!(detection.state, crate::vision::VisionState::VisionExternal)
+}
+
+/// Reason string explaining WHY vision is unavailable, for blocker text.
+fn local_vision_reason(
+    detection: &crate::vision::VisionDetection,
+    vision_enabled: bool,
+) -> String {
+    if !vision_enabled
+        && matches!(detection.state, crate::vision::VisionState::VisionExternal)
+    {
+        "vision is turned off in the model settings".to_string()
+    } else {
+        detection.reason.clone()
+    }
+}
+
+/// Instant, lock-free vision verdict for the currently selected local
+/// model: resolves the GGUF from `current_model` and reads its metadata
+/// directly. The llama mutex is held for the whole model load during a
+/// switch, so going through `llama.vision_detection()` here used to
+/// delay the check by minutes — exactly when the user needs the answer.
+/// Returns (model_name, detection, vision_enabled); None when no model
+/// is selected or its file cannot be resolved (caller falls back to
+/// llama_spec).
+pub async fn local_vision_precheck(
+    state: &AppState,
+) -> Option<(String, crate::vision::VisionDetection, bool)> {
+    let model_name = state.current_model.lock().await.clone();
+    if model_name.trim().is_empty() {
+        return None;
+    }
+    let models_dir = state.model_downloader.dir().await;
+    let path = crate::core::resolve_model_file(&models_dir, &model_name)?;
+    let vision_enabled = state
+        .db
+        .get_user_settings()
+        .map(|s| s.vision_enabled)
+        .unwrap_or(true);
+    Some((
+        model_name,
+        crate::vision::detect_vision(&path),
+        vision_enabled,
+    ))
+}
+
 async fn llama_spec(state: &AppState) -> Result<BrainModel> {
     let llama = state.llama.lock().await;
     let base = llama.base_url.clone();
@@ -213,10 +288,7 @@ async fn llama_spec(state: &AppState) -> Result<BrainModel> {
         model_name.trim().to_string()
     };
     let vision = llama.vision_detection();
-    let vision_ok = matches!(
-        vision.state,
-        crate::vision::VisionState::VisionExternal
-    );
+    let vision_ok = local_vision_ok(&vision, llama.vision_enabled);
     // llama-server ignores auth, but the brain treats an empty key env as
     // "no key" and may refuse the provider — send a placeholder instead.
     let key = if key.trim().is_empty() {
@@ -224,6 +296,8 @@ async fn llama_spec(state: &AppState) -> Result<BrainModel> {
     } else {
         key
     };
+    let (vision_warning, vision_blocker) =
+        vision_verdict(vision_ok, &local_vision_reason(&vision, llama.vision_enabled));
     Ok(BrainModel {
         provider_spec: format!("openai-compatible:{}", spec_model),
         // The offline heuristic checker: free, private, no second model
@@ -236,25 +310,8 @@ async fn llama_spec(state: &AppState) -> Result<BrainModel> {
         ],
         label: format!("Local · {}", spec_model),
         vision_ok,
-        vision_warning: if vision_ok {
-            String::new()
-        } else {
-            format!(
-                "Local model has no usable vision projector ({}). Auralyne Flow needs a vision model — pick an API model with vision or a multimodal GGUF.",
-                vision.reason
-            )
-        },
-        // Local engine without a confirmed projector can never accept the
-        // brain's screenshots — llama-server answers HTTP 500 "image
-        // input is not supported". Fail fast instead of a dead session.
-        vision_blocker: if vision_ok {
-            None
-        } else {
-            Some(format!(
-                "The local model has no vision projector ({}), so Auralyne Flow cannot understand the screen. Pick a vision-capable API model in the model picker, or use a multimodal GGUF with its mmproj.",
-                vision.reason
-            ))
-        },
+        vision_warning,
+        vision_blocker,
     })
 }
 
@@ -313,6 +370,86 @@ async fn api_spec(state: &AppState, provider_id: &str, model_id: &str) -> Result
     })
 }
 
+/// Live `(label, vision_ok)` for the currently selected engine, used by
+/// `freefall_status` so the compose screen can warn about a text-only
+/// model BEFORE the user hits Start — no server, no llama mutex, works
+/// while a model is still loading. Cached briefly: the overlay polls
+/// status continuously and GGUF header reads are not free.
+pub async fn selected_model_vision(state: &AppState) -> Option<(String, bool)> {
+    static CACHE: std::sync::Mutex<
+        Option<(std::time::Instant, String, Option<(String, bool)>)>,
+    > = std::sync::Mutex::new(None);
+
+    let sel = state.db.get_engine_selection().ok()?;
+    // vision_enabled is part of the verdict — include it so toggling the
+    // picker switch invalidates the cache immediately.
+    let vision_enabled = state
+        .db
+        .get_user_settings()
+        .map(|s| s.vision_enabled)
+        .unwrap_or(true);
+    let key = format!(
+        "{}|vision={}",
+        match sel.kind {
+            crate::providers::EngineKind::Api => format!(
+                "api:{}:{}",
+                sel.provider_id.as_deref().unwrap_or(""),
+                sel.model_id.as_deref().unwrap_or("")
+            ),
+            crate::providers::EngineKind::Local => {
+                format!("local:{}", state.current_model.lock().await.clone())
+            }
+        },
+        vision_enabled
+    );
+    {
+        let cache = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some((at, k, v)) = cache.as_ref() {
+            if *k == key && at.elapsed() < std::time::Duration::from_secs(15) {
+                return v.clone();
+            }
+        }
+    }
+
+    let out = match sel.kind {
+        crate::providers::EngineKind::Api => {
+            let (pid, mid) = match (sel.provider_id, sel.model_id) {
+                (Some(p), Some(m)) => (p, m),
+                _ => return None,
+            };
+            let conn = state.db.get_api_provider(&pid).ok().flatten()?;
+            let caps = state
+                .db
+                .get_api_model(&pid, &mid)
+                .ok()
+                .flatten()
+                .map(|m| m.capabilities)
+                .unwrap_or_default();
+            Some((
+                format!("{} · {}", conn.name, mid),
+                matches!(caps.vision, crate::core::CapabilityStatus::Supported),
+            ))
+        }
+        crate::providers::EngineKind::Local => {
+            let (model_name, vision, vision_enabled) =
+                local_vision_precheck(state).await?;
+            let spec_model = if model_name.trim().is_empty() {
+                "auralyne-local".to_string()
+            } else {
+                model_name.trim().to_string()
+            };
+            Some((
+                format!("Local · {}", spec_model),
+                local_vision_ok(&vision, vision_enabled),
+            ))
+        }
+    };
+
+    *CACHE.lock().unwrap_or_else(|e| e.into_inner()) =
+        Some((std::time::Instant::now(), key, out.clone()));
+    out
+}
+
 /// Resolve the brain model from the persisted engine selection.
 pub async fn resolve_model(state: &AppState) -> Result<BrainModel> {
     let sel = state.db.get_engine_selection()?;
@@ -327,6 +464,39 @@ pub async fn resolve_model(state: &AppState) -> Result<BrainModel> {
             api_spec(state, &pid, &mid).await
         }
         crate::providers::EngineKind::Local => {
+            // Instant vision verdict BEFORE touching the llama mutex or
+            // the server: during a model switch that mutex stays held
+            // for the whole GGUF load, so the old order reported "model
+            // must have vision" only minutes later. The file-based check
+            // answers immediately — a definitive blocker bails here,
+            // before any load cost is paid.
+            if let Some((model_name, vision, vision_enabled)) =
+                local_vision_precheck(state).await
+            {
+                let vision_ok = local_vision_ok(&vision, vision_enabled);
+                if !vision_ok {
+                    let spec_model = if model_name.trim().is_empty() {
+                        "auralyne-local".to_string()
+                    } else {
+                        model_name.trim().to_string()
+                    };
+                    let (vision_warning, vision_blocker) = vision_verdict(
+                        false,
+                        &local_vision_reason(&vision, vision_enabled),
+                    );
+                    // env stays empty: start_session bails on the blocker
+                    // before the brain is ever spawned.
+                    return Ok(BrainModel {
+                        provider_spec: format!("openai-compatible:{}", spec_model),
+                        decider_spec: "local".to_string(),
+                        env: vec![],
+                        label: format!("Local · {}", spec_model),
+                        vision_ok,
+                        vision_warning,
+                        vision_blocker,
+                    });
+                }
+            }
             // Spec resolution needs no running server — do it first so a
             // vision-blocked run fails BEFORE paying the model-load cost
             // (a 28 GB GGUF takes minutes to come up).

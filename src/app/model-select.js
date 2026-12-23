@@ -134,6 +134,14 @@ export class ModelSelectMethods {
             this.updateCurrentModelDisplay();
             this.updateSendButtonState();
 
+            // Refresh thinking-effort levels immediately: capability
+            // detection is file-based and the backend now marks the new
+            // model selected before the (possibly minutes-long) server
+            // load, so the picker does not wait for the model to be
+            // ready. The post-switch call below stays as the
+            // authoritative refresh.
+            this.updateThinkingModeForModel();
+
             // switch_model reports whether llama-server actually booted
             // (false = lazy start, model selected but not loaded yet).
             let switchResult = null;

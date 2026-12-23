@@ -26,8 +26,21 @@ use crate::freefall::state::{FreefallManager, Phase, Status};
 /// on the main thread.
 #[cfg(windows)]
 #[tauri::command]
-pub async fn freefall_status() -> Status {
-    FreefallManager::global().status()
+pub async fn freefall_status(state: State<'_, AppState>) -> Result<Status, String> {
+    let mut st = FreefallManager::global().status();
+    // While idle, report the live vision verdict of the selected model so
+    // the compose screen warns instantly — file-based detection, no
+    // server wait. During a session the stored label describes the model
+    // actually running, so it is left untouched.
+    if st.phase == Phase::Idle {
+        if let Some((label, vision_ok)) =
+            provision::selected_model_vision(state.inner()).await
+        {
+            st.model_label = label;
+            st.vision_ok = vision_ok;
+        }
+    }
+    Ok(st)
 }
 
 /// One-shot provisioning check used by the Marketplace "check deps" button.

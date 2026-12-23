@@ -108,8 +108,15 @@ pub async fn get_model_capabilities(
     // picker wait on a possibly-still-loading llama-server (no client
     // timeout → minutes of "nothing displayed").
     // API engine: capabilities come from the provider catalog entry, not
-    // from GGUF/server detection.
-    {
+    // from GGUF/server detection. Only take the engine guard when API is
+    // selected — for Local it locks the llama mutex, which a model switch
+    // holds for the entire GGUF load, and the file-based detection below
+    // does not need it.
+    let engine_is_api = matches!(
+        *state.engine_kind.lock().await,
+        crate::providers::EngineKind::Api
+    );
+    if engine_is_api {
         let engine = state.engine_guard().await;
         if let Some(caps) = engine.api_model_capabilities() {
             use crate::core::CapabilityStatus as CS;
@@ -162,14 +169,24 @@ pub async fn get_model_capabilities(
     if capabilities.thinking.status == crate::core::CapabilityStatus::Unknown
         || capabilities.vision.status == crate::core::CapabilityStatus::Unknown
     {
-        let llama = state.llama.lock().await;
-        if let Ok(Some(server_caps)) = llama.get_server_capabilities().await {
-            println!("[CAPABILITY] Merging server-reported capabilities from /props");
-            if capabilities.thinking.status == crate::core::CapabilityStatus::Unknown {
-                capabilities.thinking = server_caps.thinking;
-            }
-            if capabilities.vision.status == crate::core::CapabilityStatus::Unknown {
-                capabilities.vision = server_caps.vision;
+        // The llama mutex is held for the whole model load during a
+        // switch — don't let the /props enrichment wait minutes behind
+        // it. File-based detection above already answered; skip the
+        // server merge when the lock is not immediately available.
+        let llama = tokio::time::timeout(
+            std::time::Duration::from_secs(2),
+            state.llama.lock(),
+        )
+        .await;
+        if let Ok(llama) = llama {
+            if let Ok(Some(server_caps)) = llama.get_server_capabilities().await {
+                println!("[CAPABILITY] Merging server-reported capabilities from /props");
+                if capabilities.thinking.status == crate::core::CapabilityStatus::Unknown {
+                    capabilities.thinking = server_caps.thinking;
+                }
+                if capabilities.vision.status == crate::core::CapabilityStatus::Unknown {
+                    capabilities.vision = server_caps.vision;
+                }
             }
         }
     }
@@ -431,6 +448,16 @@ pub(crate) async fn switch_model_impl(
         }
     }
 
+    // Update current model NOW, before the server stop/restart below: the
+    // switch can take minutes on big GGUFs, and get_model_capabilities /
+    // file-based detection must already resolve the NEW model so the
+    // thinking-effort picker and vision checks answer instantly instead
+    // of waiting for llama-server to finish loading.
+    {
+        let mut current_model = state.current_model.lock().await;
+        *current_model = model_name.clone();
+    }
+
     println!("[MODEL SWITCH] Stopping old llama-server...");
 
     // Capture whether a server was actually running BEFORE killing it. The
@@ -651,10 +678,6 @@ pub(crate) async fn switch_model_impl(
         println!("[MODEL SWITCH] Server was stopped - will start lazily on next message");
     }
     println!("[MODEL SWITCH] Loaded model: {}", model_name);
-
-    // Update current model
-    let mut current_model = state.current_model.lock().await;
-    *current_model = model_name.clone();
 
     println!("[MODEL SWITCH] Persistence updated");
 
