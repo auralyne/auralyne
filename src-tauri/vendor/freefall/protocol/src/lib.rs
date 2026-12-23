@@ -64,6 +64,10 @@ pub mod ev {
     /// The planner asks the client to run an app tool (Auralyne extension):
     /// `tool shell "dir"` -> {id, name, arg}. Answer with `tool.result`.
     pub const TOOL_CALL: &str = "tool.call";
+    /// The brain wants a fresh screen frame now (it is about to plan on
+    /// pixels older than it likes). The client answers with the usual
+    /// media.frame + media.frame.meta pair; no reply envelope.
+    pub const FRAME_REQUEST: &str = "frame.request";
 }
 
 pub const CLIENT_TO_BRAIN: [&str; 20] = [
@@ -88,7 +92,7 @@ pub const CLIENT_TO_BRAIN: [&str; 20] = [
     ev::DRAW_EVENT,
     ev::TOOL_RESULT,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 17] = [
+pub const BRAIN_TO_CLIENT: [&str; 18] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -106,6 +110,7 @@ pub const BRAIN_TO_CLIENT: [&str; 17] = [
     ev::AX_QUERY,
     ev::MODEL_CONTENT,
     ev::TOOL_CALL,
+    ev::FRAME_REQUEST,
 ];
 
 /// Capabilities this skeleton implements. `live` and `voice.out` come later.

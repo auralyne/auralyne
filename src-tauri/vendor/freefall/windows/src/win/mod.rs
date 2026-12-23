@@ -44,10 +44,11 @@ pub fn find_target(name: &str) -> Result<TargetBinding, String> {
 }
 
 /// Capture, UI Automation, input and the process probe. `target` is the
-/// bound instance in Private mode; None for full screen.
-pub fn backends(target: Option<TargetBinding>, background: bool) -> Result<Backends, String> {
+/// bound instance in Private mode; None for full screen. `jpeg_quality`
+/// (0.1-1.0) tunes frame compression — lower sends smaller frames.
+pub fn backends(target: Option<TargetBinding>, background: bool, jpeg_quality: f32) -> Result<Backends, String> {
     Ok(Backends {
-        capture: Box::new(capture::WinCapture::new(target)?),
+        capture: Box::new(capture::WinCapture::with_quality(target, jpeg_quality)?),
         ax: Box::new(ax::WinAx::new(background)?),
         input: Box::new(input::WinInput::default()),
         probe: Box::new(probe::WinProbe),

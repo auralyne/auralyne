@@ -55,8 +55,12 @@ GUIDE_HISTORY = 6  # earlier question/answer pairs a Guide follow-up sees
 # Planners with a local process to start before the first request (Codex's
 # app-server). HTTP providers already reuse one pooled connection.
 WARM_VENDORS = {"chatgpt", "codex"}
-TASK_HISTORY = 6  # earlier requests and how they ended, for follow-ups ("that game", "under that")
-HISTORY_TTL_S = 30 * 60  # an earlier task is context for half an hour
+TASK_HISTORY = 12  # earlier requests and how they ended, for follow-ups ("that game", "under that")
+HISTORY_TTL_S = 60 * 60  # an earlier task is context for an hour
+# The client is asked for a fresh frame when the newest is older than this
+# (frame.request); the wait for it is bounded so planning never stalls.
+FRAME_REQUEST_STALE_S = 2.0
+FRAME_REQUEST_WAIT_S = 2.5
 MAX_MEMORY_CHARS = 2000
 
 
@@ -1081,21 +1085,24 @@ class Session:
     @property
     def history(self):
         """(request, result, from_user) of earlier tasks that still count:
-        none with Memory off, none from another mode, none older than
-        HISTORY_TTL_S. Whatever no longer counts is dropped for good."""
+        none from another mode, none older than HISTORY_TTL_S. Whatever no
+        longer counts is dropped for good. Auralyne Flow keeps this history
+        even with Memory off — the user asked for task continuity; only an
+        explicit memory.set("") reset forgets it."""
         now = self.clock.now()
-        if not self.memory:
-            self._history.clear()
         self._history = [h for h in self._history if h[1] == self.mode and now - h[0] <= HISTORY_TTL_S]
         return [(q, a, user) for _, _, q, a, user in self._history]
 
-    def remember(self, t, outcome):
-        """Keep a finished acting task for follow-ups, only while Memory is on."""
-        if not self.memory:
-            self._history.clear()
-            return
+    def remember(self, t, outcome, actions=None):
+        """Keep a finished acting task for follow-ups. `actions`: the
+        command lines the run actually dispatched, so the next task knows
+        what was already done on screen, not just how it ended."""
         _ = self.history  # expire first
-        self._history.append((self.clock.now(), self.mode, t.title[:300], outcome[:400], t.id in self.user_tasks))
+        detail = outcome[:400]
+        if actions:
+            tail = "; ".join(str(a)[:80] for a in actions[-6:])
+            detail = f"{outcome[:280]} — did: {tail}"[:400]
+        self._history.append((self.clock.now(), self.mode, t.title[:300], detail, t.id in self.user_tasks))
         del self._history[:-TASK_HISTORY]
 
     def turn_busy(self):
@@ -1203,6 +1210,25 @@ class Session:
             return f"held: the app is not sending the screen ({self.frames_held[0]}); wait until it does"
         return "held: waiting for a fresh frame after the app resumed sending the screen"
 
+    async def _ask_fresh_frame(self):
+        """Ask the client for a fresh screen frame (frame.request) and wait
+        briefly for it, so the planner never works from pixels it did not
+        just see. Only fires when the newest frame is stale; a timeout or
+        a client that ignores the request just keeps the old frame."""
+        try:
+            newest = self.ring.newest()
+            if newest is not None and self.clock.now() - newest.t < FRAME_REQUEST_STALE_S:
+                return
+            await self.emit("frame.request")
+            prev = self.fresh_after
+            self.fresh_after = self.clock.now()
+            try:
+                await asyncio.wait_for(self.fresh(allow_held=True), FRAME_REQUEST_WAIT_S)
+            except Exception:
+                self.fresh_after = prev
+        except Exception:
+            pass
+
     async def fresh(self, *, allow_held=False):
         while True:
             if self.frames_held is not None:
@@ -1212,6 +1238,11 @@ class Session:
             after = self.fresh_after
             if after is None and self.frame_hold() is None:
                 return
+            # Waiting on a post-command frame: nudge the client to send one
+            # now instead of relying on its cadence alone.
+            if after is not None:
+                with suppress(Exception):
+                    await self.emit("frame.request")
             # A hold and its clear can both land during the wait, back to
             # back, so frames_held alone may not show it: the generation does.
             generation = self._frame_generation
@@ -1252,6 +1283,7 @@ class Session:
             await self.publish_tasks()
             await self.label("Thinking")
             async with asyncio.timeout(self.cfg.max_seconds):
+                await self._ask_fresh_frame()
                 await self.fresh(allow_held=True)
                 self.planning = b
                 try:
@@ -1282,7 +1314,7 @@ class Session:
                         if outcome != result.status
                         else f"not finished ({result.status})"
                     )
-                self.remember(t, outcome)
+                self.remember(t, outcome, getattr(b, "confirmed", None))
             # "asked": the model put a question to the user (spoken as a say
             # line); the user answers with a new request. Not a failure.
             if result.status in ("done", "asked"):

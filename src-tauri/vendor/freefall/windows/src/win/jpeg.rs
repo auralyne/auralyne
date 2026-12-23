@@ -20,6 +20,7 @@ pub const QUALITY: f32 = 0.7;
 
 pub struct Jpeg {
     factory: IWICImagingFactory,
+    quality: f32,
 }
 
 fn err(what: &str) -> impl Fn(windows::core::Error) -> String + '_ {
@@ -28,10 +29,18 @@ fn err(what: &str) -> impl Fn(windows::core::Error) -> String + '_ {
 
 impl Jpeg {
     pub fn new() -> Result<Jpeg, String> {
+        Self::with_quality(QUALITY)
+    }
+
+    /// `quality` is the WIC ImageQuality float (0.0-1.0): lower values
+    /// compress harder (smaller frames, more artifacts), higher keep more
+    /// detail at the cost of bandwidth.
+    pub fn with_quality(quality: f32) -> Result<Jpeg, String> {
+        let quality = if quality.is_finite() { quality.clamp(0.1, 1.0) } else { QUALITY };
         // SAFETY: COM is initialized on this thread by win::init.
         let factory = unsafe { CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER) }
             .map_err(err("factory"))?;
-        Ok(Jpeg { factory })
+        Ok(Jpeg { factory, quality })
     }
 
     pub fn encode(&self, img: &Bgra) -> Result<Vec<u8>, String> {
@@ -61,7 +70,7 @@ impl Jpeg {
                     Anonymous: VARIANT_0 {
                         Anonymous: ManuallyDrop::new(VARIANT_0_0 {
                             vt: VT_R4,
-                            Anonymous: VARIANT_0_0_0 { fltVal: QUALITY },
+                            Anonymous: VARIANT_0_0_0 { fltVal: self.quality },
                             ..Default::default()
                         }),
                     },

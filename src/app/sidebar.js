@@ -176,6 +176,30 @@ export class SidebarMethods {
         this.updateCustomScrollbar = updateScrollbar;
     }
 
+    // Recent chat text handed to Auralyne Flow as context when the agent is
+    // launched from an open conversation: last messages, bounded so the
+    // task prompt stays small. Returns null when there is nothing to send.
+    flowChatContext() {
+        const msgs = (this.messages || []).filter(m =>
+            (m.role === 'user' || m.role === 'assistant') && (m.content || '').trim()
+        );
+        if (!msgs.length) return null;
+        const tail = msgs.slice(-12);
+        const lines = [];
+        let budget = 3500;
+        for (let i = tail.length - 1; i >= 0 && budget > 0; i--) {
+            const m = tail[i];
+            const who = m.role === 'user' ? 'User' : 'Assistant';
+            let text = String(m.content).replace(/\s+/g, ' ').trim();
+            if (text.length > 500) text = text.slice(0, 500) + '…';
+            const line = `${who}: ${text}`;
+            if (line.length > budget) break;
+            lines.unshift(line);
+            budget -= line.length;
+        }
+        return lines.length ? lines.join('\n') : null;
+    }
+
     // Sidebar navigation
     initSidebarNavigation() {
         // The composer button only exists once the extension payload is
@@ -214,7 +238,12 @@ export class SidebarMethods {
                     if (['provisioning', 'starting', 'running', 'paused', 'stopping'].includes(st.phase)) {
                         await tauriClient.freefallOpenOverlay();
                     } else {
-                        await tauriClient.freefallStart(null);
+                        // Opened from a chat: Flow continues THAT conversation
+                        // (recap lands in it) and gets the recent messages as
+                        // context so it knows what the user was discussing.
+                        const convId = this.currentConversationId || null;
+                        const context = convId ? this.flowChatContext() : null;
+                        await tauriClient.freefallStart(null, convId, context);
                     }
                     return;
                 }

@@ -98,6 +98,11 @@ struct Inner {
     /// The Auralyne conversation this session writes into (created when
     /// the session goes live; used for tool-call permissions + history).
     conv_id: Option<i64>,
+    /// Conversation + chat context the user asked Flow to continue from
+    /// (set by freefall_start before the overlay compose; consumed by the
+    /// next start_session).
+    pending_conv_id: Option<i64>,
+    pending_context: Option<String>,
     /// Bounded log of session events (history + debug).
     events: VecDeque<SessionEvent>,
     started_at: Option<Instant>,
@@ -145,7 +150,9 @@ impl FreefallManager {
                 confirm_tx: None,
                 text_tx: None,
                 conv_id: None,
-                events: VecDeque::with_capacity(512),
+                pending_conv_id: None,
+                pending_context: None,
+                events: VecDeque::with_capacity(2048),
                 started_at: None,
                 last_user_activity: None,
                 user_paused: false,
@@ -162,6 +169,11 @@ impl FreefallManager {
 
     fn app(&self) -> Option<AppHandle> {
         self.app.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    /// The bound AppHandle for cross-module emits (history -> main window).
+    pub fn app_handle(&self) -> Option<AppHandle> {
+        self.app()
     }
 
     pub fn set_phase(&self, phase: Phase, detail: impl Into<String>) {
@@ -199,7 +211,7 @@ impl FreefallManager {
                 kind: kind.to_string(),
                 detail: Some(detail.clone()),
             });
-            while g.events.len() > 512 {
+            while g.events.len() > 2048 {
                 g.events.pop_front();
             }
         }
@@ -268,6 +280,19 @@ impl FreefallManager {
     pub fn set_conv_id(&self, id: i64) {
         let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         g.conv_id = Some(id);
+    }
+
+    /// Bind the NEXT session to an existing conversation (+ optional chat
+    /// context). Consumed by start_session; cleared on reset.
+    pub fn set_pending(&self, conv_id: Option<i64>, context: Option<String>) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        g.pending_conv_id = conv_id;
+        g.pending_context = context.filter(|c| !c.trim().is_empty());
+    }
+
+    pub fn take_pending(&self) -> (Option<i64>, Option<String>) {
+        let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        (g.pending_conv_id.take(), g.pending_context.take())
     }
 
     /// Note real user input activity (from the session loop's monitor).
@@ -493,6 +518,8 @@ impl FreefallManager {
         g.confirm_tx = None;
         g.text_tx = None;
         g.conv_id = None;
+        g.pending_conv_id = None;
+        g.pending_context = None;
         drop(g);
         self.emit_state();
     }

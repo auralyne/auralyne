@@ -41,9 +41,17 @@ fn summarize(events: &[SessionEvent], task_text: &str, outcome: &str) -> String 
                 if let Some(line) = d.get("line").and_then(|v| v.as_str()) {
                     actions.push(shorten(line, 140));
                 } else if let Some(lines) = d.get("lines").and_then(|v| v.as_array()) {
-                    for l in lines.iter().filter_map(|v| v.as_str()).take(3) {
+                    for l in lines.iter().filter_map(|v| v.as_str()).take(4) {
                         actions.push(shorten(l, 140));
                     }
+                }
+            }
+            "tool" => {
+                if let (Some(name), Some(arg)) = (
+                    d.get("name").and_then(|v| v.as_str()),
+                    d.get("arg").and_then(|v| v.as_str()),
+                ) {
+                    actions.push(shorten(&format!("tool {name}: {arg}"), 140));
                 }
             }
             "say" => {
@@ -93,7 +101,7 @@ fn summarize(events: &[SessionEvent], task_text: &str, outcome: &str) -> String 
             last = a.clone();
             out.push_str(&format!("- {}\n", a));
             shown += 1;
-            if shown >= 40 {
+            if shown >= 80 {
                 out.push_str("- …\n");
                 break;
             }
@@ -246,6 +254,16 @@ pub fn flush_task(db: &Arc<Database>, mgr: &FreefallManager, outcome: &str) -> b
     }
     let recap = assistant_message(&events, outcome);
     let _ = db.add_message(conv_id, "assistant", &recap, None);
+    // Let the open chat reload: when Flow was launched from a conversation
+    // the user is watching, its recaps must appear while the session runs.
+    if let Some(app) = mgr.app_handle() {
+        if let Some(w) = app.get_window("main") {
+            let _ = w.emit(
+                "conversation-updated",
+                serde_json::json!({ "id": conv_id }),
+            );
+        }
+    }
     crate::logging::log_info_backend(&format!(
         "[FreeFall] task history flushed to conversation {} ({})",
         conv_id,

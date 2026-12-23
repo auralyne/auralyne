@@ -71,15 +71,23 @@ pub async fn freefall_check_runtime() -> Result<Status, String> {
 /// Start a Auralyne Flow session. `task` is optional — when empty the overlay
 /// stays on its consent/task screen and the session only begins after the
 /// user submits the task from the overlay (`freefall_submit_task`).
+/// `conversation_id` binds the session to an existing chat (Flow launched
+/// from it): the recap lands there instead of a new conversation, and
+/// `context` carries the recent messages to the brain as reference.
 #[cfg(windows)]
 #[tauri::command]
 pub async fn freefall_start(
     app: AppHandle,
     state: State<'_, AppState>,
     task: Option<String>,
+    conversation_id: Option<i64>,
+    context: Option<String>,
 ) -> Result<(), String> {
     let mgr = FreefallManager::global();
     mgr.bind_app(&app);
+    // Stash the binding for the compose -> submit path too: an empty task
+    // only opens the overlay, the real start happens in submit_task.
+    mgr.set_pending(conversation_id, context);
     let text = task.unwrap_or_default().trim().to_string();
     // An empty task still opens the overlay in "compose" mode — the real
     // task arrives via freefall_submit_task once the user confirms.
@@ -180,6 +188,31 @@ pub fn freefall_send_text(text: String) -> Result<bool, String> {
     }
 }
 
+/// Session tunables from `freefall-settings.json` (screenshot cadence,
+/// frame quality, idle timeout) — read by the Settings "Auralyne Flow"
+/// section and written back on change; the next session picks them up.
+#[cfg(windows)]
+#[tauri::command]
+pub fn freefall_settings_get() -> Result<serde_json::Value, String> {
+    let s = agent::load_settings_pub();
+    Ok(serde_json::json!({
+        "screenshot_every_actions": s.screenshot_every_actions,
+        "jpeg_quality": s.jpeg_quality,
+        "idle_timeout_minutes": s.idle_timeout.as_secs() / 60,
+    }))
+}
+
+#[cfg(windows)]
+#[tauri::command]
+pub fn freefall_settings_set(
+    screenshot_every_actions: Option<u32>,
+    jpeg_quality: Option<serde_json::Value>,
+) -> Result<serde_json::Value, String> {
+    agent::save_settings_pub(screenshot_every_actions, jpeg_quality)
+        .map_err(|e| e.to_string())?;
+    freefall_settings_get()
+}
+
 /// Marketplace uninstall hook: stop any live session, then remove the
 /// extension directory. Called by the catalog "extension" kind. Runs on
 /// every platform — off-Windows there is no live session to stop, but the
@@ -263,6 +296,8 @@ pub async fn freefall_start(
     _app: AppHandle,
     _state: State<'_, AppState>,
     _task: Option<String>,
+    _conversation_id: Option<i64>,
+    _context: Option<String>,
 ) -> Result<(), String> {
     Err(unsupported_error())
 }
@@ -316,5 +351,20 @@ pub fn freefall_overlay_resize(_app: AppHandle, _height: f64) -> Result<(), Stri
 #[cfg(not(windows))]
 #[tauri::command]
 pub fn freefall_send_text(_text: String) -> Result<bool, String> {
+    Err(unsupported_error())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_settings_get() -> Result<serde_json::Value, String> {
+    Err(unsupported_error())
+}
+
+#[cfg(not(windows))]
+#[tauri::command]
+pub fn freefall_settings_set(
+    _screenshot_every_actions: Option<u32>,
+    _jpeg_quality: Option<serde_json::Value>,
+) -> Result<serde_json::Value, String> {
     Err(unsupported_error())
 }

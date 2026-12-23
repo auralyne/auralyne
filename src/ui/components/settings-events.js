@@ -188,6 +188,51 @@ export class SettingsEventsMethods {
             });
         }
 
+        // Auralyne Flow: screenshot cadence + frame quality (stored in the
+        // extension's freefall-settings.json; read at each session start).
+        const ffEvery = document.getElementById('setting-ff-screenshot-every');
+        const ffEveryValue = document.getElementById('setting-ff-screenshot-every-value');
+        const ffQuality = document.getElementById('setting-ff-quality');
+        const ffQualityValue = document.getElementById('setting-ff-quality-value');
+        const ffSection = document.getElementById('auralyne-flow-section');
+        if (ffEvery && ffQuality) {
+            const qualityLabel = (q) => ({ low: t('Low'), medium: t('Medium'), high: t('High') }[q] || t('Medium'));
+            const applyFlowSettings = (s) => {
+                const n = Math.min(10, Math.max(1, parseInt(s?.screenshot_every_actions, 10) || 3));
+                ffEvery.value = String(n);
+                if (ffEveryValue) ffEveryValue.textContent = `${n} ${t('actions')}`;
+                const q = ['low', 'medium', 'high'].includes(s?.jpeg_quality) ? s.jpeg_quality
+                    : (typeof s?.jpeg_quality === 'number' ? (s.jpeg_quality <= 0.55 ? 'low' : s.jpeg_quality >= 0.8 ? 'high' : 'medium') : 'medium');
+                ffQuality.value = q;
+                if (ffQualityValue) ffQualityValue.textContent = qualityLabel(q);
+            };
+            tauriClient.freefallSettingsGet().then(applyFlowSettings).catch(() => {
+                // Off-Windows or Flow missing: keep the section but say why.
+                const desc = document.getElementById('auralyne-flow-desc');
+                if (desc) desc.textContent = t('Auralyne Flow requires Windows.');
+            });
+            const saveFlow = async () => {
+                try {
+                    const s = await tauriClient.freefallSettingsSet(
+                        parseInt(ffEvery.value, 10),
+                        ffQuality.value,
+                    );
+                    applyFlowSettings(s);
+                    this.showToast(t('Auralyne Flow settings saved'));
+                } catch (e) {
+                    this.showToast(t('Failed to save Auralyne Flow settings: ') + e, true);
+                }
+            };
+            ffEvery.addEventListener('input', () => {
+                if (ffEveryValue) ffEveryValue.textContent = `${ffEvery.value} ${t('actions')}`;
+            });
+            ffEvery.addEventListener('change', saveFlow);
+            ffQuality.addEventListener('change', () => {
+                if (ffQualityValue) ffQualityValue.textContent = qualityLabel(ffQuality.value);
+                saveFlow();
+            });
+        }
+
         const showAll = document.getElementById('settings-show-all-models');
         if (showAll) showAll.addEventListener('click', () => {
             this.view = VIEW_ALL_MODELS;

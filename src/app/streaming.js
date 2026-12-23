@@ -105,11 +105,26 @@ export class StreamingMethods {
                 const p = event.payload || {};
                 try {
                     await this.loadConversations();
-                    if (p.conversation_id) {
+                    if (p.conversation_id && p.conversation_id !== this.currentConversationId) {
                         await this.selectConversation(p.conversation_id);
+                    } else if (p.conversation_id) {
+                        // Flow was bound to the chat already on screen:
+                        // selectConversation() early-returns on same id, so
+                        // refresh the messages in place instead.
+                        this.renderMessages();
                     }
                 } catch (e) {
                     console.warn('[FreeFall] open session chat failed:', e);
+                }
+            });
+
+            // Flow writes its per-task recaps into the conversation while
+            // the session is still running — reload the open chat so they
+            // appear live instead of only after the session ends.
+            window.__TAURI__.event.listen('conversation-updated', (event) => {
+                const id = event.payload && event.payload.id;
+                if (id && id === this.currentConversationId && !this.isGenerating) {
+                    this.renderMessages();
                 }
             });
 

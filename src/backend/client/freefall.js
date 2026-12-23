@@ -9,8 +9,23 @@ async freefallCheckRuntime() {
     return await this.__TAURI__.invoke('freefall_check_runtime');
 },
 
-async freefallStart(task) {
-    return await this.__TAURI__.invoke('freefall_start', { task: task || null });
+async freefallStart(task, conversationId = null, context = null) {
+    return await this.__TAURI__.invoke('freefall_start', {
+        task: task || null,
+        conversationId: conversationId,
+        context: context,
+    });
+},
+
+async freefallSettingsGet() {
+    return await this.__TAURI__.invoke('freefall_settings_get');
+},
+
+async freefallSettingsSet(screenshotEveryActions, jpegQuality) {
+    return await this.__TAURI__.invoke('freefall_settings_set', {
+        screenshotEveryActions: screenshotEveryActions ?? null,
+        jpegQuality: jpegQuality ?? null,
+    });
 },
 
 async freefallSubmitTask(task) {

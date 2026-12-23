@@ -210,6 +210,37 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
+            <div class="settings-section" id="auralyne-flow-section">
+                <h2 class="settings-section-title">Auralyne Flow</h2>
+                <p class="settings-section-desc" id="auralyne-flow-desc">${t('Desktop agent session tuning. Applies to the next Auralyne Flow session.')}</p>
+                <div class="settings-global-context">
+                    <div class="settings-param-head">
+                        <span class="settings-param-name">
+                            <label class="settings-param-label" for="setting-ff-screenshot-every">${t('Screenshot every')}</label>
+                            ${this.infoIcon(t('Auralyne Flow sends a fresh screenshot to the model after this many actions, so it can check its work and correct itself. 1 = after every action (sharpest, most bandwidth), 10 = sparsest.'))}
+                        </span>
+                        <span class="settings-param-value" id="setting-ff-screenshot-every-value">3</span>
+                    </div>
+                    <input type="range" class="settings-range" id="setting-ff-screenshot-every"
+                        min="1" max="10" step="1" value="3" />
+                    <p class="settings-hint" id="setting-ff-screenshot-every-hint">${t('actions')}</p>
+                </div>
+                <div class="settings-global-context">
+                    <div class="settings-param-head">
+                        <span class="settings-param-name">
+                            <label class="settings-param-label" for="setting-ff-quality">${t('Screenshot quality')}</label>
+                            ${this.infoIcon(t('Compression of the screenshots sent to the model. Low = smaller/faster frames, High = sharper images the model sees better.'))}
+                        </span>
+                        <span class="settings-param-value" id="setting-ff-quality-value">${t('Medium')}</span>
+                    </div>
+                    <select id="setting-ff-quality" class="settings-text-input">
+                        <option value="low">${t('Low')}</option>
+                        <option value="medium" selected>${t('Medium')}</option>
+                        <option value="high">${t('High')}</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="settings-section">
                 <h2 class="settings-section-title">${t('Storage')}</h2>
                 <p class="settings-section-desc">${t('Where model files live on disk. Applies to downloads, imports and detection.')}</p>

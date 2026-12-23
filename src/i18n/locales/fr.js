@@ -1012,4 +1012,13 @@ export default {
     "A llama.cpp update is ready. It will be applied the next time Auralyne starts.": "Une mise à jour llama.cpp est prête. Elle sera appliquée au prochain démarrage d'Auralyne.",
     "Launch from the input bar": "Lancer depuis la barre de saisie",
     "Launch Auralyne Flow from the button in the message input": "Lancez Auralyne Flow depuis le bouton dans le champ de message",
+    "Desktop agent session tuning. Applies to the next Auralyne Flow session.": "Réglages de la session de l'agent de bureau. Appliqués à la prochaine session Auralyne Flow.",
+    "Screenshot every": "Capture d'écran toutes les",
+    "Auralyne Flow sends a fresh screenshot to the model after this many actions, so it can check its work and correct itself. 1 = after every action (sharpest, most bandwidth), 10 = sparsest.": "Auralyne Flow envoie une capture d'écran fraîche au modèle après ce nombre d'actions, pour vérifier son travail et se corriger. 1 = après chaque action (plus net, plus de bande passante), 10 = le plus espacé.",
+    "actions": "actions",
+    "Screenshot quality": "Qualité des captures",
+    "Compression of the screenshots sent to the model. Low = smaller/faster frames, High = sharper images the model sees better.": "Compression des captures envoyées au modèle. Faible = images plus légères et rapides, Élevée = images plus nettes que le modèle voit mieux.",
+    "Auralyne Flow settings saved": "Réglages Auralyne Flow enregistrés",
+    "Failed to save Auralyne Flow settings: ": "Échec de l'enregistrement des réglages Auralyne Flow : ",
+    "Auralyne Flow requires Windows.": "Auralyne Flow nécessite Windows.",
 };

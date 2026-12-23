@@ -34,7 +34,7 @@ use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemIntero
 use windows::Win32::UI::WindowsAndMessaging::MONITORINFOF_PRIMARY;
 use windows::core::{BOOL, Interface};
 
-use super::jpeg::Jpeg;
+use super::jpeg::{self, Jpeg};
 use super::probe;
 use crate::frame::{self, Bgra, Layer};
 use crate::winlist;
@@ -261,6 +261,12 @@ pub struct WinCapture {
 
 impl WinCapture {
     pub fn new(target: Option<TargetBinding>) -> Result<WinCapture, String> {
+        Self::with_quality(target, jpeg::QUALITY)
+    }
+
+    /// `quality` feeds the JPEG encoder (0.1-1.0): lower = smaller frames,
+    /// more compression artifacts; higher = sharper, bigger.
+    pub fn with_quality(target: Option<TargetBinding>, quality: f32) -> Result<WinCapture, String> {
         let mut session = 0u32;
         // SAFETY: a plain out-parameter call on this process's own id.
         let session = unsafe { ProcessIdToSessionId(GetCurrentProcessId(), &mut session) }
@@ -277,7 +283,7 @@ impl WinCapture {
         }
         Ok(WinCapture {
             d3d: D3d::new()?,
-            jpeg: Jpeg::new()?,
+            jpeg: Jpeg::with_quality(quality)?,
             monitors,
             streams: HashMap::new(),
             target,
