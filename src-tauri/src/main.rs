@@ -969,6 +969,14 @@ fn main() {
                         if *engine_kind.lock().await == crate::providers::EngineKind::Api {
                             continue;
                         }
+                        // Auralyne Flow's brain talks to llama-server directly
+                        // over HTTP — its calls never touch in_flight or
+                        // last_activity, so a long task would look "idle" and
+                        // get its server killed mid-run.
+                        #[cfg(windows)]
+                        if freefall::FreefallManager::global().is_active() {
+                            continue;
+                        }
                         // Idle delay is user-configurable (Settings > Inference
                         // engine). <= 0 minutes disables the auto-unload.
                         let idle_minutes = db
@@ -998,12 +1006,23 @@ fn main() {
                         }
                         let client = llama.lock().await;
                         // Re-check under the lock: a request may have started
-                        // between the probe and now.
+                        // between the probe and now — ensure_server_running
+                        // touches last_activity without bumping in_flight, so
+                        // checking only in_flight used to kill a server a
+                        // Flow session had just verified as running.
                         if client
                             .in_flight
                             .load(std::sync::atomic::Ordering::SeqCst)
                             > 0
                         {
+                            continue;
+                        }
+                        let still_idle = client
+                            .last_activity
+                            .lock()
+                            .map(|t| t.elapsed() >= timeout)
+                            .unwrap_or(false);
+                        if !still_idle {
                             continue;
                         }
                         if client.health_check().await.unwrap_or(false) {
