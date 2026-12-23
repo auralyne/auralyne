@@ -62,6 +62,10 @@ pub struct SessionSettings {
     /// End the session after this long with no brain activity while the
     /// agent waits for the user's next instruction.
     pub idle_timeout: Duration,
+    /// Resume automatically when a task ends looking unfinished.
+    pub auto_continue: bool,
+    /// Show the "continue?" prompt on a suspected premature stop.
+    pub continue_prompts: bool,
 }
 
 impl Default for SessionSettings {
@@ -70,6 +74,8 @@ impl Default for SessionSettings {
             screenshot_every_actions: 3,
             jpeg_quality: 0.7,
             idle_timeout: Duration::from_secs(30 * 60),
+            auto_continue: false,
+            continue_prompts: true,
         }
     }
 }
@@ -83,6 +89,8 @@ fn load_settings() -> SessionSettings {
             "screenshot_every_actions": s.screenshot_every_actions,
             "jpeg_quality": s.jpeg_quality,
             "idle_timeout_minutes": s.idle_timeout.as_secs() / 60,
+            "auto_continue": s.auto_continue,
+            "continue_prompts": s.continue_prompts,
         });
         let _ = std::fs::write(&path, serde_json::to_string_pretty(&seeded).unwrap_or_default());
     }
@@ -95,6 +103,12 @@ fn load_settings() -> SessionSettings {
             }
             if let Some(m) = v.get("idle_timeout_minutes").and_then(|x| x.as_u64()) {
                 s.idle_timeout = Duration::from_secs((m.max(1) * 60).min(24 * 3600));
+            }
+            if let Some(b) = v.get("auto_continue").and_then(|x| x.as_bool()) {
+                s.auto_continue = b;
+            }
+            if let Some(b) = v.get("continue_prompts").and_then(|x| x.as_bool()) {
+                s.continue_prompts = b;
             }
             // jpeg_quality accepts the float directly or a preset name
             // ("low"/"medium"/"high") so the settings UI can stay simple.
@@ -130,6 +144,8 @@ pub fn load_settings_pub() -> SessionSettings {
 pub fn save_settings_pub(
     screenshot_every_actions: Option<u32>,
     jpeg_quality: Option<serde_json::Value>,
+    auto_continue: Option<bool>,
+    continue_prompts: Option<bool>,
 ) -> Result<serde_json::Value> {
     let path = provision::ext_dir().join("freefall-settings.json");
     let mut v = if path.exists() {
@@ -161,6 +177,12 @@ pub fn save_settings_pub(
             if ok {
                 obj.insert("jpeg_quality".into(), q);
             }
+        }
+        if let Some(b) = auto_continue {
+            obj.insert("auto_continue".into(), serde_json::json!(b));
+        }
+        if let Some(b) = continue_prompts {
+            obj.insert("continue_prompts".into(), serde_json::json!(b));
         }
     }
     if let Some(parent) = path.parent() {
@@ -420,6 +442,7 @@ pub async fn start_session(
         tool_req_tx,
         tool_res_rx,
     };
+    mgr.set_continue_flags(plan.settings.continue_prompts, plan.settings.auto_continue);
 
     // Show the overlay BEFORE the session thread starts capturing, and
     // get the main window out of the way (restored on teardown).

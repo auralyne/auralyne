@@ -103,11 +103,21 @@ export class StreamingMethods {
             // on the agent's report instead of a bare home screen.
             window.__TAURI__.event.listen('freefall-session-finished', async (event) => {
                 const p = event.payload || {};
+                // Where the user launched Flow from: null = compose screen
+                // (no chat bound), otherwise the conversation id. If the
+                // user has switched chats since, do NOT yank them back —
+                // the recap is in the sidebar, they can open it themselves.
+                const launchedFrom = this._flowLaunchConvId;
+                this._flowLaunchConvId = undefined;
+                this.hideFlowContinuePrompt();
                 try {
                     await this.loadConversations();
-                    if (p.conversation_id && p.conversation_id !== this.currentConversationId) {
+                    const stillThere = launchedFrom === undefined
+                        ? true
+                        : launchedFrom === this.currentConversationId;
+                    if (p.conversation_id && p.conversation_id !== this.currentConversationId && stillThere) {
                         await this.selectConversation(p.conversation_id);
-                    } else if (p.conversation_id) {
+                    } else if (p.conversation_id && p.conversation_id === this.currentConversationId) {
                         // Flow was bound to the chat already on screen:
                         // selectConversation() early-returns on same id, so
                         // refresh the messages in place instead.
@@ -126,6 +136,14 @@ export class StreamingMethods {
                 if (id && id === this.currentConversationId && !this.isGenerating) {
                     this.renderMessages();
                 }
+            });
+
+            // Flow detected a premature stop (model said "I'll…" then
+            // ended the task): offer to resume from a banner under the
+            // chat. "Always continue" persists via freefall settings.
+            window.__TAURI__.event.listen('freefall-event', (event) => {
+                const p = event.payload || {};
+                if (p.kind === 'continue_prompt') this.showFlowContinuePrompt(p);
             });
 
             window.__TAURI__.event.listen('message_chunk', (event) => {
@@ -410,6 +428,52 @@ export class StreamingMethods {
         } catch (error) {
             console.error('[TOOLS] Failed to register mock tool:', error);
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Auralyne Flow "continue?" banner
+    // ------------------------------------------------------------------
+
+    static FLOW_CONTINUE_TEXT = 'Continue — you stopped before the task was finished. Check the screen and keep going until it is actually done.';
+
+    showFlowContinuePrompt(payload) {
+        this.hideFlowContinuePrompt();
+        const host = document.querySelector('.conversation-input-container');
+        if (!host) return;
+        const say = String(payload.say || '').slice(0, 160)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const bar = document.createElement('div');
+        bar.id = 'flow-continue-banner';
+        bar.className = 'flow-continue-banner';
+        bar.innerHTML = `
+            <div class="fc-text">
+                <strong>${t('Auralyne Flow stopped early')}</strong>
+                <span class="fc-say">${say}</span>
+                <span class="fc-hint">${t('The model seems to have paused mid-task. Want it to continue?')}</span>
+            </div>
+            <div class="fc-actions">
+                <button type="button" class="fc-btn fc-btn-ghost" data-fc="never">${t('Don’t ask again')}</button>
+                <button type="button" class="fc-btn fc-btn-ghost" data-fc="always">${t('Always continue')}</button>
+                <button type="button" class="fc-btn fc-btn-primary" data-fc="once">${t('Continue')}</button>
+            </div>`;
+        bar.querySelector('[data-fc="once"]').addEventListener('click', () => {
+            this.hideFlowContinuePrompt();
+            tauriClient.freefallSendText(StreamingMethods.FLOW_CONTINUE_TEXT).catch(() => {});
+        });
+        bar.querySelector('[data-fc="always"]').addEventListener('click', () => {
+            this.hideFlowContinuePrompt();
+            tauriClient.freefallSettingsSet(null, null, true, null).catch(() => {});
+            tauriClient.freefallSendText(StreamingMethods.FLOW_CONTINUE_TEXT).catch(() => {});
+        });
+        bar.querySelector('[data-fc="never"]').addEventListener('click', () => {
+            this.hideFlowContinuePrompt();
+            tauriClient.freefallSettingsSet(null, null, null, false).catch(() => {});
+        });
+        host.insertBefore(bar, host.firstChild);
+    }
+
+    hideFlowContinuePrompt() {
+        document.getElementById('flow-continue-banner')?.remove();
     }
 
     workingLabelFor(state, detail = '') {

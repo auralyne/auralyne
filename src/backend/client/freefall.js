@@ -21,11 +21,17 @@ async freefallSettingsGet() {
     return await this.__TAURI__.invoke('freefall_settings_get');
 },
 
-async freefallSettingsSet(screenshotEveryActions, jpegQuality) {
+async freefallSettingsSet(screenshotEveryActions, jpegQuality, autoContinue = null, continuePrompts = null) {
     return await this.__TAURI__.invoke('freefall_settings_set', {
         screenshotEveryActions: screenshotEveryActions ?? null,
         jpegQuality: jpegQuality ?? null,
+        autoContinue: autoContinue ?? null,
+        continuePrompts: continuePrompts ?? null,
     });
+},
+
+async freefallSendText(text) {
+    return await this.__TAURI__.invoke('freefall_send_text', { text });
 },
 
 async freefallSubmitTask(task) {

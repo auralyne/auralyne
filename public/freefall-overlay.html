@@ -374,7 +374,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ---------- compact bar (auto-collapse while waiting) ---------- */
+    /* ---------- compact bar (auto-collapse while a task runs) ---------- */
     .mini { display: none; }
     body.compact .head, body.compact .body { display: none; }
     body.compact .mini {
@@ -790,8 +790,10 @@
         if (feed && act && act.open) feed.scrollTop = feed.scrollHeight;
         var miniState = document.getElementById('miniState');
         if (miniState) {
-            miniState.textContent = (t('pill_' + u.pill) || '') +
-                (state.task_title ? ' · ' + state.task_title : '');
+            var act = state.current_action || state.label || '';
+            var actTxt = act ? ' — ' + humanize(act) : '';
+            miniState.textContent = (t('pill_' + u.pill) || u.title || '') +
+                (state.task_title ? ' · ' + state.task_title : '') + actTxt;
         }
         var miniHint = document.getElementById('miniHint');
         if (miniHint) miniHint.textContent = t('click_expand');
@@ -881,8 +883,9 @@
     stopBtn.onclick = function () { invoke('freefall_stop'); };
     hideBtn.onclick = function () { invoke('freefall_hide_overlay'); };
 
-    // Auto-collapse: the backend shrinks the window to a slim bar while
-    // the agent waits for the next instruction; the bar expands on click.
+    // Auto-collapse: the backend shrinks the window to a slim bar while a
+    // task runs — the bar shows the live state; it expands back to full
+    // size when the task ends. Click expands manually.
     function syncCompact() {
         document.body.classList.toggle('compact', window.innerHeight < 120);
     }

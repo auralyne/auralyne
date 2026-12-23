@@ -199,6 +199,8 @@ pub fn freefall_settings_get() -> Result<serde_json::Value, String> {
         "screenshot_every_actions": s.screenshot_every_actions,
         "jpeg_quality": s.jpeg_quality,
         "idle_timeout_minutes": s.idle_timeout.as_secs() / 60,
+        "auto_continue": s.auto_continue,
+        "continue_prompts": s.continue_prompts,
     }))
 }
 
@@ -207,8 +209,10 @@ pub fn freefall_settings_get() -> Result<serde_json::Value, String> {
 pub fn freefall_settings_set(
     screenshot_every_actions: Option<u32>,
     jpeg_quality: Option<serde_json::Value>,
+    auto_continue: Option<bool>,
+    continue_prompts: Option<bool>,
 ) -> Result<serde_json::Value, String> {
-    agent::save_settings_pub(screenshot_every_actions, jpeg_quality)
+    agent::save_settings_pub(screenshot_every_actions, jpeg_quality, auto_continue, continue_prompts)
         .map_err(|e| e.to_string())?;
     freefall_settings_get()
 }
@@ -365,6 +369,8 @@ pub fn freefall_settings_get() -> Result<serde_json::Value, String> {
 pub fn freefall_settings_set(
     _screenshot_every_actions: Option<u32>,
     _jpeg_quality: Option<serde_json::Value>,
+    _auto_continue: Option<bool>,
+    _continue_prompts: Option<bool>,
 ) -> Result<serde_json::Value, String> {
     Err(unsupported_error())
 }

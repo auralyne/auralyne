@@ -21,3 +21,70 @@
 @import "./styles/18-onboarding.css";
 @import "./styles/19-chrome-misc.css";
 @import "./styles/20-taskflow.css";
+
+/* ==================== Flow "continue?" banner ==================== */
+.flow-continue-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent, #8bc176) 30%, var(--border-color, rgba(255,255,255,0.1)));
+    background: color-mix(in srgb, var(--accent, #8bc176) 8%, var(--bg-secondary, #1e2420));
+    color: var(--text-primary, #e8ece9);
+    animation: flow-continue-in .3s ease;
+}
+@keyframes flow-continue-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+.flow-continue-banner .fc-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+.flow-continue-banner .fc-text strong { font-size: 0.86rem; }
+.flow-continue-banner .fc-say {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #aab);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.flow-continue-banner .fc-hint { font-size: 0.78rem; opacity: 0.7; }
+.flow-continue-banner .fc-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.flow-continue-banner .fc-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: filter .15s ease, transform .1s ease;
+}
+.flow-continue-banner .fc-btn:active { transform: scale(.97); }
+.flow-continue-banner .fc-btn-ghost {
+    background: transparent;
+    color: var(--text-secondary, #aab);
+    border: 1px solid var(--border-color, rgba(255,255,255,0.12));
+}
+.flow-continue-banner .fc-btn-ghost:hover { color: var(--text-primary, #fff); }
+.flow-continue-banner .fc-btn-primary {
+    background: var(--accent, #8bc176);
+    color: #101013;
+}
+.flow-continue-banner .fc-btn-primary:hover { filter: brightness(1.1); }
+@media (max-width: 640px) {
+    .flow-continue-banner { flex-direction: column; align-items: stretch; }
+    .flow-continue-banner .fc-actions { justify-content: flex-start; }
+}

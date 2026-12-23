@@ -254,6 +254,24 @@ pub fn flush_task(db: &Arc<Database>, mgr: &FreefallManager, outcome: &str) -> b
     }
     let recap = assistant_message(&events, outcome);
     let _ = db.add_message(conv_id, "assistant", &recap, None);
+
+    // Suspected premature stop: the task "completed" but the agent's last
+    // line announced more work and nothing followed. Offer to resume —
+    // automatically when the user chose "always continue", otherwise via
+    // the banner button in the main window.
+    if outcome == "completed" {
+        if let Some(say) = premature_stop_say(&events) {
+            if mgr.auto_continue_enabled() && mgr.claim_auto_continue() {
+                crate::logging::log_info_backend("[FreeFall] premature stop detected — auto-continuing");
+                mgr.send_user_text(CONTINUE_TEXT.to_string());
+            } else if mgr.continue_prompts_enabled() {
+                mgr.emit(
+                    "continue_prompt",
+                    serde_json::json!({ "say": say, "conversation_id": conv_id }),
+                );
+            }
+        }
+    }
     // Let the open chat reload: when Flow was launched from a conversation
     // the user is watching, its recaps must appear while the session runs.
     if let Some(app) = mgr.app_handle() {
@@ -270,6 +288,58 @@ pub fn flush_task(db: &Arc<Database>, mgr: &FreefallManager, outcome: &str) -> b
         outcome
     ));
     true
+}
+
+/// Instruction sent when the user (or auto-continue) asks the agent to
+/// resume a task it stopped early. Kept in English — the brain's task
+/// language is English regardless of the UI locale.
+pub const CONTINUE_TEXT: &str =
+    "Continue — you stopped before the task was finished. Check the screen and keep going until it is actually done.";
+
+/// Heuristic for a premature stop: the task ended "done", real work
+/// happened, and the agent's LAST spoken line announces further work
+/// ("I'll now…", "next I…", "je vais…") with no command, action or tool
+/// call after it. Normal completions never match: their last line is a
+/// result summary, or actions followed the last say. Returns the say text
+/// for the prompt banner.
+fn premature_stop_say(events: &[SessionEvent]) -> Option<String> {
+    let last_say = events.iter().rposition(|e| e.kind == "say")?;
+    let say = events[last_say]
+        .detail
+        .as_ref()?
+        .get("text")?
+        .as_str()?
+        .trim()
+        .to_string();
+    if say.is_empty() {
+        return None;
+    }
+    // Any action/tool/command AFTER the last say means the agent kept
+    // working past its narration — a normal run.
+    let acted_after = events[last_say + 1..].iter().any(|e| {
+        matches!(e.kind.as_str(), "action" | "commands" | "tool" | "result")
+    });
+    if acted_after {
+        return None;
+    }
+    // The task must have actually done something (no work + a stray
+    // "I'll…" is not a stopped loop).
+    let worked = events
+        .iter()
+        .any(|e| matches!(e.kind.as_str(), "action" | "commands" | "tool"));
+    if !worked {
+        return None;
+    }
+    let lower = say.to_lowercase();
+    const INTENT: &[&str] = &[
+        "i'll ", "i will ", "i'm going to", "i am going to", "let me ",
+        "next i", "now i", "then i", "i need to", "still need",
+        "je vais", "j'ai encore", "ensuite", "prochaine étape",
+    ];
+    if !INTENT.iter().any(|m| lower.contains(m)) {
+        return None;
+    }
+    Some(shorten(&say, 200))
 }
 
 /// Called by the session thread at teardown. `outcome` is the session
@@ -378,4 +448,93 @@ pub fn finish_session(
 
 fn provision_model_label() -> String {
     super::provision::model_label_sync()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn ev(kind: &str, detail: Option<serde_json::Value>) -> SessionEvent {
+        SessionEvent { at: 0.0, kind: kind.into(), detail }
+    }
+
+    fn say(text: &str) -> SessionEvent {
+        ev("say", Some(json!({ "text": text })))
+    }
+
+    #[test]
+    fn detects_premature_stop() {
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "open firefox" }))),
+            ev("commands", Some(json!({ "lines": ["press win"] }))),
+            say("Firefox is open. I'll now navigate to Amazon."),
+        ];
+        assert_eq!(
+            premature_stop_say(&events).as_deref(),
+            Some("Firefox is open. I'll now navigate to Amazon.")
+        );
+    }
+
+    #[test]
+    fn normal_completion_is_not_flagged() {
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "report" }))),
+            ev("commands", Some(json!({ "lines": ["type x"] }))),
+            say("I'll gather the data now."),
+            ev("commands", Some(json!({ "lines": ["press return"] }))),
+            say("Here is your report: 3 deals found."),
+        ];
+        assert!(premature_stop_say(&events).is_none());
+    }
+
+    #[test]
+    fn action_after_say_clears_flag() {
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "t" }))),
+            say("I'll click the button now."),
+            ev("commands", Some(json!({ "lines": ["click 100 200"] }))),
+        ];
+        assert!(premature_stop_say(&events).is_none());
+    }
+
+    #[test]
+    fn no_work_done_is_not_flagged() {
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "t" }))),
+            say("I'll start by checking the screen."),
+        ];
+        assert!(premature_stop_say(&events).is_none());
+    }
+
+    #[test]
+    fn french_intent_detected() {
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "t" }))),
+            ev("commands", Some(json!({ "lines": ["press win"] }))),
+            say("Firefox est ouvert. Je vais maintenant chercher les promos."),
+        ];
+        assert!(premature_stop_say(&events).is_some());
+    }
+
+    #[test]
+    fn result_line_without_intent_is_fine() {
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "t" }))),
+            ev("commands", Some(json!({ "lines": ["type x"] }))),
+            say("Done — the file is saved on your desktop."),
+        ];
+        assert!(premature_stop_say(&events).is_none());
+    }
+
+    #[test]
+    fn empty_or_missing_say_text() {
+        assert!(premature_stop_say(&[]).is_none());
+        let events = vec![
+            ev("task_start", Some(json!({ "text": "t" }))),
+            ev("commands", Some(json!({ "lines": ["x"] }))),
+            ev("say", Some(json!({ "text": "   " }))),
+        ];
+        assert!(premature_stop_say(&events).is_none());
+    }
 }

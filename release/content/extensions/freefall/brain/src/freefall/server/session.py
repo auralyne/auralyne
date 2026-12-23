@@ -12,6 +12,7 @@ from collections import deque
 from contextlib import AsyncExitStack, contextmanager, suppress
 from dataclasses import asdict, replace
 from io import BytesIO
+from typing import Any
 
 from PIL import Image
 
@@ -774,6 +775,10 @@ class Session:
                         did = f.meta.get("display")
                         if did == ALL_DISPLAYS:
                             f.display = self._all_displays_geometry()
+                            # Tell the planner WHERE each monitor sits inside
+                            # the composite so it stops treating the frame as
+                            # one ultrawide screen (or hallucinating screens).
+                            f.meta["display_layout"] = self._display_layout_list()
                         elif "region" not in f.meta:
                             f.display = self._display_geometry(did)
                 # Readers wake on a push; this frame may only match now that
@@ -1413,6 +1418,28 @@ class Session:
             scale=float(d.get("scale") or 1.0),
             is_main=did == self.display,
         )
+
+    def _display_layout_list(self) -> list[dict[str, Any]]:
+        """Per-monitor layout for a composite (all-displays) frame: id,
+        global origin and size in points, main first. Empty when the
+        client did not report displays."""
+        if not self.displays:
+            return []
+        main = self.display
+        ordered = sorted(self.displays.values(), key=lambda d: (d["id"] != main, d["id"]))
+        out: list[dict[str, Any]] = []
+        for d in ordered:
+            try:
+                out.append({
+                    "id": int(d["id"]),
+                    "origin": [float(d["origin"][0]), float(d["origin"][1])],
+                    "width_pt": float(d["width_pt"]),
+                    "height_pt": float(d["height_pt"]),
+                    "main": d["id"] == main,
+                })
+            except (KeyError, IndexError, TypeError, ValueError):
+                continue
+        return out
 
     def _all_displays_geometry(self) -> DisplayGeometry | None:
         """Geometry of a composite frame holding every monitor: the

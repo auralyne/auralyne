@@ -130,6 +130,12 @@ pub struct FreefallManager {
     /// Set when the user asked for a pause via overlay (rare; user-input
     /// pause is automatic through the OS hooks).
     pub manual_pause: Arc<AtomicBool>,
+    /// Offer the "continue?" prompt when a task ends looking unfinished.
+    pub continue_prompts: Arc<AtomicBool>,
+    /// Resume automatically on a suspected premature stop (no prompt).
+    pub auto_continue: Arc<AtomicBool>,
+    /// Auto-continues already fired this session — caps the resume loop.
+    pub auto_continue_count: Arc<std::sync::atomic::AtomicU32>,
     app: Mutex<Option<AppHandle>>,
 }
 
@@ -159,6 +165,9 @@ impl FreefallManager {
             }),
             stop: Arc::new(AtomicBool::new(false)),
             manual_pause: Arc::new(AtomicBool::new(false)),
+            continue_prompts: Arc::new(AtomicBool::new(true)),
+            auto_continue: Arc::new(AtomicBool::new(false)),
+            auto_continue_count: Arc::new(std::sync::atomic::AtomicU32::new(0)),
             app: Mutex::new(None),
         })
     }
@@ -222,6 +231,38 @@ impl FreefallManager {
     pub fn take_events(&self) -> Vec<SessionEvent> {
         let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         g.events.drain(..).collect()
+    }
+
+    /// Session-level continue flags, set once at session start from the
+    /// persisted settings (see agent::load_settings).
+    pub fn set_continue_flags(&self, prompts: bool, auto: bool) {
+        self.continue_prompts
+            .store(prompts, std::sync::atomic::Ordering::SeqCst);
+        self.auto_continue
+            .store(auto, std::sync::atomic::Ordering::SeqCst);
+        self.auto_continue_count
+            .store(0, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    /// True while the "continue?" prompt may be shown.
+    pub fn continue_prompts_enabled(&self) -> bool {
+        self.continue_prompts.load(std::sync::atomic::Ordering::SeqCst)
+    }
+
+    /// True when premature stops should resume without asking.
+    pub fn auto_continue_enabled(&self) -> bool {
+        self.auto_continue.load(std::sync::atomic::Ordering::SeqCst)
+    }
+
+    /// Claim one auto-continue slot (max 3 per session so a model that
+    /// always stops early cannot loop forever).
+    pub fn claim_auto_continue(&self) -> bool {
+        use std::sync::atomic::Ordering;
+        self.auto_continue_count
+            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| {
+                (n < 3).then_some(n + 1)
+            })
+            .is_ok()
     }
 
     /// Push a confirm response to the session thread (freefall_confirm).
@@ -428,13 +469,14 @@ impl FreefallManager {
         self.sync_overlay_size();
     }
 
-    /// Auto-collapse the overlay to a slim bar while the agent idles
-    /// waiting for the user's next instruction (task done/failed/stopped
-    /// but the session still alive). Any other state expands it again.
+    /// Auto-collapse the overlay to a slim bar while a task is actively
+    /// running — the bar carries the live state and expands back to the
+    /// full panel as soon as the task reaches a terminal state
+    /// (done/failed/stopped) or the session leaves Running.
     fn sync_overlay_size(&self) {
         let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         let compact = g.phase == Phase::Running
-            && matches!(
+            && !matches!(
                 g.task_state.as_str(),
                 "done" | "failed" | "stopped" | "error"
             );

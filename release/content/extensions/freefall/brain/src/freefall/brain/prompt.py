@@ -351,6 +351,19 @@ def build_context(
     if grid:
         screen += "; write every X Y on the 0-1000 grid"
     lines.append(screen)
+    layout = frame.meta.get("display_layout") if frame.meta else None
+    if layout and d is not None and d.width_pt > 0 and d.height_pt > 0:
+        # Composite (all-displays) frame: spell out each monitor's position as a
+        # fraction of the screenshot so the planner does not invent a second screen.
+        lines.append("Monitors in this screenshot (0-1000 grid rects of the composite):")
+        for m in layout:
+            ox, oy = m["origin"][0], m["origin"][1]
+            x0 = max(0.0, (ox - d.x) / d.width_pt * 1000)
+            y0 = max(0.0, (oy - d.y) / d.height_pt * 1000)
+            x1 = min(1000.0, (ox + m["width_pt"] - d.x) / d.width_pt * 1000)
+            y1 = min(1000.0, (oy + m["height_pt"] - d.y) / d.height_pt * 1000)
+            lines.append(f"- display {m['id']}: x {x0:.0f}-{x1:.0f}, y {y0:.0f}-{y1:.0f}"
+                         + (" (main)" if m.get("main") else ""))
     if cursor_px is not None:
         cx, cy = cursor_px
         if grid:

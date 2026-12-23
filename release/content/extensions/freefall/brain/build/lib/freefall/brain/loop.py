@@ -180,6 +180,11 @@ class BrainConfig:
     app_response_timeout_s: float = 1.5
     dry_run: bool = True
     verify_done: bool = True
+    # After step_done passes (or gives no verdict), the planner model itself
+    # gets the settled screenshot and answers whether the claimed result is
+    # visibly there. A NO keeps the task running; no verdict falls back to
+    # the decider's probability.
+    verify_with_planner: bool = True
     done_threshold: float = 0.5  # step_done below this: keep going, or report unverified
     # After a turn that acted but did not say done, ask step_done about the
     # whole task while the next planner turn starts; at or above this the task
@@ -2367,11 +2372,76 @@ class Brain:
             text=f"Task: {self.task}\nExpected effect: {summary}" + await self._app_state(frame),
             images=[frame],
         )
-        if not answers or answers[0].probability is None:
-            return None
-        p = answers[0].probability
-        self.print(f"step_done p={p:.2f} ({answers[0].backend}, {answers[0].latency_ms:.0f} ms)")
+        p = answers[0].probability if answers and answers[0].probability is not None else None
+        if p is not None:
+            self.print(f"step_done p={p:.2f} ({answers[0].backend}, {answers[0].latency_ms:.0f} ms)")
+        # The decider's probability is only a first pass: the planner model
+        # itself then looks at the settled screenshot and says whether the
+        # claimed result is visibly there.
+        visual = await self._verify_done_visual(summary)
+        if visual is False:
+            self.print("planner verify: the screen does not show the claimed result")
+            self._log("done_verify", ok=False, by="planner")
+            return 0.0
+        if visual is True:
+            self._log("done_verify", ok=True, by="planner")
+            return max(p if p is not None else 0.0, self.cfg.done_threshold)
         return p
+
+    async def _verify_done_visual(self, summary: str) -> bool | None:
+        """Ask the planner model, on the newest screenshot, whether the screen
+        shows the expected result of the task. True = verified, False = not
+        done, None = no verdict (call failed, no frame, unsupported)."""
+        if (
+            not self.cfg.verify_with_planner
+            or self.cfg.dry_run
+            or self.cfg.guide
+            or not getattr(self.provider, "supports_images", False)
+        ):
+            return None
+        if self._frames_held_now():
+            return None
+        frame = self.ring.newest()
+        if frame is None:
+            return None
+        messages = [
+            Message(
+                "system",
+                "You verify completed desktop tasks from a screenshot. "
+                "Reply with exactly one word: YES or NO.",
+            ),
+            Message(
+                "user",
+                "A desktop agent just claimed it finished a task.\n"
+                f"Task: {self.task}\n"
+                f"Claimed result: {summary}\n"
+                "The attached screenshot is the current screen. Does it show "
+                "the expected result of the task?\n"
+                "Answer YES only if the result is visibly complete; answer NO "
+                "if anything is missing, wrong or still in progress.",
+            ),
+        ]
+        text = ""
+        try:
+            async with asyncio.timeout(60.0):
+                stream = self.provider.stream(messages, images=[frame], max_tokens=16)
+                async for chunk in stream:
+                    text += chunk
+                    if len(text) > 200:
+                        break
+        except Exception as exc:
+            self.print(f"planner verify failed: {error_text(exc, limit=200)}")
+            self._log("done_verify_error", error=error_text(exc, limit=500))
+            return None
+        verdict = text.strip().upper()
+        if verdict.startswith("YES"):
+            self.print(f"planner verify YES ({text.strip()[:80]!r})")
+            return True
+        if verdict.startswith("NO"):
+            self.print(f"planner verify NO ({text.strip()[:80]!r})")
+            return False
+        self.print(f"planner verify unclear: {text.strip()[:80]!r}")
+        return None
 
     # -------------------------------------------------------------------- run
     async def run(self, task: str) -> RunResult:

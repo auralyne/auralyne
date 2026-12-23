@@ -86,11 +86,17 @@ pub fn hide(app: &AppHandle) {
     }
 }
 
-/// Auto-collapse: while the agent waits for the user's next instruction
-/// the overlay shrinks to a slim bar; it expands again as soon as work
-/// resumes. The bar's bottom edge stays anchored so the window doesn't
-/// jump around the screen corner.
+/// Auto-collapse: while a task runs the overlay shrinks to a slim bar
+/// carrying the live state; it expands back to full size as soon as the
+/// task reaches a terminal state. The bar's bottom edge stays anchored
+/// so the window doesn't jump around the screen corner.
 pub fn set_compact(app: &AppHandle, compact: bool) {
+    // Any request to leave compact mode clears the manual-expand hold —
+    // even when the idempotent check below would return early, otherwise
+    // a hand-expanded bar would stay expanded across later tasks.
+    if !compact {
+        *MANUAL_EXPAND.lock().unwrap_or_else(|e| e.into_inner()) = false;
+    }
     if *LAST.lock().unwrap_or_else(|e| e.into_inner()) == Some(compact) {
         return;
     }
@@ -117,7 +123,6 @@ pub fn set_compact(app: &AppHandle, compact: bool) {
         ));
         *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(true);
     } else {
-        *MANUAL_EXPAND.lock().unwrap_or_else(|e| e.into_inner()) = false;
         let saved = SAVED.lock().unwrap_or_else(|e| e.into_inner()).take();
         let (w_px, h_px) = saved
             .as_ref()

@@ -180,8 +180,21 @@ export class SidebarMethods {
     // launched from an open conversation: last messages, bounded so the
     // task prompt stays small. Returns null when there is nothing to send.
     flowChatContext() {
+        // Flow recaps ("free fall: …", "**Auralyne Flow session**" run
+        // blocks) are the agent's own output — feeding them back as chat
+        // context makes the brain see its previous runs as conversation
+        // and confuses task boundaries. Only real user/assistant chat
+        // text goes to the brain.
+        const isFlowOutput = (m) => {
+            const c = String(m.content || '');
+            return c.startsWith('free fall:')
+                || c.includes('**Auralyne Flow session**')
+                || c.includes('<summary>Auralyne Flow run');
+        };
         const msgs = (this.messages || []).filter(m =>
-            (m.role === 'user' || m.role === 'assistant') && (m.content || '').trim()
+            (m.role === 'user' || m.role === 'assistant')
+            && (m.content || '').trim()
+            && !isFlowOutput(m)
         );
         if (!msgs.length) return null;
         const tail = msgs.slice(-12);
@@ -243,6 +256,7 @@ export class SidebarMethods {
                         // context so it knows what the user was discussing.
                         const convId = this.currentConversationId || null;
                         const context = convId ? this.flowChatContext() : null;
+                        this._flowLaunchConvId = convId;
                         await tauriClient.freefallStart(null, convId, context);
                     }
                     return;
