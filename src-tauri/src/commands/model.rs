@@ -752,9 +752,27 @@ pub async fn check_llama_health(state: State<'_, AppState>) -> Result<bool, Stri
 }
 
 #[tauri::command]
-pub async fn cancel_generation(state: State<'_, AppState>) -> Result<(), String> {
-    println!("[CANCEL] Generation cancellation requested");
-    *state.generation_cancelled.lock().await = true;
+pub async fn cancel_generation(
+    conversation_id: Option<i64>,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    println!("[CANCEL] Generation cancellation requested (conv {:?})", conversation_id);
+    match conversation_id {
+        // Targeted stop: only the generation registered on this chat is
+        // cancelled - generations running in other conversations are
+        // untouched (they have their own token).
+        Some(id) => {
+            if let Some(token) = state.cancel_token(id) {
+                *token.lock().await = true;
+            }
+        }
+        // No target: cancel every in-flight generation (app shutdown).
+        None => {
+            for token in state.cancel_all_generations() {
+                *token.lock().await = true;
+            }
+        }
+    }
     Ok(())
 }
 

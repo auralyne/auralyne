@@ -324,7 +324,10 @@ export class ComposerInputMethods {
         console.log('[GENERATION] Stopping generation');
         // Tell the backend to cancel: generate_stream drops the HTTP connection
         // and llama-server stops decoding within ~1s (no process kill).
-        tauriClient.cancelGeneration().catch(err => {
+        // Target THIS generation's conversation: the backend keeps a
+        // per-conversation cancel token, so a bare call would cancel
+        // nothing (or the wrong chat).
+        tauriClient.cancelGeneration(this.generationConversationId || this.currentConversationId).catch(err => {
             console.warn('[GENERATION] cancel_generation failed:', err);
         });
         if (this.abortController) {

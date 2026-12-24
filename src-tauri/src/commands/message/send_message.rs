@@ -68,6 +68,25 @@ pub async fn send_message(
             .map_err(|e| e.to_string())?,
     };
 
+    // Per-conversation cancellation: a fresh token scoped to THIS chat.
+    // The previous single global flag was reset by every new send, so a
+    // message sent in another chat silently un-cancelled a still running
+    // generation here (zombie streams kept emitting into the UI).
+    let generation_cancelled = state.register_cancel(conv_id);
+    struct CancelTokenGuard<'a> {
+        app: &'a AppState,
+        conv_id: i64,
+    }
+    impl Drop for CancelTokenGuard<'_> {
+        fn drop(&mut self) {
+            self.app.unregister_cancel(self.conv_id);
+        }
+    }
+    let _cancel_guard = CancelTokenGuard {
+        app: state.inner(),
+        conv_id,
+    };
+
     // Pin llama-server for the whole agentic turn: between tool iterations
     // no HTTP request is in flight, and tool execution / ask_user waits can
     // exceed the idle timeout — without this the watchdog would unload the
@@ -1063,13 +1082,9 @@ You have full agent access on the user's machine: read, create, modify and delet
         return Err(format!("History validation failed: {}", e));
     }
 
-    // Generate response using llama.cpp with streaming
-    let generation_cancelled = state.generation_cancelled.clone();
-
-    // Reset cancellation flag before starting new generation
-    let mut cancelled = generation_cancelled.lock().await;
-    *cancelled = false;
-    drop(cancelled);
+    // Generate response using llama.cpp with streaming.
+    // Cancellation uses the per-conversation token registered above - it
+    // starts false and is only flipped by cancel_generation(conv_id).
 
     println!(
         "[Inference] Starting generation with model: {}",
@@ -1584,7 +1599,8 @@ You have full agent access on the user's machine: read, create, modify and delet
                     "result": final_result,
                     "duration_ms": tool_duration_ms,
                     "is_error": is_error,
-                    "diff": diff_json
+                    "diff": diff_json,
+                    "conversation_id": conv_id
                 }),
             );
 
@@ -1689,7 +1705,7 @@ You have full agent access on the user's machine: read, create, modify and delet
 
             // Stop promptly if the user cancelled while tools were executing:
             // don't start another generation round.
-            if *state.generation_cancelled.lock().await {
+            if *generation_cancelled.lock().await {
                 println!("[CANCEL] Generation cancelled during tool execution, stopping loop");
                 taskflow_abnormal_end = true;
                 if response_content.trim().is_empty() {
@@ -1703,7 +1719,7 @@ You have full agent access on the user's machine: read, create, modify and delet
                 break;
             }
 
-            let generation_cancelled = state.generation_cancelled.clone();
+            let generation_cancelled = generation_cancelled.clone();
             let mut engine = state.engine_guard().await;
             let db = state.db.as_ref();
 
@@ -2253,7 +2269,8 @@ You have full agent access on the user's machine: read, create, modify and delet
                         "result": tool_result,
                         "duration_ms": tool_duration_ms,
                         "is_error": is_error,
-                        "diff": diff_json
+                        "diff": diff_json,
+                        "conversation_id": conv_id
                     }),
                 );
 
@@ -2462,7 +2479,7 @@ You have full agent access on the user's machine: read, create, modify and delet
     // interrupted; normal endings leave model-declared statuses untouched.
     {
         let abnormal = taskflow_abnormal_end
-            || *state.generation_cancelled.lock().await
+            || *generation_cancelled.lock().await
             || matches!(
                 end_reason,
                 GenerationEndReason::Error(_)
@@ -2489,6 +2506,7 @@ You have full agent access on the user's machine: read, create, modify and delet
                 "prompt_eval_time_ms": stats.prompt_eval_time_ms,
                 "eval_time_ms": stats.eval_time_ms,
                 "total_time_ms": stats.total_time_ms,
+                "conversation_id": conv_id,
             }),
         );
         println!(

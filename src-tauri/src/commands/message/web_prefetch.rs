@@ -216,7 +216,8 @@ pub(crate) async fn prefetch_web_sources_from_search(
             "tool_name": "open_webpage",
             "result": payload_text,
             "duration_ms": tool_duration_ms,
-            "is_error": false
+            "is_error": false,
+            "conversation_id": conv_id
         }),
     );
 

@@ -132,9 +132,9 @@ async factoryReset() {
     return await this.__TAURI__.invoke('factory_reset');
 },
 
-async cancelGeneration() {
-    console.log('[TauriClient] Calling cancelGeneration');
-    return await this.__TAURI__.invoke('cancel_generation');
+async cancelGeneration(conversationId) {
+    console.log('[TauriClient] Calling cancelGeneration', conversationId);
+    return await this.__TAURI__.invoke('cancel_generation', { conversationId });
 },
 
 async cancelModelDownload(modelId) {

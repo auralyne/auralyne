@@ -17,7 +17,14 @@ pub struct AppState {
     pub current_params: Arc<TokioMutex<InferenceParams>>,
     pub current_quantization: Arc<TokioMutex<Quantization>>,
     pub current_thinking_mode: Arc<TokioMutex<bool>>,
-    pub generation_cancelled: Arc<TokioMutex<bool>>,
+    /// Per-conversation generation cancellation tokens. Each send_message
+    /// registers a fresh token keyed by conversation id; `cancel_generation`
+    /// flips only the targeted chat's token, so stopping one chat can never
+    /// resurrect or kill a generation running in another (the old single
+    /// global flag was reset by every new send, reviving zombie streams).
+    pub cancel_tokens: Arc<
+        std::sync::Mutex<std::collections::HashMap<i64, Arc<TokioMutex<bool>>>>,
+    >,
     pub tool_executor: Arc<ToolExecutor>,
     pub mcp_manager: Arc<McpManager>,
     pub current_model: Arc<TokioMutex<String>>,
@@ -39,6 +46,46 @@ pub struct AppState {
 }
 
 impl AppState {
+
+    /// Register a fresh cancellation token for a generation on `conv_id`.
+    /// Returns the token the generation pipeline polls; a stale token left
+    /// by an earlier send on the same conversation is replaced.
+    pub fn register_cancel(&self, conv_id: i64) -> Arc<TokioMutex<bool>> {
+        let token = Arc::new(TokioMutex::new(false));
+        self.cancel_tokens
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(conv_id, token.clone());
+        token
+    }
+
+    /// Token of the generation currently registered on `conv_id`, if any.
+    pub fn cancel_token(&self, conv_id: i64) -> Option<Arc<TokioMutex<bool>>> {
+        self.cancel_tokens
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&conv_id)
+            .cloned()
+    }
+
+    /// Drop the token once its generation returns (RAII guard in
+    /// send_message covers every exit path, including errors).
+    pub fn unregister_cancel(&self, conv_id: i64) {
+        self.cancel_tokens
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(&conv_id);
+    }
+
+    /// Every live token - used by the no-target cancel (app shutdown).
+    pub fn cancel_all_generations(&self) -> Vec<Arc<TokioMutex<bool>>> {
+        self.cancel_tokens
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .values()
+            .cloned()
+            .collect()
+    }
 
     pub fn new_with_model(
         db: Database,
@@ -157,7 +204,7 @@ impl AppState {
             current_params: Arc::new(TokioMutex::new(final_params)),
             current_quantization: Arc::new(TokioMutex::new(quantization)),
             current_thinking_mode: Arc::new(TokioMutex::new(false)),
-            generation_cancelled: Arc::new(TokioMutex::new(false)),
+            cancel_tokens: Arc::new(std::sync::Mutex::new(std::collections::HashMap::new())),
             tool_executor,
             session_context,
             mcp_manager,
@@ -226,7 +273,7 @@ impl AppState {
             current_params: Arc::new(TokioMutex::new(params)),
             current_quantization: Arc::new(TokioMutex::new(quantization)),
             current_thinking_mode: Arc::new(TokioMutex::new(false)),
-            generation_cancelled: Arc::new(TokioMutex::new(false)),
+            cancel_tokens: Arc::new(std::sync::Mutex::new(std::collections::HashMap::new())),
             tool_executor,
             session_context,
             mcp_manager,

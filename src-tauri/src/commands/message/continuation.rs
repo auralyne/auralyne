@@ -154,7 +154,16 @@ pub(crate) async fn generate_continuous_response(
                     } else {
                         "message_chunk"
                     };
-                    let _ = window.emit(event_name, chunk);
+                    // Tag every chunk with its conversation: a zombie
+                    // generation (stopped chat whose backend task is still
+                    // unwinding) must never stream into another chat's UI.
+                    let _ = window.emit(
+                        event_name,
+                        serde_json::json!({
+                            "conversation_id": conversation_id,
+                            "text": chunk,
+                        }),
+                    );
                 },
                 include_tools,
                 operation_mode,

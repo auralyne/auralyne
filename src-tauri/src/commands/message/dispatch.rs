@@ -622,7 +622,13 @@ pub(crate) async fn dispatch_tool_call(
             }
         }
         "ask_user" => {
-            ask_user_blocking(args_json, window, conv_id, &state.generation_cancelled).await
+            // Poll THIS conversation's cancellation token: a global flag
+            // would let a stop in another chat interrupt this wait (and
+            // vice versa).
+            let cancel = state
+                .cancel_token(conv_id)
+                .unwrap_or_else(|| std::sync::Arc::new(tokio::sync::Mutex::new(false)));
+            ask_user_blocking(args_json, window, conv_id, &cancel).await
         }
         "task_plan" => crate::taskflow::handle_task_plan(
             args_json,

@@ -36,6 +36,17 @@ export class StreamingMethods {
         if (this._genEventQueue) this._genEventQueue.push({ type, payload });
     }
 
+    // True when the event belongs to the generation the UI currently
+    // tracks. A stopped chat's backend task can keep emitting for a while
+    // (long tool calls, retry backoff); those events carry THEIR
+    // conversation_id and must be dropped here - _isViewingGeneration only
+    // compares the tracked conv with the visible one, so without this
+    // check a zombie stream renders inside whatever chat is open.
+    _eventForCurrentGeneration(payload) {
+        const pid = payload && payload.conversation_id;
+        return pid == null || pid === this.generationConversationId;
+    }
+
     // Replays buffered stream events into the freshly rendered conversation.
     // Safe to call on every select: the queue keeps the WHOLE generation and
     // the DOM is rebuilt from the DB each time, so replaying everything does
@@ -148,7 +159,11 @@ export class StreamingMethods {
 
             window.__TAURI__.event.listen('message_chunk', (event) => {
                 if (!this.isGenerating) return; // drop late chunks after stop
-                const chunk = event.payload;
+                const p = event.payload;
+                // Payload is {conversation_id, text}; tolerate a bare
+                // string for safety.
+                const chunk = typeof p === 'string' ? p : (p && p.text) || '';
+                if (!chunk || !this._eventForCurrentGeneration(p)) return;
                 if (!this._isViewingGeneration()) {
                     this._bufferGenEvent('chunk', chunk);
                     return;
@@ -253,12 +268,14 @@ export class StreamingMethods {
 
             window.__TAURI__.event.listen('thinking_chunk', (event) => {
                 if (!this.isGenerating) return;
-                const payload = event.payload;
+                const p = event.payload;
+                const text = typeof p === 'string' ? p : (p && p.text) || null;
+                if (!this._eventForCurrentGeneration(p)) return;
                 if (!this._isViewingGeneration()) {
-                    this._bufferGenEvent('thinking', payload);
+                    this._bufferGenEvent('thinking', text);
                     return;
                 }
-                this.appendThinkingChunk(payload);
+                this.appendThinkingChunk(text);
             });
 
             // The model is streaming tool_call arguments: no content or
@@ -275,6 +292,7 @@ export class StreamingMethods {
             window.__TAURI__.event.listen('tool_call_detected', (event) => {
                 if (!this.isGenerating) return;
                 const toolCall = event.payload;
+                if (!this._eventForCurrentGeneration(toolCall)) return;
                 if (!this._isViewingGeneration()) {
                     this._bufferGenEvent('tool_detected', toolCall);
                     return;
@@ -295,6 +313,7 @@ export class StreamingMethods {
 
             window.__TAURI__.event.listen('tool_call_completed', (event) => {
                 const update = event.payload;
+                if (!this._eventForCurrentGeneration(update)) return;
                 // Late events (after isGenerating flipped) still resolve a line
                 // that is still marked running - they are not dropped.
                 if (!this.isGenerating && !this.activeToolCalls.has(update?.id)) return;
@@ -311,6 +330,7 @@ export class StreamingMethods {
             // regular tool_call events which carry taskflow_step.
             window.__TAURI__.event.listen('taskflow_plan', (event) => {
                 if (!this.isGenerating && !event.payload.ended) return;
+                if (!this._eventForCurrentGeneration(event.payload)) return;
                 if (!this._isViewingGeneration() && !event.payload.ended) {
                     this._bufferGenEvent('taskflow_plan', event.payload);
                     return;
@@ -320,6 +340,7 @@ export class StreamingMethods {
 
             window.__TAURI__.event.listen('tool_call_failed', (event) => {
                 const update = event.payload;
+                if (!this._eventForCurrentGeneration(update)) return;
                 if (!this.isGenerating && !this.activeToolCalls.has(update?.id)) return;
                 if (!this._isViewingGeneration()) {
                     this._bufferGenEvent('tool_failed', update);
@@ -397,6 +418,7 @@ export class StreamingMethods {
             // Generation stats event
             window.__TAURI__.event.listen('generation_stats', (event) => {
                 const stats = event.payload;
+                if (!this._eventForCurrentGeneration(stats)) return;
                 if (!this._isViewingGeneration()) {
                     this._bufferGenEvent('stats', stats);
                     return;
