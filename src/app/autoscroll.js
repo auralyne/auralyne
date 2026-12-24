@@ -356,11 +356,10 @@ export class AutoscrollMethods {
                 this._collapseThinkingBlocks(contentDiv);
                 this.ensureStreamMarker(contentDiv);
 
-                // TaskFlow: while a plan is live, generated text writes
-                // inside the plan block's output area. Everything below
-                // that targets the "flow" (content blocks) uses flowParent;
-                // timeline freezing / marker pinning stay on contentDiv.
-                const flowParent = (this._tfFlowRoot && this._tfFlowRoot()) || contentDiv;
+                // Assistant text always writes in the normal message flow.
+                // The TaskFlow block only hosts plan steps and real ops -
+                // generated text is never injected into it.
+                const flowParent = contentDiv;
 
                 // Handle regular content
                 // Create or reuse a content block for this segment.

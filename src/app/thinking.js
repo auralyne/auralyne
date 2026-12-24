@@ -70,9 +70,9 @@ export class ThinkingMethods {
         // below it.
         this.showWorkingIndicator('thinking');
 
-        // TaskFlow: while a plan is live, reasoning writes inside the
-        // plan block's output area instead of the message flow.
-        const flowParent = (this._tfFlowRoot && this._tfFlowRoot()) || contentDiv;
+        // Thinking always renders in the normal message flow - never
+        // inside the TaskFlow block, which is reserved for real ops.
+        const flowParent = contentDiv;
         const blk = this._ensureThinkingBlock(flowParent, episode);
         blk.raw += text;
         // Bound the rendered source: the preview only ever shows the tail,

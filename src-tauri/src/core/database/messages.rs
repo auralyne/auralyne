@@ -167,7 +167,9 @@ impl Database {
 
     /// Tag every still-untagged tool call belonging to the given assistant
     /// messages (one generation's tool-loop iterations). Used by TaskFlow
-    /// to retro-tag calls made before the plan was declared.
+    /// to retro-tag calls made before the plan was declared. `task_plan`
+    /// itself is plan management, never plan work - it is excluded so it
+    /// cannot surface as an operation.
     pub fn tag_untagged_tool_calls(
         &self,
         conversation_id: i64,
@@ -178,7 +180,8 @@ impl Database {
         for mid in message_ids {
             conn.execute(
                 "UPDATE tool_calls SET taskflow_step = ?1
-                 WHERE conversation_id = ?2 AND message_id = ?3 AND taskflow_step IS NULL",
+                 WHERE conversation_id = ?2 AND message_id = ?3 AND taskflow_step IS NULL
+                   AND tool_name != 'task_plan'",
                 params![step, conversation_id, mid],
             )?;
         }

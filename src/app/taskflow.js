@@ -32,27 +32,13 @@ export class TaskFlowMethods {
         return this._taskflowLivePlan || null;
     }
 
-    // A live (not yet ended) plan makes the TaskFlow block the SOLE
-    // activity surface of the generation: thinking, streamed text and
-    // tool ops all render inside it instead of the classic timeline.
+    // A live (not yet ended) plan makes the TaskFlow block the activity
+    // surface for OPERATIONS ONLY: thinking stays in its own preview
+    // blocks and assistant text stays in the normal message flow -
+    // neither is ever injected into the plan.
     _tfLiveActive() {
         const p = this._taskflowLivePlan;
         return !!(p && !p.ended);
-    }
-
-    // Container inside the live block that receives thinking previews and
-    // streamed text blocks. Null when no live plan is displayed.
-    _tfFlowRoot() {
-        if (!this._tfLiveActive()) return null;
-        const block = this._tfLiveBlockEl;
-        if (!block || !block.isConnected) return null;
-        let out = block.querySelector('.tf-output');
-        if (!out) {
-            out = document.createElement('div');
-            out.className = 'tf-output';
-            block.appendChild(out);
-        }
-        return out;
     }
 
     // Engine status line at the TOP of the block (Thinking… / Preparing
@@ -83,7 +69,17 @@ export class TaskFlowMethods {
         // The persisted id is kept aside: "other operations" tags carry it
         // so they match the rows the backend retro-tagged on 'set'.
         const hadLivePlan = !!(this._taskflowLivePlan && !this._taskflowLivePlan.ended);
-        payload._tfOtherTag = payload.plan_id ? `${TF_OTHER}:${payload.plan_id}` : TF_OTHER;
+        const realPlanId = payload.plan_id;
+        payload._tfOtherTag = realPlanId ? `${TF_OTHER}:${realPlanId}` : TF_OTHER;
+        payload._tfRealId = realPlanId;
+        // Stale 'ended' markers: a previous generation's plan must never
+        // close the plan of the generation now running. Accept an end
+        // event only for the plan row currently live (same persisted id).
+        if (payload.ended) {
+            const live = this._taskflowLivePlan;
+            if (!live || live.ended) return;
+            if (live._tfRealId != null && realPlanId !== live._tfRealId) return;
+        }
         payload.plan_id = 'live';
         this._taskflowLivePlan = payload;
         const contentDiv = this._taskflowLiveContentDiv();
@@ -92,6 +88,17 @@ export class TaskFlowMethods {
         // declared already rendered as classic lines - pull them into the
         // plan's "Other operations" section so nothing leaks outside it.
         if (!hadLivePlan) this._tfSweepPrePlanCalls(contentDiv, payload);
+        // A plan mutation means the reasoning phase that produced it is
+        // over: close any open thinking preview so the two panels are
+        // never displayed simultaneously. Thinking chunks that arrive
+        // afterwards open a fresh preview in the normal message flow.
+        // Collapse across the whole thread, not just this message: an
+        // earlier iteration's preview may still be open.
+        const thread = document.getElementById('messages-content');
+        (thread || contentDiv).querySelectorAll('.thinking-block:not(.is-closing)').forEach(el => {
+            this._closeThinkingBlock && this._closeThinkingBlock(el);
+        });
+        this._thinkingBlock = null;
         // A plan just went live: the floating working indicator is replaced
         // by the status row inside the block from now on.
         this.hideWorkingIndicator && this.hideWorkingIndicator();
@@ -106,6 +113,7 @@ export class TaskFlowMethods {
         for (const rec of this.activeToolCalls.values()) {
             const sid = rec.taskflowStep;
             if (!sid || !stepIds.has(sid)) continue;
+            if (this.isToolCallHidden && this.isToolCallHidden(rec.name)) continue;
             if (!byStep.has(sid)) byStep.set(sid, []);
             byStep.get(sid).push({
                 id: rec.id,
@@ -131,6 +139,7 @@ export class TaskFlowMethods {
         for (const rec of this.activeToolCalls.values()) {
             const sid = rec.taskflowStep;
             if (typeof sid !== 'string' || !sid.startsWith(TF_OTHER)) continue;
+            if (this.isToolCallHidden && this.isToolCallHidden(rec.name)) continue;
             ops.push({
                 id: rec.id,
                 name: rec.name,
@@ -503,6 +512,37 @@ export class TaskFlowMethods {
             for (const tc of (m.toolCalls || [])) allCalls.push(tc);
         }
 
+        // Bare step ids (s1, s2…) are only unique within ONE plan: a
+        // mid-generation 'set'/'replace' creates a new plan row reusing the
+        // same ids, so an op counts for the plan declared closest BEFORE
+        // its assistant message (message_id boundary). __other__ tags
+        // already carry the plan row id and need no boundary.
+        const bounds = plans.map((p, i) => ({
+            lo: p.message_id != null ? p.message_id : -Infinity,
+            hi: i + 1 < plans.length && plans[i + 1].message_id != null
+                ? plans[i + 1].message_id
+                : Infinity,
+        }));
+        const ownerOf = (tc) => {
+            const mid = tc.message_id;
+            if (mid == null) return 0; // legacy rows: keep first-plan behavior
+            for (let i = bounds.length - 1; i >= 0; i--) {
+                if (mid >= bounds[i].lo && mid < bounds[i].hi) return i;
+            }
+            for (let i = bounds.length - 1; i >= 0; i--) {
+                if (mid >= bounds[i].lo) return i;
+            }
+            return 0;
+        };
+        // Resolve each step-tagged call's owning plan ONCE (step ids
+        // collide across plans, so per-plan matching would duplicate ops).
+        const stepOpOwner = new Map();
+        for (const tc of allCalls) {
+            if (!tc.taskflow_step || String(tc.taskflow_step).startsWith(TF_OTHER)) continue;
+            if (this.isToolCallHidden && this.isToolCallHidden(tc.tool_name)) continue;
+            stepOpOwner.set(tc, ownerOf(tc));
+        }
+
         for (const [planIdx, plan] of plans.entries()) {
             if (!plan.steps || plan.steps.length === 0) continue;
             const stepIds = new Set(plan.steps.map(s => s.id));
@@ -516,12 +556,16 @@ export class TaskFlowMethods {
             const opsByStep = new Map();
             const otherOps = [];
             for (const tc of allCalls) {
+                // Plan-management and other hidden meta calls are not
+                // operations - never let them into a step or Other ops.
+                if (this.isToolCallHidden && this.isToolCallHidden(tc.tool_name)) continue;
                 if (tc.taskflow_step === otherTag
                     || (isFirstPlan && tc.taskflow_step === TF_OTHER)) {
                     otherOps.push(this._tfPersistedOp(tc));
                     continue;
                 }
                 if (!tc.taskflow_step || !stepIds.has(tc.taskflow_step)) continue;
+                if (stepOpOwner.get(tc) !== planIdx) continue;
                 if (!opsByStep.has(tc.taskflow_step)) opsByStep.set(tc.taskflow_step, []);
                 opsByStep.get(tc.taskflow_step).push(this._tfPersistedOp(tc));
             }

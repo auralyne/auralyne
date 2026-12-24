@@ -1,6 +1,6 @@
 /* TaskFlow - dynamic work-plan block fed by real tool execution.
-   While a plan is live the block is the SOLE activity surface: engine
-   status on top, thinking/text/tools inside .tf-output and the steps. */
+   The block hosts plan steps and real operations ONLY: thinking stays
+   in its own preview blocks and assistant text in the message flow. */
 
 .taskflow {
     margin: 8px 0 14px;
@@ -94,32 +94,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-/* ---- Activity output (thinking + streamed text while live) ---- */
-
-.tf-output {
-    padding: 4px 13px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.tf-output:empty {
-    display: none;
-}
-
-.tf-output .thinking-block {
-    margin: 4px 0;
-}
-
-.tf-output .content-block {
-    margin: 2px 0;
-}
-
-.tf-output .content-block pre,
-.tf-output .content-block .code-block {
-    max-width: 100%;
 }
 
 /* Op rows are clickable: they expand the tool detail like timeline lines. */

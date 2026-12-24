@@ -280,6 +280,7 @@ pub fn handle_task_plan(
             }
             // First step becomes active so ops attach immediately.
             let active = steps.first().map(|s| s.id.clone());
+            let steps_len = steps.len();
             if let Some(first) = steps.first_mut() {
                 first.status = STEP_IN_PROGRESS.to_string();
             }
@@ -297,7 +298,10 @@ pub fn handle_task_plan(
             // tool lines; tag their rows so they reload inside the plan's
             // "Other operations" section instead of the timeline.
             tag_prior_generation_calls(db, conv_id);
-            "Plan set".to_string()
+            format!(
+                "Plan set with {} step(s). As you work, keep it current: call task_plan 'update' every time you finish a step or start the next one.",
+                steps_len
+            )
         }
 
         // ---- Add a step (plan discovered mid-work) ----
@@ -679,7 +683,7 @@ mod tests {
             {"title": "Run tests"}
         ]});
         let res = handle_task_plan(Some(&set_args), &db, conv_id, None);
-        assert_eq!(res, "Plan set");
+        assert!(res.starts_with("Plan set with 3 step(s)"));
         assert_eq!(active_step_id(conv_id).as_deref(), Some("s1"));
 
         // Ops tag to the active step and persist on the tool_calls row.

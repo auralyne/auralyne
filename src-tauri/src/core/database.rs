@@ -157,6 +157,12 @@ impl Database {
         // TaskFlow: which plan step a tool call belongs to (NULL = unplanned).
         conn.execute("ALTER TABLE tool_calls ADD COLUMN taskflow_step TEXT", [])
             .ok(); // Ignore error if column already exists
+        // task_plan is plan management, never an operation: clear any step
+        // tag older builds wrongly assigned to it (incl. __other__ tags).
+        let _ = conn.execute(
+            "UPDATE tool_calls SET taskflow_step = NULL WHERE tool_name = 'task_plan'",
+            [],
+        );
 
         // TaskFlow plans: one row per declared work plan. plan_json holds
         // steps (id/title/description/status/summary) - operations are NOT
