@@ -415,6 +415,39 @@ export class StreamingMethods {
                 });
             });
 
+            // Marketplace download failures: same global visibility as the
+            // legacy path — the downloads view shows the error too, but a
+            // user chatting elsewhere must still be told it failed.
+            window.__TAURI__.event.listen('mp_download_failed', (event) => {
+                const d = event.payload || {};
+                console.error('[MODELS] Marketplace download failed:', d.id, d.error);
+                notifications.error({
+                    title: t('Download failed') + `: ${d.model_name || 'model'}`,
+                    description: String(d.error || 'Unknown error'),
+                    duration: 12000,
+                    key: `mp-dl-err-${d.id}`,
+                });
+            });
+
+            // The backend auto-switched models because the selected file
+            // was deleted/truncated outside the app — reflect it in the UI
+            // instead of leaving the picker on a ghost entry.
+            window.__TAURI__.event.listen('model_auto_switched', (event) => {
+                const p = event.payload || {};
+                console.warn('[MODELS] auto-switched:', p.from, '->', p.to);
+                if (p.to) this.currentModel = p.to;
+                this.loadModelsForPicker?.();
+                modelService.discover()
+                    .then(ms => { this.availableModels = ms || []; })
+                    .catch(() => {});
+                notifications.warning({
+                    title: t('Model file missing'),
+                    description: t('Switched to') + ` ${p.to || ''}`,
+                    duration: 10000,
+                    key: `model-auto-switched-${p.to}`,
+                });
+            });
+
             // Generation stats event
             window.__TAURI__.event.listen('generation_stats', (event) => {
                 const stats = event.payload;

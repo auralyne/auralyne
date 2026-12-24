@@ -32,6 +32,9 @@ pub struct MarketplaceState {
     pub downloads: Mutex<HashMap<String, MarketplaceDownload>>,
     /// Cancellation flags for in-flight downloads.
     pub download_cancels: Mutex<HashMap<String, Arc<std::sync::atomic::AtomicBool>>>,
+    /// Pause flags for in-flight downloads (TCP backpressure holds the
+    /// stream; resume continues where it stopped).
+    pub download_pauses: Mutex<HashMap<String, Arc<std::sync::atomic::AtomicBool>>>,
     /// Compatibility-enriched catalog cache (see EnrichedSnapshot).
     pub enriched: Mutex<Option<EnrichedSnapshot>>,
 }
@@ -57,6 +60,7 @@ impl MarketplaceState {
             hf_token: std::sync::RwLock::new(hf_token),
             downloads: Mutex::new(HashMap::new()),
             download_cancels: Mutex::new(HashMap::new()),
+            download_pauses: Mutex::new(HashMap::new()),
             enriched: Mutex::new(None),
         }
     }

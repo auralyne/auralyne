@@ -152,6 +152,14 @@ export class MarketplacePanel {
             this.downloads = [e.payload, ...this.downloads.filter(d => d.id !== e.payload.id)];
             this.refreshCurrentView();
         });
+        listen('mp_download_paused', (e) => {
+            this.downloads = [e.payload, ...this.downloads.filter(d => d.id !== e.payload.id)];
+            this.refreshCurrentView();
+        });
+        listen('mp_download_resumed', (e) => {
+            this.downloads = [e.payload, ...this.downloads.filter(d => d.id !== e.payload.id)];
+            this.refreshCurrentView();
+        });
 
         // Legacy events — kept so the old download path still updates UI.
         listen('model_download_completed', () => {
@@ -539,6 +547,11 @@ export class MarketplacePanel {
 
     async cancelDownload(id) {
         try { await marketplaceService.downloadCancel(id); } catch (e) { console.error(e); }
+    }
+
+    async setDownloadPaused(id, paused) {
+        try { await marketplaceService.downloadSetPaused(id, paused); }
+        catch (e) { console.error(e); }
     }
 
     // ---------- hugging face ----------

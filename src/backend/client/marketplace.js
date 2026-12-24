@@ -71,6 +71,10 @@ async mpDownloadCancel(downloadId) {
     return await this.__TAURI__.invoke('mp_download_cancel', { downloadId });
 },
 
+async mpDownloadSetPaused(downloadId, paused) {
+    return await this.__TAURI__.invoke('mp_download_set_paused', { downloadId, paused });
+},
+
 async mpHfTokenSet(token) {
     return await this.__TAURI__.invoke('mp_hf_token_set', { token });
 },

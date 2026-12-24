@@ -316,6 +316,9 @@
 }
 .mp-dl-row.dl-done { border-color: rgba(74,222,128,0.4); }
 .mp-dl-row.dl-fail { border-color: rgba(239,68,68,0.4); }
+.mp-dl-row.dl-pause { border-color: rgba(251,191,36,0.4); }
+.mp-dl-row.dl-pause .mp-dl-bar div { background: #fbbf24; }
+.mp-dl-paused { color: #fbbf24 !important; }
 .mp-dl-info { display: flex; flex-direction: column; gap: 3px; }
 .mp-dl-info b { color: var(--text-primary); font-size: 14px; }
 .mp-dl-info span { font-size: 12px; color: var(--text-tertiary); }

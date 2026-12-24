@@ -67,19 +67,22 @@ pub fn spawn<R: tauri::Runtime>(
     spec: DownloadSpec,
 ) {
     let cancel = Arc::new(AtomicBool::new(false));
+    let pause = Arc::new(AtomicBool::new(false));
     {
         let st = state.clone();
         let id = spec.id.clone();
         let flag = cancel.clone();
+        let pflag = pause.clone();
         tauri::async_runtime::spawn(async move {
-            st.download_cancels.lock().await.insert(id, flag);
+            st.download_cancels.lock().await.insert(id.clone(), flag);
+            st.download_pauses.lock().await.insert(id, pflag);
         });
     }
 
     let state2 = state.clone();
     let app2 = app.clone();
     tauri::async_runtime::spawn(async move {
-        run_download(app2, state2, models_dir, spec, cancel).await;
+        run_download(app2, state2, models_dir, spec, cancel, pause).await;
     });
 }
 
@@ -89,6 +92,7 @@ async fn run_download<R: tauri::Runtime>(
     models_dir: PathBuf,
     spec: DownloadSpec,
     cancel: Arc<AtomicBool>,
+    pause: Arc<AtomicBool>,
 ) {
     let id = spec.id.clone();
     let total: u64 = spec.files.iter().map(|f| f.size_bytes).sum();
@@ -144,6 +148,7 @@ async fn run_download<R: tauri::Runtime>(
             idx,
             file_count,
             file.clone(),
+            pause.clone(),
         ));
     }
 
@@ -277,6 +282,7 @@ async fn download_one_file<R: tauri::Runtime>(
     file_index: usize,
     file_count: usize,
     file: QuantFile,
+    pause: Arc<AtomicBool>,
 ) -> Result<(usize, PathBuf, Option<String>), FileFail> {
     let local = local_filename(&file.filename).unwrap_or_else(|| file.filename.clone());
     let dest = models_dir.join(&local);
@@ -337,15 +343,41 @@ async fn download_one_file<R: tauri::Runtime>(
     let mut last_emit = Instant::now() - std::time::Duration::from_millis(500);
 
     let mut stream = resp.bytes_stream();
-    while let Some(chunk) = stream.next().await {
+    // Pause = stop polling the stream: TCP backpressure makes the server
+    // stop sending, and resume picks up exactly where it left off (the
+    // .part file keeps every byte already written).
+    let mut was_paused = false;
+    loop {
         if cancel.load(Ordering::Relaxed) {
             drop(out);
             return Err(FileFail::Cancelled);
         }
-        let chunk = match chunk {
-            Ok(c) => c,
-            Err(e) => return Err(FileFail::Failed(format!("{}: stream error {}", file.filename, e))),
+        if pause.load(Ordering::Relaxed) {
+            if !was_paused {
+                was_paused = true;
+                let mut rec = record_template.clone();
+                rec.status = "paused".into();
+                rec.downloaded_bytes = aggregate_done.load(Ordering::Relaxed);
+                state.downloads.lock().await.insert(download_id.clone(), rec.clone());
+                emit(&app, "mp_download_paused", &rec);
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+            continue;
+        }
+        if was_paused {
+            was_paused = false;
+            let mut rec = record_template.clone();
+            rec.status = "downloading".into();
+            rec.downloaded_bytes = aggregate_done.load(Ordering::Relaxed);
+            state.downloads.lock().await.insert(download_id.clone(), rec.clone());
+            emit(&app, "mp_download_resumed", &rec);
+        }
+        let chunk = match stream.next().await {
+            Some(Ok(c)) => c,
+            Some(Err(e)) => return Err(FileFail::Failed(format!("{}: stream error {}", file.filename, e))),
+            None => break,
         };
+        {
         if let Err(e) = tokio::io::AsyncWriteExt::write_all(&mut out, &chunk).await {
             return Err(FileFail::Failed(format!("{}: write error {}", file.filename, e)));
         }
@@ -373,6 +405,7 @@ async fn download_one_file<R: tauri::Runtime>(
                 speed_bps: Some(speed),
                 eta_seconds: eta,
             });
+        }
         }
     }
     drop(out);
@@ -460,6 +493,7 @@ async fn fetch_model_license(
 
 async fn cleanup_cancel(state: &SharedMarketplace, id: &str) {
     state.download_cancels.lock().await.remove(id);
+    state.download_pauses.lock().await.remove(id);
 }
 
 fn emit<R: tauri::Runtime, T: Serialize + Clone>(app: &tauri::AppHandle<R>, event: &str, payload: &T) {

@@ -202,6 +202,22 @@ pub async fn mp_download_cancel(state: State<'_, AppState>, download_id: String)
     }
 }
 
+/// Pause/resume an in-flight download. Pausing stops reading the HTTP
+/// stream (TCP backpressure) — every byte already written stays in the
+/// .part file and resume continues from there.
+#[tauri::command]
+pub async fn mp_download_set_paused(
+    state: State<'_, AppState>,
+    download_id: String,
+    paused: bool,
+) -> Result<(), String> {
+    let flag = state.marketplace.download_pauses.lock().await.get(&download_id).cloned();
+    match flag {
+        Some(f) => { f.store(paused, std::sync::atomic::Ordering::Relaxed); Ok(()) }
+        None => Err("Download not found or already finished".into()),
+    }
+}
+
 // ---------- HF token ----------
 
 #[tauri::command]

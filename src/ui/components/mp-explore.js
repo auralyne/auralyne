@@ -270,17 +270,18 @@ export class MpExploreMethods {
             ${rows.length ? `<div class="mp-dl-list">
                 ${rows.map(d => {
                     const pct = d.total_bytes ? Math.min(100, (d.downloaded_bytes / d.total_bytes) * 100) : 0;
-                    const statusCls = { downloading: 'dl-active', verifying: 'dl-verify', completed: 'dl-done', failed: 'dl-fail', cancelled: 'dl-cancel' }[d.status] || '';
+                    const statusCls = { downloading: 'dl-active', verifying: 'dl-verify', completed: 'dl-done', failed: 'dl-fail', cancelled: 'dl-cancel', paused: 'dl-pause' }[d.status] || '';
                     return `<div class="mp-dl-row ${statusCls}" data-dl-id="${esc(d.id)}">
                         <div class="mp-dl-info">
                             <b>${esc(d.model_name)}</b>
-                            <span class="mp-dl-meta">${esc(d.file_label)} · ${formatBytes(d.downloaded_bytes)} / ${formatBytes(d.total_bytes)} · ${formatSpeed(d.speed_bps)} · ${formatEta(d.eta_seconds)}</span>
+                            <span class="mp-dl-meta">${esc(d.file_label)} · ${formatBytes(d.downloaded_bytes)} / ${formatBytes(d.total_bytes)} · ${d.status === 'paused' ? t('Paused') : `${formatSpeed(d.speed_bps)} · ${formatEta(d.eta_seconds)}`}</span>
                             ${d.error ? `<span class="mp-dl-error">${esc(errText(d.error))}</span>` : ''}
                             ${d.warning ? `<span class="mp-dl-warning">${icon('alert')} ${esc(d.warning)}</span>` : ''}
                         </div>
                         <div class="mp-dl-bar"><div style="width:${pct}%"></div></div>
                         <div class="mp-dl-actions">
-                            ${d.status === 'downloading' ? `<button class="mp-btn mp-btn-ghost" data-action="dl-cancel" data-id="${esc(d.id)}">${t('Cancel')}</button>` : ''}
+                            ${d.status === 'downloading' ? `<button class="mp-btn mp-btn-ghost" data-action="dl-pause" data-id="${esc(d.id)}">${t('Pause')}</button><button class="mp-btn mp-btn-ghost" data-action="dl-cancel" data-id="${esc(d.id)}">${t('Cancel')}</button>` : ''}
+                            ${d.status === 'paused' ? `<button class="mp-btn mp-btn-ghost" data-action="dl-resume" data-id="${esc(d.id)}">${t('Resume')}</button><button class="mp-btn mp-btn-ghost" data-action="dl-cancel" data-id="${esc(d.id)}">${t('Cancel')}</button>` : ''}
                             ${d.status === 'completed' ? `<span class="mp-dl-check">${icon('check')}</span>` : ''}
                         </div>
                     </div>`;

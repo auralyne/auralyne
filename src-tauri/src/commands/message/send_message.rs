@@ -29,8 +29,64 @@ pub async fn send_message(
     println!("[MODE] Operation mode: {:?}", operation_mode);
 
     // Get the actual model loaded in the backend
-    let current_model = state.current_model.lock().await.clone();
+    let mut current_model = state.current_model.lock().await.clone();
     println!("[INFERENCE] Current loaded model: {}", current_model);
+
+    // Auto-recovery: the selected local model file may have been deleted
+    // or truncated outside the app (disk cleanup, failed/interrupted
+    // download). Resolve it before generation — when it's gone, switch
+    // to another installed model instead of letting llama-server fail
+    // every send with a raw "file does not exist".
+    if *state.engine_kind.lock().await == crate::providers::EngineKind::Local {
+        let models_dir = state.model_downloader.dir().await;
+        let resolved_ok = crate::core::resolve_model_file(&models_dir, &current_model)
+            .map(|p| {
+                std::fs::metadata(&p)
+                    .map(|m| m.len() > 1_000_000)
+                    .unwrap_or(false)
+            })
+            .unwrap_or(false);
+        if !resolved_ok {
+            let discovered = crate::core::discover_local_models(&models_dir);
+            match discovered.first() {
+                Some(fallback) => {
+                    let missing = current_model.clone();
+                    let next = fallback.name.clone();
+                    println!(
+                        "[ENGINE] model file missing or truncated ({}), auto-switching to {}",
+                        missing, next
+                    );
+                    match crate::commands::model::switch_model_impl(
+                        next.clone(),
+                        Some(true),
+                        state.inner(),
+                    )
+                    .await
+                    {
+                        Ok(_) => {
+                            current_model = next.clone();
+                            let _ = window.emit(
+                                "model_auto_switched",
+                                serde_json::json!({ "from": missing, "to": next }),
+                            );
+                        }
+                        Err(e) => {
+                            return Err(format!(
+                                "The selected model file is missing ({}) and switching to '{}' failed: {}",
+                                missing, next, e
+                            ));
+                        }
+                    }
+                }
+                None => {
+                    return Err(
+                        "The selected model file is missing and no other models are installed. Download a model from the Marketplace."
+                            .into(),
+                    );
+                }
+            }
+        }
+    }
 
     // Publish live session context for tools (about_auralyne reports the
     // current mode/model/thinking plus conversation attachments).

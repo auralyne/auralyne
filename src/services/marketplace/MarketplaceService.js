@@ -122,6 +122,7 @@ class MarketplaceService {
     downloadModel(req) { return tauriClient.mpDownloadModel(req); }
     downloadsList() { return tauriClient.mpDownloadsList(); }
     downloadCancel(id) { return tauriClient.mpDownloadCancel(id); }
+    downloadSetPaused(id, paused) { return tauriClient.mpDownloadSetPaused(id, paused); }
 
     // ---- hf token ----
     hfTokenSet(token) { return tauriClient.mpHfTokenSet(token); }

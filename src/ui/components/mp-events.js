@@ -142,6 +142,8 @@ export class MpEventsMethods {
                 case 'hf-token-save': this.saveHfToken(); break;
                 case 'hf-token-clear': this.clearHfToken(); break;
                 case 'dl-cancel': this.cancelDownload(el.dataset.id); break;
+                case 'dl-pause': this.setDownloadPaused(el.dataset.id, true); break;
+                case 'dl-resume': this.setDownloadPaused(el.dataset.id, false); break;
                 case 'sync-catalog':
                     el.disabled = true; el.textContent = t('Syncing…');
                     try { this.catalogStatus = await marketplaceService.syncCatalog(); this.catalog = null; await this.loadCatalog(); }
