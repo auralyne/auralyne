@@ -33,9 +33,10 @@ export class TaskFlowMethods {
     }
 
     // A live (not yet ended) plan makes the TaskFlow block the activity
-    // surface for OPERATIONS ONLY: thinking stays in its own preview
-    // blocks and assistant text stays in the normal message flow -
-    // neither is ever injected into the plan.
+    // surface: ops render grouped per step AND thinking/assistant text
+    // stream into the active step's chronological feed, mixed with the
+    // op rows by arrival time. Before the plan exists (or after it ends)
+    // both stay in the normal message flow.
     _tfLiveActive() {
         const p = this._taskflowLivePlan;
         return !!(p && !p.ended);
@@ -68,7 +69,9 @@ export class TaskFlowMethods {
         // new persisted row (history) but updates the same live block.
         // The persisted id is kept aside: "other operations" tags carry it
         // so they match the rows the backend retro-tagged on 'set'.
-        const hadLivePlan = !!(this._taskflowLivePlan && !this._taskflowLivePlan.ended);
+        const prevPlan = this._taskflowLivePlan;
+        const hadLivePlan = !!(prevPlan && !prevPlan.ended);
+        const prevRealId = prevPlan ? prevPlan._tfRealId : null;
         const realPlanId = payload.plan_id;
         payload._tfOtherTag = realPlanId ? `${TF_OTHER}:${realPlanId}` : TF_OTHER;
         payload._tfRealId = realPlanId;
@@ -88,21 +91,31 @@ export class TaskFlowMethods {
         // declared already rendered as classic lines - pull them into the
         // plan's "Other operations" section so nothing leaks outside it.
         if (!hadLivePlan) this._tfSweepPrePlanCalls(contentDiv, payload);
-        // A plan mutation means the reasoning phase that produced it is
-        // over: close any open thinking preview so the two panels are
-        // never displayed simultaneously. Thinking chunks that arrive
-        // afterwards open a fresh preview in the normal message flow.
-        // Collapse across the whole thread, not just this message: an
-        // earlier iteration's preview may still be open.
-        const thread = document.getElementById('messages-content');
-        (thread || contentDiv).querySelectorAll('.thinking-block:not(.is-closing)').forEach(el => {
-            this._closeThinkingBlock && this._closeThinkingBlock(el);
-        });
-        this._thinkingBlock = null;
+        // A NEW plan row (set/re-set) means the reasoning phase that
+        // produced it is over: close any open thinking preview. Step
+        // updates on the same plan row must NOT collapse it - the
+        // preview now lives inside the plan feed and keeps streaming.
+        const newPlanRow = !hadLivePlan || (realPlanId != null && realPlanId !== prevRealId);
+        if (newPlanRow) {
+            // Collapse across the whole thread, not just this message:
+            // an earlier iteration's preview may still be open.
+            const thread = document.getElementById('messages-content');
+            (thread || contentDiv).querySelectorAll('.thinking-block:not(.is-closing)').forEach(el => {
+                this._closeThinkingBlock && this._closeThinkingBlock(el);
+            });
+            this._thinkingBlock = null;
+        }
         // A plan just went live: the floating working indicator is replaced
         // by the status row inside the block from now on.
         this.hideWorkingIndicator && this.hideWorkingIndicator();
         this._renderTaskflowBlock(contentDiv, payload, this._tfLiveOpsByStep(payload), true, this._tfLiveOtherOps(payload));
+        // First plan of the generation: thinking/text streamed before the
+        // plan was declared join the plan's activity feed, so the block is
+        // the sole chronological activity surface for the whole generation.
+        if (!hadLivePlan && this._tfSweepPrePlanFlow) {
+            this._tfSweepPrePlanFlow(contentDiv);
+            this.refreshTaskflowOps();
+        }
         this.requestStreamScroll && this.requestStreamScroll();
     }
 
@@ -198,6 +211,94 @@ export class TaskFlowMethods {
         }
     }
 
+    // ---- Live narrative feed (thinking + assistant text inside steps) ----
+    // While a plan is live, thinking blocks and content blocks stream
+    // into the ACTIVE step's `.tf-step-stream`, merged chronologically
+    // with the step's op rows. Feed elements are stateful DOM (rAF
+    // renders, markdown, collapse animations) so they are NEVER rebuilt:
+    // they are tracked in `_tfFeedItems` and re-parented on each render.
+
+    _tfActiveStep(plan) {
+        const steps = (plan && plan.steps) || [];
+        return steps.find(s => s.status === 'in_progress') || steps[steps.length - 1] || null;
+    }
+
+    // Persistent per-(block, step-key) stream container. Created lazily so
+    // streaming can start appending before the next plan render adopts it.
+    _tfStreamFor(block, key) {
+        if (!block._tfStreams) block._tfStreams = new Map();
+        let s = block._tfStreams.get(key);
+        if (!s) {
+            s = document.createElement('div');
+            s.className = 'tf-step-stream';
+            block._tfStreams.set(key, s);
+        }
+        return s;
+    }
+
+    // Where live thinking/text should write: the active step's stream
+    // inside the live plan block, or null when no plan is live (callers
+    // fall back to the normal message flow).
+    _tfLiveFlowTarget() {
+        if (!this._tfLiveActive || !this._tfLiveActive()) return null;
+        const block = this._tfLiveBlockEl;
+        if (!block || !block.isConnected) return null;
+        const step = this._tfActiveStep(this._taskflowLivePlan);
+        const key = step ? step.id : '__activity__';
+        const stream = this._tfStreamFor(block, key);
+        // First narrative item for this step: the stream may not be in
+        // the DOM yet (created lazily on the streaming path). Render the
+        // plan once so the container is adopted before chunks land in it.
+        if (!stream.isConnected && this.refreshTaskflowOps) {
+            this.refreshTaskflowOps();
+        }
+        return { parent: stream, key };
+    }
+
+    _tfFeedItemsForBlock(block) {
+        return (this._tfFeedItems || []).filter(it => it.block === block && !it.el._tfDead);
+    }
+
+    _tfFeedAdopt(el, key, block, ts) {
+        if (!el || el._tfFeedItem) return el._tfFeedItem || null;
+        const item = { el, ts: ts != null ? ts : Date.now(), stepId: key || '__activity__', block };
+        el._tfFeedItem = item;
+        (this._tfFeedItems = this._tfFeedItems || []).push(item);
+        return item;
+    }
+
+    // Register a streaming element (content-block / thinking-block) into
+    // the feed of the step that is active right now.
+    _tfFeedRegister(el, key) {
+        const item = this._tfFeedAdopt(el, key, this._tfLiveBlockEl || null);
+        if (item) {
+            item.ts = Date.now();
+            // The stream may still be detached (e.g. first item routed to
+            // the activity section, which renders only once non-empty):
+            // render the plan so the container is adopted now.
+            const block = item.block;
+            const stream = block && block._tfStreams && block._tfStreams.get(item.stepId);
+            if (stream && !stream.isConnected && this.refreshTaskflowOps) {
+                this.refreshTaskflowOps();
+            }
+        }
+        return item;
+    }
+
+    // Thinking/text that streamed BEFORE the first plan was declared:
+    // adopt the existing flow elements into the plan's activity feed
+    // (DOM order preserved via synthetic timestamps).
+    _tfSweepPrePlanFlow(contentDiv) {
+        const block = this._tfLiveBlockEl;
+        if (!block || !contentDiv) return;
+        const els = [...contentDiv.children].filter(el =>
+            el.classList && (el.classList.contains('thinking-block') || el.classList.contains('content-block'))
+            && !el.classList.contains('is-closing'));
+        if (!els.length) return;
+        const base = Date.now();
+        els.forEach((el, i) => this._tfFeedAdopt(el, '__activity__', block, base + i));
+    }
+
     // The live plan block lives in the last assistant message (the one
     // currently streaming).
     _taskflowLiveContentDiv() {
@@ -265,7 +366,10 @@ export class TaskFlowMethods {
             block.dataset.live = live ? '1' : '0';
             block._tfUserToggles = new Set();
         }
-        if (live) this._tfLiveBlockEl = block;
+        if (live) {
+            this._tfLiveBlockEl = block;
+            if (!block._tfStreams) block._tfStreams = new Map();
+        }
 
         // Header: title + progress + collapse toggle.
         let header = block.querySelector('.taskflow-header');
@@ -364,7 +468,17 @@ export class TaskFlowMethods {
                 s.textContent = step.summary;
                 body.appendChild(s);
             }
-            if (opCount > 0) {
+            // Live plan: once a step has narrative feed items (thinking /
+            // assistant text) - or already had them - its body becomes a
+            // chronological stream merging op rows and feed elements by
+            // timestamp. Steps without feed keep the compact ops list.
+            const stepFeed = live
+                ? this._tfFeedItemsForBlock(block).filter(it => it.stepId === step.id)
+                : [];
+            const hasStream = live && block._tfStreams.has(step.id);
+            if (live && (stepFeed.length > 0 || hasStream)) {
+                body.appendChild(this._tfStepStream(block, step.id, ops, stepFeed));
+            } else if (opCount > 0) {
                 body.appendChild(this._tfOpsElement(ops));
             }
             stepEl.appendChild(body);
@@ -394,6 +508,34 @@ export class TaskFlowMethods {
             stepsEl.appendChild(sec);
         }
 
+        // "Activity": narrative feed items that belong to no current step -
+        // pre-plan thinking/text swept in at plan creation, or items whose
+        // step id disappeared after a plan re-'set'. Always open.
+        if (live) {
+            const stepKeys = new Set(steps.map(s => s.id));
+            const actFeed = this._tfFeedItemsForBlock(block)
+                .filter(it => it.stepId === '__activity__' || !stepKeys.has(it.stepId));
+            if (actFeed.length > 0) {
+                const sec = document.createElement('div');
+                sec.className = 'tf-step tf-step-other open';
+                sec.dataset.status = 'other';
+                const head = document.createElement('div');
+                head.className = 'tf-step-header';
+                head.innerHTML =
+                    '<span class="tf-ic tf-ic-mut">•</span>' +
+                    '<span class="tf-step-title">Activity</span>' +
+                    '<span class="tf-step-meta"></span>';
+                head.querySelector('.tf-step-meta').textContent =
+                    `${actFeed.length} item${actFeed.length > 1 ? 's' : ''}`;
+                sec.appendChild(head);
+                const body = document.createElement('div');
+                body.className = 'tf-step-body';
+                body.appendChild(this._tfStepStream(block, '__activity__', [], actFeed));
+                sec.appendChild(body);
+                stepsEl.appendChild(sec);
+            }
+        }
+
         // Insert at the flow frontier (before the stream marker / working
         // indicator) so the block stays last in the message, after any
         // pre-plan content and untagged tool lines.
@@ -404,6 +546,91 @@ export class TaskFlowMethods {
                 contentDiv.appendChild(block);
             }
         }
+    }
+
+    // One compact op row (icon + name + desc + duration + state). Shared
+    // by the ops-list renderer and the live step stream.
+    _tfOpRow(op) {
+        const row = document.createElement('div');
+        row.className = 'tf-op';
+        row.dataset.state = op.state;
+        const icon = document.createElement('span');
+        icon.className = 'tf-op-icon';
+        icon.innerHTML = this.toolIconSvg ? this.toolIconSvg(op.name) : '';
+        const name = document.createElement('span');
+        name.className = 'tf-op-name';
+        name.textContent = this.formatToolName ? this.formatToolName(op.name) : op.name;
+        const desc = document.createElement('span');
+        desc.className = 'tf-op-desc';
+        desc.textContent = op.desc || '';
+        const dur = document.createElement('span');
+        dur.className = 'tf-op-dur';
+        dur.textContent = (op.state === 'running' && op.startedAt)
+            ? this.formatToolDuration(Date.now() - op.startedAt)
+            : (op.durationMs != null ? this.formatToolDuration(op.durationMs) : '');
+        const st = document.createElement('span');
+        st.innerHTML = this._tfOpStateIcon(op.state);
+        row.append(icon, name, desc, dur, st);
+
+        // Live ops keep their tool record: clicking expands the same
+        // detail panel the classic timeline lines open (args, result,
+        // diff, timings). The record's `line` anchor is this row so
+        // setToolLineState/updateToolDiffBadge stay null-safe.
+        if (op.rec) {
+            row.classList.add('tf-op-clickable');
+            row.title = 'Click for details';
+            row.addEventListener('click', () => {
+                const rec = op.rec;
+                rec.line = row;
+                const wasOpen = !!(rec.detail && rec.detail.isConnected);
+                this.toggleToolDetail && this.toggleToolDetail(rec);
+                rec._tfDetailOpen = !wasOpen && !!rec.detail;
+            });
+        }
+        return row;
+    }
+
+    // Re-attach an open detail panel after its row was rebuilt. The detail
+    // element survives renders detached (referenced by the tool record).
+    _tfAttachOpDetail(row, op) {
+        const rec = op.rec;
+        if (rec && rec._tfDetailOpen && rec.detail) {
+            row.classList.add('open');
+            row.after(rec.detail);
+        }
+    }
+
+    // Live step stream: op rows and narrative feed elements (thinking
+    // blocks, content blocks) merged in chronological order. Feed
+    // elements are re-parented, never rebuilt - their DOM state (open
+    // thinking preview, streaming markdown) survives every refresh.
+    _tfStepStream(block, key, ops, feedItems) {
+        const stream = this._tfStreamFor(block, key);
+        while (stream.firstChild) stream.removeChild(stream.firstChild);
+
+        const shownOps = ops.length > TF_MAX_RENDERED_OPS ? ops.slice(-TF_MAX_RENDERED_OPS) : ops;
+        if (ops.length > TF_MAX_RENDERED_OPS) {
+            const note = document.createElement('div');
+            note.className = 'tf-ops-note';
+            note.textContent = `… ${ops.length - TF_MAX_RENDERED_OPS} earlier operations (showing last ${TF_MAX_RENDERED_OPS})`;
+            stream.appendChild(note);
+        }
+
+        const items = [];
+        for (const op of shownOps) items.push({ ts: op.startedAt || 0, op });
+        for (const f of feedItems) items.push({ ts: f.ts || 0, feed: f.el });
+        items.sort((a, b) => a.ts - b.ts);
+
+        for (const it of items) {
+            if (it.op) {
+                const row = this._tfOpRow(it.op);
+                stream.appendChild(row);
+                this._tfAttachOpDetail(row, it.op);
+            } else if (it.feed && !it.feed._tfDead) {
+                stream.appendChild(it.feed);
+            }
+        }
+        return stream;
     }
 
     _tfOpsElement(ops) {
@@ -422,50 +649,9 @@ export class TaskFlowMethods {
         }
 
         for (const op of shown) {
-            const row = document.createElement('div');
-            row.className = 'tf-op';
-            row.dataset.state = op.state;
-            const icon = document.createElement('span');
-            icon.className = 'tf-op-icon';
-            icon.innerHTML = this.toolIconSvg ? this.toolIconSvg(op.name) : '';
-            const name = document.createElement('span');
-            name.className = 'tf-op-name';
-            name.textContent = this.formatToolName ? this.formatToolName(op.name) : op.name;
-            const desc = document.createElement('span');
-            desc.className = 'tf-op-desc';
-            desc.textContent = op.desc || '';
-            const dur = document.createElement('span');
-            dur.className = 'tf-op-dur';
-            dur.textContent = (op.state === 'running' && op.startedAt)
-                ? this.formatToolDuration(Date.now() - op.startedAt)
-                : (op.durationMs != null ? this.formatToolDuration(op.durationMs) : '');
-            const st = document.createElement('span');
-            st.innerHTML = this._tfOpStateIcon(op.state);
-            row.append(icon, name, desc, dur, st);
-
-            // Live ops keep their tool record: clicking expands the same
-            // detail panel the classic timeline lines open (args, result,
-            // diff, timings). The record's `line` anchor is this row so
-            // setToolLineState/updateToolDiffBadge stay null-safe.
-            if (op.rec) {
-                row.classList.add('tf-op-clickable');
-                row.title = 'Click for details';
-                row.addEventListener('click', () => {
-                    const rec = op.rec;
-                    rec.line = row;
-                    const wasOpen = !!(rec.detail && rec.detail.isConnected);
-                    this.toggleToolDetail && this.toggleToolDetail(rec);
-                    rec._tfDetailOpen = !wasOpen && !!rec.detail;
-                });
-                // Restore an open detail across ops-list rebuilds: the old
-                // detail element is detached with the previous render but
-                // keeps its content, so re-inserting it is enough.
-                if (op.rec._tfDetailOpen && op.rec.detail) {
-                    row.classList.add('open');
-                    row.after(op.rec.detail);
-                }
-            }
+            const row = this._tfOpRow(op);
             scroll.appendChild(row);
+            this._tfAttachOpDetail(row, op);
         }
         wrap.appendChild(scroll);
 

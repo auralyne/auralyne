@@ -356,10 +356,11 @@ export class AutoscrollMethods {
                 this._collapseThinkingBlocks(contentDiv);
                 this.ensureStreamMarker(contentDiv);
 
-                // Assistant text always writes in the normal message flow.
-                // The TaskFlow block only hosts plan steps and real ops -
-                // generated text is never injected into it.
-                const flowParent = contentDiv;
+                // Live plan: assistant text writes inside the active
+                // step's stream, merged chronologically with the step's
+                // ops. Without a live plan it stays in the message flow.
+                const tfTarget = this._tfLiveFlowTarget ? this._tfLiveFlowTarget() : null;
+                const flowParent = tfTarget ? tfTarget.parent : contentDiv;
 
                 // Handle regular content
                 // Create or reuse a content block for this segment.
@@ -397,6 +398,14 @@ export class AutoscrollMethods {
                     currentContent = document.createElement('div');
                     currentContent.className = 'content-block final-content';
                     this.insertStreamFlowElement(flowParent, currentContent);
+                }
+
+                // Track the block in the plan's narrative feed: its
+                // timestamp follows the latest chunk so ops that arrived
+                // mid-text sort before it on the next plan refresh.
+                if (tfTarget && this._tfFeedRegister) {
+                    const item = this._tfFeedRegister(currentContent, tfTarget.key);
+                    if (item) item.ts = Date.now();
                 }
 
                 // Accumulate raw text first, then parse markdown. Literal

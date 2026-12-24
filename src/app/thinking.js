@@ -70,10 +70,23 @@ export class ThinkingMethods {
         // below it.
         this.showWorkingIndicator('thinking');
 
-        // Thinking always renders in the normal message flow - never
-        // inside the TaskFlow block, which is reserved for real ops.
-        const flowParent = contentDiv;
+        // Live plan: thinking writes inside the active step's stream so
+        // it stays chronological with that step's ops. Otherwise it
+        // renders in the normal message flow.
+        const tfTarget = this._tfLiveFlowTarget ? this._tfLiveFlowTarget() : null;
+        const flowParent = tfTarget ? tfTarget.parent : contentDiv;
+        // A new episode (or a step change that moved the stream) closes
+        // previews anywhere in the message - they are never shown twice.
+        if (tfTarget && this._thinkingBlock
+            && (this._thinkingBlock.episode !== episode
+                || this._thinkingBlock.el.parentNode !== flowParent)) {
+            this._collapseThinkingBlocks(contentDiv);
+        }
         const blk = this._ensureThinkingBlock(flowParent, episode);
+        if (tfTarget && this._tfFeedRegister) {
+            const item = this._tfFeedRegister(blk.el, tfTarget.key);
+            if (item) item.ts = Date.now();
+        }
         blk.raw += text;
         // Bound the rendered source: the preview only ever shows the tail,
         // so keeping the last ~20k chars is plenty and caps markdown cost.
@@ -154,6 +167,7 @@ export class ThinkingMethods {
     // fade) and is removed from the DOM — it cannot be reopened.
     _closeThinkingBlock(el) {
         if (!el || el.classList.contains('is-closing')) return;
+        el._tfDead = true; // never re-adopt into a TaskFlow feed
         el.classList.add('is-closing');
         el.style.maxHeight = el.scrollHeight + 'px';
         void el.offsetHeight; // reflow: give the transition a start value

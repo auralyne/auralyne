@@ -46,6 +46,9 @@ export class ToolTimelineMethods {
         this._thinkingBlock = null;
         this._taskflowLivePlan = null;
         this._tfLiveBlockEl = null;
+        // Feed elements stay inside their (now ended) plan blocks as the
+        // work record; only the live registry is reset.
+        this._tfFeedItems = [];
     }
 
     // Fold every open category section when a tool phase ends — the last

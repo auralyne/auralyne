@@ -236,6 +236,34 @@
     border-left: 2px solid var(--border);
 }
 
+/* ---- Live step stream ----
+   While a plan is live, each step body can host a chronological stream
+   merging compact op rows with thinking previews and assistant text.
+   Feed elements keep their own styles; only spacing is tuned here. */
+
+.tf-step-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.tf-step-stream .tf-op {
+    margin: 0;
+}
+
+.tf-step-stream .thinking-block {
+    margin: 6px 0 2px;
+}
+
+.tf-step-stream .content-block {
+    margin: 4px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+}
+
 /* ---- Operations ---- */
 
 .tf-ops {

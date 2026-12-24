@@ -62,7 +62,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let write_file_tool = crate::core::ToolDefinition {
             name: "write_file".to_string(),
-            description: "Create a new file or replace its entire content. Essential for generating complete programs or adding configuration files.".to_string(),
+            description: "Create a new file or replace its entire content. Essential for generating complete programs or adding configuration files. The content argument must be COMPLETE - never cut it off mid-line or mid-tag. For large files write a first version then extend it with edit_file inserts instead of one huge write.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -207,7 +207,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let run_command_tool = crate::core::ToolDefinition {
             name: "run_command".to_string(),
-            description: "Execute allowed commands: compilation, tests, dependency checks, error analysis — and general shell/system commands (which, --version, environment checks). Works WITHOUT an attached project (runs in the user's home directory); with a project, commands run at the project root by default.".to_string(),
+            description: "Execute allowed commands: compilation, tests, dependency checks, error analysis — and general shell/system commands (which, --version, environment checks). Works WITHOUT an attached project (runs in the user's home directory); with a project, commands run at the project root by default. The shell is cmd.exe on Windows and /bin/sh on Linux/macOS: use that shell's syntax (cmd: & | > %VAR%, sh: && || > $VAR) - no bash heredocs on Windows, no PowerShell cmdlets unless you invoke powershell explicitly. For file creation prefer write_file/edit_file over shell redirection.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
