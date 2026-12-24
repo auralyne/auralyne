@@ -199,6 +199,27 @@ export class MessagesUiMethods {
             if (content === 'null' || content === 'NULL') content = '';
         }
 
+        // Dedup: the optimistic send bubble and a later re-render can both
+        // add the same user prompt. Skip when an identical user bubble is
+        // already at the tail (optionally behind an empty assistant
+        // placeholder). A real regenerate is preceded by a filled assistant
+        // answer, so it is never deduped.
+        if (role === 'user') {
+            const mc = document.getElementById('messages-content');
+            const kids = mc ? [...mc.children].filter(el => el.classList.contains('message')) : [];
+            const last = kids[kids.length - 1];
+            const prev = kids[kids.length - 2];
+            const isDupUser = el => el && el.classList.contains('user') &&
+                el.dataset.rawContent === String(content ?? '');
+            const emptyAssistant = el => el && el.classList.contains('assistant') &&
+                !el.querySelector('.final-content')?.textContent.trim() &&
+                !el.querySelector('.tool-timeline, .tf-plan, .taskflow');
+            if (isDupUser(last) || (emptyAssistant(last) && isDupUser(prev))) {
+                console.log('[DEDUP] skipping duplicate user bubble');
+                return;
+            }
+        }
+
         // Add message to state
         this.messages.push({ role, content, reasoningContent, toolCalls });
         console.log('[STATE MUTATION] messages.push()');
@@ -220,6 +241,7 @@ export class MessagesUiMethods {
         // message on reload (tagged calls no longer render tool lines).
         const tfSteps = [...new Set(toolCalls.filter(tc => tc.taskflow_step).map(tc => tc.taskflow_step))];
         if (tfSteps.length > 0) messageDiv.dataset.tfSteps = tfSteps.join(',');
+        if (role === 'user') messageDiv.dataset.rawContent = String(content ?? '');
 
         // Build message content
         let innerHTML = '<div class="message-content">';
