@@ -1260,8 +1260,11 @@ You have full agent access on the user's machine: read, create, modify and delet
     const MAX_SEARCH_QUERIES_PER_TASK: u32 = 10;
     const MAX_NO_PROGRESS_ITERATIONS: u32 = 3;
 
-    // Get context length from current config
-    let context_length = state.current_config.lock().await.context_length;
+    // Get context length from the ACTIVE ENGINE, not the settings config:
+    // API providers report their own context (e.g. 1M for Nemotron) while
+    // local models use the fitted spawn ctx — the config value can be
+    // completely unrelated to either.
+    let context_length = state.engine_guard().await.get_context_length();
     println!("[CONTEXT] Model context length: {}", context_length);
 
     // Reserve space for output and tool calls. Result budgets scale with the

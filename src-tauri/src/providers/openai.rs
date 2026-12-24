@@ -316,10 +316,16 @@ pub fn decode_chunk(payload: &str) -> Vec<NormalizedEvent> {
                             .and_then(|f| f.get("name"))
                             .and_then(|v| v.as_str())
                             .map(String::from);
+                        // `arguments` is a string per spec, but some
+                        // OpenAI-compatible providers emit a JSON object —
+                        // serialize it instead of dropping the args.
                         let args_delta = function
                             .and_then(|f| f.get("arguments"))
-                            .and_then(|v| v.as_str())
-                            .map(String::from);
+                            .and_then(|v| match v {
+                                Value::String(s) => Some(s.clone()),
+                                Value::Null => None,
+                                other => serde_json::to_string(other).ok(),
+                            });
                         if id.is_some() || name.is_some() || args_delta.is_some() {
                             events.push(NormalizedEvent::ToolCallDelta {
                                 index,

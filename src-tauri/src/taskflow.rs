@@ -224,6 +224,36 @@ fn find_step<'a>(steps: &'a mut [TaskStep], id: &str) -> Option<&'a mut TaskStep
     steps.iter_mut().find(|s| s.id == id)
 }
 
+/// Resolve a model-provided step reference to a canonical step id.
+/// Accepts the real id ("s2", case-insensitive) and the ordinals weaker
+/// models keep sending instead: "2", "step 2", "#2", "étape 2".
+fn resolve_step_ref(plan: &TaskPlan, raw: &str) -> Option<String> {
+    let r = raw.trim();
+    if r.is_empty() {
+        return None;
+    }
+    if let Some(s) = plan.steps.iter().find(|s| s.id.eq_ignore_ascii_case(r)) {
+        return Some(s.id.clone());
+    }
+    let lower = r.to_lowercase();
+    let looks_ordinal = r
+        .chars()
+        .all(|c| c.is_ascii_digit() || c == '#' || c == ' ')
+        || lower.starts_with("step")
+        || lower.contains("étape")
+        || lower.contains("etape");
+    if !looks_ordinal {
+        return None;
+    }
+    let digits: String = r.chars().filter(|c| c.is_ascii_digit()).collect();
+    let n: usize = digits.parse().ok()?;
+    if (1..=plan.steps.len()).contains(&n) {
+        Some(plan.steps[n - 1].id.clone())
+    } else {
+        None
+    }
+}
+
 fn str_field<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
     v.get(key).and_then(|x| x.as_str()).map(str::trim).filter(|s| !s.is_empty())
 }
@@ -265,15 +295,37 @@ pub fn handle_task_plan(
             };
             let mut steps = Vec::with_capacity(steps_val.len());
             for (i, s) in steps_val.iter().enumerate() {
-                let title = str_field(s, "title").unwrap_or("");
+                // Accept bare strings ("do X") and common title aliases —
+                // weaker models send steps in every shape except the
+                // documented {title, description?} object.
+                let title = if let Some(t) = s.as_str() {
+                    t.trim().to_string()
+                } else {
+                    ["title", "name", "text", "task", "label"]
+                        .iter()
+                        .find_map(|k| str_field(s, k))
+                        .unwrap_or("")
+                        .to_string()
+                };
                 if title.is_empty() {
                     return format!("Error: step {} is missing a 'title'", i + 1);
                 }
                 let id = sanitize_step_id(s.get("id").and_then(|v| v.as_str()), &next_step_id(&steps));
+                let description = if s.is_string() {
+                    String::new()
+                } else {
+                    ["description", "desc", "detail"]
+                        .iter()
+                        .find_map(|k| str_field(s, k))
+                        .unwrap_or("")
+                        .chars()
+                        .take(500)
+                        .collect()
+                };
                 steps.push(TaskStep {
                     id,
                     title: title.chars().take(200).collect(),
-                    description: str_field(s, "description").unwrap_or("").chars().take(500).collect(),
+                    description,
                     status: STEP_PENDING.to_string(),
                     summary: String::new(),
                 });
@@ -323,7 +375,11 @@ pub fn handle_task_plan(
                     status: STEP_PENDING.to_string(),
                     summary: String::new(),
                 };
-                match after.as_deref().and_then(|a| p.steps.iter().position(|s| s.id == a)) {
+                match after
+                    .as_deref()
+                    .and_then(|a| resolve_step_ref(p, a))
+                    .and_then(|aid| p.steps.iter().position(|s| s.id == aid))
+                {
                     Some(pos) => p.steps.insert(pos + 1, step),
                     None => p.steps.push(step),
                 }
@@ -340,10 +396,7 @@ pub fn handle_task_plan(
 
         // ---- Update fields / status / summary of a step ----
         "update" => {
-            let step_id = match str_field(&args, "step_id") {
-                Some(s) => s.to_string(),
-                None => return "Error: 'update' requires a 'step_id'".to_string(),
-            };
+            let step_id_raw = str_field(&args, "step_id").map(str::to_string);
             let new_status = str_field(&args, "status").map(str::to_string);
             if let Some(st) = &new_status {
                 if !VALID_STATUSES.contains(&st.as_str()) {
@@ -354,8 +407,24 @@ pub fn handle_task_plan(
                     );
                 }
             }
+            // step_id is optional: ordinals ("2", "step 2") resolve to the
+            // real id, and a missing id targets the active step — models
+            // constantly update "the current step" without knowing its id.
+            let mut resolved_step: Option<String> = None;
             let changed = with_plan(conv_id, |p| {
-                let Some(step) = find_step(&mut p.steps, &step_id) else { return false };
+                let sid = step_id_raw
+                    .as_deref()
+                    .and_then(|r| resolve_step_ref(p, r))
+                    .or_else(|| {
+                        p.active_step.clone().or_else(|| {
+                            p.steps.iter().find(|s| s.status == STEP_IN_PROGRESS)
+                                .or_else(|| p.steps.first())
+                                .map(|s| s.id.clone())
+                        })
+                    });
+                let Some(sid) = sid else { return false };
+                resolved_step = Some(sid.clone());
+                let Some(step) = find_step(&mut p.steps, &sid) else { return false };
                 if let Some(t) = str_field(&args, "title") {
                     step.title = t.chars().take(200).collect();
                 }
@@ -372,15 +441,16 @@ pub fn handle_task_plan(
                 // active step advances focus to the next unfinished step
                 // (a focus hint only - statuses stay model-declared).
                 if new_status.as_deref() == Some(STEP_IN_PROGRESS) {
-                    p.active_step = Some(step_id.clone());
+                    p.active_step = Some(sid.clone());
                 }
                 true
             });
             match changed {
                 Some(true) => {
                     // Auto-advance focus after the active step completes.
+                    let sid = resolved_step.clone().unwrap_or_default();
                     with_plan(conv_id, |p| {
-                        if p.active_step.as_deref() == Some(step_id.as_str())
+                        if p.active_step.as_deref() == Some(sid.as_str())
                             && new_status.as_deref() == Some(STEP_COMPLETED)
                         {
                             if let Some(next) = p
@@ -401,18 +471,22 @@ pub fn handle_task_plan(
                     persist_and_emit(db, conv_id, window);
                     "Step updated".to_string()
                 }
-                _ => format!("Error: no step '{}' in the current plan", step_id),
+                _ => format!(
+                    "Error: no step '{}' in the current plan",
+                    step_id_raw.as_deref().unwrap_or("(active)")
+                ),
             }
         }
 
         // ---- Move a step after another (reorder pending work) ----
         "move" => {
-            let step_id = match str_field(&args, "step_id") {
+            let step_id_raw = match str_field(&args, "step_id") {
                 Some(s) => s.to_string(),
                 None => return "Error: 'move' requires a 'step_id'".to_string(),
             };
             let after = str_field(&args, "after_step_id").map(str::to_string);
             let changed = with_plan(conv_id, |p| {
+                let Some(step_id) = resolve_step_ref(p, &step_id_raw) else { return false };
                 let Some(pos) = p.steps.iter().position(|s| s.id == step_id) else { return false };
                 if p.steps[pos].status == STEP_IN_PROGRESS {
                     return false; // never reorder the running step
@@ -420,7 +494,8 @@ pub fn handle_task_plan(
                 let step = p.steps.remove(pos);
                 let insert_at = after
                     .as_deref()
-                    .and_then(|a| p.steps.iter().position(|s| s.id == a))
+                    .and_then(|a| resolve_step_ref(p, a))
+                    .and_then(|aid| p.steps.iter().position(|s| s.id == aid))
                     .map(|i| i + 1)
                     .unwrap_or(p.steps.len());
                 p.steps.insert(insert_at, step);
@@ -438,15 +513,18 @@ pub fn handle_task_plan(
 
         // ---- Remove a step that became unnecessary ----
         "remove" => {
-            let step_id = match str_field(&args, "step_id") {
+            let step_id_raw = match str_field(&args, "step_id") {
                 Some(s) => s.to_string(),
                 None => return "Error: 'remove' requires a 'step_id'".to_string(),
             };
+            let mut removed_id: Option<String> = None;
             let changed = with_plan(conv_id, |p| {
+                let Some(step_id) = resolve_step_ref(p, &step_id_raw) else { return false };
                 let Some(pos) = p.steps.iter().position(|s| s.id == step_id) else { return false };
                 if p.steps[pos].status == STEP_IN_PROGRESS {
                     return false;
                 }
+                removed_id = Some(step_id.clone());
                 p.steps.remove(pos);
                 if p.active_step.as_deref() == Some(step_id.as_str()) {
                     p.active_step = None;
@@ -459,13 +537,13 @@ pub fn handle_task_plan(
                     "Step removed".to_string()
                 }
                 Some(false) => "Error: cannot remove the in-progress step - complete or skip it first".to_string(),
-                None => format!("Error: no step '{}' in the current plan", step_id),
+                None => format!("Error: no step '{}' in the current plan", step_id_raw),
             }
         }
 
         // ---- Skip / fail shortcuts (status + optional summary) ----
         "skip" | "fail" | "block" => {
-            let step_id = match str_field(&args, "step_id") {
+            let step_id_raw = match str_field(&args, "step_id") {
                 Some(s) => s.to_string(),
                 None => return format!("Error: '{}' requires a 'step_id'", op),
             };
@@ -476,6 +554,7 @@ pub fn handle_task_plan(
             };
             let summary = str_field(&args, "summary").unwrap_or("").to_string();
             let changed = with_plan(conv_id, |p| {
+                let Some(step_id) = resolve_step_ref(p, &step_id_raw) else { return false };
                 let Some(step) = find_step(&mut p.steps, &step_id) else { return false };
                 step.status = status.to_string();
                 if !summary.is_empty() {
@@ -495,7 +574,7 @@ pub fn handle_task_plan(
                     persist_and_emit(db, conv_id, window);
                     format!("Step {}", status)
                 }
-                _ => format!("Error: no step '{}' in the current plan", step_id),
+                _ => format!("Error: no step '{}' in the current plan", step_id_raw),
             }
         }
 
