@@ -30,7 +30,7 @@ Each link grabs the latest release automatically:
 - **Sets up models for you.** The Marketplace recommends models and quants that actually fit your GPU and RAM, downloads them, and warns *before* you pick something your machine can't handle. The right llama.cpp runtime for your hardware is fetched automatically and swapped in live — no restarts.
 - **Keeps long conversations sharp.** When a chat grows too big for the context window, Auralyne compacts it automatically — a summary carries the important parts forward instead of losing the thread.
 - **Works offline.** It detects your connection at startup: internet features hide when you're offline and come back on their own. Local models, files and tools don't care either way.
-- **Gets real work done.** Reads, searches, creates and edits files in your projects; attaches PDFs, DOCX, EPUB, PPTX; searches the web; connects GitHub, Google Workspace, Notion, Figma, Blender and dozens more through MCP connectors, skills and plugins.
+- **Gets real work done.** Reads, searches, creates and edits files in your projects; attaches PDFs, DOCX, EPUB, PPTX; searches the web; connects GitHub, Notion, Figma, Blender, Dropbox and dozens more through MCP connectors, skills and plugins.
 - **Stays on your machine.** Prompts and files never leave your computer with local models. Everything lives on disk, remote providers are opt-in, and there's no account, telemetry or subscription.
 
 ## And then there's Auralyne Flow
