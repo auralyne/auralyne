@@ -53,9 +53,16 @@ const RULES = [
         desc: 'This operation requires an authorization that was denied or not granted.',
         hint: 'Approve the request if shown, or adjust the permission mode.',
     },
+    // --- API providers ---
+    {
+        re: /(provider returned error|modèle ou endpoint|clé api invalide|crédits épuisés|timeout côté provider|erreur interne du provider|erreur provider|endpoint.{0,20}(introuvable|invalide))/i,
+        title: 'Provider error',
+        desc: 'The AI provider rejected the request or its upstream model is unavailable.',
+        hint: 'The selected model may be down or renamed — try another model, or check Settings → AI providers.',
+    },
     // --- Files ---
     {
-        re: /(enoent|no such file|introuvable|file not found|chemin.{0,20}invalide)/i,
+        re: /(enoent|no such file|file not found|chemin.{0,20}invalide|(fichier|dossier|file|folder|path|répertoire|repertoire).{0,30}introuvable|introuvable.{0,30}(fichier|dossier|file|folder|path|répertoire|repertoire))/i,
         title: 'File not found',
         desc: 'The requested file or folder does not exist at the given location.',
         hint: 'Check the path — it may have been moved, renamed or deleted.',

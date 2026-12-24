@@ -613,6 +613,20 @@ impl ApiClient {
                 return Err(anyhow::anyhow!("generation cancelled"));
             }
             let msg = extract_provider_error(&text).unwrap_or_else(|| text.clone());
+            // OpenRouter wraps upstream failures: error.metadata.provider_name
+            // names the backend that actually failed (e.g. "Nvidia") — surface
+            // it so users know it's the provider's endpoint, not their key.
+            let upstream = serde_json::from_str::<serde_json::Value>(&text)
+                .ok()
+                .and_then(|v| {
+                    v.pointer("/error/metadata/provider_name")
+                        .and_then(|p| p.as_str())
+                        .map(String::from)
+                });
+            let msg = match upstream {
+                Some(p) if !msg.contains(&p) => format!("{} (upstream: {})", msg, p),
+                _ => msg,
+            };
             return Err(anyhow::anyhow!(
                 "{} — {}",
                 status_hint(code),
