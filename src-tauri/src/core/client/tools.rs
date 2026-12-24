@@ -36,17 +36,11 @@ impl LlamaClient {
             .unwrap_or("")
             .to_lowercase();
         let target = self.model_path.display().to_string().to_lowercase();
-        let loaded_norm = loaded.replace("\\\\?\\", "").replace("\"", "");
-        let target_norm = target.replace("\\\\?\\", "").replace("\"", "");
         let n_ctx = json["default_generation_settings"]["n_ctx"]
             .as_u64()
             .unwrap_or(0) as usize;
         let context_match = n_ctx == 0 || n_ctx >= self.effective_ctx();
-        !loaded_norm.is_empty()
-            && context_match
-            && (loaded_norm.ends_with(&target_norm)
-                || target_norm.ends_with(&loaded_norm)
-                || loaded_norm == target_norm)
+        model_paths_match(&loaded, &target) && context_match
     }
 
     pub async fn ensure_server_running(&self) -> Result<()> {
@@ -69,9 +63,6 @@ impl LlamaClient {
                     let loaded_model = json["model_path"].as_str().unwrap_or("").to_lowercase();
                     let target_model = self.model_path.display().to_string().to_lowercase();
 
-                    let loaded_norm = loaded_model.replace("\\\\?\\", "").replace("\"", "");
-                    let target_norm = target_model.replace("\\\\?\\", "").replace("\"", "");
-
                     let n_ctx = json["default_generation_settings"]["n_ctx"]
                         .as_u64()
                         .unwrap_or(0) as usize;
@@ -79,12 +70,7 @@ impl LlamaClient {
                     // server is compatible as long as it provides at least the
                     // requested context length.
                     let context_match = n_ctx == 0 || n_ctx >= self.effective_ctx();
-                    // Guard against empty loaded_norm: "".ends_with would make
-                    // every comparison trivially true (e.g. on error payloads).
-                    let model_match = !loaded_norm.is_empty()
-                        && (loaded_norm.ends_with(&target_norm)
-                            || target_norm.ends_with(&loaded_norm)
-                            || loaded_norm == target_norm);
+                    let model_match = model_paths_match(&loaded_model, &target_model);
 
                     if model_match && context_match {
                         println!("[LLAMA] Existing server compatible - reusing it!");
@@ -128,7 +114,7 @@ impl LlamaClient {
                         }
                         return Ok(());
                     }
-                    println!("[LLAMA] Incompatible model/context loaded on server (loaded: {}, target: {})", loaded_norm, target_norm);
+                    println!("[LLAMA] Incompatible model/context loaded on server (loaded: {}, target: {})", loaded_model, target_model);
                 }
             }
 
@@ -476,4 +462,36 @@ impl LlamaClient {
         msgs.drain(start..end);
         true
     }
+}
+
+/// True when the server-reported model path and our spawn target refer to
+/// the same model. Plain suffix matching breaks when the same model is
+/// reachable through different roots — e.g. an installed app's
+/// %LOCALAPPDATA%\...\models dir vs the dev repo's models dir — which used
+/// to kill and reload a perfectly good llama-server (~45s of VRAM churn).
+/// Compare the normalized path, path suffixes, then the last two
+/// components (model folder + file name), which is root-independent.
+fn model_paths_match(loaded: &str, target: &str) -> bool {
+    let norm = |p: &str| p.replace("\\?\\", "").replace('"', "");
+    let loaded_norm = norm(loaded);
+    let target_norm = norm(target);
+    if loaded_norm.is_empty() || target_norm.is_empty() {
+        return false;
+    }
+    if loaded_norm == target_norm
+        || loaded_norm.ends_with(&target_norm)
+        || target_norm.ends_with(&loaded_norm)
+    {
+        return true;
+    }
+    // Root-independent tail: "<model-dir>\<file>.gguf" on both sides.
+    let tail2 = |p: &str| -> String {
+        let parts: Vec<&str> = p
+            .split(|c| c == '\\' || c == '/')
+            .filter(|s| !s.is_empty())
+            .collect();
+        parts[parts.len().saturating_sub(2)..].join("\\").to_lowercase()
+    };
+    let (lt, tt) = (tail2(&loaded_norm), tail2(&target_norm));
+    !lt.is_empty() && lt == tt
 }

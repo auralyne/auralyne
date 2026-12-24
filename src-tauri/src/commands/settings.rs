@@ -557,8 +557,49 @@ pub async fn set_mtp_enabled(
         drop(llama);
         tauri::async_runtime::spawn(async move {
             let llama = llama_arc.lock().await;
+            // Serialize with in-flight spawns/switches: server_start_lock
+            // is held for the whole health-check → stop → spawn sequence,
+            // so the state compared below is stable (same pattern as the
+            // vision sync above — the old code stopped the server outside
+            // the lock and could kill a spawn still loading).
+            let _guard = llama.server_start_lock.lock().await;
+            if !llama.health_check().await.unwrap_or(false) {
+                // Server down: the next lazy spawn reads the CURRENT
+                // mtp_enabled flag — nothing to restart here.
+                return;
+            }
+            // Coalesce rapid toggles: re-read the desired state and the
+            // model ACTUALLY loaded now — a newer toggle may have landed
+            // while we waited, and the server may already match it. Without
+            // this, three quick toggles queued three full model reloads.
+            let want_spec = llama.mtp_enabled
+                && (crate::models::draft::select_draft(llama.current_model_path())
+                    .is_some()
+                    || crate::models::gguf_meta::read_nextn_predict_layers(
+                        llama.current_model_path(),
+                    )
+                    .unwrap_or(0)
+                        > 0);
+            let server_has_spec = llama
+                .get_model_info()
+                .await
+                .ok()
+                .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+                .and_then(|j| {
+                    j.pointer("/default_generation_settings/params/speculative.types")
+                        .and_then(|v| v.as_str())
+                        .map(|s| !s.is_empty() && s != "none")
+                })
+                .unwrap_or(false);
+            if server_has_spec == want_spec {
+                println!(
+                    "[Settings] llama-server already matches mtp spec decoding={}",
+                    want_spec
+                );
+                return;
+            }
             let _ = llama.stop_server().await;
-            if let Err(e) = llama.start_server_monitored(&model_name).await {
+            if let Err(e) = llama.start_server_monitored_inner(&model_name, 0).await {
                 crate::logging::log_error_backend(&format!(
                     "[Settings] mtp toggle server reload failed: {}",
                     e
