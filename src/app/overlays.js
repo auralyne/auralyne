@@ -227,6 +227,39 @@ export class OverlaysMethods {
         }
     }
 
+    // Live project file counts: rescan each attached project every 5s so
+    // the badge reflects files created/deleted by the agent (or by hand)
+    // without waiting for a conversation reload. scan_project is
+    // incremental and also refreshes the project_files index the tools
+    // rely on, so the count and the agent's view stay in sync.
+    _ensureProjectCountPolling() {
+        if (this._projectCountTimer) return;
+        this._projectCountTimer = setInterval(() => this._pollProjectFileCounts(), 5000);
+    }
+
+    async _pollProjectFileCounts() {
+        const folders = (this.attachedFolders || []).filter(f => f.id && !f.pending);
+        if (folders.length === 0) {
+            clearInterval(this._projectCountTimer);
+            this._projectCountTimer = null;
+            return;
+        }
+        const tray = document.getElementById('attachment-tray');
+        for (const item of folders) {
+            try {
+                const count = await tauriClient.scanProject(item.id);
+                if (typeof count !== 'number' || count === item.fileCount) continue;
+                item.fileCount = count;
+                const badge = tray && tray.querySelector(`.attached-folder-badge[data-id="${item.id}"] .folder-count`);
+                if (badge) {
+                    badge.textContent = `· ${count} ${t(count > 1 ? 'files' : 'file')}`;
+                }
+            } catch (e) {
+                // Project dir may be gone — leave the last known count.
+            }
+        }
+    }
+
     renderAttachedFiles() {
         const attachmentTray = document.getElementById('attachment-tray');
         if (!attachmentTray) return;
@@ -245,6 +278,8 @@ export class OverlaysMethods {
         }
 
         attachmentTray.classList.remove('empty');
+
+        this._ensureProjectCountPolling();
 
         allAttachments.forEach(item => {
             if (item.type === 'folder') {
