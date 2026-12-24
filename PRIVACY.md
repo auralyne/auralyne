@@ -15,7 +15,7 @@ Auralyne is a local-first desktop application. This policy explains what data th
 
 - **Model downloads** — when you install a model from the Marketplace, the app downloads model files from the catalog sources (e.g. Hugging Face). Only the download request is made; your conversations are not involved.
 - **Catalog sync** — the app fetches public catalog metadata (model lists, MCP/skills catalogs) from the project's GitHub releases. No personal data is sent.
-- **Google connectors (optional)** — if you connect Gmail, Google Calendar or Google Drive, Auralyne uses the Google APIs you authorize. Access is limited to the scopes you grant and tokens are stored locally. You can revoke access at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+- **Third-party connectors (optional)** — if you install an MCP connector that talks to an external service, that service receives only the requests the connector makes, under its own terms. Tokens are stored locally and can be revoked from the connector settings.
 - **Crash/error reports** — none. Auralyne does not include telemetry or analytics.
 
 ## Third-party services

@@ -156,8 +156,8 @@ impl SkillManager {
 
     /// Installed, enabled skills relevant to an MCP connector id.
     /// Matching: exact tag == connector id, skill-id prefix
-    /// (`gmail-guidelines` ~ `gmail`), or a >=4-char shared token
-    /// (`creative-blender` ~ tag `blender`, `gdrive` ~ tag `drive`).
+    /// (`docs-guidelines` ~ `docs`), or a >=4-char shared token
+    /// (`creative-blender` ~ tag `blender`, `notion` ~ tag `notes`).
     /// Used to hint the model toward connector playbooks.
     pub fn skills_for_connector(
         &self,
@@ -249,11 +249,11 @@ mod tests {
         assert!(connector_skill_match("blender-mcp", &tags(&["blender", "creative-blender"]), "creative-blender"));
         // Token overlap: connector 'creative-blender' ~ tag 'blender'.
         assert!(connector_skill_match("other", &tags(&["blender"]), "creative-blender"));
-        // Skill-id prefix: 'gmail-guidelines' ~ connector 'gmail'.
-        assert!(connector_skill_match("gmail-guidelines", &[], "gmail"));
-        assert!(connector_skill_match("gmail/sub", &[], "gmail"));
+        // Skill-id prefix: 'notion-guides' ~ connector 'notion'.
+        assert!(connector_skill_match("notion-guides", &[], "notion"));
+        assert!(connector_skill_match("notion/sub", &[], "notion"));
         // No match: unrelated.
-        assert!(!connector_skill_match("sqlite-expert", &tags(&["sql", "db"]), "gmail"));
+        assert!(!connector_skill_match("sqlite-expert", &tags(&["sql", "db"]), "notion"));
         // Short tokens (<4) must not substring-match.
         assert!(!connector_skill_match("x", &tags(&["git"]), "digitalocean"));
     }

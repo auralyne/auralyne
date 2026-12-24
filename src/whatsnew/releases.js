@@ -26,7 +26,7 @@ export const WHATSNEW_RELEASES = {
                 title: 'Local AI, zero friction',
                 body: [
                     'Auralyne picks the right model for your GPU and RAM, downloads the matching llama.cpp runtime automatically, and manages conversation compaction so long chats never lose context. Reasoning levels and vision support are detected the moment you select a model.',
-                    'No subscription, no account, no telemetry. Your chats and files stay on your machine — connect Gmail, Drive or Calendar only if you want to, with encrypted, revocable tokens.',
+                    'No subscription, no account, no telemetry. Your chats and files stay on your machine — connect your own tools only if you want to, with encrypted, revocable tokens.',
                 ],
                 image: ffCompactImg,
             },

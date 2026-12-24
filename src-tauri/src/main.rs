@@ -361,10 +361,10 @@ fn main() {
                 // by older versions get switched off (new silent installs
                 // already land disabled).
                 plugins::catalog::migrate_preconnected_mcp(&mcp).await;
+                // Drop the removed Google Workspace connectors (and
+                // their stored OAuth tokens) from existing installs.
+                plugins::catalog::migrate_remove_google_mcp(&mcp).await;
                 let connectors = mcp.get_connectors().await;
-                // Warn once at startup if Google Workspace connectors are
-                // installed but no shared OAuth client is configured.
-                mcp::oauth::validate_google_oauth_at_startup(&connectors);
                 mcp::runtime::start_all_and_sync(connectors, &llama).await;
             });
         }

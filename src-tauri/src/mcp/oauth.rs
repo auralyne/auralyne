@@ -155,8 +155,8 @@ async fn discover(client: &reqwest::Client, mcp_url: &str) -> Result<OAuthEndpoi
 
     // 1. Protected-resource metadata -> authorization server(s).
     // RFC 9728 §3.1 inserts the well-known prefix BEFORE the resource
-    // path — Google serves `/.well-known/oauth-protected-resource/mcp/v1`,
-    // not the origin-level document. Try path-level first, then origin.
+    // path — some providers only serve the path-level document, not
+    // the origin-level one. Try path-level first, then origin.
     let mut as_urls: Vec<String> = Vec::new();
     let mut scopes: Vec<String> = Vec::new();
     let mut pr_urls = Vec::new();
@@ -206,7 +206,7 @@ async fn discover(client: &reqwest::Client, mcp_url: &str) -> Result<OAuthEndpoi
             Ok(u) => u,
             Err(_) => continue,
         };
-        // RFC 8414 metadata first; some providers (Google) only publish
+        // RFC 8414 metadata first; some providers only publish
         // the OIDC discovery document instead.
         let mut meta_urls = vec![well_known_url(&as_base, false)];
         {
@@ -296,103 +296,13 @@ async fn register_client(
     Ok((client_id, client_secret))
 }
 
-/// Shared OAuth client for Google Workspace MCP endpoints (they support
-/// neither RFC 7591 dynamic registration nor Client ID Metadata
-/// Documents). One Desktop-app client covers Gmail, Calendar, Drive and
-/// the other Workspace MCPs — Google treats the embedded secret as
-/// public (PKCE is the real protection), so it is never a confidential
-/// credential.
-///
-/// Resolution order:
-///   1. Compile-time `AURALYNE_GOOGLE_CLIENT_ID` / `_SECRET` env vars —
-///      injected by CI/release builds, never committed.
-///   2. Runtime env vars of the same names — local dev override.
-///   3. `data/plugins/google-oauth.json`:
-///      `{"client_id": "...", "client_secret": "..."}` — developer machine
-///      only (the whole `src-tauri/data/` tree is gitignored).
-pub fn shared_oauth_client() -> Option<(String, Option<String>)> {
-    let compile_id = option_env!("AURALYNE_GOOGLE_CLIENT_ID");
-    let compile_secret = option_env!("AURALYNE_GOOGLE_CLIENT_SECRET");
-    if let Some(id) = compile_id.map(str::trim).filter(|s| !s.is_empty()) {
-        return Some((
-            id.to_string(),
-            compile_secret
-                .map(str::trim)
-                .filter(|s| !s.is_empty())
-                .map(str::to_string),
-        ));
-    }
-    if let (Ok(id), _) = (
-        std::env::var("AURALYNE_GOOGLE_CLIENT_ID"),
-        std::env::var("AURALYNE_GOOGLE_CLIENT_SECRET"),
-    ) {
-        let id = id.trim().to_string();
-        if !id.is_empty() {
-            let secret = std::env::var("AURALYNE_GOOGLE_CLIENT_SECRET")
-                .ok()
-                .map(|s| s.trim().to_string())
-                .filter(|s| !s.is_empty());
-            return Some((id, secret));
-        }
-    }
-    let path = crate::plugins::PluginManager::global()
-        .root()
-        .join("google-oauth.json");
-    let txt = std::fs::read_to_string(path).ok()?;
-    // The file may be a sealed `enc:v1:` envelope (preferred — the master
-    // key lives in the OS credential store) or legacy plaintext JSON.
-    let plain = if crate::secrets::is_sealed(txt.trim()) {
-        let bytes = crate::secrets::open(txt.trim()).ok()?;
-        String::from_utf8(bytes).ok()?
-    } else {
-        txt
-    };
-    let v: Value = serde_json::from_str(&plain).ok()?;
-    let id = v.get("client_id")?.as_str()?.trim().to_string();
-    if id.is_empty() {
-        return None;
-    }
-    let secret = v
-        .get("client_secret")
-        .and_then(|s| s.as_str())
-        .map(str::to_string);
-    Some((id, secret))
-}
-
-/// True when a Google OAuth client is configured by any source.
-pub fn google_oauth_configured() -> bool {
-    shared_oauth_client().is_some()
-}
-
-/// Startup sanity check: warn loudly (once) when Google Workspace
-/// connectors are installed but no shared OAuth client exists — the
-/// user would otherwise only discover it at the first Connect click.
-pub fn validate_google_oauth_at_startup(connectors: &[McpConnector]) {
-    let needs_google = connectors.iter().any(|c| {
-        c.config
-            .get("url")
-            .and_then(|v| v.as_str())
-            .map(|u| u.contains("googleapis.com"))
-            .unwrap_or(false)
-    });
-    if needs_google && !google_oauth_configured() {
-        crate::logging::log_error_backend(
-            "[MCP OAUTH] Google Workspace connectors are installed but no \
-             shared OAuth client is configured. Set AURALYNE_GOOGLE_CLIENT_ID \
-             / AURALYNE_GOOGLE_CLIENT_SECRET (build or runtime env) or create \
-             data/plugins/google-oauth.json — see docs.",
-        );
-    }
-}
-
 /// OAuth scopes declared by the connector catalog entry, if any.
 /// `config.scopes` is the required set sent on every authorization —
 /// it replaces the server's whole `scopes_supported` list so the user
 /// only consents to what the connector actually needs. `config.
 /// optional_scopes` stays out of the consent screen unless
 /// `config.oauth_optional_scopes` is true — keeps least-privilege while
-/// letting a connector opt into extra permissions explicitly (e.g.
-/// Gmail `create_filter` needs `gmail.settings.basic`). Connectors
+/// letting a connector opt into extra permissions explicitly. Connectors
 /// without `scopes` keep the discovery behaviour unchanged.
 fn configured_scopes(connector: &McpConnector) -> Option<Vec<String>> {
     let arr = connector.config.get("scopes")?.as_array()?;
@@ -630,14 +540,7 @@ pub async fn authorize(connector: &McpConnector, app: &tauri::AppHandle) -> Resu
                             .map(str::to_string),
                     )
                 });
-            // 2) shared Google OAuth client — googleapis.com MCP
-            //    servers have no dynamic registration endpoint.
-            let shared = if cfg_client.is_none() && url.contains("googleapis.com") {
-                shared_oauth_client()
-            } else {
-                None
-            };
-            match cfg_client.or(shared) {
+            match cfg_client {
                 Some(pair) => pair,
                 None => match &endpoints.registration_endpoint {
                     Some(reg) => register_client(&client, reg, &redirect_uri).await?,
@@ -650,16 +553,6 @@ pub async fn authorize(connector: &McpConnector, app: &tauri::AppHandle) -> Resu
             }
         }
     };
-
-    if url.contains("googleapis.com") && client_id == "auralyne" && client_secret.is_none() {
-        bail!(
-            "Google Workspace MCP requires Auralyne's shared OAuth client, \
-             which is not configured on this build. The developer must set \
-             AURALYNE_GOOGLE_CLIENT_ID / AURALYNE_GOOGLE_CLIENT_SECRET at \
-             build time (or provide data/plugins/google-oauth.json locally) \
-             — see the Google Workspace setup documentation."
-        );
-    }
 
     // PKCE + state.
     let (verifier, challenge) = pkce_pair();
@@ -678,12 +571,6 @@ pub async fn authorize(connector: &McpConnector, app: &tauri::AppHandle) -> Resu
         q.append_pair("resource", &url); // RFC 8707 resource indicator
         if !endpoints.scopes.is_empty() {
             q.append_pair("scope", &endpoints.scopes.join(" "));
-        }
-        if url.contains("googleapis.com") {
-            // Google only issues a refresh token with offline access +
-            // an explicit consent prompt.
-            q.append_pair("access_type", "offline");
-            q.append_pair("prompt", "consent");
         }
     }
 

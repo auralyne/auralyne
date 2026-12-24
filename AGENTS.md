@@ -4,7 +4,7 @@
 
 1. Bump version in `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` (+ `Cargo.lock` via `cargo check`).
 2. Commit, push `main`, tag `auralyne-release-X.Y.Z`, push tag.
-3. Trigger ALL of these workflows (`workflow_dispatch`) — installers are built by GitHub Actions, NOT locally. All read the Google OAuth client from repo Variables `AURALYNE_GOOGLE_CLIENT_ID` / `AURALYNE_GOOGLE_CLIENT_SECRET` (same values as `dev-tauri.local.bat`):
+3. Trigger ALL of these workflows (`workflow_dispatch`) — installers are built by GitHub Actions, NOT locally:
    - `.github/workflows/release-windows.yml` → `windows-latest` (x64)
    - `.github/workflows/release-windows-arm.yml` → `windows-11-arm` (ARM64)
    - `.github/workflows/release-linux.yml` → `ubuntu-22.04` (x86_64; must stay on 22.04 for webkit2gtk)

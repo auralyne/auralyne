@@ -23,7 +23,6 @@ import { describeError } from '../../utils/errors.js';
 import logoGithub from '../../assets/marketplace/icons/github.svg';
 import logoArduino from '../../assets/marketplace/icons/arduino.svg';
 import logoSqlite from '../../assets/marketplace/icons/sqlite.svg';
-import logoGdrive from '../../assets/marketplace/icons/gdrive.svg';
 import logoSmartHome from '../../assets/marketplace/icons/smart-home.svg';
 import logoBlender from '../../assets/marketplace/icons/blender.svg';
 import logoDocker from '../../assets/marketplace/icons/docker.svg';
@@ -32,10 +31,8 @@ import logoYoutube from '../../assets/marketplace/icons/youtube.svg';
 import logoObsidian from '../../assets/marketplace/icons/obsidian.svg';
 import logoNotion from '../../assets/marketplace/icons/notion.svg';
 import logoDiscord from '../../assets/marketplace/icons/discord.svg';
-import logoCalendar from '../../assets/marketplace/icons/calendar.svg';
 import logoHuggingface from '../../assets/marketplace/icons/huggingface.svg';
 import logoOnedrive from '../../assets/marketplace/icons/onedrive.svg';
-import logoGmail from '../../assets/marketplace/icons/gmail.svg';
 import logoOutlook from '../../assets/marketplace/icons/outlook.svg';
 import logoDropbox from '../../assets/marketplace/icons/dropbox.svg';
 import logoCanva from '../../assets/marketplace/icons/canva.svg';
@@ -98,7 +95,7 @@ export class MpPluginCardsMethods {
             const hasExplicitAuth = !!(cfg.token || cfg.api_key || cfg.apiKey)
                 || (cfg.headers && /authorization/i.test(JSON.stringify(cfg.headers)));
             // Remote connectors get the browser OAuth flow; stdio
-            // autoauth servers (gmail, gdrive, calendar…) authenticate
+            // autoauth servers authenticate
             // themselves — the button enables them and tells the user
             // the browser will open on first tool use.
             // needs_auth wins over 'running': remote connectors can list

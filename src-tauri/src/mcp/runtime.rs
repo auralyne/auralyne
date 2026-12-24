@@ -83,7 +83,7 @@ struct HttpTransport {
     session_id: AsyncMutex<Option<String>>,
     /// Negotiated MCP protocol version — sent back as the
     /// `MCP-Protocol-Version` header on every post-initialize request
-    /// (required by spec-compliant servers like Google's Workspace MCPs).
+    /// (required by spec-compliant servers).
     protocol_version: AsyncMutex<Option<String>>,
     /// Connector id — used to attach OAuth bearer tokens when present.
     connector_id: String,
@@ -548,7 +548,7 @@ async fn rpc_http(
         if !resp.status().is_success() {
             let status = resp.status();
             let text = resp.text().await.unwrap_or_default();
-            // Google Workspace MCPs are known to answer non-2xx statuses
+            // Some providers are known to answer non-2xx statuses
             // (403/400) while still carrying a valid JSON-RPC payload in
             // the body — e.g. tools/list comes back as 403 + result. Try
             // to parse it before declaring a transport failure; a real
@@ -1039,7 +1039,7 @@ async fn start_inner(connector: &McpConnector, restart: bool) -> Result<()> {
 
     rpc_notify(&transport, "notifications/initialized", json!({})).await?;
 
-    // Remote MCP servers (Google Workspace etc.) can transiently fail
+    // Remote MCP servers can transiently fail
     // tools/list while warming up — retry briefly before giving up.
     let mut tools_resp = None;
     for attempt in 1..=3 {
@@ -1248,8 +1248,8 @@ pub async fn stop_all() {
 }
 
 /// Remote connectors without credentials rely on OAuth — but a
-/// "running" session only proves the handshake worked: Google-style
-/// endpoints list tools anonymously, so the session looks healthy
+/// "running" session only proves the handshake worked: some endpoints
+/// list tools anonymously, so the session looks healthy
 /// while every real call would 401. Report them as needing
 /// authorization until a usable token exists.
 async fn auth_pending(connector: &McpConnector) -> bool {

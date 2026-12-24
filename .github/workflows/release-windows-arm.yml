@@ -41,16 +41,6 @@ jobs:
           workspaces: src-tauri
 
       - name: Build Auralyne
-        env:
-          # Google OAuth desktop client — PUBLIC by design (PKCE is the
-          # protection; the same values are already compiled into the
-          # x64 Windows MSI). Needed so Gmail / Calendar / Drive
-          # connectors work in the ARM64 build.
-          # Values live in repo Variables (Settings → Secrets and
-          # variables → Actions → Variables): AURALYNE_GOOGLE_CLIENT_ID
-          # and AURALYNE_GOOGLE_CLIENT_SECRET.
-          AURALYNE_GOOGLE_CLIENT_ID: ${{ vars.AURALYNE_GOOGLE_CLIENT_ID }}
-          AURALYNE_GOOGLE_CLIENT_SECRET: ${{ vars.AURALYNE_GOOGLE_CLIENT_SECRET }}
         run: |
           npm ci
           npm run build

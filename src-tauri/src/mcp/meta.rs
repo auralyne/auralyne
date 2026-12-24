@@ -16,7 +16,7 @@ use crate::core::McpConnector;
 use crate::mcp::runtime;
 
 /// FR/EN synonym groups expanded before matching so "mail", "courriel"
-/// or "email" all reach Gmail/Outlook, "cloud" reaches Drive/Dropbox…
+/// or "email" all reach mail connectors, "cloud" reaches storage…
 const SYNONYMS: &[(&str, &[&str])] = &[
     ("mail", &["mail", "gmail", "outlook", "email", "courriel", "messagerie"]),
     ("email", &["mail", "gmail", "outlook", "email", "courriel"]),
@@ -764,9 +764,9 @@ pub async fn connector_directory() -> String {
         ));
     }
     out.push_str(
-        "Concrete examples: 'check my mail' → connector `gmail` → describe_mcp → \
+        "Concrete examples: 'open my GitHub issues' → connector `github` → describe_mcp → \
          call_mcp_tool; 'create a 3D object' → `creative-blender` (read_skill \
-         `blender-mcp` first); 'files in my Drive' → `gdrive`. Connector not \
+         `blender-mcp` first); 'files in my cloud' → `dropbox`. Connector not \
          listed? It may exist in the catalog — search_mcp finds it.\n",
     );
     if disabled_count > 0 {

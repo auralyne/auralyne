@@ -1218,7 +1218,7 @@ You have full agent access on the user's machine: read, create, modify and delet
         "get_project_memory",
         "search_project_knowledge",
         // MCP meta-tools: connector tool lists and tool results can be
-        // large (30+ Gmail tools, email threads...) — give them the
+        // large (30+ tools, threads...) — give them the
         // large-result budget instead of the default ~800 tokens.
         "describe_mcp",
         "call_mcp_tool",

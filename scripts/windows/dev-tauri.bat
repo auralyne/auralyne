@@ -14,8 +14,7 @@ if exist "%VCVARS%" (
     echo [dev-tauri] vcvars64.bat introuvable — poursuite sans env MSVC.
 )
 cd /d "%~dp0..\.."
-REM Secrets de build locaux (gitignore) — ex. credentials OAuth Google
-REM injectes via AURALYNE_GOOGLE_CLIENT_ID/_SECRET pour l'exe installe.
+REM Secrets de build locaux (gitignore) — charges avant le build.
 if exist "%~dp0..\..\dev-tauri.local.bat" call "%~dp0..\..\dev-tauri.local.bat"
 npx tauri %*
 exit /b %errorlevel%

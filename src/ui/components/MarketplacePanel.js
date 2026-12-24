@@ -18,7 +18,6 @@ import { describeError } from '../../utils/errors.js';
 import logoGithub from '../../assets/marketplace/icons/github.svg';
 import logoArduino from '../../assets/marketplace/icons/arduino.svg';
 import logoSqlite from '../../assets/marketplace/icons/sqlite.svg';
-import logoGdrive from '../../assets/marketplace/icons/gdrive.svg';
 import logoSmartHome from '../../assets/marketplace/icons/smart-home.svg';
 import logoBlender from '../../assets/marketplace/icons/blender.svg';
 import logoDocker from '../../assets/marketplace/icons/docker.svg';
@@ -27,10 +26,8 @@ import logoYoutube from '../../assets/marketplace/icons/youtube.svg';
 import logoObsidian from '../../assets/marketplace/icons/obsidian.svg';
 import logoNotion from '../../assets/marketplace/icons/notion.svg';
 import logoDiscord from '../../assets/marketplace/icons/discord.svg';
-import logoCalendar from '../../assets/marketplace/icons/calendar.svg';
 import logoHuggingface from '../../assets/marketplace/icons/huggingface.svg';
 import logoOnedrive from '../../assets/marketplace/icons/onedrive.svg';
-import logoGmail from '../../assets/marketplace/icons/gmail.svg';
 import logoOutlook from '../../assets/marketplace/icons/outlook.svg';
 import logoDropbox from '../../assets/marketplace/icons/dropbox.svg';
 import logoCanva from '../../assets/marketplace/icons/canva.svg';
@@ -748,17 +745,16 @@ export class MarketplacePanel {
     // connectors, gradient+icon for everything else.
     static PLUGIN_ART = {
         filesystem: logoFilesystem, github: logoGithub, 'arduino-esp32': logoArduino,
-        'cloud-storage': logoGdrive, 'smart-home': logoSmartHome, 'creative-blender': logoBlender,
         postgres: logoPostgres, docker: logoDocker, youtube: logoYoutube, obsidian: logoObsidian,
-        notion: logoNotion, discord: logoDiscord, calendar: logoCalendar, huggingface: logoHuggingface,
-        onedrive: logoOnedrive, gmail: logoGmail, outlook: logoOutlook, health: logoHealth,
-        dropbox: logoDropbox, canva: logoCanva, 'database-sqlite': logoSqlite, gdrive: logoGdrive,
+        notion: logoNotion, discord: logoDiscord, huggingface: logoHuggingface,
+        onedrive: logoOnedrive, outlook: logoOutlook, health: logoHealth,
+        dropbox: logoDropbox, canva: logoCanva, 'database-sqlite': logoSqlite,
     };
 
     static PLUGIN_ICONS = {
         github: 'git', filesystem: 'folder', postgres: 'database', docker: 'package',
         youtube: 'video', obsidian: 'book', notion: 'book', discord: 'nodes',
-        calendar: 'clock', huggingface: 'globe', 'cloud-storage': 'folder',
+        huggingface: 'globe', 'cloud-storage': 'folder',
         'smart-home': 'zap', onedrive: 'folder', 'creative-blender': 'layers',
         'arduino-esp32': 'zap', 'database-sqlite': 'database',
         'coding-expert': 'code', 'deep-research': 'globe', 'embedded-engineer': 'zap',

@@ -218,7 +218,7 @@ Ghidra (~1.1 GB, one-time).
   Source: <https://github.com/ahujasid/blender-mcp>.
   License: MIT.
 
-Remote MCP connectors (GitHub, Google Drive/Gmail/Calendar, Notion,
+Remote MCP connectors (GitHub, Notion,
 Dropbox, Canva, Figma Dev Mode) are **hosted services** operated by
 their respective vendors — no code is redistributed by Auralyne.
 

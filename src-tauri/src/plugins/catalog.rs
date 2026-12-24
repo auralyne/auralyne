@@ -991,6 +991,52 @@ pub async fn migrate_preconnected_mcp(mcp: &McpManager) -> usize {
     disabled
 }
 
+/// One-time removal of the Google Workspace MCP connectors (Gmail,
+/// Calendar, Drive — `*.googleapis.com` endpoints). They were dropped
+/// from the official catalog, and installs that already have them
+/// would otherwise keep spawning sessions against endpoints we no
+/// longer support. Matching on the endpoint URL — not the connector
+/// id — leaves user-built connectors alone. Stored OAuth tokens for
+/// the removed connectors are revoked too. Marker file makes this run
+/// exactly once.
+pub async fn migrate_remove_google_mcp(mcp: &McpManager) -> usize {
+    let marker = mgr().root().join(".mcp-google-removed");
+    if marker.is_file() {
+        return 0;
+    }
+    let mut removed = 0usize;
+    for c in mcp.get_connectors().await {
+        let is_google = c
+            .config
+            .get("url")
+            .and_then(|v| v.as_str())
+            .map(|u| u.contains("googleapis.com"))
+            .unwrap_or(false);
+        if !is_google {
+            continue;
+        }
+        crate::mcp::oauth::revoke(&c.id);
+        crate::mcp::runtime::stop(&c.id).await;
+        mcp.remove_connector(&c.id).await;
+        removed += 1;
+        println!("[PLUGINS] migration: removed Google Workspace MCP '{}'", c.id);
+    }
+    // Companion usage skills shipped for those connectors.
+    for sid in ["gmail-guidelines", "google-workspace"] {
+        if crate::skills::SkillManager::global()
+            .root()
+            .join(sid)
+            .join("SKILL.md")
+            .is_file()
+        {
+            let _ = crate::skills::SkillManager::global().delete_skill(sid);
+            println!("[PLUGINS] migration: removed skill '{}'", sid);
+        }
+    }
+    let _ = fs::write(&marker, b"1");
+    removed
+}
+
 fn parse_mcp_connectors_file(raw: &[u8]) -> Result<Vec<McpConnector>> {
     let v: serde_json::Value =
         serde_json::from_slice(raw).context("Invalid JSON in MCP source")?;
