@@ -22,6 +22,11 @@ use std::path::PathBuf;
 /// calls, so the engine prefers partial/MoE offload over a smaller ctx.
 pub const MIN_FIT_CTX: usize = 12_000;
 
+/// Ceiling for automatic context sizing: with no user-pinned context the
+/// engine explores the whole product range and keeps the largest size
+/// whose weights + mmproj + draft + KV + buffers fit the budget.
+pub const MAX_FIT_CTX: usize = 128_000;
+
 /// VRAM kept free on top of the per-device estimate: a percentage plus a
 /// fixed margin for OS/desktop peaks and allocator overhead.
 const RESERVE_PCT: f64 = 0.03;
@@ -108,26 +113,21 @@ fn usable_gpus(devices: &[GpuDevice]) -> Vec<(&GpuDevice, String)> {
         .collect()
 }
 
-/// Context candidates, largest first: the request, then stepped reductions
-/// down to MIN_FIT_CTX. Locked or already-small contexts yield a single entry.
+/// Context candidates, largest first. A locked context yields a single
+/// entry (floored at MIN_FIT_CTX — the product minimum is 12k, not the
+/// configured value). An unlocked context explores the full auto range
+/// MAX_FIT_CTX → MIN_FIT_CTX in ~8k steps: KV bytes are linear in ctx, so
+/// the solver lands within a few percent of the real memory ceiling
+/// instead of stopping at whatever default the user happened to set.
 fn ctx_candidates(requested: usize, locked: bool) -> Vec<usize> {
-    if locked || requested <= MIN_FIT_CTX {
-        // Even a small/locked request is floored at MIN_FIT_CTX: the
-        // product minimum context is 12k, not the configured value.
+    if locked {
         return vec![requested.max(MIN_FIT_CTX).max(1)];
     }
-    let mut v: Vec<usize> = vec![requested];
-    for c in [
-        requested * 3 / 4,
-        requested / 2,
-        12_000,
-        8_192,
-        6_144,
-        MIN_FIT_CTX,
-    ] {
-        if c >= MIN_FIT_CTX && c < requested {
-            v.push(c);
-        }
+    let mut v: Vec<usize> = (MIN_FIT_CTX..=MAX_FIT_CTX)
+        .step_by(8_192)
+        .collect();
+    if !v.contains(&MIN_FIT_CTX) {
+        v.push(MIN_FIT_CTX);
     }
     v.sort_unstable_by(|a, b| b.cmp(a));
     v.dedup();
