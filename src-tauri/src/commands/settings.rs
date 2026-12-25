@@ -315,6 +315,26 @@ pub async fn apply_model_settings(
             settings.temperature, settings.context_size
         );
 
+        // Only hot-apply to the engine when this is the LOADED model.
+        // Editing another model's settings used to mutate the running
+        // client's params/context (and could trigger a pointless
+        // llama-server respawn); those settings are picked up from the
+        // DB on the next model switch anyway.
+        let loaded = state.current_model.lock().await.clone();
+        let same_model = loaded.eq_ignore_ascii_case(&model_name)
+            || std::path::Path::new(&loaded)
+                .file_name()
+                .and_then(|n| n.to_str())
+                .map(|n| n.eq_ignore_ascii_case(&model_name))
+                .unwrap_or(false);
+        if !same_model {
+            println!(
+                "[Settings] '{}' is not the loaded model ('{}') - settings saved, apply skipped",
+                model_name, loaded
+            );
+            return Ok(false);
+        }
+
         let resolved_ctx = if settings.context_size > 0 {
             settings.context_size as usize
         } else {

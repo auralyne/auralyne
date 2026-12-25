@@ -759,3 +759,44 @@ pub fn fmt_bytes(b: u64) -> String {
         format!("{} B", b)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+
+    fn write_file(p: &Path, len: usize) {
+        fs::write(p, vec![0u8; len]).unwrap();
+    }
+
+    #[test]
+    fn model_total_bytes_sums_all_shards() {
+        let dir = std::env::temp_dir().join(format!(
+            "auralyne_shard_test_{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+
+        // Two-shard GGUF: the second shard must be counted. Regression:
+        // the stem used to keep "-00001", so shard 2 never matched.
+        let s1 = dir.join("Model-UD-IQ2_XXS-00001-of-00002.gguf");
+        let s2 = dir.join("Model-UD-IQ2_XXS-00002-of-00002.gguf");
+        write_file(&s1, 1000);
+        write_file(&s2, 2000);
+        // Non-shard siblings must NOT be counted (draft head, mmproj…).
+        write_file(&dir.join("dflash-Model-Q8_0.gguf"), 500);
+        write_file(&dir.join("mmproj-F16.gguf"), 700);
+
+        assert_eq!(model_total_bytes(&s1), 3000);
+        // Same total whichever shard is the entry point.
+        assert_eq!(model_total_bytes(&s2), 3000);
+
+        // Single-file model: just its own size.
+        let single = dir.join("Single-7B.Q4_K_M.gguf");
+        write_file(&single, 4242);
+        assert_eq!(model_total_bytes(&single), 4242);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+}
