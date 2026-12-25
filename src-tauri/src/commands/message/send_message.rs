@@ -512,7 +512,7 @@ pub async fn send_message(
     let messages = state
         .db
         .as_ref()
-        .get_messages(conv_id)
+        .get_messages_for_prompt(conv_id)
         .map_err(|e| e.to_string())?;
     println!(
         "[DB] Retrieved {} messages from DB for conv_id {}",
@@ -534,6 +534,25 @@ pub async fn send_message(
         .filter(|m| m.role == "tool")
         .filter_map(|m| m.tool_call_id.clone())
         .collect();
+
+    // One query for the whole conversation instead of one per assistant
+    // message — the per-message lookup was an N+1 on every send for
+    // tool-heavy chats.
+    let mut tool_calls_by_message: std::collections::HashMap<
+        i64,
+        Vec<crate::core::ToolCall>,
+    > = std::collections::HashMap::new();
+    if let Ok(calls) = state
+        .db
+        .as_ref()
+        .get_tool_calls_for_conversation(conv_id)
+    {
+        for call in calls {
+            if let Some(mid) = call.message_id {
+                tool_calls_by_message.entry(mid).or_default().push(call);
+            }
+        }
+    }
 
     // Reasoning history is the single largest token consumer in
     // tool-heavy chats (the cycle compactor already strips it for the
@@ -563,11 +582,7 @@ pub async fn send_message(
             m.content.len()
         );
         let tool_calls = if m.role == "assistant" {
-            state
-                .db
-                .as_ref()
-                .get_tool_calls_for_message(m.id)
-                .unwrap_or_default()
+            tool_calls_by_message.remove(&m.id).unwrap_or_default()
         } else {
             Vec::new()
         };

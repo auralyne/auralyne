@@ -1360,6 +1360,46 @@ impl Database {
         Ok(messages)
     }
 
+    /// Same rows as `get_messages` but `reasoning_content` is only
+    /// materialized for the newest assistant message — the prompt builder
+    /// strips reasoning from every older turn anyway (it is the largest
+    /// token consumer in tool-heavy chats), so decoding megabytes of stale
+    /// thinking per send was pure waste.
+    pub fn get_messages_for_prompt(&self, conversation_id: i64) -> Result<Vec<Message>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT id, conversation_id, role, content, \
+             CASE WHEN id = (SELECT MAX(id) FROM messages \
+                             WHERE conversation_id = ?1 AND role = 'assistant') \
+                  THEN reasoning_content ELSE NULL END, \
+             tool_call_id, rating, created_at \
+             FROM messages WHERE conversation_id = ?1 ORDER BY id ASC"
+        )?;
+
+        let messages = stmt
+            .query_map(params![conversation_id], |row| {
+                let created_str: String = row.get(7)?;
+
+                let created_at = DateTime::parse_from_rfc3339(&created_str)
+                    .map(|dt| dt.with_timezone(&Utc))
+                    .unwrap_or_else(|_| Utc::now());
+
+                Ok(Message {
+                    id: row.get(0)?,
+                    conversation_id: row.get(1)?,
+                    role: row.get(2)?,
+                    content: row.get(3)?,
+                    reasoning_content: row.get(4)?,
+                    tool_call_id: row.get(5)?,
+                    rating: row.get(6)?,
+                    created_at,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+
+        Ok(messages)
+    }
+
     // --- Release & Update Manager registry ---
 
     /// Upsert an installed component and append an install/update

@@ -386,6 +386,24 @@ impl LlamaClient {
                             // (the stored conversation is untouched) until it
                             // fits the user-chosen n_ctx. Generation must
                             // never be cut by context pressure.
+                            //
+                            // Each exact recount is an HTTP round-trip that
+                            // re-tokenizes the whole prompt; dropping one
+                            // group per recount meant up to 60 sequential
+                            // calls. Use the local char-based estimate to
+                            // skip recounts and only hit the server when the
+                            // calibrated estimate predicts a fit (or every
+                            // 8th drop as a sanity check).
+                            let est_messages = |body: &serde_json::Value| -> usize {
+                                body.get("messages")
+                                    .and_then(|m| m.as_array())
+                                    .map(|a| {
+                                        crate::commands::message::estimate_message_tokens(a)
+                                    })
+                                    .unwrap_or(0)
+                            };
+                            let est_start = est_messages(&request_body).max(1) as f64;
+                            let calib = reduced_tokens as f64 / est_start;
                             let mut drops = 0u32;
                             while reduced_tokens.saturating_add(min_headroom)
                                 > self.effective_ctx()
@@ -393,12 +411,28 @@ impl LlamaClient {
                                 && Self::drop_oldest_message_group(&mut request_body)
                             {
                                 drops += 1;
-                                match self.count_chat_input_tokens(&request_body).await {
-                                    Ok(t) => {
-                                        reduced_tokens = t;
-                                        known_prompt_tokens = Some(t);
+                                let est_now = est_messages(&request_body);
+                                let predicted = (est_now as f64 * calib) as usize;
+                                if predicted.saturating_add(min_headroom)
+                                    <= self.effective_ctx()
+                                    || drops % 8 == 0
+                                {
+                                    match self.count_chat_input_tokens(&request_body).await {
+                                        Ok(t) => {
+                                            reduced_tokens = t;
+                                            known_prompt_tokens = Some(t);
+                                        }
+                                        Err(_) => break,
                                     }
-                                    Err(_) => break,
+                                }
+                            }
+                            // The last drops may have skipped their recount —
+                            // refresh the exact count once so the checks
+                            // below never run on a stale value.
+                            if drops > 0 {
+                                if let Ok(t) = self.count_chat_input_tokens(&request_body).await {
+                                    reduced_tokens = t;
+                                    known_prompt_tokens = Some(t);
                                 }
                             }
                             if drops > 0 {
@@ -412,6 +446,9 @@ impl LlamaClient {
                             // a runaway tool loop can still overflow n_ctx.
                             // Remove the oldest closed tool exchanges instead,
                             // keeping the most recent ones for coherence.
+                            // Same estimate-guided recount as above: up to
+                            // 200 sequential tokenizations used to stall the
+                            // preflight for tens of seconds.
                             let mut exchange_drops = 0u32;
                             while reduced_tokens.saturating_add(min_headroom)
                                 > self.effective_ctx()
@@ -421,15 +458,28 @@ impl LlamaClient {
                                     break;
                                 }
                                 exchange_drops += 1;
-                                match self.count_chat_input_tokens(&request_body).await {
-                                    Ok(t) => {
-                                        reduced_tokens = t;
-                                        known_prompt_tokens = Some(t);
+                                let est_now = est_messages(&request_body);
+                                let predicted = (est_now as f64 * calib) as usize;
+                                if predicted.saturating_add(min_headroom)
+                                    <= self.effective_ctx()
+                                    || exchange_drops % 8 == 0
+                                {
+                                    match self.count_chat_input_tokens(&request_body).await {
+                                        Ok(t) => {
+                                            reduced_tokens = t;
+                                            known_prompt_tokens = Some(t);
+                                        }
+                                        Err(_) => break,
                                     }
-                                    Err(_) => break,
                                 }
                             }
                             if exchange_drops > 0 {
+                                if let Ok(t) =
+                                    self.count_chat_input_tokens(&request_body).await
+                                {
+                                    reduced_tokens = t;
+                                    known_prompt_tokens = Some(t);
+                                }
                                 println!(
                                     "[CONTEXT] Dropped {} oldest tool exchanges to fit prompt ({} tokens)",
                                     exchange_drops, reduced_tokens

@@ -24,8 +24,29 @@ pub(crate) fn estimate_tokens(text: &str) -> usize {
 pub(crate) fn estimate_message_tokens(messages: &[serde_json::Value]) -> usize {
     let mut total = 0;
     for msg in messages {
-        if let Some(content) = msg.get("content").and_then(|c| c.as_str()) {
-            total += estimate_tokens(content);
+        match msg.get("content") {
+            Some(serde_json::Value::String(s)) => total += estimate_tokens(s),
+            Some(serde_json::Value::Array(parts)) => {
+                // Multimodal content: [{type:"text",text:...},
+                // {type:"image_url",...}]. The base64 payload itself is not
+                // tokenized as text, but each image costs roughly
+                // (w*h)/750 tokens in llama.cpp's mmproj — ~1500 for a
+                // typical screenshot, more for photos. Count text parts
+                // exactly and a conservative flat cost per image so the
+                // estimate never undercounts vision prompts.
+                for part in parts {
+                    match part.get("type").and_then(|t| t.as_str()) {
+                        Some("text") => {
+                            if let Some(t) = part.get("text").and_then(|t| t.as_str()) {
+                                total += estimate_tokens(t);
+                            }
+                        }
+                        Some("image_url") | Some("image") => total += 1600,
+                        _ => {}
+                    }
+                }
+            }
+            _ => {}
         }
         if let Some(reasoning) = msg.get("reasoning_content").and_then(|r| r.as_str()) {
             total += estimate_tokens(reasoning);
