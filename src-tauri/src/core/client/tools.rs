@@ -157,12 +157,16 @@ impl LlamaClient {
 
     /// Get tools filtered by operation mode
     pub fn get_filtered_tools(&self, operation_mode: &OperationMode) -> Vec<ToolDefinition> {
-        let all_tools = self.get_tools();
+        // Borrow the registry slice directly: filtered_tools clones only
+        // the tools that survive, instead of deep-copying every schema
+        // (hundreds of mcp__* definitions) up front.
+        let registry = self.tool_registry.lock().unwrap();
+        let total = registry.all().len();
         println!("[TOOLS] === Tool Filtering ===");
-        println!("[TOOLS] Total registered tools: {}", all_tools.len());
+        println!("[TOOLS] Total registered tools: {}", total);
         println!("[TOOLS] Operation mode: {:?}", operation_mode);
         let result = crate::core::tool_filter::filtered_tools(
-            all_tools,
+            registry.all(),
             operation_mode,
             self.screen_tools_enabled(),
         );

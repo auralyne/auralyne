@@ -297,7 +297,7 @@ impl ApiClient {
     /// prefs → screen tools. Reuses the same free functions.
     pub fn get_filtered_tools(&self, operation_mode: &OperationMode) -> Vec<ToolDefinition> {
         crate::core::tool_filter::filtered_tools(
-            self.get_tools(),
+            &self.get_tools(),
             operation_mode,
             self.screen_tools_enabled(),
         )

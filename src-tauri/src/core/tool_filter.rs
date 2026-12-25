@@ -62,15 +62,19 @@ const OFFLINE_DENIED_TOOLS: &[&str] = &["internet_search", "open_webpage", "http
 /// categories, offline-denied internet tools — plus screen-capture
 /// tools injected when the engine's vision gate allows them.
 pub fn filtered_tools(
-    all_tools: Vec<ToolDefinition>,
+    all_tools: &[ToolDefinition],
     operation_mode: &OperationMode,
     screen_tools_enabled: bool,
 ) -> Vec<ToolDefinition> {
     let total = all_tools.len();
     let mut denied = 0usize;
     let online = crate::net::is_online();
+    // Borrow the registry slice: only SURVIVING tools are cloned. The old
+    // Vec-by-value signature forced callers to deep-copy every registered
+    // schema first — including the hundreds of mcp__* tools this filter
+    // always discards.
     let filtered: Vec<ToolDefinition> = all_tools
-        .into_iter()
+        .iter()
         .filter(|tool| {
             // MCP connector tools are discovered on demand through
             // search_mcp / describe_mcp / call_mcp_tool — injecting every
@@ -93,6 +97,7 @@ pub fn filtered_tools(
             }
             allowed
         })
+        .cloned()
         .collect();
 
     println!(

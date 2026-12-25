@@ -1032,8 +1032,13 @@ impl LlamaClient {
             Some(episodes_str)
         };
 
-        // Collect tool calls for return
-        let collected_tool_calls: Vec<StreamingToolCall> = tool_calls.into_values().collect();
+        // Collect tool calls for return. HashMap iteration order is random —
+        // sort by the model's `index` so execution order and the persisted
+        // tool_calls array match emission order (deterministic, and correct
+        // when a server emits several calls despite parallel_tool_calls=false).
+        let mut collected_tool_calls: Vec<StreamingToolCall> =
+            tool_calls.into_values().collect();
+        collected_tool_calls.sort_by_key(|c| c.index);
 
         // If we have tool calls, set end reason to ToolCall
         if !collected_tool_calls.is_empty() {
