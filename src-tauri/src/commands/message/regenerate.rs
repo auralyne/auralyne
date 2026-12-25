@@ -141,8 +141,9 @@ pub async fn save_assistant_message(
     content: String,
     reasoning_content: Option<String>,
     state: State<'_, AppState>,
+    window: tauri::Window,
 ) -> Result<(), String> {
-    state
+    let id = state
         .db
         .as_ref()
         .add_message(
@@ -152,5 +153,12 @@ pub async fn save_assistant_message(
             reasoning_content.as_deref(),
         )
         .map_err(|e| e.to_string())?;
+    let _ = window.emit(
+        "assistant_message_saved",
+        serde_json::json!({
+            "conversation_id": conversation_id,
+            "message_id": id,
+        }),
+    );
     Ok(())
 }

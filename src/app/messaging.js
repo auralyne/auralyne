@@ -578,6 +578,8 @@ export class MessagingMethods {
         const hasSpeed = stats && typeof stats.tokens_per_second === 'number' && stats.tokens_per_second > 0;
         const speedText = hasSpeed ? `${stats.tokens_per_second.toFixed(1)} tok/s` : null;
         const rawMd = messageEl.dataset.rawMarkdown || messageEl.dataset.streamedMd || '';
+        const isAssistant = messageEl.classList.contains('assistant');
+        const rating = Number(messageEl.dataset.rating || 0);
 
         const actionsDiv = document.createElement('div');
         actionsDiv.className = 'message-actions';
@@ -591,6 +593,17 @@ export class MessagingMethods {
             ${rawMd.trim() ? `<button class="action-btn copy-md-btn" title="${t('Copy as Markdown')}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="m8 19 4 2 4-2"/>
+                </svg>
+            </button>` : ''}
+            ${isAssistant ? `
+            <button class="action-btn rate-up${rating === 1 ? ' rated' : ''}" data-rating="1" title="${t('Good response')}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+                </svg>
+            </button>
+            <button class="action-btn rate-down${rating === -1 ? ' rated' : ''}" data-rating="-1" title="${t('Bad response')}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>
                 </svg>
             </button>` : ''}
             <button class="action-btn regenerate-btn" title="${t('Regenerate')}">
@@ -624,6 +637,38 @@ export class MessagingMethods {
                     copyMdBtn.classList.add('copied');
                     setTimeout(() => copyMdBtn.classList.remove('copied'), 1200);
                 }).catch(err => console.warn('[COPY MD] Failed:', err));
+            });
+        }
+
+        if (isAssistant) {
+            const rateBtns = actionsDiv.querySelectorAll('.rate-up, .rate-down');
+            const paintRating = (value) => {
+                rateBtns.forEach(b => {
+                    const v = Number(b.dataset.rating);
+                    b.classList.toggle('rated', value === v);
+                    b.classList.toggle('rated-up', value === 1 && v === 1);
+                    b.classList.toggle('rated-down', value === -1 && v === -1);
+                });
+            };
+            rateBtns.forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const want = Number(btn.dataset.rating);
+                    const current = Number(messageEl.dataset.rating || 0);
+                    const next = current === want ? 0 : want;
+                    const prev = current;
+                    messageEl.dataset.rating = next;
+                    paintRating(next);
+                    try {
+                        // Live bubbles may not know their DB id yet — the
+                        // backend falls back to the latest assistant row.
+                        const mid = messageEl.dataset.messageId ? Number(messageEl.dataset.messageId) : null;
+                        await messageService.rate(this.currentConversationId, mid, next);
+                    } catch (e) {
+                        messageEl.dataset.rating = prev;
+                        paintRating(prev);
+                        console.warn('[RATING] Failed to save rating:', e);
+                    }
+                });
             });
         }
     }

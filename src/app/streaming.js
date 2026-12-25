@@ -459,6 +459,19 @@ export class StreamingMethods {
                 console.log('[STATS] Generation stats received:', stats);
                 this.updateGenerationStats(stats);
             });
+
+            // The backend stamps each persisted assistant row — hand the DB
+            // id to the live bubble so rating/actions can target it.
+            window.__TAURI__.event.listen('assistant_message_saved', (event) => {
+                const p = event.payload || {};
+                if (p.conversation_id !== this.currentConversationId) return;
+                const container = document.getElementById('messages-content')
+                    || document.querySelector('.messages-content');
+                if (!container) return;
+                const bubbles = [...container.querySelectorAll('.message.assistant:not([data-message-id])')];
+                const target = bubbles[bubbles.length - 1];
+                if (target) target.dataset.messageId = p.message_id;
+            });
         }
     }
 

@@ -178,12 +178,12 @@ impl Database {
         )? as usize;
 
         let mut stmt = conn.prepare(
-            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, created_at
+            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, rating, created_at
              FROM messages WHERE conversation_id = ?1 ORDER BY id ASC LIMIT ?2 OFFSET ?3",
         )?;
         let messages = stmt
             .query_map(params![conversation_id, limit as i64, offset as i64], |row| {
-                let created_str: String = row.get(6)?;
+                let created_str: String = row.get(7)?;
                 let created_at = DateTime::parse_from_rfc3339(&created_str)
                     .map(|dt| dt.with_timezone(&Utc))
                     .unwrap_or_else(|_| Utc::now());
@@ -199,6 +199,7 @@ impl Database {
                     content,
                     reasoning_content: row.get(4)?,
                     tool_call_id: row.get(5)?,
+                    rating: row.get(6)?,
                     created_at,
                 })
             })?

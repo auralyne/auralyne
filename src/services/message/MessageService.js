@@ -29,6 +29,10 @@ export class MessageService {
         return await tauriClient.saveAssistantMessage(conversationId, content);
     }
 
+    async rate(conversationId, messageId, rating) {
+        return await tauriClient.rateMessage(conversationId, messageId, rating);
+    }
+
     async setThinkingMode(enabled) {
         return await tauriClient.setThinkingMode(enabled);
     }

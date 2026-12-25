@@ -44,3 +44,25 @@ pub async fn get_messages(
         .get_messages(conversation_id)
         .map_err(|e| e.to_string())
 }
+
+/// Persist a thumbs up/down rating on a message.
+/// rating: 1 = up, -1 = down, 0 = clear.
+/// When message_id is None the rating targets the latest assistant message
+/// of the conversation — used for live bubbles that don't know their DB id.
+#[tauri::command]
+pub async fn rate_message(
+    conversation_id: i64,
+    message_id: Option<i64>,
+    rating: i64,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    let db = state.db.as_ref();
+    let id = match message_id {
+        Some(id) => id,
+        None => db
+            .last_assistant_message_id(conversation_id)
+            .map_err(|e| e.to_string())?
+            .ok_or_else(|| "No assistant message to rate".to_string())?,
+    };
+    db.rate_message(id, rating).map_err(|e| e.to_string())
+}

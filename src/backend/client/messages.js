@@ -72,6 +72,14 @@ async saveAssistantMessage(conversationId, content) {
     });
 },
 
+async rateMessage(conversationId, messageId, rating) {
+    return await this.__TAURI__.invoke('rate_message', {
+        conversationId,
+        messageId,
+        rating
+    });
+},
+
 async setThinkingMode(enabled) {
     return await this.__TAURI__.invoke('set_thinking_mode', { enabled });
 },

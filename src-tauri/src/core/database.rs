@@ -143,6 +143,11 @@ impl Database {
         conn.execute("ALTER TABLE messages ADD COLUMN reasoning_content TEXT", [])
             .ok(); // Ignore error if column already exists
 
+        // Add rating column if it doesn't exist (1 = thumbs up, -1 = thumbs
+        // down, NULL = unrated) — same idempotent migration pattern.
+        conn.execute("ALTER TABLE messages ADD COLUMN rating INTEGER", [])
+            .ok(); // Ignore error if column already exists
+
         // Reasoning ("thinking") content is no longer used or displayed:
         // purge any previously stored values.
         let _ = conn.execute("UPDATE messages SET reasoning_content = NULL", []);
@@ -1180,8 +1185,8 @@ impl Database {
         let new_id = tx.last_insert_rowid();
 
         tx.execute(
-            "INSERT INTO messages (conversation_id, role, content, reasoning_content, tool_call_id, created_at)
-             SELECT ?1, role, content, reasoning_content, tool_call_id, created_at
+            "INSERT INTO messages (conversation_id, role, content, reasoning_content, tool_call_id, rating, created_at)
+             SELECT ?1, role, content, reasoning_content, tool_call_id, rating, created_at
              FROM messages WHERE conversation_id = ?2 ORDER BY id",
             params![new_id, source_id],
         )?;
@@ -1328,12 +1333,12 @@ impl Database {
     pub fn get_messages(&self, conversation_id: i64) -> Result<Vec<Message>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
-            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, created_at FROM messages WHERE conversation_id = ?1 ORDER BY id ASC"
+            "SELECT id, conversation_id, role, content, reasoning_content, tool_call_id, rating, created_at FROM messages WHERE conversation_id = ?1 ORDER BY id ASC"
         )?;
 
         let messages = stmt
             .query_map(params![conversation_id], |row| {
-                let created_str: String = row.get(6)?;
+                let created_str: String = row.get(7)?;
 
                 let created_at = DateTime::parse_from_rfc3339(&created_str)
                     .map(|dt| dt.with_timezone(&Utc))
@@ -1346,6 +1351,7 @@ impl Database {
                     content: row.get(3)?,
                     reasoning_content: row.get(4)?,
                     tool_call_id: row.get(5)?,
+                    rating: row.get(6)?,
                     created_at,
                 })
             })?

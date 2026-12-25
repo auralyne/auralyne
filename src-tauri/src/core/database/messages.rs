@@ -561,3 +561,85 @@ impl Database {
 
     // --- Project Management ---
 }
+
+impl Database {
+    /// Set or clear the thumbs rating on a message. rating: 1 = up,
+    /// -1 = down, anything else clears (NULL).
+    pub fn rate_message(&self, message_id: i64, rating: i64) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        let value = match rating {
+            1 => Some(1i64),
+            -1 => Some(-1i64),
+            _ => None,
+        };
+        conn.execute(
+            "UPDATE messages SET rating = ?2 WHERE id = ?1",
+            params![message_id, value],
+        )?;
+        Ok(())
+    }
+}
+
+impl Database {
+    /// Id of the most recent assistant message in a conversation — used as
+    /// the rating target for live bubbles that don't know their DB id yet.
+    pub fn last_assistant_message_id(&self, conversation_id: i64) -> Result<Option<i64>> {
+        let conn = self.conn.lock().unwrap();
+        let id = conn.query_row(
+            "SELECT id FROM messages WHERE conversation_id = ?1 AND role = 'assistant' ORDER BY id DESC LIMIT 1",
+            params![conversation_id],
+            |r| r.get::<_, i64>(0),
+        );
+        match id {
+            Ok(v) => Ok(Some(v)),
+            Err(rusqlite::Error::QueryReturnedNoRows) => Ok(None),
+            Err(e) => Err(e.into()),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mem_db() -> Database {
+        Database::new(std::path::PathBuf::from(":memory:")).expect("in-memory db")
+    }
+
+    #[test]
+    fn rate_message_sets_and_clears_rating() {
+        let db = mem_db();
+        let conv = db.create_conversation("chat", "m").unwrap();
+        let mid = db.add_message(conv, "assistant", "hello", None).unwrap();
+
+        db.rate_message(mid, 1).unwrap();
+        let msgs = db.get_messages(conv).unwrap();
+        assert_eq!(msgs[0].rating, Some(1));
+
+        db.rate_message(mid, -1).unwrap();
+        let msgs = db.get_messages(conv).unwrap();
+        assert_eq!(msgs[0].rating, Some(-1));
+
+        // Any other value clears the rating.
+        db.rate_message(mid, 0).unwrap();
+        let msgs = db.get_messages(conv).unwrap();
+        assert_eq!(msgs[0].rating, None);
+    }
+
+    #[test]
+    fn last_assistant_message_id_returns_latest_or_none() {
+        let db = mem_db();
+        let conv = db.create_conversation("chat", "m").unwrap();
+        assert_eq!(db.last_assistant_message_id(conv).unwrap(), None);
+
+        let u = db.add_message(conv, "user", "hi", None).unwrap();
+        assert_eq!(db.last_assistant_message_id(conv).unwrap(), None,
+            "user message must not be returned");
+        let _ = u;
+
+        let a1 = db.add_message(conv, "assistant", "one", None).unwrap();
+        let a2 = db.add_message(conv, "assistant", "two", None).unwrap();
+        assert_eq!(db.last_assistant_message_id(conv).unwrap(), Some(a2));
+        assert!(a2 > a1);
+    }
+}

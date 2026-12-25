@@ -1046,4 +1046,6 @@ export default {
     "Clear search": "खोज साफ़ करें",
     "Stats": "आँकड़े",
     "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens",
+    "Good response": "अच्छा उत्तर",
+    "Bad response": "खराब उत्तर",
 };

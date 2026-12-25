@@ -1046,4 +1046,6 @@ export default {
     "Clear search": "清除搜索",
     "Stats": "统计",
     "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} 条消息 · {runs} 次生成 · {pt} 提示词 tokens · {gt} 生成 tokens",
+    "Good response": "好的回复",
+    "Bad response": "差的回复",
 };

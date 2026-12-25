@@ -2607,6 +2607,18 @@ You have full agent access on the user's machine: read, create, modify and delet
         }
     };
 
+    // Let the frontend stamp the live bubble with its DB id so message
+    // actions (rating, etc.) can target it before the next reload.
+    if assistant_message_id > 0 {
+        let _ = window.emit(
+            "assistant_message_saved",
+            serde_json::json!({
+                "conversation_id": conv_id,
+                "message_id": assistant_message_id,
+            }),
+        );
+    }
+
     // Update tool calls with the assistant message ID
     // ONLY for single-turn (when entered_multi_turn is false)
     // In multi-turn, tool_calls are already linked to intermediate assistant messages

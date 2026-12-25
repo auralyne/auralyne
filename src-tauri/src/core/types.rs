@@ -290,6 +290,8 @@ pub struct Message {
     pub content: String,
     pub reasoning_content: Option<String>,
     pub tool_call_id: Option<String>,
+    #[serde(default)]
+    pub rating: Option<i64>,
     pub created_at: DateTime<Utc>,
 }
 

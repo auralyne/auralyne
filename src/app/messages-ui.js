@@ -171,7 +171,7 @@ export class MessagesUiMethods {
         });
     }
 
-    addMessageToUI(role, content, reasoningContent = null, toolCalls = [], createdAt = null) {
+    addMessageToUI(role, content, reasoningContent = null, toolCalls = [], createdAt = null, messageId = null, rating = null) {
         console.log('[FLOW] ENTER addMessageToUI');
         toolCalls = this.visibleToolCalls(toolCalls);
 
@@ -250,6 +250,11 @@ export class MessagesUiMethods {
         // send time for live bubbles).
         const tsIso = createdAt || new Date().toISOString();
         messageDiv.dataset.ts = tsIso;
+        // DB id + thumbs rating when the message comes from persistence;
+        // live bubbles get their id stamped by the assistant_message_saved
+        // event once the backend finishes writing the row.
+        if (messageId != null) messageDiv.dataset.messageId = messageId;
+        if (rating != null) messageDiv.dataset.rating = rating;
 
         // Build message content
         let innerHTML = '<div class="message-content">';
@@ -538,7 +543,7 @@ export class MessagesUiMethods {
 
                 flushPhaseCalls();
                 console.log('[RENDER] Tool calls for this message:', tcs);
-                this.addMessageToUI(message.role, message.content, message.reasoning_content || null, tcs, message.created_at || null);
+                this.addMessageToUI(message.role, message.content, message.reasoning_content || null, tcs, message.created_at || null, message.id ?? null, message.rating ?? null);
             });
             flushPhaseCalls();
 

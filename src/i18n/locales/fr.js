@@ -1051,4 +1051,6 @@ export default {
     "Clear search": "Effacer la recherche",
     "Stats": "Statistiques",
     "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} messages · {runs} générations · {pt} tokens de prompt · {gt} tokens générés",
+    "Good response": "Bonne réponse",
+    "Bad response": "Mauvaise réponse",
 };
