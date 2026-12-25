@@ -104,6 +104,25 @@ pub fn translate_messages(
             obj.remove("continue_final_message");
             obj.remove("add_generation_prompt");
         }
+        // OpenAI tool messages accept only text content parts — image_url
+        // parts (capture_screen results) would 400 the whole request.
+        // Keep the text parts, drop the images.
+        if m.get("role").and_then(|r| r.as_str()) == Some("tool") {
+            if let Some(Value::Array(parts)) = m.get("content") {
+                let text_parts: Vec<Value> = parts
+                    .iter()
+                    .filter(|p| p.get("type").and_then(|t| t.as_str()) == Some("text"))
+                    .cloned()
+                    .collect();
+                m["content"] = if text_parts.is_empty() {
+                    Value::String(String::new())
+                } else if text_parts.len() == 1 {
+                    text_parts[0]["text"].clone()
+                } else {
+                    Value::Array(text_parts)
+                };
+            }
+        }
         // Drop effectively-empty assistant turns (cancelled generations,
         // reasoning-only turns whose reasoning was just stripped): strict
         // providers 400 on content-less messages, and they carry no signal
@@ -285,6 +304,7 @@ pub fn decode_chunk(payload: &str) -> Vec<NormalizedEvent> {
                         if !r.is_empty() {
                             events.push(NormalizedEvent::Reasoning(r.to_string()));
                             reasoning_hit = true;
+                            break;
                         }
                     }
                 }
@@ -378,7 +398,9 @@ pub async fn simple_completion(
         .await
         .map_err(|e| anyhow::anyhow!("request failed: {}", e))?;
     let status = resp.status();
-    let text = resp.text().await.unwrap_or_default();
+    let text = crate::web::read_body_capped(resp, 4 * 1024 * 1024)
+        .await
+        .unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
             "{} — {}",
@@ -415,7 +437,9 @@ pub async fn list_models(
         .await
         .map_err(|e| anyhow::anyhow!("models request failed: {}", e))?;
     let status = resp.status();
-    let text = resp.text().await.unwrap_or_default();
+    let text = crate::web::read_body_capped(resp, 4 * 1024 * 1024)
+        .await
+        .unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
             "{} — {}",

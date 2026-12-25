@@ -1015,7 +1015,13 @@ pub async fn delete_model(model_id: String, state: State<'_, AppState>) -> Resul
 /// before any "-00001-of-00002" shard suffix).
 fn sanitize_model_base_name(raw: &str) -> Result<String, String> {
     let mut s = raw.trim().to_string();
-    if s.len() >= 5 && s[s.len() - 5..].eq_ignore_ascii_case(".gguf") {
+    // get() instead of indexing: a multibyte tail would make len-5 a
+    // non-char-boundary and panic on user input.
+    if s.len() >= 5
+        && s.get(s.len() - 5..)
+            .map(|t| t.eq_ignore_ascii_case(".gguf"))
+            .unwrap_or(false)
+    {
         s.truncate(s.len() - 5);
     }
     // A pasted full filename may still carry the "-00001-of-00002" shard

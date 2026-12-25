@@ -435,7 +435,12 @@ impl ApiClient {
                     .await
                     .map_err(|e| anyhow::anyhow!("request failed: {}", e))?;
                 let status = resp.status();
-                let text = resp.text().await.unwrap_or_default();
+                // Non-streaming completions are small (bounded by
+                // max_tokens) — cap anyway so a misbehaving endpoint
+                // cannot exhaust memory.
+                let text = crate::web::read_body_capped(resp, 2 * 1024 * 1024)
+                    .await
+                    .unwrap_or_default();
                 if !status.is_success() {
                     return Err(anyhow::anyhow!(
                         "{} — {}",
@@ -596,7 +601,11 @@ impl ApiClient {
                 .get(reqwest::header::RETRY_AFTER)
                 .and_then(|v| v.to_str().ok())
                 .and_then(|v| v.parse::<u64>().ok());
-            let text = resp.text().await.unwrap_or_default();
+            // Error bodies are only inspected for a short message — cap the
+            // read so a hostile/buggy endpoint cannot stream unbounded data.
+            let text = crate::web::read_body_capped(resp, 256 * 1024)
+                .await
+                .unwrap_or_default();
             let code = status.as_u16();
             let retryable = matches!(code, 429 | 500 | 502 | 503 | 504);
             if retryable && attempt < MAX_ATTEMPTS {

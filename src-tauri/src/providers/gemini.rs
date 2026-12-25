@@ -169,18 +169,34 @@ pub fn translate_messages(messages: &[Value], continuation: bool) -> (String, Ve
                     .get(tool_call_id)
                     .cloned()
                     .unwrap_or_else(|| "tool_result".to_string());
-                let content = text_of_content(msg.get("content").unwrap_or(&Value::Null));
-                // Gemini wants the functionResponse in a user turn.
-                push_content(
-                    &mut contents,
-                    "user",
-                    vec![json!({
-                        "functionResponse": {
-                            "name": name,
-                            "response": {"result": content}
+                let raw_content = msg.get("content").unwrap_or(&Value::Null);
+                let content = text_of_content(raw_content);
+                let mut parts = vec![json!({
+                    "functionResponse": {
+                        "name": name,
+                        "response": {"result": content}
+                    }
+                })];
+                // Multimodal tool results (capture_screen): Gemini cannot
+                // inline images inside functionResponse, but the user turn
+                // accepts inlineData parts alongside it.
+                if let Value::Array(arr) = raw_content {
+                    for part in arr {
+                        if part.get("type").and_then(|t| t.as_str()) == Some("image_url") {
+                            let url = part
+                                .pointer("/image_url/url")
+                                .and_then(|u| u.as_str())
+                                .unwrap_or("");
+                            if let Some((mime, data)) = parse_data_image_url(url) {
+                                parts.push(json!({
+                                    "inlineData": {"mimeType": mime, "data": data}
+                                }));
+                            }
                         }
-                    })],
-                );
+                    }
+                }
+                // Gemini wants the functionResponse in a user turn.
+                push_content(&mut contents, "user", parts);
             }
             _ => {}
         }
@@ -511,7 +527,9 @@ pub async fn simple_completion(
         .await
         .map_err(|e| anyhow::anyhow!("request failed: {}", e))?;
     let status = resp.status();
-    let text = resp.text().await.unwrap_or_default();
+    let text = crate::web::read_body_capped(resp, 4 * 1024 * 1024)
+        .await
+        .unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
             "{} — {}",
@@ -548,7 +566,9 @@ pub async fn list_models(
         .await
         .map_err(|e| anyhow::anyhow!("models request failed: {}", e))?;
     let status = resp.status();
-    let text = resp.text().await.unwrap_or_default();
+    let text = crate::web::read_body_capped(resp, 4 * 1024 * 1024)
+        .await
+        .unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
             "{} — {}",

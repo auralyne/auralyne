@@ -218,13 +218,25 @@ pub fn translate_messages(messages: &[Value], continuation: bool) -> (String, Ve
                 out.push(json!({"role": "assistant", "content": blocks}));
             }
             "tool" => {
-                // tool_result block inside a user turn.
+                // tool_result block inside a user turn. Multimodal results
+                // (e.g. capture_screen screenshots) keep their image parts:
+                // content becomes an array of Anthropic content blocks.
                 let tool_use_id = msg
                     .get("tool_call_id")
                     .and_then(|v| v.as_str())
                     .unwrap_or("")
                     .to_string();
-                let content = text_of_content(msg.get("content").unwrap_or(&Value::Null));
+                let raw_content = msg.get("content").unwrap_or(&Value::Null);
+                let content = if raw_content.is_array() {
+                    let blocks = content_to_blocks(raw_content);
+                    if blocks.is_empty() {
+                        json!("")
+                    } else {
+                        json!(blocks)
+                    }
+                } else {
+                    json!(text_of_content(raw_content))
+                };
                 pending_tool_results.push(json!({
                     "type": "tool_result",
                     "tool_use_id": tool_use_id,
@@ -566,7 +578,9 @@ pub async fn simple_completion(
         .await
         .map_err(|e| anyhow::anyhow!("request failed: {}", e))?;
     let status = resp.status();
-    let text = resp.text().await.unwrap_or_default();
+    let text = crate::web::read_body_capped(resp, 4 * 1024 * 1024)
+        .await
+        .unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
             "{} — {}",
@@ -605,7 +619,9 @@ pub async fn list_models(
         .await
         .map_err(|e| anyhow::anyhow!("models request failed: {}", e))?;
     let status = resp.status();
-    let text = resp.text().await.unwrap_or_default();
+    let text = crate::web::read_body_capped(resp, 4 * 1024 * 1024)
+        .await
+        .unwrap_or_default();
     if !status.is_success() {
         return Err(anyhow::anyhow!(
             "{} — {}",

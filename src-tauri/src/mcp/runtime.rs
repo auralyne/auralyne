@@ -500,7 +500,13 @@ async fn parse_http_response(resp: reqwest::Response) -> Result<Value> {
         bail!("MCP SSE stream ended without a JSON-RPC response");
     }
 
-    let v: Value = resp.json().await.context("MCP HTTP response is not JSON")?;
+    // Bound the body: a remote MCP endpoint could otherwise stream an
+    // unbounded response into memory. 64 MiB is far beyond any legitimate
+    // tools/list or tools/call payload.
+    let text = crate::web::read_body_capped(resp, 64 * 1024 * 1024)
+        .await
+        .context("MCP HTTP body read failed")?;
+    let v: Value = serde_json::from_str(&text).context("MCP HTTP response is not JSON")?;
     Ok(v)
 }
 
@@ -547,7 +553,9 @@ async fn rpc_http(
         }
         if !resp.status().is_success() {
             let status = resp.status();
-            let text = resp.text().await.unwrap_or_default();
+            let text = crate::web::read_body_capped(resp, 256 * 1024)
+                .await
+                .unwrap_or_default();
             // Some providers are known to answer non-2xx statuses
             // (403/400) while still carrying a valid JSON-RPC payload in
             // the body — e.g. tools/list comes back as 403 + result. Try
@@ -675,7 +683,9 @@ impl SseTransport {
         let resp = req.send().await.context("MCP SSE connect failed")?;
         if !resp.status().is_success() {
             let status = resp.status();
-            let text = resp.text().await.unwrap_or_default();
+            let text = crate::web::read_body_capped(resp, 256 * 1024)
+                .await
+                .unwrap_or_default();
             bail!("MCP SSE {} — {}", status, &text[..text.len().min(300)]);
         }
         let mut stream = resp.bytes_stream();
@@ -709,11 +719,16 @@ impl SseTransport {
         if buf.contains('\r') {
             *buf = buf.replace("\r\n", "\n");
         }
-        while let Some(pos) = buf.find("\n\n") {
-            let block: String = buf[..pos].to_string();
-            buf.drain(..pos + 2);
+        // Offset scan + single drain: draining per event memmoved the whole
+        // remaining buffer for every SSE event.
+        let mut start = 0usize;
+        while let Some(pos) = buf[start..].find("\n\n") {
+            let abs = start + pos;
+            let block: String = buf[start..abs].to_string();
             self.handle_event(&block).await;
+            start = abs + 2;
         }
+        buf.drain(..start);
     }
 
     async fn handle_event(&self, block: &str) {
@@ -783,7 +798,9 @@ async fn sse_post(t: &Arc<SseTransport>, body: &Value) -> Result<()> {
     let resp = req.send().await.context("MCP SSE POST failed")?;
     if !resp.status().is_success() {
         let status = resp.status();
-        let text = resp.text().await.unwrap_or_default();
+        let text = crate::web::read_body_capped(resp, 256 * 1024)
+            .await
+            .unwrap_or_default();
         bail!("MCP SSE POST {} — {}", status, &text[..text.len().min(300)]);
     }
     Ok(())
@@ -1423,18 +1440,44 @@ pub async fn call_tool(connector_id: &str, tool: &str, args: &Value) -> Result<S
         // them ground truth lets them self-correct on the next iteration.
         let mut sent = serde_json::to_string(args).unwrap_or_else(|_| "?".into());
         if sent.len() > 600 {
-            sent.truncate(600);
+            let mut end = 600;
+            while !sent.is_char_boundary(end) {
+                end -= 1;
+            }
+            sent.truncate(end);
             sent.push('…');
+        }
+        let mut err_detail = extract_text(&resp).unwrap_or_else(|| "?".into());
+        if err_detail.len() > 8 * 1024 {
+            let mut end = 8 * 1024;
+            while !err_detail.is_char_boundary(end) {
+                end -= 1;
+            }
+            err_detail.truncate(end);
+            err_detail.push('…');
         }
         bail!(
             "MCP tool reported error: {} | Arguments you sent: {} — these are the EXACT values from your call; compare them character-by-character with the user's message and retry with the exact user-provided values.",
-            extract_text(&resp).unwrap_or_else(|| "?".into()),
+            err_detail,
             sent
         );
     }
-    Ok(extract_text(&resp).unwrap_or_else(|| {
+    let mut text = extract_text(&resp).unwrap_or_else(|| {
         serde_json::to_string(&resp).unwrap_or_else(|_| "null".into())
-    }))
+    });
+    // Tool results feed the model's context (which is orders of magnitude
+    // smaller than any sane MCP payload) — cap the materialized string so
+    // a runaway server cannot flood memory before truncate_tool_result runs.
+    const MAX_TOOL_TEXT: usize = 2 * 1024 * 1024;
+    if text.len() > MAX_TOOL_TEXT {
+        let mut end = MAX_TOOL_TEXT;
+        while !text.is_char_boundary(end) {
+            end -= 1;
+        }
+        text.truncate(end);
+        text.push_str("\n[… MCP tool result truncated at 2 MiB …]");
+    }
+    Ok(text)
 }
 
 /// Concatenate `content[].text` items of a tools/call result.

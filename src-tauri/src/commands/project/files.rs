@@ -2,8 +2,15 @@ use super::*;
 use crate::core::AppState;
 use std::collections::HashSet;
 use std::fs;
+use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
 use tauri::State;
+
+/// Per-file and total caps for text searches: a match-heavy file (or a
+/// project-wide hit) must not build an unbounded Vec of line strings that
+/// then gets serialized into the model's context.
+const SEARCH_MAX_MATCHES_PER_FILE: usize = 200;
+const SEARCH_MAX_RESULT_FILES: usize = 300;
 
 #[tauri::command]
 pub async fn list_files(
@@ -137,21 +144,86 @@ pub async fn read_file(
         .map_err(|_| format!("Extraction of '{}' timed out (60s)", relative_path))?
         .map_err(|e| format!("Extraction task failed for '{}': {}", relative_path, e))?
         .map_err(|e| format!("Cannot extract '{}': {}", relative_path, e))?;
-        let header = format!(
-            "Document: {}\nFormat: .{} (extracted text)\nTotal lines: {}\n\n",
-            relative_path,
-            ext,
-            extracted.lines().count()
+        // Chunk large extractions like the executor read_file path: a bare
+        // read must not flood the context with the whole document.
+        const DOC_CHUNK_LINES: usize = 500;
+        let total_lines = crate::edit_engine::line_count(&extracted);
+        let (eff_start, eff_end, truncated_doc) = match (line_start, line_end) {
+            (None, None) if total_lines > DOC_CHUNK_LINES => {
+                (Some(1), Some(DOC_CHUNK_LINES), true)
+            }
+            _ => (line_start, line_end, false),
+        };
+        let mut out = format!(
+            "Document: {}\nFormat: .{} (extracted text)\n",
+            relative_path, ext
         );
-        return Ok(format!("{}{}", header, extracted));
+        let view = crate::edit_engine::numbered_view(
+            &extracted,
+            &relative_path,
+            eff_start,
+            eff_end,
+        )?;
+        out.push_str(&view);
+        if truncated_doc {
+            out.push_str(&format!(
+                "\n[Document continues: {} more line(s) not shown. Call read_file again with line_start={} to read the next chunk, or use search_in_files to locate a specific passage first.]\n",
+                total_lines.saturating_sub(DOC_CHUNK_LINES),
+                DOC_CHUNK_LINES + 1
+            ));
+        }
+        return Ok(out);
+    }
+
+    // Guard the read itself: read_to_string materializes the whole file.
+    if fs::metadata(&full_path)
+        .map(|m| m.len() > 256 * 1024 * 1024)
+        .unwrap_or(false)
+    {
+        return Err(format!(
+            "File too large to read into context (>256MB): {}. Use search_in_files to locate a passage or outline_file for symbols.",
+            relative_path
+        ));
     }
 
     // Read file content
     let content =
         fs::read_to_string(&full_path).map_err(|e| format!("Failed to read file: {}", e))?;
 
-    // Return numbered view (1-based inclusive line_start/line_end)
-    crate::edit_engine::numbered_view(&content, &relative_path, line_start, line_end)
+    // Chunked reads, same policy as the executor path: a bare read_file on
+    // a huge file used to return EVERY line numbered, flooding the context.
+    const TEXT_CHUNK_LINES: usize = 600;
+    const MAX_RETURN_LINES: usize = 2000;
+    let total_lines = crate::edit_engine::line_count(&content);
+    let (eff_start, eff_end) = match (line_start, line_end) {
+        (None, None) if total_lines > TEXT_CHUNK_LINES => {
+            (Some(1), Some(TEXT_CHUNK_LINES))
+        }
+        (Some(s), e) => {
+            let requested = e.unwrap_or(total_lines);
+            let capped = s.saturating_add(MAX_RETURN_LINES - 1).min(total_lines);
+            (Some(s), Some(requested.min(capped)))
+        }
+        (None, Some(e)) => (Some(1), Some(e.min(MAX_RETURN_LINES).min(total_lines))),
+        // Small file, no range: return it whole, as before.
+        (None, None) => (None, None),
+    };
+    let clamped = if line_start.is_none() && line_end.is_none() {
+        total_lines > TEXT_CHUNK_LINES
+    } else {
+        let requested_end = line_end.unwrap_or(total_lines).min(total_lines);
+        eff_end.map(|e| e < requested_end).unwrap_or(false)
+    };
+    let mut out =
+        crate::edit_engine::numbered_view(&content, &relative_path, eff_start, eff_end)?;
+    if clamped {
+        let next = eff_end.map(|e| e + 1).unwrap_or(1);
+        out.push_str(&format!(
+            "\n[Output capped. Call read_file again with line_start={} to continue.]\n",
+            next
+        ));
+    }
+    Ok(out)
 }
 
 #[tauri::command]
@@ -294,39 +366,46 @@ pub async fn search_text(
     let mut results = Vec::new();
 
     for file in files {
+        if results.len() >= SEARCH_MAX_RESULT_FILES {
+            break;
+        }
         let full_path = PathBuf::from(&project.root_path).join(&file.relative_path);
 
-        if let Ok(content) = fs::read_to_string(&full_path) {
-            let search_content = if case_sensitive {
-                content.clone()
-            } else {
-                content.to_lowercase()
+        // Stream line-by-line: read_to_string used to load every project
+        // file fully into memory (a 500 MB bundle would be read whole).
+        let fh = match fs::File::open(&full_path) {
+            Ok(f) => f,
+            Err(_) => continue,
+        };
+        let reader = BufReader::new(fh);
+        let mut matches: Vec<(usize, String)> = Vec::new();
+        let mut file_matched = false;
+
+        for (i, line_res) in reader.lines().enumerate() {
+            let line = match line_res {
+                Ok(l) => l,
+                // Invalid UTF-8 (binary file) or I/O error: stop this file.
+                Err(_) => break,
             };
-
-            if search_content.contains(&search_query) {
-                // Find line numbers
-                let lines: Vec<&str> = content.lines().collect();
-                let mut matches = Vec::new();
-
-                for (i, line) in lines.iter().enumerate() {
-                    let line_to_check = if case_sensitive {
-                        line.to_string()
-                    } else {
-                        line.to_lowercase()
-                    };
-                    if line_to_check.contains(&search_query) {
-                        matches.push((i + 1, line.to_string()));
-                    }
-                }
-
-                if !matches.is_empty() {
-                    results.push(serde_json::json!({
-                        "relative_path": file.relative_path,
-                        "file_name": file.file_name,
-                        "matches": matches,
-                    }));
+            let is_match = if case_sensitive {
+                line.contains(&search_query)
+            } else {
+                line.to_lowercase().contains(&search_query)
+            };
+            if is_match {
+                file_matched = true;
+                if matches.len() < SEARCH_MAX_MATCHES_PER_FILE {
+                    matches.push((i + 1, line));
                 }
             }
+        }
+
+        if file_matched && !matches.is_empty() {
+            results.push(serde_json::json!({
+                "relative_path": file.relative_path,
+                "file_name": file.file_name,
+                "matches": matches,
+            }));
         }
     }
 
@@ -355,26 +434,39 @@ pub async fn find_references(
     let mut results = Vec::new();
 
     for file in files {
+        if results.len() >= SEARCH_MAX_RESULT_FILES {
+            break;
+        }
         let full_path = PathBuf::from(&project.root_path).join(&file.relative_path);
 
-        if let Ok(content) = fs::read_to_string(&full_path) {
-            // Simple text-based reference search
-            let lines: Vec<&str> = content.lines().collect();
-            let mut matches = Vec::new();
+        // Stream line-by-line instead of read_to_string (unbounded memory
+        // on large files) and cap matches per file.
+        let fh = match fs::File::open(&full_path) {
+            Ok(f) => f,
+            Err(_) => continue,
+        };
+        let reader = BufReader::new(fh);
+        let mut matches: Vec<(usize, String)> = Vec::new();
 
-            for (i, line) in lines.iter().enumerate() {
-                if line.contains(&symbol) {
-                    matches.push((i + 1, line.to_string()));
+        for (i, line_res) in reader.lines().enumerate() {
+            let line = match line_res {
+                Ok(l) => l,
+                Err(_) => break,
+            };
+            // Simple text-based reference search
+            if line.contains(&symbol) {
+                if matches.len() < SEARCH_MAX_MATCHES_PER_FILE {
+                    matches.push((i + 1, line));
                 }
             }
+        }
 
-            if !matches.is_empty() {
-                results.push(serde_json::json!({
-                    "relative_path": file.relative_path,
-                    "file_name": file.file_name,
-                    "matches": matches,
-                }));
-            }
+        if !matches.is_empty() {
+            results.push(serde_json::json!({
+                "relative_path": file.relative_path,
+                "file_name": file.file_name,
+                "matches": matches,
+            }));
         }
     }
 

@@ -217,6 +217,17 @@ pub async fn apply_patch(
 
     let full_path = PathBuf::from(&project.root_path).join(&relative_path);
 
+    // Guard the read: read_to_string materializes the whole file.
+    if fs::metadata(&full_path)
+        .map(|m| m.len() > 256 * 1024 * 1024)
+        .unwrap_or(false)
+    {
+        return Err(format!(
+            "File too large to patch (>256MB): {}",
+            relative_path
+        ));
+    }
+
     // Read current content
     let current_content =
         fs::read_to_string(&full_path).map_err(|e| format!("Failed to read file: {}", e))?;
@@ -226,8 +237,19 @@ pub async fn apply_patch(
         return Err("Old content does not match current file content. File may have been modified externally.".to_string());
     }
 
-    // Apply patch (simple replacement)
-    let updated_content = current_content.replace(&old_content, &new_content);
+    // str::replace would rewrite EVERY occurrence — a patch must hit exactly
+    // one site. Ambiguous matches are rejected so the model can widen the
+    // context instead of silently editing unrelated locations.
+    let occurrences = current_content.matches(&old_content).count();
+    if occurrences > 1 {
+        return Err(format!(
+            "Old content matches {} locations in {} — include more surrounding context so the patch targets a single site.",
+            occurrences, relative_path
+        ));
+    }
+
+    // Apply patch (single replacement)
+    let updated_content = current_content.replacen(&old_content, &new_content, 1);
 
     // Write back through the file-safety layer: backup of the previous
     // version + atomic write + persistent history (restorable later).

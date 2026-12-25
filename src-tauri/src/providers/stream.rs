@@ -149,8 +149,10 @@ where
                 }
                 mark_first_token(&mut first_token_at);
                 content_chunks += 1;
-                callback(content.clone(), false);
+                // Accumulate first, then move `content` into the callback —
+                // avoids a full String clone per streamed token.
                 full_content.push_str(&content);
+                callback(content, false);
                 last_was_reasoning = false;
                 has_content_since_last_reasoning = true;
                 if full_content.len() >= last_loop_check + 300 {
@@ -284,7 +286,11 @@ where
         Some(episodes_str)
     };
 
-    let collected_tool_calls: Vec<StreamingToolCall> = tool_calls.into_values().collect();
+    // HashMap::into_values() order is random — sort by index so tool calls
+    // execute in the order the model emitted them (same as generate.rs).
+    let mut collected_tool_calls: Vec<StreamingToolCall> =
+        tool_calls.into_values().collect();
+    collected_tool_calls.sort_by_key(|c| c.index);
     if !collected_tool_calls.is_empty() {
         end_reason = GenerationEndReason::ToolCall;
     }
@@ -322,10 +328,21 @@ impl SseFramer {
     /// `saw_done` flips true once `[DONE]` (or stream end) is reached.
     pub fn feed(&mut self, chunk: &[u8]) -> Vec<String> {
         self.buf.extend_from_slice(chunk);
+        // SSE events are small JSON payloads — an unterminated line past
+        // this size means a broken/malicious stream; stop buffering it.
+        const MAX_LINE: usize = 8 * 1024 * 1024;
+        if self.buf.len() > MAX_LINE && !self.buf.contains(&b'\n') {
+            self.done = true;
+            self.buf.clear();
+            return Vec::new();
+        }
         let mut out = Vec::new();
-        while let Some(nl) = self.buf.iter().position(|&b| b == b'\n') {
-            let raw: Vec<u8> = self.buf.drain(..=nl).collect();
-            let line = String::from_utf8_lossy(&raw);
+        // Scan with an offset and drain once at the end: draining per line
+        // memmoves the whole remaining buffer for every SSE line.
+        let mut start = 0usize;
+        while let Some(rel) = self.buf[start..].iter().position(|&b| b == b'\n') {
+            let nl = start + rel;
+            let line = String::from_utf8_lossy(&self.buf[start..=nl]);
             let line = line.trim_end();
             if let Some(payload) = line.strip_prefix("data:") {
                 let payload = payload.trim_start();
@@ -338,7 +355,9 @@ impl SseFramer {
             // `event:` lines, comments (`:`), empty lines: ignored here —
             // protocol decoders that need event types parse the raw line
             // via `feed_raw` instead.
+            start = nl + 1;
         }
+        self.buf.drain(..start);
         out
     }
 
@@ -347,10 +366,17 @@ impl SseFramer {
     /// name is empty for unnamed data lines.
     pub fn feed_named(&mut self, chunk: &[u8]) -> Vec<(String, String)> {
         self.buf.extend_from_slice(chunk);
+        const MAX_LINE: usize = 8 * 1024 * 1024;
+        if self.buf.len() > MAX_LINE && !self.buf.contains(&b'\n') {
+            self.done = true;
+            self.buf.clear();
+            return Vec::new();
+        }
         let mut out = Vec::new();
-        while let Some(nl) = self.buf.iter().position(|&b| b == b'\n') {
-            let raw: Vec<u8> = self.buf.drain(..=nl).collect();
-            let line = String::from_utf8_lossy(&raw);
+        let mut start = 0usize;
+        while let Some(rel) = self.buf[start..].iter().position(|&b| b == b'\n') {
+            let nl = start + rel;
+            let line = String::from_utf8_lossy(&self.buf[start..=nl]);
             let line = line.trim_end();
             if let Some(ev) = line.strip_prefix("event:") {
                 // Stash pending event name — handled by caller keeping state.
@@ -364,7 +390,9 @@ impl SseFramer {
                     out.push((String::new(), payload.to_string()));
                 }
             }
+            start = nl + 1;
         }
+        self.buf.drain(..start);
         out
     }
 

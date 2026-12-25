@@ -6,7 +6,6 @@ use crate::web::types::{
 };
 use anyhow::Result;
 use chrono::Utc;
-use reqwest::Client;
 
 pub async fn inspect_website(
     request: InspectWebsiteRequest,

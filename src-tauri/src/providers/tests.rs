@@ -225,7 +225,8 @@ fn openai_reasoning_sources_are_not_duplicated() {
         .count();
     assert_eq!(count, 1);
 
-    // reasoning_content wins over reasoning when both are present.
+    // reasoning_content wins over reasoning when both are present —
+    // emitting both would stream every thought twice.
     let events = decode_openai(
         &json!({"choices": [{"delta": {
             "reasoning_content": "deepseek style",
@@ -240,7 +241,7 @@ fn openai_reasoning_sources_are_not_duplicated() {
             _ => None,
         })
         .collect();
-    assert_eq!(texts, vec!["deepseek style", "other"]);
+    assert_eq!(texts, vec!["deepseek style"]);
 }
 
 #[test]

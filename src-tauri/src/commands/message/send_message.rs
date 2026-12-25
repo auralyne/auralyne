@@ -1796,6 +1796,19 @@ You have full agent access on the user's machine: read, create, modify and delet
         // re-guessing instead of using the results it already received.
         let mut last_tool_signature: Option<String> = None;
         let mut identical_call_streak: u32 = 0;
+        // Reasoning retention mirrors the DB-side rule: only the NEWEST
+        // assistant message keeps reasoning_content. Intermediate
+        // tool-loop messages used to accumulate every iteration's full
+        // reasoning — resent to the model on every subsequent call (the
+        // largest token consumer in long agentic runs).
+        let mut reasoning_msg_idx: Option<usize> = chat_messages
+            .iter()
+            .rposition(|m| {
+                m.get("reasoning_content")
+                    .and_then(|r| r.as_str())
+                    .map(|s| !s.is_empty())
+                    .unwrap_or(false)
+            });
 
         loop {
             iteration += 1;
@@ -2406,6 +2419,16 @@ You have full agent access on the user's machine: read, create, modify and delet
             if let Some(r) = reasoning.as_deref().filter(|r| !r.trim().is_empty()) {
                 assistant_tool_msg["reasoning_content"] =
                     serde_json::Value::String(plain_reasoning_text(r));
+            }
+            // Strip reasoning from the previous newest assistant message —
+            // only the latest one is kept (same policy as DB-loaded history).
+            if let Some(idx) = reasoning_msg_idx.take() {
+                if let Some(obj) = chat_messages.get_mut(idx).and_then(|m| m.as_object_mut()) {
+                    obj.remove("reasoning_content");
+                }
+            }
+            if assistant_tool_msg.get("reasoning_content").is_some() {
+                reasoning_msg_idx = Some(chat_messages.len());
             }
             chat_messages.push(assistant_tool_msg);
 

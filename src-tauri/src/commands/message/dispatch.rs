@@ -64,12 +64,23 @@ pub(crate) async fn dispatch_tool_call(
                 Ok(files) => {
                     // Return compact deduplicated paths only - full ProjectFile
                     // structs waste thousands of prompt tokens on every turn.
+                    // Cap the listing: a huge project would otherwise serialize
+                    // tens of thousands of paths into one tool result.
+                    const MAX_LISTED_FILES: usize = 5000;
                     let mut seen = std::collections::HashSet::new();
-                    let paths: Vec<String> = files
+                    let total = files.len();
+                    let mut paths: Vec<String> = files
                         .iter()
+                        .take(MAX_LISTED_FILES)
                         .map(|f| f.relative_path.replace('\\', "/"))
                         .filter(|p| seen.insert(p.clone()))
                         .collect();
+                    if total > MAX_LISTED_FILES {
+                        paths.push(format!(
+                            "[… {} more file(s) not shown — use path_filter or extension_filter to narrow …]",
+                            total - MAX_LISTED_FILES
+                        ));
+                    }
                     serde_json::to_string_pretty(&paths)
                         .unwrap_or_else(|_| "Failed to serialize files".to_string())
                 }

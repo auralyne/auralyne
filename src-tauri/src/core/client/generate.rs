@@ -779,12 +779,25 @@ impl LlamaClient {
             chunk_count += 1;
 
             sse_buf.extend_from_slice(&chunk);
-            let mut lines_batch: Vec<String> = Vec::new();
-            while let Some(nl) = sse_buf.iter().position(|&b| b == b'\n') {
-                let raw: Vec<u8> = sse_buf.drain(..=nl).collect();
-                let line = String::from_utf8_lossy(&raw);
-                lines_batch.push(line.trim_end().to_string());
+            // A single SSE line should never approach this size — llama.cpp
+            // events are small JSON objects. Guards against an unterminated
+            // line growing the buffer without bound.
+            if sse_buf.len() > 8 * 1024 * 1024 {
+                return Err(anyhow::anyhow!(
+                    "llama-server sent an oversized SSE event (>8 MiB without newline)"
+                ));
             }
+            let mut lines_batch: Vec<String> = Vec::new();
+            // Offset scan + single drain: draining per line memmoved the
+            // whole remaining buffer for every SSE line.
+            let mut start = 0usize;
+            while let Some(rel) = sse_buf[start..].iter().position(|&b| b == b'\n') {
+                let nl = start + rel;
+                let line = String::from_utf8_lossy(&sse_buf[start..=nl]);
+                lines_batch.push(line.trim_end().to_string());
+                start = nl + 1;
+            }
+            sse_buf.drain(..start);
 
             // Parse SSE format (data: {...})
             for line in &lines_batch {

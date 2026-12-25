@@ -327,6 +327,7 @@ export class AutoscrollMethods {
             // stream block — its DOM node is still connected in the chat
             // history, so only an explicit lifecycle reset drops it.
             this._streamBlock = null;
+            this._thinkingMsg = null;
         } else {
             // Generation over: flush the throttled stream renderer so no
             // trailing chunks are lost, then every thinking preview

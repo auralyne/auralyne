@@ -53,16 +53,27 @@ export class ThinkingMethods {
             return;
         }
 
-        const messagesContent = document.getElementById('messages-content');
-        if (!messagesContent) return;
-        let lastMessage = messagesContent.querySelector('.message.assistant:last-child');
-        if (!lastMessage) {
-            this.addMessageToUI('assistant', '');
-            lastMessage = messagesContent.querySelector('.message.assistant:last-child');
-            if (!lastMessage) return;
+        // Cache the target message/contentDiv: the querySelector scans
+        // ran per thinking token and were O(DOM) each. Invalidated in
+        // setGenerating(true) — a new response always gets a fresh bubble.
+        let contentDiv = null;
+        const tmsg = this._thinkingMsg;
+        if (tmsg && tmsg.message.isConnected && tmsg.contentDiv.isConnected) {
+            contentDiv = tmsg.contentDiv;
+        } else {
+            const messagesContent = document.getElementById('messages-content');
+            if (!messagesContent) return;
+            let lastMessage = messagesContent.querySelector('.message.assistant:last-child');
+            if (!lastMessage) {
+                this.addMessageToUI('assistant', '');
+                lastMessage = messagesContent.querySelector('.message.assistant:last-child');
+                if (!lastMessage) return;
+            }
+            const cd = lastMessage.querySelector('.message-content');
+            if (!cd) return;
+            contentDiv = cd;
+            this._thinkingMsg = { message: lastMessage, contentDiv: cd };
         }
-        const contentDiv = lastMessage.querySelector('.message-content');
-        if (!contentDiv) return;
         this.ensureStreamMarker(contentDiv);
         // The working indicator must exist BEFORE the thinking block is
         // inserted: both anchor to the stream marker, so the indicator
@@ -90,7 +101,9 @@ export class ThinkingMethods {
         blk.raw += text;
         // Bound the rendered source: the preview only ever shows the tail,
         // so keeping the last ~20k chars is plenty and caps markdown cost.
-        if (blk.raw.length > 20000) blk.raw = blk.raw.slice(-20000);
+        // Slice at 2x the cap so the O(n) copy runs once per ~20k chars
+        // instead of on every single chunk past the threshold.
+        if (blk.raw.length > 40000) blk.raw = blk.raw.slice(-20000);
         this._scheduleThinkingRender(blk);
     }
 

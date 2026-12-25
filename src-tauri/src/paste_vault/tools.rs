@@ -63,7 +63,16 @@ impl PasteVault {
         }
 
         let (cs, ce) = line_range_chars(&content, s, e);
-        let slice = &content[cs..ce];
+        let mut slice = &content[cs..ce];
+        // A single line can exceed MAX_READ_CHARS on its own — the shrink
+        // loop above cannot narrow below one line, so truncate here.
+        if slice.len() > MAX_READ_CHARS {
+            let mut end = MAX_READ_CHARS;
+            while !slice.is_char_boundary(end) {
+                end -= 1;
+            }
+            slice = &slice[..end];
+        }
         let mut out = String::with_capacity(slice.len() + 1024);
         out.push_str(&format!(
             "[PasteVault] paste_id=\"{}\" name=\"{}\" status={}\n",
