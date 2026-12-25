@@ -464,3 +464,21 @@ mod duplicate_tests {
         assert_eq!(db.get_messages(src).unwrap().len(), 3);
     }
 }
+
+impl Database {
+    /// Aggregate token usage for one conversation: completed inference
+    /// runs only. Returns (runs, prompt_tokens, generated_tokens).
+    pub fn conversation_token_stats(&self, conversation_id: i64) -> Result<(i64, i64, i64)> {
+        let conn = self.conn.lock().unwrap();
+        let row = conn.query_row(
+            "SELECT COUNT(*),
+                    COALESCE(SUM(prompt_tokens), 0),
+                    COALESCE(SUM(generated_tokens), 0)
+             FROM inference_metrics
+             WHERE conversation_id = ?1 AND status = 'completed'",
+            params![conversation_id],
+            |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, r.get::<_, i64>(2)?)),
+        )?;
+        Ok(row)
+    }
+}

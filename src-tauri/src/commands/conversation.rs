@@ -90,6 +90,35 @@ pub async fn duplicate_conversation(
         .map_err(|e| e.to_string())
 }
 
+#[derive(serde::Serialize)]
+pub struct ConversationStats {
+    pub messages: i64,
+    pub runs: i64,
+    pub prompt_tokens: i64,
+    pub generated_tokens: i64,
+}
+
+#[tauri::command]
+pub async fn get_conversation_stats(
+    conversation_id: i64,
+    state: State<'_, AppState>,
+) -> Result<ConversationStats, String> {
+    let db = state.db.as_ref();
+    let conv = db
+        .get_conversation(conversation_id)
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| "Conversation not found".to_string())?;
+    let (runs, prompt_tokens, generated_tokens) = db
+        .conversation_token_stats(conversation_id)
+        .map_err(|e| e.to_string())?;
+    Ok(ConversationStats {
+        messages: conv.message_count,
+        runs,
+        prompt_tokens,
+        generated_tokens,
+    })
+}
+
 #[tauri::command]
 pub async fn set_conversation_pinned(
     conversation_id: i64,

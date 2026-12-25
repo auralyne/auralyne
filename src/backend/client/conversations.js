@@ -35,6 +35,10 @@ async duplicateConversation(conversationId, title) {
     return await this.__TAURI__.invoke('duplicate_conversation', { conversationId, title });
 },
 
+async getConversationStats(conversationId) {
+    return await this.__TAURI__.invoke('get_conversation_stats', { conversationId });
+},
+
 async deleteAllConversations() {
     return await this.__TAURI__.invoke('delete_all_conversations');
 },

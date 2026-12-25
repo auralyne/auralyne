@@ -775,6 +775,21 @@ export class ConversationsMethods {
             this.renderConversationList();
         }, false, false, conversation.pinned);
 
+        addItem(t('Stats'), async () => {
+            try {
+                const s = await conversationService.stats(conversation.id);
+                const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+                notifications.info({
+                    title: conversation.title || t('Untitled'),
+                    message: t('{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens', {
+                        msgs: s.messages, runs: s.runs, pt: fmt(s.prompt_tokens), gt: fmt(s.generated_tokens)
+                    })
+                });
+            } catch (e) {
+                notifications.error({ title: t('Stats'), message: String(e) });
+            }
+        });
+
         addItem(t('Duplicate chat'), async () => {
             const copyTitle = `${conversation.title || t('Untitled')} (${t('copy')})`;
             const newId = await conversationService.duplicate(conversation.id, copyTitle);

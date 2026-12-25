@@ -1043,4 +1043,7 @@ export default {
     "Untitled": "बिना शीर्षक",
     "Copy as Markdown": "Markdown के रूप में कॉपी करें",
     "Scroll to bottom": "नीचे स्क्रॉल करें",
+    "Clear search": "खोज साफ़ करें",
+    "Stats": "आँकड़े",
+    "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens",
 };

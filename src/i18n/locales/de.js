@@ -1043,4 +1043,7 @@ export default {
     "Untitled": "Unbenannt",
     "Copy as Markdown": "Als Markdown kopieren",
     "Scroll to bottom": "Nach unten scrollen",
+    "Clear search": "Suche löschen",
+    "Stats": "Statistiken",
+    "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} Nachrichten · {runs} Generierungen · {pt} Prompt-Tokens · {gt} generierte Tokens",
 };

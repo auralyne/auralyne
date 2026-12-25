@@ -1043,4 +1043,7 @@ export default {
     "Untitled": "無題",
     "Copy as Markdown": "Markdownとしてコピー",
     "Scroll to bottom": "下へスクロール",
+    "Clear search": "検索をクリア",
+    "Stats": "統計",
+    "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} 件のメッセージ · {runs} 回の生成 · {pt} プロンプトトークン · {gt} 生成トークン",
 };

@@ -55,6 +55,10 @@ export class ConversationService {
         return await tauriClient.duplicateConversation(conversationId, title);
     }
 
+    async stats(conversationId) {
+        return await tauriClient.getConversationStats(conversationId);
+    }
+
     async generateTitle(conversationId) {
         return await tauriClient.generateConversationTitle(conversationId);
     }
