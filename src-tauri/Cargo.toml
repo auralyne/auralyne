@@ -93,3 +93,11 @@ custom-protocol = ["tauri/custom-protocol"]
 # with the two `proxy.method_call` sites annotated to return `()`.
 [patch.crates-io]
 screenshots = { path = "../vendor/screenshots" }
+
+# Client-side hot path (per-token SSE JSON parsing, tool-loop dispatch)
+# benefits from cross-crate inlining; the inference itself runs in the
+# external llama-server process, unaffected by this profile.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

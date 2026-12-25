@@ -74,6 +74,11 @@ pub struct LlamaClient {
     /// GGUF-embedded chat template, read lazily once per client. Drives
     /// thinking-effort kwargs (reasoning_effort) per request.
     pub chat_template: std::sync::OnceLock<Option<String>>,
+    /// Cached /props-derived capabilities. get_server_capabilities used to
+    /// refetch + reparse the whole /props payload (incl. the chat template)
+    /// on EVERY generation — including every tool-loop iteration. Props are
+    /// stable for a given server+model, so cache them; cleared on spawn.
+    pub capabilities_cache: Arc<TokioMutex<Option<ModelCapabilitiesDetailed>>>,
     /// Canonical path of the model the tracked llama-server child was
     /// spawned for. Lets a retry ADOPT an in-flight spawn (health poll
     /// only) instead of killing a server that is still legitimately
@@ -260,6 +265,7 @@ impl LlamaClient {
             vision_enabled: true,
             mtp_enabled: false,
             chat_template: std::sync::OnceLock::new(),
+            capabilities_cache: Arc::new(TokioMutex::new(None)),
             loading_target: Arc::new(TokioMutex::new(None)),
         }
     }

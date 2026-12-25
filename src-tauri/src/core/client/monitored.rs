@@ -22,6 +22,9 @@ impl LlamaClient {
             let mut stats = self.runtime_stats.lock().await;
             *stats = crate::system::LlamaRuntimeStats::default();
         }
+        // /props-derived capabilities may differ across spawns (runtime
+        // swap, mmproj attach) — drop the cached parse.
+        *self.capabilities_cache.lock().await = None;
 
         let server_path = find_llama_server(&self.llama_path).ok_or_else(|| {
             anyhow::anyhow!(
@@ -255,6 +258,16 @@ impl LlamaClient {
             self.perf_config.cache_type_v.clone(),
             "--poll".to_string(),
             self.perf_config.poll.to_string(),
+            // Single-user app: pin the slot count instead of llama-server's
+            // "-1 = auto". Auto sizing allocates KV for several slots —
+            // pure VRAM waste that can push layers back to CPU.
+            "--parallel".to_string(),
+            self.perf_config.n_slots.max(1).to_string(),
+            // Let the server reuse KV chunks when the prompt prefix shifts
+            // slightly (edited messages, injected date/context blocks,
+            // tool-loop re-asks) instead of re-prefilling from scratch.
+            "--cache-reuse".to_string(),
+            "256".to_string(),
             "--reasoning-format".to_string(),
             // "auto" lets llama.cpp detect the reasoning format from the model's
             // chat template (deepseek/<think> for Qwen, harmony channels for gpt-oss).
@@ -388,8 +401,28 @@ impl LlamaClient {
             args.extend(fit_args);
         }
 
+        // Redact the per-session API key everywhere args are printed or
+        // logged: the key authenticates to the localhost inference server.
+        // Mask the value after --api-key AND anything with our key prefix,
+        // so a format change can't leak it.
+        let mut redacted_args: Vec<String> = Vec::with_capacity(args.len());
+        let mut skip_next = false;
+        for a in &args {
+            if skip_next {
+                redacted_args.push("<redacted>".to_string());
+                skip_next = false;
+            } else if a == "--api-key" {
+                redacted_args.push(a.clone());
+                skip_next = true;
+            } else if a.starts_with("auralyne_") {
+                redacted_args.push("<redacted>".to_string());
+            } else {
+                redacted_args.push(a.clone());
+            }
+        }
+
         println!("[LLAMA] Spawning process...");
-        println!("[LLAMA] arguments: {:?}", args);
+        println!("[LLAMA] arguments: {:?}", redacted_args);
 
         // Persistent diagnostic log (GUI exe has no console): rotate at
         // 4 MiB, then record the spawn header so a failed load can be
@@ -408,14 +441,17 @@ impl LlamaClient {
                     "=== spawn {} model={} ===\nargs: {:?}",
                     chrono::Local::now().format("%Y-%m-%d %H:%M:%S"),
                     model_path_abs.display(),
-                    args
+                    redacted_args
                 ),
             );
         }
 
         let mut cmd = TokioCommand::new(&server_path);
         cmd.args(&args)
-            .stdout(Stdio::piped())
+            // stdout is NOT piped: an unread pipe fills its OS buffer and
+            // the child blocks forever on write (silent inference deadlock).
+            // stderr stays piped — it is drained by the reader task below.
+            .stdout(Stdio::null())
             .stderr(Stdio::piped());
         // No console window for the inference server — pipes carry
         // stdout/stderr, a visible shell would just be noise.

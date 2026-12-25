@@ -16,45 +16,80 @@ impl LlamaClient {
             println!("[LLAMA] Instantly killing PID: {}", pid);
             let _ = child.kill().await;
         }
-        #[cfg(target_os = "windows")]
-        {
-            use std::os::windows::process::CommandExt;
-            const CREATE_NO_WINDOW: u32 = 0x08000000;
-            let _ = std::process::Command::new("taskkill")
-                .args(&["/F", "/IM", "llama-server.exe", "/T"])
-                .creation_flags(CREATE_NO_WINDOW)
-                .output();
-        }
-        #[cfg(unix)]
-        {
-            // Exact process-name match, equivalent to taskkill /IM.
-            let _ = std::process::Command::new("pkill")
-                .args(["-x", llama_server_binary_name()])
-                .output();
-        }
+        // Sweep orphaned servers squatting on our port — but ONLY ones
+        // whose executable lives under our runtime tree. The old
+        // `taskkill /IM llama-server.exe` / `pkill -x` killed EVERY
+        // llama-server on the system, including foreign instances (LM
+        // Studio, a manual llama.cpp, another profile's runtime).
+        Self::kill_orphaned_llama_servers(&self.llama_path);
         tokio::time::sleep(tokio::time::Duration::from_millis(50)).await;
         Ok(())
     }
 
+    /// Kill llama-server processes whose exe path is inside `runtime_root`
+    /// (or its parent, to cover sibling runtime dirs like backup/versions).
+    /// Processes from other installs are left alone.
+    fn kill_orphaned_llama_servers(runtime_root: &std::path::Path) {
+        let canon = |p: &std::path::Path| {
+            std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf())
+        };
+        let root = canon(runtime_root);
+        let mut scope: Vec<std::path::PathBuf> = vec![root.clone()];
+        if let Some(parent) = root.parent() {
+            scope.push(parent.to_path_buf());
+        }
+        if scope.is_empty() {
+            return;
+        }
+        let mut sys = sysinfo::System::new();
+        sys.refresh_processes();
+        let wanted = llama_server_binary_name().to_lowercase();
+        for proc in sys.processes().values() {
+            if proc.name().to_lowercase() != wanted {
+                continue;
+            }
+            let exe = match proc.exe() {
+                Some(e) => canon(e),
+                None => continue,
+            };
+            if scope.iter().any(|s| exe.starts_with(s)) {
+                println!(
+                    "[LLAMA] Killing orphaned server PID {} ({})",
+                    proc.pid(),
+                    exe.display()
+                );
+                let _ = proc.kill();
+            }
+        }
+    }
+
 
     pub async fn get_model_info(&self) -> Result<String> {
-        let response = self
-            .client
-            .get(&format!("{}/props", self.base_url))
-            .header("Authorization", &format!("Bearer {}", self.api_key))
-            .send()
-            .await
-            .map_err(|e| anyhow::anyhow!("Failed to get model info: {}", e))?;
+        // Bounded: an unresponsive /props must not stall the per-message
+        // ensure_server_running path indefinitely.
+        let response = tokio::time::timeout(
+            std::time::Duration::from_secs(10),
+            self.client
+                .get(&format!("{}/props", self.base_url))
+                .header("Authorization", &format!("Bearer {}", self.api_key))
+                .send(),
+        )
+        .await
+        .map_err(|_| anyhow::anyhow!("GET /props timed out"))?
+        .map_err(|e| anyhow::anyhow!("Failed to get model info: {}", e))?;
 
         // A 401 here means a foreign llama-server is squatting on the port
         // (e.g. left over from a previous run with a different API key) —
         // surface it as an error so ensure_server_running replaces it
         // instead of reusing an incompatible server.
         let status = response.status();
-        let response_text = response
-            .text()
-            .await
-            .map_err(|e| anyhow::anyhow!("Failed to read response: {}", e))?;
+        let response_text = tokio::time::timeout(
+            std::time::Duration::from_secs(10),
+            response.text(),
+        )
+        .await
+        .map_err(|_| anyhow::anyhow!("GET /props body read timed out"))?
+        .map_err(|e| anyhow::anyhow!("Failed to read response: {}", e))?;
         if !status.is_success() {
             return Err(anyhow::anyhow!("GET /props failed: {}", status));
         }
@@ -170,6 +205,12 @@ impl LlamaClient {
     /// Get model capabilities from llama.cpp /props endpoint
     /// This provides authoritative capability data from the actually-loaded model
     pub async fn get_server_capabilities(&self) -> Result<Option<ModelCapabilitiesDetailed>> {
+        // Props are stable for a given server+model: cache the parsed
+        // result so tool-loop iterations don't refetch /props (which
+        // embeds the full chat template) on every generation.
+        if let Some(cached) = self.capabilities_cache.lock().await.clone() {
+            return Ok(Some(cached));
+        }
         // Bounded wait: while llama-server is still loading a large model
         // /props can stall for minutes — the file-based fallback in
         // get_model_capabilities answers instantly, so don't block on it.
@@ -190,10 +231,12 @@ impl LlamaClient {
 
                 if let Ok(json) = serde_json::from_str::<serde_json::Value>(&response_text) {
                     println!("[CAPABILITY] Parsing capabilities from /props");
-                    println!(
-                        "[CAPABILITY] Full /props response: {}",
-                        serde_json::to_string_pretty(&json).unwrap_or_default()
-                    );
+                    if std::env::var("AURALYNE_DEBUG_REQUEST").is_ok() {
+                        println!(
+                            "[CAPABILITY] Full /props response: {}",
+                            serde_json::to_string_pretty(&json).unwrap_or_default()
+                        );
+                    }
 
                     // Extract the chat template to check for enable_thinking support
                     let chat_template = json
@@ -431,11 +474,13 @@ impl LlamaClient {
                     println!("[CAPABILITY] Detection results - Vision: {:?} ({}), Thinking: {:?} ({}), Tools: {:?} ({})",
                              vision.status, vision_source, thinking.status, thinking_source, tools.status, tools_source);
 
-                    Ok(Some(ModelCapabilitiesDetailed {
+                    let caps = ModelCapabilitiesDetailed {
                         vision,
                         thinking,
                         tools,
-                    }))
+                    };
+                    *self.capabilities_cache.lock().await = Some(caps.clone());
+                    Ok(Some(caps))
                 } else {
                     println!("[CAPABILITY] Failed to parse /props JSON");
                     Ok(None)

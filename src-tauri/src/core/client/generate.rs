@@ -596,10 +596,15 @@ impl LlamaClient {
         );
         println!("[INFERENCE] ================================================");
 
-        println!(
-            "[Thinking] Full request body: {}",
-            serde_json::to_string_pretty(&request_body).unwrap_or_default()
-        );
+        // NOTE: this used to pretty-print the ENTIRE request body (full
+        // history + tool schemas, often hundreds of KB) on every request —
+        // pure debug noise that cost real CPU per generation.
+        if std::env::var("AURALYNE_DEBUG_REQUEST").is_ok() {
+            println!(
+                "[Thinking] Full request body: {}",
+                serde_json::to_string_pretty(&request_body).unwrap_or_default()
+            );
+        }
 
         // Reset stats so a failed/empty stream cannot replay the previous call's metrics
         *self.generation_stats.lock().await = None;
@@ -741,7 +746,9 @@ impl LlamaClient {
                         break;
                     }
 
-                    // Check for finish_reason in the response
+                    // Parse once: finish_reason/timings and the delta live in
+                    // the same event — parsing twice doubled the per-token
+                    // JSON cost on long generations.
                     if let Ok(json) = serde_json::from_str::<serde_json::Value>(json_str) {
                         if let Some(finish_reason) = json["choices"]
                             .get(0)
@@ -823,8 +830,9 @@ impl LlamaClient {
                                 }
                             }
                         }
-                    }
-                    if let Ok(json) = serde_json::from_str::<serde_json::Value>(json_str) {
+
+                        // Delta extraction reuses the same parsed event —
+                        // parsing twice doubled the per-token JSON cost.
                         if let Some(delta) = json["choices"].get(0).and_then(|c| c.get("delta")) {
                             // Handle tool calls (OpenAI-compatible format)
                             if let Some(tool_calls_delta) =
@@ -939,7 +947,8 @@ impl LlamaClient {
                             if let Some(content) = delta["content"].as_str() {
                                 if !content.is_empty() {
                                     content_chunks += 1;
-                                    println!("[CONTENT] CHUNK: '{}'", content);
+                                    // No per-token println: it formatted a
+                                    // string for every generated token.
                                     callback(content.to_string(), false); // false = regular content
                                     full_content.push_str(content);
                                     last_was_reasoning = false;
@@ -965,10 +974,16 @@ impl LlamaClient {
                     }
                 }
                 if abort_stream {
-                    // `reader` is dropped when this function returns, closing
-                    // the HTTP connection and cancelling the server-side slot.
                     break;
                 }
+            }
+            // The per-line break above only exits the `for`; without this
+            // check the while loop keeps consuming SSE chunks and the
+            // server keeps generating the repetitive garbage we tried to
+            // abort. Dropping `reader` here closes the HTTP connection and
+            // cancels the server-side slot.
+            if abort_stream {
+                break;
             }
         }
 
@@ -1140,16 +1155,20 @@ impl LlamaClient {
     }
 
     pub async fn health_check(&self) -> Result<bool> {
-        let response = self
-            .client
-            .get(&format!("{}/health", self.base_url))
-            .header("Authorization", &format!("Bearer {}", self.api_key))
-            .send()
-            .await;
+        // Bounded wait: a wedged-but-alive server (accepted TCP, never
+        // responds) must not hang ensure_server_running forever.
+        let response = tokio::time::timeout(
+            std::time::Duration::from_secs(5),
+            self.client
+                .get(&format!("{}/health", self.base_url))
+                .header("Authorization", &format!("Bearer {}", self.api_key))
+                .send(),
+        )
+        .await;
 
         match response {
-            Ok(resp) => Ok(resp.status().is_success()),
-            Err(_) => Ok(false),
+            Ok(Ok(resp)) => Ok(resp.status().is_success()),
+            _ => Ok(false),
         }
     }
 }
@@ -1166,19 +1185,27 @@ impl LlamaClient {
 /// at least 20 chars and contain at least 10 alphanumeric chars, which rules
 /// out legitimate short repeats (separators, `}\n` lines, lists).
 pub(crate) fn repetition_loop_cut(text: &str) -> Option<usize> {
-    const WINDOW_CHARS: usize = 2400;
     const MIN_PERIOD: usize = 20;
     const MIN_REPEATS: usize = 5;
     const MIN_UNIT_ALNUM: usize = 10;
+    // Only the tail can hold a *trailing* repetition cycle. Slicing a byte
+    // suffix keeps each check O(window) instead of O(full output) — the
+    // caller runs this every ~300 bytes of stream, so scanning the whole
+    // accumulated string made long generations quadratic.
+    const WINDOW_BYTES: usize = 16 * 1024; // ≥ 2400 chars even at 4 B/char
 
-    let chars: Vec<char> = text.chars().collect();
-    let n = chars.len();
-    if n < MIN_PERIOD * MIN_REPEATS + 100 {
+    // Byte offset of the window start, adjusted to a char boundary.
+    let mut suffix_start = text.len().saturating_sub(WINDOW_BYTES);
+    while suffix_start > 0 && !text.is_char_boundary(suffix_start) {
+        suffix_start += 1;
+    }
+    let suffix = &text[suffix_start..];
+
+    let chars: Vec<char> = suffix.chars().collect();
+    let m = chars.len();
+    if m < MIN_PERIOD * MIN_REPEATS + 100 {
         return None;
     }
-    let start = n.saturating_sub(WINDOW_CHARS);
-    let tail = &chars[start..];
-    let m = tail.len();
 
     let max_period = (m / MIN_REPEATS).min(800);
     for period in MIN_PERIOD..=max_period {
@@ -1186,8 +1213,8 @@ pub(crate) fn repetition_loop_cut(text: &str) -> Option<usize> {
         // are identical to the last one.
         let mut reps = 1usize;
         while reps < 64 && (reps + 1) * period <= m {
-            let prev = &tail[m - (reps + 1) * period..m - reps * period];
-            let curr = &tail[m - reps * period..m - (reps - 1) * period];
+            let prev = &chars[m - (reps + 1) * period..m - reps * period];
+            let curr = &chars[m - reps * period..m - (reps - 1) * period];
             if prev != curr {
                 break;
             }
@@ -1196,25 +1223,26 @@ pub(crate) fn repetition_loop_cut(text: &str) -> Option<usize> {
         if reps < MIN_REPEATS {
             continue;
         }
-        let unit: String = tail[m - period..m].iter().collect();
+        let unit: String = chars[m - period..m].iter().collect();
         if unit.chars().filter(|c| c.is_alphanumeric()).count() < MIN_UNIT_ALNUM {
             continue;
         }
         // Extend the run backwards: the cycle may have started well before
-        // the last `reps` blocks we counted (the window only holds 2400
-        // chars, but the loop can be much longer).
+        // the last `reps` blocks we counted (the window only holds the
+        // tail, but the loop can be much longer).
         let mut covered = reps * period;
-        while covered + period <= m && tail[m - covered - period..m - covered] == tail[m - period..m]
+        while covered + period <= m && chars[m - covered - period..m - covered] == chars[m - period..m]
         {
             covered += period;
         }
-        let cut_char_idx = start + (m - covered);
-        return Some(
-            text.char_indices()
-                .nth(cut_char_idx)
-                .map(|(b, _)| b)
-                .unwrap_or(text.len()),
-        );
+        // `m - covered` is a char index inside `suffix`; map it back to a
+        // byte offset in the original text.
+        let local_byte = suffix
+            .char_indices()
+            .nth(m - covered)
+            .map(|(b, _)| b)
+            .unwrap_or(suffix.len());
+        return Some(suffix_start + local_byte);
     }
     None
 }

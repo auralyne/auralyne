@@ -194,17 +194,23 @@ impl LlamaClient {
     }
 
     pub async fn count_chat_input_tokens(&self, request_body: &serde_json::Value) -> Result<usize> {
-        let response = self
-            .client
-            .post(&format!(
-                "{}/v1/chat/completions/input_tokens",
-                self.base_url
-            ))
-            .header("Authorization", &format!("Bearer {}", self.api_key))
-            .json(request_body)
-            .send()
-            .await
-            .map_err(|e| anyhow::anyhow!("Failed to count input tokens: {}", e))?;
+        // Bounded: tokenizing a huge prompt is fast, but a wedged server
+        // must not stall the whole generation path. Failure is non-fatal —
+        // callers treat Err as "preflight unavailable" and proceed.
+        let response = tokio::time::timeout(
+            std::time::Duration::from_secs(30),
+            self.client
+                .post(&format!(
+                    "{}/v1/chat/completions/input_tokens",
+                    self.base_url
+                ))
+                .header("Authorization", &format!("Bearer {}", self.api_key))
+                .json(request_body)
+                .send(),
+        )
+        .await
+        .map_err(|_| anyhow::anyhow!("Token count request timed out"))?
+        .map_err(|e| anyhow::anyhow!("Failed to count input tokens: {}", e))?;
         if !response.status().is_success() {
             return Err(anyhow::anyhow!(
                 "Token count request failed: {}",
