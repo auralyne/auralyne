@@ -18,22 +18,11 @@ pub(crate) async fn manage_context_budget_async(
         .filter(|r| *r == "system")
         .map(|_| messages[0].clone());
 
-    // Identify conversational messages (after system)
+    // Identify conversational messages (after system). The slice is only
+    // cloned if compaction actually runs — cloning the whole history on
+    // every send (and every tool-loop iteration) was pure waste when the
+    // prompt fits the budget.
     let conversational_start = if system_msg.is_some() { 1 } else { 0 };
-    let conversational: Vec<serde_json::Value> = if conversational_start < messages.len() {
-        messages[conversational_start..].to_vec()
-    } else {
-        vec![]
-    };
-
-    // Build request body for token counting (system + conversational)
-    let mut count_messages = Vec::new();
-    if let Some(sys) = &system_msg {
-        count_messages.push(sys.clone());
-    }
-    count_messages.extend(conversational.clone());
-
-    let request_body = build_token_count_request_body(&count_messages);
 
     // Probe the server ONCE before any token counting: llama-server
     // lazy-starts inside generate_stream, so at this point it is usually
@@ -46,23 +35,6 @@ pub(crate) async fn manage_context_budget_async(
         println!("[CONTEXT] llama-server not running - using token estimates for context budget");
     }
 
-    // Get exact token count from llama-server
-    let total_tokens = if server_online {
-        match engine.count_chat_input_tokens(&request_body).await {
-            Ok(tokens) => tokens,
-            Err(e) => {
-                println!(
-                    "[CONTEXT] WARNING: Failed to count tokens via llama-server: {}, using estimate",
-                    e
-                );
-                // Fallback to estimate
-                estimate_message_tokens(&count_messages)
-            }
-        }
-    } else {
-        estimate_message_tokens(&count_messages)
-    };
-
     // Calculate budget
     let context_length = engine.get_context_length();
     let budget = ContextBudget::calculate(
@@ -72,8 +44,6 @@ pub(crate) async fn manage_context_budget_async(
         0, // template tokens (approximate)
         config.clone(),
     );
-
-    budget.log_budget(total_tokens);
 
     // Adaptive rule: whatever context size the user picked, the prompt sent
     // to the model must stay within 2/3 of it - the last third is reserved
@@ -91,6 +61,46 @@ pub(crate) async fn manage_context_budget_async(
     let adaptive_cap = context_length.saturating_mul(2) / 3;
     let tools_tokens_estimate =
         estimate_tools_tokens(engine, &operation_mode, include_workspace_tools);
+
+    // Fast path: this runs on EVERY agentic tool-loop iteration, and the
+    // exact count tokenizes the whole history server-side. When even a
+    // pessimistic estimate (3x — covers residual tokenizer variance on
+    // emoji/dense scripts on top of the non-ASCII-aware estimate) fits
+    // under the cap, the exact round-trip cannot change the outcome:
+    // skip it entirely.
+    let est_total = estimate_message_tokens(messages);
+    let est_prompt = est_total + tools_tokens_estimate + 64;
+    if est_total.saturating_mul(3) + tools_tokens_estimate + 64 <= adaptive_cap {
+        budget.log_budget(est_total);
+        println!(
+            "[CONTEXT] Within adaptive budget (estimate {} <= {}), skipping exact token count",
+            est_prompt, adaptive_cap
+        );
+        return Ok(());
+    }
+
+    // Get exact token count from llama-server. The request body is only
+    // built here: json!() deep-clones the whole history, which the fast
+    // path above exists precisely to avoid on most iterations.
+    let total_tokens = if server_online {
+        let request_body = build_token_count_request_body(messages);
+        match engine.count_chat_input_tokens(&request_body).await {
+            Ok(tokens) => tokens,
+            Err(e) => {
+                println!(
+                    "[CONTEXT] WARNING: Failed to count tokens via llama-server: {}, using estimate",
+                    e
+                );
+                // Fallback to estimate
+                estimate_message_tokens(messages)
+            }
+        }
+    } else {
+        estimate_message_tokens(messages)
+    };
+
+    budget.log_budget(total_tokens);
+
     let counted_prompt_tokens = total_tokens + tools_tokens_estimate + 64;
     println!(
         "[CONTEXT] Adaptive cap (2/3 of {}): {} tokens (messages {}, tools+template {})",
@@ -113,6 +123,12 @@ pub(crate) async fn manage_context_budget_async(
     // -> final answer) and keep as many whole cycles as the real token budget
     // allows, newest first. The database always keeps the full history; only
     // the active context sent to llama-server is reduced here.
+    // Clone the conversational tail only now that compaction is certain.
+    let conversational: Vec<serde_json::Value> = if conversational_start < messages.len() {
+        messages[conversational_start..].to_vec()
+    } else {
+        vec![]
+    };
     let cycles = conversation_cycles::group_cycles(&conversational);
     if cycles.is_empty() {
         println!("[CONTEXT] No cycles to compact");

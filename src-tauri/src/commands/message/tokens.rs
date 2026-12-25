@@ -1,13 +1,23 @@
 use super::*;
 
-/// Estimate token count for a string (rough approximation: ~4 chars per token)
+/// Estimate token count for a string. ASCII runs ~4 chars/token; CJK,
+/// emoji and other non-ASCII text tokenize near 1 token/char, so they
+/// are counted separately instead of divided by 4 (which undercounted
+/// them ~4x and could skip needed compaction).
 pub(crate) fn estimate_tokens(text: &str) -> usize {
     if text.is_empty() {
         return 0;
     }
-    // Rough approximation: average token is ~4 characters
-    // This is a heuristic - actual tokenization depends on the model
-    (text.len() + 3) / 4
+    let mut ascii = 0usize;
+    let mut non_ascii = 0usize;
+    for c in text.chars() {
+        if c.is_ascii() {
+            ascii += 1;
+        } else {
+            non_ascii += 1;
+        }
+    }
+    (ascii + 3) / 4 + non_ascii
 }
 
 /// Estimate total tokens in a message array
