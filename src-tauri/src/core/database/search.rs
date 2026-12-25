@@ -391,3 +391,41 @@ mod tests {
         assert!(hits.is_empty());
     }
 }
+
+#[cfg(test)]
+mod pin_tests {
+    use super::*;
+
+    #[test]
+    fn pinned_conversations_sort_first() {
+        let db = Database::new(std::path::PathBuf::from(":memory:")).expect("db");
+        let c1 = db.create_conversation("first", "m").unwrap();
+        let c2 = db.create_conversation("second", "m").unwrap();
+        let c3 = db.create_conversation("third", "m").unwrap();
+        // Message activity makes c3 the most recent.
+        db.add_message(c3, "user", "hi", None).unwrap();
+
+        let all = db.get_conversations().unwrap();
+        assert_eq!(all[0].id, c3, "most recent first before pinning");
+
+        db.set_conversation_pinned(c1, true).unwrap();
+        let all = db.get_conversations().unwrap();
+        assert_eq!(all[0].id, c1, "pinned conversation must sort first");
+        assert!(all[0].pinned);
+        assert_eq!(all[1].id, c3, "recency preserved among unpinned");
+
+        db.set_conversation_pinned(c1, false).unwrap();
+        let all = db.get_conversations().unwrap();
+        assert_eq!(all[0].id, c3);
+        assert!(!all.iter().any(|c| c.pinned));
+
+        // Workspace chats honor the same ordering.
+        let ws = db.create_workspace("w", "", "", "", "").unwrap();
+        db.move_conversation_to_workspace(c2, Some(ws)).unwrap();
+        db.set_conversation_pinned(c2, true).unwrap();
+        let chats = db.get_workspace_chats(ws).unwrap();
+        assert_eq!(chats[0].id, c2);
+        assert!(chats[0].pinned);
+        let _ = c1;
+    }
+}

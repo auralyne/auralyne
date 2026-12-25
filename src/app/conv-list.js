@@ -55,6 +55,9 @@ export class ConvListMethods {
             if (conversation.workspace_id) {
                 item.classList.add('in-workspace');
             }
+            if (conversation.pinned) {
+                item.classList.add('pinned');
+            }
 
             const projectCount = conversation.project_count || 0;
             const fileCount = conversation.file_count || 0;
@@ -62,7 +65,7 @@ export class ConvListMethods {
 
             item.innerHTML = `
                 <div class="conversation-info">
-                    <div class="conversation-title">${this.escapeHtml(conversation.title || 'Untitled')}</div>
+                    <div class="conversation-title">${conversation.pinned ? `<svg class="conv-pin" viewBox="0 0 24 24" fill="currentColor" width="10" height="10" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .7 1.7L15 6.4V9l2 2v1H7v-1l2-2V6.4l-1.7-1.7A1 1 0 0 1 8 3h8Zm-2 11v4a1 1 0 0 1-2 0v-4h2Z"/></svg>` : ''}${this.escapeHtml(conversation.title || 'Untitled')}</div>
                     ${hasCounts ? `
                     <div class="conversation-meta">
                         ${projectCount > 0 ? `<span class="conv-meta-item" title="${t('{n} project(s) attached', { n: projectCount })}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>${projectCount}</span>` : ''}

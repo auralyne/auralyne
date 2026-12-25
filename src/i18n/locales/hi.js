@@ -1035,4 +1035,7 @@ export default {
     "External tool servers": "External tool servers",
     "always on": "हमेशा on",
     "Controls how much the assistant can do without asking. Applies from the next message.": "नियंत्रित करता है कि assistant बिना पूछे कितना कर सकता है। अगले message से लागू।",
+    "Pin chat": "Chat pin करें",
+    "Unpin chat": "Chat unpin करें",
+    "Pinned": "Pinned",
 };

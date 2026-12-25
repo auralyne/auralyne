@@ -27,6 +27,10 @@ async updateConversationModel(conversationId, model) {
     return await this.__TAURI__.invoke('update_conversation_model', { conversationId, model });
 },
 
+async setConversationPinned(conversationId, pinned) {
+    return await this.__TAURI__.invoke('set_conversation_pinned', { conversationId, pinned });
+},
+
 async deleteAllConversations() {
     return await this.__TAURI__.invoke('delete_all_conversations');
 },

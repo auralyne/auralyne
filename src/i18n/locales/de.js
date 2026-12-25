@@ -1035,4 +1035,7 @@ export default {
     "External tool servers": "Externe Tool-Server",
     "always on": "immer aktiv",
     "Controls how much the assistant can do without asking. Applies from the next message.": "Legt fest, wie viel der Assistent ohne Rückfrage tun darf. Gilt ab der nächsten Nachricht.",
+    "Pin chat": "Chat anheften",
+    "Unpin chat": "Chat lösen",
+    "Pinned": "Angeheftet",
 };

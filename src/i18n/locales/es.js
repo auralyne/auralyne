@@ -1035,4 +1035,7 @@ export default {
     "External tool servers": "Servidores de herramientas externos",
     "always on": "siempre activo",
     "Controls how much the assistant can do without asking. Applies from the next message.": "Controla cuánto puede hacer el asistente sin preguntar. Se aplica desde el próximo mensaje.",
+    "Pin chat": "Fijar chat",
+    "Unpin chat": "Desfijar chat",
+    "Pinned": "Fijado",
 };

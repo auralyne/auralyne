@@ -298,10 +298,11 @@ impl Database {
                       AND (pd.pending_conversation_id = c.id
                            OR EXISTS(SELECT 1 FROM paste_refs pr WHERE pr.paste_id = pd.id AND pr.conversation_id = c.id))) AS file_count,
                     c.workspace_id,
-                    (SELECT COUNT(*) FROM messages m WHERE m.conversation_id = c.id) AS message_count
+                    (SELECT COUNT(*) FROM messages m WHERE m.conversation_id = c.id) AS message_count,
+                    c.pinned
              FROM conversations c
              WHERE c.workspace_id = ?1
-             ORDER BY c.updated_at DESC",
+             ORDER BY c.pinned DESC, c.updated_at DESC",
         )?;
 
         let conversations = stmt
@@ -321,11 +322,22 @@ impl Database {
                     file_count: row.get(7).unwrap_or(0),
                     workspace_id: row.get(8).unwrap_or(None),
                     message_count: row.get(9).unwrap_or(0),
+                    pinned: row.get::<_, i64>(10).unwrap_or(0) != 0,
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;
 
         Ok(conversations)
+    }
+
+    /// Pin or unpin a conversation. Pinned chats sort first in the sidebar.
+    pub fn set_conversation_pinned(&self, id: i64, pinned: bool) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        conn.execute(
+            "UPDATE conversations SET pinned = ?1 WHERE id = ?2",
+            params![if pinned { 1 } else { 0 }, id],
+        )?;
+        Ok(())
     }
 
     /// Attach a conversation to a workspace, or detach it with `None`.

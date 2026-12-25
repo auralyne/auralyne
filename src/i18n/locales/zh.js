@@ -1035,4 +1035,7 @@ export default {
     "External tool servers": "外部工具服务器",
     "always on": "始终开启",
     "Controls how much the assistant can do without asking. Applies from the next message.": "控制助手无需询问即可执行的操作范围。从下一条消息起生效。",
+    "Pin chat": "置顶聊天",
+    "Unpin chat": "取消置顶",
+    "Pinned": "已置顶",
 };

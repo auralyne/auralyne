@@ -495,6 +495,18 @@ export class ComposerInputMethods {
             this.hideSkillMenu();
         });
         
+        // Ctrl+K / Cmd+K focuses the conversation search (GitHub-style).
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                const si = document.getElementById('search-input');
+                if (si) {
+                    e.preventDefault();
+                    si.focus();
+                    si.select();
+                }
+            }
+        });
+
         // Search input: instant title filter + debounced full-text search
         // over message content (backend FTS). Content matches are stored
         // as a Set of conversation ids and unioned with title matches.

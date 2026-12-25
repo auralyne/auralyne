@@ -1040,4 +1040,7 @@ export default {
     "This model supports vision but it is disabled. Enable it to send images.": "Ce modèle prend en charge la vision, mais elle est désactivée. Activez-la pour envoyer des images.",
     "The current model does not support image analysis.": "Le modèle actuel ne prend pas en charge l’analyse d’images.",
     "Select a multimodal model (e.g. Qwen2.5-VL) to attach images.": "Sélectionnez un modèle multimodal (par exemple, Qwen2.5-VL) pour joindre des images.",
+    "Pin chat": "Épingler le chat",
+    "Unpin chat": "Désépingler le chat",
+    "Pinned": "Épinglé",
 };

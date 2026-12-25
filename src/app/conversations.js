@@ -768,6 +768,13 @@ export class ConversationsMethods {
             return item;
         };
 
+        addItem(conversation.pinned ? t('Unpin chat') : t('Pin chat'), async () => {
+            const pinned = !conversation.pinned;
+            await conversationService.setPinned(conversation.id, pinned);
+            conversation.pinned = pinned;
+            this.renderConversationList();
+        }, false, false, conversation.pinned);
+
         addItem(t('Rename'), () => this.renameConversation(conversation));
 
         addSubmenu(t('Export'), '', async (sub) => {

@@ -47,6 +47,10 @@ export class ConversationService {
         return await tauriClient.updateConversationModel(conversationId, model);
     }
 
+    async setPinned(conversationId, pinned) {
+        return await tauriClient.setConversationPinned(conversationId, pinned);
+    }
+
     async generateTitle(conversationId) {
         return await tauriClient.generateConversationTitle(conversationId);
     }

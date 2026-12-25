@@ -78,6 +78,19 @@ pub async fn update_conversation_model(
 }
 
 #[tauri::command]
+pub async fn set_conversation_pinned(
+    conversation_id: i64,
+    pinned: bool,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    state
+        .db
+        .as_ref()
+        .set_conversation_pinned(conversation_id, pinned)
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 pub async fn delete_all_conversations(
     state: State<'_, AppState>,
 ) -> Result<usize, String> {

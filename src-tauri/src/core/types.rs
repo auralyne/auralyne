@@ -38,6 +38,10 @@ pub struct Conversation {
     /// Number of messages stored in this conversation (0 = empty chat)
     #[serde(default)]
     pub message_count: i64,
+    /// Pinned conversations sort first in the sidebar regardless of
+    /// recency.
+    #[serde(default)]
+    pub pinned: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]

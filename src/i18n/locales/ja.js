@@ -1035,4 +1035,7 @@ export default {
     "External tool servers": "外部ツールサーバー",
     "always on": "常にオン",
     "Controls how much the assistant can do without asking. Applies from the next message.": "アシスタントが確認なしで行える範囲を制御します。次のメッセージから適用されます。",
+    "Pin chat": "チャットをピン留め",
+    "Unpin chat": "ピン留めを解除",
+    "Pinned": "ピン留め済み",
 };

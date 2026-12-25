@@ -757,6 +757,13 @@ impl Database {
             [],
         )?;
 
+        // Pinned chats float to the top of the sidebar.
+        conn.execute(
+            "ALTER TABLE conversations ADD COLUMN pinned INTEGER DEFAULT 0",
+            [],
+        )
+        .ok(); // Ignore error if column already exists
+
         // Folder projects shared by every chat of a workspace. The physical
         // `projects` rows and their file index are reused as-is.
         conn.execute(
@@ -1160,8 +1167,9 @@ impl Database {
                       AND (pd.pending_conversation_id = c.id
                            OR EXISTS(SELECT 1 FROM paste_refs pr WHERE pr.paste_id = pd.id AND pr.conversation_id = c.id))) AS file_count,
                     c.workspace_id,
-                    (SELECT COUNT(*) FROM messages m WHERE m.conversation_id = c.id) AS message_count
-             FROM conversations c ORDER BY c.updated_at DESC"
+                    (SELECT COUNT(*) FROM messages m WHERE m.conversation_id = c.id) AS message_count,
+                    c.pinned
+             FROM conversations c ORDER BY c.pinned DESC, c.updated_at DESC"
         )?;
 
         let conversations = stmt
@@ -1190,6 +1198,7 @@ impl Database {
                     file_count: row.get(7).unwrap_or(0),
                     workspace_id: row.get(8).unwrap_or(None),
                     message_count: row.get(9).unwrap_or(0),
+                    pinned: row.get::<_, i64>(10).unwrap_or(0) != 0,
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;
@@ -1200,7 +1209,7 @@ impl Database {
     pub fn get_conversation(&self, id: i64) -> Result<Option<Conversation>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
-            "SELECT id, title, model, created_at, updated_at, tools_enabled, workspace_id,
+            "SELECT id, title, model, created_at, updated_at, tools_enabled, workspace_id, pinned,
                     (SELECT COUNT(*) FROM messages m WHERE m.conversation_id = conversations.id) AS message_count
              FROM conversations WHERE id = ?1"
         )?;
@@ -1229,7 +1238,8 @@ impl Database {
                 project_count: 0,
                 file_count: 0,
                 workspace_id: row.get(6).unwrap_or(None),
-                message_count: row.get(7).unwrap_or(0),
+                message_count: row.get(8).unwrap_or(0),
+                pinned: row.get::<_, i64>(7).unwrap_or(0) != 0,
             })
         });
 
