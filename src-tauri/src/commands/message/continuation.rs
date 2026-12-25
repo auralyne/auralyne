@@ -242,9 +242,18 @@ pub(crate) async fn generate_continuous_response(
             }
             Err(error) => {
                 let error_string = error.to_string();
-                let context_error = error_string.contains("Insufficient context")
-                    || error_string.contains("context")
-                    || error_string.contains("token");
+                // Match context-exhaustion phrases specifically: a bare
+                // "token" substring also fires on auth failures ("invalid
+                // API token", "token expired") and used to trigger 8
+                // pointless compaction retries before surfacing the error.
+                let lower = error_string.to_lowercase();
+                let context_error = lower.contains("context")
+                    || lower.contains("n_ctx")
+                    || lower.contains("too many tokens")
+                    || lower.contains("token limit")
+                    || lower.contains("exceeds")
+                    || lower.contains("prompt is too long")
+                    || lower.contains("maximum context");
                 if context_error && context_retries < 8 {
                     context_retries += 1;
                     println!(

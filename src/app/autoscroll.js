@@ -323,6 +323,10 @@ export class AutoscrollMethods {
         if (mc) mc.classList.toggle('is-streaming', !!value);
         if (value) {
             this._streamMaxScrollH = 0;
+            // A new generation must never reuse the previous response's
+            // stream block — its DOM node is still connected in the chat
+            // history, so only an explicit lifecycle reset drops it.
+            this._streamBlock = null;
         } else {
             // Generation over: flush the throttled stream renderer so no
             // trailing chunks are lost, then every thinking preview
@@ -348,11 +352,54 @@ export class AutoscrollMethods {
         // Find the last assistant message and append the chunk
         const messagesContent = document.getElementById('messages-content');
         if (!messagesContent) return;
-        
+
+        // Fast path: reuse the block resolved by a previous chunk while it
+        // is still the tail of its flow. The full resolution below runs
+        // DOM-wide scans (querySelector('.message.assistant:last-child'),
+        // children spread, querySelectorAll('.content-block')) — per token
+        // that was O(n²) UI work on long responses.
+        let contentDiv = null;
+        let currentContent = null;
+        const cached = this._streamBlock;
+        if (
+            cached &&
+            !this._contentInterrupted &&
+            cached.block.isConnected &&
+            cached.flowParent.isConnected
+        ) {
+            let tail = cached.flowParent.lastElementChild;
+            while (
+                tail &&
+                (tail === this.streamMarker ||
+                    tail === this.workingIndicator ||
+                    tail.classList.contains('stream-marker'))
+            ) {
+                tail = tail.previousElementSibling;
+            }
+            if (tail === cached.block) {
+                contentDiv = cached.contentDiv;
+                currentContent = cached.block;
+                // Keep the plan feed timestamp fresh exactly like the slow
+                // path does, so ops arriving mid-text sort correctly.
+                if (cached.feedKey && this._tfFeedRegister) {
+                    const item = this._tfFeedRegister(currentContent, cached.feedKey);
+                    if (item) item.ts = Date.now();
+                }
+                // A thinking episode may have opened since the last chunk:
+                // collapse it now (the scan only runs while a block is
+                // actually open — _thinkingBlock is null otherwise).
+                if (this._thinkingBlock) {
+                    this._collapseThinkingBlocks(contentDiv);
+                }
+            }
+        }
+
+        if (!currentContent) {
         const lastMessage = messagesContent.querySelector('.message.assistant:last-child');
         if (lastMessage) {
-            const contentDiv = lastMessage.querySelector('.message-content');
-            if (contentDiv) {
+            const cd = lastMessage.querySelector('.message-content');
+            if (cd) {
+                contentDiv = cd;
                 // Visible content resumes: the thinking preview for this
                 // phase collapses to its header.
                 this._collapseThinkingBlocks(contentDiv);
@@ -393,7 +440,6 @@ export class AutoscrollMethods {
                     this._toolGroupOpen = false;
                 }
 
-                let currentContent;
                 if (canReuseContentBlock && !contentInterrupted) {
                     currentContent = lastContentBlock;
                 } else {
@@ -410,14 +456,26 @@ export class AutoscrollMethods {
                     if (item) item.ts = Date.now();
                 }
 
-                // Accumulate chunks and re-render on a ~60ms cadence instead
-                // of per token: strip+renderMarkdown+innerHTML over the whole
-                // accumulated text was O(n²) across a long response and
-                // saturated the UI thread at high token rates.
-                if (!currentContent._streamPending) currentContent._streamPending = [];
-                currentContent._streamPending.push(chunk);
-                this._scheduleStreamRender(currentContent);
+                // Cache the resolution: subsequent chunks take the O(1)
+                // fast path above instead of re-scanning the DOM.
+                this._streamBlock = {
+                    block: currentContent,
+                    contentDiv,
+                    flowParent,
+                    feedKey: tfTarget ? tfTarget.key : null,
+                };
             }
+        }
+        }
+
+        if (currentContent) {
+            // Accumulate chunks and re-render on a ~60ms cadence instead
+            // of per token: strip+renderMarkdown+innerHTML over the whole
+            // accumulated text was O(n²) across a long response and
+            // saturated the UI thread at high token rates.
+            if (!currentContent._streamPending) currentContent._streamPending = [];
+            currentContent._streamPending.push(chunk);
+            this._scheduleStreamRender(currentContent);
         }
     }
 
