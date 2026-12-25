@@ -946,8 +946,31 @@ fn main() {
     // without activity. This keeps RAM/VRAM free while the app is idle.
     logging::log_info_backend("llama-server deferred: will start on first message");
 
+    // System tray: quick Show/Quit access while the app keeps running.
+    let tray = tauri::SystemTray::new().with_menu({
+        tauri::SystemTrayMenu::new()
+            .add_item(tauri::CustomMenuItem::new("show", "Show Auralyne"))
+            .add_item(tauri::CustomMenuItem::new("quit", "Quit"))
+    });
+
     let app = tauri::Builder::default()
         .manage(app_state)
+        .system_tray(tray)
+        .on_system_tray_event(|app, event| {
+            if let tauri::SystemTrayEvent::MenuItemClick { id, .. } = event {
+                match id.as_str() {
+                    "show" => {
+                        if let Some(w) = app.get_window("main") {
+                            let _ = w.show();
+                            let _ = w.unminimize();
+                            let _ = w.set_focus();
+                        }
+                    }
+                    "quit" => app.exit(0),
+                    _ => {}
+                }
+            }
+        })
         .setup(|app| {
             permissions::init_app_handle(&app.handle().clone());
                 updater::start_update_check(app.handle().clone());
