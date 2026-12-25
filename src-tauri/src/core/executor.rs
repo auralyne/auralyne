@@ -483,7 +483,13 @@ The file or folder will be moved to the internal trash (recoverable).");
             .ok_or_else(|| anyhow::anyhow!("Missing or invalid command"))?;
 
         let working_directory = args.get("working_directory").and_then(|v| v.as_str());
-        let timeout = args.get("timeout").and_then(|v| v.as_u64()).unwrap_or(60);
+        // Model-supplied timeout is clamped: an unbounded value would let a
+        // hung command stall the whole agentic loop for hours.
+        let timeout = args
+            .get("timeout")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(60)
+            .clamp(1, 600);
 
         // Central permission gate: denylist + Ask/Standard/Bypass modes +
         // persistent category grants + user approval flow.
