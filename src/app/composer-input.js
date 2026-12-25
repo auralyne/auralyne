@@ -495,15 +495,21 @@ export class ComposerInputMethods {
             this.hideSkillMenu();
         });
         
-        // Ctrl+K / Cmd+K focuses the conversation search (GitHub-style).
+        // Ctrl+K / Cmd+K focuses the conversation search (GitHub-style);
+        // Ctrl+N / Cmd+N starts a new chat.
         document.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            if (!(e.ctrlKey || e.metaKey)) return;
+            const key = e.key.toLowerCase();
+            if (key === 'k') {
                 const si = document.getElementById('search-input');
                 if (si) {
                     e.preventDefault();
                     si.focus();
                     si.select();
                 }
+            } else if (key === 'n') {
+                e.preventDefault();
+                this.newConversation && this.newConversation();
             }
         });
 
