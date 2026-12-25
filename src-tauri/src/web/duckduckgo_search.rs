@@ -19,7 +19,7 @@ pub async fn duckduckgo_search(
         return Ok(hit);
     }
 
-    let client = Client::new();
+    let client = crate::web::fetch_client();
     let start_time = std::time::Instant::now();
     let _search_guard = cache.acquire_search().await;
     cache.wait_search_slot().await;
@@ -166,10 +166,9 @@ async fn fetch_ddg_main_page(
             status
         )));
     }
-    response
-        .text()
+    crate::web::read_body_capped(response, 2 * 1024 * 1024)
         .await
-        .map_err(|e| web_tool_error(format!("DuckDuckGo main page read failed: {}", e)))
+        .ok_or_else(|| web_tool_error("DuckDuckGo main page read failed".to_string()))
 }
 
 fn extract_signed_api_url(html: &str, mode: Option<&str>) -> Result<String, WebToolError> {
@@ -223,10 +222,9 @@ async fn fetch_ddg_api_raw(client: &Client, url: &str) -> Result<String, WebTool
         .map_err(|e| web_tool_error(format!("DuckDuckGo API request failed: {}", e)))?;
 
     let status = response.status();
-    let body = response
-        .text()
+    let body = crate::web::read_body_capped(response, 2 * 1024 * 1024)
         .await
-        .map_err(|e| web_tool_error(format!("DuckDuckGo API read failed: {}", e)))?;
+        .ok_or_else(|| web_tool_error("DuckDuckGo API read failed".to_string()))?;
 
     if status.as_u16() == 202
         || body.contains("DDG.deep.initialize")
@@ -301,7 +299,7 @@ async fn solve_jsa_challenge(client: &Client, js: &str) -> Option<String> {
     if !response.status().is_success() {
         return None;
     }
-    response.text().await.ok()
+    crate::web::read_body_capped(response, 2 * 1024 * 1024).await
 }
 
 fn parse_ddg_api_response(
@@ -606,10 +604,9 @@ async fn check_duckduckgo_html_response(
         return Err(web_tool_error(format!("{} HTTP error: {}", label, status)));
     }
 
-    let html = response
-        .text()
+    let html = crate::web::read_body_capped(response, 2 * 1024 * 1024)
         .await
-        .map_err(|e| web_tool_error(format!("{} read failed: {}", label, e)))?;
+        .ok_or_else(|| web_tool_error(format!("{} read failed", label)))?;
     let lower = html.to_lowercase();
     eprintln!("[SEARCH] {} HTML length: {} bytes", label, html.len());
 

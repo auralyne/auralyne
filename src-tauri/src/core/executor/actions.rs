@@ -109,6 +109,14 @@ impl ToolExecutor {
                 relative_path
             ));
         }
+        // Check size BEFORE reading: fs::read materializes the whole file,
+        // so a multi-GB target would exhaust RAM before the 2MB guard ran.
+        let file_size = std::fs::metadata(&full_path)
+            .map(|m| m.len())
+            .unwrap_or(u64::MAX);
+        if file_size > 2 * 1024 * 1024 {
+            return Err(anyhow::anyhow!("File too large to outline (>2MB)"));
+        }
         let bytes =
             fs::read(&full_path).map_err(|e| anyhow::anyhow!("Failed to read file: {}", e))?;
         if bytes.len() > 2 * 1024 * 1024 {
@@ -164,6 +172,14 @@ impl ToolExecutor {
                 "Only http:// and https:// URLs are allowed"
             ));
         }
+        // Same SSRF guard as the web tools: cloud metadata endpoints and
+        // link-local targets are never legitimate model fetches.
+        if crate::web::is_blocked_fetch_url(url_str) {
+            return Err(anyhow::anyhow!(
+                "Blocked URL (metadata/link-local target is not fetchable): {}",
+                url_str
+            ));
+        }
 
         let method = args
             .get("method")
@@ -188,6 +204,15 @@ impl ToolExecutor {
         let client = reqwest::Client::builder()
             .timeout(std::time::Duration::from_secs(timeout))
             .user_agent("Auralyne/1.0 (+local assistant)")
+            // Re-check every redirect hop: a public URL answering 302 to
+            // a metadata/link-local target must not be followed.
+            .redirect(reqwest::redirect::Policy::custom(|attempt| {
+                if crate::web::is_blocked_fetch_url(attempt.url().as_str()) {
+                    attempt.stop()
+                } else {
+                    attempt.follow()
+                }
+            }))
             .build()
             .map_err(|e| anyhow::anyhow!("Failed to build HTTP client: {}", e))?;
 
@@ -220,10 +245,24 @@ impl ToolExecutor {
             .and_then(|v| v.to_str().ok())
             .unwrap_or("")
             .to_string();
-        let body_bytes = resp
-            .bytes()
-            .await
-            .map_err(|e| anyhow::anyhow!("Failed to read response body: {}", e))?;
+        // Stream the body with a hard cap: resp.bytes() used to download
+        // the ENTIRE response before the 12k display truncation ran — a
+        // multi-GB endpoint could exhaust memory on a single tool call.
+        const MAX_DOWNLOAD: usize = 48 * 1024;
+        let mut body_bytes: Vec<u8> = Vec::new();
+        {
+            use futures_util::StreamExt;
+            let mut stream = resp.bytes_stream();
+            while let Some(chunk) = stream.next().await {
+                let chunk = chunk
+                    .map_err(|e| anyhow::anyhow!("Failed to read response body: {}", e))?;
+                let room = MAX_DOWNLOAD.saturating_sub(body_bytes.len());
+                if room == 0 {
+                    break;
+                }
+                body_bytes.extend_from_slice(&chunk[..chunk.len().min(room)]);
+            }
+        }
         const MAX_BODY: usize = 12_000;
         let body_text = String::from_utf8_lossy(&body_bytes);
         let mut body_out = String::new();
@@ -611,6 +650,14 @@ impl ToolExecutor {
                     continue;
                 }
                 let full_path = PathBuf::from(&project.root_path).join(&file.relative_path);
+                // Index size can be stale — a document that grew past the
+                // cap since indexing would be fully extracted to text.
+                if std::fs::metadata(&full_path)
+                    .map(|m| m.len() > MAX_DOC_BYTES)
+                    .unwrap_or(true)
+                {
+                    continue;
+                }
                 match crate::documents::universal::search_document_file(
                     &full_path,
                     query,
@@ -651,6 +698,14 @@ impl ToolExecutor {
                 continue;
             }
             let full_path = PathBuf::from(&project.root_path).join(&file.relative_path);
+            // The index size can be stale (file grew since indexing) or
+            // NULL — verify on disk before materializing the bytes.
+            if std::fs::metadata(&full_path)
+                .map(|m| m.len() > MAX_FILE_BYTES)
+                .unwrap_or(true)
+            {
+                continue;
+            }
             let bytes = match fs::read(&full_path) {
                 Ok(b) => b,
                 Err(_) => continue,

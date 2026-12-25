@@ -21,6 +21,15 @@ fn http_client() -> &'static Client {
             .timeout(std::time::Duration::from_secs(FETCH_TIMEOUT_SECS))
             .connect_timeout(std::time::Duration::from_secs(8))
             .pool_max_idle_per_host(8)
+            // Same SSRF redirect guard as fetch_client: never follow a
+            // hop onto a metadata/link-local target.
+            .redirect(reqwest::redirect::Policy::custom(|attempt| {
+                if crate::web::is_blocked_fetch_url(attempt.url().as_str()) {
+                    attempt.stop()
+                } else {
+                    attempt.follow()
+                }
+            }))
             .build()
             .unwrap_or_else(|_| Client::new())
     })

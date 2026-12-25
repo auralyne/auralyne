@@ -404,20 +404,13 @@ pub(crate) fn output_hidden_console(
 
         let out_file = std::fs::File::from_raw_handle(stdout_r.0 as std::os::windows::io::RawHandle);
         let err_file = std::fs::File::from_raw_handle(stderr_r.0 as std::os::windows::io::RawHandle);
-        let out_reader = std::thread::spawn(move || {
-            use std::io::Read;
-            let mut v = Vec::new();
-            let mut f = out_file;
-            let _ = f.read_to_end(&mut v);
-            v
-        });
-        let err_reader = std::thread::spawn(move || {
-            use std::io::Read;
-            let mut v = Vec::new();
-            let mut f = err_file;
-            let _ = f.read_to_end(&mut v);
-            v
-        });
+        // Bounded tail capture: read_to_end buffered everything — a
+        // runaway child (build log spam, a wedged tool) could exhaust
+        // RAM. Keep the last 4 MiB per stream; the pipe is still drained
+        // so the child never blocks.
+        const KEEP: usize = 4 * 1024 * 1024;
+        let out_reader = std::thread::spawn(move || read_capped_tail(out_file, KEEP));
+        let err_reader = std::thread::spawn(move || read_capped_tail(err_file, KEEP));
 
         WaitForSingleObject(pi.hProcess, INFINITE);
         let mut code = 0u32;
@@ -447,6 +440,28 @@ pub(crate) fn output_hidden_console(
     })
 }
 
+/// Read a blocking file to EOF keeping only the last `keep` bytes.
+/// Drains continuously so the writer never blocks on a full pipe.
+#[cfg(windows)]
+fn read_capped_tail(mut f: std::fs::File, keep: usize) -> Vec<u8> {
+    use std::io::Read;
+    let mut buf = Vec::new();
+    let mut chunk = [0u8; 64 * 1024];
+    loop {
+        match f.read(&mut chunk) {
+            Ok(0) | Err(_) => break,
+            Ok(n) => {
+                buf.extend_from_slice(&chunk[..n]);
+                if buf.len() > keep * 2 {
+                    let drop_to = buf.len() - keep;
+                    buf.drain(..drop_to);
+                }
+            }
+        }
+    }
+    buf
+}
+
 /// Platform shell used for agent/user commands: `cmd /C` on Windows,
 /// `/bin/sh -c` elsewhere.
 #[cfg(windows)]
@@ -471,6 +486,35 @@ pub(crate) fn shell_command(command: &str) -> tokio::process::Command {
 
 /// Run a shell command, capturing stdout/stderr incrementally.
 /// On timeout the process is killed and partial output is still returned.
+/// Drain a child pipe into a shared buffer, retaining only the last
+/// `keep` bytes (plus up to one `keep` of slack before compaction).
+/// The pipe is always read to EOF so the child never blocks on a full
+/// buffer, but memory stays bounded no matter how much the command
+/// prints. Tail retention matches `cap_command_output`'s semantics.
+async fn drain_pipe_capped<R>(
+    mut pipe: R,
+    buf: std::sync::Arc<tokio::sync::Mutex<Vec<u8>>>,
+    keep: usize,
+) where
+    R: tokio::io::AsyncRead + Unpin,
+{
+    use tokio::io::AsyncReadExt;
+    let mut chunk = [0u8; 64 * 1024];
+    loop {
+        match pipe.read(&mut chunk).await {
+            Ok(0) | Err(_) => break,
+            Ok(n) => {
+                let mut b = buf.lock().await;
+                b.extend_from_slice(&chunk[..n]);
+                if b.len() > keep * 2 {
+                    let drop_to = b.len() - keep;
+                    b.drain(..drop_to);
+                }
+            }
+        }
+    }
+}
+
 pub async fn run_shell_command(
     command: &str,
     work_dir: &std::path::Path,
@@ -487,8 +531,6 @@ pub async fn run_shell_command_env(
     timeout_secs: u64,
     env: &[(String, String)],
 ) -> Result<String, String> {
-    use tokio::io::AsyncReadExt;
-
     let mut proc = shell_command(command);
     proc.current_dir(work_dir);
     for (k, v) in env {
@@ -500,24 +542,33 @@ pub async fn run_shell_command_env(
         .spawn()
         .map_err(|e| format!("Failed to spawn command: {}", e))?;
 
-    let mut stdout_pipe = child
+    let stdout_pipe = child
         .stdout
         .take()
         .ok_or_else(|| "Failed to capture stdout".to_string())?;
-    let mut stderr_pipe = child
+    let stderr_pipe = child
         .stderr
         .take()
         .ok_or_else(|| "Failed to capture stderr".to_string())?;
 
+    // Bounded capture: read_to_end used to buffer ALL output in memory —
+    // a command emitting unbounded output (`dir /s`, `type` on a huge
+    // file, a spammy build) could exhaust RAM before cap_command_output
+    // ever ran. Keep only ~2x the cap (tail semantics: errors appear at
+    // the end) while still draining the pipe so the child never blocks.
+    // The buffer is shared so a timeout kill still yields whatever was
+    // printed, even if grandchildren hold the pipes open past the grace
+    // period.
+    const KEEP: usize = MAX_COMMAND_OUTPUT_BYTES * 2;
+    let stdout_buf = std::sync::Arc::new(tokio::sync::Mutex::new(Vec::<u8>::new()));
+    let stderr_buf = std::sync::Arc::new(tokio::sync::Mutex::new(Vec::<u8>::new()));
+    let stdout_shared = stdout_buf.clone();
+    let stderr_shared = stderr_buf.clone();
     let stdout_task = tokio::spawn(async move {
-        let mut buf = Vec::new();
-        let _ = stdout_pipe.read_to_end(&mut buf).await;
-        buf
+        drain_pipe_capped(stdout_pipe, stdout_shared, KEEP).await;
     });
     let stderr_task = tokio::spawn(async move {
-        let mut buf = Vec::new();
-        let _ = stderr_pipe.read_to_end(&mut buf).await;
-        buf
+        drain_pipe_capped(stderr_pipe, stderr_shared, KEEP).await;
     });
 
     let wait_result =
@@ -546,17 +597,13 @@ pub async fn run_shell_command_env(
         }
     };
 
-    // After exit/kill the pipes reach EOF; give the readers a moment to flush.
-    let stdout = tokio::time::timeout(tokio::time::Duration::from_secs(5), stdout_task)
-        .await
-        .ok()
-        .and_then(|r| r.ok())
-        .unwrap_or_default();
-    let stderr = tokio::time::timeout(tokio::time::Duration::from_secs(5), stderr_task)
-        .await
-        .ok()
-        .and_then(|r| r.ok())
-        .unwrap_or_default();
+    // After exit/kill the pipes reach EOF; give the readers a moment to
+    // flush, then snapshot whatever was captured — partial output survives
+    // even when a grandchild keeps a pipe open past the grace period.
+    let _ = tokio::time::timeout(tokio::time::Duration::from_secs(5), stdout_task).await;
+    let _ = tokio::time::timeout(tokio::time::Duration::from_secs(5), stderr_task).await;
+    let stdout = stdout_buf.lock().await.clone();
+    let stderr = stderr_buf.lock().await.clone();
 
     let mut out = format!(
         "{}\nStdout:\n{}\nStderr:\n{}",

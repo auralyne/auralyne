@@ -110,7 +110,7 @@ async fn get_domain_info(domain: &str, cache: &WebCache) -> Option<DomainInfo> {
         return Some(cached);
     }
 
-    let client = Client::new();
+    let client = crate::web::fetch_client();
 
     // Try RDAP (modern WHOIS replacement)
     let rdap_url = format!("https://rdap.org/domain/{}", domain);
@@ -175,7 +175,7 @@ fn extract_registration_date(json: &serde_json::Value) -> Option<String> {
 }
 
 async fn get_security_info(url: &str) -> Option<SecurityInfo> {
-    let client = Client::new();
+    let client = crate::web::fetch_client();
 
     // Check if URL is HTTPS
     let https = url.starts_with("https://");
@@ -206,7 +206,7 @@ async fn get_page_metadata(url: &str, cache: &WebCache) -> Option<PageMetadata> 
         return Some(cached);
     }
 
-    let client = Client::new();
+    let client = crate::web::fetch_client();
 
     // Fetch HTML head only for metadata
     let response = client
@@ -220,7 +220,7 @@ async fn get_page_metadata(url: &str, cache: &WebCache) -> Option<PageMetadata> 
         .await
         .ok()?;
 
-    let html = response.text().await.ok()?;
+    let html = crate::web::read_body_capped(response, 1024 * 1024).await?;
 
     let metadata = PageMetadata {
         title: extract_title(&html),
@@ -328,7 +328,7 @@ async fn get_history_info(domain: &str, cache: &WebCache) -> Option<HistoryInfo>
         return Some(cached);
     }
 
-    let client = Client::new();
+    let client = crate::web::fetch_client();
 
     // Query Wayback Machine CDX API
     let cdx_url = format!(
@@ -423,7 +423,7 @@ fn extract_capture_count(json: &serde_json::Value) -> Option<usize> {
 }
 
 async fn get_editorial_signals(url: &str) -> Option<EditorialSignals> {
-    let client = Client::new();
+    let client = crate::web::fetch_client();
 
     // Fetch HTML to check for editorial pages
     let response = client
@@ -437,7 +437,7 @@ async fn get_editorial_signals(url: &str) -> Option<EditorialSignals> {
         .await
         .ok()?;
 
-    let html = response.text().await.ok()?;
+    let html = crate::web::read_body_capped(response, 1024 * 1024).await?;
 
     // Check for common editorial page links
     let about_page = extract_link_rel(&html, "about");

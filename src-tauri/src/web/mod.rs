@@ -57,3 +57,41 @@ pub(crate) fn is_blocked_fetch_url(url: &str) -> bool {
     }
     false
 }
+
+/// HTTP client for model-driven fetches: the SSRF guard is re-checked on
+/// EVERY redirect hop, so a public URL answering 302 to a metadata or
+/// link-local target is never followed. `Client::new()` follows
+/// redirects blindly — never use it for tool fetches.
+pub(crate) fn fetch_client() -> reqwest::Client {
+    reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::custom(|attempt| {
+            if is_blocked_fetch_url(attempt.url().as_str()) {
+                attempt.stop()
+            } else {
+                attempt.follow()
+            }
+        }))
+        .build()
+        .unwrap_or_else(|_| reqwest::Client::new())
+}
+
+/// Read a response body as text, stopping after `max_bytes`. `.text()`
+/// downloads the whole body first — a huge page could exhaust memory on
+/// a metadata-only fetch. Returns None on a stream error.
+pub(crate) async fn read_body_capped(
+    resp: reqwest::Response,
+    max_bytes: usize,
+) -> Option<String> {
+    use futures_util::StreamExt;
+    let mut buf: Vec<u8> = Vec::new();
+    let mut stream = resp.bytes_stream();
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk.ok()?;
+        let room = max_bytes.saturating_sub(buf.len());
+        if room == 0 {
+            break;
+        }
+        buf.extend_from_slice(&chunk[..chunk.len().min(room)]);
+    }
+    Some(String::from_utf8_lossy(&buf).into_owned())
+}

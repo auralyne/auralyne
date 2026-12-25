@@ -591,10 +591,10 @@ The file or folder will be moved to the internal trash (recoverable).");
             .map_err(|e| anyhow::anyhow!(e))?;
 
         // Surface filesystem-risk warnings to the model/user (non-blocking —
-        // the command allowlist already ran above).
-        if let Ok(project) =
-            crate::edit_engine::resolve_project(self.db.as_ref(), conv_id, project_arg)
-        {
+        // the command allowlist already ran above). Reuse the project
+        // resolved above: a second resolve_project repeated the DB lookup
+        // and workspace canonicalization on every single command.
+        if let Some(project) = &project {
             let (risky, warnings) = crate::file_safety::FileSafety::analyze_command_risk(
                 command,
                 &work_dir,
@@ -747,10 +747,65 @@ The file or folder will be moved to the internal trash (recoverable).");
             return Ok(out);
         }
 
+        // Guard the read itself: read_to_string materializes the whole
+        // file, so refuse absurd sizes up front (search_in_files and
+        // outline_file cover large-file workflows).
+        if std::fs::metadata(&full_path)
+            .map(|m| m.len() > 256 * 1024 * 1024)
+            .unwrap_or(false)
+        {
+            return Err(anyhow::anyhow!(
+                "File too large to read into context (>256MB): {}. Use search_in_files to locate a passage or outline_file for symbols.",
+                relative_path
+            ));
+        }
         let content = fs::read_to_string(&full_path)
             .map_err(|e| anyhow::anyhow!("Failed to read file: {}", e))?;
-        crate::edit_engine::numbered_view(&content, relative_path, line_start, line_end)
-            .map_err(|e| anyhow::anyhow!(e))
+
+        // Chunked reads, same policy as the document path: a bare
+        // read_file on a huge file used to return EVERY line numbered,
+        // flooding the context. Default to the first chunk and tell the
+        // model how to page through the rest; clamp over-wide explicit
+        // ranges the same way.
+        const TEXT_CHUNK_LINES: usize = 600;
+        const MAX_RETURN_LINES: usize = 2000;
+        let total_lines = crate::edit_engine::line_count(&content);
+        let (eff_start, eff_end) = match (line_start, line_end) {
+            (None, None) if total_lines > TEXT_CHUNK_LINES => {
+                (Some(1), Some(TEXT_CHUNK_LINES))
+            }
+            (Some(s), e) => {
+                let requested = e.unwrap_or(total_lines);
+                let capped = s.saturating_add(MAX_RETURN_LINES - 1).min(total_lines);
+                (Some(s), Some(requested.min(capped)))
+            }
+            (None, Some(e)) => (Some(1), Some(e.min(MAX_RETURN_LINES).min(total_lines))),
+            // Small file, no range: return it whole, as before.
+            (None, None) => (None, None),
+        };
+        let clamped = if line_start.is_none() && line_end.is_none() {
+            // Bare read on a big file: the first-chunk default applies.
+            total_lines > TEXT_CHUNK_LINES
+        } else {
+            // Explicit range: clamped only when we returned less than asked.
+            let requested_end = line_end.unwrap_or(total_lines).min(total_lines);
+            eff_end.map(|e| e < requested_end).unwrap_or(false)
+        };
+        let mut out = crate::edit_engine::numbered_view(
+            &content,
+            relative_path,
+            eff_start,
+            eff_end,
+        )
+        .map_err(|e| anyhow::anyhow!(e))?;
+        if clamped {
+            let next = eff_end.map(|e| e + 1).unwrap_or(1);
+            out.push_str(&format!(
+                "\n[Output capped. Call read_file again with line_start={} to continue.]\n",
+                next
+            ));
+        }
+        Ok(out)
     }
 
     /// List files matching a glob pattern (`**/*.rs`, `*.test.js`, ...).

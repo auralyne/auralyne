@@ -869,14 +869,37 @@ pub(crate) fn tool_call_diff_json(
             && o.rel_path.replace('\\', "/") == rel_norm
     })?;
 
+    // Snapshots are full file copies — reading them unbounded meant a
+    // write_file on a huge file pulled ~2x its size into memory just to
+    // build a UI diff badge. Past the cap we skip the badge entirely:
+    // diffing against an absent side would render a misleading
+    // "everything added/removed" preview.
+    const SNAPSHOT_CAP: u64 = 4 * 1024 * 1024;
+    let snap_too_big = |p: &Option<String>| -> bool {
+        p.as_ref()
+            .and_then(|path| std::fs::metadata(path).ok())
+            .map(|m| m.len() > SNAPSHOT_CAP)
+            .unwrap_or(false)
+    };
+    if snap_too_big(&op.before_path) || snap_too_big(&op.after_path) {
+        return None;
+    }
     let read_snap = |p: &Option<String>| -> Option<String> {
         let path = p.as_ref()?;
         let bytes = std::fs::read(path).ok()?;
         Some(String::from_utf8_lossy(&bytes).into_owned())
     };
     let before = read_snap(&op.before_path);
-    let after = read_snap(&op.after_path)
-        .or_else(|| std::fs::read(&op.abs_path).ok().map(|b| String::from_utf8_lossy(&b).into_owned()));
+    // The live-file fallback only feeds the "after" side; skip it when
+    // the file is huge rather than pulling it into memory (a brand-new
+    // file still gets its all-added diff when it fits the cap).
+    let after = read_snap(&op.after_path).or_else(|| {
+        std::fs::metadata(&op.abs_path)
+            .ok()
+            .filter(|m| m.len() <= SNAPSHOT_CAP)
+            .and_then(|_| std::fs::read(&op.abs_path).ok())
+            .map(|b| String::from_utf8_lossy(&b).into_owned())
+    });
 
     crate::file_safety::diff_lines_json(before.as_deref(), after.as_deref())
 }
