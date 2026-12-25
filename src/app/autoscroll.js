@@ -324,8 +324,10 @@ export class AutoscrollMethods {
         if (value) {
             this._streamMaxScrollH = 0;
         } else {
-            // Generation over: every thinking preview animates closed
-            // and is removed — it cannot be reopened.
+            // Generation over: flush the throttled stream renderer so no
+            // trailing chunks are lost, then every thinking preview
+            // animates closed and is removed — it cannot be reopened.
+            this.flushPendingStreamRenders();
             document.querySelectorAll('.thinking-block').forEach(el => {
                 this._closeThinkingBlock(el);
             });
@@ -349,9 +351,6 @@ export class AutoscrollMethods {
         
         const lastMessage = messagesContent.querySelector('.message.assistant:last-child');
         if (lastMessage) {
-            // Accumulate the raw markdown so "Copy as Markdown" survives
-            // streaming (innerText of the rendered DOM loses formatting).
-            lastMessage.dataset.streamedMd = (lastMessage.dataset.streamedMd || '') + chunk;
             const contentDiv = lastMessage.querySelector('.message-content');
             if (contentDiv) {
                 // Visible content resumes: the thinking preview for this
@@ -411,34 +410,79 @@ export class AutoscrollMethods {
                     if (item) item.ts = Date.now();
                 }
 
-                // Accumulate raw text first, then parse markdown. Literal
-                // <think> blocks are hidden: while one is open the working
-                // indicator covers the status instead of raw markup.
-                const rawText = (currentContent.dataset.rawText || '') + chunk;
-                currentContent.dataset.rawText = rawText;
-                const { visible, inThink } = this._stripThinkMarkup(rawText);
-                currentContent.innerHTML = renderMarkdown(visible);
-                if (inThink) {
-                    this.showWorkingIndicator('thinking');
-                }
-
-                // Wrap code blocks with the header (language + copy). Syntax
-                // highlighting is deferred to generation end: the markdown is
-                // re-parsed every chunk, so highlighting here would be O(n²).
-                this.enhanceCodeBlocks(currentContent, false);
-                fitTables(currentContent);
-
-                // Update custom scrollbar during streaming
-                if (this.updateCustomScrollbar) {
-                    this.updateCustomScrollbar();
-                }
-
-                // Progressive auto-scroll: keep the generation frontier
-                // near 75% of the visible height (never fights manual scroll).
-                this.pinStreamMarker(contentDiv);
-                this.requestStreamScroll();
+                // Accumulate chunks and re-render on a ~60ms cadence instead
+                // of per token: strip+renderMarkdown+innerHTML over the whole
+                // accumulated text was O(n²) across a long response and
+                // saturated the UI thread at high token rates.
+                if (!currentContent._streamPending) currentContent._streamPending = [];
+                currentContent._streamPending.push(chunk);
+                this._scheduleStreamRender(currentContent);
             }
         }
+    }
+
+    _scheduleStreamRender(el) {
+        if (el._streamFlushTimer) return;
+        el._streamFlushTimer = setTimeout(() => {
+            el._streamFlushTimer = null;
+            this._flushStreamRender(el);
+        }, 60);
+    }
+
+    _flushStreamRender(currentContent) {
+        const pending = currentContent._streamPending;
+        if (!pending || pending.length === 0) return;
+        const chunk = pending.join('');
+        currentContent._streamPending = [];
+
+        // Keep "Copy as Markdown" in sync with what was actually streamed.
+        const ownerMessage = currentContent.closest('.message.assistant');
+        if (ownerMessage) {
+            ownerMessage.dataset.streamedMd = (ownerMessage.dataset.streamedMd || '') + chunk;
+        }
+
+        // Render regardless of container lookup: a taskflow stream target
+        // can live outside .message-content, and skipping the render here
+        // would silently drop the buffered chunks.
+        const rawText = (currentContent.dataset.rawText || '') + chunk;
+        currentContent.dataset.rawText = rawText;
+        const { visible, inThink } = this._stripThinkMarkup(rawText);
+        currentContent.innerHTML = renderMarkdown(visible);
+        if (inThink) {
+            this.showWorkingIndicator('thinking');
+        }
+
+        // Wrap code blocks with the header (language + copy). Syntax
+        // highlighting is deferred to generation end: the markdown is
+        // re-parsed on every flush, so highlighting here would be O(n²).
+        this.enhanceCodeBlocks(currentContent, false);
+        fitTables(currentContent);
+
+        // Update custom scrollbar during streaming
+        if (this.updateCustomScrollbar) {
+            this.updateCustomScrollbar();
+        }
+
+        // Progressive auto-scroll: keep the generation frontier
+        // near 75% of the visible height (never fights manual scroll).
+        const contentDiv = currentContent.closest('.message-content');
+        if (contentDiv) {
+            this.pinStreamMarker(contentDiv);
+            this.requestStreamScroll();
+        }
+    }
+
+    // Generation ended: render any chunks still sitting in the 60ms
+    // buffer so the final visible text is complete before the bubble is
+    // finalized/reloaded.
+    flushPendingStreamRenders() {
+        document.querySelectorAll('.content-block').forEach(el => {
+            if (el._streamFlushTimer) {
+                clearTimeout(el._streamFlushTimer);
+                el._streamFlushTimer = null;
+            }
+            this._flushStreamRender(el);
+        });
     }
 
 }
