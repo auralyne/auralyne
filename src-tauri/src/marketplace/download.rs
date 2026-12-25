@@ -231,7 +231,7 @@ async fn run_download<R: tauri::Runtime>(
         // leaving them would let model discovery offer a broken GGUF.
         for (p, _) in &completed_paths {
             if let Err(err) = std::fs::remove_file(p) {
-                log::warn!("download verify-fail cleanup: cannot remove {}: {}", p.display(), err);
+                println!("[MP] download verify-fail cleanup: cannot remove {}: {}", p.display(), err);
             }
         }
     } else {

@@ -54,6 +54,70 @@ impl Database {
         Ok(rows)
     }
 
+    /// Global conversation search: title substring OR full-text match on
+    /// message content (messages_fts). Returns the same Conversation shape
+    /// as get_conversations, most recently updated first.
+    pub fn search_conversations(&self, query: &str, limit: usize) -> Result<Vec<Conversation>> {
+        let q = query.trim();
+        if q.is_empty() {
+            return self.get_conversations();
+        }
+
+        // Same FTS5 term sanitization as the workspace search.
+        let terms: Vec<String> = q
+            .split_whitespace()
+            .map(|t| {
+                t.chars()
+                    .filter(|c| c.is_alphanumeric() || *c == '_' || *c == '-')
+                    .collect::<String>()
+            })
+            .filter(|t| !t.is_empty())
+            .take(8)
+            .map(|t| format!("\"{}\"", t.replace('"', "\"\"")))
+            .collect();
+        let fts_query = terms.join(" AND ");
+
+        let mut matched: std::collections::HashSet<i64> = std::collections::HashSet::new();
+        {
+            let conn = self.conn.lock().unwrap();
+            // Title substring matches (SQLite LIKE is ASCII case-insensitive).
+            {
+                let like = format!("%{}%", q);
+                let mut stmt = conn.prepare(
+                    "SELECT id FROM conversations WHERE title LIKE ?1",
+                )?;
+                let rows = stmt.query_map(params![like], |r| r.get::<_, i64>(0))?;
+                for id in rows.flatten() {
+                    matched.insert(id);
+                }
+            }
+            // Full-text matches on message content.
+            if !fts_query.is_empty() {
+                let mut stmt = conn.prepare(
+                    "SELECT DISTINCT m.conversation_id
+                     FROM messages_fts
+                     JOIN messages m ON m.id = messages_fts.rowid
+                     WHERE messages_fts MATCH ?1",
+                )?;
+                let rows = stmt.query_map(params![fts_query], |r| r.get::<_, i64>(0))?;
+                for id in rows.flatten() {
+                    matched.insert(id);
+                }
+            }
+        }
+
+        // Reuse get_conversations for the full row shape + ordering, then
+        // retain matches. Conversation counts are modest; the previous stub
+        // already loaded all of them on every keystroke anyway.
+        let all = self.get_conversations()?;
+        let mut out: Vec<Conversation> = all
+            .into_iter()
+            .filter(|c| matched.contains(&c.id))
+            .collect();
+        out.truncate(limit);
+        Ok(out)
+    }
+
     /// Rebuild the entire messages_fts index from the messages table.
     /// Used for maintenance and after any suspected desynchronization.
     pub fn rebuild_messages_fts(&self) -> Result<()> {
@@ -282,4 +346,48 @@ impl Database {
 
 
     // --- Task State Management ---
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mem_db() -> Database {
+        Database::new(std::path::PathBuf::from(":memory:")).expect("in-memory db")
+    }
+
+    #[test]
+    fn search_conversations_matches_title_and_message_content() {
+        let db = mem_db();
+        let c1 = db.create_conversation("Rust debugging", "m").unwrap();
+        let c2 = db.create_conversation("Gardening tips", "m").unwrap();
+        let c3 = db.create_conversation("Misc", "m").unwrap();
+        db.add_message(c1, "user", "how do I fix borrow checker errors", None)
+            .unwrap();
+        db.add_message(c2, "user", "when to plant tomatoes", None).unwrap();
+        db.add_message(c3, "user", "tell me about compilers", None).unwrap();
+
+        // Title match.
+        let hits = db.search_conversations("rust", 50).unwrap();
+        assert!(hits.iter().any(|c| c.id == c1), "title match missing");
+        assert!(!hits.iter().any(|c| c.id == c3), "unrelated conv matched");
+
+        // Content (FTS) match: 'tomatoes' appears only in c2's message.
+        let hits = db.search_conversations("tomatoes", 50).unwrap();
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].id, c2);
+
+        // Multi-term AND.
+        let hits = db.search_conversations("plant tomatoes", 50).unwrap();
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].id, c2);
+
+        // Empty query returns everything (legacy behaviour).
+        let hits = db.search_conversations("   ", 50).unwrap();
+        assert_eq!(hits.len(), 3);
+
+        // No match -> empty.
+        let hits = db.search_conversations("zzzznope", 50).unwrap();
+        assert!(hits.is_empty());
+    }
 }

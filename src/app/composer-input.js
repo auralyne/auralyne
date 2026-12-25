@@ -495,11 +495,28 @@ export class ComposerInputMethods {
             this.hideSkillMenu();
         });
         
-        // Search input
+        // Search input: instant title filter + debounced full-text search
+        // over message content (backend FTS). Content matches are stored
+        // as a Set of conversation ids and unioned with title matches.
         const searchInput = document.getElementById('search-input');
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
-                this.filterConversations(e.target.value);
+                const q = e.target.value;
+                this.filterConversations(q);
+                clearTimeout(this._searchDebounce);
+                if (!q.trim()) {
+                    this._contentMatchIds = null;
+                    return;
+                }
+                this._searchDebounce = setTimeout(async () => {
+                    try {
+                        const hits = await conversationService.search(q);
+                        this._contentMatchIds = new Set((hits || []).map(c => c.id));
+                    } catch {
+                        this._contentMatchIds = null;
+                    }
+                    this.filterConversations(q);
+                }, 300);
             });
         }
     }
@@ -508,14 +525,15 @@ export class ComposerInputMethods {
         const conversationList = document.getElementById('history-list');
         if (!conversationList) return;
         
+        const q = (query || '').toLowerCase();
+        const contentIds = this._contentMatchIds;
         const items = conversationList.querySelectorAll('.history-item');
         items.forEach(item => {
             const title = item.querySelector('.conversation-title');
-            if (title) {
-                const text = title.textContent.toLowerCase();
-                const matches = text.includes(query.toLowerCase());
-                item.style.display = matches ? 'flex' : 'none';
-            }
+            const convId = Number(item.dataset.conversationId);
+            const titleMatch = title && title.textContent.toLowerCase().includes(q);
+            const contentMatch = contentIds && contentIds.has(convId);
+            item.style.display = (titleMatch || contentMatch) ? 'flex' : 'none';
         });
     }
 

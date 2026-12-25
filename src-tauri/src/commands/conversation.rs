@@ -183,13 +183,12 @@ fn sanitize_title(raw: &str) -> String {
 
 #[tauri::command]
 pub async fn search_conversations(
-    _query: String,
+    query: String,
     state: State<'_, AppState>,
 ) -> Result<Vec<crate::core::Conversation>, String> {
-    // Simplified search - return all conversations for now
     state
         .db
         .as_ref()
-        .get_conversations()
+        .search_conversations(&query, 200)
         .map_err(|e| e.to_string())
 }
