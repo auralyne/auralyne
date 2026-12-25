@@ -517,9 +517,12 @@ export class ComposerInputMethods {
         // over message content (backend FTS). Content matches are stored
         // as a Set of conversation ids and unioned with title matches.
         const searchInput = document.getElementById('search-input');
+        const searchClear = document.getElementById('search-clear');
+        const syncClearBtn = () => searchClear && searchClear.classList.toggle('hidden', !searchInput.value);
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
                 const q = e.target.value;
+                syncClearBtn();
                 this.filterConversations(q);
                 clearTimeout(this._searchDebounce);
                 if (!q.trim()) {
@@ -536,7 +539,34 @@ export class ComposerInputMethods {
                     this.filterConversations(q);
                 }, 300);
             });
+            // Enter opens the first visible result; Escape clears the field.
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const first = document.querySelector('#history-list .history-item:not([style*="display: none"])');
+                    const id = first && Number(first.dataset.conversationId);
+                    if (id) this.selectConversation(id);
+                } else if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    syncClearBtn();
+                    this._contentMatchIds = null;
+                    this.filterConversations('');
+                    searchInput.blur();
+                }
+            });
         }
+        if (searchClear) {
+            searchClear.title = t('Clear search');
+            searchClear.addEventListener('click', () => {
+                if (!searchInput) return;
+                searchInput.value = '';
+                syncClearBtn();
+                this._contentMatchIds = null;
+                this.filterConversations('');
+                searchInput.focus();
+            });
+        }
+        syncClearBtn();
     }
     
     filterConversations(query) {
