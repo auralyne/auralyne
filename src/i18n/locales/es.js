@@ -1060,4 +1060,7 @@ export default {
     "Today": "Hoy",
     "Yesterday": "Ayer",
     "{n} characters": "{n} caracteres",
+    "Delete from here": "Eliminar desde aquí",
+    "Delete this message and everything after it? This cannot be undone.": "¿Eliminar este mensaje y todo lo posterior? Esta acción no se puede deshacer.",
+    "Cut": "Cortar",
 };

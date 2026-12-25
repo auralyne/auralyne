@@ -1060,4 +1060,7 @@ export default {
     "Today": "今天",
     "Yesterday": "昨天",
     "{n} characters": "{n} 个字符",
+    "Delete from here": "从此处删除",
+    "Delete this message and everything after it? This cannot be undone.": "删除此消息及其后的所有内容？此操作无法撤销。",
+    "Cut": "截断",
 };

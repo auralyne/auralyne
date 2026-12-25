@@ -1060,4 +1060,7 @@ export default {
     "Today": "Heute",
     "Yesterday": "Gestern",
     "{n} characters": "{n} Zeichen",
+    "Delete from here": "Ab hier löschen",
+    "Delete this message and everything after it? This cannot be undone.": "Diese Nachricht und alles danach löschen? Dies kann nicht rückgängig gemacht werden.",
+    "Cut": "Kürzen",
 };

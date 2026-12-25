@@ -1065,4 +1065,7 @@ export default {
     "Today": "Aujourd’hui",
     "Yesterday": "Hier",
     "{n} characters": "{n} caractères",
+    "Delete from here": "Supprimer à partir d’ici",
+    "Delete this message and everything after it? This cannot be undone.": "Supprimer ce message et tout ce qui suit ? Cette action est irréversible.",
+    "Cut": "Couper",
 };

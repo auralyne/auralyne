@@ -37,6 +37,10 @@ export class MessageService {
         return await tauriClient.deleteMessage(messageId);
     }
 
+    async deleteFrom(messageId) {
+        return await tauriClient.deleteMessagesFrom(messageId);
+    }
+
     async setThinkingMode(enabled) {
         return await tauriClient.setThinkingMode(enabled);
     }

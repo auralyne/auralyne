@@ -1060,4 +1060,7 @@ export default {
     "Today": "今日",
     "Yesterday": "昨日",
     "{n} characters": "{n} 文字",
+    "Delete from here": "ここから削除",
+    "Delete this message and everything after it? This cannot be undone.": "このメッセージとそれ以降をすべて削除しますか？この操作は取り消せません。",
+    "Cut": "カット",
 };

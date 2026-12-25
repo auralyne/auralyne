@@ -666,3 +666,26 @@ impl Database {
         Ok(())
     }
 }
+
+impl Database {
+    /// Delete a message and every later message in the same conversation
+    /// ("delete from here"). tool_calls cascade via message_id. Returns the
+    /// number of rows removed.
+    pub fn delete_messages_from(&self, message_id: i64) -> Result<usize> {
+        let conn = self.conn.lock().unwrap();
+        let conv_id: i64 = conn.query_row(
+            "SELECT conversation_id FROM messages WHERE id = ?1",
+            params![message_id],
+            |r| r.get(0),
+        )?;
+        let n = conn.execute(
+            "DELETE FROM messages WHERE conversation_id = ?1 AND id >= ?2",
+            params![conv_id, message_id],
+        )?;
+        conn.execute(
+            "UPDATE conversations SET updated_at = ?2 WHERE id = ?1",
+            params![conv_id, Utc::now().to_rfc3339()],
+        )?;
+        Ok(n)
+    }
+}

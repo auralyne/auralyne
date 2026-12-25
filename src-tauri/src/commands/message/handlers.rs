@@ -80,3 +80,17 @@ pub async fn delete_message(
         .delete_message(message_id)
         .map_err(|e| e.to_string())
 }
+
+/// Delete a message and all later messages in its conversation — the
+/// "delete from here" action on user bubbles.
+#[tauri::command]
+pub async fn delete_messages_from(
+    message_id: i64,
+    state: State<'_, AppState>,
+) -> Result<usize, String> {
+    state
+        .db
+        .as_ref()
+        .delete_messages_from(message_id)
+        .map_err(|e| e.to_string())
+}

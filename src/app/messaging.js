@@ -551,6 +551,29 @@ export class MessagingMethods {
         }
     }
 
+    // "Delete from here": remove this user message and everything after it,
+    // then rebuild so the conversation ends at the previous exchange.
+    async _truncateChatFrom(messageEl) {
+        const mid = messageEl.dataset.messageId ? Number(messageEl.dataset.messageId) : null;
+        if (!mid) {
+            notifications.info({ title: t('Delete from here'), message: t('Message not saved yet') });
+            return;
+        }
+        const ok = await this.showConfirmDialog({
+            title: t('Delete from here'),
+            message: t('Delete this message and everything after it? This cannot be undone.'),
+            confirmLabel: t('Delete'),
+        });
+        if (!ok) return;
+        try {
+            await messageService.deleteFrom(mid);
+            await this.renderMessages();
+            this.renderConversationList?.();
+        } catch (e) {
+            notifications.error({ title: t('Delete from here'), message: String(e) });
+        }
+    }
+
     // Hover actions under a user message: copy the raw text or load it back
     // into the input bar for an edit-and-resend. The generation keeps running
     // while the user edits; pressing send interrupts it and dispatches the
@@ -579,6 +602,12 @@ export class MessagingMethods {
                     <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                 </svg>
                 <span>${t('Delete')}</span>
+            </button>
+            <button type="button" class="action-btn user-truncate-btn" title="${t('Delete from here')}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>
+                </svg>
+                <span>${t('Cut')}</span>
             </button>
         `;
         messageEl.appendChild(bar);
@@ -613,6 +642,12 @@ export class MessagingMethods {
         deleteBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             this._deleteChatMessage(messageEl);
+        });
+
+        const truncateBtn = bar.querySelector('.user-truncate-btn');
+        truncateBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this._truncateChatFrom(messageEl);
         });
     }
 

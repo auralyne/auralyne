@@ -84,6 +84,10 @@ async deleteMessage(messageId) {
     return await this.__TAURI__.invoke('delete_message', { messageId });
 },
 
+async deleteMessagesFrom(messageId) {
+    return await this.__TAURI__.invoke('delete_messages_from', { messageId });
+},
+
 async setThinkingMode(enabled) {
     return await this.__TAURI__.invoke('set_thinking_mode', { enabled });
 },
