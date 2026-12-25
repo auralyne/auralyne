@@ -322,10 +322,11 @@ impl Database {
         let cutoff = (Utc::now() - chrono::Duration::days(retention_days as i64)).to_rfc3339();
         let ids: Vec<i64> = {
             let conn = self.conn.lock().unwrap();
+            // Pinned conversations are exempt: pinning means "keep this".
             let sql = if except_id.is_some() {
-                "SELECT id FROM conversations WHERE updated_at < ?1 AND id != ?2"
+                "SELECT id FROM conversations WHERE updated_at < ?1 AND id != ?2 AND COALESCE(pinned, 0) = 0"
             } else {
-                "SELECT id FROM conversations WHERE updated_at < ?1"
+                "SELECT id FROM conversations WHERE updated_at < ?1 AND COALESCE(pinned, 0) = 0"
             };
             let mut stmt = conn.prepare(sql)?;
             let ids = if let Some(ex) = except_id {
@@ -390,6 +391,28 @@ mod tests {
         // No match -> empty.
         let hits = db.search_conversations("zzzznope", 50).unwrap();
         assert!(hits.is_empty());
+    }
+
+    #[test]
+    fn purge_old_conversations_spares_pinned() {
+        let db = Database::new(std::path::PathBuf::from(":memory:")).expect("db");
+        let old = db.create_conversation("old", "m").unwrap();
+        let pinned = db.create_conversation("pinned", "m").unwrap();
+        // Age both beyond any retention window.
+        {
+            let conn = db.conn.lock().unwrap();
+            conn.execute(
+                "UPDATE conversations SET updated_at = '2000-01-01T00:00:00Z' WHERE id IN (?1, ?2)",
+                params![old, pinned],
+            )
+            .unwrap();
+        }
+        db.set_conversation_pinned(pinned, true).unwrap();
+
+        let n = db.purge_old_conversations(30, None).unwrap();
+        assert_eq!(n, 1, "only the unpinned old chat should be purged");
+        assert!(db.get_conversation(old).unwrap().is_none());
+        assert!(db.get_conversation(pinned).unwrap().is_some());
     }
 }
 
