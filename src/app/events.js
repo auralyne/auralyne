@@ -151,6 +151,28 @@ export class EventsMethods {
             }, { passive: false });
         }
 
+        // Floating "scroll to bottom" button: visible whenever the view is
+        // parked away from the end of the conversation.
+        const scrollBottomBtn = document.getElementById('scroll-bottom-btn');
+        if (scrollBottomBtn) {
+            scrollBottomBtn.title = t('Scroll to bottom');
+            scrollBottomBtn.addEventListener('click', () => {
+                this.scrollToBottom();
+                scrollBottomBtn.classList.add('hidden');
+            });
+        }
+
+        // Content growth while parked mid-history must also reveal the
+        // button — scroll events alone do not fire when only scrollHeight
+        // changes (streaming, spacer updates, collapses).
+        const messagesContentEl = document.getElementById('messages-content');
+        if (scrollBottomBtn && messagesContainer && messagesContentEl && 'ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                const d = messagesContainer.scrollHeight - messagesContainer.scrollTop - messagesContainer.clientHeight;
+                scrollBottomBtn.classList.toggle('hidden', d < 200);
+            }).observe(messagesContentEl);
+        }
+
         // Detect manual scroll on messages container
         if (messagesContainer) {
             messagesContainer.addEventListener('scroll', () => {
@@ -174,6 +196,9 @@ export class EventsMethods {
 
                 const distanceToBottom = messagesContainer.scrollHeight - scrollTop - messagesContainer.clientHeight;
                 this.userIsScrolling = distanceToBottom > 50;
+                if (scrollBottomBtn) {
+                    scrollBottomBtn.classList.toggle('hidden', distanceToBottom < 200);
+                }
 
                 // Resume auto-scroll ONLY on a genuine downward scroll that
                 // lands at the bottom. Two traps made the old check fire on

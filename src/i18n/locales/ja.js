@@ -1042,4 +1042,5 @@ export default {
     "copy": "コピー",
     "Untitled": "無題",
     "Copy as Markdown": "Markdownとしてコピー",
+    "Scroll to bottom": "下へスクロール",
 };

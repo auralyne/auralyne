@@ -1042,4 +1042,5 @@ export default {
     "copy": "copia",
     "Untitled": "Sin título",
     "Copy as Markdown": "Copiar como Markdown",
+    "Scroll to bottom": "Desplazarse abajo",
 };

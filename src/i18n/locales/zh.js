@@ -1042,4 +1042,5 @@ export default {
     "copy": "副本",
     "Untitled": "未命名",
     "Copy as Markdown": "复制为 Markdown",
+    "Scroll to bottom": "滚动到底部",
 };

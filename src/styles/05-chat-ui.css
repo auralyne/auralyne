@@ -941,3 +941,42 @@
         pointer-events: auto;
     }
 }
+
+/* Floating scroll-to-bottom button (shown when parked mid-history) */
+.conversation-layout {
+    position: relative;
+}
+
+.scroll-bottom-btn {
+    position: absolute;
+    right: 22px;
+    bottom: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: var(--bg-tertiary, #262626);
+    color: var(--text-primary, #E8E8E8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    opacity: 0.92;
+    transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease;
+}
+
+.scroll-bottom-btn.hidden {
+    display: none;
+}
+
+.scroll-bottom-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+    background: var(--bg-hover, #2e2e2e);
+}
+
+.scroll-bottom-btn:active {
+    transform: translateY(0);
+}
