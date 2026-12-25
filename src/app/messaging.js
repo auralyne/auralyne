@@ -527,6 +527,29 @@ export class MessagingMethods {
         });
     }
 
+    // Delete a single persisted message, then rebuild the view from the DB
+    // so tool timelines, stats and ordering stay consistent.
+    async _deleteChatMessage(messageEl) {
+        const mid = messageEl.dataset.messageId ? Number(messageEl.dataset.messageId) : null;
+        if (!mid) {
+            notifications.info({ title: t('Delete message'), message: t('Message not saved yet') });
+            return;
+        }
+        const ok = await this.showConfirmDialog({
+            title: t('Delete message'),
+            message: t('Delete this message? This cannot be undone.'),
+            confirmLabel: t('Delete'),
+        });
+        if (!ok) return;
+        try {
+            await messageService.delete(mid);
+            await this.renderMessages();
+            this.renderConversationList?.();
+        } catch (e) {
+            notifications.error({ title: t('Delete message'), message: String(e) });
+        }
+    }
+
     // Hover actions under a user message: copy the raw text or load it back
     // into the input bar for an edit-and-resend. The generation keeps running
     // while the user edits; pressing send interrupts it and dispatches the
@@ -549,6 +572,12 @@ export class MessagingMethods {
                     <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
                 </svg>
                 <span>${t('Edit')}</span>
+            </button>
+            <button type="button" class="action-btn user-delete-btn" title="${t('Delete message')}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+                <span>${t('Delete')}</span>
             </button>
         `;
         messageEl.appendChild(bar);
@@ -576,6 +605,12 @@ export class MessagingMethods {
             // running generation instead of being dropped.
             this._pendingMessageEdit = true;
             this.updateSendButtonState();
+        });
+
+        const deleteBtn = bar.querySelector('.user-delete-btn');
+        deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this._deleteChatMessage(messageEl);
         });
     }
 
@@ -624,12 +659,22 @@ export class MessagingMethods {
                     <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
                 </svg>
             </button>
+            <button class="action-btn msg-delete-btn" title="${t('Delete message')}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+            </button>
             ${showStats ? `<div class="message-stats">
                 <span class="stat-item tokens-count">${tokensText}</span>
                 ${speedText ? `<span class="stat-item tokens-speed">${speedText}</span>` : ''}
             </div>` : ''}
         `;
         messageEl.appendChild(actionsDiv);
+
+        const deleteBtn = actionsDiv.querySelector('.msg-delete-btn');
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', () => this._deleteChatMessage(messageEl));
+        }
 
         const regenerateBtn = actionsDiv.querySelector('.regenerate-btn');
         if (regenerateBtn) {

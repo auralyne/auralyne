@@ -643,3 +643,26 @@ mod tests {
         assert!(a2 > a1);
     }
 }
+
+impl Database {
+    /// Delete a single message. tool_calls rows referencing it cascade.
+    /// Bumps the parent conversation's updated_at so the sidebar re-sorts.
+    pub fn delete_message(&self, message_id: i64) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        let conv_id: Option<i64> = conn
+            .query_row(
+                "SELECT conversation_id FROM messages WHERE id = ?1",
+                params![message_id],
+                |r| r.get(0),
+            )
+            .ok();
+        conn.execute("DELETE FROM messages WHERE id = ?1", params![message_id])?;
+        if let Some(cid) = conv_id {
+            conn.execute(
+                "UPDATE conversations SET updated_at = ?2 WHERE id = ?1",
+                params![cid, Utc::now().to_rfc3339()],
+            )?;
+        }
+        Ok(())
+    }
+}

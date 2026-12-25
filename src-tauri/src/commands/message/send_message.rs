@@ -497,6 +497,16 @@ pub async fn send_message(
         .map_err(|e| e.to_string())?;
     eprintln!("[SEND] add_message ok id={}", new_user_msg_id);
 
+    // Stamp the live user bubble with its DB id (same mechanism as
+    // assistant_message_saved) so per-message actions can target it.
+    let _ = window.emit(
+        "user_message_saved",
+        serde_json::json!({
+            "conversation_id": conv_id,
+            "message_id": new_user_msg_id,
+        }),
+    );
+
     // Build conversation context
     eprintln!("[SEND] before get_messages");
     let messages = state

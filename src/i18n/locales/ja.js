@@ -1049,4 +1049,7 @@ export default {
     "Good response": "良い回答",
     "Bad response": "悪い回答",
     "Response ready": "回答の準備完了",
+    "Delete message": "メッセージを削除",
+    "Delete this message? This cannot be undone.": "このメッセージを削除しますか？この操作は取り消せません。",
+    "Message not saved yet": "メッセージはまだ保存されていません",
 };

@@ -1049,4 +1049,7 @@ export default {
     "Good response": "अच्छा उत्तर",
     "Bad response": "खराब उत्तर",
     "Response ready": "उत्तर तैयार",
+    "Delete message": "संदेश हटाएँ",
+    "Delete this message? This cannot be undone.": "यह संदेश हटाएँ? यह क्रिया पूर्ववत नहीं की जा सकती।",
+    "Message not saved yet": "संदेश अभी सहेजा नहीं गया",
 };

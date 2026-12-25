@@ -472,6 +472,18 @@ export class StreamingMethods {
                 const target = bubbles[bubbles.length - 1];
                 if (target) target.dataset.messageId = p.message_id;
             });
+
+            // Same stamping for the user bubble saved at send time.
+            window.__TAURI__.event.listen('user_message_saved', (event) => {
+                const p = event.payload || {};
+                if (p.conversation_id !== this.currentConversationId) return;
+                const container = document.getElementById('messages-content')
+                    || document.querySelector('.messages-content');
+                if (!container) return;
+                const bubbles = [...container.querySelectorAll('.message.user:not([data-message-id])')];
+                const target = bubbles[bubbles.length - 1];
+                if (target) target.dataset.messageId = p.message_id;
+            });
         }
     }
 

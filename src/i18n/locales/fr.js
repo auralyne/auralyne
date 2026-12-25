@@ -1054,4 +1054,7 @@ export default {
     "Good response": "Bonne réponse",
     "Bad response": "Mauvaise réponse",
     "Response ready": "Réponse prête",
+    "Delete message": "Supprimer le message",
+    "Delete this message? This cannot be undone.": "Supprimer ce message ? Cette action est irréversible.",
+    "Message not saved yet": "Message pas encore enregistré",
 };

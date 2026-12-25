@@ -1049,4 +1049,7 @@ export default {
     "Good response": "Gute Antwort",
     "Bad response": "Schlechte Antwort",
     "Response ready": "Antwort bereit",
+    "Delete message": "Nachricht löschen",
+    "Delete this message? This cannot be undone.": "Diese Nachricht löschen? Dies kann nicht rückgängig gemacht werden.",
+    "Message not saved yet": "Nachricht noch nicht gespeichert",
 };

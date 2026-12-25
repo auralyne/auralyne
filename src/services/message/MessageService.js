@@ -33,6 +33,10 @@ export class MessageService {
         return await tauriClient.rateMessage(conversationId, messageId, rating);
     }
 
+    async delete(messageId) {
+        return await tauriClient.deleteMessage(messageId);
+    }
+
     async setThinkingMode(enabled) {
         return await tauriClient.setThinkingMode(enabled);
     }

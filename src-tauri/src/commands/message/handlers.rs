@@ -66,3 +66,17 @@ pub async fn rate_message(
     };
     db.rate_message(id, rating).map_err(|e| e.to_string())
 }
+
+/// Delete a single message (tool_calls cascade). Used by the per-message
+/// delete action in the chat UI.
+#[tauri::command]
+pub async fn delete_message(
+    message_id: i64,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    state
+        .db
+        .as_ref()
+        .delete_message(message_id)
+        .map_err(|e| e.to_string())
+}

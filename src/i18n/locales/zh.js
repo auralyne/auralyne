@@ -1049,4 +1049,7 @@ export default {
     "Good response": "好的回复",
     "Bad response": "差的回复",
     "Response ready": "回复就绪",
+    "Delete message": "删除消息",
+    "Delete this message? This cannot be undone.": "删除此消息？此操作无法撤销。",
+    "Message not saved yet": "消息尚未保存",
 };
