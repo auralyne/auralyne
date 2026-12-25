@@ -227,6 +227,13 @@ async fn run_download<R: tauri::Runtime>(
     if let Some(e) = verify_error {
         record.status = "failed".into();
         record.error = Some(format!("verification failed: {}", e));
+        // A failed checksum/magic means the bytes on disk are corrupt —
+        // leaving them would let model discovery offer a broken GGUF.
+        for (p, _) in &completed_paths {
+            if let Err(err) = std::fs::remove_file(p) {
+                log::warn!("download verify-fail cleanup: cannot remove {}: {}", p.display(), err);
+            }
+        }
     } else {
         record.status = "completed".into();
         // Best-effort: fetch the repo LICENSE next to the model so the
