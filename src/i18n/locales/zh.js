@@ -1041,4 +1041,5 @@ export default {
     "Duplicate chat": "复制聊天",
     "copy": "副本",
     "Untitled": "未命名",
+    "Copy as Markdown": "复制为 Markdown",
 };

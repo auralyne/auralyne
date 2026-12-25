@@ -576,6 +576,7 @@ export class MessagingMethods {
         const tokensText = stats ? `${stats.generated_tokens} tokens` : '-- tokens';
         const hasSpeed = stats && typeof stats.tokens_per_second === 'number' && stats.tokens_per_second > 0;
         const speedText = hasSpeed ? `${stats.tokens_per_second.toFixed(1)} tok/s` : null;
+        const rawMd = messageEl.dataset.rawMarkdown || messageEl.dataset.streamedMd || '';
 
         const actionsDiv = document.createElement('div');
         actionsDiv.className = 'message-actions';
@@ -586,6 +587,11 @@ export class MessagingMethods {
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
             </button>
+            ${rawMd.trim() ? `<button class="action-btn copy-md-btn" title="${t('Copy as Markdown')}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="m8 19 4 2 4-2"/>
+                </svg>
+            </button>` : ''}
             <button class="action-btn regenerate-btn" title="${t('Regenerate')}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="23 4 23 10 17 10"></polyline>
@@ -608,6 +614,16 @@ export class MessagingMethods {
         const copyBtn = actionsDiv.querySelector('.copy-btn');
         if (copyBtn) {
             copyBtn.addEventListener('click', () => this.copyMessageContent(messageEl, copyBtn));
+        }
+
+        const copyMdBtn = actionsDiv.querySelector('.copy-md-btn');
+        if (copyMdBtn && rawMd.trim()) {
+            copyMdBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(rawMd).then(() => {
+                    copyMdBtn.classList.add('copied');
+                    setTimeout(() => copyMdBtn.classList.remove('copied'), 1200);
+                }).catch(err => console.warn('[COPY MD] Failed:', err));
+            });
         }
     }
 

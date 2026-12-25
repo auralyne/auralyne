@@ -1041,4 +1041,5 @@ export default {
     "Duplicate chat": "Duplicar chat",
     "copy": "copia",
     "Untitled": "Sin título",
+    "Copy as Markdown": "Copiar como Markdown",
 };

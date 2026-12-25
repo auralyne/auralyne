@@ -349,6 +349,9 @@ export class AutoscrollMethods {
         
         const lastMessage = messagesContent.querySelector('.message.assistant:last-child');
         if (lastMessage) {
+            // Accumulate the raw markdown so "Copy as Markdown" survives
+            // streaming (innerText of the rendered DOM loses formatting).
+            lastMessage.dataset.streamedMd = (lastMessage.dataset.streamedMd || '') + chunk;
             const contentDiv = lastMessage.querySelector('.message-content');
             if (contentDiv) {
                 // Visible content resumes: the thinking preview for this

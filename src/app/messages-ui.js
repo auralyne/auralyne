@@ -242,6 +242,10 @@ export class MessagesUiMethods {
         const tfSteps = [...new Set(toolCalls.filter(tc => tc.taskflow_step).map(tc => tc.taskflow_step))];
         if (tfSteps.length > 0) messageDiv.dataset.tfSteps = tfSteps.join(',');
         if (role === 'user') messageDiv.dataset.rawContent = String(content ?? '');
+        if (role === 'assistant') {
+            // Keep the markdown source for the "Copy as Markdown" action.
+            messageDiv.dataset.rawMarkdown = this._stripThinkMarkup(String(content ?? '')).visible;
+        }
 
         // Build message content
         let innerHTML = '<div class="message-content">';

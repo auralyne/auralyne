@@ -1041,4 +1041,5 @@ export default {
     "Duplicate chat": "Chat duplicate करें",
     "copy": "copy",
     "Untitled": "बिना शीर्षक",
+    "Copy as Markdown": "Markdown के रूप में कॉपी करें",
 };

@@ -1041,4 +1041,5 @@ export default {
     "Duplicate chat": "チャットを複製",
     "copy": "コピー",
     "Untitled": "無題",
+    "Copy as Markdown": "Markdownとしてコピー",
 };
