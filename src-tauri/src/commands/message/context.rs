@@ -143,8 +143,9 @@ pub(crate) async fn manage_context_budget_async(
         Some(sys) => count_tokens_exact(engine, std::slice::from_ref(sys), server_online).await,
         None => 0,
     };
-    let tools_tokens =
-        estimate_tools_tokens(engine, &operation_mode, include_workspace_tools);
+    // Same estimate as above — serializing every tool schema twice per
+    // call was wasted work (this runs on every tool-loop iteration).
+    let tools_tokens = tools_tokens_estimate;
     let mut history_budget = ContextBudget::calculate(
         context_length,
         system_tokens,

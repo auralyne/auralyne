@@ -535,6 +535,17 @@ pub async fn send_message(
         .filter_map(|m| m.tool_call_id.clone())
         .collect();
 
+    // Reasoning history is the single largest token consumer in
+    // tool-heavy chats (the cycle compactor already strips it for the
+    // same reason). Send it only for the most recent assistant turn —
+    // older reasoning is stale technical output the model does not need
+    // to re-ingest on every request.
+    let last_assistant_id = messages
+        .iter()
+        .rev()
+        .find(|m| m.role == "assistant")
+        .map(|m| m.id);
+
     for m in &messages {
         // Context horizon (regenerate): hide messages newer than the cutoff
         // — e.g. the previous assistant answer being regenerated — while
@@ -568,10 +579,13 @@ pub async fn send_message(
         });
 
         // Add reasoning_content if present (EPISODE framing stripped: it is
-        // a UI detail the model must never see in its own thinking history)
+        // a UI detail the model must never see in its own thinking history).
+        // Only the newest assistant turn keeps it — see last_assistant_id.
         if let Some(ref reasoning) = m.reasoning_content {
-            msg["reasoning_content"] =
-                serde_json::json!(plain_reasoning_text(reasoning));
+            if Some(m.id) == last_assistant_id {
+                msg["reasoning_content"] =
+                    serde_json::json!(plain_reasoning_text(reasoning));
+            }
         }
 
         // Add tool_call_id for tool messages
