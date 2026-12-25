@@ -1059,4 +1059,5 @@ export default {
     "No results": "結果なし",
     "Today": "今日",
     "Yesterday": "昨日",
+    "{n} characters": "{n} 文字",
 };

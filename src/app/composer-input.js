@@ -298,6 +298,21 @@ export class ComposerInputMethods {
         this._writeDrafts(drafts);
     }
 
+    _updateCharCount() {
+        const el = document.getElementById('char-count');
+        const input = document.getElementById('message-input');
+        if (!el || !input) return;
+        const len = (input.value || '').length;
+        if (!len) {
+            el.classList.add('hidden');
+            el.textContent = '';
+            return;
+        }
+        el.textContent = len >= 1000 ? (len / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(len);
+        el.title = t('{n} characters', { n: len.toLocaleString() });
+        el.classList.remove('hidden');
+    }
+
     _restoreComposerDraft() {
         const input = document.getElementById('message-input');
         if (!input) return;
@@ -305,6 +320,7 @@ export class ComposerInputMethods {
         this.autoResizeMessageInput();
         this.updateSendButtonState();
         this.updateSkillMenu();
+        this._updateCharCount();
     }
 
     _clearComposerDraft() {
@@ -525,6 +541,7 @@ export class ComposerInputMethods {
                     this._pendingMessageEdit = false;
                 }
                 this._saveComposerDraft();
+                this._updateCharCount();
                 this.updateSendButtonState();
                 this.updateSkillMenu();
             });

@@ -1059,4 +1059,5 @@ export default {
     "No results": "Keine Ergebnisse",
     "Today": "Heute",
     "Yesterday": "Gestern",
+    "{n} characters": "{n} Zeichen",
 };

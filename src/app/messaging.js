@@ -153,6 +153,7 @@ export class MessagingMethods {
             window.dispatchEvent(new CustomEvent('auralyne:message-sent'));
             messageInput.value = '';
             this._clearComposerDraft?.();
+            this._updateCharCount?.();
             this.autoResizeMessageInput();
 
             // Clear attachments after sending
@@ -598,6 +599,7 @@ export class MessagingMethods {
             if (!input) return;
             input.value = rawContent;
             this.autoResizeMessageInput();
+            this._updateCharCount?.();
             input.focus();
             const len = input.value.length;
             input.setSelectionRange(len, len);

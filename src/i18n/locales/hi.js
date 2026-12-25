@@ -1059,4 +1059,5 @@ export default {
     "No results": "कोई परिणाम नहीं",
     "Today": "आज",
     "Yesterday": "कल",
+    "{n} characters": "{n} वर्ण",
 };

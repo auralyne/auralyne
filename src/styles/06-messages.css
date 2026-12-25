@@ -1032,3 +1032,12 @@ mark.find-hl.current {
     vertical-align: middle;
     margin: 0 10px;
 }
+
+.char-count {
+    font-size: 11px;
+    color: var(--text-tertiary, #888);
+    align-self: center;
+    padding: 0 6px;
+    white-space: nowrap;
+    user-select: none;
+}
