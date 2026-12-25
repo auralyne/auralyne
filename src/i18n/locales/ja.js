@@ -1048,4 +1048,5 @@ export default {
     "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} 件のメッセージ · {runs} 回の生成 · {pt} プロンプトトークン · {gt} 生成トークン",
     "Good response": "良い回答",
     "Bad response": "悪い回答",
+    "Response ready": "回答の準備完了",
 };

@@ -564,6 +564,22 @@ export class ComposerInputMethods {
             }
         });
 
+        // Ctrl+Alt+ArrowUp/ArrowDown cycles conversations in sidebar order
+        // (pinned first, then most recently updated). Wraps around.
+        document.addEventListener('keydown', (e) => {
+            if (!(e.ctrlKey && e.altKey) || e.metaKey || e.shiftKey) return;
+            if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+            const list = this.conversations || [];
+            if (list.length < 2) return;
+            e.preventDefault();
+            const idx = list.findIndex(c => c.id === this.currentConversationId);
+            const dir = e.key === 'ArrowDown' ? 1 : -1;
+            const next = idx === -1
+                ? (dir === 1 ? 0 : list.length - 1)
+                : (idx + dir + list.length) % list.length;
+            this.selectConversation && this.selectConversation(list[next].id);
+        });
+
         // Search input: instant title filter + debounced full-text search
         // over message content (backend FTS). Content matches are stored
         // as a Set of conversation ids and unioned with title matches.

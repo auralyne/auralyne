@@ -1053,4 +1053,5 @@ export default {
     "{msgs} messages · {runs} generations · {pt} prompt tokens · {gt} generated tokens": "{msgs} messages · {runs} générations · {pt} tokens de prompt · {gt} tokens générés",
     "Good response": "Bonne réponse",
     "Bad response": "Mauvaise réponse",
+    "Response ready": "Réponse prête",
 };
