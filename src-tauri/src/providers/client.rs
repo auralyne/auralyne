@@ -294,10 +294,14 @@ impl ApiClient {
     }
 
     /// Tools filtered exactly like the local path: registry → mode filter →
-    /// prefs → screen tools. Reuses the same free functions.
+    /// prefs → screen tools. Reuses the same free functions. Borrows the
+    /// registry slice like LlamaClient::get_filtered_tools — cloning every
+    /// schema up front (get_tools().to_vec()) deep-copied hundreds of
+    /// mcp__* definitions on every agentic iteration.
     pub fn get_filtered_tools(&self, operation_mode: &OperationMode) -> Vec<ToolDefinition> {
+        let registry = self.tool_registry.lock().unwrap();
         crate::core::tool_filter::filtered_tools(
-            &self.get_tools(),
+            registry.all(),
             operation_mode,
             self.screen_tools_enabled(),
         )
