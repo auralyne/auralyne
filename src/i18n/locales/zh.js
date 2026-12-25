@@ -1038,4 +1038,7 @@ export default {
     "Pin chat": "置顶聊天",
     "Unpin chat": "取消置顶",
     "Pinned": "已置顶",
+    "Duplicate chat": "复制聊天",
+    "copy": "副本",
+    "Untitled": "未命名",
 };

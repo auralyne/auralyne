@@ -775,6 +775,13 @@ export class ConversationsMethods {
             this.renderConversationList();
         }, false, false, conversation.pinned);
 
+        addItem(t('Duplicate chat'), async () => {
+            const copyTitle = `${conversation.title || t('Untitled')} (${t('copy')})`;
+            const newId = await conversationService.duplicate(conversation.id, copyTitle);
+            await this.loadConversations();
+            if (newId) this.selectConversation(newId);
+        });
+
         addItem(t('Rename'), () => this.renameConversation(conversation));
 
         addSubmenu(t('Export'), '', async (sub) => {

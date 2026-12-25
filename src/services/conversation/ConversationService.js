@@ -51,6 +51,10 @@ export class ConversationService {
         return await tauriClient.setConversationPinned(conversationId, pinned);
     }
 
+    async duplicate(conversationId, title) {
+        return await tauriClient.duplicateConversation(conversationId, title);
+    }
+
     async generateTitle(conversationId) {
         return await tauriClient.generateConversationTitle(conversationId);
     }

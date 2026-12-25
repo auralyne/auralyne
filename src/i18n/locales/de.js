@@ -1038,4 +1038,7 @@ export default {
     "Pin chat": "Chat anheften",
     "Unpin chat": "Chat lösen",
     "Pinned": "Angeheftet",
+    "Duplicate chat": "Chat duplizieren",
+    "copy": "Kopie",
+    "Untitled": "Unbenannt",
 };

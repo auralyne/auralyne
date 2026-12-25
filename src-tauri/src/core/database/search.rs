@@ -429,3 +429,38 @@ mod pin_tests {
         let _ = c1;
     }
 }
+
+#[cfg(test)]
+mod duplicate_tests {
+    use super::*;
+
+    #[test]
+    fn duplicate_copies_messages_and_metadata() {
+        let db = Database::new(std::path::PathBuf::from(":memory:")).expect("db");
+        let src = db.create_conversation("Original", "m1").unwrap();
+        db.add_message(src, "user", "hello", Some("thinking")).unwrap();
+        db.add_message_with_tool_call_id(src, "assistant", "hi there", None, Some("call_1"))
+            .unwrap();
+        db.add_message_with_tool_call_id(src, "tool", "tool output", None, Some("call_1"))
+            .unwrap();
+        db.set_conversation_pinned(src, true).unwrap();
+
+        let copy = db.duplicate_conversation(src, "Original (copy)").unwrap();
+        assert_ne!(copy, src);
+
+        let conv = db.get_conversation(copy).unwrap().unwrap();
+        assert_eq!(conv.title, "Original (copy)");
+        assert_eq!(conv.model, "m1");
+        assert!(!conv.pinned, "fork must not inherit the pin");
+
+        let msgs = db.get_messages(copy).unwrap();
+        assert_eq!(msgs.len(), 3);
+        assert_eq!(msgs[0].role, "user");
+        assert_eq!(msgs[0].reasoning_content.as_deref(), Some("thinking"));
+        assert_eq!(msgs[1].tool_call_id.as_deref(), Some("call_1"));
+        assert_eq!(msgs[2].role, "tool");
+
+        // Source untouched.
+        assert_eq!(db.get_messages(src).unwrap().len(), 3);
+    }
+}

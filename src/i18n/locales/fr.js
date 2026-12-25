@@ -1043,4 +1043,7 @@ export default {
     "Pin chat": "Épingler le chat",
     "Unpin chat": "Désépingler le chat",
     "Pinned": "Épinglé",
+    "Duplicate chat": "Dupliquer le chat",
+    "copy": "copie",
+    "Untitled": "Sans titre",
 };

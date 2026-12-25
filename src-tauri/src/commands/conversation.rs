@@ -78,6 +78,19 @@ pub async fn update_conversation_model(
 }
 
 #[tauri::command]
+pub async fn duplicate_conversation(
+    conversation_id: i64,
+    title: String,
+    state: State<'_, AppState>,
+) -> Result<i64, String> {
+    state
+        .db
+        .as_ref()
+        .duplicate_conversation(conversation_id, &title)
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 pub async fn set_conversation_pinned(
     conversation_id: i64,
     pinned: bool,

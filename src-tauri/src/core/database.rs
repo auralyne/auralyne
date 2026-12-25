@@ -1157,6 +1157,39 @@ impl Database {
         Ok(conn.last_insert_rowid())
     }
 
+    /// Duplicate a conversation: new row with the same model/tools/workspace
+    /// and a full copy of its messages (roles, content, reasoning, tool
+    /// call ids) in one transaction. Attachments and paste links are NOT
+    /// copied — the fork is a clean text snapshot.
+    pub fn duplicate_conversation(&self, source_id: i64, new_title: &str) -> Result<i64> {
+        let now = Utc::now().to_rfc3339();
+        let mut conn = self.conn.lock().unwrap();
+        let tx = conn.transaction()?;
+
+        let (model, tools_enabled, workspace_id): (String, i64, Option<i64>) = tx.query_row(
+            "SELECT model, tools_enabled, workspace_id FROM conversations WHERE id = ?1",
+            params![source_id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )?;
+
+        tx.execute(
+            "INSERT INTO conversations (title, model, created_at, updated_at, tools_enabled, workspace_id)
+             VALUES (?1, ?2, ?3, ?3, ?4, ?5)",
+            params![new_title, model, now, tools_enabled, workspace_id],
+        )?;
+        let new_id = tx.last_insert_rowid();
+
+        tx.execute(
+            "INSERT INTO messages (conversation_id, role, content, reasoning_content, tool_call_id, created_at)
+             SELECT ?1, role, content, reasoning_content, tool_call_id, created_at
+             FROM messages WHERE conversation_id = ?2 ORDER BY id",
+            params![new_id, source_id],
+        )?;
+
+        tx.commit()?;
+        Ok(new_id)
+    }
+
     pub fn get_conversations(&self) -> Result<Vec<Conversation>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(

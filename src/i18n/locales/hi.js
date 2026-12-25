@@ -1038,4 +1038,7 @@ export default {
     "Pin chat": "Chat pin करें",
     "Unpin chat": "Chat unpin करें",
     "Pinned": "Pinned",
+    "Duplicate chat": "Chat duplicate करें",
+    "copy": "copy",
+    "Untitled": "बिना शीर्षक",
 };

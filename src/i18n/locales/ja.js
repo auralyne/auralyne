@@ -1038,4 +1038,7 @@ export default {
     "Pin chat": "チャットをピン留め",
     "Unpin chat": "ピン留めを解除",
     "Pinned": "ピン留め済み",
+    "Duplicate chat": "チャットを複製",
+    "copy": "コピー",
+    "Untitled": "無題",
 };

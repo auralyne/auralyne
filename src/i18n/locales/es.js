@@ -1038,4 +1038,7 @@ export default {
     "Pin chat": "Fijar chat",
     "Unpin chat": "Desfijar chat",
     "Pinned": "Fijado",
+    "Duplicate chat": "Duplicar chat",
+    "copy": "copia",
+    "Untitled": "Sin título",
 };
