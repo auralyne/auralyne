@@ -77,9 +77,29 @@ pub fn model_total_bytes(model_path: &Path) -> u64 {
         .unwrap_or(0);
     if let (Some(dir), Some(name)) = (model_path.parent(), model_path.file_name()) {
         let name = name.to_string_lossy();
-        // Shard stem: strip trailing "-0000N-of-0000M" or the plain filename
+        // Shard stem: strip the full trailing "-0000N-of-0000M" suffix.
+        // rfind("-of-") alone leaves the shard index ("...-00001") in the
+        // stem, so siblings ("...-00002-...") never match the prefix
+        // check below and split GGUFs were undercounted by ~half — which
+        // shrank the readiness deadline and corrupted fit weight
+        // estimates for every sharded model.
         let stem = if let Some(pos) = name.rfind("-of-") {
-            name[..pos].to_string()
+            let head = &name[..pos];
+            let tail = &name[pos + 4..];
+            let tail_is_digits = tail
+                .split(|c: char| !c.is_ascii_digit())
+                .next()
+                .map(|d| !d.is_empty())
+                .unwrap_or(false);
+            match head.rfind('-') {
+                Some(dash)
+                    if tail_is_digits
+                        && head[dash + 1..].chars().all(|c| c.is_ascii_digit()) =>
+                {
+                    head[..dash].to_string()
+                }
+                _ => head.to_string(),
+            }
         } else {
             name.trim_end_matches(".gguf").to_string()
         };
