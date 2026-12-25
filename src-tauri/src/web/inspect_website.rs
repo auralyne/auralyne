@@ -28,6 +28,14 @@ async fn inspect_single_url(
     cache: &WebCache,
 ) -> Result<WebsiteInspection, WebToolError> {
     let now = Utc::now();
+
+    if crate::web::is_blocked_fetch_url(url) {
+        return Err(WebToolError {
+            tool: "inspect_website".to_string(),
+            message: format!("URL blocked by fetch policy: {}", url),
+            details: None,
+        });
+    }
     let domain = extract_domain(url);
 
     let domain_info = if request.include_domain_info {

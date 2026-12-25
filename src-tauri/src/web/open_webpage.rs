@@ -66,6 +66,14 @@ async fn extract_single_page(
 ) -> Result<WebpageContent, WebToolError> {
     let document_id = Uuid::new_v4().to_string();
 
+    if crate::web::is_blocked_fetch_url(url) {
+        return Err(WebToolError {
+            tool: "open_webpage".to_string(),
+            message: format!("URL blocked by fetch policy: {}", url),
+            details: None,
+        });
+    }
+
     let response = client
         .get(url)
         .header(

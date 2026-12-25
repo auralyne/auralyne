@@ -262,7 +262,19 @@ pub fn analyze(command: &str) -> Analysis {
     let mut max_risk = Risk::Safe;
     let mut denied = None;
 
-    for piece in command.split(|c| c == '&' || c == ';' || c == '|') {
+    // Denylist pass on command substitutions of the WHOLE command first:
+    // naive segment splitting can cut a `$(a;b)` in half, hiding the
+    // inner command from the per-segment checks below.
+    for inner in crate::core::shell::extract_command_substitutions(command) {
+        if let Err(reason) = check_shell_command_allowed(&inner) {
+            denied = Some(reason);
+            break;
+        }
+    }
+
+    // Newlines are command separators too (cmd.exe and /bin/sh) —
+    // omitting them let `ls\ndel /f x` classify as a single "ls".
+    for piece in command.split(|c| matches!(c, '&' | ';' | '|' | '\n' | '\r')) {
         let raw = piece.trim();
         if raw.is_empty() {
             continue;
@@ -356,6 +368,64 @@ mod tests {
             let a = analyze(cmd);
             assert!(a.denied.is_some() || a.max_risk == Risk::Denied, "{}", cmd);
         }
+    }
+
+    #[test]
+    fn newline_is_a_command_separator() {
+        // `ls\ndel /f x` used to classify as a single safe "ls" segment —
+        // both cmd.exe and /bin/sh treat the newline as a terminator.
+        for cmd in ["ls\ndel /f x", "echo ok\nshutdown /s", "cat a.txt\r\ngit push"] {
+            let a = analyze(cmd);
+            assert!(
+                a.denied.is_some() || a.max_risk == Risk::Denied || a.max_risk >= Risk::Sensitive,
+                "{} should not be safe, got {:?}",
+                cmd,
+                a.max_risk
+            );
+        }
+    }
+
+    #[test]
+    fn wrapper_and_indirection_bypasses_are_caught() {
+        // cmd builtins and env-var indirections must not hide the real
+        // program from the denylist.
+        for cmd in [
+            "start \"\" git push",
+            "%COMSPEC% /c git status",
+            "call git.bat",
+            "for %i in (x) do git push",
+            "if exist f.txt (del f.txt)",
+        ] {
+            let a = analyze(cmd);
+            assert!(
+                a.denied.is_some() || a.max_risk == Risk::Denied,
+                "{} should be denied, got {:?}",
+                cmd,
+                a.max_risk
+            );
+        }
+    }
+
+    #[test]
+    fn command_substitutions_are_checked() {
+        // `$(...)` and backticks execute through the shell — their
+        // contents are commands, not arguments.
+        for cmd in [
+            "echo $(rm -rf /tmp/x)",
+            "echo `git push`",
+            "echo ok $(shutdown /s)",
+        ] {
+            let a = analyze(cmd);
+            assert!(
+                a.denied.is_some() || a.max_risk == Risk::Denied,
+                "{} should be denied, got {:?}",
+                cmd,
+                a.max_risk
+            );
+        }
+        // …but a benign substitution stays allowed.
+        let a = analyze("echo $(date)");
+        assert!(a.denied.is_none());
     }
 
     #[test]

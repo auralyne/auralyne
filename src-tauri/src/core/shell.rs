@@ -80,32 +80,172 @@ pub(crate) const DENIED_SHELL_COMMANDS: &[&str] = &[
     "iex",
 ];
 
-/// Check a shell command against the denylist. Each `&&`/`||`/`;`/`|` segment
-/// is checked on its first token so `echo ok && git push` is still caught.
-pub fn check_shell_command_allowed(command: &str) -> Result<(), String> {
-    let lower = command.to_lowercase();
-    for segment in lower.split(|c| c == '&' || c == ';' || c == '|') {
-        let seg = segment.trim_start();
-        if seg.is_empty() {
+/// Every shell command separator: `&` `;` `|` plus CR/LF. Both cmd.exe
+/// and /bin/sh treat newlines as command terminators, so a segment
+/// splitter that ignores them lets `ls\ndel /f x` pass as a single
+/// harmless "ls" segment.
+pub(crate) fn split_shell_segments(command: &str) -> Vec<String> {
+    command
+        .split(|c| matches!(c, '&' | ';' | '|' | '\n' | '\r'))
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+/// Tokens that keep the scanner in "expecting a command" state — shell
+/// control wrappers and syntax keywords, never the program itself.
+const COMMAND_WRAPPERS: &[&str] = &[
+    "start", "call", "for", "foreach", "if", "do", "then", "else", "in", "!", "{", "}", "(", ")",
+];
+
+/// Normalize one token to a program basename for denylist comparison:
+/// strip quotes/parens, take the last path component, drop script
+/// extensions — same rules the old first-token check used.
+fn program_basename(tok: &str) -> String {
+    let t = tok.trim_matches(|c| matches!(c, '"' | '\'' | '(' | ')' | '{' | '}'));
+    let base = t
+        .rsplit(['\\', '/'])
+        .next()
+        .unwrap_or(t)
+        .to_lowercase();
+    base.trim_end_matches(".exe")
+        .trim_end_matches(".bat")
+        .trim_end_matches(".cmd")
+        .trim_end_matches(".com")
+        .to_string()
+}
+
+/// Programs appearing in command position inside one shell segment.
+/// Walks tokens tracking whether a command is expected next: env
+/// assignments (`FOO=bar`), flags (`-x`, `/c`), quoted empties and
+/// variable indirections (`%VAR%`, `$VAR`, `${VAR}`) are skipped;
+/// wrappers (`start`, `call`, `for … do`, `if … then`, parens) keep the
+/// expectation alive. This surfaces the real program behind
+/// indirections like `%COMSPEC% /c git`, `start "" git push` or
+/// `for %i in (x) do del %i` — all of which slipped past a
+/// first-token-only check.
+pub(crate) fn command_position_programs(segment: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut expecting = true;
+    for raw_tok in segment.split_whitespace() {
+        // Subshell/brace/negation openers re-arm command position so the
+        // content of `(del x)` / `{ del x; }` is still inspected.
+        if raw_tok.starts_with('(') || raw_tok.starts_with('{') || raw_tok.starts_with('!') {
+            expecting = true;
+        }
+        let tok = raw_tok
+            .trim_matches(|c| c == '"' || c == '\'')
+            .trim_start_matches(['(', '{', '!']);
+        if tok.is_empty() {
             continue;
         }
-        let first = seg.split_whitespace().next().unwrap_or("");
-        let name = first
-            .rsplit(['\\', '/'])
-            .next()
-            .unwrap_or(first)
-            .trim_end_matches(".exe")
-            .trim_end_matches(".bat")
-            .trim_end_matches(".cmd")
-            .trim_end_matches(".com");
-        if DENIED_SHELL_COMMANDS.contains(&name) {
-            return Err(format!(
-                "Vous ne disposez pas des droits pour exécuter cette commande car elle est trop sensible: `{}`",
-                first
-            ));
+        let lower = tok.to_lowercase();
+        // Loop/conditional bodies re-arm command position: the program
+        // after `do`/`then`/`else` is a real command, not an argument.
+        if matches!(lower.as_str(), "do" | "then" | "else" | "elif") {
+            expecting = true;
+            continue;
+        }
+        if COMMAND_WRAPPERS.contains(&lower.as_str()) {
+            continue;
+        }
+        if !expecting {
+            continue;
+        }
+        // Cannot be the program: flags (`-x`, `/c` — but not paths like
+        // `/bin/sh` which contain a second slash), env assignments and
+        // variable indirections. Skipping them keeps `expecting` alive
+        // so the real command after them is still found.
+        let is_flag = tok.starts_with('-')
+            || (tok.starts_with('/') && !tok[1..].contains('/'));
+        let is_assignment = {
+            let bytes = tok.as_bytes();
+            bytes.first().map(|c| c.is_ascii_alphabetic() || *c == b'_').unwrap_or(false)
+                && tok.contains('=')
+                && !tok.contains('/')
+                && !tok.contains('\\')
+        };
+        let is_var = tok.starts_with('%') || tok.starts_with('$');
+        if is_flag || is_assignment || is_var {
+            continue;
+        }
+        out.push(program_basename(tok));
+        expecting = false;
+    }
+    out
+}
+
+/// Inner command texts of `$(...)` and `` `...` `` substitutions.
+/// Depth-counted paren matching; an unbalanced `$(` yields nothing (the
+/// segment itself is still checked normally).
+pub(crate) fn extract_command_substitutions(segment: &str) -> Vec<String> {
+    let chars: Vec<char> = segment.chars().collect();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < chars.len() {
+        if chars[i] == '`' {
+            let start = i + 1;
+            let mut j = start;
+            while j < chars.len() && chars[j] != '`' {
+                j += 1;
+            }
+            if j < chars.len() {
+                out.push(chars[start..j].iter().collect());
+                i = j + 1;
+                continue;
+            }
+        } else if chars[i] == '$' && i + 1 < chars.len() && chars[i + 1] == '(' {
+            let mut depth = 1usize;
+            let start = i + 2;
+            let mut j = start;
+            while j < chars.len() && depth > 0 {
+                match chars[j] {
+                    '(' => depth += 1,
+                    ')' => depth -= 1,
+                    _ => {}
+                }
+                if depth > 0 {
+                    j += 1;
+                }
+            }
+            if depth == 0 {
+                out.push(chars[start..j].iter().collect());
+                i = j + 1;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    out
+}
+
+fn check_segments_allowed(command: &str) -> Result<(), String> {
+    for segment in split_shell_segments(command) {
+        // Command substitutions execute their contents through the
+        // shell: `$(rm -rf x)` and `` `rm x` `` are commands, not args.
+        for inner in extract_command_substitutions(&segment) {
+            check_segments_allowed(&inner)?;
+        }
+        for prog in command_position_programs(&segment) {
+            if DENIED_SHELL_COMMANDS.contains(&prog.as_str()) {
+                return Err(format!(
+                    "Vous ne disposez pas des droits pour exécuter cette commande car elle est trop sensible: `{}`",
+                    prog
+                ));
+            }
         }
     }
     Ok(())
+}
+
+/// Check a shell command against the denylist. Segments are split on
+/// every shell separator (incl. newlines) and each command-position
+/// program — including those hidden behind `start`/`call`/`for`/env-var
+/// indirections and `$( )`/backtick substitutions — is checked, so
+/// `echo ok && git push`, `ls\ndel /f x` or `%COMSPEC% /c git` are all
+/// still caught.
+pub fn check_shell_command_allowed(command: &str) -> Result<(), String> {
+    check_segments_allowed(command)
 }
 
 /// Maximum bytes of command output returned to the model.
