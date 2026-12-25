@@ -342,9 +342,7 @@ impl<'a> EngineGuard<'a> {
     /// Media capabilities for attachment gating (image/video/audio).
     pub fn media_capabilities(&self) -> MediaCapabilities {
         match self {
-            EngineGuard::Local(l) => {
-                crate::vision::detect_media_capabilities(l.current_model_path())
-            }
+            EngineGuard::Local(l) => l.media_capabilities(),
             EngineGuard::Api(g) => g
                 .as_ref()
                 .map(|a| a.media_capabilities())

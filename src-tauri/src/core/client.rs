@@ -85,6 +85,15 @@ pub struct LlamaClient {
     /// loading — critical for multi-GB models whose load outlives the
     /// readiness deadline.
     pub loading_target: Arc<TokioMutex<Option<String>>>,
+    /// File-based vision detection (GGUF arch + mmproj candidates).
+    /// detect_vision() reads GGUF headers and scans the models directory —
+    /// far too expensive to run on every get_filtered_tools call (once
+    /// per message AND once per generation). model_path never changes on
+    /// a live client, so the result is cached until the next spawn.
+    pub vision_cache: Arc<std::sync::Mutex<Option<crate::vision::VisionDetection>>>,
+    /// Same for media (image/video/audio) capabilities: derived from the
+    /// mmproj's clip encoder keys — cached alongside vision_cache.
+    pub media_cache: Arc<std::sync::Mutex<Option<crate::vision::MediaCapabilities>>>,
 }
 
 /// Origins allowed to call llama-server cross-origin. Bare `localhost`
@@ -267,6 +276,8 @@ impl LlamaClient {
             chat_template: std::sync::OnceLock::new(),
             capabilities_cache: Arc::new(TokioMutex::new(None)),
             loading_target: Arc::new(TokioMutex::new(None)),
+            vision_cache: Arc::new(std::sync::Mutex::new(None)),
+            media_cache: Arc::new(std::sync::Mutex::new(None)),
         }
     }
 

@@ -25,6 +25,10 @@ impl LlamaClient {
         // /props-derived capabilities may differ across spawns (runtime
         // swap, mmproj attach) — drop the cached parse.
         *self.capabilities_cache.lock().await = None;
+        // mmproj attach/detach also changes file-based vision/media
+        // detection — drop those caches too.
+        *self.vision_cache.lock().unwrap() = None;
+        *self.media_cache.lock().unwrap() = None;
 
         let server_path = find_llama_server(&self.llama_path).ok_or_else(|| {
             anyhow::anyhow!(

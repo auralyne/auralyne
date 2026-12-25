@@ -3,8 +3,28 @@ use super::*;
 impl LlamaClient {
     /// Vision compatibility of the currently loaded model, computed from
     /// GGUF metadata + mmproj candidates. Used to gate image attachments.
+    /// Cached per client: detection reads GGUF headers and scans the
+    /// models directory, and this runs on every tool-filter pass.
     pub fn vision_detection(&self) -> crate::vision::VisionDetection {
-        crate::vision::detect_vision(&self.model_path)
+        let mut cache = self.vision_cache.lock().unwrap();
+        if let Some(det) = cache.as_ref() {
+            return det.clone();
+        }
+        let det = crate::vision::detect_vision(&self.model_path);
+        *cache = Some(det.clone());
+        det
+    }
+
+    /// Image/video/audio capability of the loaded model (mmproj encoder
+    /// keys). Cached per client — see vision_cache.
+    pub fn media_capabilities(&self) -> crate::vision::MediaCapabilities {
+        let mut cache = self.media_cache.lock().unwrap();
+        if let Some(caps) = cache.as_ref() {
+            return caps.clone();
+        }
+        let caps = crate::vision::detect_media_capabilities(&self.model_path);
+        *cache = Some(caps.clone());
+        caps
     }
 
     /// Path of the model currently loaded in the backend.

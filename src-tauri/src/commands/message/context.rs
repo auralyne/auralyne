@@ -169,10 +169,24 @@ pub(crate) async fn manage_context_budget_async(
     }
 
     // Exact token cost of each cycle via the llama-server tokenizer.
-    let mut costs = Vec::with_capacity(cycle_count);
-    for msgs in &baseline {
-        costs.push(count_tokens_exact(engine, msgs, server_online).await);
-    }
+    // Counted concurrently: each call is an independent HTTP round-trip
+    // and a long conversation can have dozens of cycles — sequential
+    // awaits added seconds of pure latency to every compaction.
+    let costs = if server_online {
+        futures_util::future::join_all(
+            baseline
+                .iter()
+                .map(|msgs| count_tokens_exact(engine, msgs, true)),
+        )
+        .await
+    } else {
+        // Offline: pure CPU estimates, no point spawning tasks.
+        let mut costs = Vec::with_capacity(cycle_count);
+        for msgs in &baseline {
+            costs.push(estimate_message_tokens(msgs));
+        }
+        costs
+    };
 
     // Greedy newest->oldest selection with lazy reductions for cycles that do
     // not fit whole. Mandatory cycles (the newest one and any incomplete
