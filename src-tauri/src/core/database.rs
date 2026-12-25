@@ -312,17 +312,30 @@ impl Database {
         )
         .ok();
 
-        // Migration for databases created before default_context_size existed
+        // Migration for databases created before default_context_size existed.
+        // 0 = Auto: the fit engine picks the largest window that fits.
         conn.execute(
-            "ALTER TABLE user_settings ADD COLUMN default_context_size INTEGER DEFAULT 12000",
+            "ALTER TABLE user_settings ADD COLUMN default_context_size INTEGER DEFAULT 0",
             [],
         )
         .ok();
 
-        // Raise the default context from 8000 to 12000 for installs that
-        // still hold the old default. Users who picked another value keep it.
+        // One-time migration: the legacy 12000 factory default becomes
+        // Auto (0). ctx_auto_migrated guards it so a user who later pins
+        // 12000 explicitly keeps it. Users on any other value are
+        // untouched.
         conn.execute(
-            "UPDATE user_settings SET default_context_size = 12000 WHERE default_context_size = 8000",
+            "ALTER TABLE user_settings ADD COLUMN ctx_auto_migrated INTEGER DEFAULT 0",
+            [],
+        )
+        .ok();
+        conn.execute(
+            "UPDATE user_settings SET default_context_size = 0 WHERE ctx_auto_migrated = 0 AND default_context_size = 12000",
+            [],
+        )
+        .ok();
+        conn.execute(
+            "UPDATE user_settings SET ctx_auto_migrated = 1 WHERE ctx_auto_migrated = 0",
             [],
         )
         .ok();

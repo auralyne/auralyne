@@ -983,4 +983,7 @@ export default {
     "Auralyne Flow settings saved": "Auralyne Flow 设置已保存",
     "Failed to save Auralyne Flow settings: ": "保存 Auralyne Flow 设置失败：",
     "Auralyne Flow requires Windows.": "Auralyne Flow 需要 Windows。",
+    "Auto lets the fit engine pick the largest context window that fits your GPU and RAM (accounts for vision and MTP). Presets pin an exact size; the model never runs above its own trained context. Larger windows need more VRAM and slow down prefill.": "Auto 让适配引擎选择 GPU 和 RAM 能容纳的最大上下文窗口（会计入视觉和 MTP）。预设固定精确大小；模型绝不会超过其训练上下文。更大的窗口需要更多 VRAM 并会减慢预填充。",
+    "Requested context for models on Auto. The far-left Auto position lets the fit engine pick the largest window that fits your GPU and RAM per model — it accounts for vision and MTP automatically. Pinned values are still clamped to what actually fits.": "Auto 模型的请求上下文。最左侧的 Auto 位置让适配引擎为每个模型选择 GPU 和 RAM 能容纳的最大窗口——自动计入视觉和 MTP。固定值仍会被限制在实际可容纳的范围内。",
+    "Models pinned to a custom context keep their own value; Auto models always follow the fit engine.": "固定自定义上下文的模型保留各自的值；Auto 模型始终遵循适配引擎。",
 };

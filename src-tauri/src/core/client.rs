@@ -370,8 +370,13 @@ impl LlamaClient {
         );
         self.config.context_length = context_length;
         self.perf_config.ctx_size = context_length;
-        self.spawn_ctx_size
-            .store(context_length, std::sync::atomic::Ordering::Relaxed);
+        // context_length == 0 means Auto: the managed fit computes the
+        // real n_ctx during the respawn below — keep reporting the
+        // previous spawn's ctx until then instead of zeroing the budget.
+        if context_length > 0 {
+            self.spawn_ctx_size
+                .store(context_length, std::sync::atomic::Ordering::Relaxed);
+        }
     }
 
     /// Apply a new context length and reload llama-server when it changed.

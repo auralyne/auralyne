@@ -180,9 +180,12 @@ impl AppState {
         // server runs much larger, wiping tool history mid-loop.
         if !has_custom_ctx {
             if let Ok(user_settings) = db_arc.get_user_settings() {
-                if user_settings.default_context_size > 0 {
-                    final_config.context_length = user_settings.default_context_size as usize;
-                }
+                // 0 = Auto: context_length stays 0 so the fit engine gets
+                // no ceiling and picks the largest window that fits.
+                // A pinned global value becomes the ceiling for models
+                // that remain on Auto.
+                final_config.context_length =
+                    user_settings.default_context_size.max(0) as usize;
             }
         }
 

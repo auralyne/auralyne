@@ -983,4 +983,7 @@ export default {
     "Auralyne Flow settings saved": "Auralyne Flow 設定を保存しました",
     "Failed to save Auralyne Flow settings: ": "Auralyne Flow 設定の保存に失敗しました：",
     "Auralyne Flow requires Windows.": "Auralyne Flow には Windows が必要です。",
+    "Auto lets the fit engine pick the largest context window that fits your GPU and RAM (accounts for vision and MTP). Presets pin an exact size; the model never runs above its own trained context. Larger windows need more VRAM and slow down prefill.": "Auto ではフィットエンジンが GPU と RAM に収まる最大のコンテキストウィンドウを選択します（ビジョンと MTP を考慮）。プリセットは正確なサイズを固定します。モデルは学習済みコンテキストを超えません。大きなウィンドウはより多くの VRAM を必要とし、プリフィルが遅くなります。",
+    "Requested context for models on Auto. The far-left Auto position lets the fit engine pick the largest window that fits your GPU and RAM per model — it accounts for vision and MTP automatically. Pinned values are still clamped to what actually fits.": "Auto のモデルに要求されるコンテキスト。左端の Auto 位置では、フィットエンジンがモデルごとに GPU と RAM に収まる最大のウィンドウを選択します — ビジョンと MTP は自動的に考慮されます。固定値も実際に収まる範囲にクランプされます。",
+    "Models pinned to a custom context keep their own value; Auto models always follow the fit engine.": "カスタムコンテキストに固定されたモデルはその値を保持します。Auto のモデルは常にフィットエンジンに従います。",
 };

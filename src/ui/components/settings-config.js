@@ -17,12 +17,9 @@ import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES, speciesPreviewDat
 export class SettingsConfigMethods {
     renderModelConfigView() {
         const name = this.displayModelName(this.configModel);
-        // context_size <= 0 means "inherit the global default context"
-        const globalCtx = this.effectiveDefaultContext();
-        const s = { ...DEFAULT_MODEL_SETTINGS, context_size: globalCtx, ...(this.configSettings || {}) };
-        // context_size = 0 means "inherit global default": display the
-        // effective value (the save logic preserves the 0 sentinel).
-        if (s.context_size <= 0) s.context_size = globalCtx;
+        // context_size <= 0 means "auto": the managed fit engine picks the
+        // largest context window that fits GPU/CPU memory.
+        const s = { ...DEFAULT_MODEL_SETTINGS, context_size: 0, ...(this.configSettings || {}) };
         const installed = this.installedModels.some(m => m.name === this.configModel);
         const family = this.modelFamily(this.configModel);
 
@@ -112,9 +109,9 @@ export class SettingsConfigMethods {
         const tiers = this.CONTEXT_TIERS();
         const sentinel = this.CONTEXT_MAX_SENTINEL();
         const current = parseInt(value, 10) || 0;
-        const opts = [];
+        const opts = [[0, t('Auto')]];
         // Keep the effective value visible when it isn't a preset tier
-        // (e.g. the inherited global default or a legacy custom value).
+        // (e.g. a legacy custom value).
         if (current > 0 && current !== sentinel && !tiers.includes(current)) {
             opts.push([current, `${current.toLocaleString(getLang() || 'en')} ${t('tokens')} (${t('custom')})`]);
         }
@@ -125,13 +122,13 @@ export class SettingsConfigMethods {
             opts.push([tier, `${rounded} ${t('tokens')}`]);
         }
         opts.push([sentinel, t('Maximum supported by the model')]);
-        const selected = current === sentinel ? sentinel : (tiers.includes(current) ? current : (opts[0]?.[0] ?? tiers[0]));
+        const selected = current <= 0 ? 0 : (current === sentinel ? sentinel : (tiers.includes(current) ? current : (opts[1]?.[0] ?? tiers[0])));
         return `
             <div class="settings-param" data-field="context_size">
                 <div class="settings-param-head">
                     <span class="settings-param-name">
                         <label class="settings-param-label" for="cfg-context_size">${t(f.label)}</label>
-                        ${this.infoIcon(t('Preset context windows. The model never runs above its own trained context — a larger pick is capped automatically. Larger windows need more VRAM and slow down prefill.'))}
+                        ${this.infoIcon(t('Auto lets the fit engine pick the largest context window that fits your GPU and RAM (accounts for vision and MTP). Presets pin an exact size; the model never runs above its own trained context. Larger windows need more VRAM and slow down prefill.'))}
                     </span>
                     <select class="settings-select" id="cfg-context_size" style="min-width:16ch">
                         ${opts.map(([v, label]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${label}</option>`).join('')}

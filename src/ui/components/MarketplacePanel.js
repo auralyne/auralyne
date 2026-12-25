@@ -268,6 +268,11 @@ export class MarketplacePanel {
             this.loadViewData(this.view);
         } catch (e) {
             console.error('[Marketplace] open() crashed:', e);
+            // Restore a consistent closed state: isOpen=true + hidden page
+            // would dead-lock every later nav click (early return).
+            this.isOpen = false;
+            document.getElementById('marketplace-page')?.classList.add('hidden');
+            document.getElementById('app')?.classList.remove('overlay-open');
         }
     }
 

@@ -101,7 +101,11 @@ export class MpPluginCardsMethods {
             // needs_auth wins over 'running': remote connectors can list
             // tools anonymously, so a live session does NOT mean the
             // user authorized — they still need the Connect/OAuth button.
-            const showConnect = inst.enabled !== false && !hasExplicitAuth && (st?.needs_auth || st?.state !== 'running');
+            // Disabled connectors (auto-installed but never enabled) also
+            // get Connect: the flow enables them before authorizing —
+            // otherwise the card is a dead end with only Uninstall.
+            const showConnect = inst.enabled === false
+                || (!hasExplicitAuth && (st?.needs_auth || st?.state !== 'running'));
             return `<div class="mp-ext-actions">
                 ${showConnect ? `<button class="mp-btn mp-btn-primary" data-action="ext-connect" data-id="${esc(e.id)}">${t('Connect')}</button>` : ''}
                 <button class="mp-btn mp-btn-ghost mp-ext-uninstall" data-action="plugin-remove" data-id="${esc(e.id)}">${t('Uninstall')}</button>

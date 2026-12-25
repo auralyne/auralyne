@@ -111,34 +111,38 @@ export class SettingsModelsMethods {
         `;
     }
 
+    // 0 = Auto: models without a pinned context let the fit engine pick
+    // the largest window that fits. Positive values are the requested
+    // context for models still on Auto.
     effectiveDefaultContext() {
         const v = parseInt(this.userSettings?.default_context_size, 10);
-        return Number.isFinite(v) && v > 0 ? v : 12000;
+        return Number.isFinite(v) && v > 0 ? v : 0;
     }
 
-    // Slider position for the default-context cursor: index into the
-    // shared context ladder, snapped to the nearest rung when the stored
-    // value isn't one (legacy customs like 128 000 are rungs anyway).
+    // Slider position for the default-context cursor: index 0 is "Auto",
+    // indices 1..n map onto the shared context ladder, snapped to the
+    // nearest rung when the stored value isn't one.
     contextSliderIndex() {
         const ladder = this.contextLadder();
         const target = this.effectiveDefaultContext();
-        let best = 0;
+        if (target <= 0) return 0;
+        let best = 1;
         for (let i = 0; i < ladder.length; i++) {
-            if (Math.abs(ladder[i] - target) < Math.abs(ladder[best] - target)) best = i;
+            if (Math.abs(ladder[i] - target) < Math.abs(ladder[best - 1] - target)) best = i + 1;
         }
         return best;
     }
 
     contextAtSliderIndex(idx) {
         const ladder = this.contextLadder();
-        const i = Math.min(ladder.length - 1, Math.max(0, parseInt(idx, 10) || 0));
-        return ladder[i];
+        const i = Math.min(ladder.length, Math.max(0, parseInt(idx, 10) || 0));
+        return i === 0 ? 0 : ladder[i - 1];
     }
 
     formatContextSize(value) {
         const parsed = parseInt(value, 10);
-        const v = Number.isFinite(parsed) && parsed > 0 ? parsed : 12000;
-        return `${v.toLocaleString(getLang() || 'en')} ${t('tokens')}`;
+        if (!Number.isFinite(parsed) || parsed <= 0) return t('Auto');
+        return `${parsed.toLocaleString(getLang() || 'en')} ${t('tokens')}`;
     }
 
     clampPasteThreshold(value) {

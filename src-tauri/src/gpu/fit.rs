@@ -123,9 +123,19 @@ fn ctx_candidates(requested: usize, locked: bool) -> Vec<usize> {
     if locked {
         return vec![requested.max(MIN_FIT_CTX).max(1)];
     }
-    let mut v: Vec<usize> = (MIN_FIT_CTX..=MAX_FIT_CTX)
-        .step_by(8_192)
-        .collect();
+    // Unlocked = Auto: the ladder runs from a ceiling down to MIN_FIT_CTX.
+    // requested == 0 means "no ceiling" (the global default is on Auto);
+    // a positive requested caps the ladder — it is the global default
+    // context applied to models that stay on Auto.
+    let ceiling = if requested == 0 || requested >= MAX_FIT_CTX {
+        MAX_FIT_CTX
+    } else {
+        requested.max(MIN_FIT_CTX)
+    };
+    let mut v: Vec<usize> = (MIN_FIT_CTX..=ceiling).step_by(8_192).collect();
+    if !v.contains(&ceiling) {
+        v.push(ceiling);
+    }
     if !v.contains(&MIN_FIT_CTX) {
         v.push(MIN_FIT_CTX);
     }
@@ -244,6 +254,27 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     // 27B model ~0.5 GiB is realistic, weights/12 (~1.1 GiB) was ~2x over.
     let compute_bytes = (weights_bytes / 24).clamp(256 * 1024 * 1024, 512 * 1024 * 1024);
 
+    // requested_ctx == 0 means "Auto": the unlocked ladder explores up to
+    // MAX_FIT_CTX. The "max supported" sentinel (>= 1e9) resolves to the
+    // GGUF's own n_ctx_train here so every consumer below sees a real
+    // number instead of an absurd ctx.
+    let requested_ctx = if req.requested_ctx >= 1_000_000_000 {
+        crate::models::gguf_meta::read_info(&model_path)
+            .and_then(|i| i.context_length)
+            .map(|c| c as usize)
+            .filter(|c| *c > 0)
+            .unwrap_or(MAX_FIT_CTX)
+    } else {
+        req.requested_ctx
+    };
+    // Auto on a GPU-less machine still needs a concrete spawn ctx: floor
+    // at the product minimum rather than passing 0 to llama-server.
+    let cpu_ctx = if requested_ctx == 0 {
+        MIN_FIT_CTX
+    } else {
+        requested_ctx
+    };
+
     let kv_at = |ctx: usize| -> u64 {
         dims.as_ref()
             .and_then(|d| allocation::estimate_kv_bytes(d, ctx, &req.cache_type_k, &req.cache_type_v))
@@ -283,17 +314,17 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     if gpus.is_empty() || budget == 0 {
         // No usable GPU: nothing to fit — llama.cpp runs on CPU anyway.
         // Every weight byte then lives in RAM: report it honestly.
-        let cpu_bytes = weights_bytes.saturating_add(kv_at(req.requested_ctx));
+        let cpu_bytes = weights_bytes.saturating_add(kv_at(cpu_ctx));
         return FitComputation {
-            ctx_size: req.requested_ctx.max(1),
-            requested_ctx: req.requested_ctx,
+            ctx_size: cpu_ctx,
+            requested_ctx: requested_ctx,
             gpu_layers: -1,
             device_names: Vec::new(),
             tensor_split: Vec::new(),
             weights_bytes: total_weights_bytes,
             mmproj_bytes,
             draft_bytes,
-            kv_bytes: kv_at(req.requested_ctx),
+            kv_bytes: kv_at(cpu_ctx),
             compute_bytes,
             budget_bytes: 0,
             total_layers,
@@ -329,7 +360,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         if need <= budget {
             return FitComputation {
                 ctx_size: ctx,
-                requested_ctx: req.requested_ctx,
+                requested_ctx: requested_ctx,
                 gpu_layers: req.ngl_locked.unwrap_or(-1),
                 device_names: device_names.clone(),
                 tensor_split: fractions.clone(),
@@ -340,10 +371,10 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                 compute_bytes,
                 budget_bytes: budget,
                 total_layers,
-                ctx_reduced: ctx < req.requested_ctx,
+                ctx_reduced: ctx < requested_ctx,
                 partial_offload: false,
                 n_cpu_moe: -1,
-                needs_fit: ctx < req.requested_ctx,
+                needs_fit: ctx < requested_ctx,
                 fits_on_gpu: true,
                 cpu_only: false,
                 cpu_bytes_estimate: 0,
@@ -398,7 +429,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                         );
                         return FitComputation {
                             ctx_size: ctx,
-                            requested_ctx: req.requested_ctx,
+                            requested_ctx: requested_ctx,
                             gpu_layers: -1,
                             device_names: device_names.clone(),
                             tensor_split: fractions.clone(),
@@ -409,7 +440,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             compute_bytes,
                             budget_bytes: budget,
                             total_layers,
-                            ctx_reduced: ctx < req.requested_ctx,
+                            ctx_reduced: ctx < requested_ctx,
                             partial_offload: false,
                             n_cpu_moe: n_cpu,
                             needs_fit: true,
@@ -425,7 +456,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     }
 
     // ---- Phase B: smallest allowed context + max layer offload ----
-    let ctx_final = *candidates.last().unwrap_or(&req.requested_ctx.max(1));
+    let ctx_final = *candidates.last().unwrap_or(&cpu_ctx);
     let kv_final = kv_at(ctx_final);
     let avail_for_weights = budget.saturating_sub(
         companion_bytes.saturating_add(kv_final).saturating_add(compute_bytes),
@@ -449,7 +480,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     if req.ngl_locked.is_none() && borderline {
         return FitComputation {
             ctx_size: ctx_final,
-            requested_ctx: req.requested_ctx,
+            requested_ctx: requested_ctx,
             gpu_layers: -1,
             device_names: device_names.clone(),
             tensor_split: fractions.clone(),
@@ -460,10 +491,10 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             compute_bytes,
             budget_bytes: budget,
             total_layers,
-            ctx_reduced: ctx_final < req.requested_ctx,
+            ctx_reduced: ctx_final < requested_ctx,
             partial_offload: false,
             n_cpu_moe: -1,
-            needs_fit: ctx_final < req.requested_ctx,
+            needs_fit: ctx_final < requested_ctx,
             fits_on_gpu: false,
             cpu_only: false,
             cpu_bytes_estimate: 0,
@@ -481,11 +512,11 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     let gpu_layers = req.ngl_locked.unwrap_or(computed_ngl);
     let partial = gpu_layers >= 0
         && total_layers.map(|tl| gpu_layers < tl as i32).unwrap_or(true);
-    let ctx_reduced = ctx_final < req.requested_ctx;
+    let ctx_reduced = ctx_final < requested_ctx;
 
     FitComputation {
         ctx_size: ctx_final,
-        requested_ctx: req.requested_ctx,
+        requested_ctx: requested_ctx,
         gpu_layers,
         device_names: device_names.clone(),
         tensor_split: fractions.clone(),
@@ -507,7 +538,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     }
     };
 
-    let locked_candidates = ctx_candidates(req.requested_ctx, req.ctx_locked);
+    let locked_candidates = ctx_candidates(requested_ctx, req.ctx_locked);
     let mut out = solve(&locked_candidates);
 
     // A pinned context is a preference, not a hard floor: it is only kept
@@ -517,7 +548,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     // context can shrink (down to MIN_FIT_CTX) instead of falling back to
     // pure CPU inference.
     if req.ctx_locked && out.gpu_layers == 0 {
-        let open_candidates = ctx_candidates(req.requested_ctx, false);
+        let open_candidates = ctx_candidates(requested_ctx, false);
         out = solve(&open_candidates);
     }
 

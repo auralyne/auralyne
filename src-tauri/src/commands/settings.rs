@@ -123,11 +123,7 @@ pub async fn update_user_settings(
 
     // Hot-apply the global default context when the loaded model has no
     // custom settings (per-model context_size always takes priority).
-    let new_ctx = if settings.default_context_size > 0 {
-        settings.default_context_size as usize
-    } else {
-        crate::core::DEFAULT_CONTEXT_SIZE as usize
-    };
+    let new_ctx = settings.default_context_size.max(0) as usize;
     if !has_custom_ctx {
         let current_ctx = state.current_config.lock().await.context_length;
         if current_ctx != new_ctx {
@@ -323,11 +319,11 @@ pub async fn apply_model_settings(
             settings.context_size as usize
         } else {
             // context_size = 0: inherit the global default context
+            // (0 = Auto: the fit engine picks the largest window that fits)
             db.get_user_settings()
                 .ok()
-                .map(|s| s.default_context_size)
-                .filter(|&c| c > 0)
-                .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize
+                .map(|s| s.default_context_size.max(0) as usize)
+                .unwrap_or(0)
         };
 
         // API engine: sampling params apply in place; context length and

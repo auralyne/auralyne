@@ -983,4 +983,7 @@ export default {
     "Auralyne Flow settings saved": "Ajustes de Auralyne Flow guardados",
     "Failed to save Auralyne Flow settings: ": "Error al guardar los ajustes de Auralyne Flow: ",
     "Auralyne Flow requires Windows.": "Auralyne Flow requiere Windows.",
+    "Auto lets the fit engine pick the largest context window that fits your GPU and RAM (accounts for vision and MTP). Presets pin an exact size; the model never runs above its own trained context. Larger windows need more VRAM and slow down prefill.": "Auto permite que el motor de ajuste elija la ventana de contexto más grande que quepa en tu GPU y RAM (tiene en cuenta visión y MTP). Los preajustes fijan un tamaño exacto; el modelo nunca supera su contexto entrenado. Las ventanas más grandes necesitan más VRAM y ralentizan el prefill.",
+    "Requested context for models on Auto. The far-left Auto position lets the fit engine pick the largest window that fits your GPU and RAM per model — it accounts for vision and MTP automatically. Pinned values are still clamped to what actually fits.": "Contexto solicitado para modelos en Auto. La posición Auto, a la izquierda, permite que el motor de ajuste elija por modelo la ventana más grande que quepa en tu GPU y RAM — tiene en cuenta visión y MTP automáticamente. Los valores fijados se limitan a lo que realmente cabe.",
+    "Models pinned to a custom context keep their own value; Auto models always follow the fit engine.": "Los modelos con un contexto personalizado conservan su valor; los modelos en Auto siempre siguen al motor de ajuste.",
 };

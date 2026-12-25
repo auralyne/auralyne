@@ -699,7 +699,9 @@ async fn dispatch_screen_tool(
                 .unwrap_or(false);
             // Resolution is selected internally from the configured
             // context window — the model cannot override it via arguments.
-            let context_tokens = state.current_config.lock().await.context_length;
+            // Use the engine's real spawn ctx: current_config can be 0
+            // (Auto) while the fit engine picks the actual n_ctx.
+            let context_tokens = state.engine_guard().await.get_context_length();
             match crate::vision::capture_monitor(&monitor_id, include_cursor, context_tokens) {
                 Ok(cap) => {
                     *screen_image = Some(cap.data_url);

@@ -238,9 +238,8 @@ async fn fit_report_for_model(
         .db
         .get_user_settings()
         .ok()
-        .map(|s| s.default_context_size)
-        .filter(|&c| c > 0)
-        .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize;
+        .map(|s| s.default_context_size.max(0) as usize)
+        .unwrap_or(0);
 
     let ctx_locked = settings
         .as_ref()
@@ -520,13 +519,13 @@ pub(crate) async fn switch_model_impl(
     println!("[MODEL SWITCH] Model settings: {:?}", model_settings);
 
     // Global default context, used whenever the model has no custom
-    // context_size (per-model settings always take priority).
+    // context_size (per-model settings always take priority). 0 = Auto:
+    // the fit engine picks the largest window that fits.
     let default_ctx = db
         .get_user_settings()
         .ok()
-        .map(|s| s.default_context_size)
-        .filter(|&c| c > 0)
-        .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE) as usize;
+        .map(|s| s.default_context_size.max(0) as usize)
+        .unwrap_or(0);
 
     // Create new llama client with model settings
     let resolved_ctx: usize;

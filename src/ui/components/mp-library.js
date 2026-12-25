@@ -63,6 +63,11 @@ export class MpLibraryMethods {
             this.loadPlugins();
         } catch (e) {
             console.error('[Marketplace] openPlugins() crashed:', e);
+            // Same desync guard as open(): never leave isOpen=true on a
+            // hidden page — it dead-locks the sidebar nav until reload.
+            this.isOpen = false;
+            document.getElementById('marketplace-page')?.classList.add('hidden');
+            document.getElementById('app')?.classList.remove('overlay-open');
         }
     }
 

@@ -105,14 +105,14 @@ export class SettingsMainViewMethods {
                     <div class="settings-param-head">
                         <span class="settings-param-name">
                             <label class="settings-param-label" for="setting-default-context">${t('Default context')}</label>
-                            ${this.infoIcon(t('Token window used by models without a custom context size. 1k steps to 24k, 4k steps to 64k, then 128k/256k/512k/1M presets. Applies on the next model load or immediately if the current model has no custom settings.'))}
+                            ${this.infoIcon(t('Requested context for models on Auto. The far-left Auto position lets the fit engine pick the largest window that fits your GPU and RAM per model — it accounts for vision and MTP automatically. Pinned values are still clamped to what actually fits.'))}
                         </span>
                         <span class="settings-param-value" id="setting-default-context-value">${this.formatContextSize(this.userSettings?.default_context_size)}</span>
                     </div>
                     <input type="range" class="settings-range" id="setting-default-context-slider"
-                        min="0" max="${Math.max(0, this.contextLadder().length - 1)}" step="1"
+                        min="0" max="${this.contextLadder().length}" step="1"
                         value="${this.contextSliderIndex()}" />
-                    <p class="settings-hint">${t('Models with a custom context size keep their own value.')}</p>
+                    <p class="settings-hint">${t('Models pinned to a custom context keep their own value; Auto models always follow the fit engine.')}</p>
                 </div>
                 <div class="settings-profile-grid">
                     ${this.inferenceProfiles.map(p => this.renderProfileCard(p)).join('')}

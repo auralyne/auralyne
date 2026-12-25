@@ -53,8 +53,10 @@ async fn model_estimate_for(
                     .get_user_settings()
                     .ok()
                     .map(|u| u.default_context_size.max(0) as usize)
-                    .filter(|&c| c > 0)
-                    .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE as usize)
+                    // Auto (0): estimate against the auto ceiling so the
+                    // placement check covers the largest possible window.
+                    .map(|c| if c == 0 { crate::gpu::fit::MAX_FIT_CTX } else { c })
+                    .unwrap_or(crate::gpu::fit::MAX_FIT_CTX)
             };
             (ctx, s.cache_type_k, s.cache_type_v)
         })
@@ -64,8 +66,8 @@ async fn model_estimate_for(
                 .get_user_settings()
                 .ok()
                 .map(|u| u.default_context_size.max(0) as usize)
-                .filter(|&c| c > 0)
-                .unwrap_or(crate::core::DEFAULT_CONTEXT_SIZE as usize);
+                .map(|c| if c == 0 { crate::gpu::fit::MAX_FIT_CTX } else { c })
+                .unwrap_or(crate::gpu::fit::MAX_FIT_CTX);
             (ctx, "q8_0".to_string(), "q8_0".to_string())
         });
     let estimate = allocation::estimate_model(&model_path, ctx, &ck, &cv);

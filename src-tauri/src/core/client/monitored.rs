@@ -108,11 +108,11 @@ impl LlamaClient {
         // sentinel (>= 1_000_000_000) which resolves to the model max;
         // smaller picks are clamped the same way (500k request on a
         // 128k model effectively runs 128k).
-        if let Some(model_max) = crate::models::gguf_meta::read_info(&model_path_abs)
+        let model_max_ctx = crate::models::gguf_meta::read_info(&model_path_abs)
             .and_then(|i| i.context_length)
             .map(|c| c as usize)
-            .filter(|c| *c > 0)
-        {
+            .filter(|c| *c > 0);
+        if let Some(model_max) = model_max_ctx {
             ctx_size = if ctx_size >= 1_000_000_000 {
                 model_max
             } else {
@@ -124,6 +124,18 @@ impl LlamaClient {
                     self.config.context_length, ctx_size
                 );
             }
+        }
+        // context_length == 0 = Auto with no managed fit plan (manual GPU
+        // placement or fit declined): fall back to the model max clamped
+        // to the auto range instead of spawning --ctx-size 0.
+        if ctx_size == 0 {
+            ctx_size = model_max_ctx
+                .unwrap_or(crate::gpu::fit::MAX_FIT_CTX)
+                .clamp(
+                    crate::gpu::fit::MIN_FIT_CTX,
+                    crate::gpu::fit::MAX_FIT_CTX,
+                );
+            println!("[LLAMA] Auto context (no managed fit): using {}", ctx_size);
         }
         let gpu_layers_str = if self.gpu_layers == -1 {
             "all (auto)".to_string()

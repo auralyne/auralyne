@@ -61,17 +61,25 @@ export class OverlaysMethods {
         // (model library) and 'skills' (extensions/plugins deep-link).
         // libraryPage tells them apart — clicking 'marketplace' while the
         // plugins view is open must NOT early-return, it switches to home.
-        const onPluginsView = marketplacePanel.isOpen
+        // isOpen can desync from the DOM (a crashed open() leaves the flag
+        // set while the page stays .hidden) — in that state every nav
+        // click early-returns and the overlay looks dead until F5. Treat
+        // "flag set but page hidden" as closed.
+        const mpPage = document.getElementById('marketplace-page');
+        const mpReallyOpen = marketplacePanel.isOpen
+            && !!mpPage && !mpPage.classList.contains('hidden');
+        if (!mpReallyOpen && marketplacePanel.isOpen) marketplacePanel.isOpen = false;
+        const onPluginsView = mpReallyOpen
             && marketplacePanel.libraryPage === 'plugins';
         // Clicking the tab you're already on must not reload the page.
         if ((action === 'settings' && settingsPanel.isOpen)
-            || (action === 'marketplace' && marketplacePanel.isOpen && !onPluginsView)
+            || (action === 'marketplace' && mpReallyOpen && !onPluginsView)
             || (action === 'skills' && onPluginsView)) {
             return;
         }
         // Switching between the two overlays keeps the sidebar in overlay
         // mode — restoring then re-entering it would flicker for nothing.
-        const overlayWasOpen = settingsPanel.isOpen || marketplacePanel.isOpen || skillsPanel.isOpen;
+        const overlayWasOpen = settingsPanel.isOpen || mpReallyOpen || skillsPanel.isOpen;
         const isOverlayAction = action === 'settings' || action === 'marketplace' || action === 'skills';
         if (settingsPanel.isOpen) settingsPanel.close();
         if (marketplacePanel.isOpen) marketplacePanel.close();

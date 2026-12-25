@@ -42,9 +42,7 @@ impl Database {
                 inference_profile: row
                     .get::<_, Option<String>>(3)?
                     .unwrap_or_else(|| "custom".to_string()),
-                default_context_size: row
-                    .get::<_, Option<i32>>(4)?
-                    .unwrap_or(DEFAULT_CONTEXT_SIZE),
+                default_context_size: row.get::<_, Option<i32>>(4)?.unwrap_or(0),
                 paste_threshold: row.get::<_, Option<i32>>(5)?.unwrap_or(2000),
                 nickname: row.get::<_, Option<String>>(6)?.unwrap_or_default(),
                 llama_autostart: row.get::<_, Option<i32>>(7)?.unwrap_or(0) == 1,
@@ -71,7 +69,7 @@ impl Database {
                     use_default_instructions: true,
                     developer_mode: false,
                     inference_profile: "custom".to_string(),
-                    default_context_size: DEFAULT_CONTEXT_SIZE,
+                    default_context_size: 0,
                     paste_threshold: 2000,
                     nickname: String::new(),
                     llama_autostart: false,

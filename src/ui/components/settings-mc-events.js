@@ -160,9 +160,7 @@ export class SettingsMcEventsMethods {
     }
 
     collectConfigSettings() {
-        const globalCtx = this.effectiveDefaultContext();
-        const base = { ...DEFAULT_MODEL_SETTINGS, context_size: globalCtx, ...(this.configSettings || {}) };
-        if (base.context_size <= 0) base.context_size = globalCtx;
+        const base = { ...DEFAULT_MODEL_SETTINGS, context_size: 0, ...(this.configSettings || {}) };
         const settings = { ...base, model_name: this.configModel };
         for (const section of MODEL_CONFIG_SECTIONS) {
             for (const key of section.fields || []) {
@@ -181,13 +179,13 @@ export class SettingsMcEventsMethods {
                 if (el) settings[section.toggle.key] = el.checked;
             }
         }
-        // Preserve "inherit global default" (context_size = 0) when the model had
-        // no custom context and the field still shows the inherited value.
+        // context_size = 0 is the explicit "Auto" option: the fit engine
+        // picks the largest window that fits. Any positive value (incl.
+        // the max-supported sentinel) pins an exact size.
         const ctxEl = document.getElementById('cfg-context_size');
         if (ctxEl) {
             const raw = parseInt(ctxEl.value, 10);
-            const hadCustomCtx = !!(this.configSettings && this.configSettings.context_size > 0);
-            if (!hadCustomCtx && raw === globalCtx) settings.context_size = 0;
+            settings.context_size = Number.isFinite(raw) && raw > 0 ? raw : 0;
         }
         // llama.cpp requires ubatch <= batch; clamp instead of letting the
         // server fail to start on an inconsistent pair. Only positive values

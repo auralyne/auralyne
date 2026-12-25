@@ -309,6 +309,13 @@ export class MpPluginActionsMethods {
             || (cfg.headers && /authorization/i.test(JSON.stringify(cfg.headers)));
         const name = conn.name || id;
         const loopback = !!cfg.url && isLoopbackMcpUrl(cfg.url);
+        // Disabled connectors (auto-installed, never enabled) must be
+        // turned on before the connect flow — otherwise the backend
+        // refuses to spawn the session.
+        if (conn.enabled === false) {
+            try { await tauriClient.setMcpConnectorEnabled(id, true); }
+            catch (e) { console.warn('[MCP] enable before connect failed:', e); }
+        }
         if (remote && !hasExplicitAuth && !loopback) {
             notifications.info({
                 title: t('Authorization in progress'),

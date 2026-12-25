@@ -829,9 +829,8 @@ fn main() {
     let default_ctx = db
         .get_user_settings()
         .ok()
-        .map(|s| s.default_context_size)
-        .filter(|&c| c > 0)
-        .unwrap_or(core::DEFAULT_CONTEXT_SIZE);
+        .map(|s| s.default_context_size.max(0) as usize)
+        .unwrap_or(0);
     let has_custom_ctx = model_settings
         .as_ref()
         .map(|s| s.context_size > 0)
