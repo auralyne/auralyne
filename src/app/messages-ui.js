@@ -635,4 +635,128 @@ export class MessagesUiMethods {
             button.textContent = model;
         }
     }
+
+    // ---- In-conversation find (Ctrl+F) ----
+
+    initChatFind() {
+        const bar = document.getElementById('chat-find');
+        const input = document.getElementById('chat-find-input');
+        if (!bar || !input || bar.dataset.bound) return;
+        bar.dataset.bound = '1';
+
+        input.addEventListener('input', () => {
+            this._findIdx = 0;
+            this._chatFindRun();
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                this._chatFindNav(e.shiftKey ? -1 : 1);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                this.closeChatFind();
+            }
+        });
+        document.getElementById('chat-find-next')?.addEventListener('click', () => this._chatFindNav(1));
+        document.getElementById('chat-find-prev')?.addEventListener('click', () => this._chatFindNav(-1));
+        document.getElementById('chat-find-close')?.addEventListener('click', () => this.closeChatFind());
+    }
+
+    openChatFind() {
+        this.initChatFind();
+        const bar = document.getElementById('chat-find');
+        if (!bar || !this.currentConversationId) return;
+        bar.classList.remove('hidden');
+        const input = document.getElementById('chat-find-input');
+        input.focus();
+        input.select();
+        if (input.value.trim()) this._chatFindRun();
+    }
+
+    closeChatFind() {
+        const bar = document.getElementById('chat-find');
+        if (bar) bar.classList.add('hidden');
+        this._chatFindClear();
+        const input = document.getElementById('chat-find-input');
+        if (input) input.value = '';
+        const count = document.getElementById('chat-find-count');
+        if (count) count.textContent = '';
+    }
+
+    _chatFindClear() {
+        const container = document.getElementById('messages-content');
+        if (!container) return;
+        container.querySelectorAll('mark.find-hl').forEach(m => {
+            m.replaceWith(document.createTextNode(m.textContent));
+        });
+    }
+
+    _chatFindRun() {
+        this._chatFindClear();
+        const input = document.getElementById('chat-find-input');
+        const count = document.getElementById('chat-find-count');
+        const q = (input?.value || '').trim().toLowerCase();
+        this._findMarks = [];
+        if (!q || !count) { if (count) count.textContent = ''; return; }
+
+        const container = document.getElementById('messages-content');
+        if (!container) return;
+
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                const p = node.parentElement;
+                if (!p || p.closest('script,style,#chat-find')) return NodeFilter.FILTER_REJECT;
+                return node.nodeValue.toLowerCase().includes(q)
+                    ? NodeFilter.FILTER_ACCEPT
+                    : NodeFilter.FILTER_REJECT;
+            }
+        });
+
+        const ranges = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            const lower = node.nodeValue.toLowerCase();
+            let i = lower.indexOf(q);
+            while (i !== -1) {
+                const r = document.createRange();
+                r.setStart(node, i);
+                r.setEnd(node, i + q.length);
+                ranges.push(r);
+                i = lower.indexOf(q, i + q.length);
+            }
+        }
+
+        ranges.forEach(r => {
+            const m = document.createElement('mark');
+            m.className = 'find-hl';
+            try { r.surroundContents(m); this._findMarks.push(m); }
+            catch { /* range spans nodes — skip */ }
+        });
+
+        if (!this._findMarks.length) {
+            count.textContent = t('No results');
+            return;
+        }
+        this._findIdx = 0;
+        this._chatFindShowCurrent();
+    }
+
+    _chatFindShowCurrent() {
+        const count = document.getElementById('chat-find-count');
+        const marks = this._findMarks || [];
+        if (!marks.length) return;
+        this._findIdx = ((this._findIdx % marks.length) + marks.length) % marks.length;
+        marks.forEach((m, i) => m.classList.toggle('current', i === this._findIdx));
+        marks[this._findIdx].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (count) count.textContent = `${this._findIdx + 1}/${marks.length}`;
+    }
+
+    _chatFindNav(dir) {
+        if (!this._findMarks || !this._findMarks.length) {
+            this._chatFindRun();
+            return;
+        }
+        this._findIdx += dir;
+        this._chatFindShowCurrent();
+    }
 }

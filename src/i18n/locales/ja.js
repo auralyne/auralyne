@@ -1053,4 +1053,8 @@ export default {
     "Delete this message? This cannot be undone.": "このメッセージを削除しますか？この操作は取り消せません。",
     "Message not saved yet": "メッセージはまだ保存されていません",
     "Context usage: {pct}% ({used} of {total} tokens)": "コンテキスト使用量: {pct}%（{total} 中 {used} トークン）",
+    "Find in chat…": "チャット内を検索…",
+    "Previous match": "前の一致",
+    "Next match": "次の一致",
+    "No results": "結果なし",
 };

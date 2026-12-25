@@ -291,6 +291,21 @@
                     <button type="button" id="scroll-bottom-btn" class="scroll-bottom-btn hidden" title="Scroll to bottom">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
+
+                    <!-- In-conversation find bar (Ctrl+F) -->
+                    <div id="chat-find" class="chat-find hidden">
+                        <input id="chat-find-input" class="chat-find-input" type="text" placeholder="Find in chat…" data-i18n-ph spellcheck="false">
+                        <span id="chat-find-count" class="chat-find-count"></span>
+                        <button type="button" id="chat-find-prev" class="chat-find-btn" title="Previous match" data-i18n-title>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                        </button>
+                        <button type="button" id="chat-find-next" class="chat-find-btn" title="Next match" data-i18n-title>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <button type="button" id="chat-find-close" class="chat-find-btn" title="Close" data-i18n-title>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
                 </div>
                     
                     <div class="conversation-input-container">

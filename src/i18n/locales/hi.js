@@ -1053,4 +1053,8 @@ export default {
     "Delete this message? This cannot be undone.": "यह संदेश हटाएँ? यह क्रिया पूर्ववत नहीं की जा सकती।",
     "Message not saved yet": "संदेश अभी सहेजा नहीं गया",
     "Context usage: {pct}% ({used} of {total} tokens)": "संदर्भ उपयोग: {pct}% ({total} में से {used} tokens)",
+    "Find in chat…": "चैट में खोजें…",
+    "Previous match": "पिछला मिलान",
+    "Next match": "अगला मिलान",
+    "No results": "कोई परिणाम नहीं",
 };

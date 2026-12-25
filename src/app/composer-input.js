@@ -561,6 +561,9 @@ export class ComposerInputMethods {
             } else if (key === 'n') {
                 e.preventDefault();
                 this.newConversation && this.newConversation();
+            } else if (key === 'f') {
+                e.preventDefault();
+                this.openChatFind && this.openChatFind();
             }
         });
 

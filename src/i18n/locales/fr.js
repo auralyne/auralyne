@@ -1058,4 +1058,8 @@ export default {
     "Delete this message? This cannot be undone.": "Supprimer ce message ? Cette action est irréversible.",
     "Message not saved yet": "Message pas encore enregistré",
     "Context usage: {pct}% ({used} of {total} tokens)": "Utilisation du contexte : {pct}% ({used} sur {total} tokens)",
+    "Find in chat…": "Rechercher dans le chat…",
+    "Previous match": "Occurrence précédente",
+    "Next match": "Occurrence suivante",
+    "No results": "Aucun résultat",
 };

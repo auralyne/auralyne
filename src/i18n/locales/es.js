@@ -1053,4 +1053,8 @@ export default {
     "Delete this message? This cannot be undone.": "¿Eliminar este mensaje? Esta acción no se puede deshacer.",
     "Message not saved yet": "Mensaje aún no guardado",
     "Context usage: {pct}% ({used} of {total} tokens)": "Uso de contexto: {pct}% ({used} de {total} tokens)",
+    "Find in chat…": "Buscar en el chat…",
+    "Previous match": "Coincidencia anterior",
+    "Next match": "Coincidencia siguiente",
+    "No results": "Sin resultados",
 };

@@ -1053,4 +1053,8 @@ export default {
     "Delete this message? This cannot be undone.": "删除此消息？此操作无法撤销。",
     "Message not saved yet": "消息尚未保存",
     "Context usage: {pct}% ({used} of {total} tokens)": "上下文用量：{pct}%（{total} 中的 {used} 个 token）",
+    "Find in chat…": "在聊天中查找…",
+    "Previous match": "上一个匹配",
+    "Next match": "下一个匹配",
+    "No results": "无结果",
 };
