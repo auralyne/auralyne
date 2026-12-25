@@ -171,7 +171,7 @@ export class MessagesUiMethods {
         });
     }
 
-    addMessageToUI(role, content, reasoningContent = null, toolCalls = []) {
+    addMessageToUI(role, content, reasoningContent = null, toolCalls = [], createdAt = null) {
         console.log('[FLOW] ENTER addMessageToUI');
         toolCalls = this.visibleToolCalls(toolCalls);
 
@@ -246,6 +246,10 @@ export class MessagesUiMethods {
             // Keep the markdown source for the "Copy as Markdown" action.
             messageDiv.dataset.rawMarkdown = this._stripThinkMarkup(String(content ?? '')).visible;
         }
+        // Timestamp for the hover meta line (persisted value on reload,
+        // send time for live bubbles).
+        const tsIso = createdAt || new Date().toISOString();
+        messageDiv.dataset.ts = tsIso;
 
         // Build message content
         let innerHTML = '<div class="message-content">';
@@ -270,6 +274,16 @@ export class MessagesUiMethods {
         // No action bar during generation
 
         messageDiv.innerHTML = innerHTML;
+
+        // Small timestamp under the bubble; full date on hover.
+        const tsDate = new Date(tsIso);
+        if (!Number.isNaN(tsDate.getTime())) {
+            const timeEl = document.createElement('div');
+            timeEl.className = `message-time ${role}`;
+            timeEl.textContent = tsDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            timeEl.title = tsDate.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+            messageDiv.appendChild(timeEl);
+        }
 
         // Render persisted tool calls as a timeline group AFTER the content
         // block: within an assistant turn the streamed text always precedes
@@ -524,7 +538,7 @@ export class MessagesUiMethods {
 
                 flushPhaseCalls();
                 console.log('[RENDER] Tool calls for this message:', tcs);
-                this.addMessageToUI(message.role, message.content, message.reasoning_content || null, tcs);
+                this.addMessageToUI(message.role, message.content, message.reasoning_content || null, tcs, message.created_at || null);
             });
             flushPhaseCalls();
 
