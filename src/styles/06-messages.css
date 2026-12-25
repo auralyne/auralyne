@@ -1041,3 +1041,23 @@ mark.find-hl.current {
     white-space: nowrap;
     user-select: none;
 }
+
+/* Floating "Ask about this" popover on text selection */
+.ask-selection-pop {
+    position: fixed;
+    z-index: 200;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bg-tertiary, #2a2a2a);
+    color: var(--text-primary, #eee);
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+}
+
+.ask-selection-pop:hover {
+    background: var(--bg-hover, #333);
+    border-color: var(--px-cyan, #35e0d0);
+}

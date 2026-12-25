@@ -1063,4 +1063,5 @@ export default {
     "Delete from here": "从此处删除",
     "Delete this message and everything after it? This cannot be undone.": "删除此消息及其后的所有内容？此操作无法撤销。",
     "Cut": "截断",
+    "Ask about this": "询问此内容",
 };

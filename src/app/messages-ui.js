@@ -488,6 +488,7 @@ export class MessagesUiMethods {
 
     async renderMessages() {
         console.log('[FLOW] ENTER renderMessages');
+        this.initSelectionAsk?.();
         
         console.log('[STATE] renderMessages() called');
         console.log('[STATE] currentConversationId:', this.currentConversationId);
@@ -649,6 +650,63 @@ export class MessagesUiMethods {
         if (button) {
             button.textContent = model;
         }
+    }
+
+    // ---- "Ask about this" on text selection ----
+
+    initSelectionAsk() {
+        const container = document.getElementById('messages-content');
+        if (!container || container.dataset.selBound) return;
+        container.dataset.selBound = '1';
+        container.addEventListener('mouseup', () => {
+            setTimeout(() => this._maybeShowAskSelection(), 10);
+        });
+        document.addEventListener('mousedown', (e) => {
+            const pop = document.getElementById('ask-selection-pop');
+            if (pop && !pop.contains(e.target)) pop.remove();
+        });
+    }
+
+    _maybeShowAskSelection() {
+        const sel = window.getSelection();
+        const text = sel && !sel.isCollapsed ? sel.toString().trim() : '';
+        document.getElementById('ask-selection-pop')?.remove();
+        if (!text || text.length < 3 || text.length > 4000) return;
+        const anchor = sel.anchorNode;
+        const holder = anchor && (anchor.nodeType === 1 ? anchor : anchor.parentElement);
+        const msgEl = holder && holder.closest ? holder.closest('.message') : null;
+        const container = document.getElementById('messages-content');
+        if (!msgEl || !container || !container.contains(msgEl)) return;
+
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        const pop = document.createElement('button');
+        pop.id = 'ask-selection-pop';
+        pop.className = 'ask-selection-pop';
+        pop.type = 'button';
+        pop.textContent = t('Ask about this');
+        pop.style.left = Math.max(8, Math.min(rect.left + rect.width / 2 - 60, window.innerWidth - 140)) + 'px';
+        pop.style.top = Math.max(8, rect.top - 36) + 'px';
+        const insert = () => {
+            pop.remove();
+            this._insertQuoteIntoComposer(text);
+        };
+        pop.addEventListener('mousedown', (e) => { e.preventDefault(); insert(); });
+        pop.addEventListener('click', insert);
+        document.body.appendChild(pop);
+    }
+
+    _insertQuoteIntoComposer(text) {
+        const input = document.getElementById('message-input');
+        if (!input) return;
+        const quote = text.split('\n').map(l => '> ' + l).join('\n');
+        const existing = (input.value || '').trimEnd();
+        input.value = existing ? existing + '\n\n' + quote + '\n\n' : quote + '\n\n';
+        this.autoResizeMessageInput?.();
+        this._saveComposerDraft?.();
+        this._updateCharCount?.();
+        this.updateSendButtonState?.();
+        input.focus();
     }
 
     _dayKey(d) {

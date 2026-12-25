@@ -1063,4 +1063,5 @@ export default {
     "Delete from here": "यहाँ से हटाएँ",
     "Delete this message and everything after it? This cannot be undone.": "यह संदेश और उसके बाद का सब कुछ हटाएँ? यह पूर्ववत नहीं किया जा सकता।",
     "Cut": "कट करें",
+    "Ask about this": "इसके बारे में पूछें",
 };

@@ -1068,4 +1068,5 @@ export default {
     "Delete from here": "Supprimer à partir d’ici",
     "Delete this message and everything after it? This cannot be undone.": "Supprimer ce message et tout ce qui suit ? Cette action est irréversible.",
     "Cut": "Couper",
+    "Ask about this": "Demander à ce sujet",
 };
