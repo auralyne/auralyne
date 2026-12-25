@@ -26,7 +26,9 @@ pub async fn send_message(
     let _ = operation_mode;
     let operation_mode = OperationMode::Code;
 
+    let send_start = std::time::Instant::now();
     println!("[MODE] Operation mode: {:?}", operation_mode);
+    println!("[SEND] enter conv={:?} content_len={}", conversation_id, content.len());
 
     // Get the actual model loaded in the backend
     let mut current_model = state.current_model.lock().await.clone();
@@ -149,7 +151,9 @@ pub async fn send_message(
     // server mid-task and force a full reload plus prompt re-evaluation.
     // The guard is RAII: it releases on every return path, including errors
     // and user cancellation.
+    println!("[SEND] waiting engine_guard t={:?}", send_start.elapsed());
     let _session_guard = state.engine_guard().await.begin_inference();
+    println!("[SEND] engine_guard acquired t={:?}", send_start.elapsed());
 
     eprintln!("[SEND] conv_id={} content_len={} attachments={:?} paste_ids={:?}",
         conv_id, content.len(),
@@ -1207,7 +1211,12 @@ You have full agent access on the user's machine: read, create, modify and delet
         include_tools
     );
 
+    println!("[SEND] pre-generation done t={:?}", send_start.elapsed());
     let engine = state.engine_guard().await;
+    println!(
+        "[SEND] engine guard #2 t={:?}",
+        send_start.elapsed()
+    );
     println!(
         "[Inference] Backend: {}",
         match engine.kind() {

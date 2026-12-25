@@ -107,7 +107,9 @@ impl LlamaClient {
 
         // Fast kill any existing llama-server process — also frees VRAM so
         // the fit computation below sees the real free GPU memory.
+        println!("[LLAMA] pre-spawn: stopping existing server");
         self.stop_server().await.ok();
+        println!("[LLAMA] pre-spawn: stop done");
 
         let mut ctx_size = self.config.context_length;
         // Honor the model's own trained context: never spawn n_ctx above
@@ -190,6 +192,7 @@ impl LlamaClient {
         // Auralyne-managed fit: no explicit GPU placement and the user has
         // not declined auto-fit -> compute our own context/layer plan and
         // disable llama.cpp --fit.
+        println!("[LLAMA] pre-spawn: computing managed fit");
         let mut fit_args: Vec<String> = Vec::new();
         if let Some(fit) = self.compute_managed_fit(
             &model_path_abs,
@@ -214,6 +217,7 @@ impl LlamaClient {
             fit_args = managed_fit_args(&fit);
             *self.last_fit.lock().await = Some(fit);
         }
+        println!("[LLAMA] pre-spawn: fit done");
         // Learned ceiling from a previous KV-cache OOM on this model: the
         // KV buffers scale with ctx, so retrying at the same size would
         // just fail again (and each failure costs a full model load).

@@ -64,10 +64,12 @@ impl LlamaClient {
     }
 
     pub async fn ensure_server_running(&self) -> Result<()> {
+        println!("[LLAMA] ensure_server_running enter");
         // Hold the start lock for the whole health-check → spawn sequence:
         // while llama-server is still loading, /health fails and a second
         // caller would otherwise stop_server() the in-flight startup.
         let _start_guard = self.server_start_lock.lock().await;
+        println!("[LLAMA] server_start_lock acquired");
         self.touch_activity();
         let current_model_name = self
             .model_path

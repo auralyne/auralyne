@@ -863,7 +863,13 @@
     word-wrap: break-word;
     overflow-wrap: break-word;
     word-break: break-word;
+    /* Shrink-wrap the bubble to the text: .message.user spans up to 600px,
+       so a block-level content box used to paint a full-width gray bar even
+       for a 4-word message. fit-content hugs short messages and still
+       clamps to the container for long ones. */
+    width: fit-content;
     max-width: 100%;
+    margin-left: auto;
     overflow-x: hidden;
 }
 
