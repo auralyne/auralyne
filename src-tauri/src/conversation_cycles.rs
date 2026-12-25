@@ -346,10 +346,15 @@ pub fn collapse_old_exchanges(messages: &[Value], keep: usize) -> Vec<Value> {
     let first_group_start = groups[0].0;
 
     let mut out: Vec<Value> = messages[..first_group_start].to_vec();
+    // Role MUST be "user", never "assistant": an assistant-role marker
+    // teaches the model to imitate it — observed in production where the
+    // model literally replied with the marker text and it got persisted
+    // as a real assistant message. A bracketed user note is the same
+    // convention as the appended datetime context.
     out.push(serde_json::json!({
-        "role": "assistant",
+        "role": "user",
         "content": format!(
-            "[... {} earlier tool call exchange(s) omitted to fit the context window. Their results are recorded in the conversation history; continue from the most recent tool results.]",
+            "[Context note — not a user request, do not reply to or repeat this: {} earlier tool call exchange(s) were omitted to fit the context window. Their results remain in the conversation history; continue from the most recent tool results.]",
             dropped
         )
     }));

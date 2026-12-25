@@ -698,13 +698,13 @@ mod generated_catalog_tests {
         assert!(names.iter().any(|n| n == "index.json"), "no index.json");
         assert_eq!(
             names.iter().filter(|n| n.starts_with("skills/") && n.ends_with(".json")).count(),
-            54,
-            "expected 54 descriptors"
+            52,
+            "expected 52 descriptors"
         );
         assert_eq!(
             names.iter().filter(|n| n.starts_with("bundles/") && n.ends_with(".zip")).count(),
-            54,
-            "expected 54 bundles"
+            52,
+            "expected 52 bundles"
         );
 
         for i in 0..archive.len() {
@@ -724,7 +724,7 @@ mod generated_catalog_tests {
             bundles.push((slug, out));
         }
         bundles.sort();
-        assert_eq!(bundles.len(), 54, "no bundles extracted");
+        assert_eq!(bundles.len(), 52, "no bundles extracted");
 
         for (slug, zip) in bundles {
 
