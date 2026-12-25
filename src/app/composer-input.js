@@ -273,6 +273,56 @@ export class ComposerInputMethods {
         input.style.overflowY = input.scrollHeight > maxH ? 'auto' : 'hidden';
     }
 
+    // ---- Per-conversation composer drafts (localStorage) ----
+    _drafts() {
+        try { return JSON.parse(localStorage.getItem('auralyne_drafts') || '{}'); }
+        catch { return {}; }
+    }
+
+    _draftKey() {
+        return String(this.currentConversationId ?? 'new');
+    }
+
+    _writeDrafts(drafts) {
+        try { localStorage.setItem('auralyne_drafts', JSON.stringify(drafts)); }
+        catch { /* storage full/blocked — drafts are best-effort */ }
+    }
+
+    _saveComposerDraft() {
+        const input = document.getElementById('message-input');
+        if (!input) return;
+        const drafts = this._drafts();
+        const text = input.value || '';
+        if (text.trim()) drafts[this._draftKey()] = text;
+        else delete drafts[this._draftKey()];
+        this._writeDrafts(drafts);
+    }
+
+    _restoreComposerDraft() {
+        const input = document.getElementById('message-input');
+        if (!input) return;
+        input.value = this._drafts()[this._draftKey()] || '';
+        this.autoResizeMessageInput();
+        this.updateSendButtonState();
+        this.updateSkillMenu();
+    }
+
+    _clearComposerDraft() {
+        this._removeComposerDraftFor(this.currentConversationId);
+        // A send from the welcome screen stores its draft under 'new' before
+        // the conversation id exists — drop that key too.
+        const drafts = this._drafts();
+        delete drafts['new'];
+        this._writeDrafts(drafts);
+    }
+
+    _removeComposerDraftFor(conversationId) {
+        if (conversationId == null) return;
+        const drafts = this._drafts();
+        delete drafts[String(conversationId)];
+        this._writeDrafts(drafts);
+    }
+
     updateSendButtonState() {
         const sendBtn = document.getElementById('send-btn');
         if (!sendBtn) return;
@@ -474,6 +524,7 @@ export class ComposerInputMethods {
                 if (!messageInput.value.trim()) {
                     this._pendingMessageEdit = false;
                 }
+                this._saveComposerDraft();
                 this.updateSendButtonState();
                 this.updateSkillMenu();
             });

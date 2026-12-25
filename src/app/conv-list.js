@@ -215,6 +215,7 @@ export class ConvListMethods {
         console.trace('[DEBUG] CREATE CONVERSATION CALLED');
 
         const prevConvId = this.currentConversationId;
+        this._saveComposerDraft?.();
 
         try {
             console.log('[NEW CHAT] currentModel =', this.currentModel);
@@ -265,6 +266,7 @@ export class ConvListMethods {
             console.log('  NEW:', conversationId);
             console.log('  caller: newConversation()');
             this.currentConversationId = conversationId;
+            this._restoreComposerDraft?.();
 
             // Claim the pending pastes for the new conversation, then refresh
             // the sidebar and purge leftover empty chats — all in background.
@@ -322,6 +324,7 @@ export class ConvListMethods {
         for (const c of emptyChats) {
             try {
                 await conversationService.delete(c.id);
+                this._removeComposerDraftFor?.(c.id);
                 removed.add(c.id);
             } catch (e) {
                 console.warn('[NEW CHAT] failed to delete empty chat', c.id, e);
@@ -388,6 +391,7 @@ export class ConvListMethods {
         console.log('  OLD:', this.currentConversationId);
         console.log('  NEW:', conversationId);
         console.log('  caller: selectConversation()');
+        this._saveComposerDraft?.();
         this.currentConversationId = conversationId;
 
         // Reset episode tracking for new conversation
@@ -408,6 +412,7 @@ export class ConvListMethods {
 
         console.log('[SELECT CONVERSATION] calling renderMessages()');
         await this.renderMessages();
+        this._restoreComposerDraft?.();
 
         // If this conversation owns the running generation, replay the
         // buffered stream so the user sees it continue where it left off.
@@ -512,6 +517,7 @@ export class ConvListMethods {
         if (ok) {
             try {
                 await conversationService.delete(conversationId);
+                this._removeComposerDraftFor?.(conversationId);
                 this.conversations = this.conversations.filter(c => c.id !== conversationId);
                 if (this.currentConversationId === conversationId) {
                     console.log('[STATE MUTATION] currentConversationId:');
@@ -548,6 +554,7 @@ export class ConvListMethods {
             const conversations = await conversationService.getAll();
             for (const conversation of conversations) {
                 await conversationService.delete(conversation.id);
+                this._removeComposerDraftFor?.(conversation.id);
             }
             this.conversations = [];
             console.log('[STATE MUTATION] currentConversationId:');

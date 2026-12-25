@@ -152,6 +152,7 @@ export class MessagingMethods {
             // Pixel wildlife scatters out of the chat column on every send.
             window.dispatchEvent(new CustomEvent('auralyne:message-sent'));
             messageInput.value = '';
+            this._clearComposerDraft?.();
             this.autoResizeMessageInput();
 
             // Clear attachments after sending
