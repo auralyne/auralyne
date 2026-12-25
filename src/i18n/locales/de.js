@@ -1057,4 +1057,6 @@ export default {
     "Previous match": "Vorheriger Treffer",
     "Next match": "Nächster Treffer",
     "No results": "Keine Ergebnisse",
+    "Today": "Heute",
+    "Yesterday": "Gestern",
 };

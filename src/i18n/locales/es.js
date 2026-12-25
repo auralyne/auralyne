@@ -1057,4 +1057,6 @@ export default {
     "Previous match": "Coincidencia anterior",
     "Next match": "Coincidencia siguiente",
     "No results": "Sin resultados",
+    "Today": "Hoy",
+    "Yesterday": "Ayer",
 };

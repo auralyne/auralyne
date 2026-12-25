@@ -1057,4 +1057,6 @@ export default {
     "Previous match": "上一个匹配",
     "Next match": "下一个匹配",
     "No results": "无结果",
+    "Today": "今天",
+    "Yesterday": "昨天",
 };

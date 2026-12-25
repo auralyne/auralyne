@@ -1062,4 +1062,6 @@ export default {
     "Previous match": "Occurrence précédente",
     "Next match": "Occurrence suivante",
     "No results": "Aucun résultat",
+    "Today": "Aujourd’hui",
+    "Yesterday": "Hier",
 };

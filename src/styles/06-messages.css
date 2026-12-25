@@ -1012,3 +1012,23 @@ mark.find-hl.current {
     background: var(--px-orange, #ff5a1f);
     color: #fff;
 }
+
+/* Date separators between message groups */
+.date-sep {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-tertiary, #888);
+    margin: 14px 0 8px;
+    user-select: none;
+}
+
+.date-sep::before,
+.date-sep::after {
+    content: '';
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: var(--border, rgba(128,128,128,0.25));
+    vertical-align: middle;
+    margin: 0 10px;
+}

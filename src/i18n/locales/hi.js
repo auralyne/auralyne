@@ -1057,4 +1057,6 @@ export default {
     "Previous match": "पिछला मिलान",
     "Next match": "अगला मिलान",
     "No results": "कोई परिणाम नहीं",
+    "Today": "आज",
+    "Yesterday": "कल",
 };

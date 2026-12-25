@@ -363,6 +363,21 @@ export class MessagesUiMethods {
             }
         }
 
+        // Date separator: insert one whenever the message day differs from
+        // the last separator (covers both reload and live appends).
+        const dayKey = this._dayKey(tsDate);
+        if (dayKey) {
+            const lastSep = [...messagesContent.children].reverse()
+                .find(el => el.classList?.contains('date-sep'));
+            if (!lastSep || lastSep.dataset.day !== dayKey) {
+                const sep = document.createElement('div');
+                sep.className = 'date-sep';
+                sep.dataset.day = dayKey;
+                sep.textContent = this._dateSepLabel(tsDate);
+                messagesContent.appendChild(sep);
+            }
+        }
+
         messagesContent.appendChild(messageDiv);
 
         // Apply syntax highlighting to code blocks, then wrap them with the
@@ -634,6 +649,22 @@ export class MessagesUiMethods {
         if (button) {
             button.textContent = model;
         }
+    }
+
+    _dayKey(d) {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+        const p = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
+    _dateSepLabel(d) {
+        const today = new Date();
+        const yesterday = new Date(today);
+        yesterday.setDate(today.getDate() - 1);
+        const dk = this._dayKey(d);
+        if (dk === this._dayKey(today)) return t('Today');
+        if (dk === this._dayKey(yesterday)) return t('Yesterday');
+        return d.toLocaleDateString([], { dateStyle: 'medium' });
     }
 
     // ---- In-conversation find (Ctrl+F) ----
