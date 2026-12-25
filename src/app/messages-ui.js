@@ -118,6 +118,7 @@ export class MessagesUiMethods {
     updateGenerationStats(stats) {
         // Store stats temporarily if DOM elements aren't ready yet
         this.pendingGenerationStats = stats;
+        this._updateCtxUsage(stats);
 
         const messagesContent = document.getElementById('messages-content');
         if (!messagesContent) return;
@@ -150,6 +151,59 @@ export class MessagesUiMethods {
                 statsBox.appendChild(span);
             }
         }
+    }
+
+    // Context-window usage chip in the composer footer: shows the prompt
+    // size of the last generation vs the engine context, persisted per
+    // conversation so it survives reloads and conv switches.
+    _ctxUsageMap() {
+        try { return JSON.parse(localStorage.getItem('auralyne_ctxusage') || '{}'); }
+        catch { return {}; }
+    }
+
+    _saveCtxUsage(convId, prompt, ctx) {
+        const map = this._ctxUsageMap();
+        map[String(convId)] = { p: prompt, c: ctx };
+        try { localStorage.setItem('auralyne_ctxusage', JSON.stringify(map)); }
+        catch { /* best-effort */ }
+    }
+
+    _updateCtxUsage(stats) {
+        const el = document.getElementById('ctx-usage');
+        if (!el || !stats) return;
+        const convId = stats.conversation_id ?? this.currentConversationId;
+        const prompt = stats.prompt_tokens || 0;
+        const ctx = stats.context_size || 0;
+        if (!prompt || !ctx || convId == null) { el.classList.add('hidden'); return; }
+        if (convId === this.currentConversationId) {
+            this._saveCtxUsage(convId, prompt, ctx);
+        }
+        this._paintCtxUsage(prompt, ctx);
+    }
+
+    _paintCtxUsage(prompt, ctx) {
+        const el = document.getElementById('ctx-usage');
+        if (!el) return;
+        const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+        const pct = Math.round((prompt / ctx) * 100);
+        el.textContent = `${fmt(prompt)}/${fmt(ctx)}`;
+        el.title = t('Context usage: {pct}% ({used} of {total} tokens)', {
+            pct, used: prompt.toLocaleString(), total: ctx.toLocaleString()
+        });
+        el.classList.remove('hidden', 'ctx-warn', 'ctx-danger');
+        if (pct > 95) el.classList.add('ctx-danger');
+        else if (pct > 80) el.classList.add('ctx-warn');
+    }
+
+    // Restore the chip for the conversation being viewed (call on conv
+    // switch / new chat / startup).
+    restoreCtxUsage() {
+        const el = document.getElementById('ctx-usage');
+        if (!el) return;
+        const convId = this.currentConversationId;
+        const entry = convId != null ? this._ctxUsageMap()[String(convId)] : null;
+        if (entry && entry.p && entry.c) this._paintCtxUsage(entry.p, entry.c);
+        else el.classList.add('hidden');
     }
 
     copyMessageContent(messageElement, copyBtn) {

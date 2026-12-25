@@ -921,3 +921,21 @@
 .action-btn.rated-down {
     color: var(--px-orange, #ff5a1f);
 }
+
+/* Context-window usage chip in the composer footer */
+.ctx-usage {
+    font-size: 11px;
+    color: var(--text-tertiary, #888);
+    align-self: center;
+    padding: 0 6px;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.ctx-usage.ctx-warn {
+    color: var(--px-yellow, #ffb000);
+}
+
+.ctx-usage.ctx-danger {
+    color: var(--px-orange, #ff5a1f);
+}

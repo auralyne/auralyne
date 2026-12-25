@@ -1052,4 +1052,5 @@ export default {
     "Delete message": "删除消息",
     "Delete this message? This cannot be undone.": "删除此消息？此操作无法撤销。",
     "Message not saved yet": "消息尚未保存",
+    "Context usage: {pct}% ({used} of {total} tokens)": "上下文用量：{pct}%（{total} 中的 {used} 个 token）",
 };

@@ -1052,4 +1052,5 @@ export default {
     "Delete message": "संदेश हटाएँ",
     "Delete this message? This cannot be undone.": "यह संदेश हटाएँ? यह क्रिया पूर्ववत नहीं की जा सकती।",
     "Message not saved yet": "संदेश अभी सहेजा नहीं गया",
+    "Context usage: {pct}% ({used} of {total} tokens)": "संदर्भ उपयोग: {pct}% ({total} में से {used} tokens)",
 };

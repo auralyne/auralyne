@@ -267,6 +267,7 @@ export class ConvListMethods {
             console.log('  caller: newConversation()');
             this.currentConversationId = conversationId;
             this._restoreComposerDraft?.();
+            this.restoreCtxUsage?.();
 
             // Claim the pending pastes for the new conversation, then refresh
             // the sidebar and purge leftover empty chats — all in background.
@@ -413,6 +414,7 @@ export class ConvListMethods {
         console.log('[SELECT CONVERSATION] calling renderMessages()');
         await this.renderMessages();
         this._restoreComposerDraft?.();
+        this.restoreCtxUsage?.();
 
         // If this conversation owns the running generation, replay the
         // buffered stream so the user sees it continue where it left off.
@@ -530,6 +532,7 @@ export class ConvListMethods {
                     this.attachedFolders = [];
                     this.renderAttachedFiles();
                     this.renderMessages();
+                    this.restoreCtxUsage?.();
                     this.updateWelcomeScreen();
                     this.updateWelcomeGreeting();
                 }

@@ -1057,4 +1057,5 @@ export default {
     "Delete message": "Supprimer le message",
     "Delete this message? This cannot be undone.": "Supprimer ce message ? Cette action est irréversible.",
     "Message not saved yet": "Message pas encore enregistré",
+    "Context usage: {pct}% ({used} of {total} tokens)": "Utilisation du contexte : {pct}% ({used} sur {total} tokens)",
 };

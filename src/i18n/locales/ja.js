@@ -1052,4 +1052,5 @@ export default {
     "Delete message": "メッセージを削除",
     "Delete this message? This cannot be undone.": "このメッセージを削除しますか？この操作は取り消せません。",
     "Message not saved yet": "メッセージはまだ保存されていません",
+    "Context usage: {pct}% ({used} of {total} tokens)": "コンテキスト使用量: {pct}%（{total} 中 {used} トークン）",
 };

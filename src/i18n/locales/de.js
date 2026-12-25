@@ -1052,4 +1052,5 @@ export default {
     "Delete message": "Nachricht löschen",
     "Delete this message? This cannot be undone.": "Diese Nachricht löschen? Dies kann nicht rückgängig gemacht werden.",
     "Message not saved yet": "Nachricht noch nicht gespeichert",
+    "Context usage: {pct}% ({used} of {total} tokens)": "Kontextnutzung: {pct}% ({used} von {total} Tokens)",
 };

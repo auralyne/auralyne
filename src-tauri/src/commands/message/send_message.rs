@@ -2567,10 +2567,16 @@ You have full agent access on the user's machine: read, create, modify and delet
 
     if let Some(stats) = llama_stats {
         *state.generation_stats.lock().await = Some(stats.clone());
+        let ctx_size = {
+            let engine = state.engine_guard().await;
+            engine.get_context_length()
+        };
         let _ = window.emit(
             "generation_stats",
             serde_json::json!({
                 "generated_tokens": stats.generated_tokens,
+                "prompt_tokens": stats.prompt_tokens,
+                "context_size": ctx_size,
                 "tokens_per_second": stats.tokens_per_second,
                 "prompt_eval_time_ms": stats.prompt_eval_time_ms,
                 "eval_time_ms": stats.eval_time_ms,
