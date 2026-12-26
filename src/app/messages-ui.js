@@ -334,9 +334,13 @@ export class MessagesUiMethods {
 
         messageDiv.innerHTML = innerHTML;
 
-        // Small timestamp under the bubble; full date on hover.
+        // Small timestamp under the bubble; full date on hover. Skipped on
+        // the empty live assistant placeholder: it is stamped when the row
+        // is persisted (assistant_message_saved), otherwise the time would
+        // sit under the Working indicator for the whole generation.
         const tsDate = new Date(tsIso);
-        if (!Number.isNaN(tsDate.getTime())) {
+        const isEmptyAssistantPlaceholder = role === 'assistant' && !(content && String(content).trim());
+        if (!Number.isNaN(tsDate.getTime()) && !isEmptyAssistantPlaceholder) {
             const timeEl = document.createElement('div');
             timeEl.className = `message-time ${role}`;
             timeEl.textContent = tsDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });

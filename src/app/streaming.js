@@ -470,7 +470,21 @@ export class StreamingMethods {
                 if (!container) return;
                 const bubbles = [...container.querySelectorAll('.message.assistant:not([data-message-id])')];
                 const target = bubbles[bubbles.length - 1];
-                if (target) target.dataset.messageId = p.message_id;
+                if (target) {
+                    target.dataset.messageId = p.message_id;
+                    // Live placeholder had no timestamp (it would have sat
+                    // under the Working indicator); stamp it now that the
+                    // message is persisted.
+                    if (!target.querySelector('.message-time')) {
+                        const tsDate = new Date();
+                        const timeEl = document.createElement('div');
+                        timeEl.className = 'message-time assistant';
+                        timeEl.textContent = tsDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        timeEl.title = tsDate.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+                        target.appendChild(timeEl);
+                        target.dataset.ts = tsDate.toISOString();
+                    }
+                }
             });
 
             // Same stamping for the user bubble saved at send time.
