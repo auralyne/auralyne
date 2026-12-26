@@ -152,7 +152,25 @@ pub async fn send_message(
     // The guard is RAII: it releases on every return path, including errors
     // and user cancellation.
     println!("[SEND] waiting engine_guard t={:?}", send_start.elapsed());
-    let _session_guard = state.engine_guard().await.begin_inference();
+    let mut waited = 0u32;
+    let _session_guard = loop {
+        match tokio::time::timeout(
+            std::time::Duration::from_secs(15),
+            state.engine_guard(),
+        )
+        .await
+        {
+            Ok(g) => break g.begin_inference(),
+            Err(_) => {
+                waited += 15;
+                println!(
+                    "[SEND] still waiting on engine_guard after {}s t={:?}",
+                    waited,
+                    send_start.elapsed()
+                );
+            }
+        }
+    };
     println!("[SEND] engine_guard acquired t={:?}", send_start.elapsed());
 
     eprintln!("[SEND] conv_id={} content_len={} attachments={:?} paste_ids={:?}",

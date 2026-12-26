@@ -23,6 +23,7 @@ impl LlamaClient {
         bool,
         GenerationEndReason,
     )> {
+        println!("[LLAMA] generate_stream enter (holding engine lock)");
         let _in_flight = self.begin_inference();
         // Ensure server is running before generating
         self.ensure_server_running().await?;
@@ -1171,6 +1172,7 @@ impl LlamaClient {
         user: &str,
         max_tokens: u32,
     ) -> Result<String> {
+        println!("[LLAMA] generate_chat_response enter (holding engine lock)");
         let _in_flight = self.begin_inference();
         self.ensure_server_running().await?;
 

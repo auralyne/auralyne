@@ -6,7 +6,9 @@ impl LlamaClient {
     /// Start server with process monitoring to detect early termination
     /// Serialized entry point — see [`Self::start_server`].
     pub async fn start_server_monitored(&self, model_name: &str) -> Result<()> {
+        println!("[LLAMA] start_server_monitored enter model={}", model_name);
         let _guard = self.server_start_lock.lock().await;
+        println!("[LLAMA] server_start_lock acquired model={}", model_name);
         self.fit_budget_milli
             .store(1000, std::sync::atomic::Ordering::Relaxed);
         self.start_server_monitored_inner(model_name, 0).await
