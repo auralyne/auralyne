@@ -51,14 +51,28 @@ impl DraftFile {
     /// None when the family/spec-type is unsupported or the runtime is
     /// too old (probe mirrors server_supports_media_path).
     pub fn launch_args(&self, server_path: &Path) -> Option<Vec<String>> {
-        // Only DFlash2 drafts are wired today — other families need
+        // Only DFlash-family drafts are wired today — other families need
         // their own --spec-type mapping and acceptance tuning.
         if self.kind != "dflash" {
             return None;
         }
+        // The GGUF's general.architecture selects the spec-type:
+        // "dflash" -> draft-dflash, "dflash2" -> draft-dflash2. Passing
+        // the wrong one makes llama-server silently drop speculative
+        // decoding ("--spec-type X does not match the draft model: use Y")
+        // after paying the draft load cost. Unknown/unreadable arch
+        // keeps the previous default.
+        let arch = crate::models::gguf_meta::read_architecture(&self.path)
+            .unwrap_or_default()
+            .to_lowercase();
+        let spec_type = match arch.as_str() {
+            "dflash" => "draft-dflash",
+            "dflash2" => "draft-dflash2",
+            _ => "draft-dflash2",
+        };
         if !crate::core::client::monitored::server_supports_flags(
             server_path,
-            &["--model-draft", "draft-dflash2"],
+            &["--model-draft", spec_type],
         ) {
             return None;
         }
@@ -66,7 +80,7 @@ impl DraftFile {
             "-md".to_string(),
             self.path.display().to_string(),
             "--spec-type".to_string(),
-            "draft-dflash2".to_string(),
+            spec_type.to_string(),
             "--spec-draft-n-max".to_string(),
             "15".to_string(),
         ])

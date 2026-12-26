@@ -363,13 +363,20 @@ impl LlamaClient {
         // default on); skipped for --no-mtp conversions and non-MTP models.
         if self.mtp_enabled {
             match (&draft_sel, &draft_args) {
-                (Some(d), Some(_)) => {
+                (Some(d), Some(dargs)) => {
+                    let spec = dargs
+                        .iter()
+                        .position(|a| a == "--spec-type")
+                        .and_then(|i| dargs.get(i + 1))
+                        .cloned()
+                        .unwrap_or_else(|| "?".to_string());
                     println!(
-                        "[MTP] external draft head {} -> -md {} (--spec-type draft-dflash2)",
+                        "[MTP] external draft head {} -> -md {} (--spec-type {})",
                         d.file_name,
-                        d.path.display()
+                        d.path.display(),
+                        spec
                     );
-                    args.extend(draft_args.clone().unwrap());
+                    args.extend(dargs.clone());
                 }
                 (Some(d), None) => {
                     println!(
