@@ -660,7 +660,6 @@ export class MessagingMethods {
         const tokensText = stats ? `${stats.generated_tokens} tokens` : '-- tokens';
         const hasSpeed = stats && typeof stats.tokens_per_second === 'number' && stats.tokens_per_second > 0;
         const speedText = hasSpeed ? `${stats.tokens_per_second.toFixed(1)} tok/s` : null;
-        const rawMd = messageEl.dataset.rawMarkdown || messageEl.dataset.streamedMd || '';
         const isAssistant = messageEl.classList.contains('assistant');
         const rating = Number(messageEl.dataset.rating || 0);
 
@@ -673,11 +672,6 @@ export class MessagingMethods {
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
             </button>
-            ${rawMd.trim() ? `<button class="action-btn copy-md-btn" title="${t('Copy as Markdown')}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="m8 19 4 2 4-2"/>
-                </svg>
-            </button>` : ''}
             ${isAssistant ? `
             <button class="action-btn rate-up${rating === 1 ? ' rated' : ''}" data-rating="1" title="${t('Good response')}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -696,22 +690,12 @@ export class MessagingMethods {
                     <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
                 </svg>
             </button>
-            <button class="action-btn msg-delete-btn" title="${t('Delete message')}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                </svg>
-            </button>
             ${showStats ? `<div class="message-stats">
                 <span class="stat-item tokens-count">${tokensText}</span>
                 ${speedText ? `<span class="stat-item tokens-speed">${speedText}</span>` : ''}
             </div>` : ''}
         `;
         messageEl.appendChild(actionsDiv);
-
-        const deleteBtn = actionsDiv.querySelector('.msg-delete-btn');
-        if (deleteBtn) {
-            deleteBtn.addEventListener('click', () => this._deleteChatMessage(messageEl));
-        }
 
         const regenerateBtn = actionsDiv.querySelector('.regenerate-btn');
         if (regenerateBtn) {
@@ -721,16 +705,6 @@ export class MessagingMethods {
         const copyBtn = actionsDiv.querySelector('.copy-btn');
         if (copyBtn) {
             copyBtn.addEventListener('click', () => this.copyMessageContent(messageEl, copyBtn));
-        }
-
-        const copyMdBtn = actionsDiv.querySelector('.copy-md-btn');
-        if (copyMdBtn && rawMd.trim()) {
-            copyMdBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(rawMd).then(() => {
-                    copyMdBtn.classList.add('copied');
-                    setTimeout(() => copyMdBtn.classList.remove('copied'), 1200);
-                }).catch(err => console.warn('[COPY MD] Failed:', err));
-            });
         }
 
         if (isAssistant) {

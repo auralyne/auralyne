@@ -922,14 +922,41 @@
     color: var(--px-orange, #ff5a1f);
 }
 
-/* Context-window usage chip in the composer footer */
+/* Context-window usage ring in the composer footer */
 .ctx-usage {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 11px;
     color: var(--text-tertiary, #888);
     align-self: center;
     padding: 0 6px;
     white-space: nowrap;
     user-select: none;
+}
+
+.ctx-usage .ctx-ring {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.ctx-usage .ctx-ring-bg {
+    fill: none;
+    stroke: var(--border-color, #333);
+    stroke-width: 3;
+}
+
+.ctx-usage .ctx-ring-fg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+.ctx-usage .ctx-ring-label {
+    font-variant-numeric: tabular-nums;
 }
 
 .ctx-usage.ctx-warn {

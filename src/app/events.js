@@ -169,7 +169,7 @@ export class EventsMethods {
         if (scrollBottomBtn && messagesContainer && messagesContentEl && 'ResizeObserver' in window) {
             new ResizeObserver(() => {
                 const d = messagesContainer.scrollHeight - messagesContainer.scrollTop - messagesContainer.clientHeight;
-                scrollBottomBtn.classList.toggle('hidden', d < 200);
+                scrollBottomBtn.classList.toggle('hidden', d <= messagesContainer.clientHeight);
             }).observe(messagesContentEl);
         }
 
@@ -197,7 +197,7 @@ export class EventsMethods {
                 const distanceToBottom = messagesContainer.scrollHeight - scrollTop - messagesContainer.clientHeight;
                 this.userIsScrolling = distanceToBottom > 50;
                 if (scrollBottomBtn) {
-                    scrollBottomBtn.classList.toggle('hidden', distanceToBottom < 200);
+                    scrollBottomBtn.classList.toggle('hidden', distanceToBottom <= messagesContainer.clientHeight);
                 }
 
                 // Resume auto-scroll ONLY on a genuine downward scroll that
