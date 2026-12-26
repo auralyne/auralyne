@@ -955,10 +955,6 @@
     transition: stroke-dashoffset 0.3s ease;
 }
 
-.ctx-usage .ctx-ring-label {
-    font-variant-numeric: tabular-nums;
-}
-
 .ctx-usage.ctx-warn {
     color: var(--px-yellow, #ffb000);
 }
@@ -1058,15 +1054,6 @@ mark.find-hl.current {
     background: var(--border, rgba(128,128,128,0.25));
     vertical-align: middle;
     margin: 0 10px;
-}
-
-.char-count {
-    font-size: 11px;
-    color: var(--text-tertiary, #888);
-    align-self: center;
-    padding: 0 6px;
-    white-space: nowrap;
-    user-select: none;
 }
 
 /* Floating "Ask about this" popover on text selection */

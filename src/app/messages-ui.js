@@ -184,7 +184,6 @@ export class MessagesUiMethods {
     _paintCtxUsage(prompt, ctx) {
         const el = document.getElementById('ctx-usage');
         if (!el) return;
-        const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
         const pct = Math.min(100, Math.round((prompt / ctx) * 100));
         el.title = t('Context usage: {pct}% ({used} of {total} tokens)', {
             pct, used: prompt.toLocaleString(), total: ctx.toLocaleString()
@@ -192,7 +191,7 @@ export class MessagesUiMethods {
         el.classList.remove('hidden', 'ctx-warn', 'ctx-danger');
         if (pct > 95) el.classList.add('ctx-danger');
         else if (pct > 80) el.classList.add('ctx-warn');
-        // Ring (donut) indicator: circumference for r=8 in a 20x20 viewBox.
+        // Ring (donut) indicator only: circumference for r=8 in a 20x20 viewBox.
         const C = 2 * Math.PI * 8;
         const offset = C * (1 - pct / 100);
         el.innerHTML =
@@ -200,8 +199,7 @@ export class MessagesUiMethods {
             `<circle class="ctx-ring-bg" cx="10" cy="10" r="8"></circle>` +
             `<circle class="ctx-ring-fg" cx="10" cy="10" r="8" ` +
             `stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" ` +
-            `transform="rotate(-90 10 10)"></circle></svg>` +
-            `<span class="ctx-ring-label">${fmt(prompt)}/${fmt(ctx)}</span>`;
+            `transform="rotate(-90 10 10)"></circle></svg>`;
     }
 
     // Restore the chip for the conversation being viewed (call on conv
@@ -714,7 +712,6 @@ export class MessagesUiMethods {
         input.value = existing ? existing + '\n\n' + quote + '\n\n' : quote + '\n\n';
         this.autoResizeMessageInput?.();
         this._saveComposerDraft?.();
-        this._updateCharCount?.();
         this.updateSendButtonState?.();
         input.focus();
     }
