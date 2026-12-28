@@ -254,7 +254,7 @@ impl Database {
 
         tx.execute(
             "INSERT INTO conversations (title, model, created_at, updated_at, tools_enabled, workspace_id)
-             VALUES (?1, ?2, ?3, ?3, 0, ?4)",
+             VALUES (?1, ?2, ?3, ?3, 1, ?4)",
             params![title, model, now, workspace_id],
         )?;
         let conv_id = tx.last_insert_rowid();

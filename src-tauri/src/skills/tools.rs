@@ -189,7 +189,7 @@ pub(crate) fn connector_skill_match(id: &str, tags: &[String], cid: &str) -> boo
     tags.iter().any(|t| t.trim().eq_ignore_ascii_case(cid))
         || tags.iter().any(|t| {
             let t = t.trim().to_lowercase();
-            t.len() >= 4 && (cid.contains(&t) || t.contains(&cid))
+            t.len() >= 4 && cid.len() >= 4 && (cid.contains(&t) || t.contains(&cid))
         })
 }
 

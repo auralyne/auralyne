@@ -115,14 +115,14 @@ impl Database {
                 model TEXT NOT NULL,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
-                tools_enabled INTEGER DEFAULT 0
+                tools_enabled INTEGER DEFAULT 1
             )",
             [],
         )?;
 
         // Add tools_enabled column if it doesn't exist (migration for existing databases)
         conn.execute(
-            "ALTER TABLE conversations ADD COLUMN tools_enabled INTEGER DEFAULT 0",
+            "ALTER TABLE conversations ADD COLUMN tools_enabled INTEGER DEFAULT 1",
             [],
         )
         .ok(); // Ignore error if column already exists
@@ -1182,7 +1182,7 @@ impl Database {
         let conn = self.conn.lock().unwrap();
 
         conn.execute(
-            "INSERT INTO conversations (title, model, created_at, updated_at, tools_enabled) VALUES (?1, ?2, ?3, ?3, 0)",
+            "INSERT INTO conversations (title, model, created_at, updated_at, tools_enabled) VALUES (?1, ?2, ?3, ?3, 1)",
             params![title, model, now],
         )?;
 
