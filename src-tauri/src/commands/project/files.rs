@@ -187,8 +187,16 @@ pub async fn read_file(
     }
 
     // Read file content
-    let content =
-        fs::read_to_string(&full_path).map_err(|e| format!("Failed to read file: {}", e))?;
+    let content = match fs::read_to_string(&full_path) {
+        Ok(c) => c,
+        Err(e) if e.kind() == std::io::ErrorKind::InvalidData => {
+            return Err(format!(
+                "'{}' is a binary file — its content cannot be read as text",
+                relative_path
+            ));
+        }
+        Err(e) => return Err(format!("Failed to read file: {}", e)),
+    };
 
     // Chunked reads, same policy as the executor path: a bare read_file on
     // a huge file used to return EVERY line numbered, flooding the context.

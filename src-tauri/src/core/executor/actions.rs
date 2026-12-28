@@ -1002,6 +1002,24 @@ impl ToolExecutor {
                 (None, k) => k,
             }
         };
+        // Missing-target path remediation: weak models mangle absolute
+        // paths (wrong separators, doubled/dropped spaces). When the MCP
+        // tool reports the target does not exist, match the argument's
+        // basename against the linked project index and hand back the
+        // exact absolute path to retry with.
+        let path_hint = if err_l.contains("does not exist")
+            || err_l.contains("enoent")
+            || err_l.contains("target_unavailable")
+            || err_l.contains("no such file")
+        {
+            self.mcp_missing_path_hint(&arguments, conv_id).await
+        } else {
+            None
+        };
+        let code_error_hint = match (code_error_hint, path_hint) {
+            (Some(a), Some(b)) => Some(format!("{}\n\n{}", a, b)),
+            (a, b) => a.or(b),
+        };
         // Consecutive-failure circuit breaker: weak models retry
         // near-identical scripts dozens of times (observed: 972 calls,
         // ~50% errors on one conversation). The identical-call detector
@@ -1032,6 +1050,95 @@ impl ToolExecutor {
             body.push_str(&g);
         }
         Ok(body)
+    }
+
+    /// When an MCP tool reports a missing target (ENOENT / "does not
+    /// exist"), the model usually mangled an absolute path — wrong
+    /// separators, doubled or dropped spaces. Recover by matching the
+    /// path-like argument's basename against the linked project index
+    /// and return the exact absolute path(s) to retry with.
+    async fn mcp_missing_path_hint(
+        &self,
+        arguments: &serde_json::Value,
+        conv_id: i64,
+    ) -> Option<String> {
+        let mut candidates: Vec<String> = Vec::new();
+        if let serde_json::Value::Object(map) = arguments {
+            for (k, v) in map {
+                let kl = k.to_lowercase();
+                if v.is_string()
+                    && (kl.contains("path")
+                        || kl.contains("file")
+                        || kl.contains("dir")
+                        || kl.contains("target"))
+                {
+                    if let Some(s) = v.as_str() {
+                        candidates.push(s.to_string());
+                    }
+                }
+            }
+        }
+        for cand in candidates {
+            let cand = cand.trim();
+            if cand.is_empty() {
+                continue;
+            }
+            let base = cand
+                .rsplit(['/', '\\'])
+                .next()
+                .unwrap_or(cand)
+                .to_string();
+            if base.is_empty() {
+                continue;
+            }
+            let project = match crate::edit_engine::resolve_project(
+                self.db.as_ref(),
+                conv_id,
+                None,
+            ) {
+                Ok(p) => p,
+                Err(_) => return None,
+            };
+            let files = match self.db.get_project_files(project.id) {
+                Ok(f) => f,
+                Err(_) => return None,
+            };
+            let matches: Vec<String> = files
+                .iter()
+                .filter(|f| {
+                    let rel = f.relative_path.replace('\\', "/");
+                    rel.rsplit('/').next() == Some(base.as_str())
+                })
+                .map(|f| {
+                    std::path::Path::new(&project.root_path)
+                        .join(f.relative_path.replace('\\', "/"))
+                        .display()
+                        .to_string()
+                })
+                .collect();
+            match matches.len() {
+                1 => {
+                    return Some(format!(
+                        "[Hint] The path '{}' does not exist. The project contains exactly one file named '{}'. Retry with this exact absolute path, copied character by character: {}",
+                        cand, base, matches[0]
+                    ));
+                }
+                n if n > 1 => {
+                    let list = matches
+                        .iter()
+                        .take(5)
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .join("\n  ");
+                    return Some(format!(
+                        "[Hint] The path '{}' does not exist. Files named '{}' in the project:\n  {}\nRetry with the exact absolute path.",
+                        cand, base, list
+                    ));
+                }
+                _ => {}
+            }
+        }
+        None
     }
 
     /// One-line hint appended to MCP tool results when a skill teaches

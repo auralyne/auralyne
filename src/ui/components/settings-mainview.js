@@ -280,6 +280,23 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
+            <div class="settings-section">
+                <h2 class="settings-section-title">${t('Privacy')}</h2>
+                <p class="settings-section-desc">${t('Anonymous usage telemetry is optional. Only the categories you enable are ever sent, and only in aggregated form.')}</p>
+                <div class="settings-global-context">
+                    <div id="telemetry-consent-list" class="telemetry-consent-cats telemetry-settings-cats">
+                        <p class="settings-hint">${t('Loading…')}</p>
+                    </div>
+                    <div class="settings-param-actions" style="margin-top:10px">
+                        <button type="button" class="settings-btn settings-btn-secondary" id="telemetry-save">${t('Save choices')}</button>
+                        <button type="button" class="settings-btn settings-btn-ghost" id="telemetry-withdraw">${t('Withdraw all consent')}</button>
+                    </div>
+                    <p class="settings-hint" id="telemetry-status"></p>
+                    <p class="settings-hint">${t('Everything is anonymized before it leaves your machine: only coarse buckets and allowlisted values are sent — never conversations, prompts, files, paths, names or identifiers. Data is aggregated on Cloudflare and only published once at least 5 contributions exist per value.')}</p>
+                    <button type="button" class="telemetry-consent-link" id="telemetry-policy" style="margin-top:6px">${t('Read the full telemetry policy')}</button>
+                </div>
+            </div>
+
             <div class="settings-section settings-danger-section">
                 <h2 class="settings-section-title settings-danger-title">${t('Danger zone')}</h2>
                 <p class="settings-section-desc">${t('Irreversible actions — every button asks for confirmation and cannot be undone.')}</p>

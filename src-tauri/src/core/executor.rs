@@ -640,7 +640,7 @@ The file or folder will be moved to the internal trash (recoverable).");
         }
 
         if files.is_empty() {
-            return Ok("No files found in project index".to_string());
+            return Ok(format!("Project root: {}\nNo files found in project index", project.root_path));
         }
         let listing = files
             .iter()
@@ -648,7 +648,12 @@ The file or folder will be moved to the internal trash (recoverable).");
             .map(|f| f.relative_path.replace('\\', "/"))
             .collect::<Vec<_>>()
             .join("\n");
-        Ok(format!("{} file(s):\n{}", files.len(), listing))
+        Ok(format!(
+            "Project root: {}\n{} file(s):\n{}",
+            project.root_path,
+            files.len(),
+            listing
+        ))
     }
 
     /// Real `read_file` implementation for the by-name fallback path.
@@ -759,8 +764,16 @@ The file or folder will be moved to the internal trash (recoverable).");
                 relative_path
             ));
         }
-        let content = fs::read_to_string(&full_path)
-            .map_err(|e| anyhow::anyhow!("Failed to read file: {}", e))?;
+        let content = match fs::read_to_string(&full_path) {
+            Ok(c) => c,
+            Err(e) if e.kind() == std::io::ErrorKind::InvalidData => {
+                return Err(anyhow::anyhow!(
+                    "'{}' is a binary file — its content cannot be read as text. Use run_command or dedicated tools on it instead.",
+                    relative_path
+                ));
+            }
+            Err(e) => return Err(anyhow::anyhow!("Failed to read file: {}", e)),
+        };
 
         // Chunked reads, same policy as the document path: a bare
         // read_file on a huge file used to return EVERY line numbered,
@@ -857,7 +870,13 @@ The file or folder will be moved to the internal trash (recoverable).");
         matches.dedup();
 
         let total = matches.len();
-        let mut out = format!("{} file(s) matching '{}':\n", total, pattern);
+        // The project root is printed once so the model can build ABSOLUTE
+        // paths for tools that require them (MCP open_binary, run_command)
+        // instead of guessing separators/spacing on Windows paths.
+        let mut out = format!(
+            "Project root: {}\n{} file(s) matching '{}':\n",
+            project.root_path, total, pattern
+        );
         for p in matches.iter().take(limit) {
             out.push_str(p);
             out.push('\n');

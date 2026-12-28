@@ -9,6 +9,7 @@ import { settingsPanel } from '../ui/components/SettingsPanel.js';
 import { marketplacePanel } from '../ui/components/MarketplacePanel.js';
 import { skillsPanel } from '../ui/components/SkillsPanel.js';
 import { onboardingPanel } from '../ui/components/OnboardingPanel.js';
+import { telemetryConsent } from '../ui/components/TelemetryConsent.js';
 import { initWindowChrome, syncThemeWithOs } from '../ui/windowChrome.js';
 import { initUpdatePrompt } from '../ui/components/UpdatePrompt.js';
 import { initWhatsNew } from '../ui/components/WhatsNew.js';
@@ -363,6 +364,11 @@ class AuralyneApp {
             // background: it only shows when no model is installed and the
             // backend is reachable, and never blocks the UI.
             ['initOnboarding', () => onboardingPanel.init(this.completeFirstRunSetup.bind(this))],
+            // Anonymous telemetry consent: shows the dialog only when no
+            // decision is stored (fresh install AND upgrades from versions
+            // that predate telemetry). Fire-and-forget, self-catching —
+            // runs early so a slow backend load can never hide it.
+            ['initTelemetryConsent', () => telemetryConsent.init()],
         ];
         for (const [name, fn] of uiSteps) {
             try {

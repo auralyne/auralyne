@@ -130,7 +130,7 @@ class MarketplaceService {
 
     // ---- local GGUF import ----
     ggufProbe(path) { return tauriClient.mpGgufProbe(path); }
-    ggufImport(path, customName, draftPath, mmprojPath) { return tauriClient.mpGgufImport(path, customName, draftPath, mmprojPath); }
+    ggufImport(path, customName, draftPath, mmprojPath, extraFiles) { return tauriClient.mpGgufImport(path, customName, draftPath, mmprojPath, extraFiles); }
     mmprojImport(path, model) { return tauriClient.mpMmprojImport(path, model); }
     modelLicense(modelName) { return tauriClient.mpModelLicense(modelName); }
     modelMetrics(modelName) { return tauriClient.mpModelMetrics(modelName); }

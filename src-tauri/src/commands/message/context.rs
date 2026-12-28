@@ -10,6 +10,7 @@ pub(crate) async fn manage_context_budget_async(
     conversation_id: i64,
     db: &crate::core::Database,
     operation_mode: OperationMode,
+    include_tools: bool,
 ) -> Result<(), String> {
     // Extract system prompt if present
     let system_msg = messages
@@ -59,8 +60,11 @@ pub(crate) async fn manage_context_budget_async(
         .unwrap_or(false);
 
     let adaptive_cap = context_length.saturating_mul(2) / 3;
-    let tools_tokens_estimate =
-        estimate_tools_tokens(engine, &operation_mode, include_workspace_tools);
+    let tools_tokens_estimate = if include_tools {
+        estimate_tools_tokens(engine, &operation_mode, include_workspace_tools)
+    } else {
+        0
+    };
 
     // Fast path: this runs on EVERY agentic tool-loop iteration, and the
     // exact count tokenizes the whole history server-side. When even a
@@ -205,10 +209,33 @@ pub(crate) async fn manage_context_budget_async(
         costs
     };
 
+    // The cycle holding the FIRST user message carries the actual request.
+    // It must be mandatory like the newest cycle: on small contexts the
+    // tool-schema + system-prompt overhead can drive history_budget to 0,
+    // and without this every non-mandatory cycle is dropped - the model
+    // then loses the task mid-agent-loop and repeats exploration it
+    // already performed. Synthetic "[Context note]"/"[system]" user
+    // messages injected by compaction itself do not count as the request.
+    let first_user_pos = conversational.iter().position(|m| {
+        if m.get("role").and_then(|r| r.as_str()) != Some("user") {
+            return false;
+        }
+        let content = m.get("content").and_then(|c| c.as_str()).unwrap_or("");
+        !(content.starts_with("[Context note") || content.starts_with("[system]"))
+    });
+    let first_user_cycle = first_user_pos.and_then(|pos| {
+        let mut acc = 0usize;
+        cycles.iter().position(|c| {
+            let in_cycle = pos >= acc && pos < acc + c.messages.len();
+            acc += c.messages.len();
+            in_cycle
+        })
+    });
+
     // Greedy newest->oldest selection with lazy reductions for cycles that do
-    // not fit whole. Mandatory cycles (the newest one and any incomplete
-    // cycle with pending tool calls) are always kept, in their most reduced
-    // form if necessary.
+    // not fit whole. Mandatory cycles (the newest one, the one holding the
+    // original request, and any incomplete cycle with pending tool calls)
+    // are always kept, in their most reduced form if necessary.
     const MAX_REDUCTION_ATTEMPTS: usize = 40;
     let mut kept: Vec<(usize, Vec<serde_json::Value>, usize)> = Vec::new();
     let mut dropped_messages: Vec<serde_json::Value> = Vec::new();
@@ -216,7 +243,8 @@ pub(crate) async fn manage_context_budget_async(
     let mut reduction_attempts = 0usize;
 
     for i in (0..cycle_count).rev() {
-        let mandatory = i + 1 == cycle_count || !cycles[i].complete;
+        let mandatory =
+            i + 1 == cycle_count || !cycles[i].complete || Some(i) == first_user_cycle;
         let mut chosen: Option<(Vec<serde_json::Value>, usize)> = None;
 
         if used_tokens.saturating_add(costs[i]) <= history_budget {
@@ -408,11 +436,29 @@ pub(crate) fn fallback_compaction(
     if let Some(sys) = system_msg {
         new_messages.push(sys);
     }
-    if let Some(last_user) = conversational
+    // Prefer the last REAL user message: during an agentic tool loop the
+    // tail user messages are synthetic "[system]"/"[Context note]"
+    // injections, and keeping one of those would erase the actual request.
+    let is_synthetic_user = |m: &serde_json::Value| {
+        m.get("role").and_then(|r| r.as_str()) == Some("user")
+            && m.get("content")
+                .and_then(|c| c.as_str())
+                .map(|s| s.starts_with("[Context note") || s.starts_with("[system]"))
+                .unwrap_or(false)
+    };
+    let last_user = conversational
         .iter()
         .rev()
-        .find(|m| m.get("role").and_then(|r| r.as_str()) == Some("user"))
-    {
+        .find(|m| {
+            m.get("role").and_then(|r| r.as_str()) == Some("user") && !is_synthetic_user(m)
+        })
+        .or_else(|| {
+            conversational
+                .iter()
+                .rev()
+                .find(|m| m.get("role").and_then(|r| r.as_str()) == Some("user"))
+        });
+    if let Some(last_user) = last_user {
         new_messages.push(last_user.clone());
     }
     *messages = new_messages;

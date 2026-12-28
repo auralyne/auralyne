@@ -31,6 +31,10 @@ async setConversationPinned(conversationId, pinned) {
     return await this.__TAURI__.invoke('set_conversation_pinned', { conversationId, pinned });
 },
 
+async setConversationToolsEnabled(conversationId, enabled) {
+    return await this.__TAURI__.invoke('set_conversation_tools_enabled', { conversationId, enabled });
+},
+
 async duplicateConversation(conversationId, title) {
     return await this.__TAURI__.invoke('duplicate_conversation', { conversationId, title });
 },

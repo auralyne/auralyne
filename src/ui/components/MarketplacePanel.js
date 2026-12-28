@@ -96,7 +96,7 @@ export class MarketplacePanel {
         this.libraryPage = 'home';    // 'home' | 'add' | 'plugins' | 'cat'
         this.activeCategory = null;
         this.catState = { q: '', size: 'any', arch: 'all', quant: 'all', sort: 'relevance' };
-        this.importState = { status: 'idle', path: '', info: null, error: null, importing: false, customName: '' };
+        this.importState = { status: 'idle', path: '', info: null, error: null, importing: false, customName: '', extraFiles: [] };
         this._catDebounce = null;
         this.plugins = {
             connectors: null, loading: false, error: null,
@@ -170,8 +170,8 @@ export class MarketplacePanel {
         listen('tauri://file-drop', (e) => {
             const p = e.payload;
             const paths = Array.isArray(p) ? p : (p?.paths || []);
-            const gguf = paths.find(x => /\.gguf$/i.test(x));
-            if (gguf && this.libraryPage === 'add') this.probeGguf(gguf);
+            const ggufs = paths.filter(x => /\.gguf$/i.test(x));
+            if (ggufs.length && this.libraryPage === 'add') this.probeGgufSelection(ggufs);
         });
 
         // MCP OAuth progress — the flow blocks up to 5 min while the user

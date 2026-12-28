@@ -721,7 +721,11 @@ impl ApiClient {
             })
             .unwrap_or_default();
 
-        let mut tools = self.get_filtered_tools(&operation_mode);
+        let mut tools = if include_tools {
+            self.get_filtered_tools(&operation_mode)
+        } else {
+            Vec::new()
+        };
         if !include_workspace_tools {
             tools.retain(|t| {
                 !crate::core::WORKSPACE_TOOL_NAMES.contains(&t.name.as_str())

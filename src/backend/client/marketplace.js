@@ -87,8 +87,8 @@ async mpGgufProbe(path) {
     return await this.__TAURI__.invoke('mp_gguf_probe', { path });
 },
 
-async mpGgufImport(path, customName = null, draftPath = null, mmprojPath = null) {
-    return await this.__TAURI__.invoke('mp_gguf_import', { path, customName, draftPath, mmprojPath });
+async mpGgufImport(path, customName = null, draftPath = null, mmprojPath = null, extraFiles = null) {
+    return await this.__TAURI__.invoke('mp_gguf_import', { path, customName, draftPath, mmprojPath, extraFiles });
 },
 
 async mpMmprojImport(path, model) {

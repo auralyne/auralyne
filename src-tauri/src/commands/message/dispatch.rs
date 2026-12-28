@@ -52,6 +52,17 @@ pub(crate) async fn dispatch_tool_call(
                 .and_then(|a| a.get("project"))
                 .and_then(|v| v.as_str())
                 .map(|s| s.to_string());
+            // Surface the absolute root: tools that need absolute paths
+            // (MCP open_binary, run_command) must join it with the relative
+            // paths below — without it small models guess and mangle
+            // separators/spaces in Windows paths.
+            let project_root = crate::edit_engine::resolve_project(
+                state.db.as_ref(),
+                conv_id,
+                project.as_deref(),
+            )
+            .map(|p| p.root_path)
+            .unwrap_or_default();
             match crate::commands::project::list_files(
                 conv_id,
                 path_filter,
@@ -81,8 +92,15 @@ pub(crate) async fn dispatch_tool_call(
                             total - MAX_LISTED_FILES
                         ));
                     }
-                    serde_json::to_string_pretty(&paths)
-                        .unwrap_or_else(|_| "Failed to serialize files".to_string())
+                    let mut out = String::new();
+                    if !project_root.is_empty() {
+                        out.push_str(&format!("Project root: {}\n", project_root));
+                    }
+                    out.push_str(
+                        &serde_json::to_string_pretty(&paths)
+                            .unwrap_or_else(|_| "Failed to serialize files".to_string()),
+                    );
+                    out
                 }
                 Err(e) => format!("Error listing files: {}", e),
             }

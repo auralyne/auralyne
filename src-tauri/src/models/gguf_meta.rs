@@ -131,15 +131,39 @@ enum GgufVal {
     U32(u32),
     U64(u64),
     Bool(bool),
+    /// Bool/int8 arrays — `attention.sliding_window_pattern` is stored
+    /// as one flag per layer (true = sliding-window attention).
+    BoolVec(Vec<bool>),
 }
 
-/// Read one GGUF value; arrays and exotic types are skipped.
+/// Read one GGUF value; unsupported array types are skipped.
 fn read_val(b: &[u8], o: &mut usize, vtype: u32) -> Option<GgufVal> {
     match vtype {
         8 => rd_str(b, o).map(|s| GgufVal::Str(s.to_string())),
         4 => rd_u32(b, o).map(GgufVal::U32),
         10 => rd_u64(b, o).map(GgufVal::U64),
         7 => b.get(*o).map(|v| { *o += 1; GgufVal::Bool(*v != 0) }),
+        9 => {
+            let et = rd_u32(b, o)?;
+            let n = rd_u64(b, o)? as usize;
+            // Bool arrays are stored as int8 elements (et == 7).
+            if et == 7 && n <= 16_384 {
+                let raw = b.get(*o..*o + n)?;
+                *o += n;
+                Some(GgufVal::BoolVec(raw.iter().map(|v| *v != 0).collect()))
+            } else {
+                // Skip n elements of type et (header already consumed).
+                if et == 8 {
+                    for _ in 0..n.min(1_000_000) {
+                        let _ = rd_str(b, o)?;
+                    }
+                } else {
+                    let sz = match et { 0|1|7 => 1, 2|3 => 2, 4|5|6 => 4, 10|11|12 => 8, _ => return None };
+                    *o = o.checked_add(n.checked_mul(sz)?)?;
+                }
+                None
+            }
+        }
         _ => { skip_value(b, o, vtype)?; None }
     }
 }
@@ -214,6 +238,16 @@ pub struct GgufDims {
     pub expert_feed_forward_length: Option<u64>,
     /// Dense FFN hidden size (`<arch>.feed_forward_length`), when declared.
     pub feed_forward_length: Option<u64>,
+    /// Sliding-window attention (`<arch>.attention.sliding_window`):
+    /// SWA layers keep at most this many tokens of KV per sequence.
+    pub sliding_window: Option<u64>,
+    /// Per-layer SWA flags (`<arch>.attention.sliding_window_pattern`,
+    /// bool/int8 array, true = sliding-window layer).
+    pub sliding_window_pattern: Option<Vec<bool>>,
+    /// Explicit per-head K/V dims (`<arch>.attention.key_length` /
+    /// `.value_length`); they can differ from embedding_length/head_count.
+    pub key_length: Option<u64>,
+    pub value_length: Option<u64>,
 }
 
 /// Read architectural dimensions from a local GGUF file (first 4 MB).
@@ -248,6 +282,15 @@ pub fn read_dims(path: &std::path::Path) -> Option<GgufDims> {
         expert_count: get_u64("expert_count"),
         expert_feed_forward_length: get_u64("expert_feed_forward_length"),
         feed_forward_length: get_u64("feed_forward_length"),
+        sliding_window: get_u64("attention.sliding_window"),
+        sliding_window_pattern: map
+            .get(&format!("{}.attention.sliding_window_pattern", arch))
+            .and_then(|v| match v {
+                GgufVal::BoolVec(b) => Some(b.clone()),
+                _ => None,
+            }),
+        key_length: get_u64("attention.key_length"),
+        value_length: get_u64("attention.value_length"),
     })
 }
 

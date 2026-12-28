@@ -133,6 +133,19 @@ pub async fn set_conversation_pinned(
 }
 
 #[tauri::command]
+pub async fn set_conversation_tools_enabled(
+    conversation_id: i64,
+    enabled: bool,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    state
+        .db
+        .as_ref()
+        .set_tools_enabled(conversation_id, enabled)
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 pub async fn delete_all_conversations(
     state: State<'_, AppState>,
 ) -> Result<usize, String> {

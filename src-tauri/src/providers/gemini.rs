@@ -303,17 +303,20 @@ pub fn build_chat_body(
     forced_tool_call: bool,
     continuation: bool,
     params: &crate::core::InferenceParams,
-    operation_mode: crate::core::OperationMode,
+    _operation_mode: crate::core::OperationMode,
     enable_thinking: bool,
     effective_ctx: usize,
 ) -> Value {
     let (system, contents) = translate_messages(messages, continuation);
 
+    let tools_attached = !tools_json.is_empty() || forced_tool_call;
+    let effective_temperature = if tools_attached {
+        params.temperature.min(0.3)
+    } else {
+        params.temperature
+    };
     let mut generation_config = json!({
-        "temperature": match operation_mode {
-            crate::core::OperationMode::Code => params.temperature.min(0.3),
-            crate::core::OperationMode::Ask => params.temperature,
-        },
+        "temperature": effective_temperature,
         "topP": params.top_p,
         "candidateCount": 1,
     });

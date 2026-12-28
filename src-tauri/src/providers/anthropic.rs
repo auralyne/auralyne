@@ -299,7 +299,7 @@ pub fn build_chat_body(
     forced_tool_call: bool,
     continuation: bool,
     params: &crate::core::InferenceParams,
-    operation_mode: crate::core::OperationMode,
+    _operation_mode: crate::core::OperationMode,
     enable_thinking: bool,
     effective_ctx: usize,
 ) -> Value {
@@ -329,9 +329,11 @@ pub fn build_chat_body(
         body["system"] = json!(system);
     }
 
-    let effective_temperature = match operation_mode {
-        crate::core::OperationMode::Code => params.temperature.min(0.3),
-        crate::core::OperationMode::Ask => params.temperature,
+    let tools_attached = !tools_json.is_empty() || forced_tool_call;
+    let effective_temperature = if tools_attached {
+        params.temperature.min(0.3)
+    } else {
+        params.temperature
     };
     body["temperature"] = json!(effective_temperature.clamp(0.0, 1.0));
     body["top_p"] = json!(params.top_p);

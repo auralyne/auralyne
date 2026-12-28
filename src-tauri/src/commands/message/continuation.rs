@@ -268,6 +268,7 @@ pub(crate) async fn generate_continuous_response(
                         conversation_id,
                         db,
                         operation_mode,
+                        include_tools,
                     )
                     .await
                     {

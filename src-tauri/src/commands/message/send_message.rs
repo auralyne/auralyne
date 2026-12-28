@@ -19,11 +19,10 @@ pub async fn send_message(
     state: State<'_, AppState>,
     window: tauri::Window,
 ) -> Result<crate::core::LlamaResponse, String> {
-    // Unified mode: there is no Ask/Code split anymore — every request
-    // runs with the full toolset. The autonomy level (Smart/Ask/Bypass)
-    // controls approvals instead. The parameter is kept for API
-    // compatibility but always resolves to Code.
-    let _ = operation_mode;
+    // Ask/Code are merged into one agent mode: operation_mode stays Code for
+    // tool filtering/sampling, and the conversation's tools_enabled flag is
+    // the real gate — disabled tools send no schemas at all.
+    let _requested_mode = operation_mode.as_deref().unwrap_or("agent");
     let operation_mode = OperationMode::Code;
 
     let send_start = std::time::Instant::now();
@@ -88,15 +87,6 @@ pub async fn send_message(
                 }
             }
         }
-    }
-
-    // Publish live session context for tools (about_auralyne reports the
-    // current mode/model/thinking plus conversation attachments).
-    {
-        let mut ctx = state.session_context.lock().await;
-        ctx.operation_mode = operation_mode;
-        ctx.model_name = current_model.clone();
-        ctx.thinking_enabled = thinking_mode;
     }
 
     // Create conversation if needed. A provided id can be stale: the row
@@ -730,32 +720,56 @@ pub async fn send_message(
         );
     }
 
-    // Check if tools are enabled for this conversation
+    // Check if tools are enabled for this conversation. Paste Vault
+    // documents are unreadable without the paste tools, so attaching one
+    // that still needs a read implicitly enables tools for that chat.
     let db = state.db.as_ref();
-    let tools_enabled = db
+    let mut tools_enabled = db
         .get_tools_enabled(conv_id)
         .map_err(|e| format!("Failed to check tools enabled: {}", e))?;
+    if !tools_enabled && !pending_paste_reads.is_empty() {
+        db.set_tools_enabled(conv_id, true)
+            .map_err(|e| format!("Failed to enable tools for paste reads: {}", e))?;
+        tools_enabled = true;
+    }
+
+    // Publish live session context for tools (about_auralyne reports the
+    // current mode/model/thinking plus conversation attachments).
+    {
+        let mut ctx = state.session_context.lock().await;
+        ctx.operation_mode = operation_mode;
+        ctx.model_name = current_model.clone();
+        ctx.thinking_enabled = thinking_mode;
+    }
 
     println!("[TOOLS] Tools enabled for conversation: {}", tools_enabled);
-    println!("[TOOLS] Should enable tools: {}", tools_enabled);
+    println!("[TOOLS] Effective operation mode: {:?}", operation_mode);
 
-    // Unified agent prompt: there is no Ask/Code split anymore — every
-    // conversation runs with the full toolset and the autonomy level
-    // (Smart/Ask/Bypass) controls approvals instead. Kept compact:
+    // Agent prompt when tools are available; plain conversational prompt
+    // when the conversation has them disabled — never claim filesystem or
+    // MCP access that the request cannot actually use.
     // app/creator/feature details live behind the about_auralyne tool,
     // session state is injected separately, personalization comes from
     // Settings.
-    let mode_system_prompt = r#"You are Auralyne, a local-first AI assistant running on the user's machine.
+    let mode_system_prompt = if tools_enabled {
+        r#"You are Auralyne, a local-first AI assistant running on the user's machine.
 
-You have full agent access on the user's machine: read, create, modify and delete files, create directories, run shell commands and tests, search the web, use project memory, skills and MCP connectors — inside the attached projects and the safety rules. Sensitive actions may require the user's approval depending on the autonomy level.
+You have agent access on the user's machine for this conversation: read, create, modify and delete files, create directories, run shell commands and tests, search the web, use project memory, skills and MCP connectors — inside the attached projects and the safety rules. Sensitive actions may require the user's approval depending on the autonomy level.
 - Understand existing code before changing it; prefer small precise edits; verify changes with builds/tests when possible; never claim success without verification.
-- Use tools proactively and often — they make you better: internet_search/open_webpage for anything fresh, external or that you are unsure about; the skills tools (search_skills/read_skill) to load specialized instructions before tackling a domain task; the MCP meta-tools (search_mcp → describe_mcp → call_mcp_tool) to reach connected external services (mail, calendar, drive, chat...).
 - Use tools only when they provide information or actions you don't already have; never claim an action succeeded before its tool result arrives. Every tool call accepts an optional "description" argument: one short sentence explaining why you are calling it.
+- Use internet_search/open_webpage for anything fresh, external or that you are unsure about; use the skills tools (search_skills/read_skill) to load specialized instructions before tackling a domain task.
+- Use MCP only when the request clearly needs an external service: first check the connector directory in the session context; call search_mcp at most once per task and only with a specific service/tool keyword. If search_mcp finds nothing relevant, answer directly instead of retrying with synonyms. After choosing one connector, call describe_mcp once, then call_mcp_tool only for the exact tool needed. Never chain search_mcp/describe_mcp/call_mcp_tool for vague local requests such as "recreate an app" or "find a connector".
 - Between tool calls, take a moment to reason about what the result means and what to do next — don't chain calls blindly; each step should follow from the previous result.
 - Copy values the user provides (emails, URLs, paths, names, ids) verbatim into tool arguments — character by character, with no spaces or extra characters; never claim they contain typos or invalid characters, and never ask the user to retype them, unless a tool result reported an error. If a tool rejects a value, its error echoes the exact text you sent: compare it with the user's message and resend the exact user-provided value — never describe a different value than the one the tool received.
+- For filesystem paths, prefer the relative paths returned by list_files/find_files; when a tool needs an ABSOLUTE path (MCP open_binary, run_command working dir), join the "Project root:" line shown in those results with the relative path. On Windows, spaces are part of directory names: never escape them with a backslash, never double them, never swap them for underscores — copy the root string character by character.
 - Be helpful, precise and intellectually honest; match the user's language and tone; don't introduce yourself or list your capabilities unless asked.
 - For complex multi-step tasks (several files, investigation + fixes + verification), declare a work plan FIRST with the task_plan tool (op 'set', 3-8 concrete steps), and keep it updated AS YOU WORK: every time you finish a step or start the next one, call task_plan 'update' with its real status and a one-line factual summary; add/remove steps when the work reveals new constraints. Only mark a step completed when its goal was actually achieved. The plan panel is live for the user - stale steps show wrong progress. Skip task_plan entirely for simple questions or single-tool tasks.
-- For questions about Auralyne itself (features, creator, technologies, tools), call the about_auralyne tool."#.to_string();
+- For questions about Auralyne itself (features, creator, technologies, tools), call the about_auralyne tool."#.to_string()
+    } else {
+        r#"You are Auralyne, a local-first AI assistant running on the user's machine.
+
+Tools are DISABLED for this conversation: you cannot read files, run commands, search the web, use skills, MCP connectors or project memory, and no tool schemas were sent with this request. Answer from the conversation context and your own knowledge only. If the user asks for an action that needs tools, say plainly that tools are disabled for this chat and suggest enabling them or attaching a project/file when appropriate. Never claim you accessed a file, ran a command, searched the web or called a connector."#.to_string()
+    };
 
     // --- Session context: what is attached to THIS conversation ---
     // Compact by design: app/creator/feature details live behind the
@@ -789,6 +803,15 @@ You have full agent access on the user's machine: read, create, modify and delet
             "- Thinking mode: ON — deliberate step-by-step reasoning is expected before every action, including EACH tool call: after every tool result, reason about what it means and what to do next before emitting the next call. Do not chain tool calls without reasoning between them.\n",
         );
     }
+
+    session_ctx.push_str(&format!(
+        "- Tools: {}\n",
+        if tools_enabled {
+            "ENABLED for this conversation — tool schemas are available; use them when the task needs files, commands, web, projects, skills or connectors."
+        } else {
+            "DISABLED for this conversation — no tool schemas were sent; answer from the conversation and your own knowledge only."
+        }
+    ));
 
     // Merge DB attachments with the raw paths passed on this very message
     // (covers files not yet recorded in the attachments table).
@@ -831,17 +854,18 @@ You have full agent access on the user's machine: read, create, modify and delet
             .enumerate()
             .map(|(i, p)| {
                 let files = db.get_project_files(p.id).unwrap_or_default();
+                let path = if p.root_path.is_empty() { "?" } else { p.root_path.as_str() };
                 if files.is_empty() {
-                    format!("{}. {} (0 files)", i + 1, p.name)
+                    format!("{}. {} → {} (0 files)", i + 1, p.name, path)
                 } else if files.len() <= 25 {
                     let names = files
                         .iter()
                         .map(|f| f.relative_path.as_str())
                         .collect::<Vec<_>>()
                         .join(", ");
-                    format!("{}. {} ({} files: {})", i + 1, p.name, files.len(), names)
+                    format!("{}. {} → {} ({} files: {})", i + 1, p.name, path, files.len(), names)
                 } else {
-                    format!("{}. {} ({} files)", i + 1, p.name, files.len())
+                    format!("{}. {} → {} ({} files)", i + 1, p.name, path, files.len())
                 }
             })
             .collect::<Vec<_>>()
@@ -977,12 +1001,32 @@ You have full agent access on the user's machine: read, create, modify and delet
         }
     }
 
-    let project_note = if !linked_projects.is_empty() {
-        "\n\n**Projects:** explore with list_files, read_file and search_in_files; start with list_files when the user asks about the project. When the user refers to the project or 'ce projet' and exactly one project is attached, act on it directly - NEVER ask which project. Vague references like 'le dossier', 'le projet', 'ça', 'this' while a project is attached mean THE ATTACHED PROJECT: inspect it immediately with list_files (or find_files for a name) - NEVER ask the user what they mean or what they want. Every file in an attached project is directly readable through these tools - NEVER ask the user to provide, attach or re-send a file that is already in the project; use find_files to locate it and read_file to read it (documents like pdf/docx are auto-extracted). Large documents return at most ~500 lines per read_file call - continue with line_start/line_end or use search_in_files to target sections instead of reading everything."
+    let project_note = if !tools_enabled {
+        if linked_projects.is_empty() {
+            String::new()
+        } else {
+            let names = linked_projects
+                .iter()
+                .map(|p| format!("\"{}\" at `{}`", p.name, p.root_path))
+                .collect::<Vec<_>>()
+                .join(", ");
+            format!(
+                "\n\n**Projects attached but tools DISABLED:** {}. You cannot inspect them in this chat — no file/project tools were sent. If the user asks about 'ce dossier'/'ce projet'/'this folder', say tools are disabled for this chat and suggest enabling them; do not pretend to have read the project.",
+                names
+            )
+        }
+    } else if linked_projects.len() == 1 {
+        let p = &linked_projects[0];
+        format!(
+            "\n\n**Project attached:** \"{}\" at `{}`. When the user says 'ce dossier', 'ce projet', 'this folder' or similar, they mean THIS root path — inspect it immediately with list_files (or find_files for a name) and NEVER ask which folder they mean. Explore with list_files, read_file and search_in_files; start with list_files when the user asks about the project. Every file in the project is directly readable through these tools - NEVER ask the user to provide, attach or re-send a file that is already in the project; use find_files to locate it and read_file to read it (documents like pdf/docx are auto-extracted). Large documents return at most ~500 lines per read_file call - continue with line_start/line_end or use search_in_files to target sections instead of reading everything.",
+            p.name, p.root_path
+        )
+    } else if !linked_projects.is_empty() {
+        "\n\n**Projects:** explore with list_files, read_file and search_in_files; start with list_files when the user asks about the project. When the user refers to the project or 'ce projet' and exactly one project is attached, act on it directly - NEVER ask which project. Vague references like 'le dossier', 'le projet', 'ça', 'this' while several projects are attached are ambiguous only if no project is obvious from context - otherwise inspect the most relevant one immediately. Every file in an attached project is directly readable through these tools - NEVER ask the user to provide, attach or re-send a file that is already in the project; use find_files to locate it and read_file to read it (documents like pdf/docx are auto-extracted). Large documents return at most ~500 lines per read_file call - continue with line_start/line_end or use search_in_files to target sections instead of reading everything.".to_string()
     } else if workspace.is_some() {
-        "\n\n**Workspace:** file tools work on the workspace's shared folders; use the project_* tools for sibling chats and workspace memory."
+        "\n\n**Workspace:** file tools work on the workspace's shared folders; use the project_* tools for sibling chats and workspace memory.".to_string()
     } else {
-        "\n\n**No project attached:** do not pretend to access a codebase; only use file tools if the user provides an accessible path."
+        "\n\n**No project attached:** do not pretend to access a codebase; only use file tools if the user provides an accessible path.".to_string()
     };
 
     let editing_rules = if tools_enabled {
@@ -1211,22 +1255,12 @@ You have full agent access on the user's machine: read, create, modify and delet
     println!("[Inference] Sending request to llama-server");
     println!("[MODE] Active mode: {:?}", operation_mode);
 
-    // Check if tools are globally enabled by user
-    let tools_enabled_globally = db
-        .get_tools_enabled(conv_id)
-        .map_err(|e| format!("Failed to check tools enabled: {}", e))?;
-
+    // tools_enabled is the real gate: when false, no tool schemas are sent
+    // and the unified agent mode simply has no tools to call.
+    let include_tools = tools_enabled;
     println!(
-        "[TOOLS] Global tools enabled (user setting): {}",
-        tools_enabled_globally
-    );
-
-    // Always include tools filtered by mode
-    // The user setting is now only for UI display, tools are always available
-    let include_tools = true;
-    println!(
-        "[TOOLS] Including tools in request: {} (filtered by mode)",
-        include_tools
+        "[TOOLS] Including tools in request: {} (conversation tools_enabled={})",
+        include_tools, tools_enabled
     );
 
     println!("[SEND] pre-generation done t={:?}", send_start.elapsed());
@@ -1253,6 +1287,7 @@ You have full agent access on the user's machine: read, create, modify and delet
         conv_id,
         db,
         operation_mode,
+        include_tools,
     )
     .await
     {
@@ -1263,7 +1298,7 @@ You have full agent access on the user's machine: read, create, modify and delet
     // When paste documents still require a read, force the first generation
     // to pick among the paste tools so the model cannot answer without
     // accessing them.
-    let initial_forced_tools: Vec<String> = if pending_paste_reads.is_empty() {
+    let initial_forced_tools: Vec<String> = if !tools_enabled || pending_paste_reads.is_empty() {
         Vec::new()
     } else {
         vec![
@@ -1325,6 +1360,11 @@ You have full agent access on the user's machine: read, create, modify and delet
     const MAX_TOOL_ITERATIONS: u32 = 1000; // Increased from 100 to 1000 for long-running tasks
     const MAX_SEARCH_QUERIES_PER_TASK: u32 = 10;
     const MAX_NO_PROGRESS_ITERATIONS: u32 = 3;
+    // How many times we nudge the model to continue when it emits a
+    // text-only "progress" message while the task plan still has
+    // unfinished steps. Bounded so a model that genuinely wants to end
+    // the turn is not trapped in a loop.
+    const MAX_PREMATURE_STOP_NUDGES: u32 = 3;
 
     // Get context length from the ACTIVE ENGINE, not the settings config:
     // API providers report their own context (e.g. 1M for Nemotron) while
@@ -1402,8 +1442,12 @@ You have full agent access on the user's machine: read, create, modify and delet
     let mut taskflow_abnormal_end = false;
 
     // Tracks (tool name + arguments) already executed in this generation so the
-    // model cannot loop on identical failing/redundant calls.
-    let mut seen_tool_calls: std::collections::HashSet<String> = std::collections::HashSet::new();
+    // model cannot loop on identical failing/redundant calls. The value caches
+    // the successful result: when compaction drops it from the context, a
+    // repeated read-only call replays the cached result instead of answering
+    // with a bare "already executed" error the model cannot act on.
+    let mut seen_tool_calls: std::collections::HashMap<String, String> =
+        std::collections::HashMap::new();
     // Consecutive identical failures per (tool + arguments) signature. Applies
     // to every tool, including the dedup-exempt ones, so a model cannot loop
     // forever on the same failing call.
@@ -1581,14 +1625,19 @@ You have full agent access on the user's machine: read, create, modify and delet
                     .map(|v| v.to_string())
                     .unwrap_or_default()
             );
+            let dedup_cached = !DEDUP_EXEMPT_TOOLS.contains(&tool_name.as_str())
+                && !LARGE_RESULT_TOOLS.contains(&tool_name.as_str());
             let duplicate_call = if DEDUP_EXEMPT_TOOLS.contains(&tool_name.as_str()) {
                 false
             } else if LARGE_RESULT_TOOLS.contains(&tool_name.as_str()) {
                 let n = read_call_counts.entry(call_key.clone()).or_insert(0);
                 *n += 1;
                 *n > MAX_IDENTICAL_READS
+            } else if seen_tool_calls.contains_key(&call_key) {
+                true
             } else {
-                !seen_tool_calls.insert(call_key.clone())
+                seen_tool_calls.insert(call_key.clone(), String::new());
+                false
             };
             let prior_failures = *tool_call_failures.get(&call_key).unwrap_or(&0);
             let failure_stop = prior_failures >= MAX_IDENTICAL_FAILURES;
@@ -1600,10 +1649,16 @@ You have full agent access on the user's machine: read, create, modify and delet
                     tool_name, prior_failures
                 )
             } else if duplicate_call {
-                format!(
-                    "Error: identical '{}' call with the same arguments was already executed and returned a result. Do not repeat it - change your arguments or approach, or give your final answer.",
-                    tool_name
-                )
+                match seen_tool_calls.get(&call_key).map(|s| s.as_str()) {
+                    Some(cached) if !cached.is_empty() => format!(
+                        "[cached result] This exact '{}' call already ran successfully; its result is repeated below because the earlier copy was compacted out of the context. Use it and continue - do NOT call this tool again with the same arguments.\n\n{}",
+                        tool_name, cached
+                    ),
+                    _ => format!(
+                        "Error: identical '{}' call with the same arguments was already executed and returned a result. Do not repeat it - change your arguments or approach, or give your final answer.",
+                        tool_name
+                    ),
+                }
             } else if args_invalid {
                 executed = true;
                 format!(
@@ -1659,6 +1714,9 @@ You have full agent access on the user's machine: read, create, modify and delet
                     *tool_call_failures.entry(call_key.clone()).or_insert(0) += 1;
                 } else {
                     tool_call_failures.remove(&call_key);
+                    if dedup_cached {
+                        seen_tool_calls.insert(call_key.clone(), final_result.clone());
+                    }
                     if DEDUP_EXEMPT_TOOLS.contains(&tool_name.as_str()) {
                         seen_tool_calls.clear();
                         read_call_counts.clear();
@@ -1818,11 +1876,18 @@ You have full agent access on the user's machine: read, create, modify and delet
         let mut multi_turn_last_was_reasoning: bool = false;
         let mut iteration = 0;
         let mut no_progress_iterations = 0u32;
+        let mut premature_stop_nudges = 0u32;
         // Loop detection: signature (tool name + canonical arguments) of the
         // previous iteration's tool calls. An exact repeat means the model is
         // re-guessing instead of using the results it already received.
         let mut last_tool_signature: Option<String> = None;
         let mut identical_call_streak: u32 = 0;
+        // Periodic tool-call cycles (A,B,A,B,...) evade the consecutive-
+        // duplicate streak above; keep recent iteration signatures to
+        // detect a repeating block and force a stop when it persists.
+        let mut signature_history: std::collections::VecDeque<String> =
+            std::collections::VecDeque::new();
+        let mut cycle_streak: u32 = 0;
         // Reasoning retention mirrors the DB-side rule: only the NEWEST
         // assistant message keeps reasoning_content. Intermediate
         // tool-loop messages used to accumulate every iteration's full
@@ -1883,6 +1948,7 @@ You have full agent access on the user's machine: read, create, modify and delet
                 conv_id,
                 db,
                 operation_mode,
+                tools_enabled,
             )
             .await
             {
@@ -1909,24 +1975,17 @@ You have full agent access on the user's machine: read, create, modify and delet
                 return Err(format!("History validation failed: {}", e));
             }
 
-            // Check if tools are enabled for this conversation
-            let tools_enabled = db
-                .get_tools_enabled(conv_id)
-                .map_err(|e| format!("Failed to check tools enabled: {}", e))?;
-
-            // Always include tools filtered by mode and security level
-            let enable_tools = true;
+            // Keep the same tools gate for every iteration of this turn:
+            // the conversation flag was resolved once before the first
+            // generation and must not silently flip mid-agent-loop.
+            let enable_tools = tools_enabled;
             println!(
-                "[TOOLS] Multi-turn iteration {} - global tools enabled: {}",
+                "[TOOLS] Multi-turn iteration {} - conversation tools enabled: {}",
                 iteration, tools_enabled
             );
             println!(
-                "[TOOLS] Multi-turn iteration {} - including tools: {} (filtered by mode)",
-                iteration, enable_tools
-            );
-            println!(
-                "[TOOLS] Multi-turn iteration {} - operation mode: {:?}",
-                iteration, operation_mode
+                "[TOOLS] Multi-turn iteration {} - including tools: {} (mode {:?})",
+                iteration, enable_tools, operation_mode
             );
 
             println!("[TOOLS] Generating with tools enabled: {}", enable_tools);
@@ -1939,11 +1998,11 @@ You have full agent access on the user's machine: read, create, modify and delet
             // answer about them. The tool list is restricted to the
             // corresponding tools so the model cannot stall on unrelated calls.
             let mut forced_tool_names: Vec<String> = Vec::new();
-            if web_search_used && !web_sources_read {
+            if enable_tools && web_search_used && !web_sources_read {
                 forced_tool_names.push("internet_search".to_string());
                 forced_tool_names.push("open_webpage".to_string());
             }
-            if !pending_paste_reads.is_empty() && !paste_gate_released {
+            if enable_tools && !pending_paste_reads.is_empty() && !paste_gate_released {
                 forced_tool_names.push("read_paste".to_string());
                 forced_tool_names.push("get_paste_info".to_string());
                 forced_tool_names.push("search_paste".to_string());
@@ -2096,6 +2155,61 @@ You have full agent access on the user's machine: read, create, modify and delet
                     continue;
                 }
 
+                // Premature stop: the model produced a text-only reply while
+                // the task plan still has unfinished steps. Weak models do
+                // this after tool failures - they narrate progress ("Je
+                // continue...") instead of emitting the next tool call, and
+                // the reply would otherwise end the whole agentic run. Nudge
+                // it to continue; the nudge gives an explicit escape hatch
+                // (update the plan, then answer) so a genuinely finished or
+                // blocked task still terminates, bounded by
+                // MAX_PREMATURE_STOP_NUDGES.
+                if premature_stop_nudges < MAX_PREMATURE_STOP_NUDGES {
+                    let unfinished: Vec<String> = crate::taskflow::plans_for_conversation(
+                        state.db.as_ref(),
+                        conv_id,
+                    )
+                    .last()
+                    .and_then(|p| p.get("steps").and_then(|s| s.as_array()).cloned())
+                    .unwrap_or_default()
+                    .iter()
+                    .filter(|s| {
+                        matches!(
+                            s.get("status").and_then(|v| v.as_str()),
+                            Some("pending") | Some("in_progress")
+                        )
+                    })
+                    .filter_map(|s| {
+                        s.get("title")
+                            .and_then(|t| t.as_str())
+                            .map(str::to_string)
+                    })
+                    .take(8)
+                    .collect();
+                    if !unfinished.is_empty() {
+                        premature_stop_nudges += 1;
+                        println!(
+                            "[TOOLS] Iteration {}: text-only reply with {} unfinished plan step(s) - nudging to continue ({} / {})",
+                            iteration,
+                            unfinished.len(),
+                            premature_stop_nudges,
+                            MAX_PREMATURE_STOP_NUDGES
+                        );
+                        chat_messages.push(serde_json::json!({
+                            "role": "user",
+                            "content": format!(
+                                "[system] Your reply contained no tool call, but the task plan still has unfinished steps: {}. If the task is NOT finished, continue working NOW: emit the next tool call(s) immediately instead of narrating progress. If the task IS finished or genuinely blocked, first update the plan with task_plan (mark remaining steps completed/skipped/failed with a summary), then give your final answer in plain text.",
+                                unfinished.join(", ")
+                            )
+                        }));
+                        let _ = state
+                            .db
+                            .as_ref()
+                            .set_task_status(conv_id, TaskStatus::Generating);
+                        continue;
+                    }
+                }
+
                 if end_reason == GenerationEndReason::MaxTokens {
                     println!("[CONTINUATION] Response reached continuation/context limit with no tool calls; returning accumulated response");
                 }
@@ -2218,14 +2332,19 @@ You have full agent access on the user's machine: read, create, modify and delet
                         .map(|v| v.to_string())
                         .unwrap_or_default()
                 );
+                let dedup_cached = !DEDUP_EXEMPT_TOOLS.contains(&tool_call.name.as_str())
+                    && !LARGE_RESULT_TOOLS.contains(&tool_call.name.as_str());
                 let duplicate_call = if DEDUP_EXEMPT_TOOLS.contains(&tool_call.name.as_str()) {
                     false
                 } else if LARGE_RESULT_TOOLS.contains(&tool_call.name.as_str()) {
                     let n = read_call_counts.entry(call_key.clone()).or_insert(0);
                     *n += 1;
                     *n > MAX_IDENTICAL_READS
+                } else if seen_tool_calls.contains_key(&call_key) {
+                    true
                 } else {
-                    !seen_tool_calls.insert(call_key.clone())
+                    seen_tool_calls.insert(call_key.clone(), String::new());
+                    false
                 };
                 let prior_failures = *tool_call_failures.get(&call_key).unwrap_or(&0);
                 let failure_stop = prior_failures >= MAX_IDENTICAL_FAILURES;
@@ -2237,10 +2356,16 @@ You have full agent access on the user's machine: read, create, modify and delet
                         tool_call.name, prior_failures
                     )
                 } else if duplicate_call {
-                    format!(
-                        "Error: identical '{}' call with the same arguments was already executed and returned a result. Do not repeat it - change your arguments or approach, or give your final answer.",
-                        tool_call.name
-                    )
+                    match seen_tool_calls.get(&call_key).map(|s| s.as_str()) {
+                        Some(cached) if !cached.is_empty() => format!(
+                            "[cached result] This exact '{}' call already ran successfully; its result is repeated below because the earlier copy was compacted out of the context. Use it and continue - do NOT call this tool again with the same arguments.\n\n{}",
+                            tool_call.name, cached
+                        ),
+                        _ => format!(
+                            "Error: identical '{}' call with the same arguments was already executed and returned a result. Do not repeat it - change your arguments or approach, or give your final answer.",
+                            tool_call.name
+                        ),
+                    }
                 } else if args_invalid {
                     executed = true;
                     format!(
@@ -2316,6 +2441,9 @@ You have full agent access on the user's machine: read, create, modify and delet
                         *tool_call_failures.entry(call_key.clone()).or_insert(0) += 1;
                     } else {
                         tool_call_failures.remove(&call_key);
+                        if dedup_cached {
+                            seen_tool_calls.insert(call_key.clone(), tool_result.clone());
+                        }
                         if DEDUP_EXEMPT_TOOLS.contains(&tool_call.name.as_str()) {
                             seen_tool_calls.clear();
                             read_call_counts.clear();
@@ -2512,6 +2640,10 @@ You have full agent access on the user's machine: read, create, modify and delet
                     .collect();
                 sig_parts.sort();
                 let signature = sig_parts.join("|");
+                signature_history.push_back(signature.clone());
+                if signature_history.len() > 12 {
+                    signature_history.pop_front();
+                }
                 if last_tool_signature.as_deref() == Some(signature.as_str()) {
                     identical_call_streak += 1;
                     chat_messages.push(serde_json::json!({
@@ -2529,6 +2661,59 @@ You have full agent access on the user's machine: read, create, modify and delet
                     identical_call_streak = 0;
                 }
                 last_tool_signature = Some(signature);
+
+                // Periodic-cycle detection: A,B,A,B,... never trips the
+                // consecutive streak. Check whether the tail of the history
+                // is the same 1-3 call block repeated, and escalate: nudge
+                // first, force a stop when the cycle refuses to break.
+                let hist_len = signature_history.len();
+                let mut cycle_period = 0usize;
+                for p in 1..=3usize {
+                    if hist_len >= 2 * p {
+                        let tail: Vec<&String> =
+                            signature_history.iter().rev().take(p).collect();
+                        let prev: Vec<&String> = signature_history
+                            .iter()
+                            .rev()
+                            .skip(p)
+                            .take(p)
+                            .collect();
+                        if tail == prev {
+                            cycle_period = p;
+                            break;
+                        }
+                    }
+                }
+                if cycle_period > 0 {
+                    cycle_streak += 1;
+                    if cycle_streak >= 4 {
+                        println!(
+                            "[TOOLS] Tool-call cycle (period {}) persisted {} times - forcing stop",
+                            cycle_period, cycle_streak
+                        );
+                        taskflow_abnormal_end = true;
+                        final_response_content = if response.trim().is_empty() {
+                            "Stopped: the assistant kept repeating the same sequence of tool calls without making progress.".to_string()
+                        } else {
+                            response
+                        };
+                        final_reasoning_content = reasoning.clone();
+                        break;
+                    }
+                    chat_messages.push(serde_json::json!({
+                        "role": "user",
+                        "content": format!(
+                            "[system] Cycle detected: you have repeated the same sequence of {} tool call(s) {} time(s) in a row. Do NOT emit that sequence again - use the results already in this conversation, try a genuinely different approach, or give your final answer now.",
+                            cycle_period, cycle_streak + 1
+                        )
+                    }));
+                    println!(
+                        "[TOOLS] Periodic tool-call cycle detected (period {}, streak {}), corrective nudge injected",
+                        cycle_period, cycle_streak + 1
+                    );
+                } else {
+                    cycle_streak = 0;
+                }
             }
 
             // Paste Vault gate: results are transmitted — lift the read

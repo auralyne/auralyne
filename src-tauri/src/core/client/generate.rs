@@ -131,24 +131,6 @@ impl LlamaClient {
             "timings_per_token": true
         });
 
-        // Per-mode sampling: Code mode drives multi-turn tool loops where
-        // deterministic output is measurably more reliable (fewer malformed
-        // tool calls, fewer re-guessed paths). Ask mode keeps the user's
-        // setting for conversational quality. This caps rather than
-        // overrides so a deliberately low user setting is preserved.
-        const CODE_MAX_TEMPERATURE: f32 = 0.3;
-        let effective_temperature = match operation_mode {
-            OperationMode::Code => self.params.temperature.min(CODE_MAX_TEMPERATURE),
-            OperationMode::Ask => self.params.temperature,
-        };
-        if effective_temperature != self.params.temperature {
-            println!(
-                "[REQUEST] Code mode: temperature capped {:.2} -> {:.2}",
-                self.params.temperature, effective_temperature
-            );
-            request_body["temperature"] = serde_json::json!(effective_temperature);
-        }
-
         // max_tokens is set AFTER the context preflight below: it is capped
         // to the headroom actually left in n_ctx (and to the user's own
         // setting when one is configured), so a tool call can never be cut
@@ -239,8 +221,14 @@ impl LlamaClient {
             }
         }
 
-        // Add tool definitions if any are registered AND include_tools is true
-        let tools = self.get_filtered_tools(&operation_mode);
+        // Add tool definitions only when the conversation gate allows them.
+        // With tools disabled we skip filtering entirely: no schemas are
+        // sent and no tool-filter logs/estimates pollute the request path.
+        let tools = if include_tools {
+            self.get_filtered_tools(&operation_mode)
+        } else {
+            Vec::new()
+        };
         let tools: Vec<ToolDefinition> = if include_workspace_tools {
             tools
         } else {
@@ -264,7 +252,22 @@ impl LlamaClient {
         // best-scoring ones; builtin tools are always kept. Shared with the
         // API engine via core::tool_filter.
         let tools = crate::core::tool_filter::cap_by_relevance(tools, &last_user_text);
-        if !tools.is_empty() && include_tools {
+        let tools_attached = include_tools && !tools.is_empty();
+
+        // Agentic tool loops need deterministic sampling: malformed tool
+        // calls and re-guessed paths are measurably more common at high
+        // temperature. Cap only when tools are actually attached so plain
+        // chat keeps the user's setting.
+        const AGENT_MAX_TEMPERATURE: f32 = 0.3;
+        if tools_attached && self.params.temperature > AGENT_MAX_TEMPERATURE {
+            println!(
+                "[REQUEST] Agent tools attached: temperature capped {:.2} -> {:.2}",
+                self.params.temperature, AGENT_MAX_TEMPERATURE
+            );
+            request_body["temperature"] = serde_json::json!(AGENT_MAX_TEMPERATURE);
+        }
+
+        if tools_attached {
             let (tools_json, _) = serialize_tool_definitions(
                 &tools,
                 crate::core::tool_schema_budget_for_ctx(self.effective_ctx()),
@@ -303,11 +306,6 @@ impl LlamaClient {
         // write_file payload can be thousands of tokens, and a call cut
         // mid-JSON by the n_ctx wall is unparseable. Require a larger
         // headroom when tools are attached.
-        let tools_attached = request_body
-            .get("tools")
-            .and_then(|t| t.as_array())
-            .map(|a| !a.is_empty())
-            .unwrap_or(false);
         let min_headroom = if tools_attached { 2048 } else { 512 };
         let mut known_prompt_tokens: Option<usize> = None;
         match self.count_chat_input_tokens(&request_body).await {

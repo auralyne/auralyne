@@ -109,6 +109,10 @@ pub fn log_info_backend(message: &str) {
 
 pub fn log_error_backend(message: &str) {
     log("Backend", LogLevel::Error, message);
+    // Anonymous telemetry hook: reports only a bucketed error_category
+    // code when the user consented — the message itself never leaves
+    // the machine. Cheap no-op until the telemetry context is set.
+    crate::telemetry::on_error_logged(message);
 }
 
 // Additional helpers for common categories

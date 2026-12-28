@@ -512,9 +512,12 @@ export class AutoscrollMethods {
         }
 
         // Wrap code blocks with the header (language + copy). Syntax
-        // highlighting is deferred to generation end: the markdown is
-        // re-parsed on every flush, so highlighting here would be O(n²).
+        // highlighting also runs here, throttled + cached per code text
+        // (highlightStreamingBlocks) so colors appear while the model is
+        // still writing instead of only at generation end. The final
+        // full pass still runs in showGenerationStats.
         this.enhanceCodeBlocks(currentContent, false);
+        this.highlightStreamingBlocks(currentContent);
         fitTables(currentContent);
 
         // Update custom scrollbar during streaming

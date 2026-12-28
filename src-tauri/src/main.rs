@@ -33,6 +33,7 @@ mod tool_prefs;
 mod core;
 mod system;
 mod taskflow;
+mod telemetry;
 mod vision;
 mod web;
 
@@ -416,6 +417,16 @@ fn main() {
                 start_paste_maintenance(&app.state::<AppState>());
                 gpu::monitor::start(app.handle().clone());
                 net::spawn_monitor();
+                // Anonymous opt-in telemetry: delayed, gated on stored
+                // consent + connectivity + 24h frequency. No-op unless the
+                // user explicitly allowed categories.
+                telemetry::spawn_startup_send(telemetry::TelemetryContext::from_state(
+                    app.state::<AppState>().inner(),
+                ));
+                telemetry::spawn_usage_tracker(
+                    app.handle().clone(),
+                    app.state::<AppState>().db.clone(),
+                );
                 if launcher::disabled() {
                     commands::updates::spawn_startup_channel_sync(
                         app.handle().clone(),
@@ -449,6 +460,7 @@ fn main() {
                 conversation::update_conversation_title,
                 conversation::update_conversation_model,
                 conversation::set_conversation_pinned,
+                conversation::set_conversation_tools_enabled,
                 conversation::duplicate_conversation,
                 conversation::get_conversation_stats,
                 conversation::delete_all_conversations,
@@ -711,6 +723,9 @@ fn main() {
                 settings::apply_model_settings,
                 settings::get_model_inference_stats,
                 settings::get_inference_profiles,
+                // Anonymous opt-in telemetry consent
+                commands::telemetry::get_telemetry_consent,
+                commands::telemetry::set_telemetry_consent,
                 // BYOK provider commands
                 providers::commands::list_provider_presets,
                 providers::commands::list_api_providers,
@@ -1186,6 +1201,16 @@ fn main() {
 
             start_paste_maintenance(&app.state::<AppState>());
             gpu::monitor::start(app.handle().clone());
+            // Anonymous opt-in telemetry: delayed, gated on stored
+            // consent + connectivity + 24h frequency. No-op unless the
+            // user explicitly allowed categories.
+            telemetry::spawn_startup_send(telemetry::TelemetryContext::from_state(
+                app.state::<AppState>().inner(),
+            ));
+            telemetry::spawn_usage_tracker(
+                app.handle().clone(),
+                app.state::<AppState>().db.clone(),
+            );
             if launcher::disabled() {
                 commands::updates::spawn_startup_channel_sync(
                     app.handle().clone(),
@@ -1221,6 +1246,7 @@ fn main() {
             conversation::update_conversation_title,
             conversation::update_conversation_model,
             conversation::set_conversation_pinned,
+            conversation::set_conversation_tools_enabled,
             conversation::duplicate_conversation,
             conversation::get_conversation_stats,
             conversation::delete_all_conversations,
@@ -1486,6 +1512,9 @@ fn main() {
             settings::apply_model_settings,
             settings::get_model_inference_stats,
             settings::get_inference_profiles,
+            // Anonymous opt-in telemetry consent
+            commands::telemetry::get_telemetry_consent,
+            commands::telemetry::set_telemetry_consent,
             // BYOK provider commands
             providers::commands::list_provider_presets,
             providers::commands::list_api_providers,

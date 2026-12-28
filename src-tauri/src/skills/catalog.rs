@@ -46,6 +46,65 @@ const MAX_ZIP_BYTES: u64 = 256 * 1024 * 1024; // catalog zip ceiling
 const MAX_BUNDLE_BYTES: u64 = 100 * 1024 * 1024; // per-skill bundle ceiling
 const MAX_CATALOG_ENTRIES: usize = 2000;
 
+fn is_retryable_io_error(err: &std::io::Error) -> bool {
+    // Windows: access denied (5), sharing violation (32), lock violation (33).
+    matches!(err.raw_os_error(), Some(5) | Some(32) | Some(33))
+}
+
+fn is_retryable_catalog_error(err: &anyhow::Error) -> bool {
+    err.chain().any(|cause| {
+        if let Some(io) = cause.downcast_ref::<std::io::Error>() {
+            return is_retryable_io_error(io);
+        }
+        let msg = cause.to_string();
+        msg.contains("os error 5") || msg.contains("os error 32") || msg.contains("os error 33")
+    })
+}
+
+async fn remove_dir_all_retry(path: &Path) {
+    for attempt in 0..4 {
+        if !path.exists() {
+            return;
+        }
+        match std::fs::remove_dir_all(path) {
+            Ok(()) => return,
+            Err(e) => {
+                if attempt == 3 || !is_retryable_io_error(&e) {
+                    crate::logging::log_error_backend(&format!(
+                        "[SkillsCatalog] remove_dir_all {} failed: {}",
+                        path.display(),
+                        e
+                    ));
+                    return;
+                }
+                tokio::time::sleep(Duration::from_millis(120 * (attempt as u64 + 1))).await;
+            }
+        }
+    }
+}
+
+async fn rename_retry(from: &Path, to: &Path) -> Result<()> {
+    let mut last_err = None;
+    for attempt in 0..4 {
+        match std::fs::rename(from, to) {
+            Ok(()) => return Ok(()),
+            Err(e) => {
+                last_err = Some(e);
+                if attempt == 3 || !is_retryable_io_error(last_err.as_ref().unwrap()) {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(120 * (attempt as u64 + 1))).await;
+            }
+        }
+    }
+    Err(anyhow!(
+        "rename {} -> {} failed: {}",
+        from.display(),
+        to.display(),
+        last_err.map(|e| e.to_string()).unwrap_or_else(|| "unknown".into())
+    ))
+}
+
 fn tag_prefix() -> String {
     // "skills" matches both the evergreen `skills` release and any
     // dated `skills-*` tag — whichever was published last wins.
@@ -405,7 +464,19 @@ impl SkillsCatalog {
         if layout_ok && current == (rel.tag.clone(), sig) {
             return Ok(None);
         }
-        self.sync().await.map(Some)
+        match self.sync().await {
+            Ok(status) => Ok(Some(status)),
+            Err(e) if is_retryable_catalog_error(&e) => {
+                crate::logging::log_error_backend(&format!(
+                    "[SkillsCatalog] sync hit a transient filesystem error ({}); retrying once. cache={}",
+                    e,
+                    self.cache_dir.display()
+                ));
+                tokio::time::sleep(Duration::from_millis(400)).await;
+                self.sync().await.map(Some)
+            }
+            Err(e) => Err(e),
+        }
     }
 
     /// Fetch the latest catalog release, download the single
@@ -425,7 +496,7 @@ impl SkillsCatalog {
 
         // Extract into staging — validated before touching the live cache.
         let staging = self.cache_dir.join(".staging");
-        let _ = std::fs::remove_dir_all(&staging);
+        remove_dir_all_retry(staging.as_path()).await;
         extract_catalog_zip(&bytes, &staging)?;
 
         let index_bytes = std::fs::read(staging.join("index.json"))
@@ -502,19 +573,27 @@ impl SkillsCatalog {
             .unwrap_or_else(|| PathBuf::from("."));
         let staging_out = parent.join(".catalog-staging");
         let backup = parent.join(".catalog-backup");
-        let _ = std::fs::remove_dir_all(&staging_out);
-        let _ = std::fs::remove_dir_all(&backup);
-        std::fs::rename(&staging, &staging_out)?;
+        remove_dir_all_retry(staging_out.as_path()).await;
+        remove_dir_all_retry(backup.as_path()).await;
+        rename_retry(staging.as_path(), staging_out.as_path()).await?;
 
-        let swapped = (|| -> Result<()> {
+        let swapped: Result<()> = async {
             if self.cache_dir.exists() {
-                std::fs::rename(&self.cache_dir, &backup)?;
+                rename_retry(self.cache_dir.as_path(), backup.as_path()).await?;
             }
-            std::fs::rename(&staging_out, &self.cache_dir)?;
-            let _ = std::fs::remove_dir_all(&backup);
+            rename_retry(staging_out.as_path(), self.cache_dir.as_path()).await?;
+            remove_dir_all_retry(backup.as_path()).await;
             Ok(())
-        })();
+        }
+        .await;
         if let Err(e) = swapped {
+            crate::logging::log_error_backend(&format!(
+                "[SkillsCatalog] cache swap failed: {} (cache={}, staging={}, backup={})",
+                e,
+                self.cache_dir.display(),
+                staging_out.display(),
+                backup.display()
+            ));
             if backup.exists() && !self.cache_dir.exists() {
                 let _ = std::fs::rename(&backup, &self.cache_dir);
             }

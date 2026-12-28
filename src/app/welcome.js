@@ -249,61 +249,118 @@ export class WelcomeMethods {
         return colors[className] || null;
     }
 
+    // Resolve the highlight.js language for a code block: explicit
+    // `language-xxx` class first, then content heuristics, then aliases.
+    // Pure function of (code, rawLang) so it can be cached during
+    // streaming — `rawLang` is the class suffix WITHOUT 'language-'.
+    _resolveCodeLang(code, rawLang) {
+        let lang = rawLang || null;
+
+        if (!lang) {
+            if (code.includes('def ') || code.includes('import ') || code.includes('print(') || code.includes('class ')) {
+                lang = 'python';
+            } else if (code.includes('function ') || code.includes('const ') || code.includes('let ') || code.includes('=>')) {
+                lang = 'javascript';
+            } else if (code.includes('fn ') || code.includes('impl ') || code.includes('struct ')) {
+                lang = 'rust';
+            } else if (code.includes('<!DOCTYPE') || code.includes('<html') || code.includes('<div')) {
+                lang = 'xml';
+            } else {
+                lang = 'plaintext';
+            }
+        }
+
+        const langMap = {
+            'js': 'javascript',
+            'ts': 'typescript',
+            'py': 'python',
+            'rs': 'rust',
+            'c': 'c',
+            'cpp': 'cpp',
+            'sh': 'bash',
+            'shell': 'bash',
+            'yaml': 'yaml',
+            'yml': 'yaml',
+            'xml': 'xml',
+            'html': 'xml',
+            'svg': 'xml'
+        };
+
+        return langMap[lang] || lang;
+    }
+
+    // Highlight `code` text for `lang`; returns HTML or null on failure.
+    _highlightCodeHtml(code, lang) {
+        if (hljs.getLanguage(lang)) {
+            return hljs.highlight(code, { language: lang }).value;
+        }
+        // Unknown/auto language: highlightAuto is the DOM-free
+        // equivalent of hljs.highlightElement's detection path.
+        try {
+            return hljs.highlightAuto(code).value;
+        } catch (_) {
+            return null;
+        }
+    }
+
     highlightCodeElement(block) {
         try {
             const code = block.textContent;
-
-            // Get language from class
             const langClass = Array.from(block.classList).find(cls => cls.startsWith('language-'));
-            let lang = langClass ? langClass.replace('language-', '') : null;
-
-            // If no language specified, try to detect
-            if (!lang) {
-                // Check for Python patterns
-                if (code.includes('def ') || code.includes('import ') || code.includes('print(') || code.includes('class ')) {
-                    lang = 'python';
-                } else if (code.includes('function ') || code.includes('const ') || code.includes('let ') || code.includes('=>')) {
-                    lang = 'javascript';
-                } else if (code.includes('fn ') || code.includes('impl ') || code.includes('struct ')) {
-                    lang = 'rust';
-                } else if (code.includes('<!DOCTYPE') || code.includes('<html') || code.includes('<div')) {
-                    lang = 'xml';
-                } else {
-                    lang = 'plaintext'; // Default
-                }
-            }
-
-            // Map common language aliases
-            const langMap = {
-                'js': 'javascript',
-                'ts': 'typescript',
-                'py': 'python',
-                'rs': 'rust',
-                'c': 'c',
-                'cpp': 'cpp',
-                'sh': 'bash',
-                'shell': 'bash',
-                'yaml': 'yaml',
-                'yml': 'yaml',
-                'xml': 'xml',
-                'html': 'xml',
-                'svg': 'xml'
-            };
-
-            lang = langMap[lang] || lang;
+            const lang = this._resolveCodeLang(code, langClass ? langClass.replace('language-', '') : null);
 
             // Add the language class
             block.className = `language-${lang}`;
 
-            // Apply highlight.js highlighting
-            if (hljs.getLanguage(lang)) {
-                block.innerHTML = hljs.highlight(code, { language: lang }).value;
-            } else {
-                hljs.highlightElement(block);
+            const html = this._highlightCodeHtml(code, lang);
+            if (html !== null) {
+                block.innerHTML = html;
             }
             block.dataset.hljsDone = '1';
         } catch (err) {
             console.error('[HIGHLIGHT] Error:', err);
+        }
+    }
+
+    // Live highlighting while a message streams. The markdown DOM is
+    // rebuilt on every flush so `hljsDone` flags cannot persist — instead
+    // we cache highlighted HTML keyed by (lang, code text) on the
+    // container: unchanged blocks cost only a Map lookup, and only the
+    // still-growing last block is re-parsed. Throttled to ~8/s and
+    // capped at 64KB of code so huge streams defer to the final pass.
+    highlightStreamingBlocks(container) {
+        const now = performance.now();
+        if (now - (container._hljsStreamAt || 0) < 120) return;
+        container._hljsStreamAt = now;
+
+        const blocks = container.querySelectorAll('pre code');
+        if (!blocks.length) return;
+
+        let cache = container._hljsStreamCache;
+        if (!cache) cache = container._hljsStreamCache = new Map();
+
+        let total = 0;
+        for (const block of blocks) {
+            const code = block.textContent || '';
+            total += code.length;
+            if (total > 65536) {
+                container._hljsStreamCache = null;
+                return;
+            }
+            const langClass = Array.from(block.classList).find(cls => cls.startsWith('language-'));
+            const lang = this._resolveCodeLang(code, langClass ? langClass.replace('language-', '') : null);
+            const key = lang + '' + code;
+            let html = cache.get(key);
+            if (html === undefined) {
+                html = this._highlightCodeHtml(code, lang);
+                if (cache.size > 256) cache.clear();
+                cache.set(key, html);
+            }
+            if (html !== null) {
+                block.className = `language-${lang}`;
+                block.innerHTML = html;
+                block.dataset.hljsDone = '1';
+            }
         }
     }
 

@@ -13,18 +13,21 @@ pub struct ProjectInfo {
     pub file_count: usize,
 }
 
-// Default exclusions for project scanning
+// Default exclusions for project scanning. Only noisy build/dependency
+// DIRECTORIES are skipped — every file is indexed, binaries included, so
+// find_files/list_files see the real tree (an .exe must be discoverable
+// even though read_file will refuse its bytes as non-UTF8).
 pub(crate) const DEFAULT_EXCLUSIONS: &[&str] = &[
     "node_modules",
     "target",
     "dist",
     "build",
+    "out",
     ".git",
     ".svn",
     ".hg",
     "bin",
     "obj",
-    "out",
     "vendor",
     "coverage",
     ".pytest_cache",
@@ -34,13 +37,6 @@ pub(crate) const DEFAULT_EXCLUSIONS: &[&str] = &[
     "env",
     ".idea",
     ".vscode",
-    "*.pyc",
-    "*.class",
-    "*.o",
-    "*.so",
-    "*.dylib",
-    "*.dll",
-    "*.exe",
 ];
 
 #[tauri::command]

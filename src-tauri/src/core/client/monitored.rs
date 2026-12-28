@@ -201,7 +201,7 @@ impl LlamaClient {
             mmproj_sel.as_ref(),
             draft_sel.as_ref().filter(|_| draft_args.is_some()),
         ) {
-            println!(
+            let fit_line = format!(
                 "[FIT] ctx {} -> {}, gpu_layers {}, budget={:.1}GiB weights={:.1}GiB kv={:.1}GiB, fits_on_gpu={}, partial={}, cpu_moe_layers={}, needs_fit={}",
                 self.config.context_length,
                 fit.ctx_size,
@@ -214,6 +214,8 @@ impl LlamaClient {
                 fit.n_cpu_moe,
                 fit.needs_fit
             );
+            println!("{}", fit_line);
+            crate::logging::log_info_backend(&fit_line);
             ctx_size = fit.ctx_size;
             effective_ngl = fit.gpu_layers;
             fit_args = managed_fit_args(&fit);

@@ -407,8 +407,14 @@ fn extract_facts_from_tool(content: &str, summary: &mut ConversationSummary) {
         if content.contains(pattern) {
             // Extract surrounding context
             if let Some(pos) = content.find(pattern) {
-                let start = pos.saturating_sub(50);
-                let end = (pos + 100).min(content.len());
+                let mut start = pos.saturating_sub(50);
+                let mut end = (pos + 100).min(content.len());
+                while start > 0 && !content.is_char_boundary(start) {
+                    start -= 1;
+                }
+                while end < content.len() && !content.is_char_boundary(end) {
+                    end += 1;
+                }
                 let context = &content[start..end];
                 
                 let fact = KeyFact {

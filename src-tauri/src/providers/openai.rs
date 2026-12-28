@@ -164,7 +164,7 @@ pub fn build_chat_body(
     forced_tool_call: bool,
     continuation: bool,
     params: &crate::core::InferenceParams,
-    operation_mode: crate::core::OperationMode,
+    _operation_mode: crate::core::OperationMode,
     enable_thinking: bool,
     effective_ctx: usize,
 ) -> Value {
@@ -177,10 +177,13 @@ pub fn build_chat_body(
         "stream_options": { "include_usage": true },
     });
 
-    // Sampling: only params the OpenAI chat API understands.
-    let effective_temperature = match operation_mode {
-        crate::core::OperationMode::Code => params.temperature.min(0.3),
-        crate::core::OperationMode::Ask => params.temperature,
+    // Sampling: only params the OpenAI chat API understands. Tool-capable
+    // turns get a deterministic cap; plain chat keeps the user setting.
+    let tools_attached = !tools_json.is_empty() || forced_tool_call;
+    let effective_temperature = if tools_attached {
+        params.temperature.min(0.3)
+    } else {
+        params.temperature
     };
     body["temperature"] = json!(effective_temperature);
     body["top_p"] = json!(params.top_p);

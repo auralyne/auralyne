@@ -352,34 +352,17 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         }
         _ => weights_bytes,
     };
+    // Record the largest exact fit instead of returning immediately: a
+    // borderline near-miss at a much larger context may still win below.
+    let mut phase_a_ctx: Option<usize> = None;
     for &ctx in candidates {
         let need = gpu_weights
             .saturating_add(companion_bytes)
             .saturating_add(kv_at(ctx))
             .saturating_add(compute_bytes);
         if need <= budget {
-            return FitComputation {
-                ctx_size: ctx,
-                requested_ctx: requested_ctx,
-                gpu_layers: req.ngl_locked.unwrap_or(-1),
-                device_names: device_names.clone(),
-                tensor_split: fractions.clone(),
-                weights_bytes: total_weights_bytes,
-                mmproj_bytes,
-                draft_bytes,
-                kv_bytes: kv_at(ctx),
-                compute_bytes,
-                budget_bytes: budget,
-                total_layers,
-                ctx_reduced: ctx < requested_ctx,
-                partial_offload: false,
-                n_cpu_moe: -1,
-                needs_fit: ctx < requested_ctx,
-                fits_on_gpu: true,
-                cpu_only: false,
-                cpu_bytes_estimate: 0,
-                ram_exceeded: false,
-            };
+            phase_a_ctx = Some(ctx);
+            break;
         }
     }
 
@@ -395,7 +378,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     // product contract is "weights on GPU only" — expert weights are
     // never deliberately parked in CPU RAM. Phase B (max GPU layers, or
     // a full-offload attempt when within oversubscription range) applies.
-    if req.ngl_locked.is_none() && !is_qwen4 {
+    if phase_a_ctx.is_none() && req.ngl_locked.is_none() && !is_qwen4 {
         if let Some(dense_gpu) =
             dims.as_ref().and_then(|d| moe_gpu_weights_bytes(d, weights_bytes))
         {
@@ -455,39 +438,84 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         }
     }
 
-    // ---- Phase B: smallest allowed context + max layer offload ----
-    let ctx_final = *candidates.last().unwrap_or(&cpu_ctx);
-    let kv_final = kv_at(ctx_final);
-    let avail_for_weights = budget.saturating_sub(
-        companion_bytes.saturating_add(kv_final).saturating_add(compute_bytes),
-    );
-
-    // Borderline case: the estimates say "almost fits". Partial offload
-    // is drastically slower than full offload on Vulkan (per-token
-    // CPU<->GPU sync), so prefer a real attempt at full residency: if
-    // VRAM truly runs out, the spawn fails and the caller retries
-    // automatically with a reduced budget.
-    // Qwen4 gets a much wider band (~25% oversubscription): its weights
-    // are GPU-only by contract and Vulkan can spill into shared GPU
-    // memory, so a near-fit is worth a real full-offload attempt. The
-    // OOM retry shrinks the budget until the plan falls back to the
-    // max-GPU-layers partial below.
-    let borderline = if is_qwen4 {
-        weights_bytes.saturating_sub(avail_for_weights) <= avail_for_weights / 4
-    } else {
-        weights_bytes.saturating_sub(avail_for_weights) <= weights_bytes / 33
+    // ---- Phase B: partial layer offload ----
+    // KV grows with ctx, so a larger window buys fewer GPU layers.
+    // Score every candidate and keep the LARGEST ctx whose layer count
+    // stays within a small slack of the best achievable at the smallest
+    // ctx — context and offload trade off through KV size. (Previously
+    // this always collapsed to MIN_FIT_CTX with max layers, which is why
+    // near-miss models spawned at 12k even when 40k+ fit fine.)
+    let per_layer = total_layers
+        .and_then(|tl| weights_bytes.checked_div(tl))
+        .filter(|pl| *pl > 0);
+    let layers_fitting = |ctx: usize| -> Option<i64> {
+        let pl = per_layer?;
+        let avail = budget.saturating_sub(
+            companion_bytes
+                .saturating_add(kv_at(ctx))
+                .saturating_add(compute_bytes),
+        );
+        Some((avail / pl) as i64)
     };
-    if req.ngl_locked.is_none() && borderline {
+
+    // Borderline full-offload: KV only grows with ctx, so walk the ladder
+    // largest-first and keep the LARGEST ctx whose oversubscription stays
+    // inside the band. Probing only the smallest candidate collapsed every
+    // near-miss to 12k even when the same absolute overshoot bought a far
+    // bigger window — a 3% miss at 12k is still a 3% miss at 60k.
+    let borderline_ctx = if req.ngl_locked.is_none() {
+        candidates.iter().copied().find(|&ctx| {
+            let avail = budget.saturating_sub(
+                companion_bytes
+                    .saturating_add(kv_at(ctx))
+                    .saturating_add(compute_bytes),
+            );
+            let overshoot = gpu_weights.saturating_sub(avail);
+            if is_qwen4 {
+                // Qwen4 gets a much wider band (~25% oversubscription): its
+                // weights are GPU-only by contract and Vulkan can spill
+                // into shared GPU memory, so a near-fit is worth a real
+                // full-offload attempt. The OOM retry shrinks the budget
+                // until the plan falls back to the partial below.
+                overshoot <= avail / 4
+            } else {
+                // ~3% of the weight footprint: covers estimator slop
+                // (compute buffers, allocator granularity) without turning
+                // the borderline into a coin flip.
+                overshoot <= weights_bytes / 33
+            }
+        })
+    } else {
+        None
+    };
+    crate::logging::log_info_backend(&format!(
+        "[FIT-DBG] phase_a={:?} borderline={:?} budget={:.2}GiB weights={:.2}GiB compute={:.2}GiB companion={:.2}GiB",
+        phase_a_ctx,
+        borderline_ctx,
+        budget as f64 / 1073741824.0,
+        weights_bytes as f64 / 1073741824.0,
+        compute_bytes as f64 / 1073741824.0,
+        companion_bytes as f64 / 1073741824.0,
+    ));
+    // An exact fit wins UNLESS the borderline near-miss buys at least a
+    // doubled context window: the OOM retry makes the ~3% oversubscription
+    // self-correcting, and doubling the window is worth one reload.
+    let chosen = match (phase_a_ctx, borderline_ctx) {
+        (Some(a), Some(b)) if b >= a.saturating_mul(2) => Some((b, false)),
+        (Some(a), _) => Some((a, true)),
+        (None, b) => b.map(|c| (c, false)),
+    };
+    if let Some((ctx_final, exact)) = chosen {
         return FitComputation {
             ctx_size: ctx_final,
             requested_ctx: requested_ctx,
-            gpu_layers: -1,
+            gpu_layers: req.ngl_locked.unwrap_or(-1),
             device_names: device_names.clone(),
             tensor_split: fractions.clone(),
             weights_bytes: total_weights_bytes,
             mmproj_bytes,
             draft_bytes,
-            kv_bytes: kv_final,
+            kv_bytes: kv_at(ctx_final),
             compute_bytes,
             budget_bytes: budget,
             total_layers,
@@ -495,21 +523,59 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             partial_offload: false,
             n_cpu_moe: -1,
             needs_fit: ctx_final < requested_ctx,
-            fits_on_gpu: false,
+            fits_on_gpu: exact,
             cpu_only: false,
             cpu_bytes_estimate: 0,
             ram_exceeded: false,
         };
     }
 
-    let computed_ngl = match (total_layers, weights_bytes.checked_div(total_layers.unwrap_or(1))) {
-        (Some(tl), Some(per_layer)) if tl > 0 && per_layer > 0 => {
-            let layers = (avail_for_weights / per_layer) as i64;
-            layers.clamp(0, tl as i64) as i32
+    // Largest ctx keeping >= (best_layers - slack) layers on the GPU.
+    // slack ~6% of the layer count: a few CPU layers cost far less than
+    // the context they unlock.
+    let (ctx_final, gpu_layers) = match (total_layers, per_layer) {
+        (Some(tl), Some(_)) if tl > 0 => {
+            if let Some(n) = req.ngl_locked {
+                // Pinned layer count: largest ctx that still fits it.
+                let want = (n.max(0) as i64).min(tl as i64);
+                let mut pick = *candidates.last().unwrap_or(&cpu_ctx);
+                for &ctx in candidates {
+                    if layers_fitting(ctx).unwrap_or(0) >= want {
+                        pick = ctx;
+                        break;
+                    }
+                }
+                (pick, n)
+            } else {
+                let best = candidates
+                    .iter()
+                    .filter_map(|&c| layers_fitting(c))
+                    .max()
+                    .unwrap_or(0);
+                let slack = (tl as i64 / 16).max(1);
+                let floor = (best - slack).max(1);
+                let mut pick = None;
+                for &ctx in candidates {
+                    if let Some(l) = layers_fitting(ctx) {
+                        if l >= floor {
+                            pick = Some((ctx, l.min(tl as i64) as i32));
+                            break;
+                        }
+                    }
+                }
+                pick.unwrap_or_else(|| {
+                    let ctx = *candidates.last().unwrap_or(&cpu_ctx);
+                    let l = layers_fitting(ctx).unwrap_or(0).clamp(0, tl as i64) as i32;
+                    (ctx, l)
+                })
+            }
         }
-        _ => -1, // unknown layer count: let llama.cpp distribute
+        _ => (
+            *candidates.last().unwrap_or(&cpu_ctx),
+            req.ngl_locked.unwrap_or(-1),
+        ),
     };
-    let gpu_layers = req.ngl_locked.unwrap_or(computed_ngl);
+    let kv_final = kv_at(ctx_final);
     let partial = gpu_layers >= 0
         && total_layers.map(|tl| gpu_layers < tl as i32).unwrap_or(true);
     let ctx_reduced = ctx_final < requested_ctx;

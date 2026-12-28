@@ -382,7 +382,7 @@ export class MpShellMethods {
                 <div class="mp-dropzone ${st.status === 'probing' ? 'mp-dropzone-busy' : ''}" data-action="gguf-browse">
                     <div class="mp-dropzone-icon">${icon('download')}</div>
                     <b>${t('Import your own model')}</b>
-                    <span>${t('Drag & drop your GGUF file here or click to browse your files.')}</span>
+                    <span>${t('Drag & drop GGUF file(s) here or click to browse — shards and companion files are detected automatically.')}</span>
                     <em class="mp-dropzone-ext">.GGUF</em>
                     ${st.status === 'probing' ? `<div class="mp-dropzone-spin">${t('Analyzing file…')}</div>` : ''}
                 </div>
@@ -431,6 +431,7 @@ export class MpShellMethods {
             <div class="mp-plugin-field"><label>${t('Companion files (optional)')}</label>
                 ${companionRow(t('Draft / MTP model'), st.draftFile, 'gguf-pick-draft')}
                 ${companionRow(t('Vision projector (mmproj)'), st.mmprojFile, 'gguf-pick-mmproj')}
+                ${(st.extraFiles && st.extraFiles.length) ? `<div class="mp-import-row"><span>${t('Additional files selected')}</span><b>${st.extraFiles.length}</b></div>` : ''}
             </div>
             <p class="mp-plugin-note">${t('Draft/speculative-decoding and vision files are copied next to the model. Support depends on the engine build.')}</p>`;
         return `<div class="mp-overlay" data-action="gguf-cancel-overlay">

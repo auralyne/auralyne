@@ -717,3 +717,113 @@
 }
 
 /* ===== Responsive ===== */
+
+/* ===== Telemetry consent ===== */
+.telemetry-consent-modal {
+    width: min(520px, 94vw);
+}
+
+.telemetry-consent-text p {
+    margin: 0 0 10px;
+}
+
+.telemetry-consent-text p:last-child {
+    margin-bottom: 0;
+}
+
+.telemetry-consent-cats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.telemetry-consent-cat {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 4px;
+    border-radius: 8px;
+}
+
+.telemetry-consent-cat:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.telemetry-consent-cat input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--accent-primary, #8fbf6f);
+    flex-shrink: 0;
+}
+
+.telemetry-consent-cat-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.telemetry-consent-cat-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.telemetry-consent-cat-desc {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.telemetry-consent-actions {
+    margin-top: 18px;
+}
+
+/* `hidden` must win over the flex display above */
+.telemetry-consent-cats[hidden] {
+    display: none;
+}
+
+/* Show above the first-run onboarding overlay (z-index 6000) so the
+   consent choice is never hidden behind the wizard. */
+.telemetry-consent-overlay {
+    z-index: 7000;
+}
+
+.telemetry-consent-actions [hidden] {
+    display: none;
+}
+
+.telemetry-consent-foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.telemetry-consent-foot p {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-tertiary);
+    margin: 0 0 8px;
+}
+
+.telemetry-consent-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-primary, #8fbf6f);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.telemetry-consent-link:hover {
+    filter: brightness(1.15);
+}

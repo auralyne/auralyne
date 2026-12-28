@@ -13,12 +13,14 @@ import { mountAppBackground } from './AppBackground.js';
 import { tauriClient } from '../../backend/TauriClient.js';
 import { t, setLang, getLang, LANGS, LANG_NAMES } from '../../i18n/index.js';
 import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES, speciesPreviewDataURL } from '../../decor/PixelWildlife.js';
+import { TELEMETRY_CATEGORIES } from './TelemetryConsent.js';
 
 export class SettingsEventsMethods {
     bindMainEvents() {
         this.loadPermissionsSection();
         this.loadProvidersSection();
         this.bindProviderListEvents();
+        this.bindTelemetrySection();
 
         // Assistant: default-instructions toggle + personal instructions textarea
         const useDefaultToggle = document.getElementById('setting-use-default-instructions');
@@ -491,6 +493,82 @@ export class SettingsEventsMethods {
             btn.addEventListener('click', () => this.openGpuConfig(btn.dataset.gpuModel));
         });
 
+    }
+
+    // Privacy section: per-category telemetry consent. Loads the stored
+    // decision, lets the user toggle categories, save, or withdraw all
+    // consent. An all-false save is an explicit refusal, not "undecided".
+    bindTelemetrySection() {
+        const list = document.getElementById('telemetry-consent-list');
+        const saveBtn = document.getElementById('telemetry-save');
+        const withdrawBtn = document.getElementById('telemetry-withdraw');
+        const statusEl = document.getElementById('telemetry-status');
+        if (!list) return;
+
+        const render = (state) => {
+            const cats = state?.categories || {};
+            const anyOn = TELEMETRY_CATEGORIES.some(c => cats[c.key]);
+            list.innerHTML = TELEMETRY_CATEGORIES.map(c => `
+                <label class="telemetry-consent-cat">
+                    <input type="checkbox" class="telemetry-consent-check" data-cat="${c.key}" ${cats[c.key] ? 'checked' : ''} />
+                    <span class="telemetry-consent-cat-text">
+                        <span class="telemetry-consent-cat-title">${this.escapeHtml(t(c.title))}</span>
+                        <span class="telemetry-consent-cat-desc">${this.escapeHtml(t(c.desc))}</span>
+                    </span>
+                </label>`).join('');
+            if (statusEl) {
+                statusEl.textContent = !state || !state.decided
+                    ? t('No choice recorded yet — you will be asked on next launch.')
+                    : (anyOn
+                        ? t('Telemetry is enabled for the selected categories.')
+                        : t('Telemetry is disabled — nothing is sent.'));
+            }
+        };
+
+        const collect = () => {
+            const cats = {};
+            list.querySelectorAll('.telemetry-consent-check').forEach(cb => {
+                cats[cb.dataset.cat] = cb.checked;
+            });
+            return cats;
+        };
+
+        tauriClient.getTelemetryConsent()
+            .then(render)
+            .catch(() => {
+                list.innerHTML = `<p class="settings-hint">${this.escapeHtml(t('Telemetry status unavailable.'))}</p>`;
+            });
+
+        const policyBtn = document.getElementById('telemetry-policy');
+        if (policyBtn) {
+            policyBtn.addEventListener('click', () => {
+                tauriClient.openExternalUrl('https://auralyne.github.io/telemetry.html').catch(() => {});
+            });
+        }
+
+        const persist = async (cats, btn, toastKey) => {
+            btn.disabled = true;
+            try {
+                const state = await tauriClient.setTelemetryConsent(cats);
+                render(state);
+                this.showToast(t(toastKey));
+            } catch (e) {
+                this.showToast(`${t('Failed to save privacy settings')}: ${e}`, true);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => persist(collect(), saveBtn, 'Privacy settings saved'));
+        }
+        if (withdrawBtn) {
+            withdrawBtn.addEventListener('click', () => persist(
+                Object.fromEntries(TELEMETRY_CATEGORIES.map(c => [c.key, false])),
+                withdrawBtn,
+                'Telemetry consent withdrawn',
+            ));
+        }
     }
 
 }

@@ -596,10 +596,12 @@ export class MessagesUiMethods {
             // only tool_calls) are merged into ONE phase bubble per work
             // session so reload matches the live single-group rendering.
             let pendingPhaseCalls = [];
+            let pendingPhaseCreatedAt = null;
             const flushPhaseCalls = () => {
                 if (pendingPhaseCalls.length === 0) return;
-                this.addMessageToUI('assistant', '', null, pendingPhaseCalls);
+                this.addMessageToUI('assistant', '', null, pendingPhaseCalls, pendingPhaseCreatedAt);
                 pendingPhaseCalls = [];
+                pendingPhaseCreatedAt = null;
             };
 
             filteredMessages.forEach(message => {
@@ -612,6 +614,9 @@ export class MessagesUiMethods {
                 if (message.role === 'assistant' && contentEmpty && !hasReasoning) {
                     if (tcs.length > 0) {
                         console.log('[RENDER] Merging', tcs.length, 'tool calls into phase group for message:', message.id);
+                        if (pendingPhaseCreatedAt === null) {
+                            pendingPhaseCreatedAt = message.created_at || null;
+                        }
                         pendingPhaseCalls.push(...tcs);
                     } else {
                         console.log('[RENDER] Skipping empty assistant message:', message.id);

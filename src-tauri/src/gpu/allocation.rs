@@ -119,8 +119,16 @@ pub fn model_total_bytes(model_path: &Path) -> u64 {
     total
 }
 
-/// Estimate KV cache bytes: 2 (K+V) × layers × kv_dim × ctx × elem_size.
-/// kv_dim = embedding_length / head_count × head_count_kv (GQA-aware).
+/// Estimate KV cache bytes: K+V × layers × kv_dim × ctx × elem_size.
+/// kv_dim = head_count_kv × per-head K (or V) length. Explicit GGUF
+/// `attention.key_length`/`value_length` win over the embd/head_count
+/// fallback — GQA models can declare a smaller KV head dim (e.g.
+/// muse-glimmer: 128 vs the 208 the fallback assumes).
+///
+/// Sliding-window layers (`attention.sliding_window` + the per-layer
+/// `sliding_window_pattern` bool array, true = SWA) keep at most
+/// `window` tokens of KV per sequence — on hybrid SWA models this is
+/// the difference between ~0.5 GiB and ~4 GiB at large contexts.
 pub(crate) fn estimate_kv_bytes(
     dims: &crate::models::gguf_meta::GgufDims,
     ctx_size: usize,
@@ -130,23 +138,25 @@ pub(crate) fn estimate_kv_bytes(
     let layers = dims.block_count?;
     let embd = dims.embedding_length?;
     let heads = dims.head_count.unwrap_or(0);
-    let kv_heads = dims.head_count_kv.unwrap_or(heads);
+    let kv_heads = dims.head_count_kv.unwrap_or(heads).max(1);
     if layers == 0 || embd == 0 || ctx_size == 0 {
         return None;
     }
-    // Per-layer K dim and V dim (they can differ in exotic archs; assume same).
-    let kv_dim = if heads > 0 {
-        embd / heads * kv_heads.max(1)
-    } else {
-        embd
-    };
-    if kv_dim == 0 {
+    let head_dim = if heads > 0 { embd / heads } else { embd };
+    let kv_dim_k = dims
+        .key_length
+        .map(|k| k * kv_heads)
+        .unwrap_or(head_dim * kv_heads);
+    let kv_dim_v = dims
+        .value_length
+        .map(|v| v * kv_heads)
+        .unwrap_or(head_dim * kv_heads);
+    if kv_dim_k == 0 || kv_dim_v == 0 {
         return None;
     }
     let bytes_k = kv_element_size(cache_type_k);
     let bytes_v = kv_element_size(cache_type_v);
-    // K and V may use different types: size each side separately.
-    //
+
     // Hybrid architectures (qwen3next, qwen35, …) keep a per-token KV
     // cache only on their full-attention layers (`full_attention_interval`).
     // The remaining recurrent layers hold a fixed-size state per sequence
@@ -167,8 +177,31 @@ pub(crate) fn estimate_kv_bytes(
         // Fallback when SSM dims are unreadable: ~1 KiB per embd element.
         _ => recr_layers.saturating_mul(embd).saturating_mul(1024),
     };
-    let per_token = attn_layers as f64 * kv_dim as f64 * (bytes_k + bytes_v);
-    Some((per_token * ctx_size as f64) as u64 + recr_state_bytes)
+
+    // Sliding-window attention: flagged layers retain at most `window`
+    // tokens of KV. The per-layer bool pattern is the only reliable
+    // source; a declared window WITHOUT a pattern stays conservative
+    // (every attention layer treated as full-context).
+    let window = dims.sliding_window.unwrap_or(0);
+    let (full_attn, swa_attn) = match (&dims.sliding_window_pattern, window) {
+        (Some(pat), w) if w > 0 => {
+            let swa = pat
+                .iter()
+                .take(layers as usize)
+                .filter(|b| **b)
+                .count()
+                .min(attn_layers as usize) as u64;
+            (attn_layers.saturating_sub(swa), swa)
+        }
+        _ => (attn_layers, 0),
+    };
+    let window = window.max(1) as u64;
+    let eff_layer_tokens = full_attn.saturating_mul(ctx_size as u64)
+        + swa_attn.saturating_mul((ctx_size as u64).min(window));
+
+    // K and V may use different types/dims: size each side separately.
+    let per_layer_token = kv_dim_k as f64 * bytes_k + kv_dim_v as f64 * bytes_v;
+    Some((eff_layer_tokens as f64 * per_layer_token) as u64 + recr_state_bytes)
 }
 
 /// Build a memory estimate for a GGUF model file.

@@ -21,6 +21,9 @@ pub struct GgufProbeResult {
     /// True when the file looks like a vision projector (mmproj) rather
     /// than a chat model — detected by filename or GGUF architecture.
     pub is_mmproj: bool,
+    /// True for speculative-decoding draft heads (dflash/dspark/draft/
+    /// eagle-N/mtp) — companions consumed via -md, never standalone models.
+    pub is_draft: bool,
 }
 
 pub(crate) fn sanitize_model_name(s: &str) -> String {
@@ -45,6 +48,7 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
             file_name, size_bytes: meta.len(), name: None, architecture: None,
             quant_name: "unknown".into(), context_length: None,
             llama_supported: false, already_installed: false, is_mmproj: false,
+            is_draft: false,
         });
     }
     let info = crate::models::gguf_meta::read_info(p);
@@ -54,6 +58,7 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
             file_name, size_bytes: meta.len(), name: None, architecture: None,
             quant_name: "unknown".into(), context_length: None,
             llama_supported: false, already_installed: false, is_mmproj: false,
+            is_draft: false,
         });
     };
     let arch_supported = info.architecture.as_deref()
@@ -67,6 +72,7 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
             .unwrap_or_else(|| "unknown".to_string())
     };
     let is_mmproj = detect_mmproj(&file_name, info.architecture.as_deref(), arch_supported);
+    let is_draft = is_draft_companion(&file_name);
     Ok(GgufProbeResult {
         ok: true, error: None,
         file_name, size_bytes: meta.len(),
@@ -75,7 +81,15 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
         llama_supported: arch_supported,
         already_installed: false, // filled by caller via models dir check
         is_mmproj,
+        is_draft,
     })
+}
+
+/// Draft-head companion heuristic shared by probe classification and
+/// sibling auto-detection: marketplace draft names plus mtp-* heads.
+fn is_draft_companion(file_name: &str) -> bool {
+    let lower = file_name.to_lowercase();
+    crate::marketplace::quantization::is_draft_gguf(&lower) || lower.starts_with("mtp-")
 }
 
 /// Heuristic mmproj detection: filename markers first, then GGUF
@@ -150,6 +164,134 @@ pub struct GgufImportResult {
     pub renamed: bool,
 }
 
+// ---------------------------------------------------------------------------
+// Multi-file (Ollama-style) import helpers
+// ---------------------------------------------------------------------------
+
+/// Split a GGUF stem into (model prefix, shard suffix).
+/// "Qwen-00001-of-00002" -> Some(("Qwen", "-00001-of-00002")).
+fn shard_parts(stem: &str) -> Option<(&str, &str)> {
+    let (prefix, suffix) = stem.rsplit_once("-of-")?;
+    let (name_part, num) = prefix.rsplit_once('-')?;
+    if !num.is_empty()
+        && num.chars().all(|c| c.is_ascii_digit())
+        && !suffix.is_empty()
+        && suffix.chars().all(|c| c.is_ascii_digit())
+    {
+        Some((name_part, &stem[name_part.len()..]))
+    } else {
+        None
+    }
+}
+
+fn gguf_stem_of(file_name: &str) -> &str {
+    file_name
+        .strip_suffix(".gguf")
+        .or_else(|| file_name.strip_suffix(".GGUF"))
+        .unwrap_or(file_name)
+}
+
+/// Role an extra GGUF plays relative to the main model being imported.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ExtraKind {
+    /// Shard of the same sharded model (`-0000N-of-0000M` suffix kept).
+    Shard,
+    /// Speculative-decoding draft head.
+    Draft,
+    /// Vision projector.
+    Mmproj,
+    /// Unrelated file — explicit picks are rejected, auto-scan skips them.
+    Other,
+}
+
+/// Classify `file_name` against the main model's shard prefix.
+fn classify_extra_gguf(file_name: &str, main_prefix: &str) -> ExtraKind {
+    let lower = file_name.to_lowercase();
+    if !lower.ends_with(".gguf") {
+        return ExtraKind::Other;
+    }
+    let stem = &lower[..lower.len() - 5];
+    if let Some((prefix, _)) = shard_parts(stem) {
+        return if prefix == main_prefix {
+            ExtraKind::Shard
+        } else {
+            ExtraKind::Other
+        };
+    }
+    if stem == main_prefix {
+        // Same model, non-sharded duplicate name — nothing to add.
+        return ExtraKind::Other;
+    }
+    if crate::vision::mmproj::looks_like_mmproj(&lower)
+        || crate::marketplace::quantization::is_mmproj(&lower)
+    {
+        return ExtraKind::Mmproj;
+    }
+    if is_draft_companion(&lower) {
+        return ExtraKind::Draft;
+    }
+    ExtraKind::Other
+}
+
+/// Scan the main file's directory for Ollama-style companions: sibling
+/// shards of the same model plus draft/mmproj sidecars. Returns
+/// (path, kind) sorted by file name; the caller dedupes and ranks.
+fn sibling_extras(src: &std::path::Path, main_prefix: &str) -> Vec<(PathBuf, ExtraKind)> {
+    let Some(dir) = src.parent() else { return Vec::new() };
+    let mut names: Vec<PathBuf> = match std::fs::read_dir(dir) {
+        Ok(rd) => rd
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.is_file())
+            .collect(),
+        Err(_) => return Vec::new(),
+    };
+    names.sort();
+    names
+        .into_iter()
+        .filter(|p| p != src)
+        .filter_map(|p| {
+            let fname = p.file_name()?.to_str()?;
+            match classify_extra_gguf(fname, main_prefix) {
+                ExtraKind::Other => None,
+                kind => Some((p, kind)),
+            }
+        })
+        .collect()
+}
+
+/// Copy `src` into `dest_dir` under an explicit `dest_name` (used for
+/// model shards whose `-0000N-of-0000M` suffix must be preserved).
+async fn copy_shard_named(
+    app: &tauri::AppHandle,
+    src: &std::path::Path,
+    dest_dir: &std::path::Path,
+    dest_name: &str,
+) -> Result<(), String> {
+    let meta = std::fs::metadata(src)
+        .map_err(|e| format!("Fichier shard inaccessible : {}", e))?;
+    if !meta.is_file() {
+        return Err("Le shard n'est pas un fichier".into());
+    }
+    let dest = dest_dir.join(dest_name);
+    if dest.exists() {
+        let same = std::fs::metadata(&dest).ok().map(|m| m.len()) == Some(meta.len());
+        if same {
+            return Ok(());
+        }
+        return Err(format!("'{}' existe déjà dans le dossier du modèle", dest_name));
+    }
+    let src_canon = src.canonicalize().unwrap_or_else(|_| src.to_path_buf());
+    let dest_dir_canon = dest_dir.canonicalize().unwrap_or_else(|_| dest_dir.to_path_buf());
+    if src_canon.parent() == Some(dest_dir_canon.as_path()) {
+        if src.file_name().and_then(|n| n.to_str()) != Some(dest_name) {
+            std::fs::rename(src, &dest).map_err(|e| format!("Renommage impossible : {}", e))?;
+        }
+        return Ok(());
+    }
+    copy_with_progress(app, src, &dest, meta.len()).await
+}
+
 /// Copy a probed GGUF into its own per-model subdirectory
 /// (`models/{slug}/file.gguf`, same layout as marketplace downloads),
 /// optionally renaming it, then refresh the model cache.
@@ -185,6 +327,7 @@ pub async fn mp_gguf_import(
     custom_name: Option<String>,
     draft_path: Option<String>,
     mmproj_path: Option<String>,
+    extra_files: Option<Vec<String>>,
     app: tauri::AppHandle,
     state: State<'_, AppState>,
 ) -> Result<GgufImportResult, String> {
@@ -200,9 +343,34 @@ pub async fn mp_gguf_import(
     let dir = models_dir_of(&state).await;
     let _ = std::fs::create_dir_all(&dir);
 
-    let mut dest_name = probe.file_name.clone();
+    let main_stem = gguf_stem_of(&probe.file_name);
+    let main_shard_suffix = shard_parts(main_stem).map(|(_, s)| s.to_string());
+    // Lowercase prefix shared by every shard of this model.
+    let main_prefix = shard_parts(main_stem)
+        .map(|(p, _)| p.to_lowercase())
+        .unwrap_or_else(|| main_stem.to_lowercase());
+
+    // Custom base name: strip ".gguf" and any shard suffix BEFORE
+    // sanitizing, otherwise a pasted "model-00001-of-00002.gguf" would
+    // produce doubled "-of-00002-of-00002" names and break the shard
+    // pattern llama.cpp relies on.
+    let custom_base = custom_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|s| {
+            let mut b = s.to_string();
+            if b.len() >= 5 && b[b.len() - 5..].eq_ignore_ascii_case(".gguf") {
+                b.truncate(b.len() - 5);
+            }
+            if let Some((prefix, _)) = shard_parts(b.trim_end()) {
+                b = prefix.to_string();
+            }
+            sanitize_model_name(b.trim())
+        });
+
     // Slug for the per-model folder: custom name > detected model name >
-    // file stem. Keeps each model + its mmproj together.
+    // file stem (shard suffix stripped so all shards share one folder).
     let slug_source = custom_name
         .as_deref()
         .map(str::trim)
@@ -210,18 +378,22 @@ pub async fn mp_gguf_import(
         .map(|s| s.to_string())
         .or_else(|| probe.name.clone())
         .unwrap_or_else(|| {
-            probe
-                .file_name
-                .trim_end_matches(".gguf")
-                .to_string()
+            shard_parts(main_stem)
+                .map(|(p, _)| p.to_string())
+                .unwrap_or_else(|| main_stem.to_string())
         });
     let slug = super::model_dir_name(&slug_source, &slug_source);
     let dest_dir = dir.join(&slug);
     let _ = std::fs::create_dir_all(&dest_dir);
 
-    if let Some(custom) = custom_name.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        let base = sanitize_model_name(custom);
-        dest_name = if base.to_lowercase().ends_with(".gguf") { base } else { format!("{}.gguf", base) };
+    // Sharded mains keep their "-0000N-of-0000M" suffix even when renamed —
+    // llama.cpp only recognises the shard pattern.
+    let mut dest_name = probe.file_name.clone();
+    if let Some(base) = &custom_base {
+        dest_name = match &main_shard_suffix {
+            Some(suf) => format!("{}{}.gguf", base, suf),
+            None => format!("{}.gguf", base),
+        };
     }
     // Never clobber an existing different file.
     let dest = dest_dir.join(&dest_name);
@@ -250,13 +422,133 @@ pub async fn mp_gguf_import(
         dest_name
     };
 
-    // Companion files picked in the import dialog (MTP/zflash draft,
-    // mmproj projector) land in the same per-model folder.
+    // --- Companions: explicit picks + extra_files + sibling auto-detect ---
+    // (path, kind, shard_suffix). Canonical-path dedupe against `src`.
+    let mut companions: Vec<(PathBuf, ExtraKind, String)> = Vec::new();
+    let mut seen: std::collections::HashSet<PathBuf> = std::collections::HashSet::new();
+    seen.insert(src_canon.clone());
+    let push_extra = |p: PathBuf, kind: ExtraKind, companions: &mut Vec<(PathBuf, ExtraKind, String)>, seen: &mut std::collections::HashSet<PathBuf>| {
+        let canon = p.canonicalize().unwrap_or_else(|_| p.clone());
+        if !seen.insert(canon) {
+            return;
+        }
+        let suffix = p
+            .file_name()
+            .and_then(|n| n.to_str())
+            .map(gguf_stem_of)
+            .and_then(|stem| shard_parts(stem).map(|(_, s)| s.to_string()))
+            .unwrap_or_default();
+        companions.push((p, kind, suffix));
+    };
+
+    // Explicit dialog picks (single draft / single mmproj).
     if let Some(d) = draft_path.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        copy_companion(&app, d, &dest_dir, false).await?;
+        push_extra(PathBuf::from(d), ExtraKind::Draft, &mut companions, &mut seen);
     }
     if let Some(m) = mmproj_path.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        copy_companion(&app, m, &dest_dir, true).await?;
+        push_extra(PathBuf::from(m), ExtraKind::Mmproj, &mut companions, &mut seen);
+    }
+
+    // Multi-file selection: every extra GGUF the user picked alongside the
+    // main file is classified — shards of the same model, draft heads and
+    // mmproj projectors are imported; anything else is rejected so two
+    // unrelated models can't be merged into one folder by accident.
+    if let Some(extras) = extra_files.as_ref() {
+        for e in extras {
+            let p = PathBuf::from(e);
+            let fname = p
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_string();
+            match classify_extra_gguf(&fname, &main_prefix) {
+                ExtraKind::Other => {
+                    return Err(format!(
+                        "'{}' ne semble pas appartenir à ce modèle (ni shard, ni draft, ni mmproj)",
+                        fname
+                    ));
+                }
+                kind => push_extra(p, kind, &mut companions, &mut seen),
+            }
+        }
+    }
+
+    // Ollama-style folder import: when the main file lives in its own
+    // directory (not loose in the models root, where unrelated sidecars
+    // also live), sibling shards/drafts/mmproj are pulled in automatically.
+    let src_dir = src_canon.parent().map(|p| p.to_path_buf());
+    let models_dir_canon = dir.canonicalize().unwrap_or_else(|_| dir.clone());
+    let auto_scan = src_dir.as_deref() != Some(models_dir_canon.as_path());
+    if auto_scan {
+        let mut auto = sibling_extras(&src, &main_prefix);
+        auto.retain(|(p, _)| {
+            let canon = p.canonicalize().unwrap_or_else(|_| p.clone());
+            !seen.contains(&canon)
+        });
+        // At most one auto draft (best quant rank) and one auto mmproj —
+        // explicit/extra picks always win and are never displaced.
+        let has_draft = companions.iter().any(|(_, k, _)| *k == ExtraKind::Draft);
+        let has_mmproj = companions.iter().any(|(_, k, _)| *k == ExtraKind::Mmproj);
+        let mut auto_draft: Option<(PathBuf, u8)> = None;
+        let mut auto_mmproj: Option<PathBuf> = None;
+        for (p, kind) in auto {
+            match kind {
+                ExtraKind::Shard => {
+                    let canon = p.canonicalize().unwrap_or_else(|_| p.clone());
+                    seen.insert(canon);
+                    let suffix = p
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .map(gguf_stem_of)
+                        .and_then(|stem| shard_parts(stem).map(|(_, s)| s.to_string()))
+                        .unwrap_or_default();
+                    companions.push((p, ExtraKind::Shard, suffix));
+                }
+                ExtraKind::Draft if !has_draft => {
+                    let rank = p
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .map(crate::marketplace::quantization::draft_file_rank)
+                        .unwrap_or(4);
+                    if auto_draft.as_ref().map(|(_, r)| rank < *r).unwrap_or(true) {
+                        auto_draft = Some((p, rank));
+                    }
+                }
+                ExtraKind::Mmproj if !has_mmproj && auto_mmproj.is_none() => {
+                    auto_mmproj = Some(p);
+                }
+                _ => {}
+            }
+        }
+        if let Some((p, _)) = auto_draft {
+            push_extra(p, ExtraKind::Draft, &mut companions, &mut seen);
+        }
+        if let Some(p) = auto_mmproj {
+            push_extra(p, ExtraKind::Mmproj, &mut companions, &mut seen);
+        }
+    }
+
+    for (xpath, kind, suffix) in &companions {
+        match kind {
+            ExtraKind::Shard => {
+                let name = match &custom_base {
+                    Some(b) => format!("{}{}.gguf", b, suffix),
+                    None => xpath
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .unwrap_or("shard.gguf")
+                        .to_string(),
+                };
+                copy_shard_named(&app, xpath, &dest_dir, &name).await?;
+            }
+            ExtraKind::Draft => {
+                copy_companion(&app, &xpath.to_string_lossy(), &dest_dir, false).await?;
+            }
+            ExtraKind::Mmproj => {
+                copy_companion(&app, &xpath.to_string_lossy(), &dest_dir, true).await?;
+            }
+            ExtraKind::Other => {}
+        }
     }
 
     // Refresh discovery so the model appears immediately.

@@ -51,6 +51,10 @@ export class ConversationService {
         return await tauriClient.setConversationPinned(conversationId, pinned);
     }
 
+    async setToolsEnabled(conversationId, enabled) {
+        return await tauriClient.setConversationToolsEnabled(conversationId, enabled);
+    }
+
     async duplicate(conversationId, title) {
         return await tauriClient.duplicateConversation(conversationId, title);
     }

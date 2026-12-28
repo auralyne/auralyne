@@ -6,9 +6,11 @@
 //   - html     : print-optimized document, opened in the browser so the
 //                user can save it as PDF (format key "pdf" writes .html)
 //
-// Import accepts only the JSON format produced by export. Projects and
-// message attachments are machine-local paths and are therefore NOT
-// portable — they are listed in the export metadata but skipped on import.
+// Conversation import accepts the Auralyne JSON export plus ChatGPT
+// (conversations.json with `mapping`) and Claude (`chat_messages`) exports.
+// Workspace import accepts only the Auralyne JSON format produced by export.
+// Projects and message attachments are machine-local paths and are therefore
+// NOT portable — they are listed in the export metadata but skipped on import.
 
 use crate::core::{AppState, ToolCall, ToolCallState};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -65,8 +67,8 @@ pub async fn pick_export_path(default_name: String) -> Result<Option<String>, St
 pub async fn pick_import_path() -> Result<Option<String>, String> {
     let (tx, rx) = std::sync::mpsc::channel();
     FileDialogBuilder::new()
-        .set_title("Import Auralyne export (.json)")
-        .add_filter("Auralyne export", &["json"])
+        .set_title("Import conversation (.json)")
+        .add_filter("Conversation exports", &["json"])
         .pick_file(move |path| {
             let _ = tx.send(path);
         });
@@ -727,6 +729,225 @@ fn with_extension(path: &str, ext: &str) -> PathBuf {
 }
 
 // ---------------------------------------------------------------------------
+// External conversation imports (ChatGPT / Claude JSON exports)
+// ---------------------------------------------------------------------------
+
+fn value_text(value: &Value) -> String {
+    match value {
+        Value::String(s) => s.clone(),
+        Value::Array(items) => items
+            .iter()
+            .map(value_text)
+            .filter(|s| !s.trim().is_empty())
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Value::Object(_) => value
+            .get("text")
+            .or_else(|| value.get("content"))
+            .or_else(|| value.get("parts"))
+            .map(value_text)
+            .unwrap_or_default(),
+        _ => String::new(),
+    }
+}
+
+fn unix_to_rfc3339(ts: f64) -> String {
+    // ChatGPT exports use seconds; some tools emit milliseconds.
+    let secs = if ts > 100_000_000_000.0 { ts / 1000.0 } else { ts };
+    chrono::DateTime::from_timestamp(secs as i64, 0)
+        .map(|d| d.to_rfc3339())
+        .unwrap_or_else(|| Utc::now().to_rfc3339())
+}
+
+fn opt_ts(value: Option<&Value>) -> String {
+    match value {
+        Some(Value::String(s)) if !s.trim().is_empty() => s.clone(),
+        Some(Value::Number(n)) => n.as_f64().map(unix_to_rfc3339).unwrap_or_else(|| Utc::now().to_rfc3339()),
+        _ => Utc::now().to_rfc3339(),
+    }
+}
+
+fn chatgpt_content_text(content: Option<&Value>) -> String {
+    content.map(value_text).unwrap_or_default().trim().to_string()
+}
+
+fn chatgpt_conversation(conv: &Value) -> Option<Value> {
+    let mapping = conv.get("mapping")?.as_object()?;
+    let nodes: std::collections::HashMap<String, &Value> = mapping
+        .iter()
+        .map(|(id, node)| (id.clone(), node))
+        .collect();
+
+    let mut cursor = conv
+        .get("current_node")
+        .and_then(|v| v.as_str())
+        .map(str::to_string)
+        .or_else(|| {
+            mapping
+                .iter()
+                .find(|(_, node)| {
+                    let leaf = node
+                        .get("children")
+                        .and_then(|c| c.as_array())
+                        .map(|a| a.is_empty())
+                        .unwrap_or(true);
+                    leaf && node.get("message").map(|m| !m.is_null()).unwrap_or(false)
+                })
+                .map(|(id, _)| id.clone())
+        });
+
+    let mut chain = Vec::new();
+    while let Some(id) = cursor.take() {
+        let Some(node) = nodes.get(&id) else { break };
+        if let Some(message) = node.get("message") {
+            if !message.is_null() {
+                chain.push(message.clone());
+            }
+        }
+        cursor = node
+            .get("parent")
+            .and_then(|p| p.as_str())
+            .map(str::to_string);
+    }
+    chain.reverse();
+
+    let messages: Vec<Value> = chain
+        .into_iter()
+        .filter_map(|m| {
+            let role = m
+                .pointer("/author/role")
+                .and_then(|r| r.as_str())
+                .unwrap_or("user");
+            let content = chatgpt_content_text(m.get("content"));
+            if content.trim().is_empty() {
+                return None;
+            }
+            Some(json!({
+                "role": role,
+                "content": content,
+                "created_at": opt_ts(m.get("create_time")),
+            }))
+        })
+        .collect();
+    if messages.is_empty() {
+        return None;
+    }
+
+    let title = conv
+        .get("title")
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or("ChatGPT conversation")
+        .to_string();
+    Some(json!({
+        "title": title,
+        "model": conv.get("default_model_slug").and_then(|v| v.as_str()).unwrap_or(""),
+        "tools_enabled": false,
+        "created_at": opt_ts(conv.get("create_time").or_else(|| conv.get("created_at"))),
+        "updated_at": opt_ts(conv.get("update_time").or_else(|| conv.get("updated_at"))),
+        "messages": messages,
+        "tool_calls": [],
+    }))
+}
+
+fn claude_role(sender: &str) -> &str {
+    match sender {
+        "human" | "user" => "user",
+        "assistant" => "assistant",
+        "system" => "system",
+        "tool" | "tool_result" => "tool",
+        _ => "user",
+    }
+}
+
+fn claude_conversation(conv: &Value) -> Option<Value> {
+    let raw_messages = conv
+        .get("chat_messages")
+        .or_else(|| conv.get("messages"))
+        .and_then(|m| m.as_array())?;
+    let messages: Vec<Value> = raw_messages
+        .iter()
+        .filter_map(|m| {
+            let sender = m
+                .get("sender")
+                .or_else(|| m.get("role"))
+                .and_then(|v| v.as_str())
+                .unwrap_or("human");
+            let content = value_text(
+                m.get("text")
+                    .or_else(|| m.get("content"))
+                    .or_else(|| m.get("message"))
+                    .unwrap_or(&Value::Null),
+            )
+            .trim()
+            .to_string();
+            if content.is_empty() {
+                return None;
+            }
+            Some(json!({
+                "role": claude_role(sender),
+                "content": content,
+                "created_at": opt_ts(
+                    m.get("created_at")
+                        .or_else(|| m.get("create_time"))
+                        .or_else(|| m.get("timestamp"))
+                ),
+            }))
+        })
+        .collect();
+    if messages.is_empty() {
+        return None;
+    }
+
+    let title = conv
+        .get("name")
+        .or_else(|| conv.get("title"))
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or("Claude conversation")
+        .to_string();
+    Some(json!({
+        "title": title,
+        "model": conv.get("model").and_then(|v| v.as_str()).unwrap_or(""),
+        "tools_enabled": false,
+        "created_at": opt_ts(conv.get("created_at").or_else(|| conv.get("create_time"))),
+        "updated_at": opt_ts(conv.get("updated_at").or_else(|| conv.get("update_time"))),
+        "messages": messages,
+        "tool_calls": [],
+    }))
+}
+
+fn external_conversations(v: &Value) -> Vec<Value> {
+    let items: Vec<&Value> = if let Some(arr) = v.as_array() {
+        arr.iter().collect()
+    } else if let Some(arr) = v.get("conversations").and_then(|c| c.as_array()) {
+        arr.iter().collect()
+    } else {
+        vec![v]
+    };
+    items
+        .into_iter()
+        .filter_map(|c| chatgpt_conversation(c).or_else(|| claude_conversation(c)))
+        .collect()
+}
+
+fn parse_conversation_import(path: &str) -> Result<Vec<Value>, String> {
+    let raw = std::fs::read_to_string(path).map_err(|e| format!("Cannot read file: {}", e))?;
+    let v: Value = serde_json::from_str(&raw).map_err(|e| format!("Invalid JSON: {}", e))?;
+    if v.get("format").and_then(|f| f.as_str()) == Some(EXPORT_FORMAT) {
+        if v.get("kind").and_then(|k| k.as_str()) != Some("conversation") {
+            return Err("This file is not a conversation export".to_string());
+        }
+        return Ok(vec![v.get("data").cloned().unwrap_or(Value::Null)]);
+    }
+    let external = external_conversations(&v);
+    if !external.is_empty() {
+        return Ok(external);
+    }
+    Err("Not an Auralyne, ChatGPT or Claude conversation export".to_string())
+}
+
+// ---------------------------------------------------------------------------
 // Import
 // ---------------------------------------------------------------------------
 
@@ -854,17 +1075,18 @@ fn import_conversation_tx(
 
 #[tauri::command]
 pub async fn import_conversation(path: String, state: State<'_, AppState>) -> Result<i64, String> {
-    let v = parse_export_file(&path)?;
-    let kind = v.get("kind").and_then(|k| k.as_str()).unwrap_or("");
-    if kind != "conversation" {
-        return Err("This file is not a conversation export".to_string());
-    }
-    let data = v.get("data").cloned().unwrap_or(Value::Null);
+    let convs = parse_conversation_import(&path)?;
     let mut conn = state.db.conn.lock().unwrap();
     let tx = conn.transaction().map_err(|e| e.to_string())?;
-    let new_id = import_conversation_tx(&tx, &data, None)?;
+    let mut first_id = None;
+    for conv in &convs {
+        let id = import_conversation_tx(&tx, conv, None)?;
+        if first_id.is_none() {
+            first_id = Some(id);
+        }
+    }
     tx.commit().map_err(|e| e.to_string())?;
-    Ok(new_id)
+    first_id.ok_or_else(|| "No conversations found in file".to_string())
 }
 
 #[tauri::command]

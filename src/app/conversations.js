@@ -647,6 +647,23 @@ export class ConversationsMethods {
         }
     }
 
+    async setConversationTools(conversation, enabled) {
+        try {
+            await conversationService.setToolsEnabled(conversation.id, enabled);
+            conversation.tools_enabled = enabled;
+            this.renderConversationList();
+            if (conversation.id === this.currentConversationId) {
+                notifications.info({
+                    title: t('Tools'),
+                    message: enabled ? t('Tools enabled for this chat') : t('Tools disabled for this chat'),
+                });
+            }
+        } catch (e) {
+            console.error('[CONV] set tools failed:', e);
+            notifications.error({ title: t('Tools'), description: t('Failed to update tools setting: {e}', { e }) });
+        }
+    }
+
     // Picking a model in the global picker is an explicit "use this model"
     // action: drop the open chat's pin so it follows the loaded model
     // instead of switching back to the pinned one on the next send.
@@ -789,6 +806,10 @@ export class ConversationsMethods {
                 notifications.error({ title: t('Stats'), message: String(e) });
             }
         });
+
+        addItem(conversation.tools_enabled ? t('Disable tools for this chat') : t('Enable tools for this chat'), async () => {
+            await this.setConversationTools(conversation, !conversation.tools_enabled);
+        }, false, false, conversation.tools_enabled);
 
         addItem(t('Duplicate chat'), async () => {
             const copyTitle = `${conversation.title || t('Untitled')} (${t('copy')})`;

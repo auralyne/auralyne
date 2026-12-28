@@ -7,6 +7,7 @@ mod memory;
 mod search;
 mod tasks;
 mod settings;
+mod telemetry;
 
 // --- Database ---
 
@@ -957,6 +958,32 @@ impl Database {
              ON component_update_history(component_key, id)",
             [],
         )?;
+
+        // Anonymous opt-in telemetry: single-row consent + frequency gate.
+        // consent_json stays NULL until the user explicitly decides —
+        // NULL is "undecided", never consent.
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS telemetry_state (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                consent_json TEXT,
+                last_sent_at TEXT,
+                updated_at TEXT NOT NULL
+            )",
+            [],
+        )?;
+
+        // Daily usage-time accumulator for the usage_time_bucket metric.
+        // Idempotent column adds, same pattern as the rest of the schema.
+        conn.execute("ALTER TABLE telemetry_state ADD COLUMN usage_day TEXT", [])
+            .ok();
+        conn.execute("ALTER TABLE telemetry_state ADD COLUMN usage_seconds INTEGER DEFAULT 0", [])
+            .ok();
+        // One-time activation ping flag + last sent snapshot (change
+        // detection so identical configs are not re-counted daily).
+        conn.execute("ALTER TABLE telemetry_state ADD COLUMN activation_sent INTEGER NOT NULL DEFAULT 0", [])
+            .ok();
+        conn.execute("ALTER TABLE telemetry_state ADD COLUMN last_metrics_json TEXT", [])
+            .ok();
 
         // FTS5 index over message contents. Workspace isolation is enforced
         // at query time through conversations.workspace_id, so moving a

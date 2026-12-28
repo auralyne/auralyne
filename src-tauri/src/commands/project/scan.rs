@@ -416,18 +416,48 @@ pub(crate) fn scan_directory_recursive(
 
             let size_bytes = Some(metadata.len() as i64);
 
-            // Add file to index — a failed insert must not kill the scan.
-            match db.add_project_file(
-                project_id,
-                &relative_path,
-                &file_name,
-                extension.as_deref(),
-                size_bytes,
-                modified_time.as_deref(),
-                None, // sha256 calculated later if needed
-            ) {
-                Ok(_) => *file_count += 1,
-                Err(e) => println!("[PROJECT] Failed to index {:?}: {}", entry_path, e),
+            // Skip files already indexed — a blind INSERT here used to
+            // duplicate every row on each post-write rescan (there is no
+            // UNIQUE constraint on (project_id, relative_path)). Refresh
+            // size/mtime when they changed, insert only genuinely new files.
+            match db.get_file_by_path(project_id, &relative_path) {
+                Ok(Some(existing)) => {
+                    let needs_update = existing.size_bytes != size_bytes
+                        || existing.modified_time.as_deref() != modified_time.as_deref();
+                    if needs_update {
+                        if let Err(e) = db.update_project_file(
+                            existing.id,
+                            &relative_path,
+                            size_bytes,
+                            modified_time.as_deref(),
+                            None,
+                        ) {
+                            println!(
+                                "[PROJECT] Failed to update index for {:?}: {}",
+                                entry_path, e
+                            );
+                        }
+                    }
+                    *file_count += 1;
+                }
+                Ok(None) => match db.add_project_file(
+                    project_id,
+                    &relative_path,
+                    &file_name,
+                    extension.as_deref(),
+                    size_bytes,
+                    modified_time.as_deref(),
+                    None, // sha256 calculated later if needed
+                ) {
+                    Ok(_) => *file_count += 1,
+                    Err(e) => println!("[PROJECT] Failed to index {:?}: {}", entry_path, e),
+                },
+                Err(e) => {
+                    println!(
+                        "[PROJECT] Failed to lookup {:?} in index: {}",
+                        entry_path, e
+                    );
+                }
             }
         }
     }
