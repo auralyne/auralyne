@@ -626,9 +626,11 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
         llama.register_tool(call_mcp_tool_tool);
 
         // Web tools - available in all modes
+        let current_year = chrono::Datelike::year(&chrono::Local::now());
+        let current_date = chrono::Local::now().format("%Y-%m-%d").to_string();
         let internet_search_tool = crate::core::ToolDefinition {
             name: "internet_search".to_string(),
-            description: "Search the web with DuckDuckGo only. Use it proactively and often — whenever the answer depends on fresh, external or time-sensitive information (news, docs, prices, APIs, anything you are not certain about), search instead of relying on memory. Use precise keywords; for news add the period and country/language when useful. mode=general for websites/docs/reference/technical pages, mode=news for recent press/events/journalism. Set time_range d/w/m/y for freshness or all/omit for no date filter. You may run up to 10 searches per task and should run complementary queries when needed. ALWAYS open 3-5 of the most relevant links using open_webpage, check extraction_status/usable_chars/warnings, and cite only pages actually read. If extraction is empty/partial/failed, say so and lower certainty. NEVER respond based only on search result descriptions.".to_string(),
+            description: format!("Search the web with DuckDuckGo only. Today's real date is {} (year {}). Use this real current date/year for queries and time-sensitive answers — never assume an older year. Use it proactively and often — whenever the answer depends on fresh, external or time-sensitive information (news, docs, prices, APIs, anything you are not certain about), search instead of relying on memory. Use precise keywords; for news add the period and country/language when useful. mode=general for websites/docs/reference/technical pages, mode=news for recent press/events/journalism. Set time_range d/w/m/y for freshness or all/omit for no date filter. You may run up to 10 searches per task and should run complementary queries when needed. ALWAYS open 3-5 of the most relevant links using open_webpage, check extraction_status/usable_chars/warnings, and cite only pages actually read. If extraction is empty/partial/failed, say so and lower certainty. NEVER respond based only on search result descriptions.", current_date, current_year),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {

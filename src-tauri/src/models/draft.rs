@@ -82,7 +82,7 @@ impl DraftFile {
             "--spec-type".to_string(),
             spec_type.to_string(),
             "--spec-draft-n-max".to_string(),
-            "15".to_string(),
+            "4".to_string(),
         ])
     }
 }

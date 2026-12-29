@@ -395,6 +395,48 @@ pub(crate) fn best_nvidia_driver(gpus: &[GpuInfo]) -> Option<(u32, u32)> {
 
 // ---------- Backend preference (machine characterization) ----------
 
+/// Best-effort check for whether the host has the companion ROCm/HIP
+/// runtime libraries needed by non-self-contained `llama.cpp` ROCm builds.
+/// - Windows: `ggml-org`'s `win-rocm-*.zip` omits `hipblas.dll`/`rocblas.dll`,
+///   so check `HIP_PATH`, `ROCM_PATH`, `C:\Program Files\AMD\ROCm\*\bin`, or `PATH`.
+/// - Linux: check `/dev/kfd` (ROCm kernel driver node).
+pub fn has_rocm_runtime() -> bool {
+    #[cfg(windows)]
+    {
+        for var in ["HIP_PATH", "ROCM_PATH"] {
+            if let Ok(val) = std::env::var(var) {
+                let p = std::path::Path::new(&val).join("bin").join("hipblas.dll");
+                if p.is_file() {
+                    return true;
+                }
+            }
+        }
+        if let Ok(entries) = std::fs::read_dir(r"C:\Program Files\AMD\ROCm") {
+            for e in entries.flatten() {
+                if e.path().join("bin").join("hipblas.dll").is_file() {
+                    return true;
+                }
+            }
+        }
+        if let Ok(path_env) = std::env::var("PATH") {
+            for dir in std::env::split_paths(&path_env) {
+                if dir.join("hipblas.dll").is_file() {
+                    return true;
+                }
+            }
+        }
+        false
+    }
+    #[cfg(target_os = "linux")]
+    {
+        std::path::Path::new("/dev/kfd").exists()
+    }
+    #[cfg(not(any(windows, target_os = "linux")))]
+    {
+        false
+    }
+}
+
 /// Ordered backend preference from the GPU inventory:
 /// - macOS → Metal (native) then CPU.
 /// - No usable GPU → CPU only.
@@ -402,8 +444,17 @@ pub(crate) fn best_nvidia_driver(gpus: &[GpuInfo]) -> Option<(u32, u32)> {
 ///   considered when no discrete GPU exists (hybrid laptops: an Intel iGPU
 ///   must not veto CUDA on the NVIDIA dGPU).
 /// - All-NVIDIA pool → CUDA (driver/CC gated per asset), Vulkan, CPU.
-/// - Mixed vendors or AMD/Intel → Vulkan (the only backend driving all), CPU.
+/// - Discrete AMD pool → ROCm (when the host ROCm/HIP runtime is available,
+///   gated by smoke test), Vulkan, CPU.
+/// - Mixed vendors, AMD APUs, or Intel → Vulkan, CPU.
 pub fn backend_preferences(profile: &HardwareProfile) -> Vec<String> {
+    backend_preferences_with_rocm(profile, has_rocm_runtime())
+}
+
+pub(crate) fn backend_preferences_with_rocm(
+    profile: &HardwareProfile,
+    rocm_available: bool,
+) -> Vec<String> {
     let physical: Vec<&GpuInfo> = profile.gpus.iter().filter(|g| !g.is_software).collect();
     match profile.platform.as_str() {
         "macos" => return vec!["metal".into(), "cpu".into()],
@@ -413,7 +464,8 @@ pub fn backend_preferences(profile: &HardwareProfile) -> Vec<String> {
         return vec!["cpu".into()];
     }
     let discrete: Vec<&&GpuInfo> = physical.iter().filter(|g| !g.is_integrated).collect();
-    let pool: Vec<&&GpuInfo> = if discrete.is_empty() {
+    let has_discrete = !discrete.is_empty();
+    let pool: Vec<&&GpuInfo> = if !has_discrete {
         physical.iter().collect()
     } else {
         discrete
@@ -421,9 +473,16 @@ pub fn backend_preferences(profile: &HardwareProfile) -> Vec<String> {
     let vendors: std::collections::HashSet<&str> =
         pool.iter().map(|g| g.vendor.as_str()).collect();
     let has_nvidia = vendors.contains("nvidia");
-    let has_other = vendors.iter().any(|v| *v != "nvidia" && *v != "other");
-    if has_nvidia && !has_other {
+    let has_amd = vendors.contains("amd");
+    let has_other = vendors.iter().any(|v| *v != "nvidia" && *v != "amd" && *v != "other");
+    let has_discrete_amd = has_discrete && has_amd;
+    if has_nvidia && !has_amd && !has_other {
         vec!["cuda".into(), "vulkan".into(), "cpu".into()]
+    } else if has_discrete_amd && !has_nvidia && !has_other && rocm_available {
+        // Discrete AMD GPUs prefer ROCm/HIP when the host has the ROCm/HIP
+        // runtime libraries AND the release passes the smoke test; otherwise
+        // fall back automatically to Vulkan, then CPU.
+        vec!["rocm".into(), "vulkan".into(), "cpu".into()]
     } else {
         vec!["vulkan".into(), "cpu".into()]
     }
@@ -612,6 +671,22 @@ mod tests {
         // AMD APU "Radeon Graphics" with no discrete marker → integrated.
         let p = prof("windows", vec![gpu("amd", "AMD Radeon Graphics", true, None, None)]);
         assert_eq!(p.preferred_backends[0], "vulkan");
+    }
+
+    #[test]
+    fn backend_pref_amd_discrete_prefers_rocm() {
+        let p = prof(
+            "windows",
+            vec![gpu("amd", "AMD Radeon RX 9060 XT", false, None, None)],
+        );
+        assert_eq!(
+            backend_preferences_with_rocm(&p, true),
+            vec!["rocm".to_string(), "vulkan".to_string(), "cpu".to_string()]
+        );
+        assert_eq!(
+            backend_preferences_with_rocm(&p, false),
+            vec!["vulkan".to_string(), "cpu".to_string()]
+        );
     }
 
     #[test]

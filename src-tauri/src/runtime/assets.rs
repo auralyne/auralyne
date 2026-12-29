@@ -16,7 +16,7 @@ pub struct AssetClass {
 
 /// Backends explicitly out of scope per spec.
 const EXCLUDED_BACKENDS: &[&str] = &[
-    "rocm", "hip", "opencl", "sycl", "openvino", "musa", "cuda-arm",
+    "opencl", "sycl", "openvino", "musa", "cuda-arm",
 ];
 
 fn norm_arch(tok: &str) -> Option<&'static str> {
@@ -93,7 +93,17 @@ pub fn classify_asset(name: &str) -> Option<AssetClass> {
                     // handled above via digit check
                 }
             }
-            "vulkan" | "metal" | "cpu" | "opencl" | "sycl" | "rocm" | "hip" | "musa"
+            "rocm" | "hip" => {
+                backend = Some("rocm".to_string());
+                if i + 1 < tokens.len() {
+                    let nxt = tokens[i + 1];
+                    if nxt.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+                        backend_version = nxt.to_string();
+                        i += 1;
+                    }
+                }
+            }
+            "vulkan" | "metal" | "cpu" | "opencl" | "sycl" | "musa"
             | "openvino" | "android" | "ios" => {
                 backend = Some(t.to_string());
             }
@@ -236,10 +246,10 @@ fn score(class: &AssetClass, profile: &HardwareProfile) -> Option<u32> {
             return None;
         }
     }
-    // Base score: earlier preference = higher. Newer CUDA family wins ties.
+    // Base score: earlier preference = higher. Newer CUDA/ROCm family wins ties.
     let mut score = 1000u32.saturating_sub(pos as u32 * 100);
-    if class.backend == "cuda" {
-        // Prefer the newest CUDA major.minor available.
+    if class.backend == "cuda" || class.backend == "rocm" {
+        // Prefer the newest CUDA/ROCm major.minor available.
         score += cuda_version_score(&class.backend_version);
     }
     Some(score)
@@ -248,6 +258,7 @@ fn score(class: &AssetClass, profile: &HardwareProfile) -> Option<u32> {
 pub(crate) fn backend_family(b: &str) -> &str {
     match b {
         "cuda" => "cuda",
+        "rocm" | "hip" => "rocm",
         "vulkan" => "vulkan",
         "metal" => "metal",
         _ => "cpu",
@@ -392,7 +403,18 @@ mod tests {
         assert_eq!(c.platform, "linux");
         assert_eq!(c.backend, "cpu");
 
-        assert!(classify_asset("llama-b7000-bin-ubuntu-rocm-7.2-x64.zip").is_none());
+        let c = classify_asset("llama-b7000-bin-ubuntu-rocm-7.2-x64.zip").unwrap();
+        assert_eq!(c.platform, "linux");
+        assert_eq!(c.arch, "x64");
+        assert_eq!(c.backend, "rocm");
+        assert_eq!(c.backend_version, "7.2");
+
+        let c = classify_asset("llama-b13801-bin-win-rocm-10.0-x64.zip").unwrap();
+        assert_eq!(c.platform, "windows");
+        assert_eq!(c.arch, "x64");
+        assert_eq!(c.backend, "rocm");
+        assert_eq!(c.backend_version, "10.0");
+
         assert!(classify_asset("llama-b7000-src.zip").is_none());
         assert!(classify_asset("llama-b7000-bin-android-arm64.zip").is_none());
     }

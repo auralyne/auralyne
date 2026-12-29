@@ -116,6 +116,11 @@ pub fn query_llama_devices(server_path: &Path) -> Vec<LlamaDevice> {
     }
 
     let mut cmd = std::process::Command::new(server_path);
+    // Pin cwd to the llama-server binary directory so Windows loads
+    // matching backend DLLs from the same build during --list-devices.
+    if let Some(bin_dir) = server_path.parent() {
+        cmd.current_dir(bin_dir);
+    }
     cmd.arg("--list-devices");
     crate::core::shell::no_console(&mut cmd);
     let output = cmd.output();
@@ -246,11 +251,18 @@ fn match_nvidia_rows(gpus: &[GpuInfo], rows: &[NvidiaRow]) -> HashMap<u32, Nvidi
 }
 
 /// Map each LlamaDevice to a DXGI GPU index (name-based, best effort).
+///
+/// Tracks usage *per backend family* (e.g. `("rocm", 0)` vs `("vulkan", 0)`)
+/// so a single physical GPU exposed by multiple backends (e.g. both `ROCm0`
+/// and `Vulkan0` on AMD) keeps every backend entry for selection & fallback,
+/// while duplicate GPUs within the same backend still map 1:1.
 fn match_llama_devices(gpus: &[GpuInfo], llama_devs: &[LlamaDevice]) -> Vec<Option<u32>> {
-    let mut used: Vec<bool> = vec![false; gpus.len()];
+    let mut used_per_backend: std::collections::HashSet<(String, usize)> =
+        std::collections::HashSet::new();
     llama_devs
         .iter()
         .map(|dev| {
+            let backend_key = dev.backend.to_lowercase();
             // llama description first, then the device name itself
             let name = if dev.description.is_empty() {
                 dev.name.clone()
@@ -259,8 +271,7 @@ fn match_llama_devices(gpus: &[GpuInfo], llama_devs: &[LlamaDevice]) -> Vec<Opti
             };
             if let Some(idx) = match_gpu_by_name(&name, gpus) {
                 if let Some(pos) = gpus.iter().position(|g| g.index == idx) {
-                    if !used[pos] {
-                        used[pos] = true;
+                    if used_per_backend.insert((backend_key.clone(), pos)) {
                         return Some(idx);
                     }
                 }
@@ -269,7 +280,7 @@ fn match_llama_devices(gpus: &[GpuInfo], llama_devs: &[LlamaDevice]) -> Vec<Opti
             let needle = name.to_lowercase();
             let mut best: Option<usize> = None;
             for (i, gpu) in gpus.iter().enumerate() {
-                if used[i] || gpu.is_software {
+                if gpu.is_software || used_per_backend.contains(&(backend_key.clone(), i)) {
                     continue;
                 }
                 let hay = gpu.name.to_lowercase();
@@ -279,7 +290,7 @@ fn match_llama_devices(gpus: &[GpuInfo], llama_devs: &[LlamaDevice]) -> Vec<Opti
                 }
             }
             best.map(|i| {
-                used[i] = true;
+                used_per_backend.insert((backend_key, i));
                 gpus[i].index
             })
         })
@@ -460,4 +471,53 @@ pub fn dynamic_stats() -> Vec<crate::gpu::types::GpuDynamicStats> {
             }
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_list_devices_handles_rocm_and_vulkan() {
+        let out = "Available devices:\n  ROCm0: AMD Radeon RX 9060 XT (16304 MiB, 16154 MiB free)\n  Vulkan0: AMD Radeon RX 9060 XT (16304 MiB, 15443 MiB free)\n";
+        let devs = parse_list_devices(out);
+        assert_eq!(devs.len(), 2);
+        assert_eq!(devs[0].name, "ROCm0");
+        assert_eq!(devs[0].backend, "ROCm");
+        assert_eq!(devs[1].name, "Vulkan0");
+        assert_eq!(devs[1].backend, "Vulkan");
+    }
+
+    #[test]
+    fn match_llama_devices_keeps_multiple_backends_for_same_gpu() {
+        let gpus = vec![GpuInfo {
+            index: 0,
+            name: "AMD Radeon RX 9060 XT".into(),
+            vendor: "AMD".into(),
+            vendor_id: 0x1002,
+            device_id: 0,
+            is_software: false,
+            dedicated_memory_bytes: 16 * 1024 * 1024 * 1024,
+            dedicated_system_memory_bytes: 0,
+            shared_memory_bytes: 0,
+        }];
+        let llama_devs = vec![
+            LlamaDevice {
+                name: "ROCm0".into(),
+                description: "AMD Radeon RX 9060 XT".into(),
+                backend: "ROCm".into(),
+                total_memory_bytes: Some(16304 * 1024 * 1024),
+                free_memory_bytes: Some(16154 * 1024 * 1024),
+            },
+            LlamaDevice {
+                name: "Vulkan0".into(),
+                description: "AMD Radeon RX 9060 XT".into(),
+                backend: "Vulkan".into(),
+                total_memory_bytes: Some(16304 * 1024 * 1024),
+                free_memory_bytes: Some(15443 * 1024 * 1024),
+            },
+        ];
+        let matches = match_llama_devices(&gpus, &llama_devs);
+        assert_eq!(matches, vec![Some(0), Some(0)]);
+    }
 }

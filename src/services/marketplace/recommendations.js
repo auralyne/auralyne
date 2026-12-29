@@ -94,14 +94,15 @@ export function topRecommended(discover) {
         if (q?.total_bytes) return q.total_bytes;
         return m.total_params_b ? m.total_params_b * 0.62 * GB : null;
     };
-    // Generalist/coder picks should stretch the GPU: Q4_K_M size
-    // within [-6 GB, +4 GB] of dedicated VRAM — the backend then
-    // picks a quant adaptation leaving ≥2.5 GB VRAM free.
+    // Generalist/coder picks should stretch the GPU: dense models stay
+    // near dedicated VRAM ([-6 GB, +6 GB]), while low-active MoE models
+    // can exceed VRAM comfortably via --n-cpu-moe + --moe-cache-mib.
     const inWindow = (m) => {
         if (!vramBytes) return true; // no GPU → size window meaningless
         const s = q4kmBytes(m);
         if (!s) return true; // unknown size → don't penalize
-        return s >= vramBytes - 6 * GB && s <= vramBytes + 4 * GB;
+        const upperPad = m?.is_moe ? 10 * GB : 6 * GB;
+        return s >= vramBytes - 6 * GB && s <= vramBytes + upperPad;
     };
 
     // "Fast" = MoE when the GPU has ≥12 GB VRAM (speed comes from

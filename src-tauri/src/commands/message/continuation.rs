@@ -17,6 +17,8 @@ pub(crate) struct TurnMetrics {
     pub prompt_eval_ms: f64,
     pub eval_ms: f64,
     pub total_time_ms: f64,
+    pub draft_n: i64,
+    pub draft_n_accepted: i64,
     pub calls: u32,
 }
 
@@ -193,6 +195,8 @@ pub(crate) async fn generate_continuous_response(
                     metrics.prompt_eval_ms += s.prompt_eval_time_ms;
                     metrics.eval_ms += s.eval_time_ms;
                     metrics.total_time_ms += s.total_time_ms;
+                    metrics.draft_n += s.draft_n as i64;
+                    metrics.draft_n_accepted += s.draft_n_accepted as i64;
                     metrics.calls += 1;
                 }
                 content.push_str(&segment_content);
@@ -339,6 +343,8 @@ pub(crate) fn record_turn_metric(
             .as_ref()
             .map(|r| (r.chars().count() / 4) as i32)
             .unwrap_or(0),
+        draft_n: m.draft_n as i32,
+        draft_n_accepted: m.draft_n_accepted as i32,
         status: status.to_string(),
     };
     if let Err(e) = state.db.as_ref().record_inference_metric(&metric) {

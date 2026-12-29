@@ -563,6 +563,17 @@ impl Database {
             [],
         )
         .ok();
+        // Speculative decoding acceptance telemetry (MTP / DFlash).
+        conn.execute(
+            "ALTER TABLE inference_metrics ADD COLUMN draft_n INTEGER DEFAULT 0",
+            [],
+        )
+        .ok();
+        conn.execute(
+            "ALTER TABLE inference_metrics ADD COLUMN draft_n_accepted INTEGER DEFAULT 0",
+            [],
+        )
+        .ok();
 
         // Projects table for project mode
         conn.execute(

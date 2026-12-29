@@ -16,6 +16,12 @@ pub struct DuckDuckGoSearchRequest {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DuckDuckGoSearchResult {
     pub query: String,
+    #[serde(default)]
+    pub current_date: String,
+    #[serde(default)]
+    pub current_year: i32,
+    #[serde(default)]
+    pub searched_at: String,
     pub results: Vec<DuckDuckGoSearchItem>,
     pub total_results: usize,
     pub search_time_ms: Option<u64>,

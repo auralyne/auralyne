@@ -307,8 +307,9 @@ impl Database {
         conn.execute(
             "INSERT INTO inference_metrics
              (model_name, conversation_id, prompt_tokens, generated_tokens,
-              prompt_eval_ms, eval_ms, total_time_ms, reasoning_tokens, status, created_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+              prompt_eval_ms, eval_ms, total_time_ms, reasoning_tokens,
+              draft_n, draft_n_accepted, status, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
             params![
                 &metric.model_name,
                 metric.conversation_id,
@@ -318,6 +319,8 @@ impl Database {
                 metric.eval_ms,
                 metric.total_time_ms,
                 metric.reasoning_tokens,
+                metric.draft_n,
+                metric.draft_n_accepted,
                 &metric.status,
                 now,
             ],

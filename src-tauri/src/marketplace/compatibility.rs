@@ -112,41 +112,42 @@ pub fn evaluate_with_params(
 /// Context cap for compatibility estimates. Catalog `context_length`
 /// is the model MAX (Qwen4 advertises 1M) — evaluating KV cache at max
 /// context inflates the estimate by tens of GB and marks every quant
-/// incompatible. Compatibility answers "does it run at a sane working
-/// context", not "at max context".
-const COMPAT_CTX_CAP: u64 = 32_768;
+/// incompatible. Compatibility answers "does it run at a realistic
+/// working context" (64k for modern coding/agentic models), not at max.
+const COMPAT_CTX_CAP: u64 = 65_536;
 
 /// Evaluate all quantizations of a model in place.
 pub fn evaluate_model(hw: &HardwareSnapshot, model: &mut MarketplaceModel, ctx: Option<u64>) {
     let params = model.total_params_b;
     let eff_ctx = ctx
         .or(model.context_length.map(|c| c.min(COMPAT_CTX_CAP)))
-        .or(Some(8192));
+        .or(Some(16_384));
     for q in &mut model.quantizations {
         q.compatibility = Some(evaluate_with_params(hw, q, eff_ctx, params));
     }
 
-    // MoE partial offload is genuinely fast: each token only computes
-    // the active experts (~a few B params), so weights spilled to RAM
-    // cost far less than for a dense model. On ≥15 GB VRAM a
-    // low-active-parameter MoE at "gpu_partial" is an Excellent
-    // daily-driver experience, not a compromise — upgrade the verdict
-    // (estimate/senario are kept so downstream headroom rules still
-    // see the real memory picture).
+    // MoE partial offload with `--n-cpu-moe` + `--moe-cache-mib` is
+    // genuinely fast when spilled experts stay in actual system RAM
+    // (never counting Windows shared-VRAM paging). On >=15 GB VRAM a
+    // low-active-parameter MoE whose RAM spill fits in `usable_ram` is
+    // an Excellent daily-driver experience, not a compromise.
     let vram_total: u64 = hw.gpus.iter().map(|g| g.effective_vram_bytes()).sum();
+    let ram_usable = usable_ram(hw);
     let moe_fast = model.is_moe
         && vram_total >= 15_000_000_000
         && model.active_params_b.map(|a| a <= 5.0).unwrap_or(false);
     if moe_fast {
         for q in &mut model.quantizations {
             if let Some(c) = &mut q.compatibility {
+                let spill = c.estimate.weights_bytes.saturating_sub(vram_total);
                 if c.level == CompatLevel::Compatible
                     && c.estimate.best_scenario == "gpu_partial"
-                    && c.estimate.weights_bytes <= vram_total + 6_000_000_000
+                    && spill <= ram_usable
+                    && c.estimate.weights_bytes <= vram_total + 8_000_000_000
                 {
                     c.level = CompatLevel::Excellent;
                     c.reasons.push(format!(
-                        "MoE : ~{:.1}B paramètres actifs seulement — le reste en RAM reste rapide",
+                        "MoE : ~{:.1}B paramètres actifs — cache MoE + offload RAM fluide",
                         model.active_params_b.unwrap_or(0.0)
                     ));
                 }

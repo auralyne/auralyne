@@ -104,7 +104,11 @@ pub(crate) const LLAMA_CORS_ORIGINS: &str = "http://localhost:1420,http://127.0.
 /// llama.cpp args implementing an Auralyne fit plan: llama.cpp's own
 /// --fit is disabled and explicit device/layer placement is pinned
 /// instead, so Auralyne alone decides context size and GPU offload.
-pub(crate) fn managed_fit_args(fit: &crate::gpu::fit::FitComputation) -> Vec<String> {
+pub(crate) fn managed_fit_args(
+    fit: &crate::gpu::fit::FitComputation,
+    supports_moe_cache: bool,
+    supports_moe_host: bool,
+) -> Vec<String> {
     if fit.cpu_only {
         return Vec::new();
     }
@@ -130,6 +134,14 @@ pub(crate) fn managed_fit_args(fit: &crate::gpu::fit::FitComputation) -> Vec<Str
     if fit.n_cpu_moe > 0 {
         a.push("--n-cpu-moe".to_string());
         a.push(fit.n_cpu_moe.to_string());
+        if supports_moe_cache && fit.moe_cache_mib > 0 {
+            a.push("--moe-cache-mib".to_string());
+            a.push(fit.moe_cache_mib.to_string());
+            if supports_moe_host && fit.moe_cache_host_mib > 0 {
+                a.push("--moe-cache-host-mib".to_string());
+                a.push(fit.moe_cache_host_mib.to_string());
+            }
+        }
     }
     a
 }

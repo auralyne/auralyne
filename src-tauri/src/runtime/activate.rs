@@ -67,9 +67,31 @@ fn run_probe_timeout(server: &Path, arg: &str, timeout_secs: u64) -> Result<Stri
 ///    whose DLLs are missing or incompatible. Builds that don't know the
 ///    flag fall back to the --version result only.
 pub fn smoke_test(server: &Path) -> Result<(), String> {
+    smoke_test_for_backend(server, "unknown")
+}
+
+/// Strengthened smoke test for a specific backend:
+/// 1. `llama-server --version` must exit 0.
+/// 2. `llama-server --list-devices` must exit 0 AND, for GPU backends
+///    (`rocm` / `cuda` / `vulkan` / `metal`), must expose at least one
+///    real device (catches broken ROCm/CUDA DLL packs that exit 0 with
+///    "Available devices: (none)").
+pub fn smoke_test_for_backend(server: &Path, backend: &str) -> Result<(), String> {
     run_probe(server, "--version")?;
     match run_probe(server, "--list-devices") {
-        Ok(_) => Ok(()),
+        Ok(out) => {
+            let bf = super::assets::backend_family(backend);
+            if matches!(bf, "rocm" | "cuda" | "vulkan") {
+                let devs = crate::gpu::detection::parse_list_devices(&out);
+                if devs.is_empty() {
+                    return Err(format!(
+                        "{} runtime reported no usable GPU devices",
+                        backend
+                    ));
+                }
+            }
+            Ok(())
+        }
         Err(e) => {
             let lower = e.to_lowercase();
             if lower.contains("unknown")
@@ -153,7 +175,7 @@ pub fn activate_pending(paths: &RuntimePaths) -> Result<bool, String> {
     let server = install::find_server_in(&paths.pending)
         .ok_or_else(|| "pending runtime has no llama-server binary".to_string())?;
 
-    if let Err(e) = smoke_test(&server) {
+    if let Err(e) = smoke_test_for_backend(&server, &meta.backend) {
         crate::logging::log_error_backend(&format!(
             "[Runtime] pending {} failed smoke test: {} — keeping current runtime",
             meta.tag, e

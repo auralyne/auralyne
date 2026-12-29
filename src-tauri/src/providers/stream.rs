@@ -252,6 +252,8 @@ where
                     prompt_eval_time_ms: usage.prompt_eval_time_ms,
                     eval_time_ms: usage.eval_time_ms,
                     total_time_ms: usage.total_time_ms,
+                    draft_n: 0,
+                    draft_n_accepted: 0,
                 });
             }
             NormalizedEvent::Error(msg) => {

@@ -28,8 +28,12 @@ pub async fn duckduckgo_search(
 
     let total_results = items.len();
     let search_time_ms = Some(start_time.elapsed().as_millis() as u64);
+    let now_local = chrono::Local::now();
     let result = DuckDuckGoSearchResult {
         query: request.query.clone(),
+        current_date: now_local.format("%Y-%m-%d").to_string(),
+        current_year: chrono::Datelike::year(&now_local),
+        searched_at: now_local.to_rfc3339(),
         results: items,
         total_results,
         search_time_ms,

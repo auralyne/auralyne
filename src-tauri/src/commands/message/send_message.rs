@@ -1126,9 +1126,16 @@ Tools are DISABLED for this conversation: you cannot read files, run commands, s
         }),
     );
 
-    // Get context length from current config (needed for context management)
-    let context_length = state.current_config.lock().await.context_length;
-    println!("[CONTEXT] Model context length: {}", context_length);
+    // Get context length from current config (needed for context management).
+    // 0 means "Auto" (no user-pinned cap): resolve against MAX_FIT_CTX so
+    // pre-spawn context budgeting never computes a 0-token history budget.
+    let raw_context_length = state.current_config.lock().await.context_length;
+    let context_length = if raw_context_length == 0 {
+        crate::gpu::fit::MAX_FIT_CTX
+    } else {
+        raw_context_length
+    };
+    println!("[CONTEXT] Model context length: {} (raw={})", context_length, raw_context_length);
 
     // Reserve space for output
     const RESERVE_FOR_OUTPUT: usize = 2048; // Tokens reserved for model response

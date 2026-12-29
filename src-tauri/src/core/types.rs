@@ -338,6 +338,10 @@ pub struct GenerationStats {
     pub prompt_eval_time_ms: f64,
     pub eval_time_ms: f64,
     pub total_time_ms: f64,
+    #[serde(default)]
+    pub draft_n: i32,
+    #[serde(default)]
+    pub draft_n_accepted: i32,
 }
 
 /// One recorded inference session (per generate_stream completion).
@@ -354,6 +358,12 @@ pub struct InferenceMetric {
     /// split them out, so this is derived from the reasoning text length.
     #[serde(default)]
     pub reasoning_tokens: i32,
+    /// Speculative decoding draft tokens proposed (MTP / DFlash).
+    #[serde(default)]
+    pub draft_n: i32,
+    /// Speculative decoding draft tokens accepted.
+    #[serde(default)]
+    pub draft_n_accepted: i32,
     /// "completed" | "cancelled" | "truncated" | "error"
     pub status: String,
 }

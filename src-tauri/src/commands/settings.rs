@@ -456,10 +456,13 @@ pub async fn set_vision_enabled(
             // waiting ensure_server_running spawned another one: the
             // repeated VRAM unload/reload the user saw.
             let _guard = llama.server_start_lock.lock().await;
+            // Fast-skip when we have no spawned llama-server process — avoids
+            // blocking `state.llama.lock()` on loopback HTTP /health timeouts
+            // (vision sync fires multiple times on model switch).
+            if llama.server_process.lock().await.is_none() {
+                return;
+            }
             if !llama.health_check().await.unwrap_or(false) {
-                // Server down (or an in-flight spawn just died): the next
-                // send spawns lazily and reads the CURRENT vision_enabled
-                // flag — nothing to restart here.
                 return;
             }
             // Server is up: restart only when /props modalities disagree
@@ -507,7 +510,7 @@ pub async fn set_vision_enabled(
                 if want { "attach" } else { "detach" }
             );
             let _ = llama.stop_server().await;
-            if let Err(e) = llama.start_server_monitored_inner(&model_name, 0).await {
+            if let Err(e) = llama.start_server_monitored_inner(&model_name, 0, None).await {
                 crate::logging::log_error_backend(&format!(
                     "[Settings] vision toggle server reload failed: {}",
                     e
@@ -579,9 +582,13 @@ pub async fn set_mtp_enabled(
             // vision sync above — the old code stopped the server outside
             // the lock and could kill a spawn still loading).
             let _guard = llama.server_start_lock.lock().await;
+            // Fast-skip when we have no spawned llama-server process — avoids
+            // blocking `state.llama.lock()` on loopback HTTP /health timeouts
+            // (vision sync fires multiple times on model switch).
+            if llama.server_process.lock().await.is_none() {
+                return;
+            }
             if !llama.health_check().await.unwrap_or(false) {
-                // Server down: the next lazy spawn reads the CURRENT
-                // mtp_enabled flag — nothing to restart here.
                 return;
             }
             // Coalesce rapid toggles: re-read the desired state and the
@@ -615,7 +622,7 @@ pub async fn set_mtp_enabled(
                 return;
             }
             let _ = llama.stop_server().await;
-            if let Err(e) = llama.start_server_monitored_inner(&model_name, 0).await {
+            if let Err(e) = llama.start_server_monitored_inner(&model_name, 0, None).await {
                 crate::logging::log_error_backend(&format!(
                     "[Settings] mtp toggle server reload failed: {}",
                     e

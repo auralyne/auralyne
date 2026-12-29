@@ -87,6 +87,15 @@ pub struct FitComputation {
     /// CPU RAM (--n-cpu-moe N). -1 = no MoE offload. All other tensors —
     /// including the remaining layers' experts — go to the GPU.
     pub n_cpu_moe: i32,
+    /// Optional GPU LRU cache in MiB for CPU-resident MoE experts
+    /// (--moe-cache-mib). 0 = disabled (or unsupported by the runtime).
+    pub moe_cache_mib: u32,
+    /// Optional host-RAM tier in MiB between the GPU MoE cache and the
+    /// model files (--moe-cache-host-mib), for CPU-resident experts when
+    /// they do not fit in RAM. Without it the OS page cache is the only
+    /// tier and hot experts get evicted under pressure — measured ~7x
+    /// slower decode on a 16 GB RAM machine. 0 = disabled.
+    pub moe_cache_host_mib: u32,
     /// True when anything differs from "all layers + requested ctx on GPU".
     pub needs_fit: bool,
     /// Everything (weights + mmproj + KV + buffers) fits on the GPUs.
@@ -331,6 +340,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             ctx_reduced: false,
             partial_offload: false,
             n_cpu_moe: -1,
+            moe_cache_mib: 0,
+            moe_cache_host_mib: 0,
             needs_fit: false,
             fits_on_gpu: false,
             cpu_only: true,
@@ -366,19 +377,17 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         }
     }
 
-    // ---- Phase A2: MoE models — fill VRAM with expert layers ----
+    // ---- Phase A2: MoE models — fill VRAM with expert layers + LRU cache ----
     // When no context fits ALL weights, --n-cpu-moe beats layer-splitting
     // for MoE: every layer's attention/router/dense FFN still runs on the
     // GPU, and only a PREFIX of layers keeps its expert FFN weights in CPU
-    // RAM. We size N so the GPU-resident share (dense + remaining experts
-    // + mmproj + KV + buffers) fits the budget — the larger the requested
-    // context, the fewer expert layers fit, but the plan adapts.
+    // RAM. When the runtime supports --moe-cache-mib, reserve a bounded
+    // GPU LRU cache inside the VRAM budget so hot CPU-resident experts run
+    // on the GPU instead of hammering single-channel system RAM.
     //
-    // Qwen4 is exempt: its engram table already streams from SSD and the
-    // product contract is "weights on GPU only" — expert weights are
-    // never deliberately parked in CPU RAM. Phase B (max GPU layers, or
-    // a full-offload attempt when within oversubscription range) applies.
-    if phase_a_ctx.is_none() && req.ngl_locked.is_none() && !is_qwen4 {
+    // Qwen4 is NO LONGER exempt: keeping Qwen4 inside real dedicated VRAM
+    // + system RAM prevents silent shared-VRAM spilling (15 tok/s).
+    if phase_a_ctx.is_none() && req.ngl_locked.is_none() {
         if let Some(dense_gpu) =
             dims.as_ref().and_then(|d| moe_gpu_weights_bytes(d, weights_bytes))
         {
@@ -399,16 +408,58 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                         if fixed > budget {
                             continue; // even the dense stack doesn't fit — Phase B
                         }
-                        // 10% safety margin on the expert share: estimates
-                        // are best-effort and an OOM retry is costly.
+                        // Reserve ~10% safety margin on remaining VRAM, then
+                        // split headroom between static GPU expert layers and
+                        // a bounded LRU cache (--moe-cache-mib) when experts
+                        // spill to CPU RAM.
                         let avail = budget.saturating_sub(fixed) * 9 / 10;
-                        let gpu_expert_layers = (avail / per_layer_expert).min(layers);
+                        let max_static_layers = (avail / per_layer_expert).min(layers);
+                        let (gpu_expert_layers, moe_cache_mib) = if max_static_layers < layers {
+                            // Keep a realistic LRU cache slice (20–30% of
+                            // remaining VRAM, 512–4096 MiB) for hot experts
+                            // in the CPU-resident prefix.
+                            let target_cache = (avail / 4)
+                                .clamp(512 * 1024 * 1024, 4096 * 1024 * 1024)
+                                .min(avail);
+                            let static_budget = avail.saturating_sub(target_cache);
+                            let static_layers = (static_budget / per_layer_expert).min(layers);
+                            let leftover = avail.saturating_sub(static_layers * per_layer_expert);
+                            let cache_mib = ((leftover / (1024 * 1024)) / 256 * 256)
+                                .min(12288) as u32;
+                            (static_layers, cache_mib)
+                        } else {
+                            (max_static_layers, 0)
+                        };
                         let n_cpu = layers.saturating_sub(gpu_expert_layers) as i32;
+                        // Host RAM tier: only when the CPU-resident experts
+                        // exceed usable RAM — below that the OS page cache
+                        // already keeps them resident and a dedicated tier
+                        // would just steal memory from the weights.
+                        let cpu_expert_bytes =
+                            per_layer_expert.saturating_mul(n_cpu.max(0) as u64);
+                        let moe_cache_host_mib = if n_cpu > 0
+                            && moe_cache_mib > 0
+                            && cpu_expert_bytes > ram_usable
+                        {
+                            // ~75% of currently-free RAM, bounded: enough to
+                            // pin the hot expert working set without starving
+                            // the pageable weight pages. Hard-capped at 4 GiB:
+                            // the tier is allocated through the GPU driver's
+                            // pinned-memory path and multi-GiB tiers crash
+                            // amdvlk under prompt-eval pressure (verified on
+                            // RX 7900 XTX + 16 GB RAM).
+                            ((avail_ram / 4 * 3) / (1024 * 1024))
+                                .clamp(1024, 4096) as u32
+                        } else {
+                            0
+                        };
                         println!(
-                            "[FIT] MoE plan: {:.1}GiB dense + {} expert layers on GPU, {} layers' experts on CPU",
+                            "[FIT] MoE plan: {:.1}GiB dense + {} expert layers on GPU, {} layers' experts on CPU, moe_cache={} MiB, host_tier={} MiB",
                             dense_gpu as f64 / 1073741824.0,
                             gpu_expert_layers,
                             n_cpu,
+                            moe_cache_mib,
+                            moe_cache_host_mib,
                         );
                         return FitComputation {
                             ctx_size: ctx,
@@ -426,6 +477,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             ctx_reduced: ctx < requested_ctx,
                             partial_offload: false,
                             n_cpu_moe: n_cpu,
+                            moe_cache_mib,
+                            moe_cache_host_mib,
                             needs_fit: true,
                             fits_on_gpu: false,
                             cpu_only: false,
@@ -471,19 +524,10 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                     .saturating_add(compute_bytes),
             );
             let overshoot = gpu_weights.saturating_sub(avail);
-            if is_qwen4 {
-                // Qwen4 gets a much wider band (~25% oversubscription): its
-                // weights are GPU-only by contract and Vulkan can spill
-                // into shared GPU memory, so a near-fit is worth a real
-                // full-offload attempt. The OOM retry shrinks the budget
-                // until the plan falls back to the partial below.
-                overshoot <= avail / 4
-            } else {
-                // ~3% of the weight footprint: covers estimator slop
-                // (compute buffers, allocator granularity) without turning
-                // the borderline into a coin flip.
-                overshoot <= weights_bytes / 33
-            }
+            // ~3% of the weight footprint: covers estimator slop (compute
+            // buffers, allocator granularity) without turning borderline
+            // plans into silent shared-VRAM spilling (even for Qwen4).
+            overshoot <= weights_bytes / 33
         })
     } else {
         None
@@ -522,6 +566,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             ctx_reduced: ctx_final < requested_ctx,
             partial_offload: false,
             n_cpu_moe: -1,
+            moe_cache_mib: 0,
+            moe_cache_host_mib: 0,
             needs_fit: ctx_final < requested_ctx,
             fits_on_gpu: exact,
             cpu_only: false,
@@ -596,6 +642,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         ctx_reduced,
         partial_offload: partial,
         n_cpu_moe: -1,
+        moe_cache_mib: 0,
+        moe_cache_host_mib: 0,
         needs_fit: ctx_reduced || partial,
         fits_on_gpu: false,
         cpu_only: false,

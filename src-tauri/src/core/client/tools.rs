@@ -150,7 +150,7 @@ impl LlamaClient {
         );
         self.fit_budget_milli
             .store(1000, std::sync::atomic::Ordering::Relaxed);
-        self.start_server_monitored_inner(&current_model_name, 0)
+        self.start_server_monitored_inner(&current_model_name, 0, None)
             .await
     }
 

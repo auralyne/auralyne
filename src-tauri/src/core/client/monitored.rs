@@ -11,13 +11,14 @@ impl LlamaClient {
         println!("[LLAMA] server_start_lock acquired model={}", model_name);
         self.fit_budget_milli
             .store(1000, std::sync::atomic::Ordering::Relaxed);
-        self.start_server_monitored_inner(model_name, 0).await
+        self.start_server_monitored_inner(model_name, 0, None).await
     }
 
     pub(crate) async fn start_server_monitored_inner(
         &self,
         model_name: &str,
         oom_retries: u32,
+        fallback_device_override: Option<String>,
     ) -> Result<()> {
         // Reset runtime stats: each server start is a new session
         {
@@ -100,6 +101,9 @@ impl LlamaClient {
                     ready_secs,
                     oom_retries,
                     false,
+                    None,
+                    None,
+                    None,
                     Arc::new(std::sync::atomic::AtomicBool::new(false)),
                     Arc::new(TokioMutex::new(false)),
                     Arc::new(TokioMutex::new(Vec::new())),
@@ -177,32 +181,77 @@ impl LlamaClient {
             None
         };
 
-        // Speculative-decoding draft head (dflash…): discovered next to
-        // the model like mmproj, gated by the same MTP toggle. Resolved
-        // once here so the fit computation (its VRAM/RAM cost) and the
-        // spawn args below see the same file. `draft_args` is None when
-        // the draft family is unsupported or the runtime lacks -md.
-        let draft_sel = if self.mtp_enabled {
+        // Speculative decoding capability probe:
+        //   1. Embedded NextN/MTP head (zero extra VRAM, exact verification).
+        //   2. External draft head (dflash-*.gguf…) next to the model —
+        //      only considered when no embedded MTP head is available, so a
+        //      multi-GB external draft never steals VRAM from a model that
+        //      already has built-in MTP.
+        let has_embedded_mtp = self.mtp_enabled
+            && crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
+                .unwrap_or(0)
+                > 0
+            && server_supports_flags(&server_path_abs, &["--spec-type", "draft-mtp"]);
+        let draft_sel = if self.mtp_enabled && !has_embedded_mtp {
             crate::models::draft::select_draft(&model_path_abs)
         } else {
             None
         };
-        let draft_args = draft_sel
+        let mut draft_args = draft_sel
             .as_ref()
             .and_then(|d| d.launch_args(&server_path_abs));
+
+        // If an external draft head is large enough to force partial CPU
+        // offload (while the model itself could stay closer to full GPU),
+        // drop the draft automatically so it doesn't destroy prompt/decode
+        // speed on VRAM-constrained GPUs.
+        if let Some(ref d) = draft_sel {
+            if draft_args.is_some() {
+                if let Some(fit_with_draft) = self.compute_managed_fit(
+                    &model_path_abs,
+                    mmproj_sel.as_ref(),
+                    Some(d),
+                ) {
+                    if fit_with_draft.partial_offload || fit_with_draft.n_cpu_moe > 0 {
+                        if let Some(fit_without_draft) = self.compute_managed_fit(
+                            &model_path_abs,
+                            mmproj_sel.as_ref(),
+                            None,
+                        ) {
+                            if fit_without_draft.fits_on_gpu
+                                || fit_without_draft.gpu_layers > fit_with_draft.gpu_layers
+                            {
+                                println!(
+                                    "[MTP] Skipping external draft {} ({:.2} GiB): would force extra offload on this GPU",
+                                    d.file_name,
+                                    d.size_bytes as f64 / 1073741824.0
+                                );
+                                draft_args = None;
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         // Auralyne-managed fit: no explicit GPU placement and the user has
         // not declined auto-fit -> compute our own context/layer plan and
         // disable llama.cpp --fit.
         println!("[LLAMA] pre-spawn: computing managed fit");
         let mut fit_args: Vec<String> = Vec::new();
-        if let Some(fit) = self.compute_managed_fit(
+        let mut active_device: Option<String> = None;
+        if let Some(mut fit) = self.compute_managed_fit(
             &model_path_abs,
             mmproj_sel.as_ref(),
             draft_sel.as_ref().filter(|_| draft_args.is_some()),
         ) {
+            if let Some(ref ov) = fallback_device_override {
+                println!("[GPU] Applying backend fallback override: {}", ov);
+                fit.device_names = vec![ov.clone()];
+                fit.tensor_split.clear();
+            }
             let fit_line = format!(
-                "[FIT] ctx {} -> {}, gpu_layers {}, budget={:.1}GiB weights={:.1}GiB kv={:.1}GiB, fits_on_gpu={}, partial={}, cpu_moe_layers={}, needs_fit={}",
+                "[FIT] ctx {} -> {}, gpu_layers {}, budget={:.1}GiB weights={:.1}GiB kv={:.1}GiB, fits_on_gpu={}, partial={}, cpu_moe_layers={}, moe_cache_mib={}, needs_fit={}",
                 self.config.context_length,
                 fit.ctx_size,
                 fit.gpu_layers,
@@ -212,13 +261,21 @@ impl LlamaClient {
                 fit.fits_on_gpu,
                 fit.partial_offload,
                 fit.n_cpu_moe,
+                fit.moe_cache_mib,
                 fit.needs_fit
             );
             println!("{}", fit_line);
             crate::logging::log_info_backend(&fit_line);
             ctx_size = fit.ctx_size;
             effective_ngl = fit.gpu_layers;
-            fit_args = managed_fit_args(&fit);
+            active_device = fit.device_names.first().cloned();
+            let supports_moe_cache = fit.n_cpu_moe > 0
+                && fit.moe_cache_mib > 0
+                && server_supports_flags(&server_path_abs, &["--moe-cache-mib"]);
+            let supports_moe_host = supports_moe_cache
+                && fit.moe_cache_host_mib > 0
+                && server_supports_flags(&server_path_abs, &["--moe-cache-host-mib"]);
+            fit_args = managed_fit_args(&fit, supports_moe_cache, supports_moe_host);
             *self.last_fit.lock().await = Some(fit);
         }
         println!("[LLAMA] pre-spawn: fit done");
@@ -339,13 +396,14 @@ impl LlamaClient {
         //     --no-mtp conversions still spawn cleanly).
         if let Some(arch) = crate::models::gguf_meta::read_architecture(&model_path_abs) {
             if arch.to_lowercase().starts_with("qwen4") {
-                let ram_gb = crate::core::detect_ram_gb();
-                let lazy = if ram_gb >= 32 { "off" } else { "on" };
+                let (_, avail_ram_bytes) = crate::system::memory::get_memory_info();
+                let avail_ram_gb = avail_ram_bytes / (1024 * 1024 * 1024);
+                let lazy = if avail_ram_gb >= 24 { "off" } else { "on" };
                 let engram_dev =
                     self.qwen4_engram_device(&model_path_abs, gpu_resolved.as_ref());
                 println!(
-                    "[QWEN4] arch={}, RAM={}GB -> --lazy-mode {} (engram {}), engram device={}",
-                    arch, ram_gb, lazy,
+                    "[QWEN4] arch={}, avail_RAM={}GB -> --lazy-mode {} (engram {}), engram device={}",
+                    arch, avail_ram_gb, lazy,
                     if lazy == "off" { "RAM/page-cache" } else { "SSD streaming" },
                     engram_dev
                 );
@@ -356,53 +414,51 @@ impl LlamaClient {
             }
         }
 
-        // MTP speculative decoding, two sources:
-        //   1. External draft head (dflash-*.gguf…) next to the model —
-        //      takes precedence, spawned via -md + --spec-type draft-dflash2.
-        //   2. Embedded NextN/MTP head inside the GGUF itself
-        //      (nextn_predict_layers > 0) -> --spec-type draft-mtp.
-        // Gated by the picker "MTP" toggle (user_settings.mtp_enabled,
-        // default on); skipped for --no-mtp conversions and non-MTP models.
+        // Speculative decoding (gated by user_settings.mtp_enabled):
+        //   1. Embedded NextN/MTP head (zero extra VRAM) takes priority.
+        //   2. External draft head (dflash-*.gguf…) is used only when no
+        //      embedded MTP head is present AND it does not force extra
+        //      offload onto CPU RAM.
         if self.mtp_enabled {
-            match (&draft_sel, &draft_args) {
-                (Some(d), Some(dargs)) => {
-                    let spec = dargs
-                        .iter()
-                        .position(|a| a == "--spec-type")
-                        .and_then(|i| dargs.get(i + 1))
-                        .cloned()
-                        .unwrap_or_else(|| "?".to_string());
-                    println!(
-                        "[MTP] external draft head {} -> -md {} (--spec-type {})",
-                        d.file_name,
-                        d.path.display(),
-                        spec
-                    );
-                    args.extend(dargs.clone());
-                }
-                (Some(d), None) => {
-                    println!(
-                        "[MTP] draft file {} present but unsupported by this llama-server — skipped",
-                        d.file_name
-                    );
-                }
-                _ => {}
-            }
-            if draft_args.is_none()
-                && crate::models::gguf_meta::read_nextn_predict_layers(&model_path_abs)
-                    .unwrap_or(0)
-                    > 0
-            {
+            if has_embedded_mtp {
                 println!("[MTP] nextn head detected -> --spec-type draft-mtp");
                 args.push("--spec-type".to_string());
                 args.push("draft-mtp".to_string());
                 args.push("--spec-draft-n-max".to_string());
                 args.push("2".to_string());
+            } else {
+                match (&draft_sel, &draft_args) {
+                    (Some(d), Some(dargs)) => {
+                        let spec = dargs
+                            .iter()
+                            .position(|a| a == "--spec-type")
+                            .and_then(|i| dargs.get(i + 1))
+                            .cloned()
+                            .unwrap_or_else(|| "?".to_string());
+                        println!(
+                            "[MTP] external draft head {} -> -md {} (--spec-type {})",
+                            d.file_name,
+                            d.path.display(),
+                            spec
+                        );
+                        args.extend(dargs.clone());
+                    }
+                    (Some(d), None) => {
+                        println!(
+                            "[MTP] draft file {} skipped (unsupported or would force extra offload)",
+                            d.file_name
+                        );
+                    }
+                    _ => {}
+                }
             }
         }
 
         // GPU placement args (--device/--split-mode/--tensor-split/--fit…).
         if let Some(resolved) = &gpu_resolved {
+            if active_device.is_none() {
+                active_device = resolved.device_names.first().cloned();
+            }
             let before = args.len();
             crate::gpu::allocation::append_args(&mut args, resolved);
             if args.len() > before {
@@ -466,6 +522,13 @@ impl LlamaClient {
         }
 
         let mut cmd = TokioCommand::new(&server_path);
+        // Pin cwd to the llama-server binary directory so Windows loads
+        // matching backend DLLs (e.g. ggml-hip.dll / ggml-vulkan.dll) from
+        // the same build instead of accidentally picking up another build
+        // from the host process working directory.
+        if let Some(bin_dir) = server_path_abs.parent() {
+            cmd.current_dir(bin_dir);
+        }
         cmd.args(&args)
             // stdout is NOT piped: an unread pipe fills its OS buffer and
             // the child blocks forever on write (silent inference deadlock).
@@ -542,6 +605,9 @@ impl LlamaClient {
                         || line.contains("OOM")
                         || line.contains("failed to allocate")
                         || line.contains("VK_ERROR")
+                        || line.contains("ROCm error")
+                        || line.contains("HIP error")
+                        || line.contains("hipStreamSynchronize")
                         || line.contains("Cannot allocate")
                     {
                         println!("[LLAMA] ERROR DETECTED IN STDERR: {}", line);
@@ -559,6 +625,9 @@ impl LlamaClient {
                         || line.contains("OOM")
                         || line.contains("failed to allocate")
                         || line.contains("VK_ERROR")
+                        || line.contains("ROCm error")
+                        || line.contains("HIP error")
+                        || line.contains("hipStreamSynchronize")
                         || line.contains("Cannot allocate")
                     {
                         oom_detected_clone.store(true, std::sync::atomic::Ordering::Relaxed);
@@ -567,6 +636,8 @@ impl LlamaClient {
                     // Extract GPU offload information from stderr
                     if line.contains("ggml_cuda_init")
                         || line.contains("CUDA")
+                        || line.contains("ROCm")
+                        || line.contains("HIP")
                         || line.contains("Vulkan")
                         || line.contains("metal")
                     {
@@ -620,6 +691,9 @@ impl LlamaClient {
             ready_secs,
             oom_retries,
             managed_fit_active,
+            active_device,
+            fallback_device_override,
+            log_path,
             oom_detected,
             error_detected,
             load_errors,
@@ -638,6 +712,9 @@ impl LlamaClient {
         ready_secs: u64,
         oom_retries: u32,
         managed_fit_active: bool,
+        active_device: Option<String>,
+        fallback_device_override: Option<String>,
+        log_path: Option<PathBuf>,
         oom_detected: Arc<std::sync::atomic::AtomicBool>,
         error_detected: Arc<TokioMutex<bool>>,
         load_errors: Arc<TokioMutex<Vec<String>>>,
@@ -722,9 +799,48 @@ impl LlamaClient {
                         }
                         let _ = self.stop_server().await;
                         return Box::pin(
-                            self.start_server_monitored_inner(model_name, oom_retries + 1),
+                            self.start_server_monitored_inner(
+                                model_name,
+                                oom_retries + 1,
+                                fallback_device_override.clone(),
+                            ),
                         )
                         .await;
+                    }
+                }
+                // Automatic backend fallback (e.g. ROCm0 -> Vulkan0) when the
+                // preferred GPU backend fails to initialize or crashes early.
+                if fallback_device_override.is_none() {
+                    if let Some(ref cur_dev) = active_device {
+                        let devices = crate::gpu::detection::detect_devices(Some(&self.llama_path));
+                        if let Some(next_dev) =
+                            crate::gpu::compatibility::fallback_device_name(cur_dev, &devices)
+                        {
+                            let err_summary = {
+                                let errs = load_errors.lock().await;
+                                if errs.is_empty() {
+                                    "process exited without matched error line".to_string()
+                                } else {
+                                    errs.join(" | ")
+                                }
+                            };
+                            let msg = format!(
+                                "[GPU] Backend {} failed to start ({}); falling back to {}",
+                                cur_dev, err_summary, next_dev
+                            );
+                            println!("{}", msg);
+                            crate::logging::log_info_backend(&msg);
+                            if let Some(lp) = &log_path {
+                                llama_server_log_write(lp, &msg);
+                            }
+                            let _ = self.stop_server().await;
+                            return Box::pin(self.start_server_monitored_inner(
+                                model_name,
+                                oom_retries,
+                                Some(next_dev),
+                            ))
+                            .await;
+                        }
                     }
                 }
                 if *error_detected.lock().await {
@@ -893,6 +1009,9 @@ pub(crate) fn server_supports_flags(server_path: &Path, flags: &[&str]) -> bool 
     }
 
     let mut probe = std::process::Command::new(server_path);
+    if let Some(bin_dir) = server_path.parent() {
+        probe.current_dir(bin_dir);
+    }
     probe.arg("--help");
     // llama-server.exe is a console-subsystem binary: without this flag
     // Windows pops a console window on EVERY probe — most visible as a

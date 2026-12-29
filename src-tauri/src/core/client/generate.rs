@@ -886,6 +886,16 @@ impl LlamaClient {
                                             .get("total_ms")
                                             .and_then(|v| v.as_f64())
                                             .unwrap_or(0.0),
+                                        draft_n: timings
+                                            .get("draft_n")
+                                            .and_then(|v| v.as_i64())
+                                            .unwrap_or(0)
+                                            as i32,
+                                        draft_n_accepted: timings
+                                            .get("draft_n_accepted")
+                                            .and_then(|v| v.as_i64())
+                                            .unwrap_or(0)
+                                            as i32,
                                     };
                                     *self.generation_stats.lock().await = Some(stats);
                                     // println!("[STATS] Captured from API: {} tokens, {} tok/s", predicted_n, tokens_per_second);
@@ -1223,10 +1233,11 @@ impl LlamaClient {
     }
 
     pub async fn health_check(&self) -> Result<bool> {
-        // Bounded wait: a wedged-but-alive server (accepted TCP, never
-        // responds) must not hang ensure_server_running forever.
+        // Bounded wait: localhost refuses or responds within milliseconds;
+        // a 5s wait here serialized behind `state.llama.lock()` caused
+        // 8-16s stalls before spawning llama-server on first message.
         let response = tokio::time::timeout(
-            std::time::Duration::from_secs(5),
+            std::time::Duration::from_millis(800),
             self.client
                 .get(&format!("{}/health", self.base_url))
                 .header("Authorization", &format!("Bearer {}", self.api_key))
