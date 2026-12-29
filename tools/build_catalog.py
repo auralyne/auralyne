@@ -20,12 +20,19 @@ MAX_MODELS = int(os.environ.get("CATALOG_MAX", "1000"))
 PER_QUERY = int(os.environ.get("CATALOG_PER_QUERY", "100"))
 SLEEP = float(os.environ.get("CATALOG_SLEEP", "0.12"))
 
+# Mirror of src-tauri/src/marketplace/quantization.rs KNOWN_QUANTS —
+# longest/specific first so _XL and multi-char tokens win over prefixes.
 KNOWN_QUANTS = [
-    "IQ4_XS","IQ4_NL","IQ3_S","IQ3_M","IQ2_XXS","IQ2_XS","IQ2_S","IQ1_S","IQ1_M",
-    "Q2_K_S","Q2_K","Q3_K_S","Q3_K_M","Q3_K_L","Q3_K",
-    "Q4_0","Q4_1","Q4_K_S","Q4_K_M","Q4_K",
-    "Q5_0","Q5_1","Q5_K_S","Q5_K_M","Q5_K",
-    "Q6_K","Q8_0","MXFP4","F16","BF16","F32",
+    "TQ4_0", "TQ3_0", "TQ2_0", "TQ1_0", "PQ2_0", "PQ1_0",
+    "Q8_K_XL", "Q6_K_XL", "Q5_K_XL", "Q4_K_XL", "Q3_K_XL", "Q2_K_XL",
+    "NVFP4", "FP8",
+    "IQ4_XS", "IQ4_NL", "IQ3_XXS", "IQ3_XS", "IQ3_S", "IQ3_M",
+    "IQ2_M", "IQ2_XXS", "IQ2_XS", "IQ2_S", "IQ1_S", "IQ1_M",
+    "Q2_K_S", "Q2_K", "Q3_K_S", "Q3_K_M", "Q3_K_L", "Q3_K",
+    "Q4_0", "Q4_1", "Q4_K_S", "Q4_K_M", "Q4_K",
+    "Q5_0", "Q5_1", "Q5_K_S", "Q5_K_M", "Q5_K",
+    "Q6_K", "Q8_0", "MXFP4",
+    "F16", "BF16", "F32",
 ]
 
 def api(path, retries=4):
@@ -148,11 +155,24 @@ def detect_quant(fn):
     return "unknown"
 
 def rank(q):
-    return {"BF16":90,"F32":90,"F16":90,"Q8_0":80,"MXFP4":65,"Q6_K":70,
-            "Q5_K_M":60,"Q5_K_S":60,"Q5_K":60,"Q5_1":60,"Q5_0":60,
-            "Q4_K_M":50,"Q4_K_S":50,"Q4_K":50,"Q4_1":50,"Q4_0":50,
-            "Q3_K_L":35,"Q3_K_M":35,"Q3_K_S":35,"Q3_K":35,
-            "Q2_K":20,"Q2_K_S":20}.get(q, 30 if q.startswith("IQ") else 0)
+    # Mirror of quantization.rs quant_rank: _K_XL sits above its K base,
+    # IQ quants map onto quality tiers.
+    if q.endswith("_K_XL"):
+        base = {"Q8": 80, "Q6": 70, "Q5": 60, "Q4": 50, "Q3": 35, "Q2": 20}.get(q[:2])
+        return (base or 30) + 2
+    if q.startswith(("TQ", "PQ")):
+        d = q[2:3]
+        return {"1": 15, "2": 20, "3": 30, "4": 45}.get(d, 20)
+    if q.startswith("IQ4"): return 45
+    if q.startswith("IQ3"): return 35
+    if q.startswith("IQ2"): return 20
+    if q.startswith("IQ1"): return 10
+    if q.startswith("IQ"): return 30
+    return {"BF16":90,"F32":90,"F16":90,"FP8":75,"Q8_0":80,"Q6_K":70,
+            "MXFP4":65,"NVFP4":55,"Q5_K_M":60,"Q5_K_S":60,"Q5_K":60,
+            "Q5_1":60,"Q5_0":60,"Q4_K_M":50,"Q4_K_S":50,"Q4_K":50,
+            "Q4_1":50,"Q4_0":50,"Q3_K_L":35,"Q3_K_M":35,"Q3_K_S":35,
+            "Q3_K":35,"Q2_K":20,"Q2_K_S":20}.get(q, 0)
 
 def extract_quants(files, repo, rev):
     """files: list of {rfilename,size}. Returns (quants, mmproj, drafts)."""
