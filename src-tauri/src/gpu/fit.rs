@@ -472,6 +472,11 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                         let moe_cache_host_mib = if n_cpu > 0
                             && moe_cache_mib > 0
                             && cpu_expert_bytes > ram_usable
+                            // The tier is pinned through the GPU driver's
+                            // host-memory path: on RAM-tight machines even
+                            // ~1 GiB of pinned memory starves the pageable
+                            // weight pages. Require real headroom first.
+                            && avail_ram >= 6 * 1024 * 1024 * 1024
                         {
                             // ~75% of currently-free RAM, bounded: enough to
                             // pin the hot expert working set without starving
