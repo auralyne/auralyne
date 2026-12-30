@@ -1,19 +1,30 @@
-/* ===== Settings category nav + search ===== */
+/* ===== Settings category nav + search =====
+   The nav is an independent panel docked in the left margin of the
+   settings page; the content column centers itself in the remaining
+   space, so the page reads as [nav | centered settings]. */
 .settings-layout {
     display: flex;
-    gap: 28px;
+    gap: 40px;
     align-items: flex-start;
 }
 
 .settings-main-col {
     flex: 1;
     min-width: 0;
+    /* Centered readable column inside the space right of the nav. */
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* The config page packs denser grids — give it a wider column. */
+.settings-config .settings-main-col {
+    max-width: 1140px;
 }
 
 .settings-catnav {
     position: sticky;
     top: 8px;
-    flex: 0 0 232px;
+    flex: 0 0 216px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -149,9 +160,11 @@
     100% { box-shadow: 0 0 0 2px transparent; }
 }
 
-/* Config-page local nav: slightly narrower items */
-.settings-config .settings-catnav {
-    flex-basis: 200px;
+/* The content column centers in the space right of the nav — its center
+   sits 128px right of the page center ((216 nav + 40 gap) / 2). Shift the
+   header title by the same amount so title and content stay aligned. */
+.settings-page:has(.settings-layout) .settings-header-text {
+    padding-left: 256px;
 }
 
 /* Scroll anchors land below nothing (side nav) — small breathing room */
@@ -195,5 +208,9 @@
     .settings-search-wrap {
         flex: 1;
         min-width: 160px;
+    }
+
+    .settings-page:has(.settings-layout) .settings-header-text {
+        padding-left: 0;
     }
 }
