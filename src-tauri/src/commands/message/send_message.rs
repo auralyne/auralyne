@@ -28,6 +28,11 @@ fn effective_tool_call(tc: &crate::core::StreamingToolCall) -> crate::core::Stre
     {
         return tc.clone();
     }
+    // Sticky exposure: the unwrap bypasses execute_call_tool, so the
+    // activation that keeps the schema visible next turn must happen
+    // here — history records the INNER name, and without this the model
+    // would imitate a direct call to a tool that is no longer exposed.
+    crate::core::tool_filter::activate_tool(inner_name);
     // `arguments` is normally an object; tolerate a JSON-encoded string.
     let mut inner_args = match args.get("arguments") {
         Some(serde_json::Value::String(s)) => {

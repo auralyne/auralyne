@@ -370,16 +370,47 @@ pub fn search_tools(query: &str, limit: usize) -> String {
     let mut out = format!("[Tools] {} match(es) for {:?} — call_tool with the exact name and a JSON arguments object:\n", scored.len(), query);
     for (_, t) in scored.iter().take(cap) {
         out.push_str(&format!(
-            "- {} — {}\n",
+            "- {} — {}{}\n",
             t.name,
-            truncate_desc(&t.description, 140)
+            truncate_desc(&t.description, 140),
+            param_hint(&t.parameters)
         ));
     }
     if scored.len() > cap {
         out.push_str(&format!("... {} more — refine the query.\n", scored.len() - cap));
     }
-    out.push_str("For the exact parameter schema of one tool, its full definition is what call_tool validates against — send arguments matching the tool's documented parameters.");
+    out.push_str("Arguments must match the listed parameters; required ones are marked *. If a call fails on arguments, retry with the corrected object.");
     out
+}
+
+/// Compact parameter hint for search_tools results: `params: path*, limit`
+/// style — required names marked with `*`, optional without. Kept to a
+/// single short line so discovery stays cheap on tokens.
+fn param_hint(parameters: &serde_json::Value) -> String {
+    let props = parameters
+        .get("properties")
+        .and_then(|p| p.as_object());
+    let Some(props) = props else { return String::new() };
+    if props.is_empty() {
+        return String::new();
+    }
+    let required: std::collections::HashSet<&str> = parameters
+        .get("required")
+        .and_then(|r| r.as_array())
+        .map(|a| a.iter().filter_map(|v| v.as_str()).collect())
+        .unwrap_or_default();
+    let mut names: Vec<String> = props
+        .keys()
+        .map(|k| {
+            if required.contains(k.as_str()) {
+                format!("{}*", k)
+            } else {
+                k.clone()
+            }
+        })
+        .collect();
+    names.sort();
+    format!("  [params: {}]", names.join(", "))
 }
 
 #[cfg(test)]
