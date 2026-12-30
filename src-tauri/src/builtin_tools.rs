@@ -997,5 +997,50 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(read_subskill_tool);
+
+        // ---- Dynamic tool discovery ----
+        // Only a core set of tool schemas is sent per request; the model
+        // discovers the rest through these two meta-tools — the same
+        // pattern MCP connectors already use. search_tools only ever
+        // returns REAL registered tools, so the model cannot invent names.
+        let search_tools_tool = crate::core::ToolDefinition {
+            name: "search_tools".to_string(),
+            description: "Search ALL tools available on this machine that are NOT in your current tool list (file versions, project memory, pastes, web pages, workspace chats, system info, plugin tools...). Returns exact tool names with one-line descriptions — only real, existing tools are returned, never guesses. Use this whenever you need a capability you don't see listed, then run the tool with call_tool.".to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "What you need, in plain words or keywords (e.g. 'restore deleted file', 'open webpage', 'project memory')"
+                    },
+                    "limit": {
+                        "type": "number",
+                        "description": "Max results to return (default 8, max 20)"
+                    }
+                },
+                "required": ["query"]
+            }),
+        };
+        llama.register_tool(search_tools_tool);
+
+        let call_tool_tool = crate::core::ToolDefinition {
+            name: "call_tool".to_string(),
+            description: "Execute any tool by its exact name, including tools not in your current tool list. Find the name with search_tools first, then pass the tool's arguments as a JSON object in 'arguments'. The call goes through the same permission and safety checks as a directly listed tool. Do NOT use this for MCP connector tools — use call_mcp_tool for those.".to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Exact tool name, e.g. 'delete_path' or 'open_webpage'"
+                    },
+                    "arguments": {
+                        "type": "object",
+                        "description": "Arguments matching the tool's parameter schema (JSON object)"
+                    }
+                },
+                "required": ["name", "arguments"]
+            }),
+        };
+        llama.register_tool(call_tool_tool);
     });
 }

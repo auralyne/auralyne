@@ -156,6 +156,9 @@ impl LlamaClient {
 
     /// Register a tool definition
     pub fn register_tool(&self, tool: ToolDefinition) {
+        // Publish the shared registry once so the search_tools executor
+        // (which has no LlamaClient reference) can enumerate real tools.
+        crate::core::tool_filter::set_registry_source(self.tool_registry.clone());
         let mut registry = self.tool_registry.lock().unwrap();
         registry.register(tool);
         // No per-tool log: MCP syncs can register hundreds of tools and

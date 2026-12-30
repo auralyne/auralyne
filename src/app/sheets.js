@@ -43,7 +43,7 @@ export class SheetsMethods {
 
     // ------------------------------------------------------------------
     // Input sheet manager — ONE floating panel above the input bar.
-    // User-opened menus: 'attach' | 'model' | 'tools' | 'autonomy' | 'thinking' (this._composerKind).
+    // User-opened menus: 'attach' | 'model' | 'autonomy' | 'thinking' (this._composerKind).
     // Pending ask_user / approval widgets always take precedence: they
     // are mandatory interactions, so they replace whatever menu is open
     // and the menu reappears once they are answered.
@@ -74,7 +74,7 @@ export class SheetsMethods {
         // Re-fetch tool/MCP state on next open so toggles reflect
         // changes made elsewhere (settings, another window).
         this._toolsSheetLoaded = false;
-        ['model-picker-trigger', 'thinking-effort-trigger', 'tools-trigger', 'autonomy-trigger']
+        ['model-picker-trigger', 'thinking-effort-trigger', 'autonomy-trigger']
             .forEach(id => document.getElementById(id)?.setAttribute('aria-expanded', 'false'));
         this.renderComposerPanel();
     }

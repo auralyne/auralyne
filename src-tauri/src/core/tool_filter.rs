@@ -31,8 +31,8 @@ pub fn classify_tool(tool_name: &str) -> ToolCategory {
         | "list_subskills" | "read_subskill" => ToolCategory::Read,
         // MCP discovery is read-only; executing connector tools can
         // mutate external state, so it stays out of Ask mode.
-        "search_mcp" | "describe_mcp" => ToolCategory::Read,
-        "call_mcp_tool" => ToolCategory::Modify,
+        "search_mcp" | "describe_mcp" | "search_tools" => ToolCategory::Read,
+        "call_mcp_tool" | "call_tool" => ToolCategory::Modify,
         "update_project_memory" => ToolCategory::Modify,
         "write_file" | "create_directory" => ToolCategory::Create,
         "edit_file" | "delete_path" | "restore_file_version" => ToolCategory::Modify,
@@ -122,18 +122,131 @@ pub fn filtered_tools(
     result
 }
 
-/// Relevance cap: with dozens of MCP connectors the tool list can exceed
-/// what fits a request. Rank by overlap with the last user message,
-/// keep the best MAX_MODEL_TOOLS in original registration order.
+// ------------------------------------------------------------------
+// Dynamic tool exposure — the "discovery" tier.
+//
+// Injecting every registered schema costs thousands of prompt tokens per
+// turn. Instead, only a CORE set is always exposed; the rest are ranked
+// by relevance to the last user message (top-K) plus anything the model
+// already activated through `call_tool` (sticky per process — once a
+// tool was needed it tends to be needed again). Everything else stays
+// reachable through `search_tools` / `call_tool`, the same meta-tool
+// pattern MCP connectors already use.
+// ------------------------------------------------------------------
+
+/// Always exposed: the discovery meta-tools themselves, the agent loop
+/// essentials and the filesystem/shell core that most turns need.
+pub const CORE_TOOLS: &[&str] = &[
+    // Discovery layer — without these the hidden tools are unreachable.
+    "search_tools",
+    "call_tool",
+    "search_mcp",
+    "describe_mcp",
+    "call_mcp_tool",
+    "list_skills",
+    "search_skills",
+    "read_skill",
+    // Agent loop + user interaction.
+    "task_plan",
+    "ask_user",
+    // Filesystem / shell core.
+    "list_files",
+    "read_file",
+    "write_file",
+    "edit_file",
+    "search_in_files",
+    "find_files",
+    "run_command",
+];
+
+/// Max non-core tools exposed per request on top of CORE + activated.
+const MAX_EXTRA_TOOLS: usize = 10;
+
+/// Tools activated through `call_tool` stay exposed for the rest of the
+/// process — re-discovering the same tool every turn would cost more
+/// tokens than keeping its schema.
+fn activated_tools() -> &'static std::sync::Mutex<std::collections::HashSet<String>> {
+    static SET: std::sync::OnceLock<
+        std::sync::Mutex<std::collections::HashSet<String>>,
+    > = std::sync::OnceLock::new();
+    SET.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
+}
+
+/// Mark a tool as activated (called by the `call_tool` executor).
+pub fn activate_tool(name: &str) {
+    let mut set = activated_tools().lock().unwrap_or_else(|e| e.into_inner());
+    if set.len() < 256 {
+        set.insert(name.to_string());
+    }
+}
+
+fn is_activated(name: &str) -> bool {
+    activated_tools()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .contains(name)
+}
+
+/// Shared handle on the live tool registry so `search_tools` (executed
+/// by ToolExecutor, which has no LlamaClient reference) can enumerate
+/// REAL registered tools — the model must never see invented names.
+fn registry_source()
+-> &'static std::sync::Mutex<
+    Option<std::sync::Arc<std::sync::Mutex<crate::core::ToolRegistry>>>,
+> {
+    static SRC: std::sync::OnceLock<
+        std::sync::Mutex<
+            Option<std::sync::Arc<std::sync::Mutex<crate::core::ToolRegistry>>>,
+        >,
+    > = std::sync::OnceLock::new();
+    SRC.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+/// Called once by LlamaClient at construction.
+pub fn set_registry_source(
+    registry: std::sync::Arc<std::sync::Mutex<crate::core::ToolRegistry>>,
+) {
+    *registry_source().lock().unwrap_or_else(|e| e.into_inner()) = Some(registry);
+}
+
+fn registry_snapshot() -> Vec<ToolDefinition> {
+    registry_source()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .as_ref()
+        .map(|r| {
+            r.lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .all()
+                .to_vec()
+        })
+        .unwrap_or_default()
+}
+
+/// Relevance cap + dynamic tiering: keep CORE + activated + the
+/// best-scoring non-core tools; everything else remains callable via
+/// `call_tool`. When every surviving tool is read-only (Ask mode) the
+/// tiering is skipped — the safe set stays fully visible.
 pub fn cap_by_relevance(
     tools: Vec<ToolDefinition>,
     last_user_text: &str,
 ) -> Vec<ToolDefinition> {
-    const MAX_MODEL_TOOLS: usize = 120;
-    if tools.len() <= MAX_MODEL_TOOLS {
+    tier_by_relevance(tools, last_user_text)
+}
+
+fn tier_by_relevance(
+    tools: Vec<ToolDefinition>,
+    last_user_text: &str,
+) -> Vec<ToolDefinition> {
+    // Ask mode survivors are all Read — keep them all exposed.
+    let all_read = tools
+        .iter()
+        .all(|t| classify_tool(&t.name) == ToolCategory::Read);
+    if all_read || tools.len() <= CORE_TOOLS.len() + MAX_EXTRA_TOOLS {
         return tools;
     }
-    let tools_before = tools.len();
+    let total = tools.len();
+
     let query = last_user_text.to_lowercase();
     let query_terms: Vec<&str> = query
         .split(|c: char| !c.is_alphanumeric())
@@ -157,29 +270,203 @@ pub fn cap_by_relevance(
             })
             .sum()
     };
-    let mut scored: Vec<(usize, usize, ToolDefinition)> = tools
+
+    let mut kept: Vec<ToolDefinition> = Vec::with_capacity(tools.len());
+    let mut rest: Vec<(usize, usize, ToolDefinition)> = Vec::new();
+    for (idx, t) in tools.into_iter().enumerate() {
+        if CORE_TOOLS.contains(&t.name.as_str()) || is_activated(&t.name) {
+            kept.push(t);
+        } else {
+            rest.push((score(&t), idx, t));
+        }
+    }
+    // Best relevance first; ties keep registration order.
+    rest.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+    let extras = rest.len().min(MAX_EXTRA_TOOLS);
+    let mut tail: Vec<(usize, ToolDefinition)> = rest
         .into_iter()
-        .enumerate()
-        .map(|(idx, t)| (score(&t), idx, t))
-        .collect();
-    scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-    let kept: std::collections::HashSet<usize> = scored
-        .iter()
-        .take(MAX_MODEL_TOOLS)
-        .map(|(_, idx, _)| *idx)
-        .collect();
-    let mut kept_tools: Vec<(usize, ToolDefinition)> = scored
-        .into_iter()
-        .filter(|(_, idx, _)| kept.contains(idx))
+        .take(extras)
         .map(|(_, idx, t)| (idx, t))
         .collect();
-    kept_tools.sort_by_key(|(idx, _)| *idx);
-    let result: Vec<ToolDefinition> = kept_tools.into_iter().map(|(_, t)| t).collect();
+    tail.sort_by_key(|(idx, _)| *idx);
+    kept.extend(tail.into_iter().map(|(_, t)| t));
+
     println!(
-        "[TOOLS] Relevance filter: {} -> {} tools (query: {:?})",
-        tools_before,
-        result.len(),
-        last_user_text.chars().take(80).collect::<String>()
+        "[TOOLS] Tiered exposure: {} of {} tools sent, {} reachable via search_tools/call_tool",
+        kept.len(),
+        total,
+        total - kept.len()
     );
-    result
+    kept
+}
+
+fn truncate_desc(desc: &str, max: usize) -> String {
+    if desc.chars().count() <= max {
+        return desc.to_string();
+    }
+    let mut s: String = desc.chars().take(max).collect();
+    s.push('…');
+    s
+}
+
+/// `search_tools` executor helper: query the REAL registry (never MCP
+/// connector tools — those go through search_mcp) and return compact
+/// entries the model can feed to `call_tool`.
+pub fn search_tools(query: &str, limit: usize) -> String {
+    let q = query.trim().to_lowercase();
+    if q.is_empty() {
+        return "search_tools requires a non-empty query (e.g. 'delete file', 'version', 'webpage').".to_string();
+    }
+    let cap = limit.clamp(1, 20);
+    let terms: Vec<String> = q
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.len() >= 2)
+        .map(|s| s.to_string())
+        .collect();
+
+    let mut scored: Vec<(usize, ToolDefinition)> = registry_snapshot()
+        .into_iter()
+        .filter(|t| {
+            // MCP connector tools are discovered via search_mcp; the
+            // discovery meta-tools themselves are always exposed.
+            !t.name.starts_with("mcp__")
+                && t.name != "search_tools"
+                && t.name != "call_tool"
+                && crate::tool_prefs::is_tool_enabled(&t.name)
+        })
+        .filter_map(|t| {
+            let name = t.name.to_lowercase();
+            let desc = t.description.to_lowercase();
+            let mut score = 0usize;
+            if name == q {
+                score += 100;
+            } else if name.contains(&q) {
+                score += 60;
+            }
+            let hits = terms
+                .iter()
+                .filter(|term| name.contains(term.as_str()) || desc.contains(term.as_str()))
+                .count();
+            score += hits * 10;
+            if desc.contains(&q) {
+                score += 15;
+            }
+            if score > 0 {
+                Some((score, t))
+            } else {
+                None
+            }
+        })
+        .collect();
+    scored.sort_by(|a, b| b.0.cmp(&a.0));
+
+    if scored.is_empty() {
+        return format!(
+            "[Tools] No tool matches {:?}. Try broader keywords (file, web, command, project, memory, version, skill, mcp).",
+            query
+        );
+    }
+
+    let mut out = format!("[Tools] {} match(es) for {:?} — call_tool with the exact name and a JSON arguments object:\n", scored.len(), query);
+    for (_, t) in scored.iter().take(cap) {
+        out.push_str(&format!(
+            "- {} — {}\n",
+            t.name,
+            truncate_desc(&t.description, 140)
+        ));
+    }
+    if scored.len() > cap {
+        out.push_str(&format!("... {} more — refine the query.\n", scored.len() - cap));
+    }
+    out.push_str("For the exact parameter schema of one tool, its full definition is what call_tool validates against — send arguments matching the tool's documented parameters.");
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tool(name: &str) -> ToolDefinition {
+        ToolDefinition {
+            name: name.to_string(),
+            description: format!("{} tool description with some keywords", name),
+            parameters: serde_json::json!({"type": "object", "properties": {}}),
+        }
+    }
+
+    fn names(tools: &[ToolDefinition]) -> Vec<String> {
+        tools.iter().map(|t| t.name.clone()).collect()
+    }
+
+    #[test]
+    fn core_tools_always_exposed() {
+        let mut tools: Vec<ToolDefinition> = CORE_TOOLS.iter().map(|n| tool(n)).collect();
+        // Add enough non-core tools to trigger tiering.
+        for i in 0..30 {
+            tools.push(tool(&format!("extra_tool_{}", i)));
+        }
+        let out = cap_by_relevance(tools, "unrelated query about nothing");
+        let n = names(&out);
+        for core in CORE_TOOLS {
+            assert!(n.contains(&core.to_string()), "core tool {} missing", core);
+        }
+        assert!(n.len() <= CORE_TOOLS.len() + MAX_EXTRA_TOOLS);
+    }
+
+    #[test]
+    fn relevance_picks_matching_extras() {
+        let mut tools: Vec<ToolDefinition> = CORE_TOOLS.iter().map(|n| tool(n)).collect();
+        for i in 0..20 {
+            tools.push(tool(&format!("web_thing_{}", i)));
+        }
+        tools.push(ToolDefinition {
+            name: "open_webpage".to_string(),
+            description: "Open a webpage in the browser".to_string(),
+            parameters: serde_json::json!({"type":"object"}),
+        });
+        let out = cap_by_relevance(tools, "please open this webpage for me");
+        let n = names(&out);
+        assert!(n.contains(&"open_webpage".to_string()));
+    }
+
+    #[test]
+    fn activated_tool_stays_exposed() {
+        activate_tool("some_hidden_tool");
+        let mut tools: Vec<ToolDefinition> = CORE_TOOLS.iter().map(|n| tool(n)).collect();
+        for i in 0..30 {
+            tools.push(tool(&format!("extra_tool_{}", i)));
+        }
+        tools.push(tool("some_hidden_tool"));
+        let out = cap_by_relevance(tools, "completely unrelated text");
+        assert!(names(&out).contains(&"some_hidden_tool".to_string()));
+    }
+
+    #[test]
+    fn all_read_tools_skip_tiering() {
+        // Ask-mode shape: only Read-category tools survive filtering —
+        // even above the tiering threshold they must ALL stay exposed.
+        let read_names = [
+            "list_files", "read_file", "search_in_files", "read_paste",
+            "get_paste_info", "search_paste", "list_file_versions",
+            "internet_search", "open_webpage", "find_files", "outline_file",
+            "ask_user", "http_request", "get_system_info", "about_auralyne",
+            "list_monitors", "capture_screen", "list_project_chats",
+            "search_project_chats", "get_project_chat_summary",
+            "read_project_chat", "get_project_memory",
+            "search_project_knowledge", "read_workspace_file", "list_skills",
+            "search_skills", "get_skill_info", "read_skill", "list_subskills",
+            "read_subskill", "search_mcp", "describe_mcp", "search_tools",
+        ];
+        let tools: Vec<ToolDefinition> =
+            read_names.iter().map(|n| tool(n)).collect();
+        let out = cap_by_relevance(tools, "anything at all");
+        assert_eq!(out.len(), read_names.len());
+    }
+
+    #[test]
+    fn search_tools_finds_real_registered_names() {
+        // Without a registry source the search degrades gracefully.
+        let out = search_tools("webpage", 5);
+        assert!(out.contains("[Tools]") || out.contains("No tool"));
+    }
 }

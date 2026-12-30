@@ -287,7 +287,7 @@ export class SidebarMethods {
             const panel = this.composerPanelEl();
             if (!panel || panel.classList.contains('hidden')) return;
             if (panel.contains(e.target)) return;
-            const triggers = ['attach-button', 'model-picker-trigger', 'thinking-effort-trigger', 'tools-trigger', 'autonomy-trigger'];
+            const triggers = ['attach-button', 'model-picker-trigger', 'thinking-effort-trigger', 'autonomy-trigger'];
             if (triggers.some(id => {
                 const t = document.getElementById(id);
                 return t && (t === e.target || t.contains(e.target));
@@ -373,22 +373,6 @@ export class SidebarMethods {
             effortList?.addEventListener('click', (e) => {
                 const opt = e.target.closest('.thinking-effort-option');
                 if (opt) this.selectThinkingEffort(opt.dataset.level);
-            });
-        }
-
-        // Tools sheet — per-group builtin toggles + per-connector MCP
-        // enable/disable, all applied at inference time.
-        const toolsTrigger = document.getElementById('tools-trigger');
-        if (toolsTrigger) {
-            toolsTrigger.addEventListener('click', (event) => {
-                event.stopPropagation();
-                if (this._composerKind === 'tools') {
-                    this.closeUserSheet();
-                    toolsTrigger.setAttribute('aria-expanded', 'false');
-                } else {
-                    this.openUserSheet('tools');
-                    toolsTrigger.setAttribute('aria-expanded', 'true');
-                }
             });
         }
 

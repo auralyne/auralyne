@@ -1207,6 +1207,62 @@ impl ToolExecutor {
         }
     }
 
+    /// `search_tools` — discover REAL registered tools that are not in
+    /// the model's current schema list. Reads the shared registry so the
+    /// answer can never contain invented tool names.
+    pub(crate) async fn execute_search_tools(&self, args: &serde_json::Value) -> Result<String> {
+        let query = args.get("query").and_then(|v| v.as_str()).unwrap_or("");
+        let limit = args.get("limit").and_then(|v| v.as_u64()).unwrap_or(8) as usize;
+        Ok(crate::core::tool_filter::search_tools(query, limit))
+    }
+
+    /// `call_tool` — execute any registered tool by name, including ones
+    /// hidden from the current schema list. Forwards to `execute_by_name`
+    /// so tool_prefs, argument normalization and every per-tool
+    /// permission gate apply exactly as for a directly listed call.
+    pub(crate) async fn execute_call_tool(
+        &self,
+        args: &serde_json::Value,
+        conv_id: i64,
+    ) -> Result<String> {
+        let name = args
+            .get("name")
+            .and_then(|v| v.as_str())
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| anyhow::anyhow!("call_tool requires a non-empty 'name'"))?;
+
+        // Guard rails: no self-recursion, and MCP connector tools keep
+        // their dedicated path (connector resolution + approval gate).
+        if name == "call_tool" || name == "search_tools" {
+            return Err(anyhow::anyhow!(
+                "'{}' cannot be invoked through call_tool — it is already directly available",
+                name
+            ));
+        }
+        if name.starts_with("mcp__") {
+            return Err(anyhow::anyhow!(
+                "'{}' is an MCP connector tool — use call_mcp_tool with connector + tool instead",
+                name
+            ));
+        }
+
+        // `arguments` is normally an object; tolerate a JSON-encoded
+        // string since small models sometimes emit it that way.
+        let arguments = match args.get("arguments").cloned().unwrap_or_else(|| serde_json::json!({})) {
+            serde_json::Value::String(s) => s,
+            v => serde_json::to_string(&v).unwrap_or_else(|_| "{}".to_string()),
+        };
+
+        // Sticky exposure: once the model needed this tool, keep its
+        // schema in subsequent requests instead of re-discovering it.
+        crate::core::tool_filter::activate_tool(&name);
+        println!("[TOOLS] call_tool -> {} (activated)", name);
+        // Boxed: execute_by_name -> execute_call_tool -> execute_by_name
+        // is a genuine recursion cycle for the async state machine.
+        Box::pin(self.execute_by_name(&name, &arguments, conv_id)).await
+    }
+
     pub async fn execute_by_name(
         &self,
         tool_name: &str,
@@ -1260,6 +1316,8 @@ impl ToolExecutor {
             "search_mcp" => self.execute_search_mcp(&args_json).await,
             "describe_mcp" => self.execute_describe_mcp(&args_json).await,
             "call_mcp_tool" => self.execute_call_mcp_tool(&args_json, conv_id).await,
+            "search_tools" => self.execute_search_tools(&args_json).await,
+            "call_tool" => self.execute_call_tool(&args_json, conv_id).await,
             "internet_search" => Ok(format!(
                 "Internet search tool executed with arguments: {}",
                 arguments
