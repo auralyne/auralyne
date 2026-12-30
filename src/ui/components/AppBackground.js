@@ -46,11 +46,18 @@ export function createAppBackground() {
 
 // Mounts the shared background inside a positioned container (once).
 // Returns the created element, or the existing one if already mounted.
+// The wildlife engine is a single shared instance whose canvases get
+// adopted by whichever .app-background mounted last — so an existing
+// clone must re-adopt them on every call, or the animals stay parked
+// inside a hidden page's background.
 export function mountAppBackground(container, selector = '.app-background') {
     if (!container) return null;
-    const existing = container.querySelector(selector);
-    if (existing) return existing;
-    const bg = createAppBackground();
-    container.prepend(bg);
+    let bg = container.querySelector(selector);
+    if (!bg) {
+        bg = createAppBackground();
+        container.prepend(bg);
+    } else {
+        mountWildlife(bg);
+    }
     return bg;
 }
