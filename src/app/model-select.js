@@ -52,6 +52,22 @@ export class ModelSelectMethods {
         if (fit.ram_exceeded) {
             parts.push(t('estimated CPU-side weights (~{gb} GB) exceed your available RAM — the model may load very slowly or fail', { gb: fmtGB(fit.cpu_bytes_estimate || 0) }));
         }
+        const perfNotes = {
+            very_slow: {
+                cpu_only: t('this plan runs on CPU only — expect a few tokens per second at best'),
+                ram_exceeded: t('CPU-side weights exceed usable RAM — heavy paging will make generation extremely slow'),
+            },
+            slow: {
+                partial_offload: t('with layers left on CPU, each token waits on the GPU↔RAM round-trip — expect noticeably slower generation'),
+            },
+            degraded: {
+                moe_cpu_experts: t('MoE experts stay in RAM without a GPU cache — generation will be slower than a full-GPU fit'),
+            },
+        };
+        const perfWarn = perfNotes[fit.perf_class] && perfNotes[fit.perf_class][fit.perf_note];
+        if (perfWarn) {
+            parts.push(perfWarn);
+        }
         notifications.confirmation({
             title: t('Model too large for GPU'),
             description: t('Total weights: {gb} GB (GGUF{mmproj}). {parts} Do you want Auralyne to automatically adjust the inference parameters?', {
@@ -193,6 +209,29 @@ export class ModelSelectMethods {
                                     ? t('MoE experts of the first {n} layers in RAM, rest on GPU.', { n: f.n_cpu_moe })
                                     : t('GPU offload optimized automatically.'),
                         });
+                    } else if (res && res.fit && (res.fit.perf_class === 'slow' || res.fit.perf_class === 'very_slow' || res.fit.perf_class === 'degraded')) {
+                        // Plans that need no adjustment can still be slow
+                        // (CPU-only, RAM paging) — surface the warning
+                        // without blocking the switch.
+                        const perfNotes = {
+                            very_slow: {
+                                cpu_only: t('Running on CPU only — expect a few tokens per second at best.'),
+                                ram_exceeded: t('CPU-side weights exceed usable RAM — heavy paging will make generation extremely slow.'),
+                            },
+                            slow: {
+                                partial_offload: t('Some layers stay on CPU — each token waits on the GPU↔RAM round-trip, so generation will be slower.'),
+                            },
+                            degraded: {
+                                moe_cpu_experts: t('MoE experts stay in RAM without a GPU cache — generation will be slower than a full-GPU fit.'),
+                            },
+                        };
+                        const msg = perfNotes[res.fit.perf_class] && perfNotes[res.fit.perf_class][res.fit.perf_note];
+                        if (msg) {
+                            notifications.warning({
+                                title: t('Performance warning'),
+                                description: msg,
+                            });
+                        }
                     }
                 } catch (error) {
                     console.error('Failed to switch model:', error);

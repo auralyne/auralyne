@@ -119,6 +119,20 @@ pub struct FitComputation {
     /// cpu_bytes_estimate exceeds usable RAM (avail − OS/app headroom).
     /// Load will page heavily — surfaced to the user, not blocked.
     pub ram_exceeded: bool,
+    /// Architecture class driving the perf heuristics:
+    /// "dense" | "moe" | "hybrid" | "unknown".
+    pub arch_class: String,
+    /// Expected decode-speed class for this plan:
+    /// "good" | "ok" | "degraded" | "slow" | "very_slow". Calibrated on
+    /// measured tok/s (RX 9060 XT 16 GB): full-GPU Q4 dense ~23 t/s at
+    /// 27B, MoE expert-offload ~40 t/s, CPU-only or RAM-paging plans
+    /// drop under ~10 t/s.
+    pub perf_class: String,
+    /// Machine-readable reason behind perf_class ("" when "good"):
+    /// "cpu_only" | "ram_exceeded" | "partial_offload" |
+    /// "moe_cpu_experts" | "moe_expert_offload" | "borderline_vram" |
+    /// "full_gpu".
+    pub perf_note: String,
 }
 
 /// Usable GPUs with a llama.cpp backend, in priority order.
@@ -212,6 +226,83 @@ fn moe_gpu_weights_bytes(
         return None;
     }
     Some((weights_bytes as f64 * dense_share) as u64)
+}
+
+/// Architecture class from GGUF dims + arch name. Hybrid = recurrent
+/// SSM layers mixed with periodic full attention (qwen35/qwen3next):
+/// cheap fixed-size state means KV barely grows with ctx, but the
+/// weight bytes still behave like a dense model for offload purposes.
+fn arch_class(dims: Option<&crate::models::gguf_meta::GgufDims>, arch: &str) -> &'static str {
+    if let Some(d) = dims {
+        if d.expert_count.map(|e| e > 1).unwrap_or(false) {
+            return "moe";
+        }
+        if d.ssm_inner_size.is_some()
+            || d.ssm_state_size.is_some()
+            || d.full_attention_interval.is_some()
+            || arch.contains("qwen35")
+            || arch.contains("qwen3next")
+        {
+            return "hybrid";
+        }
+        if d.block_count.is_some() {
+            return "dense";
+        }
+    }
+    if arch.contains("qwen35") || arch.contains("qwen3next") {
+        return "hybrid";
+    }
+    "unknown"
+}
+
+/// Perf classification for a finished plan — the "decision table" that
+/// warns about configs measured to be slow before the user commits:
+///
+///   full GPU fit            → good
+///   borderline VRAM (~3%)   → ok     (OOM retry self-corrects)
+///   MoE expert offload      → ok/degraded (GPU LRU cache decides)
+///   dense/hybrid partial    → slow   (per-token PCIe sync per CPU layer)
+///   RAM exceeded            → very_slow (paging dominates decode)
+///   CPU-only                → very_slow
+fn classify_perf(f: &FitComputation) -> (&'static str, &'static str) {
+    if f.cpu_only {
+        return ("very_slow", "cpu_only");
+    }
+    if f.ram_exceeded {
+        return ("very_slow", "ram_exceeded");
+    }
+    if f.partial_offload {
+        return ("slow", "partial_offload");
+    }
+    if f.n_cpu_moe > 0 {
+        return if f.moe_cache_mib > 0 {
+            ("ok", "moe_expert_offload")
+        } else {
+            ("degraded", "moe_cpu_experts")
+        };
+    }
+    if f.fits_on_gpu {
+        ("good", "full_gpu")
+    } else if !f.needs_fit {
+        // Borderline oversubscription (~3%): the spawn retries once with
+        // a shrunken budget, so it self-corrects — mildly optimistic.
+        ("ok", "borderline_vram")
+    } else {
+        ("ok", "full_gpu")
+    }
+}
+
+/// Stamp arch_class/perf_class/perf_note on a completed plan.
+fn finalize_fit(
+    mut f: FitComputation,
+    dims: Option<&crate::models::gguf_meta::GgufDims>,
+    arch: &str,
+) -> FitComputation {
+    f.arch_class = arch_class(dims, arch).to_string();
+    let (pc, pn) = classify_perf(&f);
+    f.perf_class = pc.to_string();
+    f.perf_note = pn.to_string();
+    f
 }
 
 pub fn compute(req: &FitRequest) -> FitComputation {
@@ -361,7 +452,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         // No usable GPU: nothing to fit — llama.cpp runs on CPU anyway.
         // Every weight byte then lives in RAM: report it honestly.
         let cpu_bytes = weights_bytes.saturating_add(kv_at(cpu_ctx));
-        return FitComputation {
+        return finalize_fit(
+            FitComputation {
             ctx_size: cpu_ctx,
             requested_ctx: requested_ctx,
             gpu_layers: -1,
@@ -386,7 +478,13 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             cpu_only: true,
             cpu_bytes_estimate: cpu_bytes,
             ram_exceeded: cpu_bytes > ram_usable,
-        };
+            arch_class: String::new(),
+            perf_class: String::new(),
+            perf_note: String::new(),
+            },
+            dims.as_ref(),
+            &arch,
+        );
     }
 
     // Phase solver over a context-candidate ladder (largest first):
@@ -557,6 +655,9 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             cpu_only: false,
                             cpu_bytes_estimate: 0,
                             ram_exceeded: false,
+                            arch_class: String::new(),
+                            perf_class: String::new(),
+                            perf_note: String::new(),
                         };
                     }
                 }
@@ -661,6 +762,9 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             cpu_only: false,
             cpu_bytes_estimate: 0,
             ram_exceeded: false,
+            arch_class: String::new(),
+            perf_class: String::new(),
+            perf_note: String::new(),
         };
     }
 
@@ -748,6 +852,9 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         cpu_only: false,
         cpu_bytes_estimate: 0,
         ram_exceeded: false,
+        arch_class: String::new(),
+        perf_class: String::new(),
+        perf_note: String::new(),
     }
     };
 
@@ -805,5 +912,128 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             ram_usable as f64 / 1073741824.0
         );
     }
-    out
+    let (pc, pn) = classify_perf(&out);
+    if pc != "good" {
+        println!(
+            "[FIT] perf={} note={} arch={} partial={} n_cpu_moe={} fits_gpu={}",
+            pc, pn, out.arch_class, out.partial_offload, out.n_cpu_moe, out.fits_on_gpu
+        );
+    }
+    finalize_fit(out, dims.as_ref(), &arch)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn base_fit() -> FitComputation {
+        FitComputation {
+            ctx_size: 32_000,
+            requested_ctx: 32_000,
+            gpu_layers: -1,
+            device_names: vec![],
+            tensor_split: vec![],
+            weights_bytes: 0,
+            mmproj_bytes: 0,
+            draft_bytes: 0,
+            kv_bytes: 0,
+            compute_bytes: 0,
+            budget_bytes: 0,
+            total_layers: None,
+            ctx_reduced: false,
+            partial_offload: false,
+            n_cpu_moe: -1,
+            moe_cache_mib: 0,
+            moe_cache_host_mib: 0,
+            cache_type_k: String::new(),
+            cache_type_v: String::new(),
+            needs_fit: false,
+            fits_on_gpu: true,
+            cpu_only: false,
+            cpu_bytes_estimate: 0,
+            ram_exceeded: false,
+            arch_class: String::new(),
+            perf_class: String::new(),
+            perf_note: String::new(),
+        }
+    }
+
+    #[test]
+    fn perf_full_gpu_is_good() {
+        let (pc, pn) = classify_perf(&base_fit());
+        assert_eq!((pc, pn), ("good", "full_gpu"));
+    }
+
+    #[test]
+    fn perf_cpu_only_is_very_slow() {
+        let mut f = base_fit();
+        f.cpu_only = true;
+        f.fits_on_gpu = false;
+        let (pc, pn) = classify_perf(&f);
+        assert_eq!((pc, pn), ("very_slow", "cpu_only"));
+    }
+
+    #[test]
+    fn perf_ram_exceeded_beats_partial() {
+        let mut f = base_fit();
+        f.partial_offload = true;
+        f.fits_on_gpu = false;
+        f.ram_exceeded = true;
+        let (pc, pn) = classify_perf(&f);
+        assert_eq!((pc, pn), ("very_slow", "ram_exceeded"));
+    }
+
+    #[test]
+    fn perf_dense_partial_is_slow() {
+        let mut f = base_fit();
+        f.partial_offload = true;
+        f.fits_on_gpu = false;
+        let (pc, pn) = classify_perf(&f);
+        assert_eq!((pc, pn), ("slow", "partial_offload"));
+    }
+
+    #[test]
+    fn perf_moe_expert_offload_depends_on_cache() {
+        let mut f = base_fit();
+        f.fits_on_gpu = false;
+        f.n_cpu_moe = 20;
+        f.moe_cache_mib = 2048;
+        assert_eq!(classify_perf(&f), ("ok", "moe_expert_offload"));
+        f.moe_cache_mib = 0;
+        assert_eq!(classify_perf(&f), ("degraded", "moe_cpu_experts"));
+    }
+
+    #[test]
+    fn perf_borderline_is_ok() {
+        let mut f = base_fit();
+        f.fits_on_gpu = false; // borderline overshoot: needs_fit stays false
+        f.needs_fit = false;
+        assert_eq!(classify_perf(&f), ("ok", "borderline_vram"));
+    }
+
+    #[test]
+    fn arch_class_detection() {
+        use crate::models::gguf_meta::GgufDims;
+        let dims = |expert, ssm, interval| GgufDims {
+            block_count: Some(40),
+            embedding_length: None,
+            head_count: None,
+            head_count_kv: None,
+            full_attention_interval: interval,
+            ssm_inner_size: ssm,
+            ssm_state_size: ssm,
+            expert_count: expert,
+            expert_feed_forward_length: None,
+            feed_forward_length: None,
+            sliding_window: None,
+            sliding_window_pattern: None,
+            key_length: None,
+            value_length: None,
+        };
+        assert_eq!(arch_class(Some(&dims(Some(128), None, None)), "qwen3moe"), "moe");
+        assert_eq!(arch_class(Some(&dims(None, Some(4096), Some(4))), "qwen35"), "hybrid");
+        assert_eq!(arch_class(Some(&dims(None, None, None)), "qwen3"), "dense");
+        assert_eq!(arch_class(None, "qwen35"), "hybrid");
+        assert_eq!(arch_class(None, "llama"), "unknown");
+    }
 }
