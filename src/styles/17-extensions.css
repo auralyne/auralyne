@@ -1,95 +1,100 @@
 /* Extensions marketplace, skeletons, theme wipe */
 /* ===== Extensions marketplace (skills / MCP / packs / tools) =====
-   Narrow centered column (~720px) with compact two-column listings —
-   separators and whitespace carry the hierarchy, not heavy cards. */
-.mp-plugins { max-width: 720px; margin: 0 auto; width: 100%; }
-.mp-ext-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+   Narrow centered catalog (~740px): horizontal rows with hairline
+   separators — whitespace and type carry the hierarchy. */
+.mp-plugins { max-width: 740px; margin: 0 auto; width: 100%; }
+.mp-ext-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .mp-ext-head-text { min-width: 0; }
-.mp-ext-title { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-primary); }
-.mp-ext-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--text-secondary); max-width: 58ch; line-height: 1.5; }
-.mp-ext-toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.mp-ext-title { margin: 0; font-size: 21px; font-weight: 700; color: var(--text-primary); }
+.mp-ext-sub { margin: 3px 0 0; font-size: 13px; color: var(--text-secondary); max-width: 58ch; line-height: 1.5; }
+.mp-ext-toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
 .mp-ext-search {
-    display: flex; align-items: center; gap: 9px; padding: 8px 13px;
-    border: 1px solid var(--border); border-radius: 10px; background: var(--bg-tertiary);
+    display: flex; align-items: center; gap: 9px; padding: 9px 14px;
+    border: 1px solid var(--border); border-radius: 11px; background: var(--bg-tertiary);
     color: var(--text-tertiary); transition: border-color .15s;
 }
 .mp-ext-search:focus-within { border-color: var(--accent); }
-.mp-ext-search .mp-ico { width: 15px; height: 15px; flex-shrink: 0; }
+.mp-ext-search .mp-ico { width: 16px; height: 16px; flex-shrink: 0; }
 .mp-ext-search input {
     flex: 1; background: none; border: none; outline: none; color: var(--text-primary);
-    font-size: 13px; font-family: inherit;
+    font-size: 13.5px; font-family: inherit;
 }
 .mp-ext-search input::placeholder { color: var(--text-tertiary); }
 .mp-ext-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .mp-ext-chip {
-    border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
-    background: var(--bg-tertiary); color: var(--text-secondary); font-size: 11.5px;
+    border: 1px solid var(--border); border-radius: 999px; padding: 5px 13px;
+    background: var(--bg-tertiary); color: var(--text-secondary); font-size: 12px;
     font-weight: 600; cursor: pointer; transition: all .15s; font-family: inherit;
 }
 .mp-ext-chip:hover { border-color: var(--border-hover); color: var(--text-primary); }
 .mp-ext-chip.on { background: var(--accent-subtle); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
-.mp-ext-actions-row { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 12px; }
+.mp-ext-actions-row { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 14px; }
 .mp-ext-manage { padding: 5px 12px; font-size: 12px; }
 
-/* Grouped sections (default view) */
-.mp-ext-sec { margin-bottom: 16px; }
+/* Grouped sections */
+.mp-ext-sec { margin-bottom: 22px; }
 .mp-ext-sec-title {
-    display: flex; align-items: center; gap: 8px; margin: 0 0 2px;
-    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px; margin: 0 0 4px;
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.7px; color: var(--text-tertiary);
 }
 .mp-ext-sec-count {
-    font-size: 10px; font-weight: 700; color: var(--text-tertiary);
+    font-size: 10.5px; font-weight: 700; color: var(--text-tertiary);
     background: var(--bg-tertiary); border: 1px solid var(--border);
-    border-radius: 999px; padding: 1px 7px;
+    border-radius: 999px; padding: 1px 8px;
 }
 
-/* Compact listing: 2 columns of horizontal items */
-.mp-ext-list {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
+/* Catalog rows: icon | name+meta / desc | single discreet action */
+.mp-ext-list { display: flex; flex-direction: column; }
+.mp-ext-row {
+    display: flex; gap: 15px; align-items: flex-start;
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .14s;
 }
-@media (max-width: 620px) { .mp-ext-list { grid-template-columns: 1fr; } }
-.mp-ext-item {
-    display: flex; gap: 11px; align-items: flex-start;
-    padding: 9px 8px; border-radius: 12px;
-    border: 1px solid transparent;
-    transition: background .14s, border-color .14s;
-}
-.mp-ext-item:hover { background: var(--bg-tertiary); border-color: var(--border); }
+.mp-ext-row:last-child { border-bottom: none; }
+.mp-ext-row:hover { background: var(--bg-tertiary); }
+.mp-ext-row:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: -2px; }
 
-/* Icon tile — real logos sit on a fixed light tile so dark brand marks
-   stay readable in both themes; Lucide fallbacks use theme tokens. */
+/* Icon tile — real MCP logos sit on a fixed light tile so dark brand
+   marks stay readable in both themes; Lucide fallbacks use tokens. */
 .mp-ext-ic {
-    width: 40px; height: 40px; flex: 0 0 auto; border-radius: 10px;
+    width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
     background: var(--bg-tertiary); border: 1px solid var(--border);
     overflow: hidden;
 }
 .mp-ext-ic-logo { background: #f2f2f5; border-color: color-mix(in srgb, #000 10%, var(--border)); }
-.mp-ext-ic-logo img { width: 26px; height: 26px; object-fit: contain; }
+.mp-ext-ic-logo img { width: 28px; height: 28px; object-fit: contain; }
 .mp-ext-ic img.mp-skills-media { width: 100%; height: 100%; object-fit: cover; }
-.mp-ext-ic-ico { width: 20px; height: 20px; color: var(--text-secondary); }
+.mp-ext-ic-ico { width: 22px; height: 22px; color: var(--text-secondary); }
 
-.mp-ext-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.mp-ext-item-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.mp-ext-item-name {
-    font-size: 13px; font-weight: 650; color: var(--text-primary);
+.mp-ext-row-main { flex: 1; min-width: 0; }
+.mp-ext-row-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mp-ext-row-name {
+    font-size: 14.5px; font-weight: 650; color: var(--text-primary);
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.mp-ext-item-desc {
-    margin: 3px 0 0; font-size: 11.5px; color: var(--text-secondary); line-height: 1.45;
+.mp-ext-row-desc {
+    margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .mp-ext-perms { color: var(--text-tertiary); }
-.mp-ext-foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin-top: auto; padding-top: 5px; min-height: 28px;
+.mp-ext-row-side {
+    display: flex; align-items: center; flex-shrink: 0;
+    padding-top: 3px; min-width: 0;
 }
+.mp-ext-row-btn { padding: 5px 13px; font-size: 12px; white-space: nowrap; }
+.mp-ext-chev { display: inline-flex; color: var(--text-tertiary); opacity: .55; transition: opacity .14s, color .14s; }
+.mp-ext-chev-ico { width: 17px; height: 17px; }
+.mp-ext-row:hover .mp-ext-chev { opacity: 1; color: var(--text-secondary); }
+
 .mp-ext-kind {
     --kh: var(--accent);
-    font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-    padding: 2px 7px; border-radius: 6px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 2px 8px; border-radius: 6px;
     background: color-mix(in srgb, var(--kh) 15%, transparent);
     color: color-mix(in srgb, var(--kh) 60%, var(--text-primary));
 }
@@ -98,28 +103,52 @@
 .mp-ext-kind.k-pack { --kh: #fbbf24; }
 .mp-ext-kind.k-tool { --kh: #a78bfa; }
 .mp-ext-kind.k-extension { --kh: #f472b6; }
-.mp-ext-ver { font-size: 10.5px; color: var(--text-tertiary); font-weight: 600; }
-.mp-ext-status { font-size: 11px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+.mp-ext-ver { font-size: 11px; color: var(--text-tertiary); font-weight: 600; }
+.mp-ext-status { font-size: 11.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
 .mp-ext-status.on { color: color-mix(in srgb, #10b981 55%, var(--text-primary)); }
 .mp-ext-status.off { color: var(--text-tertiary); }
 .mp-ext-status.warn { color: color-mix(in srgb, #f59e0b 60%, var(--text-primary)); }
 .mp-ext-status.err { color: color-mix(in srgb, #ef4444 62%, var(--text-primary)); }
-.mp-ext-tokens { font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.mp-ext-tokens { font-size: 11px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mp-ext-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
 .mp-ext-actions .mp-btn { padding: 4px 10px; font-size: 11.5px; white-space: nowrap; }
 .mp-ext-actions .mp-btn-primary { padding: 4px 12px; }
 .mp-ext-uninstall { color: var(--text-tertiary); }
 .mp-ext-uninstall:hover { color: color-mix(in srgb, #ef4444 70%, var(--text-primary)); border-color: color-mix(in srgb, #ef4444 35%, transparent); }
 
-/* Extensions page: calmer pixel backdrop — atmosphere, not competition. */
+/* ----- Extension detail overlay ----- */
+.mp-ext-detail { width: min(620px, 92vw); }
+.mp-ext-detail .mp-detail-title-wrap .mp-ext-ic { width: 52px; height: 52px; border-radius: 14px; }
+.mp-ext-detail .mp-ext-ic-ico { width: 26px; height: 26px; }
+.mp-ext-detail-status { padding: 0 24px 4px; }
+.mp-ext-detail-status .mp-ext-status { font-size: 12px; }
+.mp-ext-detail-block { margin-bottom: 16px; }
+.mp-ext-detail-block h4 {
+    margin: 0 0 5px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-tertiary);
+}
+.mp-ext-detail-block p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.mp-ext-detail-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-ext-detail-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding-top: 14px;
+}
+.mp-ext-detail-foot-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mp-ext-detail-foot-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* Extensions page: much calmer pixel backdrop — the catalog stays the
+   visual priority (bands/floor/motes heavy dim, fauna + bokeh glow
+   nearly off). */
 .marketplace-page.ext-mode .app-background .pixel-band,
 .marketplace-page.ext-mode .app-background .pixel-floor,
-.marketplace-page.ext-mode .app-background .mote-field { opacity: .45; }
-.marketplace-page.ext-mode .app-background .pixel-wildlife-canvas { opacity: .55; }
+.marketplace-page.ext-mode .app-background .mote-field { opacity: .28; }
+.marketplace-page.ext-mode .app-background .pixel-wildlife-canvas { opacity: .32; }
+.marketplace-page.ext-mode .app-background .pixel-wildlife-bokeh { opacity: .22; }
 .marketplace-page.ext-mode .app-background .pixel-band,
 .marketplace-page.ext-mode .app-background .pixel-floor,
 .marketplace-page.ext-mode .app-background .mote-field,
-.marketplace-page.ext-mode .app-background .pixel-wildlife-canvas { transition: opacity .45s ease; }
+.marketplace-page.ext-mode .app-background .pixel-wildlife-canvas,
+.marketplace-page.ext-mode .app-background .pixel-wildlife-bokeh { transition: opacity .45s ease; }
 
 /* ===== Generic skeleton system =====
    Reusable shimmer placeholders for any async content.

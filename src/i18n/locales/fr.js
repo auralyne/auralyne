@@ -1188,4 +1188,14 @@ export default {
     "Refresh": "Actualiser",
     "Other": "Autres",
     "Skill": "Compétence",
+
+    "Connected integrations": "Connecteurs associés",
+    "Available integrations": "Intégrations disponibles",
+    "Installed Skills": "Compétences installées",
+    "Discover more": "Découvrir plus",
+    "by {a}": "par {a}",
+    "Includes": "Inclus",
+    "Requires": "Nécessite",
+    "Links": "Liens",
+    "About": "À propos",
 };

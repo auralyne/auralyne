@@ -1143,4 +1143,14 @@ export default {
     "Refresh": "रीफ़्रेश",
     "Other": "अन्य",
     "Skill": "कौशल",
+
+    "Connected integrations": "कनेक्ट किए गए इंटीग्रेशन",
+    "Available integrations": "उपलब्ध इंटीग्रेशन",
+    "Installed Skills": "इंस्टॉल किए गए कौशल",
+    "Discover more": "और खोजें",
+    "by {a}": "{a} द्वारा",
+    "Includes": "शामिल",
+    "Requires": "आवश्यक",
+    "Links": "लिंक",
+    "About": "परिचय",
 };

@@ -262,4 +262,75 @@ export class MpPluginDetailMethods {
         });
     }
 
+    // ----- extension detail overlay -----
+
+    openExtDetail(id) {
+        this.extDetailId = id;
+        this.render();
+    }
+
+    closeExtDetail() {
+        this.extDetailId = null;
+        this.render();
+    }
+
+    // Full extension panel: description, metadata, permissions, MCP
+    // tools — and every management action (the catalog rows stay clean).
+    extDetailHTML() {
+        const id = this.extDetailId;
+        if (!id) return '';
+        const e = this.findExtEntry(id);
+        if (!e) return '';
+        const p = this.plugins;
+        const inst = this.extInstFor(e);
+        const installed = !!(e.installed || inst);
+        const instObj = installed ? (inst || { enabled: true }) : null;
+        const kindLabel = t({ tool: 'Tool', skill: 'Skill', pack: 'Pack', mcp: 'MCP', extension: 'Extension' }[e.kind] || e.kind);
+        const ver = e.version ? `v${esc(e.version)}` : '';
+        const st = e.kind === 'mcp' ? p.status?.[e.id] : null;
+        const tools = st?.tools || [];
+        const est = this.extTokenEstimate(e);
+        const metaBits = [
+            kindLabel,
+            ver,
+            e.author ? t('by {a}', { a: esc(e.author) }) : '',
+            e.source_label ? esc(e.source_label) : '',
+            est ? `≈ +${this.fmtTokens(est)} ${t('tokens')}/msg` : '',
+        ].filter(Boolean).join(' · ');
+        const permList = (e.permissions || []).length
+            ? `<div class="mp-ext-detail-block"><h4>${t('Permissions')}</h4><p>${e.permissions.map(x => esc(x)).join(' · ')}</p></div>` : '';
+        const toolsBlock = tools.length
+            ? `<div class="mp-ext-detail-block"><h4>${t('Tools')} (${tools.length})</h4>
+                <div class="mp-ext-detail-tools">${tools.map(tl => `<span class="mp-chip">${esc(tl?.name || tl)}</span>`).join('')}</div></div>` : '';
+        const subBlock = (e.subskills || []).length
+            ? `<div class="mp-ext-detail-block"><h4>${t('Includes')}</h4><p>${e.subskills.map(esc).join(' · ')}</p></div>` : '';
+        const depsBlock = (e.depends_on || []).length
+            ? `<div class="mp-ext-detail-block"><h4>${t('Requires')}</h4><p>${e.depends_on.map(esc).join(' · ')}</p></div>` : '';
+        const updateBadge = e.update_available ? ` <span class="mp-chip mp-chip-quant">${t('Update available')}</span>` : '';
+        return `<div class="mp-overlay" data-action="ext-detail-close">
+            <div class="mp-detail mp-ext-detail" onclick="event.stopPropagation()">
+                <div class="mp-detail-head">
+                    <div class="mp-detail-title-wrap">
+                        ${this.pluginArtHTML(e)}
+                        <div>
+                            <h2>${esc(e.name)}${updateBadge}</h2>
+                            <span class="mp-card-publisher">${metaBits}</span>
+                        </div>
+                    </div>
+                    <button class="mp-icon-btn" data-action="ext-detail-close">${icon('x')}</button>
+                </div>
+                ${this.extStatusTag(e, instObj) ? `<div class="mp-ext-detail-status">${this.extStatusTag(e, instObj)}</div>` : ''}
+                <div class="mp-detail-body">
+                    <div class="mp-ext-detail-block"><h4>${t('About')}</h4><p>${esc(e.description || '—')}</p></div>
+                    ${permList}${toolsBlock}${subBlock}${depsBlock}
+                    ${e.website ? `<div class="mp-ext-detail-block"><h4>${t('Links')}</h4><p><a class="mp-link" href="${esc(e.website)}" target="_blank" rel="noopener">${esc(e.website)} ${icon('arrowUpRight')}</a></p></div>` : ''}
+                </div>
+                <div class="mp-detail-foot mp-ext-detail-foot">
+                    <div class="mp-ext-detail-foot-left">${this.extFootLeft(e, instObj)}</div>
+                    <div class="mp-ext-detail-foot-right">${this.extFootRight(e, instObj)}</div>
+                </div>
+            </div>
+        </div>`;
+    }
+
 }

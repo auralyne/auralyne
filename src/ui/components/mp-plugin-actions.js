@@ -234,19 +234,21 @@ export class MpPluginActionsMethods {
     // Rebuild just one card after install/uninstall — a full grid
     // re-render made the whole page visibly refresh on every action.
     refreshExtCard(id) {
-        const card = document.querySelector(`.mp-ext-item[data-ext-id="${CSS.escape(id)}"]`);
-        if (!card) return;
+        const card = document.querySelector(`.mp-ext-row[data-ext-id="${CSS.escape(id)}"]`);
+        if (!card) { if (this.extDetailId) this.render(); return; }
         const e = this.findExtEntry(id);
         if (e) card.outerHTML = this.pluginCardHTML(e);
         else card.remove();
+        // Keep an open detail panel in sync with the new state.
+        if (this.extDetailId) this.render();
     }
 
     // Patch a single extension card in place after a toggle — flipping
     // the switch used to rebuild the whole grid (the visible "page
     // refresh" on every click).
     patchExtCard(id) {
-        const card = document.querySelector(`.mp-ext-item[data-ext-id="${CSS.escape(id)}"]`);
-        if (!card) return;
+        const card = document.querySelector(`.mp-ext-row[data-ext-id="${CSS.escape(id)}"]`);
+        if (!card) { if (this.extDetailId) this.render(); return; }
         const p = this.plugins;
         const inst = (p.connectors || []).find(c => c.id === id)
             || (p.tools || []).find(t => t.id === id)
@@ -271,6 +273,9 @@ export class MpPluginActionsMethods {
                 if (node) tag.replaceWith(node);
             } else tag.remove();
         }
+        // An open detail panel shows the same switch/status — re-render
+        // it so toggles from the panel reflect immediately.
+        if (this.extDetailId === id) this.render();
     }
 
     async togglePlugin(id, enabled) {

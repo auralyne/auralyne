@@ -77,6 +77,7 @@ export class MarketplacePanel {
 
         // Detail / compare overlays
         this.detail = null;        // { model, loading, error, tab }
+        this.extDetailId = null;   // extension entry open in the detail overlay
         this.infoOverlay = null;   // { title, loading, text, error }
         this.compareSet = [];      // MarketplaceModel[]
         this.compareOpen = false;
@@ -180,7 +181,7 @@ export class MarketplacePanel {
             const { connector, stage } = e.payload || {};
             if (!connector) return;
             const card = document.querySelector(
-                `.mp-ext-item[data-ext-id="${CSS.escape(connector)}"]`);
+                `.mp-ext-row[data-ext-id="${CSS.escape(connector)}"]`);
             if (!card) return;
             const tag = card.querySelector('.mp-ext-tags .mp-ext-status');
             if (!tag) return;

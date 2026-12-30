@@ -52,6 +52,13 @@ export class MpEventsMethods {
             const img = ev.target;
             if (img instanceof HTMLImageElement) this.swapExtArtFallback(img);
         }, true);
+        // Catalog rows are role=button — Enter/Space opens the detail.
+        root.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('mp-ext-row')) {
+                e.preventDefault();
+                e.target.click();
+            }
+        });
         root.addEventListener('click', async (e) => {
             const el = e.target.closest('[data-action]');
             if (!el) {
@@ -175,6 +182,8 @@ export class MpEventsMethods {
                 case 'plugin-oauth': this.authorizePluginOAuth(el.dataset.id); break;
                 case 'plugin-retry': this.plugins.connectors = null; this.loadPlugins(); break;
                 case 'ext-connect': this.connectPlugin(el.dataset.id); break;
+                case 'ext-detail': this.openExtDetail(el.dataset.id); break;
+                case 'ext-detail-close': this.closeExtDetail(); break;
                 case 'ext-kind': this.plugins.filter = el.dataset.kind; this.render(); break;
                 case 'tool-import-file': this.pickPluginSource('tool'); break;
                 case 'tool-import-folder': this.pickPluginSource('tool'); break;

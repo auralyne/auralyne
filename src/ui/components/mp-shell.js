@@ -61,6 +61,7 @@ export class MpShellMethods {
             </main>
         </div>
         ${this.detailHTML()}
+        ${this.extDetailHTML()}
         ${this.compareHTML()}
         ${this.infoOverlayHTML()}`;
     }

@@ -113,7 +113,7 @@ export class MpMediaMethods {
     // Called from the delegated error listener and media resolution.
     swapExtArtFallback(img) {
         if (img.dataset?.artFallback) { img.style.display = 'none'; return; }
-        const card = img.closest('.mp-ext-item');
+        const card = img.closest('.mp-ext-row');
         if (!card) { img.style.display = 'none'; return; }
         const entry = this.findExtEntry(card.dataset.extId);
         const box = img.closest('.mp-ext-ic');
@@ -123,6 +123,12 @@ export class MpMediaMethods {
 
     pluginArtHTML(entry) {
         const id = entry.id || '';
+        // Only real MCP integrations keep brand artwork — skills catalog
+        // "logos" are generated letter avatars, so every non-MCP entry
+        // gets a Lucide category icon instead.
+        if (entry.kind !== 'mcp') {
+            return `<div class="mp-ext-ic">${icon(this.extIconName(entry), 'mp-ext-ic-ico')}</div>`;
+        }
         // Catalog-provided artwork (official MCP channel) wins over the
         // bundled icon set and the deterministic gradient fallback.
         if (entry.logo) {

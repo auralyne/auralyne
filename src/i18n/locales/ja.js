@@ -1143,4 +1143,14 @@ export default {
     "Refresh": "更新",
     "Other": "その他",
     "Skill": "スキル",
+
+    "Connected integrations": "接続済み連携",
+    "Available integrations": "利用可能な連携",
+    "Installed Skills": "インストール済みスキル",
+    "Discover more": "さらに探す",
+    "by {a}": "{a} 作",
+    "Includes": "含まれるもの",
+    "Requires": "必要なもの",
+    "Links": "リンク",
+    "About": "概要",
 };

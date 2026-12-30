@@ -60,18 +60,22 @@ export class MpPluginViewsMethods {
         if (!entries.length) {
             listHTML = `<div class="mp-empty">${q ? t('No results for “{q}”', { q: esc(p.query) }) : t('No extension in this category.')}</div>`;
         } else if (!q && f === 'all') {
-            const KIND_ORDER = ['skill', 'mcp', 'tool', 'pack', 'extension'];
-            const KIND_LABEL = { skill: 'Skills', mcp: 'MCP connectors', tool: 'Tools', pack: 'Packs', extension: 'Agents' };
-            const installed = entries.filter(e => this.extIsInstalled(e));
-            const rest = entries.filter(e => !this.extIsInstalled(e));
-            const sections = [];
-            if (installed.length) sections.push({ label: 'Installed', items: installed });
-            for (const k of KIND_ORDER) {
-                const items = rest.filter(e => e.kind === k);
-                if (items.length) sections.push({ label: KIND_LABEL[k], items });
-            }
-            const other = rest.filter(e => !KIND_ORDER.includes(e.kind));
-            if (other.length) sections.push({ label: 'Other', items: other });
+            // Catalog hierarchy: live connectors first, then available
+            // integrations, installed skills, and the discovery pool.
+            const isConnector = e => e.kind === 'mcp' || e.kind === 'extension';
+            const installed = e => this.extIsInstalled(e);
+            const groups = [
+                { label: 'Connected integrations', items: entries.filter(e => installed(e) && isConnector(e)) },
+                { label: 'Available integrations', items: entries.filter(e => !installed(e) && e.kind !== 'skill') },
+                { label: null, items: entries.filter(e => installed(e) && !isConnector(e)) },
+                { label: 'Discover more', items: entries.filter(e => !installed(e) && e.kind === 'skill') },
+            ];
+            const sections = groups
+                .filter(g => g.items.length)
+                .map(g => ({
+                    label: g.label || (g.items.every(e => e.kind === 'skill') ? 'Installed Skills' : 'Installed'),
+                    items: g.items,
+                }));
             listHTML = sections.map(s => `<section class="mp-ext-sec">
                 <h3 class="mp-ext-sec-title">${esc(t(s.label))}<span class="mp-ext-sec-count">${s.items.length}</span></h3>
                 <div class="mp-ext-list">${s.items.map(e => this.pluginCardHTML(e)).join('')}</div>

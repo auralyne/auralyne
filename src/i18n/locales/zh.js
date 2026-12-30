@@ -1143,4 +1143,14 @@ export default {
     "Refresh": "刷新",
     "Other": "其他",
     "Skill": "技能",
+
+    "Connected integrations": "已连接的集成",
+    "Available integrations": "可用集成",
+    "Installed Skills": "已安装的技能",
+    "Discover more": "发现更多",
+    "by {a}": "来自 {a}",
+    "Includes": "包含",
+    "Requires": "需要",
+    "Links": "链接",
+    "About": "简介",
 };
