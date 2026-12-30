@@ -119,6 +119,11 @@ pub struct FitComputation {
     /// cpu_bytes_estimate exceeds usable RAM (avail − OS/app headroom).
     /// Load will page heavily — surfaced to the user, not blocked.
     pub ram_exceeded: bool,
+    /// Ordered record of which lever produced this plan, e.g.
+    /// "phase_a ctx=65536 kv=q8_0", "phase_a2 n_cpu_moe=20 kv=q4_0",
+    /// "phase_b layers=38/40 ctx=16384". Surfaced for diagnostics —
+    /// explains WHY a context size was chosen.
+    pub lever_trace: Vec<String>,
     /// Architecture class driving the perf heuristics:
     /// "dense" | "moe" | "hybrid" | "unknown".
     pub arch_class: String,
@@ -391,31 +396,35 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     let kv_at = |ctx: usize| -> u64 {
         kv_at_t(ctx, &req.cache_type_k, &req.cache_type_v)
     };
-    // KV types a tight offload plan should spawn with. Once the KV cache
-    // alone exceeds ~256 MiB it is a meaningful VRAM consumer: q4_0 KV
-    // frees enough room for the expert cache / offload budget and keeps
-    // attention reads on-GPU. Only applied when the user hasn't already
-    // picked a smaller type themselves. Returns Some((k, v)) only when
-    // the plan should override the user's cache types.
-    let kv_plan_types = |ctx: usize| -> Option<(String, String)> {
-        let already_small = req.cache_type_k == "q4_0" && req.cache_type_v == "q4_0";
-        if !already_small && kv_at(ctx) > 256 * 1024 * 1024 {
-            Some(("q4_0".to_string(), "q4_0".to_string()))
-        } else {
-            None
+    // KV cache type ladder, evaluated mildest-first: the user's types,
+    // then q8_0, then q4_0 — each rung only when it actually shrinks the
+    // KV budget. Context is NEVER sacrificed while a milder KV rung still
+    // fits: quantized KV costs a little quality, a halved context costs
+    // usable memory for the whole session. Returns (k, v, bytes) triples
+    // in preference order for a given ctx.
+    let kv_options = |ctx: usize| -> Vec<(String, String, u64)> {
+        let mut v = vec![(
+            req.cache_type_k.clone(),
+            req.cache_type_v.clone(),
+            kv_at(ctx),
+        )];
+        for (k, vt) in [("q8_0", "q8_0"), ("q4_0", "q4_0")] {
+            if k == req.cache_type_k && vt == req.cache_type_v {
+                continue;
+            }
+            let b = kv_at_t(ctx, k, vt);
+            if b < v.last().map(|x| x.2).unwrap_or(u64::MAX) {
+                v.push((k.to_string(), vt.to_string(), b));
+            }
         }
+        v
     };
-    // KV bytes to actually budget + the type override to report. Every
-    // fit phase MUST size against this, not raw kv_at(): a model that
-    // only misses the budget because of an f16/q8_0 KV cache should
-    // spend the q4_0 downshift BEFORE sacrificing context or layers —
-    // previously Phase A and the Phase-B layer math ignored the
-    // downshift and collapsed tight plans to MIN_FIT_CTX.
-    let kv_effective = |ctx: usize| -> (u64, Option<(String, String)>) {
-        match kv_plan_types(ctx) {
-            Some((k, v)) => (kv_at_t(ctx, &k, &v), Some((k, v))),
-            None => (kv_at(ctx), None),
-        }
+    // Cheapest rung — used where maximum VRAM headroom is needed for
+    // sizing (Phase A2 dense stack, Phase B layer math).
+    let kv_cheapest = |ctx: usize| -> (String, String, u64) {
+        kv_options(ctx).pop().unwrap_or_else(|| {
+            (req.cache_type_k.clone(), req.cache_type_v.clone(), kv_at(ctx))
+        })
     };
 
     // ---- GPU budget: sum of per-device usable capacity minus reserve ----
@@ -481,6 +490,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             arch_class: String::new(),
             perf_class: String::new(),
             perf_note: String::new(),
+            lever_trace: vec!["cpu_only".to_string()],
             },
             dims.as_ref(),
             &arch,
@@ -500,40 +510,32 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         }
         _ => weights_bytes,
     };
-    // Record the largest exact fit instead of returning immediately: a
-    // borderline near-miss at a much larger context may still win below.
-    // Pass 1 budgets the user's KV types; pass 2 (only when nothing fits)
-    // retries with the q4_0 downshift — a cheaper KV cache beats a
-    // smaller context or a partial offload.
-    let mut phase_a_ctx: Option<usize> = None;
-    let mut phase_a_kv_override = false;
-    for &ctx in candidates {
-        let need = gpu_weights
-            .saturating_add(companion_bytes)
-            .saturating_add(kv_at(ctx))
-            .saturating_add(compute_bytes);
-        if need <= budget {
-            phase_a_ctx = Some(ctx);
-            break;
-        }
-    }
-    if phase_a_ctx.is_none() {
-        for &ctx in candidates {
-            let (kvb, ov) = kv_effective(ctx);
-            if ov.is_none() {
-                continue; // same bytes as pass 1 — already known not to fit
-            }
+    // Lever 1+5 interleaved: walk the context ladder largest-first and,
+    // at each size, try the KV rungs mildest-first. The first (ctx, kv)
+    // pair that fits wins — context is only reduced after EVERY KV rung
+    // has failed at the larger sizes. phase_a_kv carries the winning
+    // cache types when they differ from the user's.
+    let mut phase_a: Option<(usize, String, String)> = None;
+    'phase_a: for &ctx in candidates {
+        for (k, v, kvb) in kv_options(ctx) {
             let need = gpu_weights
                 .saturating_add(companion_bytes)
                 .saturating_add(kvb)
                 .saturating_add(compute_bytes);
             if need <= budget {
-                phase_a_ctx = Some(ctx);
-                phase_a_kv_override = true;
-                break;
+                phase_a = Some((ctx, k, v));
+                break 'phase_a;
             }
         }
     }
+    let phase_a_ctx = phase_a.as_ref().map(|(c, _, _)| *c);
+    let phase_a_kv_override = phase_a.and_then(|(_, k, v)| {
+        if k == req.cache_type_k && v == req.cache_type_v {
+            None
+        } else {
+            Some((k, v))
+        }
+    });
 
     // ---- Phase A2: MoE models — fill VRAM with expert layers + LRU cache ----
     // When no context fits ALL weights, --n-cpu-moe beats layer-splitting
@@ -559,7 +561,17 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                     // layer's experts — conservative for VRAM sizing.
                     let per_layer_expert = expert_total / layers;
                     for &ctx in candidates {
-                        let (kv_ctx, kv_override) = kv_effective(ctx);
+                        // KV ladder mildest-first: the first rung whose
+                        // fixed stack fits gets the whole MoE plan computed
+                        // against ITS bytes — expert placement and KV type
+                        // stay consistent instead of sizing on q4_0 then
+                        // silently spawning q8_0.
+                        for (kv_k, kv_v, kv_ctx) in kv_options(ctx) {
+                        let kv_override = if kv_k == req.cache_type_k && kv_v == req.cache_type_v {
+                            None
+                        } else {
+                            Some((kv_k.clone(), kv_v.clone()))
+                        };
                         let fixed = dense_gpu
                             .saturating_add(companion_bytes)
                             .saturating_add(kv_ctx)
@@ -658,7 +670,12 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             arch_class: String::new(),
                             perf_class: String::new(),
                             perf_note: String::new(),
+                            lever_trace: vec![format!(
+                                "phase_a2_moe ctx={} kv={}/{} n_cpu_moe={} gpu_expert_layers={} moe_cache_mib={}",
+                                ctx, kv_k, kv_v, n_cpu, gpu_expert_layers, moe_cache_mib
+                            )],
                         };
+                        }
                     }
                 }
             }
@@ -679,10 +696,27 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         let pl = per_layer?;
         let avail = budget.saturating_sub(
             companion_bytes
-                .saturating_add(kv_effective(ctx).0)
+                .saturating_add(kv_cheapest(ctx).2)
                 .saturating_add(compute_bytes),
         );
         Some((avail / pl) as i64)
+    };
+
+    // Mildest KV rung that still fits a given GPU weight footprint —
+    // context and layer counts are sized on the CHEAPEST rung for max
+    // headroom, then the spawn gets the mildest types that keep the
+    // plan inside budget (+slack for borderline oversubscription).
+    let pick_kv = |ctx: usize, gpu_w: u64, slack: u64| -> (String, String, u64) {
+        for (k, v, b) in kv_options(ctx) {
+            let need = gpu_w
+                .saturating_add(companion_bytes)
+                .saturating_add(b)
+                .saturating_add(compute_bytes);
+            if need <= budget.saturating_add(slack) {
+                return (k, v, b);
+            }
+        }
+        kv_cheapest(ctx)
     };
 
     // Borderline full-offload: KV only grows with ctx, so walk the ladder
@@ -694,7 +728,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         candidates.iter().copied().find(|&ctx| {
             let avail = budget.saturating_sub(
                 companion_bytes
-                    .saturating_add(kv_effective(ctx).0)
+                    .saturating_add(kv_cheapest(ctx).2)
                     .saturating_add(compute_bytes),
             );
             let overshoot = gpu_weights.saturating_sub(avail);
@@ -715,22 +749,36 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         compute_bytes as f64 / 1073741824.0,
         companion_bytes as f64 / 1073741824.0,
     ));
-    // An exact fit wins UNLESS the borderline near-miss buys at least a
-    // doubled context window: the OOM retry makes the ~3% oversubscription
-    // self-correcting, and doubling the window is worth one reload.
-    // Third tuple element: whether the plan was sized with the effective
-    // (possibly downshifted) KV — the spawn must then receive the same
-    // cache types or it would budget differently than planned.
+    // chosen = (ctx, exact_fit, kv_override). The KV override carries the
+    // explicit winning cache types — Phase A already picked its rung,
+    // borderline re-picks the mildest rung inside the oversubscription
+    // band so a near-miss doesn't pay q4_0 when q8_0 still fits.
+    let borderline_band = weights_bytes / 33;
     let chosen = match (phase_a_ctx, borderline_ctx) {
-        (Some(a), Some(b)) if b >= a.saturating_mul(2) => Some((b, false, true)),
-        (Some(a), _) => Some((a, true, phase_a_kv_override)),
-        (None, b) => b.map(|c| (c, false, true)),
+        (Some(a), Some(b)) if b >= a.saturating_mul(2) => Some((b, false)),
+        (Some(a), _) => Some((a, true)),
+        (None, b) => b.map(|c| (c, false)),
     };
-    if let Some((ctx_final, exact, use_effective_kv)) = chosen {
-        let (kv_final, kv_ov) = if use_effective_kv {
-            kv_effective(ctx_final)
+    if let Some((ctx_final, exact)) = chosen {
+        let (kv_k, kv_v, kv_final) = if exact {
+            match &phase_a_kv_override {
+                Some((k, v)) => {
+                    let b = kv_at_t(ctx_final, k, v);
+                    (k.clone(), v.clone(), b)
+                }
+                None => (
+                    req.cache_type_k.clone(),
+                    req.cache_type_v.clone(),
+                    kv_at(ctx_final),
+                ),
+            }
         } else {
-            (kv_at(ctx_final), None)
+            pick_kv(ctx_final, gpu_weights, borderline_band)
+        };
+        let kv_ov = if kv_k == req.cache_type_k && kv_v == req.cache_type_v {
+            None
+        } else {
+            Some((kv_k.clone(), kv_v.clone()))
         };
         return FitComputation {
             ctx_size: ctx_final,
@@ -765,6 +813,13 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             arch_class: String::new(),
             perf_class: String::new(),
             perf_note: String::new(),
+            lever_trace: vec![format!(
+                "{} ctx={} kv={}/{}",
+                if exact { "phase_a_full_gpu" } else { "phase_a_borderline" },
+                ctx_final,
+                kv_k,
+                kv_v
+            )],
         };
     }
 
@@ -813,10 +868,20 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             req.ngl_locked.unwrap_or(-1),
         ),
     };
-    let kv_override = kv_plan_types(ctx_final);
-    let kv_final = match &kv_override {
-        Some((k, v)) => kv_at_t(ctx_final, k, v),
-        None => kv_at(ctx_final),
+    // Mildest KV rung that still fits THIS plan's GPU footprint — the
+    // layer count was sized on the cheapest rung, so a milder type may
+    // not fit and the ladder falls through to q4_0 as needed.
+    let gpu_w_final = match (total_layers, gpu_layers) {
+        (Some(tl), l) if tl > 0 && l >= 0 => {
+            weights_bytes.saturating_mul(l as u64) / tl as u64
+        }
+        _ => weights_bytes,
+    };
+    let (kv_k, kv_v, kv_final) = pick_kv(ctx_final, gpu_w_final, 0);
+    let kv_override = if kv_k == req.cache_type_k && kv_v == req.cache_type_v {
+        None
+    } else {
+        Some((kv_k.clone(), kv_v.clone()))
     };
     let partial = gpu_layers >= 0
         && total_layers.map(|tl| gpu_layers < tl as i32).unwrap_or(true);
@@ -855,6 +920,14 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         arch_class: String::new(),
         perf_class: String::new(),
         perf_note: String::new(),
+        lever_trace: vec![format!(
+            "phase_b_partial ctx={} gpu_layers={}/{} kv={}/{}",
+            ctx_final,
+            gpu_layers,
+            total_layers.map(|t| t.to_string()).unwrap_or_else(|| "?".into()),
+            kv_k,
+            kv_v
+        )],
     }
     };
 
@@ -955,6 +1028,7 @@ mod tests {
             arch_class: String::new(),
             perf_class: String::new(),
             perf_note: String::new(),
+            lever_trace: Vec::new(),
         }
     }
 

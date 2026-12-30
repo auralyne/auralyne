@@ -262,146 +262,63 @@ impl LlamaClient {
                 }
             }
         }
+        // Fit plan produced by the execution planner for the CHOSEN
+        // runtime — reused below instead of recomputing (its device
+        // probes are per-binary and already paid for during scoring).
+        let mut planned_fit: Option<crate::gpu::fit::FitComputation> = None;
         if runtime_candidates.len() > 1
             && self.gpu_placement.is_none()
             && !self.fit_disabled
         {
-            // Pass 1: fit every candidate against its own device list.
-            let mut fits: Vec<(PathBuf, crate::gpu::fit::FitComputation)> = Vec::new();
-            for cand in &runtime_candidates {
-                if let Some(f) = self.compute_managed_fit_for(
-                    cand,
-                    &model_path_abs,
-                    mmproj_sel.as_ref(),
-                    draft_sel.as_ref().filter(|_| draft_args.is_some()),
-                ) {
-                    fits.push((cand.clone(), f));
+            // Execution planner: scores every candidate runtime by the
+            // fit plan computed against ITS OWN devices, applies the
+            // arch-aware family order and the incumbent displacement
+            // margin, and returns the spawn runtime + its fit plan.
+            let incumbent_dir = runtime_dir.clone();
+            let base_order = crate::runtime::manager()
+                .map(|m| m.preferred_backends().to_vec())
+                .unwrap_or_else(|| vec!["vulkan".into(), "cpu".into()]);
+            let draft_for_fit = draft_sel.as_ref().filter(|_| draft_args.is_some());
+            if let Some(plan) = crate::gpu::planner::evaluate(
+                &runtime_candidates,
+                &incumbent_dir,
+                &base_order,
+                |d| {
+                    self.compute_managed_fit_for(
+                        d,
+                        &model_path_abs,
+                        mmproj_sel.as_ref(),
+                        draft_for_fit,
+                    )
+                },
+            ) {
+                for line in &plan.candidate_trace {
+                    crate::logging::log_info_backend(&format!("[RUNTIME] candidate {}", line));
                 }
-            }
-            if !fits.is_empty() {
-                // Backend-family preference order. Managed vocabulary
-                // first; a family only served by a third-party build
-                // (e.g. ROCm via Unsloth on a host without ROCm) is
-                // inserted ahead of cpu.
-                let mut fam_order: Vec<String> = crate::runtime::manager()
-                    .map(|m| m.preferred_backends().to_vec())
-                    .unwrap_or_else(|| vec!["vulkan".into(), "cpu".into()]);
-                let has_rocm_cand = fits.iter().any(|(d, _)| {
-                    crate::gpu::detection::runtime_backend_family(d) == "rocm"
-                });
-                if has_rocm_cand && !fam_order.iter().any(|f| f == "rocm") {
-                    let pos = fam_order
-                        .iter()
-                        .position(|f| f == "cpu")
-                        .unwrap_or(fam_order.len());
-                    fam_order.insert(pos, "rocm".into());
-                }
-                // Arch-aware ROCm/Vulkan tie-break, measured on RDNA4
-                // (RX 9060 XT, Unsloth gfx120X build): ROCm beats Vulkan
-                // ~+15-26% decode on standard dense/MoE archs (hipBLAS
-                // matmuls), but loses ~7% on hybrid SSM archs like
-                // qwen35 where FA-over-KV is unsupported and attention
-                // falls back. All candidates fit the same model, so the
-                // incumbent's arch_class describes them all.
-                let model_arch = fits
-                    .iter()
-                    .find(|(d, _)| *d == runtime_dir)
-                    .or_else(|| fits.first())
-                    .map(|(_, f)| f.arch_class.as_str())
-                    .unwrap_or("");
-                if has_rocm_cand && model_arch != "hybrid" {
-                    let (r, v) = (
-                        fam_order.iter().position(|f| f == "rocm"),
-                        fam_order.iter().position(|f| f == "vulkan"),
+                if plan.runtime_dir != runtime_dir {
+                    let msg = format!(
+                        "[RUNTIME] fit-based runtime pick: {} -> {} (backend {})",
+                        runtime_dir.display(),
+                        plan.runtime_dir.display(),
+                        plan.backend_family
                     );
-                    if let (Some(ri), Some(vi)) = (r, v) {
-                        if ri > vi {
-                            fam_order.swap(ri, vi);
-                        }
-                    }
-                }
-                let mut best: Option<(PathBuf, (i64, i64, i64, i64, i64, i64))> = None;
-                // Primary fit quality of the incumbent runtime — used for
-                // the displacement margin below.
-                let mut incumbent_primary: Option<(i64, i64)> = None;
-                for (cand, f) in &fits {
-                    let fam = crate::gpu::detection::runtime_backend_family(cand);
-                    let rank = fam_order
-                        .iter()
-                        .position(|f| *f == fam)
-                        .unwrap_or(usize::MAX) as i64;
-                    let resident = if f.cpu_only {
-                        -1
-                    } else if f.fits_on_gpu {
-                        2
-                    } else if f.partial_offload {
-                        1
-                    } else {
-                        0
-                    };
-                    let layers = if f.gpu_layers < 0 {
-                        f.total_layers
-                            .map(|t| t as i64)
-                            .unwrap_or(i64::MAX / 4)
-                    } else {
-                        f.gpu_layers as i64
-                    };
-                    let incumbent = i64::from(cand == &runtime_dir);
-                    if incumbent == 1 {
-                        incumbent_primary = Some((resident, layers));
-                    }
-                    let score = (
-                        resident,
-                        layers,
-                        incumbent,
-                        -rank,
-                        -(f.n_cpu_moe.max(0) as i64),
-                        -(f.moe_cache_mib as i64),
+                    println!("{}", msg);
+                    crate::logging::log_info_backend(&msg);
+                    runtime_dir = plan.runtime_dir;
+                    server_path = find_llama_server(&runtime_dir).ok_or_else(|| {
+                        anyhow::anyhow!("llama-server not found in {:?}", runtime_dir)
+                    })?;
+                    server_path_abs = crate::paths::fs_friendly(
+                        &std::fs::canonicalize(&server_path)
+                            .unwrap_or_else(|_| server_path.clone()),
                     );
-                    if best.as_ref().map(|(_, s)| score > *s).unwrap_or(true) {
-                        best = Some((cand.clone(), score));
-                    }
+                    // Spec-type support is per-binary — re-probe draft args
+                    // against the newly chosen runtime.
+                    draft_args = draft_sel
+                        .as_ref()
+                        .and_then(|d| d.launch_args(&server_path_abs));
                 }
-                // Displacement margin: fit estimates are memory-only —
-                // they say nothing about decode speed, and backend speed
-                // varies per arch in both directions (measured on
-                // RX 9060 XT: ROCm +15% on dense qwen3, ~tie on MoE
-                // qwen3moe, −7% on hybrid qwen35 where FA-KV is
-                // unsupported). A challenger must therefore beat the
-                // incumbent by a REAL margin — a strictly better resident
-                // class (e.g. CPU-only → full GPU) or ≥2 extra GPU
-                // layers — before it is allowed to take over the spawn.
-                if let Some((chosen, score)) = best {
-                    let displaces = match incumbent_primary {
-                        Some((i_res, i_layers)) => {
-                            score.0 > i_res || (score.0 == i_res && score.1 >= i_layers + 2)
-                        }
-                        None => true,
-                    };
-                    if chosen != runtime_dir && displaces {
-                        let msg = format!(
-                            "[RUNTIME] fit-based runtime pick: {} -> {} (backend {})",
-                            runtime_dir.display(),
-                            chosen.display(),
-                            crate::gpu::detection::runtime_backend_family(&chosen)
-                        );
-                        println!("{}", msg);
-                        crate::logging::log_info_backend(&msg);
-                        runtime_dir = chosen;
-                        server_path = find_llama_server(&runtime_dir).ok_or_else(|| {
-                            anyhow::anyhow!("llama-server not found in {:?}", runtime_dir)
-                        })?;
-                        server_path_abs = crate::paths::fs_friendly(
-                            &std::fs::canonicalize(&server_path)
-                                .unwrap_or_else(|_| server_path.clone()),
-                        );
-                        // Spec-type support is per-binary — re-probe draft args
-                        // against the newly chosen runtime.
-                        draft_args = draft_sel
-                            .as_ref()
-                            .and_then(|d| d.launch_args(&server_path_abs));
-                    }
-                }
+                planned_fit = Some(plan.fit);
             }
         }
 
@@ -449,12 +366,14 @@ impl LlamaClient {
         let mut moe_cpu_offload = false;
         let mut kv_type_k = self.perf_config.cache_type_k.clone();
         let mut kv_type_v = self.perf_config.cache_type_v.clone();
-        if let Some(mut fit) = self.compute_managed_fit_for(
-            &runtime_dir,
-            &model_path_abs,
-            mmproj_sel.as_ref(),
-            draft_sel.as_ref().filter(|_| draft_args.is_some()),
-        ) {
+        if let Some(mut fit) = planned_fit.or_else(|| {
+            self.compute_managed_fit_for(
+                &runtime_dir,
+                &model_path_abs,
+                mmproj_sel.as_ref(),
+                draft_sel.as_ref().filter(|_| draft_args.is_some()),
+            )
+        }) {
             if let Some(ref ov) = fallback_device_override {
                 println!("[GPU] Applying backend fallback override: {}", ov);
                 fit.device_names = vec![ov.clone()];
