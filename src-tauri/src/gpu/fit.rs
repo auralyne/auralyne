@@ -314,6 +314,18 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             None
         }
     };
+    // KV bytes to actually budget + the type override to report. Every
+    // fit phase MUST size against this, not raw kv_at(): a model that
+    // only misses the budget because of an f16/q8_0 KV cache should
+    // spend the q4_0 downshift BEFORE sacrificing context or layers —
+    // previously Phase A and the Phase-B layer math ignored the
+    // downshift and collapsed tight plans to MIN_FIT_CTX.
+    let kv_effective = |ctx: usize| -> (u64, Option<(String, String)>) {
+        match kv_plan_types(ctx) {
+            Some((k, v)) => (kv_at_t(ctx, &k, &v), Some((k, v))),
+            None => (kv_at(ctx), None),
+        }
+    };
 
     // ---- GPU budget: sum of per-device usable capacity minus reserve ----
     let gpus = usable_gpus(&req.devices);
@@ -392,7 +404,11 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     };
     // Record the largest exact fit instead of returning immediately: a
     // borderline near-miss at a much larger context may still win below.
+    // Pass 1 budgets the user's KV types; pass 2 (only when nothing fits)
+    // retries with the q4_0 downshift — a cheaper KV cache beats a
+    // smaller context or a partial offload.
     let mut phase_a_ctx: Option<usize> = None;
+    let mut phase_a_kv_override = false;
     for &ctx in candidates {
         let need = gpu_weights
             .saturating_add(companion_bytes)
@@ -401,6 +417,23 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         if need <= budget {
             phase_a_ctx = Some(ctx);
             break;
+        }
+    }
+    if phase_a_ctx.is_none() {
+        for &ctx in candidates {
+            let (kvb, ov) = kv_effective(ctx);
+            if ov.is_none() {
+                continue; // same bytes as pass 1 — already known not to fit
+            }
+            let need = gpu_weights
+                .saturating_add(companion_bytes)
+                .saturating_add(kvb)
+                .saturating_add(compute_bytes);
+            if need <= budget {
+                phase_a_ctx = Some(ctx);
+                phase_a_kv_override = true;
+                break;
+            }
         }
     }
 
@@ -428,11 +461,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                     // layer's experts — conservative for VRAM sizing.
                     let per_layer_expert = expert_total / layers;
                     for &ctx in candidates {
-                        let kv_override = kv_plan_types(ctx);
-                        let kv_ctx = match &kv_override {
-                            Some((k, v)) => kv_at_t(ctx, k, v),
-                            None => kv_at(ctx),
-                        };
+                        let (kv_ctx, kv_override) = kv_effective(ctx);
                         let fixed = dense_gpu
                             .saturating_add(companion_bytes)
                             .saturating_add(kv_ctx)
@@ -549,7 +578,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         let pl = per_layer?;
         let avail = budget.saturating_sub(
             companion_bytes
-                .saturating_add(kv_at(ctx))
+                .saturating_add(kv_effective(ctx).0)
                 .saturating_add(compute_bytes),
         );
         Some((avail / pl) as i64)
@@ -564,7 +593,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         candidates.iter().copied().find(|&ctx| {
             let avail = budget.saturating_sub(
                 companion_bytes
-                    .saturating_add(kv_at(ctx))
+                    .saturating_add(kv_effective(ctx).0)
                     .saturating_add(compute_bytes),
             );
             let overshoot = gpu_weights.saturating_sub(avail);
@@ -588,12 +617,20 @@ pub fn compute(req: &FitRequest) -> FitComputation {
     // An exact fit wins UNLESS the borderline near-miss buys at least a
     // doubled context window: the OOM retry makes the ~3% oversubscription
     // self-correcting, and doubling the window is worth one reload.
+    // Third tuple element: whether the plan was sized with the effective
+    // (possibly downshifted) KV — the spawn must then receive the same
+    // cache types or it would budget differently than planned.
     let chosen = match (phase_a_ctx, borderline_ctx) {
-        (Some(a), Some(b)) if b >= a.saturating_mul(2) => Some((b, false)),
-        (Some(a), _) => Some((a, true)),
-        (None, b) => b.map(|c| (c, false)),
+        (Some(a), Some(b)) if b >= a.saturating_mul(2) => Some((b, false, true)),
+        (Some(a), _) => Some((a, true, phase_a_kv_override)),
+        (None, b) => b.map(|c| (c, false, true)),
     };
-    if let Some((ctx_final, exact)) = chosen {
+    if let Some((ctx_final, exact, use_effective_kv)) = chosen {
+        let (kv_final, kv_ov) = if use_effective_kv {
+            kv_effective(ctx_final)
+        } else {
+            (kv_at(ctx_final), None)
+        };
         return FitComputation {
             ctx_size: ctx_final,
             requested_ctx: requested_ctx,
@@ -603,7 +640,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             weights_bytes: total_weights_bytes,
             mmproj_bytes,
             draft_bytes,
-            kv_bytes: kv_at(ctx_final),
+            kv_bytes: kv_final,
             compute_bytes,
             budget_bytes: budget,
             total_layers,
@@ -612,8 +649,13 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             n_cpu_moe: -1,
             moe_cache_mib: 0,
             moe_cache_host_mib: 0,
-            cache_type_k: String::new(),
-            cache_type_v: String::new(),
+            cache_type_k: kv_ov
+                .as_ref()
+                .map(|(k, _)| k.clone())
+                .unwrap_or_default(),
+            cache_type_v: kv_ov
+                .map(|(_, v)| v)
+                .unwrap_or_default(),
             needs_fit: ctx_final < requested_ctx,
             fits_on_gpu: exact,
             cpu_only: false,

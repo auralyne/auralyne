@@ -453,7 +453,7 @@ pub fn file_type_quant_name(ft: u32) -> &'static str {
 /// community forks). Used only to WARN — the runtime remains the judge.
 pub fn llama_cpp_supported(arch: &str) -> bool {
     const SUPPORTED: &[&str] = &[
-        "llama", "qwen2", "qwen3", "qwen3moe", "qwen3vl", "qwen3next", "qwen2moe",
+        "llama", "qwen2", "qwen3", "qwen35", "qwen3moe", "qwen3vl", "qwen3next", "qwen2moe",
         "qwen4", "qwen4exp",
         "qwen2vl", "qwen2audio", "qwen", "gemma", "gemma2", "gemma3", "gemma3n",
         "phi2", "phi3", "phi4", "mistral", "mixtral", "mistral3", "minicpm",
