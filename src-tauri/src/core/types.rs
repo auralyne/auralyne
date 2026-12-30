@@ -216,7 +216,10 @@ pub(crate) fn default_vision_enabled() -> bool {
 }
 
 pub(crate) fn default_mtp_enabled() -> bool {
-    false
+    // Speculative decoding via the model's embedded MTP/NextN head is
+    // lossless (target-verified) and roughly doubles decode speed on
+    // supported models — default ON; users can still disable it.
+    true
 }
 
 pub(crate) fn default_unlimited_max_tokens() -> i32 {

@@ -326,10 +326,24 @@ impl LlamaClient {
         mmproj_sel: Option<&crate::vision::mmproj::MmprojCandidate>,
         draft_sel: Option<&crate::models::draft::DraftFile>,
     ) -> Option<crate::gpu::fit::FitComputation> {
+        self.compute_managed_fit_for(&self.llama_path, model_path_abs, mmproj_sel, draft_sel)
+    }
+
+    /// Fit computed against a specific runtime dir — device detection
+    /// probes that build's `--list-devices`, so per-model runtime
+    /// selection (custom ROCm vs managed Vulkan) gets correct device
+    /// names in the plan.
+    pub(crate) fn compute_managed_fit_for(
+        &self,
+        llama_dir: &std::path::Path,
+        model_path_abs: &std::path::Path,
+        mmproj_sel: Option<&crate::vision::mmproj::MmprojCandidate>,
+        draft_sel: Option<&crate::models::draft::DraftFile>,
+    ) -> Option<crate::gpu::fit::FitComputation> {
         if self.gpu_placement.is_some() || self.fit_disabled {
             return None;
         }
-        let devices = crate::gpu::detection::detect_devices(Some(&self.llama_path));
+        let devices = crate::gpu::detection::detect_devices(Some(llama_dir));
         Some(crate::gpu::fit::compute(&crate::gpu::fit::FitRequest {
             model_path: model_path_abs.to_path_buf(),
             mmproj_path: mmproj_sel.map(|m| m.path.clone()),

@@ -96,6 +96,14 @@ pub struct FitComputation {
     /// tier and hot experts get evicted under pressure — measured ~7x
     /// slower decode on a 16 GB RAM machine. 0 = disabled.
     pub moe_cache_host_mib: u32,
+    /// KV cache type override recommended by the fit plan. Empty = keep
+    /// the user's perf_config types. Tight offload plans downshift to
+    /// q4_0 once the KV cache exceeds ~256 MiB: the freed VRAM keeps KV
+    /// resident on-GPU instead of silently paging it to host RAM —
+    /// measured ~+18% decode on MoE-offload configs (RX 9060 XT 16 GB +
+    /// Qwen4-35B-A3B, llama.cpp b138xx).
+    pub cache_type_k: String,
+    pub cache_type_v: String,
     /// True when anything differs from "all layers + requested ctx on GPU".
     pub needs_fit: bool,
     /// Everything (weights + mmproj + KV + buffers) fits on the GPUs.
@@ -284,10 +292,27 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         requested_ctx
     };
 
-    let kv_at = |ctx: usize| -> u64 {
+    let kv_at_t = |ctx: usize, kt: &str, vt: &str| -> u64 {
         dims.as_ref()
-            .and_then(|d| allocation::estimate_kv_bytes(d, ctx, &req.cache_type_k, &req.cache_type_v))
+            .and_then(|d| allocation::estimate_kv_bytes(d, ctx, kt, vt))
             .unwrap_or((ctx as u64).saturating_mul(KV_FALLBACK_BYTES_PER_TOKEN))
+    };
+    let kv_at = |ctx: usize| -> u64 {
+        kv_at_t(ctx, &req.cache_type_k, &req.cache_type_v)
+    };
+    // KV types a tight offload plan should spawn with. Once the KV cache
+    // alone exceeds ~256 MiB it is a meaningful VRAM consumer: q4_0 KV
+    // frees enough room for the expert cache / offload budget and keeps
+    // attention reads on-GPU. Only applied when the user hasn't already
+    // picked a smaller type themselves. Returns Some((k, v)) only when
+    // the plan should override the user's cache types.
+    let kv_plan_types = |ctx: usize| -> Option<(String, String)> {
+        let already_small = req.cache_type_k == "q4_0" && req.cache_type_v == "q4_0";
+        if !already_small && kv_at(ctx) > 256 * 1024 * 1024 {
+            Some(("q4_0".to_string(), "q4_0".to_string()))
+        } else {
+            None
+        }
     };
 
     // ---- GPU budget: sum of per-device usable capacity minus reserve ----
@@ -342,6 +367,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             n_cpu_moe: -1,
             moe_cache_mib: 0,
             moe_cache_host_mib: 0,
+            cache_type_k: String::new(),
+            cache_type_v: String::new(),
             needs_fit: false,
             fits_on_gpu: false,
             cpu_only: true,
@@ -401,9 +428,14 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                     // layer's experts — conservative for VRAM sizing.
                     let per_layer_expert = expert_total / layers;
                     for &ctx in candidates {
+                        let kv_override = kv_plan_types(ctx);
+                        let kv_ctx = match &kv_override {
+                            Some((k, v)) => kv_at_t(ctx, k, v),
+                            None => kv_at(ctx),
+                        };
                         let fixed = dense_gpu
                             .saturating_add(companion_bytes)
-                            .saturating_add(kv_at(ctx))
+                            .saturating_add(kv_ctx)
                             .saturating_add(compute_bytes);
                         if fixed > budget {
                             continue; // even the dense stack doesn't fit — Phase B
@@ -470,7 +502,7 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             weights_bytes: total_weights_bytes,
                             mmproj_bytes,
                             draft_bytes,
-                            kv_bytes: kv_at(ctx),
+                            kv_bytes: kv_ctx,
                             compute_bytes,
                             budget_bytes: budget,
                             total_layers,
@@ -479,6 +511,13 @@ pub fn compute(req: &FitRequest) -> FitComputation {
                             n_cpu_moe: n_cpu,
                             moe_cache_mib,
                             moe_cache_host_mib,
+                            cache_type_k: kv_override
+                                .as_ref()
+                                .map(|(k, _)| k.clone())
+                                .unwrap_or_default(),
+                            cache_type_v: kv_override
+                                .map(|(_, v)| v)
+                                .unwrap_or_default(),
                             needs_fit: true,
                             fits_on_gpu: false,
                             cpu_only: false,
@@ -568,6 +607,8 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             n_cpu_moe: -1,
             moe_cache_mib: 0,
             moe_cache_host_mib: 0,
+            cache_type_k: String::new(),
+            cache_type_v: String::new(),
             needs_fit: ctx_final < requested_ctx,
             fits_on_gpu: exact,
             cpu_only: false,
@@ -621,7 +662,11 @@ pub fn compute(req: &FitRequest) -> FitComputation {
             req.ngl_locked.unwrap_or(-1),
         ),
     };
-    let kv_final = kv_at(ctx_final);
+    let kv_override = kv_plan_types(ctx_final);
+    let kv_final = match &kv_override {
+        Some((k, v)) => kv_at_t(ctx_final, k, v),
+        None => kv_at(ctx_final),
+    };
     let partial = gpu_layers >= 0
         && total_layers.map(|tl| gpu_layers < tl as i32).unwrap_or(true);
     let ctx_reduced = ctx_final < requested_ctx;
@@ -644,6 +689,13 @@ pub fn compute(req: &FitRequest) -> FitComputation {
         n_cpu_moe: -1,
         moe_cache_mib: 0,
         moe_cache_host_mib: 0,
+        cache_type_k: kv_override
+            .as_ref()
+            .map(|(k, _)| k.clone())
+            .unwrap_or_default(),
+        cache_type_v: kv_override
+            .map(|(_, v)| v)
+            .unwrap_or_default(),
         needs_fit: ctx_reduced || partial,
         fits_on_gpu: false,
         cpu_only: false,

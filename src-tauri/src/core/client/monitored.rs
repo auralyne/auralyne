@@ -33,11 +33,51 @@ impl LlamaClient {
         *self.vision_cache.lock().unwrap() = None;
         *self.media_cache.lock().unwrap() = None;
 
-        let server_path = find_llama_server(&self.llama_path).ok_or_else(|| {
+        let model_path_abs = crate::paths::fs_friendly(
+            &std::fs::canonicalize(&self.model_path).unwrap_or_else(|_| self.model_path.clone()),
+        );
+
+        // Per-model runtime selection: a custom runtime override (e.g. a
+        // self-built ROCm/HIP llama.cpp for GPUs ggml-org binaries don't
+        // support) replaces the managed runtime for the whole session —
+        // but ROCm builds cannot map host memory for the MoE expert
+        // cache, so models whose fit plan keeps expert weights in CPU RAM
+        // decode several times faster on the managed Vulkan runtime.
+        // Probe the fit once against the custom build; when it plans MoE
+        // CPU offload and a managed runtime exists, spawn that instead.
+        let mut runtime_dir = self.llama_path.clone();
+        if let Some(mdir) = crate::runtime::manager()
+            .filter(|m| m.is_custom())
+            .and_then(|m| m.managed_active_dir())
+        {
+            if mdir != runtime_dir {
+                if let Some(pre) = self.compute_managed_fit_for(
+                    &runtime_dir,
+                    &model_path_abs,
+                    None,
+                    None,
+                ) {
+                    if pre.n_cpu_moe > 0 && pre.moe_cache_mib > 0 {
+                        let msg = format!(
+                            "[RUNTIME] model needs MoE CPU offload (n_cpu_moe={}, cache={}MiB) — using managed runtime {} instead of custom {}",
+                            pre.n_cpu_moe,
+                            pre.moe_cache_mib,
+                            mdir.display(),
+                            runtime_dir.display()
+                        );
+                        println!("{}", msg);
+                        crate::logging::log_info_backend(&msg);
+                        runtime_dir = mdir;
+                    }
+                }
+            }
+        }
+
+        let server_path = find_llama_server(&runtime_dir).ok_or_else(|| {
             anyhow::anyhow!(
                 "{} not found in {:?} (or build/bin, build)",
                 llama_server_binary_name(),
-                self.llama_path
+                runtime_dir
             )
         })?;
 
@@ -51,9 +91,6 @@ impl LlamaClient {
 
         let server_path_abs = crate::paths::fs_friendly(
             &std::fs::canonicalize(&server_path).unwrap_or_else(|_| server_path.clone()),
-        );
-        let model_path_abs = crate::paths::fs_friendly(
-            &std::fs::canonicalize(&self.model_path).unwrap_or_else(|_| self.model_path.clone()),
         );
 
         println!("[LLAMA] Starting model: {}", model_name);
@@ -207,13 +244,15 @@ impl LlamaClient {
         // speed on VRAM-constrained GPUs.
         if let Some(ref d) = draft_sel {
             if draft_args.is_some() {
-                if let Some(fit_with_draft) = self.compute_managed_fit(
+                if let Some(fit_with_draft) = self.compute_managed_fit_for(
+                    &runtime_dir,
                     &model_path_abs,
                     mmproj_sel.as_ref(),
                     Some(d),
                 ) {
                     if fit_with_draft.partial_offload || fit_with_draft.n_cpu_moe > 0 {
-                        if let Some(fit_without_draft) = self.compute_managed_fit(
+                        if let Some(fit_without_draft) = self.compute_managed_fit_for(
+                            &runtime_dir,
                             &model_path_abs,
                             mmproj_sel.as_ref(),
                             None,
@@ -240,7 +279,11 @@ impl LlamaClient {
         println!("[LLAMA] pre-spawn: computing managed fit");
         let mut fit_args: Vec<String> = Vec::new();
         let mut active_device: Option<String> = None;
-        if let Some(mut fit) = self.compute_managed_fit(
+        let mut moe_cpu_offload = false;
+        let mut kv_type_k = self.perf_config.cache_type_k.clone();
+        let mut kv_type_v = self.perf_config.cache_type_v.clone();
+        if let Some(mut fit) = self.compute_managed_fit_for(
+            &runtime_dir,
             &model_path_abs,
             mmproj_sel.as_ref(),
             draft_sel.as_ref().filter(|_| draft_args.is_some()),
@@ -276,6 +319,18 @@ impl LlamaClient {
                 && fit.moe_cache_host_mib > 0
                 && server_supports_flags(&server_path_abs, &["--moe-cache-host-mib"]);
             fit_args = managed_fit_args(&fit, supports_moe_cache, supports_moe_host);
+            // KV cache type override from the fit plan (empty = inherit
+            // perf_config): tight offload plans downshift to q4_0 so the
+            // KV stays VRAM-resident instead of paging to host RAM.
+            if !fit.cache_type_k.is_empty() {
+                kv_type_k = fit.cache_type_k.clone();
+                kv_type_v = fit.cache_type_v.clone();
+                println!(
+                    "[FIT] KV cache downshift: {} / {} (fit plan)",
+                    kv_type_k, kv_type_v
+                );
+            }
+            moe_cpu_offload = fit.n_cpu_moe > 0 && fit.moe_cache_mib > 0;
             *self.last_fit.lock().await = Some(fit);
         }
         println!("[LLAMA] pre-spawn: fit done");
@@ -294,6 +349,33 @@ impl LlamaClient {
             .store(ctx_size, std::sync::atomic::Ordering::Relaxed);
         let ctx_size_arg = ctx_size.to_string();
 
+        // MoE CPU-offload decode is bottlenecked by CPU expert matmuls:
+        // on small-core CPUs oversubscribing ~1.5x the logical thread
+        // count measurably beats the default (bench on a 6c/12t Ryzen:
+        // 18-24 threads ~22 t/s vs 12 threads ~15 t/s). Only the untouched
+        // default is boosted — an explicit user thread count always wins.
+        let logical_threads = detect_cpu_threads();
+        let boost_threads = |t: usize| {
+            if moe_cpu_offload && t == logical_threads {
+                (t * 3 / 2).min(32).max(t)
+            } else {
+                t
+            }
+        };
+        let spawn_threads = boost_threads(self.perf_config.threads);
+        let spawn_threads_batch = boost_threads(self.perf_config.threads_batch);
+        if spawn_threads != self.perf_config.threads
+            || spawn_threads_batch != self.perf_config.threads_batch
+        {
+            println!(
+                "[FIT] MoE CPU offload: threads {} -> {}, threads-batch {} -> {}",
+                self.perf_config.threads,
+                spawn_threads,
+                self.perf_config.threads_batch,
+                spawn_threads_batch
+            );
+        }
+
         let args = vec![
             "--model".to_string(),
             model_path_abs.display().to_string(),
@@ -310,9 +392,9 @@ impl LlamaClient {
             "--n-gpu-layers".to_string(),
             effective_ngl.to_string(),
             "--threads".to_string(),
-            self.perf_config.threads.to_string(),
+            spawn_threads.to_string(),
             "--threads-batch".to_string(),
-            self.perf_config.threads_batch.to_string(),
+            spawn_threads_batch.to_string(),
             "--batch-size".to_string(),
             self.perf_config.batch_size.to_string(),
             "--ubatch-size".to_string(),
@@ -322,9 +404,9 @@ impl LlamaClient {
             "--flash-attn".to_string(),
             self.perf_config.flash_attn.clone(),
             "--cache-type-k".to_string(),
-            self.perf_config.cache_type_k.clone(),
+            kv_type_k.clone(),
             "--cache-type-v".to_string(),
-            self.perf_config.cache_type_v.clone(),
+            kv_type_v.clone(),
             "--poll".to_string(),
             self.perf_config.poll.to_string(),
             // Single-user app: pin the slot count instead of llama-server's
@@ -424,8 +506,12 @@ impl LlamaClient {
                 println!("[MTP] nextn head detected -> --spec-type draft-mtp");
                 args.push("--spec-type".to_string());
                 args.push("draft-mtp".to_string());
+                // n-max 3 measured faster than 2 on MoE-offload configs
+                // (verified drafts amortize the extra pass): ~+15-20%
+                // decode on Qwen4-35B-A3B / RX 9060 XT. Deeper drafts (4+)
+                // lose on acceptance rate and cache pressure.
                 args.push("--spec-draft-n-max".to_string());
-                args.push("2".to_string());
+                args.push("3".to_string());
             } else {
                 match (&draft_sel, &draft_args) {
                     (Some(d), Some(dargs)) => {

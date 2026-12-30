@@ -35,6 +35,9 @@ pub struct RuntimeManager {
     /// legacy project_root/llama.cpp, kept for purge decision + fallback.
     legacy_dir: PathBuf,
     profile: HardwareProfile,
+    /// True when runtime_path comes from the custom-runtime override —
+    /// managed download/activation is bypassed entirely.
+    custom: bool,
     inner: Mutex<Inner>,
 }
 
@@ -54,6 +57,27 @@ pub fn manager() -> Option<Arc<RuntimeManager>> {
     MANAGER.get().cloned()
 }
 
+/// Custom llama.cpp runtime override: `AURALYNE_LLAMA_PATH` env var or
+/// `<data>/runtime/custom-path.txt` holding a directory that contains a
+/// llama-server build. Lets users run runtimes Auralyne doesn't ship —
+/// e.g. self-compiled ROCm/HIP llama.cpp for GPUs that ggml-org binaries
+/// don't support yet (RDNA4/gfx1200). When it resolves to a usable
+/// binary it replaces the managed runtime for the whole session and
+/// managed update checks are skipped.
+fn custom_runtime_dir(data_dir: &Path) -> Option<PathBuf> {
+    let raw = std::env::var("AURALYNE_LLAMA_PATH")
+        .ok()
+        .filter(|s| !s.trim().is_empty())
+        .or_else(|| {
+            std::fs::read_to_string(data_dir.join("runtime").join("custom-path.txt"))
+                .ok()
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+        })?;
+    let dir = PathBuf::from(raw);
+    crate::core::find_llama_server(&dir).map(|_| dir)
+}
+
 /// Initialize the manager and resolve the effective llama_path.
 /// MUST be called in main() before LlamaClient construction.
 /// Returns the llama_path to use for this session.
@@ -62,6 +86,48 @@ pub fn init(data_dir: &Path, project_root: &Path) -> PathBuf {
     let _ = paths.ensure_dirs();
     let legacy_dir = project_root.join("llama.cpp");
     let profile = hardware::current_profile();
+
+    // Custom runtime override — bypasses managed activation/updates.
+    if let Some(dir) = custom_runtime_dir(data_dir) {
+        crate::logging::log_info_backend(&format!(
+            "[Runtime] custom llama.cpp runtime override: {}",
+            dir.display()
+        ));
+        let status = Status {
+            state: RuntimeState::Active,
+            runtime_path: dir.display().to_string(),
+            source: "custom".to_string(),
+            installed_version: None,
+            installed_backend: None,
+            installed_arch: None,
+            installed_at: None,
+            available_version: None,
+            available_backend: None,
+            last_check_at: None,
+            downloaded_bytes: 0,
+            total_bytes: 0,
+            error: None,
+            pending_version: None,
+        };
+        let mgr = Arc::new(RuntimeManager {
+            paths,
+            runtime_path: dir.clone(),
+            legacy_dir,
+            profile,
+            custom: true,
+            inner: Mutex::new(Inner {
+                state: RuntimeState::Active,
+                status,
+                download_bytes: 0,
+                total_bytes: 0,
+                available: None,
+                error: None,
+                update_task: None,
+            }),
+        });
+        let _ = MANAGER.set(mgr);
+        return dir;
+    }
 
     // Persist machine characteristics (data/runtime/metadata/machine.json)
     // and detect hardware changes — a GPU swap changes the fingerprint and
@@ -167,6 +233,7 @@ pub fn init(data_dir: &Path, project_root: &Path) -> PathBuf {
         runtime_path: runtime_path.clone(),
         legacy_dir,
         profile,
+        custom: false,
         inner: Mutex::new(Inner {
             state,
             status,
@@ -199,6 +266,24 @@ impl RuntimeManager {
 
     pub fn runtime_path(&self) -> &Path {
         &self.runtime_path
+    }
+
+    /// True when runtime_path comes from the custom-runtime override.
+    pub fn is_custom(&self) -> bool {
+        self.custom
+    }
+
+    /// Managed runtime dir (data/runtime/active) when it holds a usable
+    /// llama-server — even while a custom override is active. Lets the
+    /// spawn path fall back to the managed build for workloads the custom
+    /// runtime handles poorly (e.g. ROCm builds can't map MoE host
+    /// experts, so heavy --n-cpu-moe offload runs faster on Vulkan).
+    pub fn managed_active_dir(&self) -> Option<PathBuf> {
+        if self.paths.active_has_server() {
+            Some(self.paths.active.clone())
+        } else {
+            None
+        }
     }
 
     pub fn legacy_dir(&self) -> &Path {
@@ -265,6 +350,9 @@ impl RuntimeManager {
     }
 
     async fn run_update_check(self: Arc<Self>, app: AppHandle) {
+        if self.custom {
+            return; // custom runtime override — never touch managed assets
+        }
         self.set_state(RuntimeState::Checking, Some(&app));
 
         // Platform gate (e.g. glibc on Linux) — fail fast, keep current runtime.
