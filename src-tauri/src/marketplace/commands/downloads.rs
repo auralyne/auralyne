@@ -26,6 +26,18 @@ pub async fn mp_download_model(
     let hw = hardware::snapshot();
     let _ = hw; // kept for symmetry; compat already shown in UI
 
+    // Supply-chain blocklist: never start a download for a repo known
+    // to ship poisoned GGUFs (Malspark/gguf-radar indicators).
+    if req.source == "hf" {
+        if let Some(reason) = crate::models::safety::repo_block_reason(&req.model_id) {
+            return Err(crate::models::safety::user_message(
+                crate::models::safety::SafetyLevel::Malicious,
+                &[reason.clone()],
+                Some(&reason),
+            ));
+        }
+    }
+
     // Resolve files
     let (model_name, files, mmproj_files, draft_files, _repo_label) = resolve_download_files(&state, &req).await?;
     if files.is_empty() {
@@ -155,6 +167,17 @@ pub(crate) async fn resolve_download_files(
             let m = models.iter().find(|m| {
                 m.id == format!("catalog:{}", req.model_id) || m.id == req.model_id
             }).ok_or_else(|| "Catalog model not found".to_string())?;
+            // A catalog entry pointing at a blocklisted repo must never
+            // resolve to a download.
+            if let Some(repo) = &m.repo_id {
+                if let Some(reason) = crate::models::safety::repo_block_reason(repo) {
+                    return Err(crate::models::safety::user_message(
+                        crate::models::safety::SafetyLevel::Malicious,
+                        &[reason.clone()],
+                        Some(&reason),
+                    ));
+                }
+            }
             let q = m.quantizations.iter().find(|q| q.name == req.quant_name)
                 .ok_or_else(|| format!("Quantization {} not found", req.quant_name))?;
             // Catalog vision models need their mmproj projector; every
@@ -175,6 +198,13 @@ pub(crate) async fn resolve_download_files(
         }
         "hf" => {
             let mp = mp_state(state);
+            if let Some(reason) = crate::models::safety::repo_block_reason(&req.model_id) {
+                return Err(crate::models::safety::user_message(
+                    crate::models::safety::SafetyLevel::Malicious,
+                    &[reason.clone()],
+                    Some(&reason),
+                ));
+            }
             let token = mp.hf_token();
             let detail = mp.hf.repo_detail(&req.model_id, token.as_deref()).await
                 .map_err(|e| e.to_string())?;

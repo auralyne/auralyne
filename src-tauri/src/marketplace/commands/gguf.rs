@@ -24,6 +24,12 @@ pub struct GgufProbeResult {
     /// True for speculative-decoding draft heads (dflash/dspark/draft/
     /// eagle-N/mtp) — companions consumed via -md, never standalone models.
     pub is_draft: bool,
+    /// GGUF supply-chain scan: "clean" | "suspicious" | "malicious".
+    /// None when the file isn't a readable GGUF.
+    pub safety_level: Option<String>,
+    /// User-facing warning for suspicious/malicious findings (includes
+    /// the Malspark research link). None when clean.
+    pub safety_warning: Option<String>,
 }
 
 pub(crate) fn sanitize_model_name(s: &str) -> String {
@@ -48,7 +54,7 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
             file_name, size_bytes: meta.len(), name: None, architecture: None,
             quant_name: "unknown".into(), context_length: None,
             llama_supported: false, already_installed: false, is_mmproj: false,
-            is_draft: false,
+            is_draft: false, safety_level: None, safety_warning: None,
         });
     }
     let info = crate::models::gguf_meta::read_info(p);
@@ -58,7 +64,7 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
             file_name, size_bytes: meta.len(), name: None, architecture: None,
             quant_name: "unknown".into(), context_length: None,
             llama_supported: false, already_installed: false, is_mmproj: false,
-            is_draft: false,
+            is_draft: false, safety_level: None, safety_warning: None,
         });
     };
     let arch_supported = info.architecture.as_deref()
@@ -73,6 +79,18 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
     };
     let is_mmproj = detect_mmproj(&file_name, info.architecture.as_deref(), arch_supported);
     let is_draft = is_draft_companion(&file_name);
+    // Supply-chain scan: chat-template patterns known from real
+    // malicious GGUF campaigns (Malspark/gguf-radar rules).
+    let report = crate::models::safety::scan_gguf(p);
+    let safety_warning = if report.level == crate::models::safety::SafetyLevel::Clean {
+        None
+    } else {
+        Some(crate::models::safety::user_message(
+            report.level,
+            &report.reasons,
+            None,
+        ))
+    };
     Ok(GgufProbeResult {
         ok: true, error: None,
         file_name, size_bytes: meta.len(),
@@ -82,6 +100,8 @@ pub async fn mp_gguf_probe(path: String) -> Result<GgufProbeResult, String> {
         already_installed: false, // filled by caller via models dir check
         is_mmproj,
         is_draft,
+        safety_level: Some(report.level.as_str().to_string()),
+        safety_warning,
     })
 }
 
@@ -162,6 +182,9 @@ async fn copy_with_progress(
 pub struct GgufImportResult {
     pub file_name: String,
     pub renamed: bool,
+    /// Supply-chain warnings (suspicious chat-template findings) to
+    /// surface to the user after a successful import.
+    pub warnings: Vec<String>,
 }
 
 // ---------------------------------------------------------------------------
@@ -339,7 +362,30 @@ pub async fn mp_gguf_import(
     if probe.is_mmproj {
         return Err("Ce fichier ressemble à un mmproj (projecteur vision). Utilisez l'import mmproj et choisissez le modèle cible.".into());
     }
+
     let src = PathBuf::from(&path);
+
+    // Supply-chain gate: known-malicious GGUFs (poisoned chat templates,
+    // hidden RAT overlays — see Malspark/gguf-radar) are refused before
+    // anything is copied. Suspicious findings import but surface a
+    // warning to the user.
+    let mut import_warnings: Vec<String> = Vec::new();
+    {
+        let report = crate::models::safety::scan_gguf(&src);
+        match report.level {
+            crate::models::safety::SafetyLevel::Malicious => {
+                return Err(crate::models::safety::user_message(
+                    report.level, &report.reasons, None,
+                ));
+            }
+            crate::models::safety::SafetyLevel::Suspicious => {
+                import_warnings.push(crate::models::safety::user_message(
+                    report.level, &report.reasons, None,
+                ));
+            }
+            crate::models::safety::SafetyLevel::Clean => {}
+        }
+    }
     let dir = models_dir_of(&state).await;
     let _ = std::fs::create_dir_all(&dir);
 
@@ -528,6 +574,32 @@ pub async fn mp_gguf_import(
         }
     }
 
+    // Scan every companion BEFORE copying: a poisoned shard/draft/
+    // mmproj is as dangerous as a poisoned main file.
+    for (xpath, _, _) in &companions {
+        let report = crate::models::safety::scan_gguf(xpath);
+        match report.level {
+            crate::models::safety::SafetyLevel::Malicious => {
+                return Err(format!(
+                    "{}: {}",
+                    xpath
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .unwrap_or("fichier compagnon"),
+                    crate::models::safety::user_message(
+                        report.level, &report.reasons, None,
+                    )
+                ));
+            }
+            crate::models::safety::SafetyLevel::Suspicious => {
+                import_warnings.push(crate::models::safety::user_message(
+                    report.level, &report.reasons, None,
+                ));
+            }
+            crate::models::safety::SafetyLevel::Clean => {}
+        }
+    }
+
     for (xpath, kind, suffix) in &companions {
         match kind {
             ExtraKind::Shard => {
@@ -555,7 +627,7 @@ pub async fn mp_gguf_import(
     *state.discovered_models.lock().await = None;
 
     let renamed = final_name != probe.file_name;
-    Ok(GgufImportResult { file_name: final_name, renamed })
+    Ok(GgufImportResult { file_name: final_name, renamed, warnings: import_warnings })
 }
 
 /// Import a local mmproj (vision projector) GGUF into the folder of an
@@ -577,6 +649,25 @@ pub async fn mp_mmproj_import(
         println!("[MMProj] Importing '{}' — mmproj detection was inconclusive", probe.file_name);
     }
     let src = PathBuf::from(&path);
+
+    // Same supply-chain gate as the model import path.
+    let mut import_warnings: Vec<String> = Vec::new();
+    {
+        let report = crate::models::safety::scan_gguf(&src);
+        match report.level {
+            crate::models::safety::SafetyLevel::Malicious => {
+                return Err(crate::models::safety::user_message(
+                    report.level, &report.reasons, None,
+                ));
+            }
+            crate::models::safety::SafetyLevel::Suspicious => {
+                import_warnings.push(crate::models::safety::user_message(
+                    report.level, &report.reasons, None,
+                ));
+            }
+            crate::models::safety::SafetyLevel::Clean => {}
+        }
+    }
     let dir = models_dir_of(&state).await;
 
     // Resolve the target model's directory.
@@ -595,7 +686,7 @@ pub async fn mp_mmproj_import(
         if !same {
             return Err(format!("Un fichier '{}' existe déjà dans le dossier du modèle", dest_name));
         }
-        return Ok(GgufImportResult { file_name: dest_name, renamed: true });
+        return Ok(GgufImportResult { file_name: dest_name, renamed: true, warnings: import_warnings });
     }
 
     let src_canon = src.canonicalize().unwrap_or_else(|_| src.clone());
@@ -611,7 +702,7 @@ pub async fn mp_mmproj_import(
     }
 
     *state.discovered_models.lock().await = None;
-    Ok(GgufImportResult { file_name: dest_name, renamed: true })
+    Ok(GgufImportResult { file_name: dest_name, renamed: true, warnings: import_warnings })
 }
 
 /// Find the directory holding a model's GGUF file(s): a `models/{slug}/`

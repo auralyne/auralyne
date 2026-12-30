@@ -442,6 +442,7 @@ export class MpShellMethods {
                 </div>
                 ${targetHtml}
                 ${companionsHtml}
+                ${i.safety_warning ? `<div class="mp-import-warn">${icon('alert')} ${esc(i.safety_warning)}</div>` : ''}
                 ${progressHtml}
                 <p class="mp-plugin-note">${isMmproj
                     ? t('The vision projector will be copied into the chosen model folder (models/{model}/).', { model: '…' })

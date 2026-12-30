@@ -4,6 +4,13 @@ use crate::marketplace::hardware;
 use crate::core::AppState;
 use tauri::State;
 pub(crate) async fn hf_model_as_marketplace(state: &State<'_, AppState>, repo_id: &str) -> Result<MarketplaceModel, String> {
+    if let Some(reason) = crate::models::safety::repo_block_reason(repo_id) {
+        return Err(crate::models::safety::user_message(
+            crate::models::safety::SafetyLevel::Malicious,
+            &[reason.clone()],
+            Some(&reason),
+        ));
+    }
     let mp = mp_state(state);
     let token = mp.hf_token();
     let detail = mp.hf.repo_detail(repo_id, token.as_deref()).await.map_err(|e| e.to_string())?;
@@ -96,13 +103,29 @@ pub async fn mp_hf_search(
         &query,
         filters.as_deref().unwrap_or(&[]),
         sort.as_deref().unwrap_or("downloads"),
-        limit.unwrap_or(24),
+        // Over-fetch so blocklisted repos can be filtered out without
+        // shrinking the result page.
+        limit.unwrap_or(24).saturating_mul(2).min(100),
         mp.hf_token().as_deref(),
     ).await.map_err(|e| e.to_string())
+    .map(|mut repos| {
+        repos.retain(|r| {
+            crate::models::safety::repo_block_reason(&r.id).is_none()
+        });
+        repos.truncate(limit.unwrap_or(24) as usize);
+        repos
+    })
 }
 
 #[tauri::command]
 pub async fn mp_hf_repo(state: State<'_, AppState>, repo_id: String) -> Result<HfRepoDetail, String> {
+    if let Some(reason) = crate::models::safety::repo_block_reason(&repo_id) {
+        return Err(crate::models::safety::user_message(
+            crate::models::safety::SafetyLevel::Malicious,
+            &[reason.clone()],
+            Some(&reason),
+        ));
+    }
     let mp = mp_state(&state);
     let hw = hardware::snapshot();
     let token = mp.hf_token();

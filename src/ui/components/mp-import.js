@@ -67,7 +67,15 @@ export class MpImportMethods {
         // Prefer a real model over a lone mmproj/draft when several files
         // were picked; fall back to whatever probed cleanly.
         const main = okPairs.find(x => !x.info.is_mmproj && !x.info.is_draft) || okPairs[0];
-        if (!main) {
+        // Known-malicious GGUFs (poisoned chat template / hidden RAT —
+        // Malspark/gguf-radar indicators) are refused at the door.
+        if (main && main.info.safety_level === 'malicious') {
+            this.importState = {
+                status: 'idle', path: '', info: null, importing: false, customName: '', progress: null,
+                error: main.info.safety_warning || t('This GGUF file is malicious and cannot be imported.'),
+                targetModel: '', draftFile: '', mmprojFile: '', extraFiles: [],
+            };
+        } else if (!main) {
             const firstErr = pairs.find(x => x.info && !x.info.ok)?.info?.error;
             this.importState = { status: 'idle', path: '', info: null, error: firstErr || t('Invalid GGUF file'), importing: false, customName: '', draftFile: '', mmprojFile: '', extraFiles: [] };
         } else {
@@ -106,6 +114,11 @@ export class MpImportMethods {
                 setTimeout(() => { this.libraryPage = 'home'; this.render(); }, 400);
             }
             console.log('GGUF imported:', res.file_name);
+            // Post-import supply-chain warnings (suspicious template
+            // findings that were allowed through).
+            for (const w of res?.warnings || []) {
+                notifications.warning({ title: t('Model safety warning'), description: w });
+            }
         } catch (e) {
             st.importing = false;
             st.error = e?.message || String(e);

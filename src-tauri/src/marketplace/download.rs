@@ -224,6 +224,30 @@ async fn run_download<R: tauri::Runtime>(
         }
     }
 
+    // Supply-chain scan on the downloaded bytes: poisoned chat templates
+    // are the delivery mechanism of the known malicious GGUF campaigns —
+    // a file that passes checksum/magic can still be hostile.
+    if verify_error.is_none() {
+        if let Some(p) = primary {
+            let report = crate::models::safety::scan_gguf(p);
+            match report.level {
+                crate::models::safety::SafetyLevel::Malicious => {
+                    verify_error = Some(format!(
+                        "malicious GGUF detected: {} (see {})",
+                        report.reasons.join("; "),
+                        crate::models::safety::MALWARE_REPORT_URL
+                    ));
+                }
+                crate::models::safety::SafetyLevel::Suspicious => {
+                    record.warning = Some(crate::models::safety::user_message(
+                        report.level, &report.reasons, None,
+                    ));
+                }
+                crate::models::safety::SafetyLevel::Clean => {}
+            }
+        }
+    }
+
     if let Some(e) = verify_error {
         record.status = "failed".into();
         record.error = Some(format!("verification failed: {}", e));
