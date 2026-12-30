@@ -8,6 +8,7 @@ pub mod compatibility;
 pub mod detection;
 pub mod fit;
 pub mod monitor;
+pub mod perf_cache;
 pub mod planner;
 pub mod store;
 pub mod types;

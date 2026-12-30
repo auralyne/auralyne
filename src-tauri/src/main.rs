@@ -276,6 +276,10 @@ fn main() {
     // no console, so println! alone loses every diagnostic.
     logging::init_file_logging(&app_data_dir);
 
+    // Runtime perf cache (measured decode tok/s per GPU+runtime+arch) —
+    // JSON next to auralyne.db, feeds backend/runtime ranking.
+    gpu::perf_cache::init(&app_data_dir);
+
     // Initialize database path in data directory (outside src-tauri)
     let db_path = app_data_dir.join("auralyne.db");
 

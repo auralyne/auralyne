@@ -27,6 +27,10 @@ pub struct RuntimeCandidate {
     pub dir: PathBuf,
     pub family: String,
     pub fit: FitComputation,
+    /// Decode tok/s measured by a previous real-generation smoke test
+    /// (perf_cache), when known. Outranks family preference on ties and
+    /// can displace the incumbent when decisively faster.
+    pub measured_tok_s: Option<f64>,
 }
 
 /// The planner's verdict for one spawn.
@@ -46,9 +50,18 @@ pub struct ExecPlan {
 }
 
 /// Score tuple — lexicographic, higher is better.
-/// (resident, gpu_layers, incumbent, family_rank_neg, n_cpu_moe_neg,
-///  moe_cache_mib_neg)
-type Score = (i64, i64, i64, i64, i64, i64);
+/// (resident, gpu_layers, perf_bucket, incumbent, family_rank_neg,
+///  n_cpu_moe_neg, moe_cache_mib_neg)
+/// perf_bucket sits BEFORE the incumbent flag: a challenger measured
+/// decisively faster must be able to win the score (the displacement
+/// margin below then decides whether it may actually take over).
+/// = measured tok/s / 10, so ~20-60 t/s maps to 2-6 — enough
+/// granularity to break ties without swamping fit quality.
+type Score = (i64, i64, i64, i64, i64, i64, i64);
+
+fn perf_bucket(tok_s: Option<f64>) -> i64 {
+    tok_s.map(|t| (t / 10.0) as i64).unwrap_or(0)
+}
 
 fn resident_class(f: &FitComputation) -> i64 {
     if f.cpu_only {
@@ -158,16 +171,18 @@ pub fn plan(
         let score: Score = (
             res,
             layers,
+            perf_bucket(c.measured_tok_s),
             is_inc,
             -rank,
             -(c.fit.n_cpu_moe.max(0) as i64),
             -(c.fit.moe_cache_mib as i64),
         );
         trace.push(format!(
-            "{} resident={} layers={} rank={}{}",
+            "{} resident={} layers={} perf={:?} rank={}{}",
             c.family,
             res,
             layers,
+            c.measured_tok_s.map(|t| format!("{:.0}t/s", t)),
             rank,
             if is_inc == 1 { " [incumbent]" } else { "" }
         ));
@@ -179,11 +194,24 @@ pub fn plan(
 
     // Displacement margin: a challenger must win by a real fit margin —
     // strictly better resident class, or >=2 extra GPU layers at the
-    // same class — before it may replace the incumbent. Fit says
-    // nothing about speed; backend decode varies per arch in both
-    // directions (measured: ROCm +15% dense, ~tie MoE, -7% hybrid).
+    // same class — OR be decisively faster in MEASURED decode (>=25%
+    // over the incumbent's own measurement) at no worse resident class.
+    // Fit says nothing about speed; backend decode varies per arch in
+    // both directions, which is exactly what the perf cache records.
+    let incumbent_measured = candidates
+        .iter()
+        .find(|c| c.dir == incumbent)
+        .and_then(|c| c.measured_tok_s);
+    let measured_win = match (chosen.measured_tok_s, incumbent_measured) {
+        (Some(c), Some(i)) => c >= i * 1.25,
+        _ => false,
+    };
     let displaces = match incumbent_primary {
-        Some((i_res, i_layers)) => score.0 > i_res || (score.0 == i_res && score.1 >= i_layers + 2),
+        Some((i_res, i_layers)) => {
+            score.0 > i_res
+                || (score.0 == i_res && score.1 >= i_layers + 2)
+                || (score.0 >= i_res && measured_win)
+        }
         None => true,
     };
     if chosen.dir == incumbent || !displaces {
@@ -218,6 +246,7 @@ pub fn evaluate(
     incumbent: &Path,
     base_family_order: &[String],
     fit_for: impl Fn(&Path) -> Option<FitComputation>,
+    measured_for: impl Fn(&Path) -> Option<f64>,
 ) -> Option<ExecPlan> {
     let mut candidates = Vec::new();
     for d in dirs {
@@ -231,6 +260,7 @@ pub fn evaluate(
             family: runtime_backend_family(d),
             dir: d.clone(),
             fit,
+            measured_tok_s: measured_for(d),
         });
     }
     plan(candidates, incumbent, base_family_order, "")
@@ -274,10 +304,20 @@ mod tests {
     }
 
     fn cand(dir: &str, fam: &str, fit: FitComputation) -> RuntimeCandidate {
+        cand_measured(dir, fam, fit, None)
+    }
+
+    fn cand_measured(
+        dir: &str,
+        fam: &str,
+        fit: FitComputation,
+        measured_tok_s: Option<f64>,
+    ) -> RuntimeCandidate {
         RuntimeCandidate {
             dir: PathBuf::from(dir),
             family: fam.into(),
             fit,
+            measured_tok_s,
         }
     }
 
@@ -310,6 +350,46 @@ mod tests {
         ];
         let p = plan(cands, &inc, &["vulkan".into(), "cpu".into()], "").unwrap();
         assert_eq!(p.runtime_dir, PathBuf::from("C:/rt/rocm"));
+    }
+
+    #[test]
+    fn measured_perf_displaces_on_equal_fit() {
+        let inc = PathBuf::from("C:/rt/vk");
+        // Equal fit, but ROCm measured decisively faster -> displaces.
+        let cands = vec![
+            cand_measured("C:/rt/vk", "vulkan", fit_fixture(2, 40, -1), Some(30.0)),
+            cand_measured("C:/rt/rocm", "rocm", fit_fixture(2, 40, -1), Some(45.0)),
+        ];
+        let p = plan(cands, &inc, &["vulkan".into(), "cpu".into()], "").unwrap();
+        assert_eq!(p.runtime_dir, PathBuf::from("C:/rt/rocm"));
+        // Unknown challenger perf cannot displace on fit tie alone.
+        let cands = vec![
+            cand_measured("C:/rt/vk", "vulkan", fit_fixture(2, 40, -1), Some(30.0)),
+            cand("C:/rt/rocm", "rocm", fit_fixture(2, 40, -1)),
+        ];
+        let p = plan(cands, &inc, &["vulkan".into(), "cpu".into()], "").unwrap();
+        assert_eq!(p.runtime_dir, inc);
+        // A marginal measured win (<25%) is not enough.
+        let cands = vec![
+            cand_measured("C:/rt/vk", "vulkan", fit_fixture(2, 40, -1), Some(40.0)),
+            cand_measured("C:/rt/rocm", "rocm", fit_fixture(2, 40, -1), Some(45.0)),
+        ];
+        let p = plan(cands, &inc, &["vulkan".into(), "cpu".into()], "").unwrap();
+        assert_eq!(p.runtime_dir, inc);
+        // But measured perf still breaks family ties in scoring order.
+        let cands = vec![
+            cand_measured("C:/rt/rocm", "rocm", fit_fixture(2, 40, -1), Some(20.0)),
+            cand_measured("C:/rt/vk", "vulkan", fit_fixture(2, 40, -1), Some(50.0)),
+        ];
+        let inc2 = PathBuf::from("C:/rt/cpu");
+        let cands2 = vec![
+            cand("C:/rt/cpu", "cpu", fit_fixture(-1, 40, -1)),
+            cand_measured("C:/rt/vk", "vulkan", fit_fixture(2, 40, -1), Some(50.0)),
+            cand_measured("C:/rt/rocm", "rocm", fit_fixture(2, 40, -1), Some(20.0)),
+        ];
+        let p = plan(cands2, &inc2, &["vulkan".into(), "cpu".into()], "").unwrap();
+        assert_eq!(p.runtime_dir, PathBuf::from("C:/rt/vk"));
+        let _ = cands;
     }
 
     #[test]

@@ -144,6 +144,7 @@ impl LlamaClient {
                     Arc::new(std::sync::atomic::AtomicBool::new(false)),
                     Arc::new(TokioMutex::new(false)),
                     Arc::new(TokioMutex::new(Vec::new())),
+                    None,
                 )
                 .await;
         }
@@ -290,6 +291,22 @@ impl LlamaClient {
                         mmproj_sel.as_ref(),
                         draft_for_fit,
                     )
+                },
+                |d| {
+                    // Measured decode tok/s for this candidate's own
+                    // (gpu, runtime binary, arch, size) triple — feeds
+                    // tie-breaks and the >=25% displacement rule.
+                    let devices = crate::gpu::detection::detect_devices(Some(d));
+                    let weights =
+                        crate::gpu::allocation::model_total_bytes(&model_path_abs);
+                    let server = find_llama_server(d)?;
+                    crate::gpu::perf_cache::key_for(
+                        &devices,
+                        &server,
+                        &model_path_abs,
+                        weights,
+                    )
+                    .and_then(|k| crate::gpu::perf_cache::lookup(&k))
                 },
             ) {
                 for line in &plan.candidate_trace {
@@ -858,6 +875,22 @@ impl LlamaClient {
         *self.server_process.lock().await = Some(child);
         *self.loading_target.lock().await = Some(target_key);
 
+        // Perf smoke probe: when this (gpu, runtime, arch, size) triple
+        // has never been measured, run one tiny REAL generation after
+        // readiness — a backend that merely loads is not validated, and
+        // the measured tok/s feeds runtime-candidate ranking next time.
+        let perf_probe = {
+            let devices = crate::gpu::detection::detect_devices(Some(&runtime_dir));
+            let weights = crate::gpu::allocation::model_total_bytes(&model_path_abs);
+            crate::gpu::perf_cache::key_for(
+                &devices,
+                &server_path_abs,
+                &model_path_abs,
+                weights,
+            )
+            .filter(|k| crate::gpu::perf_cache::lookup(k).is_none())
+        };
+
         self.wait_for_server_ready(
             model_name,
             ready_secs,
@@ -869,6 +902,7 @@ impl LlamaClient {
             oom_detected,
             error_detected,
             load_errors,
+            perf_probe,
         )
         .await
     }
@@ -890,6 +924,7 @@ impl LlamaClient {
         oom_detected: Arc<std::sync::atomic::AtomicBool>,
         error_detected: Arc<TokioMutex<bool>>,
         load_errors: Arc<TokioMutex<Vec<String>>>,
+        mut perf_probe: Option<crate::gpu::perf_cache::PerfKey>,
     ) -> Result<()> {
         println!("[LLAMA] Waiting for server to become ready...");
         println!(
@@ -1064,6 +1099,11 @@ impl LlamaClient {
                     }
                 }
 
+                // One real generation to measure decode tok/s for the
+                // perf cache — only on first sight of this triple.
+                if let Some(key) = perf_probe.take() {
+                    self.perf_smoke_test(&key).await;
+                }
                 return Ok(());
             }
 
@@ -1080,6 +1120,48 @@ impl LlamaClient {
             "Model still loading after {}s — the server keeps loading in the background; send again shortly",
             ready_secs
         ))
+    }
+
+    /// One tiny real generation (~32 tokens) to measure decode tok/s
+    /// for the perf cache. Runs once per (gpu, runtime, arch, size)
+    /// triple; failures are logged and NEVER fail the spawn — a server
+    /// that can't generate 32 tokens surfaces errors through the normal
+    /// generation path anyway.
+    async fn perf_smoke_test(&self, key: &crate::gpu::perf_cache::PerfKey) {
+        let body = serde_json::json!({
+            "messages": [{"role": "user", "content": "Reply with exactly: ok"}],
+            "max_tokens": 32,
+            "temperature": 0.0,
+            "stream": false,
+        });
+        let started = std::time::Instant::now();
+        let resp = self
+            .client
+            .post(format!("{}/v1/chat/completions", self.base_url))
+            .header("Authorization", format!("Bearer {}", self.api_key))
+            .json(&body)
+            .timeout(std::time::Duration::from_secs(90))
+            .send()
+            .await;
+        match resp {
+            Ok(r) => match r.json::<serde_json::Value>().await {
+                Ok(v) => {
+                    if let Some(tps) = v["timings"]["predicted_per_second"].as_f64() {
+                        crate::gpu::perf_cache::record(key, tps);
+                        println!(
+                            "[PERF] smoke {} -> {:.1} tok/s ({:.1}s)",
+                            key.arch,
+                            tps,
+                            started.elapsed().as_secs_f64()
+                        );
+                    } else {
+                        println!("[PERF] smoke: no timings in response (non-fatal)");
+                    }
+                }
+                Err(e) => println!("[PERF] smoke: bad response json (non-fatal): {}", e),
+            },
+            Err(e) => println!("[PERF] smoke request failed (non-fatal): {}", e),
+        }
     }
 
     /// Decide where the Qwen4 PLE "engram" table is placed.
