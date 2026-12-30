@@ -432,12 +432,26 @@
 }
 
 .permission-level-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
     font-size: 10px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-secondary);
     padding: 0 8px 6px;
+}
+
+.permission-level-header-note {
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-tertiary);
+    text-align: right;
+    line-height: 1.35;
 }
 
 .permission-level-list {
@@ -448,9 +462,8 @@
 
 .permission-level {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
+    align-items: baseline;
+    gap: 10px;
     width: 100%;
     padding: 8px 10px;
     border: 1px solid transparent;
@@ -475,11 +488,15 @@
 .permission-level-name {
     font-size: 12.5px;
     font-weight: 600;
+    flex-shrink: 0;
+    min-width: 52px;
 }
 
 .permission-level-desc {
     font-size: 10.5px;
     color: var(--text-secondary);
+    line-height: 1.4;
+    min-width: 0;
 }
 
 .permission-level-note {

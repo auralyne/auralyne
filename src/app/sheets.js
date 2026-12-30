@@ -396,7 +396,10 @@ export class SheetsMethods {
         const menu = document.createElement('div');
         menu.className = 'sheet-menu';
         menu.innerHTML = `
-            <div class="permission-level-header" data-i18n>Autonomy</div>
+            <div class="permission-level-header">
+                <span data-i18n>Autonomy</span>
+                <span class="permission-level-header-note" data-i18n>Controls how much the assistant can do without asking. Applies from the next message.</span>
+            </div>
             <div class="permission-level-list">
                 <button type="button" class="permission-level" data-level="standard">
                     <span class="permission-level-name" data-i18n>Smart</span>
@@ -410,8 +413,7 @@ export class SheetsMethods {
                     <span class="permission-level-name" data-i18n>Bypass</span>
                     <span class="permission-level-desc" data-i18n>Full autonomy — never asks</span>
                 </button>
-            </div>
-            <div class="permission-level-note" data-i18n>Controls how much the assistant can do without asking. Applies from the next message.</div>`;
+            </div>`;
         applyStaticI18n(menu);
         markSelection(menu);
         menu.querySelectorAll('.permission-level').forEach(btn => {

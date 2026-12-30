@@ -174,9 +174,13 @@ export class SettingsMcEventsMethods {
                 const el = document.getElementById(`cfg-${sel.key}`);
                 if (el) settings[sel.key] = el.value;
             }
+            for (const txt of section.texts || []) {
+                const el = document.getElementById(`cfg-${txt.key}`);
+                if (el) settings[txt.key] = el.value;
+            }
             if (section.toggle) {
                 const el = document.getElementById(`cfg-${section.toggle.key}`);
-                if (el) settings[section.toggle.key] = el.checked;
+                if (el) settings[section.toggle.key] = section.toggle.invert ? !el.checked : el.checked;
             }
         }
         // context_size = 0 is the explicit "Auto" option: the fit engine

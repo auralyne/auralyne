@@ -93,26 +93,35 @@ export const KV_CACHE_TYPES = ['f16', 'bf16', 'q8_0', 'q5_0', 'q4_0', 'q4_1'];
 export const MODEL_CONFIG_SECTIONS = [
     {
         title: 'Sampling',
+        desc: 'Controls output randomness and which tokens the model may pick.',
         restart: false,
         fields: ['temperature', 'top_p', 'top_k', 'min_p'],
     },
     {
         title: 'Penalties',
+        desc: 'Discourages repetitions and encourages varied wording.',
         restart: false,
         fields: ['repeat_penalty', 'repeat_last_n', 'presence_penalty'],
     },
     {
         title: 'Generation',
+        desc: 'Limits reply length and defines custom stop conditions.',
         restart: false,
         fields: ['max_tokens', 'seed'],
+        texts: [
+            { key: 'stop_sequences', label: 'Stop sequences', hint: 'Text sequences that end the model\'s reply early. JSON array (e.g. ["###", "<|end|>"]) or comma-separated values. Leave empty for none.' },
+        ],
     },
     {
         title: 'Context',
+        desc: 'Total token window shared by the prompt, history and the reply.',
         restart: true,
         fields: ['context_size'],
+        toggle: { key: 'fit_disabled', label: 'Auto-fit engine', invert: true, hint: 'Automatically picks the largest context and GPU layer split that fit your VRAM and RAM. Disable to force exactly what the fields above say.' },
     },
     {
         title: 'KV cache',
+        desc: 'Quantization of the attention key/value caches — lower saves VRAM.',
         restart: true,
         selects: [
             { key: 'cache_type_k', label: 'K cache type', hint: 'Quantization of the key cache. q8_0 is a good speed/quality balance; f16 is lossless but uses more VRAM; q4_0 saves the most memory at a small quality cost.' },
@@ -121,6 +130,7 @@ export const MODEL_CONFIG_SECTIONS = [
     },
     {
         title: 'Performance & engine',
+        desc: 'GPU offload, CPU threads and prompt batch sizes.',
         restart: true,
         fields: ['gpu_layers', 'threads', 'threads_batch', 'batch_size', 'micro_batch_size'],
         toggle: { key: 'flash_attention', label: 'Flash attention', hint: 'Faster attention computation on compatible GPUs/CPUs. Usually keep enabled; disable only if you see artifacts or instability.' },
@@ -149,5 +159,7 @@ export const DEFAULT_MODEL_SETTINGS = {
     cache_type_k: 'q8_0',
     cache_type_v: 'q8_0',
     backend: 'auto',
+    stop_sequences: '',
+    fit_disabled: false,
 };
 

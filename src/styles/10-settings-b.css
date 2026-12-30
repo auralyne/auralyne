@@ -249,6 +249,12 @@
     color: var(--text-primary);
 }
 
+.settings-param .settings-text-input {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+}
+
 /* ===== Toggle switch ===== */
 .settings-toggle {
     position: relative;
@@ -442,6 +448,17 @@
     row-gap: 8px;
     gap: 12px;
     margin-bottom: 16px;
+}
+
+.settings-config-section-heading {
+    min-width: 0;
+}
+
+.settings-config-section-desc {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    margin: 3px 0 0;
+    line-height: 1.4;
 }
 
 .settings-config-section-title {

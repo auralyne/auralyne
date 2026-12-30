@@ -348,33 +348,25 @@
     font-size: 9.5px;
 }
 
-/* Segmented control: the three autonomy levels share one row instead of
-   three stacked lines — descriptions live in the button tooltips. */
+/* Stacked rows: level name on the left, description on the same line —
+   a 3-across segmented row crushed the long descriptions. */
 .composer-panel .permission-level-list {
-    flex-direction: row;
-    gap: 6px;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .composer-panel .permission-level {
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    padding: 6px 4px;
-    text-align: center;
+    padding: 8px 10px;
 }
 
 .composer-panel .permission-level-name {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
 }
 
 .composer-panel .permission-level-desc {
-    display: block;
-    font-size: 10.5px;
-    color: var(--text-secondary);
-    margin-top: 1px;
+    flex: 1;
+    min-width: 0;
 }
 
 /* --- Sheet menu rows (+ button) --- */

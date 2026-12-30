@@ -61,13 +61,21 @@ export class SettingsConfigMethods {
         return `
             <section class="settings-config-section">
                 <header class="settings-config-section-head">
-                    <h3 class="settings-config-section-title">${t(section.title)}</h3>
+                    <div class="settings-config-section-heading">
+                        <h3 class="settings-config-section-title">${t(section.title)}</h3>
+                        ${section.desc ? `<p class="settings-config-section-desc">${t(section.desc)}</p>` : ''}
+                    </div>
                     ${badge}
                 </header>
                 <div class="settings-config-params">
                     ${(section.fields || []).map(key => this.renderParamField(key, s[key])).join('')}
                     ${(section.selects || []).map(sel => this.renderSelectParam(sel, s[sel.key])).join('')}
-                    ${section.toggle ? this.renderToggleParam(section.toggle, s[section.toggle.key], this.isFlashAttentionForced(s)) : ''}
+                    ${(section.texts || []).map(txt => this.renderTextParam(txt, s[txt.key])).join('')}
+                    ${section.toggle ? this.renderToggleParam(
+                        section.toggle,
+                        s[section.toggle.key],
+                        section.toggle.key === 'flash_attention' ? this.isFlashAttentionForced(s) : false
+                    ) : ''}
                 </div>
             </section>
         `;
@@ -181,7 +189,10 @@ export class SettingsConfigMethods {
     }
 
     renderToggleParam(toggle, checked, forced = false) {
-        const effective = checked || forced;
+        // `invert` toggles store the opposite of what the UI shows (e.g.
+        // "Auto-fit engine" on ⇔ fit_disabled=false in the DB).
+        const stored = toggle.invert ? !checked : checked;
+        const effective = stored || forced;
         const hint = forced
             ? `${t(toggle.hint)} ${t('Required: quantized KV cache cannot run without flash attention.')}`
             : t(toggle.hint);
@@ -196,6 +207,21 @@ export class SettingsConfigMethods {
                         <input type="checkbox" id="cfg-${toggle.key}" class="settings-toggle-checkbox" ${effective ? 'checked' : ''} ${forced ? 'disabled' : ''} />
                         <label for="cfg-${toggle.key}" class="settings-toggle-label"></label>
                     </div>
+                </div>
+            </div>
+        `;
+    }
+
+    renderTextParam(txt, value) {
+        return `
+            <div class="settings-param" data-field="${txt.key}">
+                <div class="settings-param-head">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label" for="cfg-${txt.key}">${t(txt.label)}</label>
+                        ${this.infoIcon(t(txt.hint))}
+                    </span>
+                    <input type="text" class="settings-text-input" id="cfg-${txt.key}"
+                        value="${this.escapeHtml(value || '')}" spellcheck="false" />
                 </div>
             </div>
         `;
