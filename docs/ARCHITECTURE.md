@@ -1,504 +1,133 @@
-# Auralyne Architecture Documentation
+# Auralyne Architecture
+
+This document describes the architecture as it exists in the current codebase. It is the source of truth for contributors — when code and docs disagree, the code wins and this file should be updated.
 
 ## Overview
 
-Auralyne is a local AI chatbot application built with:
-- **Frontend**: Vanilla JavaScript with Vite
-- **Backend**: Rust with Tauri for desktop integration
-- **Inference Engine**: llama.cpp for local model execution
-- **Database**: SQLite for conversation and message storage
-- **MCP**: Model Context Protocol for tool integration
+Auralyne is a local-first desktop AI environment built with:
 
----
-
-## Local Inference Engine — llama.cpp
-
-### Why llama.cpp is Present
-
-llama.cpp is the core local inference engine for Auralyne. It enables:
-- **Local model execution**: Run GGUF models entirely on the user's machine
-- **Multimodal support**: Vision models for image understanding
-- **Privacy**: All processing happens locally, no data leaves the device
-- **Performance**: Optimized C++ implementation with CPU/GPU acceleration
-- **Flexibility**: Support for various model architectures (Llama, Qwen, Mistral, etc.)
-
-### Architecture Flow
+- **Frontend**: Vanilla JavaScript + Vite, talking to the backend exclusively through Tauri IPC commands (`src/backend/TauriClient.js`, `src/ui/`, `src/app/`, `src/services/`). There is no React layer.
+- **Backend**: Rust + Tauri 1.x (`src-tauri/`), SQLite for persistence, managed subprocesses for inference.
+- **Inference**: llama.cpp `llama-server` spawned as a child process, driven over its HTTP API on localhost.
+- **Extensions**: MCP connectors, skills, plugins, and the Auralyne Flow desktop agent (Windows-only today).
 
 ```
-Auralyne (Frontend)
-    ↓ Tauri invoke
-Rust Backend (simple_backend.rs)
-    ↓ HTTP requests
-llama-server (llama.cpp)
-    ↓ Model loading
-GGUF Models (local files)
+┌────────────────────────────────────────────────────────────┐
+│ Frontend (Vanilla JS / Vite)                                │
+│   src/app · src/ui · src/services · src/backend/TauriClient│
+└──────────────────────────┬─────────────────────────────────┘
+                           │ Tauri commands (src-tauri/src/commands/*)
+┌──────────────────────────▼─────────────────────────────────┐
+│ Rust backend                                                │
+│   core/        conversation engine, executor, database,     │
+│                capabilities/discovery, tool filtering       │
+│   gpu/         hardware detection, fit engine, allocation   │
+│   runtime/     managed llama.cpp runtime (download/         │
+│                activate/smoke-test), hardware probes        │
+│   models/      GGUF metadata, draft models, verifier        │
+│   providers/   BYOK remote providers (OpenAI/Anthropic/     │
+│                Gemini), catalog                              │
+│   marketplace/ model catalog, downloads, quantization utils │
+│   mcp/ skills/ permissions/ file_safety/ edit_engine/       │
+│   taskflow/ context_budget/ conversation_cycles/ vision/    │
+│   freefall/    Auralyne Flow desktop agent (Windows)        │
+│   telemetry/   strictly opt-in anonymous usage stats        │
+└───────┬──────────────────────────────┬─────────────────────┘
+        │ spawn + HTTP                 │ HTTP (BYOK providers)
+┌───────▼────────┐            ┌────────▼─────────┐
+│ llama-server   │            │ Remote APIs      │
+│ (llama.cpp)    │            │ (user-provided)  │
+└────────────────┘            └──────────────────┘
 ```
 
-### How Auralyne Launches llama.cpp
-
-#### 1. Detection Phase (main.rs)
-
-**Location**: `src-tauri/src/main.rs` lines 202-209
-
-```rust
-// Initialize paths
-let llama_path = base_dir.join("..").join("llama.cpp").canonicalize()
-    .unwrap_or_else(|_| base_dir.join("llama.cpp"));
-let models_dir = base_dir.join("..").join("llama.cpp").join("models").join("models")
-    .canonicalize().unwrap_or_else(|_| base_dir.join("models"));
-
-// Check if local models exist
-let has_local_models = check_local_models(&models_dir);
-```
-
-The application:
-1. Resolves the llama.cpp directory path (relative to project root)
-2. Resolves the models directory (`llama.cpp/models/models/`)
-3. Checks for valid GGUF files by verifying magic bytes (`"GGUF"`)
-4. Proceeds with llama.cpp initialization only if valid models are found
-
-#### 2. Initialization Phase (main.rs)
-
-**Location**: `src-tauri/src/main.rs` lines 258-339
-
-```rust
-// Initialize llama.cpp client
-let llama = LlamaClient::new(
-    "127.0.0.1".to_string(),
-    8080,
-    llama_path,
-    model_path,
-    config,
-    params,
-    quantization,
-);
-
-// Start llama-server synchronously before starting Tauri
-let llama_clone = app_state.llama.clone();
-rt.block_on(async {
-    let llama = llama_clone.lock().await;
-    if let Err(e) = llama.ensure_server_running().await {
-        eprintln!("Failed to start llama-server: {}", e);
-    }
-});
-```
-
-The application:
-1. Creates a `LlamaClient` instance with model configuration
-2. Starts llama-server synchronously before Tauri initialization
-3. Waits for the server to be ready before accepting requests
-
-### How Models Are Loaded
-
-#### Model Configuration
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 470-508
-
-```rust
-pub struct ModelConfig {
-    pub name: String,
-    pub repo_id: String,
-    pub file_name: String,
-    pub max_output_tokens: i32,
-    pub context_size: i32,
-    // ... inference parameters
-}
-
-pub enum ModelProfile {
-    Fast,        // Qwen3-1.7B (Ministral 3 3B)
-    Intelligent, // Qwen3-7B (Ministral 3 8B)
-    Code,        // Qwen3-14B (Ministral 3 14B)
-}
-```
-
-#### Quantization Selection
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 510-538
-
-```rust
-pub enum Quantization {
-    Q3_K_M,  // 0-8 GB RAM
-    Q4_K_M,  // 9-16 GB RAM
-    Q5_K_M,  // 17-32 GB RAM
-    Q6_K,    // 32+ GB RAM
-    Q8_0,    // Highest quality
-}
-
-impl Quantization {
-    pub fn from_ram_gb(ram_gb: u64) -> Self {
-        match ram_gb {
-            0..=8 => Quantization::Q3_K_M,
-            9..=16 => Quantization::Q4_K_M,
-            17..=32 => Quantization::Q5_K_M,
-            _ => Quantization::Q6_K,
-        }
-    }
-}
-```
-
-The system automatically selects quantization based on available RAM.
-
-#### Model Download
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 554-622
-
-```rust
-pub async fn download_model(&self, config: &ModelConfig, quantization: &Quantization) -> Result<PathBuf> {
-    let url = format!(
-        "https://huggingface.co/{}/resolve/main/{}",
-        config.repo_id, config.file_name
-    );
-    
-    let client = Client::new();
-    let response = client.get(&url).send().await?;
-    
-    let mut file = std::fs::File::create(&local_path)?;
-    let content = response.bytes().await?;
-    io::copy(&mut content.as_ref(), &mut file)?;
-    
-    Ok(local_path)
-}
-```
-
-Models are downloaded from HuggingFace if not present locally.
-
-### How Backend Communicates with llama.cpp
-
-#### LlamaClient Structure
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 841-856
-
-```rust
-pub struct LlamaClient {
-    client: Client,                    // HTTP client for requests
-    base_url: String,                  // http://127.0.0.1:8080
-    llama_path: PathBuf,               // Path to llama.cpp directory
-    model_path: PathBuf,               // Path to GGUF model file
-    server_process: Arc<TokioMutex<Option<Child>>>, // Server process handle
-    config: ModelConfig,               // Model configuration
-    params: InferenceParams,           // Inference parameters
-    quantization: Quantization,        // Quantization level
-    cpu_threads: usize,               // Number of CPU threads
-}
-```
-
-#### Server Startup
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 909-950
-
-```rust
-pub async fn start_server(&self) -> Result<()> {
-    let server_path = self.llama_path.join("llama-server.exe");
-    
-    let child = Command::new(&server_path)
-        .arg("--model").arg(&self.model_path)
-        .arg("--host").arg("127.0.0.1")
-        .arg("--port").arg("8080")
-        .arg("--ctx-size").arg("2048")
-        .arg("--n-gpu-layers").arg("0")  // CPU-only
-        .arg("--threads").arg(&self.cpu_threads.to_string())
-        .arg("--threads-batch").arg(&self.cpu_threads.to_string())
-        .arg("--batch-size").arg("2048")
-        .arg("--ubatch-size").arg("512")
-        .arg("--mmap")
-        .arg("--flash-attn").arg("off")
-        .arg("--cache-type-k").arg("f16")
-        .arg("--poll").arg("50")
-        .spawn()?;
-    
-    *self.server_process.lock().await = Some(child);
-    tokio::time::sleep(tokio::time::Duration::from_secs(3)).await;
-    Ok(())
-}
-```
-
-**Server Parameters**:
-- `--model`: Path to GGUF model file
-- `--host/port`: 127.0.0.1:8080 (localhost)
-- `--ctx-size`: 2048 tokens (context window)
-- `--n-gpu-layers`: 0 (CPU-only mode)
-- `--threads`: Auto-detected CPU threads
-- `--batch-size`: 2048 (logical batch size)
-- `--ubatch-size`: 512 (physical batch size)
-- `--mmap`: Memory-mapped model loading
-- `--flash-attn`: off (CPU-only, no benefit)
-- `--cache-type-k`: f16 (KV cache format)
-- `--poll`: 50ms (polling interval for faster response)
-
-#### Health Check
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 1121-1131
-
-```rust
-pub async fn health_check(&self) -> Result<bool> {
-    let response = self.client
-        .get(&format!("{}/health", self.base_url))
-        .send()
-        .await;
-    
-    match response {
-        Ok(resp) => Ok(resp.status().is_success()),
-        Err(_) => Ok(false),
-    }
-}
-```
-
-### How Streaming Works
-
-#### Streaming Generation
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 972-1039
-
-```rust
-pub async fn generate_stream(&self, prompt: &str, mut callback: impl Fn(String)) -> Result<String> {
-    let response = self.client
-        .post(&format!("{}/completion", self.base_url))
-        .json(&serde_json::json!({
-            "prompt": prompt,
-            "n_predict": self.config.max_output_tokens,
-            "temperature": self.params.temperature,
-            "top_p": self.params.top_p,
-            "top_k": self.params.top_k,
-            "min_p": self.params.min_p,
-            "presence_penalty": self.params.presence_penalty,
-            "repeat_penalty": self.params.repeat_penalty,
-            "stream": true
-        }))
-        .send()
-        .await?;
-    
-    let mut reader = response.bytes_stream();
-    
-    while let Some(chunk_result) = reader.next().await {
-        let chunk = chunk_result?;
-        let chunk_str = String::from_utf8_lossy(&chunk);
-        
-        // Parse SSE format (data: {...})
-        for line in chunk_str.lines() {
-            if line.starts_with("data: ") {
-                let json_str = line.trim_start_matches("data: ");
-                if let Ok(json) = serde_json::from_str::<serde_json::Value>(json_str) {
-                    if let Some(content) = json["content"].as_str() {
-                        if !content.is_empty() {
-                            callback(content.to_string());
-                            full_content.push_str(content);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    
-    Ok(full_content)
-}
-```
-
-**Streaming Flow**:
-1. Backend sends HTTP POST request to llama-server `/completion` endpoint
-2. Request includes `stream: true` parameter
-3. Server responds with Server-Sent Events (SSE) format
-4. Each SSE chunk contains partial content in `data: {"content": "..."}`
-5. Callback function is invoked for each chunk
-6. Chunks are accumulated into full response
-
-### Vision/Multimodal Model Management
-
-**Current Status**: Infrastructure exists but vision models are not yet fully integrated.
-
-**Planned Support**:
-- Image input via attachments
-- Vision model loading (e.g., LLaVA, Qwen-VL)
-- Image preprocessing and embedding
-- Multimodal prompt construction
-
-**Implementation Notes**:
-- llama.cpp supports vision models through specific model architectures
-- Vision models require additional parameters for image processing
-- Frontend attachment system is ready for image handling
-- Backend attachment system supports image metadata
-
-### Executable Locations
-
-**llama-server.exe**: `llama.cpp/llama-server.exe`
-- Main inference server executable
-- Compiled from llama.cpp source
-- Windows-specific binary
-
-**Model Files**: `llama.cpp/models/models/`
-- GGUF model files stored here
-- Naming convention: `{model_name}-{quantization}.gguf`
-- Example: `qwen3-1.7b-instruct-q4_k_m.gguf`
-
-**Build Scripts**: `llama.cpp/`
-- CMake build configuration
-- Source code for compilation
-- Can be rebuilt for custom optimizations
-
-### Parameters Used
-
-#### Inference Parameters
-
-**Location**: `src-tauri/src/simple_backend.rs` lines 490-507
-
-```rust
-pub struct InferenceParams {
-    pub temperature: f32,      // 0.7 (default)
-    pub top_p: f32,           // 0.95
-    pub top_k: i32,           // 20
-    pub min_p: f32,           // 0.0
-    pub presence_penalty: f32, // 0.0
-    pub repeat_penalty: f32,   // 1.0
-    pub enable_thinking: bool, // true
-}
-```
-
-#### Model-Specific Parameters
-
-**Fast Model (Qwen3-1.7B)**:
-- Context: 2048 tokens
-- Max output: 2000 tokens
-- Quantization: Q4_K_M (16GB RAM default)
-
-**Intelligent Model (Qwen3-7B)**:
-- Context: 4096 tokens
-- Max output: 4000 tokens
-- Quantization: Q4_K_M (16GB RAM default)
-
-**Code Model (Qwen3-14B)**:
-- Context: 8192 tokens
-- Max output: 8000 tokens
-- Quantization: Q5_K_M (32GB RAM default)
-
-### How to Add/Update llama.cpp
-
-#### Adding a New Model
-
-1. **Add model configuration** in `simple_backend.rs`:
-```rust
-ModelConfig {
-    name: "New Model".to_string(),
-    repo_id: "org/model-name".to_string(),
-    file_name: "model-q4_k_m.gguf".to_string(),
-    max_output_tokens: 2000,
-    context_size: 2048,
-    // ... parameters
-}
-```
-
-2. **Add profile enum** if needed:
-```rust
-pub enum ModelProfile {
-    Fast,
-    Intelligent,
-    Code,
-    NewProfile,  // Add here
-}
-```
-
-3. **Update quantization logic** if model has different requirements:
-```rust
-impl ModelConfig {
-    pub fn get_config(profile: &ModelProfile) -> Self {
-        match profile {
-            ModelProfile::NewProfile => { /* config */ }
-            // ...
-        }
-    }
-}
-```
-
-#### Updating llama.cpp
-
-1. **Backup current version**:
-```bash
-cp -r llama.cpp llama.cpp.backup
-```
-
-2. **Download new version**:
-```bash
-git clone https://github.com/ggerganov/llama.cpp.git llama.cpp.new
-```
-
-3. **Build new version**:
-```bash
-cd llama.cpp.new
-cmake -B build
-cmake --build build -j
-```
-
-4. **Replace executables**:
-```bash
-cp build/bin/llama-server.exe ../llama.cpp/
-```
-
-5. **Test compatibility**:
-- Verify model loading
-- Test streaming generation
-- Check health endpoint
-
-### What Depends Directly on llama.cpp
-
-#### Direct Dependencies
-
-1. **main.rs** (lines 202-339)
-   - Path resolution
-   - Model detection
-   - LlamaClient initialization
-   - Server startup
-
-2. **simple_backend.rs** (lines 841-1132)
-   - LlamaClient implementation
-   - Server process management
-   - HTTP communication
-   - Streaming generation
-
-3. **AppState** (lines 1136-1199)
-   - LlamaClient instance storage
-   - Model configuration management
-   - Provider routing
-
-#### Indirect Dependencies
-
-1. **Model Downloader** (lines 554-622)
-   - Downloads GGUF models for llama.cpp
-   - Quantization selection based on RAM
-
-2. **System Detection** (lines 540-552)
-   - RAM detection for quantization
-   - CPU thread detection for server parameters
-
-3. **Database** (lines 624-839)
-   - Stores conversation context for prompts
-   - Not directly llama.cpp but provides input data
-
-### Fallback Behavior
-
-If llama.cpp is not available or no local models are found, the application reports an error and cannot generate responses — there are no external providers.
-
----
-
-## Future Improvements
-
-### llama.cpp Integration
-
-- [ ] Add GPU layer support for NVIDIA/AMD GPUs
-- [ ] Implement vision model support
-- [ ] Add model switching without server restart
-- [ ] Implement model caching and preloading
-- [ ] Add performance monitoring and metrics
-- [ ] Support for custom llama.cpp builds
-
-### Architecture
-
-- [ ] Separate inference service layer
-- [ ] Implement model versioning
-- [ ] Add model validation and verification
-- [ ] Support for distributed inference
-
----
-
-## References
-
-- [llama.cpp GitHub](https://github.com/ggerganov/llama.cpp)
-- [GGUF Format](https://github.com/ggerganov/ggml/blob/master/docs/gguf.md)
-- [Model Hub](https://huggingface.co/models?format=gguf)
+## Local inference path
+
+### Runtime management (`src-tauri/src/runtime/`)
+
+Auralyne does not ship llama.cpp binaries. Instead it manages "runtimes":
+
+- `runtime/assets.rs` classifies downloadable assets (`llama-b*-bin-win-rocm-X.Y-x64.zip` style names) into backend + platform + version.
+- `runtime/hardware.rs` probes real hardware and produces `backend_preferences()` — e.g. `[rocm, vulkan, cpu]` only when a host ROCm install is actually present (`has_rocm_runtime()`).
+- `runtime/download.rs` / `install.rs` fetch and unpack runtime zips into `data/runtime/`.
+- `runtime/activate.rs` keeps a single `active/` slot: pending activation → smoke test per backend → health gate (`ensure_active_healthy`). A runtime that fails its smoke test is not activated.
+- `runtime/mod.rs` runs startup checks: pending activation, health gate, `check_for_update`.
+- Custom runtimes: `AURALYNE_LLAMA_PATH` env var or `<data>/runtime/custom-path.txt` point at a user-supplied llama.cpp build.
+
+### Model fit engine (`src-tauri/src/gpu/fit.rs`)
+
+Before spawning, `FitComputation` decides how the model fits the machine:
+
+- Inputs: model weights (incl. multi-shard GGUF), mmproj projector, draft/speculative model, KV cache, compute buffers, free VRAM, free RAM, backend capabilities.
+- It evaluates GPU offload (`--n-gpu-layers`), context size, KV cache type (including a q4_0 downshift evaluated against *effective* KV size in all phases), MoE host-expert offload (`--n-cpu-moe`, LRU GPU expert cache, RAM host tier clamped to 1–4 GiB and gated on ≥6 GiB free RAM), and per-context overhead.
+- Output: spawn args + warnings consumed by `core/client/monitored.rs`.
+
+### Spawn path (`src-tauri/src/core/client/monitored.rs`)
+
+`monitored.rs` is the single place local inference is launched:
+
+1. Selects runtime per the fit plan's backend preferences.
+2. Adopts an in-flight spawn for the same model instead of restarting (`loading_target`).
+3. Computes the managed fit plan and derives llama-server args: `--ctx-size` (Auto = 0 explores 12k–128k; pinned `default_context_size` acts as ceiling), `--device`, KV cache types, flash attention, threads, batch sizes, speculative decoding (`--spec-type draft-mtp` when the GGUF has `nextn_predict_layers`, or an external draft model).
+4. Readiness deadline scales with model bytes (~80 MiB/s, 2–15 min). On KV-cache OOM it retries once at half context.
+5. Diagnostics go to `data/logs/llama-server.log` (spawn args + stderr, 4 MiB rotation) and `data/logs/app.log`.
+
+### Model metadata (`src-tauri/src/models/gguf_meta.rs`)
+
+Parses GGUF headers for architecture, tensor dims (incl. hybrid SSM fields like `ssm_*` / `full_attention_interval`), `nextn_predict_layers` (embedded MTP head), quantization, and whether the arch is supported by llama.cpp (`llama_cpp_supported` whitelist — includes `qwen35`/`qwen35moe` for vision-capable hybrid models). `vision/detector.rs` uses arch prefixes to detect vision capability.
+
+## Data and state
+
+- **SQLite** (`auralyne.db` in the app data dir): conversations, messages, settings, consent records, file-safety history.
+- **Models**: `models/<slug>/` — flat GGUF shards plus `licenses/`; draft and mmproj files are recognized via `marketplace/quantization` helpers and hidden from the model picker.
+- **Runtime**: `data/runtime/` — `active/` symlink/dir, downloaded zips, `custom-path.txt`.
+- **Logs**: `data/logs/llama-server.log`, `data/logs/app.log` (rotated at 4 MiB).
+
+## Providers
+
+Two engines stay strictly separate:
+
+- **Local**: llama.cpp subprocess (above).
+- **Remote (BYOK)**: `providers/` implements OpenAI-compatible, Anthropic and Gemini protocols with capability metadata (vision, tools, thinking, context length). API keys are stored via the OS credential store (`credentials.rs`/`secrets.rs`: Windows Credential Manager, macOS Keychain, Secret Service on Linux, encrypted-file fallback) and never exposed to the frontend.
+
+## Agent, tools and safety
+
+- `core/executor*` + `core/toolkit` + `builtin_tools` drive tool calls; `tool_filter`/`tool_prefs` control which tools the model sees.
+- `mcp/` connects external MCP servers; `skills/` (incl. `skills/builtin/*`) provide packaged capabilities; `plugins/` extend the app.
+- `permissions/` implements ask / standard / bypass modes with per-conversation, per-workspace and global grants.
+- `file_safety/` + `edit_engine/` centralize file modification: path validation, workspace confinement, atomic writes, backups, recoverable trash, undo/compare, external-modification detection.
+- `taskflow/`, `context_budget/`, `conversation_cycles/`, `conversation_summary.rs` manage multi-step plans, context compaction and long-running loops.
+- `vision/` handles image inputs and mmproj lifecycle.
+
+## Auralyne Flow (`freefall/`)
+
+Desktop automation agent (screen observation + mouse/keyboard actions). The agent core and Python "brain" are vendored under `src-tauri/vendor/freefall/` (MIT, derived from the Free Fall project). Currently **Windows-only** (`cfg(windows)`); other platforms get stub commands. Provisioning prefers the bundled wheel (`brain/dist/*.whl`) over a source build.
+
+## Telemetry (`telemetry.rs`)
+
+Strictly opt-in, per-category consent stored in `telemetry_state`. Sends at most one whitelisted-metric payload per 24h to a Cloudflare Worker; no identifiers, paths, model names or content. Categories and consent schema versioning are documented in the module header and on the public policy page.
+
+## Platform notes
+
+- **Windows**: primary target; Free Fall, credential manager, hidden-console spawning (`core/shell.rs`) are Windows-specific.
+- **Linux**: AppImage/deb/rpm builds; Secret Service for keys.
+- **macOS**: unsigned `.app` self-update flow, Keychain, Metal runtime path.
+- **ARM64**: Windows ARM64 portable zip (no NSIS), Linux/macOS ARM64 CI builds; runtime classifier already handles `macos`/`arm64`/`metal` asset names.
+
+## Key files for contributors
+
+| Concern | Location |
+|---|---|
+| Tauri command surface | `src-tauri/src/commands/` |
+| Generation/send pipeline | `src-tauri/src/commands/message/` |
+| llama-server lifecycle | `src-tauri/src/core/client/monitored.rs` |
+| Fit/VRAM planning | `src-tauri/src/gpu/fit.rs` |
+| Runtime download/activation | `src-tauri/src/runtime/` |
+| GGUF arch detection | `src-tauri/src/models/gguf_meta.rs` |
+| BYOK providers | `src-tauri/src/providers/` |
+| Permissions | `src-tauri/src/permissions/` |
+| File edit safety | `src-tauri/src/file_safety/`, `edit_engine/` |
+| Frontend↔backend bridge | `src/backend/TauriClient.js` |
+
+## Testing
+
+`cargo test` covers fit planning, GGUF parsing, providers, permissions and more (currently 447 tests). MSVC env is required on Windows — see `AGENTS.md` for the working `env_msvc.bat` setup.
