@@ -374,6 +374,28 @@ fn gpu_status(gpu: &GpuDevice) -> String {
     }
 }
 
+/// Backend family a runtime directory can serve, probed through its own
+/// `llama-server --list-devices` (cached per binary). Used by the
+/// spawn-time runtime candidate ranking: "rocm" | "cuda" | "vulkan" |
+/// "metal" | "cpu" (also the fallback when the binary is missing or
+/// exposes no GPU devices).
+pub fn runtime_backend_family(llama_dir: &Path) -> String {
+    let Some(server) = find_llama_server(llama_dir) else {
+        return "cpu".to_string();
+    };
+    let devs = query_llama_devices(&server);
+    for d in &devs {
+        match d.backend.to_lowercase().as_str() {
+            "rocm" | "hip" => return "rocm".to_string(),
+            "cuda" => return "cuda".to_string(),
+            "vulkan" => return "vulkan".to_string(),
+            "metal" => return "metal".to_string(),
+            _ => {}
+        }
+    }
+    "cpu".to_string()
+}
+
 /// Full hardware detection. `llama_dir` is the llama.cpp directory used to
 /// locate llama-server for --list-devices; pass None to skip runtime probing.
 pub fn detect_devices(llama_dir: Option<&Path>) -> Vec<GpuDevice> {

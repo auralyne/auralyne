@@ -16,6 +16,7 @@ mod install;
 mod machine;
 mod paths;
 mod state;
+pub(crate) mod unsloth;
 
 pub use commands::*;
 use github::GithubClient;
@@ -284,6 +285,15 @@ impl RuntimeManager {
         } else {
             None
         }
+    }
+
+    /// Backend preference order for this machine (managed-asset
+    /// selection vocabulary — ROCm appears only when a host ROCm/HIP
+    /// runtime exists, since ggml-org win-rocm zips are not
+    /// self-contained). Spawn-time candidate ranking may add ROCm back
+    /// when a self-contained third-party build (Unsloth) is detected.
+    pub fn preferred_backends(&self) -> &[String] {
+        &self.profile.preferred_backends
     }
 
     pub fn legacy_dir(&self) -> &Path {

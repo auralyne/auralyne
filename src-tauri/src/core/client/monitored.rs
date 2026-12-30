@@ -73,7 +73,7 @@ impl LlamaClient {
             }
         }
 
-        let server_path = find_llama_server(&runtime_dir).ok_or_else(|| {
+        let mut server_path = find_llama_server(&runtime_dir).ok_or_else(|| {
             anyhow::anyhow!(
                 "{} not found in {:?} (or build/bin, build)",
                 llama_server_binary_name(),
@@ -89,7 +89,7 @@ impl LlamaClient {
             ));
         }
 
-        let server_path_abs = crate::paths::fs_friendly(
+        let mut server_path_abs = crate::paths::fs_friendly(
             &std::fs::canonicalize(&server_path).unwrap_or_else(|_| server_path.clone()),
         );
 
@@ -237,6 +237,121 @@ impl LlamaClient {
         let mut draft_args = draft_sel
             .as_ref()
             .and_then(|d| d.launch_args(&server_path_abs));
+
+        // Ordered runtime fallback: besides the incumbent runtime, other
+        // usable builds are candidates — the managed active dir (when the
+        // session runs a custom/legacy path) and self-contained third-party
+        // builds auto-detected under ~/.unsloth (Unsloth ROCm ships the
+        // full HIP runtime, unlike ggml-org win-rocm zips which need a
+        // host ROCm install). Each candidate's fit plan is computed
+        // against ITS OWN --list-devices, so a ROCm build that would
+        // spill weights to CPU loses to a Vulkan build that fits — and
+        // vice versa. The incumbent wins exact ties so a working setup
+        // is never swapped for an equivalent one.
+        let mut runtime_candidates: Vec<PathBuf> = vec![runtime_dir.clone()];
+        {
+            let mgr = crate::runtime::manager();
+            if let Some(mdir) = mgr.and_then(|m| m.managed_active_dir()) {
+                if !runtime_candidates.iter().any(|d| d == &mdir) {
+                    runtime_candidates.push(mdir);
+                }
+            }
+            for d in crate::runtime::unsloth::rocm_dirs() {
+                if !runtime_candidates.iter().any(|x| x == d) {
+                    runtime_candidates.push(d.clone());
+                }
+            }
+        }
+        if runtime_candidates.len() > 1
+            && self.gpu_placement.is_none()
+            && !self.fit_disabled
+        {
+            // Backend-family preference order. Managed vocabulary first;
+            // a family only served by a third-party build (e.g. ROCm via
+            // Unsloth on a host without ROCm) is inserted ahead of cpu.
+            let mut fam_order: Vec<String> = crate::runtime::manager()
+                .map(|m| m.preferred_backends().to_vec())
+                .unwrap_or_else(|| vec!["vulkan".into(), "cpu".into()]);
+            let has_rocm_cand = runtime_candidates
+                .iter()
+                .any(|d| crate::gpu::detection::runtime_backend_family(d) == "rocm");
+            if has_rocm_cand && !fam_order.iter().any(|f| f == "rocm") {
+                let pos = fam_order
+                    .iter()
+                    .position(|f| f == "cpu")
+                    .unwrap_or(fam_order.len());
+                fam_order.insert(pos, "rocm".into());
+            }
+            let mut best: Option<(PathBuf, (i64, i64, i64, i64, i64, i64))> = None;
+            for cand in &runtime_candidates {
+                let Some(f) = self.compute_managed_fit_for(
+                    cand,
+                    &model_path_abs,
+                    mmproj_sel.as_ref(),
+                    draft_sel.as_ref().filter(|_| draft_args.is_some()),
+                ) else {
+                    continue;
+                };
+                let fam = crate::gpu::detection::runtime_backend_family(cand);
+                let rank = fam_order
+                    .iter()
+                    .position(|f| *f == fam)
+                    .unwrap_or(usize::MAX) as i64;
+                let resident = if f.cpu_only {
+                    -1
+                } else if f.fits_on_gpu {
+                    2
+                } else if f.partial_offload {
+                    1
+                } else {
+                    0
+                };
+                let layers = if f.gpu_layers < 0 {
+                    f.total_layers
+                        .map(|t| t as i64)
+                        .unwrap_or(i64::MAX / 4)
+                } else {
+                    f.gpu_layers as i64
+                };
+                let incumbent = i64::from(cand == &runtime_dir);
+                let score = (
+                    resident,
+                    layers,
+                    incumbent,
+                    -rank,
+                    -(f.n_cpu_moe.max(0) as i64),
+                    -(f.moe_cache_mib as i64),
+                );
+                if best.as_ref().map(|(_, s)| score > *s).unwrap_or(true) {
+                    best = Some((cand.clone(), score));
+                }
+            }
+            if let Some((chosen, _)) = best {
+                if chosen != runtime_dir {
+                    let msg = format!(
+                        "[RUNTIME] fit-based runtime pick: {} -> {} (backend {})",
+                        runtime_dir.display(),
+                        chosen.display(),
+                        crate::gpu::detection::runtime_backend_family(&chosen)
+                    );
+                    println!("{}", msg);
+                    crate::logging::log_info_backend(&msg);
+                    runtime_dir = chosen;
+                    server_path = find_llama_server(&runtime_dir).ok_or_else(|| {
+                        anyhow::anyhow!("llama-server not found in {:?}", runtime_dir)
+                    })?;
+                    server_path_abs = crate::paths::fs_friendly(
+                        &std::fs::canonicalize(&server_path)
+                            .unwrap_or_else(|_| server_path.clone()),
+                    );
+                    // Spec-type support is per-binary — re-probe draft args
+                    // against the newly chosen runtime.
+                    draft_args = draft_sel
+                        .as_ref()
+                        .and_then(|d| d.launch_args(&server_path_abs));
+                }
+            }
+        }
 
         // If an external draft head is large enough to force partial CPU
         // offload (while the model itself could stay closer to full GPU),
