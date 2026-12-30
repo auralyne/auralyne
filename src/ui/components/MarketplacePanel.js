@@ -180,7 +180,7 @@ export class MarketplacePanel {
             const { connector, stage } = e.payload || {};
             if (!connector) return;
             const card = document.querySelector(
-                `.mp-ext-card[data-ext-id="${CSS.escape(connector)}"]`);
+                `.mp-ext-item[data-ext-id="${CSS.escape(connector)}"]`);
             if (!card) return;
             const tag = card.querySelector('.mp-ext-tags .mp-ext-status');
             if (!tag) return;
@@ -676,6 +676,10 @@ export class MarketplacePanel {
         // is rebuilt with innerHTML and would jump back to top.
         const sig = `${this.view}|${this.categoryId}|${this.libraryPage}|${this.activeCategory}`;
         const sameView = sig === this._lastViewSig;
+        // Extensions gets a calmer backdrop: the pixel scenery dims so it
+        // reads as atmosphere, not competition for the listings.
+        document.getElementById('marketplace-page')?.classList.toggle('ext-mode',
+            this.view === 'discover' && this.libraryPage === 'plugins');
         const prevMain = document.getElementById('mp-main');
         const savedScroll = sameView && prevMain ? prevMain.scrollTop : 0;
         this._lastViewSig = sig;

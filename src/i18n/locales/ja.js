@@ -1137,4 +1137,10 @@ export default {
     "Collapse navigation": "ナビゲーションを折りたたむ",
     "Expand navigation": "ナビゲーションを展開",
     "Retention and cleanup of chats and stored documents.": "チャットと保存済みドキュメントの保持とクリーンアップ。",
+
+    "All": "すべて",
+    "Agents": "エージェント",
+    "Refresh": "更新",
+    "Other": "その他",
+    "Skill": "スキル",
 };

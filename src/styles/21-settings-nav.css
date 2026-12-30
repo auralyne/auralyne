@@ -13,28 +13,13 @@
 .settings-catnav {
     position: sticky;
     top: 8px;
-    flex: 0 0 188px;
+    flex: 0 0 232px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    max-height: calc(100vh - 140px);
+    gap: 16px;
     /* overflow must stay visible: it would clip the search dropdown.
        The list is short enough that scrolling is never needed. */
     overflow: visible;
-    scrollbar-width: thin;
-}
-
-.settings-catnav.is-collapsed {
-    flex-basis: 52px;
-}
-
-.settings-catnav.is-collapsed .settings-nav-item-label,
-.settings-catnav.is-collapsed .settings-search-input {
-    /* search stays usable but slim; labels hide */
-}
-
-.settings-catnav.is-collapsed .settings-search-wrap {
-    display: none;
 }
 
 .settings-catnav-list {
@@ -47,17 +32,17 @@
     display: flex;
     align-items: center;
     width: 100%;
-    padding: 8px 12px;
+    padding: 9px 14px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     font-family: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     white-space: nowrap;
     overflow: hidden;
 }
@@ -68,25 +53,12 @@
 }
 
 .settings-nav-item.active {
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
     color: var(--text-primary);
-    box-shadow: inset 2px 0 0 var(--accent);
-}
-
-.settings-nav-collapse {
-    align-self: flex-end;
-    border: none;
-    background: transparent;
-    color: var(--text-tertiary);
-    font-size: 14px;
-    cursor: pointer;
-    padding: 2px 8px;
-    border-radius: 6px;
-}
-
-.settings-nav-collapse:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.06);
+    /* Soft accent halo instead of a hard edge bar. */
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+        0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 /* ----- Search ----- */
@@ -179,7 +151,7 @@
 
 /* Config-page local nav: slightly narrower items */
 .settings-config .settings-catnav {
-    flex-basis: 160px;
+    flex-basis: 200px;
 }
 
 /* Scroll anchors land below nothing (side nav) — small breathing room */
@@ -223,9 +195,5 @@
     .settings-search-wrap {
         flex: 1;
         min-width: 160px;
-    }
-
-    .settings-nav-collapse {
-        display: none;
     }
 }

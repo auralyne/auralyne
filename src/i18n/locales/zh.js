@@ -1137,4 +1137,10 @@ export default {
     "Collapse navigation": "收起导航",
     "Expand navigation": "展开导航",
     "Retention and cleanup of chats and stored documents.": "聊天和已存文档的保留与清理。",
+
+    "All": "全部",
+    "Agents": "代理",
+    "Refresh": "刷新",
+    "Other": "其他",
+    "Skill": "技能",
 };

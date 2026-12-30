@@ -28,15 +28,10 @@ const MODEL_NAV = [
 ];
 
 export class SettingsNavMethods {
-    settingsNavCollapsed() {
-        return localStorage.getItem('auralyne_settings_nav') === 'collapsed';
-    }
-
     // Sticky sub-navigation rendered inside the scrollable settings content.
     // mode 'main'   -> the 7 global categories (data-cat anchors)
     // mode 'model'  -> per-model config sections (#mcfg-<anchor>)
     renderSettingsCatNav(mode = 'main') {
-        const collapsed = mode === 'main' && this.settingsNavCollapsed();
         const items = mode === 'main'
             ? MAIN_CATEGORIES.map(([key, label]) => `
                 <button type="button" class="settings-nav-item" data-nav-cat="${key}">
@@ -47,16 +42,13 @@ export class SettingsNavMethods {
                     <span class="settings-nav-item-label">${t(label)}</span>
                 </button>`).join('');
         return `
-            <aside class="settings-catnav ${collapsed ? 'is-collapsed' : ''}" id="settings-catnav">
+            <aside class="settings-catnav" id="settings-catnav">
                 <div class="settings-search-wrap">
                     <input type="text" class="settings-search-input" id="settings-search"
                         placeholder="${t('Search settings…')}" autocomplete="off" spellcheck="false" />
                     <div class="settings-search-results hidden" id="settings-search-results"></div>
                 </div>
                 <nav class="settings-catnav-list">${items}</nav>
-                ${mode === 'main' ? `
-                <button type="button" class="settings-nav-collapse" id="settings-nav-collapse"
-                    title="${t('Collapse navigation')}">${collapsed ? '»' : '«'}</button>` : ''}
             </aside>`;
     }
 
@@ -82,17 +74,6 @@ export class SettingsNavMethods {
                 }
             });
         });
-
-        const collapse = document.getElementById('settings-nav-collapse');
-        if (collapse) {
-            collapse.addEventListener('click', () => {
-                const nowCollapsed = !nav.classList.contains('is-collapsed');
-                nav.classList.toggle('is-collapsed', nowCollapsed);
-                localStorage.setItem('auralyne_settings_nav', nowCollapsed ? 'collapsed' : 'expanded');
-                collapse.textContent = nowCollapsed ? '»' : '«';
-                collapse.title = t(nowCollapsed ? 'Expand navigation' : 'Collapse navigation');
-            });
-        }
 
         const search = document.getElementById('settings-search');
         const results = document.getElementById('settings-search-results');
@@ -131,24 +112,30 @@ export class SettingsNavMethods {
         this._navSpyBound = true;
         const content = document.getElementById('settings-page-content');
         if (!content) return;
-        content.addEventListener('scroll', () => {
-            const nav = document.getElementById('settings-catnav');
-            if (!nav || nav.closest('.settings-page')?.classList.contains('hidden')) return;
-            const targets = this.settingsNavTargets();
-            if (!targets.length) return;
-            // Active = last target whose top has passed the upper third.
-            const threshold = content.scrollTop + content.clientHeight * 0.25;
-            let active = targets[0].key;
-            for (const { key, el } of targets) {
-                const top = el.getBoundingClientRect().top + content.scrollTop
-                    - content.getBoundingClientRect().top;
-                if (top <= threshold) active = key; else break;
-            }
-            nav.querySelectorAll('.settings-nav-item').forEach(item => {
-                const k = item.dataset.navCat || item.dataset.navTarget?.replace('mcfg-', '');
-                item.classList.toggle('active', k === active);
-            });
-        }, { passive: true });
+        content.addEventListener('scroll', () => this.updateSettingsNavSpy(), { passive: true });
+        // Set the initial highlight immediately — scroll events alone
+        // would leave the first category unmarked until the user scrolls.
+        requestAnimationFrame(() => this.updateSettingsNavSpy());
+    }
+
+    updateSettingsNavSpy() {
+        const nav = document.getElementById('settings-catnav');
+        const content = document.getElementById('settings-page-content');
+        if (!nav || !content || content.closest('.hidden')) return;
+        const targets = this.settingsNavTargets();
+        if (!targets.length) return;
+        // Active = last target whose top has passed the upper third.
+        const threshold = content.scrollTop + content.clientHeight * 0.25;
+        let active = targets[0].key;
+        for (const { key, el } of targets) {
+            const top = el.getBoundingClientRect().top + content.scrollTop
+                - content.getBoundingClientRect().top;
+            if (top <= threshold) active = key; else break;
+        }
+        nav.querySelectorAll('.settings-nav-item').forEach(item => {
+            const k = item.dataset.navCat || item.dataset.navTarget?.replace('mcfg-', '');
+            item.classList.toggle('active', k === active);
+        });
     }
 
     // ---------- Search ----------

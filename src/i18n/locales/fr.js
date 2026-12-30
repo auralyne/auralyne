@@ -1182,4 +1182,10 @@ export default {
     "Collapse navigation": "Réduire la navigation",
     "Expand navigation": "Déplier la navigation",
     "Retention and cleanup of chats and stored documents.": "Rétention et nettoyage des discussions et documents stockés.",
+
+    "All": "Tout",
+    "Agents": "Agents",
+    "Refresh": "Actualiser",
+    "Other": "Autres",
+    "Skill": "Compétence",
 };

@@ -54,6 +54,53 @@ export class MpPluginCardsMethods {
         return n >= 1000 ? `${(n / 1000).toFixed(n % 1000 ? 1 : 0)}k` : String(n);
     }
 
+    // Installed record for an entry (null when absent / not applicable).
+    extInstFor(e) {
+        const p = this.plugins;
+        return e.kind === 'mcp' ? (p.connectors || []).find(c => c.id === e.id)
+            : e.kind === 'skill' ? (p.skills || []).find(s => s.id === e.id)
+            : e.kind === 'tool' ? (p.tools || []).find(t => t.id === e.id)
+            : e.kind === 'pack' ? (p.packs || []).find(x => x.id === e.id)
+            : null;
+    }
+
+    extIsInstalled(e) {
+        return !!(e.installed || this.extInstFor(e));
+    }
+
+    // Lucide-style icon name for an extension: catalog category/tags
+    // keywords first (skills ship `category` + `tags`), then the curated
+    // PLUGIN_ICONS map, then a per-kind default.
+    extIconName(e) {
+        const hay = [e.category, ...(e.tags || []), e.id, e.name, e.description]
+            .filter(Boolean).join(' ').toLowerCase();
+        const RULES = [
+            [/accessib|a11y/, 'accessibility'],
+            [/secur|audit|pentest|vulnerab|privacy/, 'shield'],
+            [/communic|message|chat|social|mail|discord|slack|teams/, 'messages'],
+            [/\bui\b|\bux\b|design|visual|brand|canvas|canva|figma/, 'palette'],
+            [/writ|editor|document|blog|copy|content/, 'penLine'],
+            [/research|deep|academic|paper|search/, 'search'],
+            [/cod|develop|program|software|debug|script|github/, 'code'],
+            [/database|sql|postgres|sqlite/, 'database'],
+            [/\bdata\b|analy|statistic|chart|metric/, 'chart'],
+            [/automat|workflow|pipeline|orchestrat/, 'workflow'],
+            [/blender|3d|modeling/, 'layers'],
+            [/electronic|hardware|arduino|embedded|iot|robot/, 'zap'],
+            [/image|vision|photo/, 'image'],
+            [/audio|music|sound/, 'audio'],
+            [/video|youtube|film/, 'video'],
+            [/file|manage/, 'folder'],
+            [/reason|logic|math|think/, 'nodes'],
+            [/deploy|devops|docker|cloud|server|linux|infra/, 'settings'],
+            [/\bai\b|llm|agent|model|brain|integrat/, 'brain'],
+        ];
+        for (const [re, name] of RULES) if (re.test(hay)) return name;
+        const curated = this.constructor.PLUGIN_ICONS[(e.id || '').toLowerCase()];
+        if (curated) return curated;
+        return { tool: 'wrench', pack: 'package', mcp: 'extension', skill: 'book', extension: 'bot' }[e.kind] || 'package';
+    }
+
     // Left foot cell: token cost when not installed, enable switch when
     // installed (disabled connectors cost zero inference tokens).
     extFootLeft(e, inst) {
@@ -147,23 +194,19 @@ export class MpPluginCardsMethods {
     pluginCardHTML(e) {
         const kindLabel = t({ tool: 'Tool', skill: 'Skill', pack: 'Pack', mcp: 'MCP', extension: 'Extension' }[e.kind] || e.kind);
         const ver = e.version ? `v${esc(e.version)}` : '';
-        // Resolve the installed record (catalog flag may lag the lists).
-        const p = this.plugins;
-        const inst = e.kind === 'mcp' ? (p.connectors || []).find(c => c.id === e.id)
-            : e.kind === 'skill' ? (p.skills || []).find(s => s.id === e.id)
-            : e.kind === 'tool' ? (p.tools || []).find(t => t.id === e.id)
-            : e.kind === 'pack' ? (p.packs || []).find(x => x.id === e.id)
-            : null;
+        const inst = this.extInstFor(e);
         const installed = !!(e.installed || inst);
         const instObj = installed ? (inst || { enabled: true }) : null;
-        return `<div class="mp-ext-card" data-ext-id="${esc(e.id)}">
+        return `<div class="mp-ext-item" data-ext-id="${esc(e.id)}">
             ${this.pluginArtHTML(e)}
-            <div class="mp-ext-body">
-                <div class="mp-ext-tags"><span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>${ver ? `<span class="mp-ext-ver">${ver}</span>` : ''}${e.supported === false ? `<span class="mp-ext-ver">${t('Windows only')}</span>` : ''}${this.extStatusTag(e, instObj)}</div>
-                <b class="mp-ext-name">${esc(e.name)}</b>
-                <p class="mp-ext-desc">${esc(e.description || '')}</p>
+            <div class="mp-ext-item-main">
+                <div class="mp-ext-tags mp-ext-item-top">
+                    <b class="mp-ext-item-name">${esc(e.name)}</b>
+                    <span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>${ver ? `<span class="mp-ext-ver">${ver}</span>` : ''}${e.supported === false ? `<span class="mp-ext-ver">${t('Windows only')}</span>` : ''}${this.extStatusTag(e, instObj)}
+                </div>
+                <p class="mp-ext-item-desc">${esc(e.description || '')}</p>
                 ${e.kind === 'extension' && (e.permissions || []).length
-                    ? `<p class="mp-ext-desc mp-ext-perms">${t('Permissions')}: ${e.permissions.map(p => esc(p)).join(' · ')}</p>`
+                    ? `<p class="mp-ext-item-desc mp-ext-perms">${t('Permissions')}: ${e.permissions.map(p => esc(p)).join(' · ')}</p>`
                     : ''}
                 <div class="mp-ext-foot">
                     ${this.extFootLeft(e, instObj)}
@@ -198,6 +241,8 @@ export class MpPluginCardsMethods {
                 source_label: s.source?.asset || '',
                 logo: s.logo || null,
                 website: null,
+                category: s.category || '',
+                tags: s.tags || [],
                 est_tokens: 0,
                 _skillsCatalog: true,
             }));

@@ -234,10 +234,9 @@ export class MpPluginActionsMethods {
     // Rebuild just one card after install/uninstall — a full grid
     // re-render made the whole page visibly refresh on every action.
     refreshExtCard(id) {
-        const card = document.querySelector(`.mp-ext-card[data-ext-id="${CSS.escape(id)}"]`);
+        const card = document.querySelector(`.mp-ext-item[data-ext-id="${CSS.escape(id)}"]`);
         if (!card) return;
-        const e = (this.plugins.catalog || []).find(c => c.id === id)
-            || this.installedOnlyEntries().find(c => c.id === id);
+        const e = this.findExtEntry(id);
         if (e) card.outerHTML = this.pluginCardHTML(e);
         else card.remove();
     }
@@ -246,7 +245,7 @@ export class MpPluginActionsMethods {
     // the switch used to rebuild the whole grid (the visible "page
     // refresh" on every click).
     patchExtCard(id) {
-        const card = document.querySelector(`.mp-ext-card[data-ext-id="${CSS.escape(id)}"]`);
+        const card = document.querySelector(`.mp-ext-item[data-ext-id="${CSS.escape(id)}"]`);
         if (!card) return;
         const p = this.plugins;
         const inst = (p.connectors || []).find(c => c.id === id)

@@ -93,16 +93,13 @@ export class MpMediaMethods {
     }
 
     // Fallback artwork when a catalog logo URL fails (dead CDN slug,
-    // offline): bundled PLUGIN_ART asset first, deterministic
-    // gradient+icon last.
+    // offline): bundled PLUGIN_ART asset first, then a themed Lucide
+    // category icon — no more invented gradient squares.
     pluginArtFallbackHTML(entry) {
         const id = entry.id || '';
         const img = this.constructor.PLUGIN_ART[id];
-        const kind = entry.kind || 'tool';
-        const ic = this.constructor.PLUGIN_ICONS[id] || this.PLUGIN_KINDS.find(k => k.id === kind)?.icon || 'package';
-        if (img) return `<div class="mp-ext-logo"><img src="${img}" alt="" loading="lazy" draggable="false" data-art-fallback="1"></div>`;
-        let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
-        return `<div class="mp-ext-art" style="background:linear-gradient(135deg,hsl(${h} 55% 22%),hsl(${(h + 45) % 360} 60% 12%))">${icon(ic, 'mp-ext-art-icon')}</div>`;
+        if (img) return `<div class="mp-ext-ic mp-ext-ic-logo"><img src="${img}" alt="" loading="lazy" draggable="false" data-art-fallback="1"></div>`;
+        return `<div class="mp-ext-ic">${icon(this.extIconName(entry), 'mp-ext-ic-ico')}</div>`;
     }
 
     findExtEntry(id) {
@@ -116,10 +113,10 @@ export class MpMediaMethods {
     // Called from the delegated error listener and media resolution.
     swapExtArtFallback(img) {
         if (img.dataset?.artFallback) { img.style.display = 'none'; return; }
-        const card = img.closest('.mp-ext-card');
+        const card = img.closest('.mp-ext-item');
         if (!card) { img.style.display = 'none'; return; }
         const entry = this.findExtEntry(card.dataset.extId);
-        const box = img.closest('.mp-ext-logo') || img.closest('.mp-ext-art');
+        const box = img.closest('.mp-ext-ic');
         if (!entry || !box) { img.style.display = 'none'; return; }
         box.outerHTML = this.pluginArtFallbackHTML(entry);
     }
@@ -131,14 +128,14 @@ export class MpMediaMethods {
         if (entry.logo) {
             const safe = String(entry.logo).replace(/"/g, '&quot;');
             if (entry.logo.startsWith('http')) {
-                return `<div class="mp-ext-logo"><img src="${safe}" alt="" loading="lazy" draggable="false"></div>`;
+                return `<div class="mp-ext-ic mp-ext-ic-logo"><img src="${safe}" alt="" loading="lazy" draggable="false"></div>`;
             }
             // Skills-catalog media lives in the skills release — resolved
             // through skills_catalog_media, not the models catalog media.
             if (entry._skillsCatalog) {
-                return `<div class="mp-ext-logo"><img class="mp-skills-media" data-skills-media="${safe}" alt="" loading="lazy" draggable="false"></div>`;
+                return `<div class="mp-ext-ic mp-ext-ic-logo"><img class="mp-skills-media" data-skills-media="${safe}" alt="" loading="lazy" draggable="false"></div>`;
             }
-            return `<div class="mp-ext-logo"><img data-media="${safe}" alt="" loading="lazy" draggable="false"></div>`;
+            return `<div class="mp-ext-ic mp-ext-ic-logo"><img data-media="${safe}" alt="" loading="lazy" draggable="false"></div>`;
         }
         return this.pluginArtFallbackHTML(entry);
     }

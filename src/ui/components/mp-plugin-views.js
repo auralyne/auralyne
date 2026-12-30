@@ -52,31 +52,54 @@ export class MpPluginViewsMethods {
         if (q) entries = entries.filter(e =>
             (e.name || '').toLowerCase().includes(q) || (e.description || '').toLowerCase().includes(q) || (e.id || '').toLowerCase().includes(q));
         const chips = [['all', 'All'], ['extension', 'Agents'], ['skill', 'Skills'], ['mcp', 'MCP connectors'], ['pack', 'Packs'], ['tool', 'Tools'], ['installed', 'Installed']]
-            .map(([id, label]) => `<button class="mp-ext-chip ${f === id ? 'on' : ''}" data-action="ext-kind" data-kind="${id}">${label}</button>`).join('');
-        const cards = entries.map(e => this.pluginCardHTML(e)).join('');
+            .map(([id, label]) => `<button class="mp-ext-chip ${f === id ? 'on' : ''}" data-action="ext-kind" data-kind="${id}">${t(label)}</button>`).join('');
         const previews = ['tool', 'skill', 'pack'].map(k => this.pluginPreviewHTML(k)).join('');
+        // Default view groups entries into sections (Installed first, then
+        // per kind); search/filter results stay a single flat list.
+        let listHTML;
+        if (!entries.length) {
+            listHTML = `<div class="mp-empty">${q ? t('No results for “{q}”', { q: esc(p.query) }) : t('No extension in this category.')}</div>`;
+        } else if (!q && f === 'all') {
+            const KIND_ORDER = ['skill', 'mcp', 'tool', 'pack', 'extension'];
+            const KIND_LABEL = { skill: 'Skills', mcp: 'MCP connectors', tool: 'Tools', pack: 'Packs', extension: 'Agents' };
+            const installed = entries.filter(e => this.extIsInstalled(e));
+            const rest = entries.filter(e => !this.extIsInstalled(e));
+            const sections = [];
+            if (installed.length) sections.push({ label: 'Installed', items: installed });
+            for (const k of KIND_ORDER) {
+                const items = rest.filter(e => e.kind === k);
+                if (items.length) sections.push({ label: KIND_LABEL[k], items });
+            }
+            const other = rest.filter(e => !KIND_ORDER.includes(e.kind));
+            if (other.length) sections.push({ label: 'Other', items: other });
+            listHTML = sections.map(s => `<section class="mp-ext-sec">
+                <h3 class="mp-ext-sec-title">${esc(t(s.label))}<span class="mp-ext-sec-count">${s.items.length}</span></h3>
+                <div class="mp-ext-list">${s.items.map(e => this.pluginCardHTML(e)).join('')}</div>
+            </section>`).join('');
+        } else {
+            listHTML = `<div class="mp-ext-list">${entries.map(e => this.pluginCardHTML(e)).join('')}</div>`;
+        }
         return `<div class="mp-plugins mp-ext">
             <div class="mp-ext-head">
-                <div>
+                <div class="mp-ext-head-text">
                     <h2 class="mp-ext-title">${t('Extensions')}</h2>
-                    <p class="mp-view-sub mp-tight">${t('Skills, MCP connectors, tools and packs — everything installs and is managed here. Disabled connectors consume no tokens.')}</p>
+                    <p class="mp-ext-sub">${t('Skills, MCP connectors, tools and packs — everything installs and is managed here. Disabled connectors consume no tokens.')}</p>
                 </div>
-                <button class="mp-btn mp-btn-ghost" data-action="catalog-reload" title="Actualiser le catalogue">⟳</button>
+                <button class="mp-icon-btn" data-action="catalog-reload" title="${t('Refresh')}">${icon('refresh')}</button>
             </div>
             <div class="mp-ext-toolbar">
                 <div class="mp-ext-search">${icon('search')}<input id="mp-ext-search" type="text" placeholder="${t('Search an extension…')}" value="${esc(p.query || '')}"></div>
                 <div class="mp-ext-chips">${chips}</div>
             </div>
             <div class="mp-ext-actions-row">
-                <button class="mp-btn mp-btn-ghost" data-action="tool-import-file">+ Outil</button>
-                <button class="mp-btn mp-btn-ghost" data-action="skill-import-file">+ Skill</button>
-                <button class="mp-btn mp-btn-ghost" data-action="pack-import-file">+ Pack</button>
+                <button class="mp-btn mp-btn-ghost" data-action="tool-import-file">+ ${t('Tool')}</button>
+                <button class="mp-btn mp-btn-ghost" data-action="skill-import-file">+ ${t('Skill')}</button>
+                <button class="mp-btn mp-btn-ghost" data-action="pack-import-file">+ ${t('Pack')}</button>
             </div>
             ${previews}
             ${p.catalog === null && !p.skills ? '<div class="mp-skeleton-block"></div>' : ''}
             ${p.error ? `<div class="mp-error">${esc(errText(p.error))} <button class="mp-btn" data-action="plugin-retry">${t('Retry')}</button></div>` : ''}
-            ${entries.length ? `<div class="mp-ext-grid">${cards}</div>`
-                : `<div class="mp-empty">${q ? t('No results for “{q}”', { q: esc(p.query) }) : t('No extension in this category.')}</div>`}
+            ${listHTML}
             <p class="mp-plugin-note" style="margin-top:14px">${t('The catalog reads')} <code>data/plugins/catalog.json</code>. ${t('A disabled MCP connector exposes no tools to the model — its tokens are no longer injected into the context.')}</p>
         </div>`;
     }

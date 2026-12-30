@@ -1137,4 +1137,10 @@ export default {
     "Collapse navigation": "नेविगेशन संक्षिप्त करें",
     "Expand navigation": "नेविगेशन विस्तृत करें",
     "Retention and cleanup of chats and stored documents.": "चैट और संग्रहीत दस्तावेज़ों का प्रतिधारण व सफ़ाई।",
+
+    "All": "सभी",
+    "Agents": "एजेंट",
+    "Refresh": "रीफ़्रेश",
+    "Other": "अन्य",
+    "Skill": "कौशल",
 };

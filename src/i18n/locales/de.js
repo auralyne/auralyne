@@ -1136,4 +1136,10 @@ export default {
     "Collapse navigation": "Navigation einklappen",
     "Expand navigation": "Navigation ausklappen",
     "Retention and cleanup of chats and stored documents.": "Aufbewahrung und Bereinigung von Chats und gespeicherten Dokumenten.",
+
+    "All": "Alle",
+    "Agents": "Agenten",
+    "Refresh": "Aktualisieren",
+    "Other": "Sonstige",
+    "Skill": "Fähigkeit",
 };
