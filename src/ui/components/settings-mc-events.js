@@ -30,9 +30,25 @@ export class SettingsMcEventsMethods {
     async openModelConfig(modelName) {
         this.view = VIEW_MODEL_CONFIG;
         this.configModel = modelName;
+        this.gpuModel = modelName; // GPU placement sections live on this page
+        this.gpuDraft = null;
+        this.gpuReport = null;
+        this.gpuDirty = false;
         this.configDirty = false;
         this.configSettings = null;
         this.render(); // show view immediately, then load settings
+        // GPU placement data loads in parallel — the sections render with
+        // defaults until the draft arrives, then re-render. loadGpuData
+        // covers devices + profiles + placements in one shot.
+        if (!this.gpuDevices?.length && !this.gpuLoading) this.loadGpuData().catch(() => {});
+        gpuService.getModelPlacement(modelName)
+            .then(cfg => {
+                this.gpuDraft = cfg?.placement
+                    ? { ...defaultGpuPlacement(), ...cfg.placement }
+                    : defaultGpuPlacement();
+                if (this.isOpen && this.view === VIEW_MODEL_CONFIG) this.render();
+            })
+            .catch(() => { this.gpuDraft = defaultGpuPlacement(); });
         try {
             this.configSettings = await settingsService.getModelSettings(modelName);
             this.render();
@@ -59,7 +75,7 @@ export class SettingsMcEventsMethods {
             const key = item.dataset.field;
             const range = document.getElementById(`cfg-${key}-slider`);
             const number = document.getElementById(`cfg-${key}`);
-            const markDirty = () => { this.configDirty = true; };
+            const markDirty = () => { this.configDirty = true; this.scheduleModelConfigSave(); };
             if (range && number) {
                 const setFill = (val) => {
                     const min = parseFloat(range.min);
@@ -83,9 +99,6 @@ export class SettingsMcEventsMethods {
             }
         });
 
-        const save = document.getElementById('settings-config-save');
-        if (save) save.addEventListener('click', () => this.confirmSaveModelConfig());
-
         const reset = document.getElementById('settings-config-reset');
         if (reset) reset.addEventListener('click', () => this.resetModelConfig());
 
@@ -94,6 +107,45 @@ export class SettingsMcEventsMethods {
 
         const deleteBtn = document.getElementById('settings-config-delete');
         if (deleteBtn) deleteBtn.addEventListener('click', () => this.deleteModelPrompt());
+
+        // GPU placement sections live on this page too — same autosave.
+        this.bindGpuConfigEvents();
+    }
+
+    // ---------- Autosave ----------
+
+    scheduleModelConfigSave() {
+        if (this._cfgSaveTimer) clearTimeout(this._cfgSaveTimer);
+        this._cfgSaveTimer = setTimeout(() => {
+            this._cfgSaveTimer = null;
+            this.flushModelConfigSave();
+        }, 800);
+    }
+
+    async flushModelConfigSave() {
+        if (this.view !== VIEW_MODEL_CONFIG || !this.configModel) return;
+        const tasks = [];
+        if (this.configDirty) tasks.push(this.saveModelConfig());
+        if (this.gpuDirty) tasks.push(this.saveGpuPlacement());
+        if (tasks.length) await Promise.all(tasks);
+    }
+
+    async saveGpuPlacement() {
+        const placement = this.readGpuDraft();
+        // Devices mode requires at least one GPU — keep the draft dirty
+        // rather than persisting an unsaveable placement.
+        if (placement.mode === 'devices' && !placement.devices.length) return;
+        const profileSel = document.getElementById('gpu-profile');
+        const profileId = profileSel && profileSel.value ? profileSel.value : null;
+        try {
+            await gpuService.setModelPlacement(this.gpuModel, placement, profileId);
+            this.gpuDraft = placement;
+            if (this.gpuModelPlacements) this.gpuModelPlacements[this.gpuModel] = { model_name: this.gpuModel, placement, profile_id: profileId, updated_at: '' };
+            this.gpuDirty = false;
+        } catch (e) {
+            console.error('[GPU] autosave placement failed:', e);
+            this.showToast(t('Save failed: ') + e, true);
+        }
     }
 
     async renameModelPrompt() {
@@ -202,18 +254,6 @@ export class SettingsMcEventsMethods {
             settings.micro_batch_size = settings.batch_size;
         }
         return settings;
-    }
-
-    async confirmSaveModelConfig() {
-        const ok = await this.showModal({
-            title: t('Save model settings?'),
-            message: t('Custom parameters can reduce generation speed or quality if set outside recommended ranges. Parameters marked "Restart required" will reload the model.'),
-            actions: [
-                { label: t('Cancel'), value: null },
-                { label: t('Save & apply'), value: 'save', primary: true },
-            ],
-        });
-        if (ok === 'save') await this.saveModelConfig();
     }
 
     async saveModelConfig() {

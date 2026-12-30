@@ -1,9 +1,6 @@
 // SettingsPanel — GPU manager section and config view.
 // Methods are mixed into SettingsPanel.prototype (see utils/mixins.js).
 
-import * as _sh from './settingsShared.js';
-const { VIEW_MAIN, VIEW_GPU_CONFIG } = _sh;
-
 import { settingsService } from '../../services/settings/SettingsService.js';
 import { modelService } from '../../services/model/ModelService.js';
 import { providerService } from '../../services/provider/ProviderService.js';
@@ -23,192 +20,19 @@ export class SettingsGpuMethods {
         return `${mb.toFixed(0)} MB`;
     }
 
-    gpuDeviceName(dxgiIndex) {
-        const d = (this.gpuDevices || []).find(g => g.dxgi_index === dxgiIndex);
-        return d ? d.name : `GPU ${dxgiIndex}`;
-    }
-
     gpuStatFor(dxgiIndex) {
         return this.gpuStatsMap?.[dxgiIndex] || null;
     }
 
-    renderGpuSection() {
-        if (this.gpuLoading && !this.gpuDevices.length) {
-            return `<div class="settings-empty"><div class="settings-spinner"></div><p>${t('Detecting hardware…')}</p></div>`;
-        }
-        const devices = this.gpuDevices || [];
-        const cards = devices.length
-            ? `<div class="gpu-card-grid">${devices.map(d => this.renderGpuCard(d)).join('')}</div>`
-            : `<div class="settings-empty">
-                <p class="settings-empty-desc">${t('No GPU detected — inference runs on CPU.')}</p>
-            </div>`;
-        return `
-            ${this.renderGpuAllocation()}
-            ${cards}
-            <div class="gpu-sysmem" id="gpu-sysmem"></div>
-            <div class="gpu-model-alloc">
-                <h3 class="gpu-model-alloc-title">${t('Model allocation')}</h3>
-                ${this.renderModelAllocationList()}
-            </div>
-        `;
-    }
-
-    renderGpuAllocation() {
-        const a = this.gpuAllocation;
-        if (!a || !a.model_name) {
-            return `<div class="gpu-alloc gpu-alloc-idle">
-                <span class="gpu-alloc-label">${t('Current allocation')}</span>
-                <span class="gpu-alloc-value">${t('No model loaded')}</span>
-            </div>`;
-        }
-        const backend = a.runtime_backend || t('Unavailable');
-        const devices = (a.runtime_devices || []).join(', ') || '—';
-        const layers = a.offloaded_layers != null && a.total_layers != null
-            ? `${a.offloaded_layers}/${a.total_layers} ${t('layers on GPU')}`
-            : `${t('layer split')} ${t('Unavailable')}`;
-        const placement = a.placement;
-        const placementTxt = placement
-            ? this.placementSummary(placement)
-            : t('Auto (llama.cpp --fit)');
-        return `
-            <div class="gpu-alloc">
-                <div class="gpu-alloc-head">
-                    <span class="gpu-alloc-label">${t('Current allocation')}</span>
-                    <span class="settings-badge ${a.server_running ? '' : 'settings-badge-muted'}">${a.server_running ? t('server running') : t('server stopped')}</span>
-                </div>
-                <div class="gpu-alloc-grid">
-                    <div class="gpu-alloc-item"><span>${t('Model')}</span><strong>${this.escapeHtml(this.displayModelName(a.model_name))}</strong></div>
-                    <div class="gpu-alloc-item"><span>${t('Backend')}</span><strong>${this.escapeHtml(backend)}</strong></div>
-                    <div class="gpu-alloc-item"><span>${t('Devices')}</span><strong>${this.escapeHtml(devices)}</strong></div>
-                    <div class="gpu-alloc-item"><span>${t('Offload')}</span><strong>${this.escapeHtml(layers)}</strong></div>
-                    <div class="gpu-alloc-item"><span>${t('Placement')}</span><strong>${this.escapeHtml(placementTxt)}</strong></div>
-                </div>
-            </div>
-        `;
-    }
-
-    renderGpuCard(d) {
-        const st = this.gpuStatFor(d.dxgi_index) || {};
-        const idx = d.dxgi_index;
-        const used = st.vram_used_bytes;
-        const avail = st.vram_available_bytes;
-        const total = d.vram_total_bytes;
-        const pct = (used != null && total > 0) ? Math.min(100, (used / total) * 100) : 0;
-        const util = st.utilization_percent;
-        const temp = st.temperature_celsius;
-        const power = st.power_watts;
-        const fan = st.fan_percent;
-
-        const statusClass = {
-            ready: 'gpu-status-ready',
-            busy: 'gpu-status-busy',
-            unavailable: 'gpu-status-unavailable',
-            software: 'gpu-status-software',
-        }[d.status] || 'gpu-status-software';
-
-        const runtimes = (d.runtimes || [])
-            .filter(r => r.supported)
-            .map(r => `<span class="gpu-runtime-chip" title="${this.escapeHtml(r.detail)}">${this.escapeHtml(r.backend)}${r.device_name ? ` · ${this.escapeHtml(r.device_name)}` : ''}</span>`)
-            .join('');
-        const unsupported = (d.runtimes || [])
-            .filter(r => !r.supported)
-            .map(r => `<span class="gpu-runtime-chip gpu-runtime-chip-off" title="${this.escapeHtml(r.detail)}">${this.escapeHtml(r.backend)}</span>`)
-            .join('');
-
-        const metric = (id, label, value) => `
-            <div class="gpu-metric">
-                <span class="gpu-metric-label">${label}</span>
-                <span class="gpu-metric-value" id="${id}">${value}</span>
-            </div>`;
-
-        return `
-            <div class="gpu-card ${statusClass}">
-                <div class="gpu-card-head">
-                    <div class="gpu-card-title">
-                        <strong>${this.escapeHtml(d.name)}</strong>
-                        <span class="gpu-card-vendor">${this.escapeHtml(d.vendor)}</span>
-                    </div>
-                    <span class="gpu-status-badge ${statusClass}">${this.escapeHtml(d.status)}</span>
-                </div>
-                <div class="gpu-vram">
-                    <div class="gpu-vram-bar"><div class="gpu-vram-fill" id="gpu-vram-bar-${idx}" style="width:${pct}%"></div></div>
-                    <div class="gpu-vram-text">
-                        <span id="gpu-used-${idx}">${this.formatBytes(used)}</span>
-                        <span class="gpu-vram-total">/ ${this.formatBytes(total)}</span>
-                    </div>
-                </div>
-                <div class="gpu-metrics">
-                    ${metric(`gpu-util-${idx}`, t('Utilization'), util == null ? t('Unavailable') : `${Math.round(util)} %`)}
-                    ${metric(`gpu-temp-${idx}`, t('Temperature'), temp == null ? t('Unavailable') : `${Math.round(temp)} °C`)}
-                    ${metric(`gpu-power-${idx}`, t('Power'), power == null ? t('Unavailable') : `${Math.round(power)} W`)}
-                    ${fan != null ? metric(`gpu-fan-${idx}`, t('Fan speed'), `${fan} %`) : ''}
-                </div>
-                <div class="gpu-avail">${t('VRAM free:')} <span id="gpu-avail-${idx}">${this.formatBytes(avail)}</span></div>
-                <div class="gpu-runtimes">
-                    ${runtimes}${unsupported}
-                    ${d.driver_version ? `<span class="gpu-driver">${t('driver')} ${this.escapeHtml(d.driver_version)}</span>` : ''}
-                </div>
-            </div>
-        `;
-    }
-
-    placementSummary(p) {
-        if (!p) return t('Auto');
-        if (p.mode === 'cpu_only') return t('CPU only');
-        if (p.mode === 'auto') return t('Auto');
-        const names = (p.devices || []).map(i => this.gpuDeviceName(i));
-        const split = p.split_mode && p.split_mode !== 'layer' ? ` · ${t('split')} ${p.split_mode}` : '';
-        const layers = p.gpu_layers === -1 ? t('auto layers') : `${p.gpu_layers} ${t('layers')}`;
-        return `${names.join(' + ') || 'GPU'}${split} · ${layers}`;
-    }
-
-    renderModelAllocationList() {
-        const models = this.installedModels || [];
-        if (!models.length) {
-            return `<p class="settings-empty-desc">${t('No model installed.')}</p>`;
-        }
-        const current = this.gpuAllocation?.model_name;
-        return `<div class="gpu-alloc-list">
-            ${models.map(m => {
-                const cfg = this.gpuModelPlacements[m.name];
-                const isCurrent = m.name === current;
-                return `<div class="gpu-alloc-row">
-                    <div class="gpu-alloc-row-info">
-                        <span class="gpu-alloc-row-name">${this.escapeHtml(this.displayModelName(m.name))}</span>
-                        <span class="gpu-alloc-row-placement">${this.escapeHtml(cfg ? this.placementSummary(cfg.placement) : t('Auto'))}</span>
-                        ${isCurrent ? `<span class="settings-badge">${t('loaded')}</span>` : ''}
-                    </div>
-                    <button class="settings-link-btn gpu-configure-btn" data-gpu-model="${this.escapeHtml(m.name)}" type="button">${t('Configure')}</button>
-                </div>`;
-            }).join('')}
-        </div>`;
-    }
-
     // ---------- GPU placement editor ----------
 
-    async openGpuConfig(modelName) {
-        this.gpuModel = modelName;
-        this.gpuReport = null;
-        this.gpuDraft = null;
-        this.view = VIEW_GPU_CONFIG;
-        this.render();
-        if (!this.gpuDevices.length && !this.gpuLoading) await this.loadGpuDevices();
-        try {
-            const cfg = await gpuService.getModelPlacement(modelName);
-            this.gpuDraft = cfg?.placement
-                ? { ...defaultGpuPlacement(), ...cfg.placement }
-                : defaultGpuPlacement();
-            this.render();
-        } catch (e) {
-            console.error('[GPU] load placement failed:', e);
-            this.gpuDraft = defaultGpuPlacement();
-            this.render();
-        }
-    }
+    // GPU placement lives inside the per-model settings page so inference +
+    // placement share a single autosaved form.
 
-    renderGpuConfigView() {
-        const modelName = this.gpuModel;
-        const name = this.displayModelName(modelName);
+    // Renders the Devices / Splitting & offload / Profiles sections plus the
+    // validation report — embedded in the model config grid.
+    renderGpuPlacementSections() {
+        const modelName = this.gpuModel || this.configModel;
         const p = this.gpuDraft || defaultGpuPlacement();
         const devices = (this.gpuDevices || []).filter(d => !d.is_software);
         const mode = p.mode || 'auto';
@@ -234,24 +58,17 @@ export class SettingsGpuMethods {
             `<option value="${d.dxgi_index}" ${p.main_gpu === d.dxgi_index ? 'selected' : ''}>${this.escapeHtml(d.name)}</option>`
         ).join('');
 
-        const report = this.gpuReport ? this.renderPlacementReport(this.gpuReport) : '';
         const profiles = this.renderGpuProfiles(modelName);
 
         return `
-            <div class="settings-config">
-                <div class="settings-config-head">
-                    <button class="settings-back-link" id="gpu-config-back">← ${t('Back')}</button>
-                    <div class="settings-config-title">
-                        <h2 class="settings-config-name">${t('GPU placement')} — ${this.escapeHtml(name)}</h2>
-                        <p class="settings-config-sub">${t('Choose where llama.cpp loads this model. Changes apply on next load (or immediately if the model is running.')}</p>
-                    </div>
-                </div>
-
-                <div class="settings-config-grid">
-                    <section class="settings-config-section">
-                        <header class="settings-config-section-head">
+            <>
+                <section class="settings-config-section">
+                    <header class="settings-config-section-head">
+                        <div class="settings-config-section-heading">
                             <h3 class="settings-config-section-title">${t('Devices')}</h3>
-                        </header>
+                            <p class="settings-config-section-desc">${t('Choose where llama.cpp loads this model. Applies on next load.')}</p>
+                        </div>
+                    </header>
                         <div class="settings-config-params">
                             <div class="settings-param">
                                 <div class="settings-param-head">
@@ -285,7 +102,10 @@ export class SettingsGpuMethods {
 
                     <section class="settings-config-section">
                         <header class="settings-config-section-head">
-                            <h3 class="settings-config-section-title">${t('Splitting & offload')}</h3>
+                            <div class="settings-config-section-heading">
+                                <h3 class="settings-config-section-title">${t('Splitting & offload')}</h3>
+                                <p class="settings-config-section-desc">${t('How weights and the KV cache are distributed between GPU and CPU.')}</p>
+                            </div>
                         </header>
                         <div class="settings-config-params">
                             <div class="settings-param">
@@ -366,24 +186,16 @@ export class SettingsGpuMethods {
                                         value="${p.vram_reserve_pct}" min="0" max="50" step="1" />
                                 </div>
                             </div>
+                            <div class="gpu-actions">
+                                <button class="settings-link-btn" id="gpu-auto-place" type="button">${t('Auto place')}</button>
+                                <button class="settings-link-btn" id="gpu-validate" type="button">${t('Validate')}</button>
+                                <button class="settings-link-btn" id="gpu-reset" type="button">${t('Reset to auto')}</button>
+                            </div>
                         </div>
                     </section>
 
                     ${profiles}
-                </div>
-
-                <div id="gpu-report">${report}</div>
-
-                <div class="settings-config-footer">
-                    <div class="settings-config-actions">
-                        <button class="settings-btn settings-btn-secondary" id="gpu-auto-place" type="button">${t('Auto place')}</button>
-                        <button class="settings-btn settings-btn-secondary" id="gpu-validate" type="button">${t('Validate')}</button>
-                        <button class="settings-btn settings-btn-secondary" id="gpu-reset" type="button">${t('Reset to auto')}</button>
-                        <button class="settings-btn settings-btn-primary" id="gpu-save" type="button">Save &amp; apply</button>
-                    </div>
-                </div>
-                <div class="settings-toast" id="settings-toast"></div>
-            </div>
+            </>
         `;
     }
 
@@ -510,16 +322,6 @@ export class SettingsGpuMethods {
     }
 
     bindGpuConfigEvents() {
-        const back = document.getElementById('gpu-config-back');
-        if (back) back.addEventListener('click', () => {
-            this.view = VIEW_MAIN;
-            this.gpuModel = null;
-            this.gpuDraft = null;
-            this.gpuReport = null;
-            this.render();
-            this.loadGpuData().then(() => { if (this.isOpen) this.render(); });
-        });
-
         // Mode change: enable/disable the device checklist
         const modeSel = document.getElementById('gpu-mode');
         if (modeSel) modeSel.addEventListener('change', () => this.render());
@@ -539,14 +341,30 @@ export class SettingsGpuMethods {
             });
         });
 
+        // Autosave: any placement control marks the draft dirty and schedules
+        // a debounced save together with the inference params.
+        const gpuScope = document.getElementById('settings-page-content');
+        if (gpuScope) {
+            gpuScope.querySelectorAll(
+                '#gpu-mode, #gpu-main, #gpu-split, #gpu-layers, #gpu-fit, #gpu-fittarget, #gpu-kvoffload, #gpu-cpumoe, #gpu-reserve, .gpu-device-check'
+            ).forEach(el => {
+                el.addEventListener('change', () => {
+                    this.gpuDirty = true;
+                    this.scheduleModelConfigSave();
+                });
+            });
+        }
+
         const autoPlace = document.getElementById('gpu-auto-place');
         if (autoPlace) autoPlace.addEventListener('click', async () => {
             autoPlace.disabled = true;
             try {
                 this.gpuDraft = await gpuService.autoPlace(this.gpuModel);
                 this.gpuReport = null;
+                this.gpuDirty = true;
+                this.scheduleModelConfigSave();
                 this.render();
-                this.showToast(t('Automatic placement suggested — review then save'));
+                this.showToast(t('Automatic placement suggested — saved automatically'));
             } catch (e) {
                 this.showToast(t('Auto place failed: ') + e, true);
             } finally {
@@ -563,35 +381,12 @@ export class SettingsGpuMethods {
                 await gpuService.deleteModelPlacement(this.gpuModel);
                 this.gpuDraft = defaultGpuPlacement();
                 this.gpuReport = null;
-                this.gpuModelPlacements[this.gpuModel] = null;
+                if (this.gpuModelPlacements) this.gpuModelPlacements[this.gpuModel] = null;
+                this.gpuDirty = false;
                 this.render();
                 this.showToast(t('Placement reset to automatic'));
             } catch (e) {
                 this.showToast(t('Reset failed: ') + e, true);
-            }
-        });
-
-        const save = document.getElementById('gpu-save');
-        if (save) save.addEventListener('click', async () => {
-            const placement = this.readGpuDraft();
-            // Basic sanity: devices mode requires at least one GPU
-            if (placement.mode === 'devices' && !placement.devices.length) {
-                this.showToast(t('Select at least one GPU, or switch mode'), true);
-                return;
-            }
-            save.disabled = true;
-            try {
-                const profileSel = document.getElementById('gpu-profile');
-                const profileId = profileSel && profileSel.value ? profileSel.value : null;
-                await gpuService.setModelPlacement(this.gpuModel, placement, profileId);
-                this.gpuDraft = placement;
-                this.gpuModelPlacements[this.gpuModel] = { model_name: this.gpuModel, placement, profile_id: profileId, updated_at: '' };
-                this.showToast(t('GPU placement saved') + (this.gpuAllocation?.model_name === this.gpuModel ? t(' — model reload triggered') : ''));
-                this.gpuValidate();
-            } catch (e) {
-                this.showToast(t('Save failed: ') + e, true);
-            } finally {
-                save.disabled = false;
             }
         });
 

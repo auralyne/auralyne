@@ -24,32 +24,34 @@ export class SettingsConfigMethods {
         const family = this.modelFamily(this.configModel);
 
         return `
-            <div class="settings-config">
-                <div class="settings-config-head">
-                    <button class="settings-back-link" id="settings-config-back">← ${t('All models')}</button>
-                    <div class="settings-config-title">
-                        <h2 class="settings-config-name">${this.escapeHtml(name)}</h2>
-                        <p class="settings-config-sub">${family ? `${this.escapeHtml(family)} · ` : ''}${t('Settings specific to this model — they take priority over the global profile.')}</p>
-                    </div>
-                    ${installed
-                        ? `<div class="settings-config-head-actions">
-                            <button class="settings-btn settings-btn-secondary" id="settings-config-rename" type="button">${t('Rename')}</button>
-                            <button class="settings-btn settings-btn-danger" id="settings-config-delete" type="button">${t('Delete')}</button>
-                        </div>`
-                        : `<span class="settings-badge settings-badge-muted">${t('model removed')}</span>`}
-                </div>
+            <div class="settings-layout">
+                ${this.renderSettingsCatNav('model', this.configModel)}
+                <div class="settings-main-col">
+                    <div class="settings-config">
+                        <div class="settings-config-head">
+                            <button class="settings-back-link" id="settings-config-back">← ${t('All models')}</button>
+                            <div class="settings-config-title">
+                                <h2 class="settings-config-name">${this.escapeHtml(name)}</h2>
+                                <p class="settings-config-sub">${family ? `${this.escapeHtml(family)} · ` : ''}${t('Settings specific to this model — they take priority over the global profile.')}</p>
+                            </div>
+                            ${installed
+                                ? `<div class="settings-config-head-actions">
+                                    <button class="settings-btn settings-btn-ghost" id="settings-config-reset" type="button">${t('Reset')}</button>
+                                    <button class="settings-btn settings-btn-secondary" id="settings-config-rename" type="button">${t('Rename')}</button>
+                                    <button class="settings-btn settings-btn-danger" id="settings-config-delete" type="button">${t('Delete')}</button>
+                                </div>`
+                                : `<span class="settings-badge settings-badge-muted">${t('model removed')}</span>`}
+                        </div>
 
-                <div class="settings-config-grid">
-                    ${MODEL_CONFIG_SECTIONS.map(section => this.renderConfigSection(section, s)).join('')}
-                </div>
+                        <div class="settings-config-grid">
+                            ${MODEL_CONFIG_SECTIONS.map(section => this.renderConfigSection(section, s)).join('')}
+                            ${this.renderGpuPlacementSections()}
+                        </div>
 
-                <div class="settings-config-footer">
-                    <div class="settings-config-actions">
-                        <button class="settings-btn settings-btn-secondary" id="settings-config-reset" type="button">${t('Reset')}</button>
-                        <button class="settings-btn settings-btn-primary" id="settings-config-save" type="button">${t('Save & apply')}</button>
+                        <div id="gpu-report">${this.gpuReport ? this.renderPlacementReport(this.gpuReport) : ''}</div>
+                        <div class="settings-toast" id="settings-toast"></div>
                     </div>
                 </div>
-                <div class="settings-toast" id="settings-toast"></div>
             </div>
         `;
     }
@@ -78,7 +80,7 @@ export class SettingsConfigMethods {
             ${badge}`;
         if (section.collapsible) {
             return `
-                <details class="settings-config-section settings-config-details">
+                <details class="settings-config-section settings-config-details" id="mcfg-${section.anchor}">
                     <summary class="settings-config-section-head">
                         ${head}
                         <span class="settings-details-chevron" aria-hidden="true"></span>
@@ -88,7 +90,7 @@ export class SettingsConfigMethods {
             `;
         }
         return `
-            <section class="settings-config-section">
+            <section class="settings-config-section" id="mcfg-${section.anchor}">
                 <header class="settings-config-section-head">${head}</header>
                 ${params}
             </section>

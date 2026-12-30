@@ -1,0 +1,231 @@
+/* ===== Settings category nav + search ===== */
+.settings-layout {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.settings-main-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-catnav {
+    position: sticky;
+    top: 8px;
+    flex: 0 0 188px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100vh - 140px);
+    /* overflow must stay visible: it would clip the search dropdown.
+       The list is short enough that scrolling is never needed. */
+    overflow: visible;
+    scrollbar-width: thin;
+}
+
+.settings-catnav.is-collapsed {
+    flex-basis: 52px;
+}
+
+.settings-catnav.is-collapsed .settings-nav-item-label,
+.settings-catnav.is-collapsed .settings-search-input {
+    /* search stays usable but slim; labels hide */
+}
+
+.settings-catnav.is-collapsed .settings-search-wrap {
+    display: none;
+}
+
+.settings-catnav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.settings-nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+}
+
+.settings-nav-item.active {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--text-primary);
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.settings-nav-collapse {
+    align-self: flex-end;
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.settings-nav-collapse:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ----- Search ----- */
+.settings-search-wrap {
+    position: relative;
+}
+
+.settings-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+}
+
+.settings-search-input:focus {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.settings-search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-secondary, #171917);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.settings-search-results.hidden {
+    display: none;
+}
+
+.settings-search-hit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.settings-search-hit:hover {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.settings-search-hit-label {
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.settings-search-hit-src {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+}
+
+.settings-search-empty {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+/* ----- Flash highlight after search navigation ----- */
+.settings-flash {
+    animation: settings-flash 1.6s ease-out;
+    border-radius: 12px;
+}
+
+@keyframes settings-flash {
+    0% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent); }
+    100% { box-shadow: 0 0 0 2px transparent; }
+}
+
+/* Config-page local nav: slightly narrower items */
+.settings-config .settings-catnav {
+    flex-basis: 160px;
+}
+
+/* Scroll anchors land below nothing (side nav) — small breathing room */
+.settings-section,
+.settings-config-section {
+    scroll-margin-top: 10px;
+}
+
+/* ===== Responsive: nav becomes a horizontal strip on top ===== */
+@media (max-width: 980px) {
+    .settings-layout {
+        flex-direction: column;
+    }
+
+    .settings-catnav {
+        position: static;
+        flex: none;
+        width: 100%;
+        max-height: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-bottom: 4px;
+        overflow: visible;
+    }
+
+    .settings-catnav-list {
+        flex-direction: row;
+        gap: 4px;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 4px;
+    }
+
+    .settings-nav-item {
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    .settings-search-wrap {
+        flex: 1;
+        min-width: 160px;
+    }
+
+    .settings-nav-collapse {
+        display: none;
+    }
+}

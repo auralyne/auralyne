@@ -115,16 +115,6 @@ export class SettingsEventsMethods {
             });
         }
 
-        const nicknameInput = document.getElementById('setting-nickname');
-        if (nicknameInput) {
-            nicknameInput.addEventListener('input', () => {
-                if (this.userSettings) {
-                    this.userSettings.nickname = nicknameInput.value;
-                }
-            });
-            nicknameInput.addEventListener('change', () => this.saveSettings());
-        }
-
         // Inference engine: eager llama-server start at launch
         const autostartToggle = document.getElementById('setting-llama-autostart');
         if (autostartToggle) {
@@ -138,9 +128,9 @@ export class SettingsEventsMethods {
             });
         }
 
-        // Storage: models folder change/reset
-        const modelsDirChange = document.getElementById('setting-models-dir-change');
-        if (modelsDirChange) modelsDirChange.addEventListener('click', () => this.changeModelsDir());
+        // Storage: clicking the path field opens the folder picker
+        const modelsDirInput = document.getElementById('setting-models-dir');
+        if (modelsDirInput) modelsDirInput.addEventListener('click', () => this.changeModelsDir());
         const modelsDirReset = document.getElementById('setting-models-dir-reset');
         if (modelsDirReset) modelsDirReset.addEventListener('click', () => this.resetModelsDir());
 
@@ -465,33 +455,6 @@ export class SettingsEventsMethods {
                 }
             });
         }
-
-        const dangerReset = document.getElementById('settings-danger-reset');
-        if (dangerReset) {
-            dangerReset.addEventListener('click', async () => {
-                if (!await dangerConfirm({
-                    title: t('Reset the entire app?'),
-                    message: t('This wipes EVERYTHING: all chats, all downloaded models, all settings, all MCP connections and all workspaces — like a fresh install. The app will restart immediately.'),
-                    confirmLabel: t('Reset everything'),
-                })) return;
-                dangerReset.disabled = true;
-                try {
-                    await tauriClient.factoryReset();
-                    localStorage.setItem('auralyne_onboarding_force', '1');
-                    const { relaunch } = await import('@tauri-apps/api/process');
-                    await relaunch();
-                } catch (e) {
-                    console.error('[Settings] factory reset failed:', e);
-                    this.showToast(t('Reset failed: ') + e);
-                    dangerReset.disabled = false;
-                }
-            });
-        }
-
-        // GPU Manager: per-model placement editor
-        document.querySelectorAll('.gpu-configure-btn').forEach(btn => {
-            btn.addEventListener('click', () => this.openGpuConfig(btn.dataset.gpuModel));
-        });
 
     }
 

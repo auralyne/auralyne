@@ -96,7 +96,6 @@ function mountWildlife(host) {
     let frameCost = 0;
     let throttled = false;
     let last = 0;
-    let themeTick = 0;
 
     // ---- Chat-zone flee -------------------------------------------------
     // When a message is sent, every animal inside the chat column scatters
@@ -1080,8 +1079,11 @@ function mountWildlife(host) {
         const dt = last ? clamp((now - last) / 1000, 0, 0.05) : 0.016;
         last = now;
         const t0 = performance.now();
-        // theme can flip without a resize — rebuild the grid overlay lazily
-        if ((themeTick++ & 63) === 0 && R.gridTheme !== currentTheme()) {
+        // theme can flip without a resize — rebuild the grid overlay as
+        // soon as it changes (a string compare per frame is free; the old
+        // every-64-frames gate left dark grids on screen ~1s after a
+        // light/dark switch).
+        if (R.gridTheme !== currentTheme()) {
             R.gridTheme = currentTheme();
             drawOverlay();
         }

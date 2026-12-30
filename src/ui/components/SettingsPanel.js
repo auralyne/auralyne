@@ -9,7 +9,7 @@ import { t, setLang, getLang, LANGS, LANG_NAMES } from '../../i18n/index.js';
 import { setWildlifeSpecies, currentSpecies, WILDLIFE_SPECIES, speciesPreviewDataURL } from '../../decor/PixelWildlife.js';
 
 import * as _sh from './settingsShared.js';
-const { VIEW_MAIN, VIEW_ALL_MODELS, VIEW_MODEL_CONFIG, VIEW_GPU_CONFIG, VIEW_PROVIDER_FORM, AUTO_DAY_START_HOUR, AUTO_NIGHT_START_HOUR, resolveAutoTheme, playThemeWipe, MODEL_PARAM_FIELDS, KV_CACHE_TYPES, MODEL_CONFIG_SECTIONS, FLOAT_PARAM_KEYS, DEFAULT_MODEL_SETTINGS } = _sh;
+const { VIEW_MAIN, VIEW_ALL_MODELS, VIEW_MODEL_CONFIG, VIEW_PROVIDER_FORM, AUTO_DAY_START_HOUR, AUTO_NIGHT_START_HOUR, resolveAutoTheme, playThemeWipe, MODEL_PARAM_FIELDS, KV_CACHE_TYPES, MODEL_CONFIG_SECTIONS, FLOAT_PARAM_KEYS, DEFAULT_MODEL_SETTINGS } = _sh;
 
 // Feature modules: method classes mixed into SettingsPanel.prototype.
 import { SettingsMainViewMethods } from './settings-mainview.js';
@@ -21,6 +21,7 @@ import { SettingsEventsMethods } from './settings-events.js';
 import { SettingsMcEventsMethods } from './settings-mc-events.js';
 import { SettingsGpuMethods } from './settings-gpu.js';
 import { SettingsUtilsMethods } from './settings-utils.js';
+import { SettingsNavMethods } from './settings-nav.js';
 import { applyMixins } from '../../utils/mixins.js';
 
 export class SettingsPanel {
@@ -43,7 +44,7 @@ export class SettingsPanel {
         this.gpuProfiles = [];
         this.gpuModelPlacements = {};  // model_name -> ModelGpuConfig
         this.gpuLoading = false;
-        this.gpuModel = null;          // model edited in VIEW_GPU_CONFIG
+        this.gpuModel = null;          // model whose GPU placement is edited (model config page)
         this.gpuDraft = null;          // GpuPlacement being edited
         this.gpuReport = null;         // last PlacementReport
         this.gpuListenersReady = false;
@@ -56,6 +57,8 @@ export class SettingsPanel {
         this.expandedProviders = new Set();
         this.providerModels = {};      // provider_id -> ApiModelInfo[]
         this.providerForm = null;      // { mode: 'add'|'edit', provider, presetSlug }
+        this._settingsScrollTop = 0;   // scroll offset restored on reopen
+        this._renderedViewKey = null;  // last rendered view (scroll preserve)
     }
 
     async init() {
@@ -90,7 +93,7 @@ export class SettingsPanel {
         const s = this.runtimeStatus;
         if (!s) {
             return `
-                <div class="settings-section">
+                <div class="settings-section" data-cat="performance">
                     <h2 class="settings-section-title">${t('Runtime')}</h2>
                     <p class="settings-section-desc">${t('llama.cpp engine updates — checking…')}</p>
                 </div>`;
@@ -121,7 +124,7 @@ export class SettingsPanel {
             [t('Available'), s.availableVersion ? `${s.availableVersion} (${s.availableBackend || '?'})` : '—'],
         ];
         return `
-            <div class="settings-section">
+            <div class="settings-section" data-cat="performance">
                 <div class="settings-section-head">
                     <h2 class="settings-section-title">${t('Runtime')}</h2>
                     <span class="settings-badge ${s.state === 'ERROR' || s.state === 'OFFLINE' ? 'settings-badge-muted' : ''}">${this.escapeHtml(label)}</span>
@@ -391,7 +394,14 @@ export class SettingsPanel {
     }
 
     async guardUnsavedChanges(navigate) {
-        if (!this.configDirty) { navigate(); return; }
+        // Flush any pending autosave first — the debounce window is short,
+        // so most "unsaved" states are already on their way to the DB.
+        if (this._cfgSaveTimer) {
+            clearTimeout(this._cfgSaveTimer);
+            this._cfgSaveTimer = null;
+            await this.flushModelConfigSave();
+        }
+        if (!this.configDirty && !this.gpuDirty) { navigate(); return; }
         const choice = await this.showModal({
             title: t('Unsaved changes'),
             message: t('You have unsaved changes for {model}. Save them before leaving?', { model: this.displayModelName(this.configModel) }),
@@ -420,11 +430,9 @@ export class SettingsPanel {
     async open() {
         console.log('[Settings] Opening Settings page');
         this.isOpen = true;
-        this.view = VIEW_MAIN;
-        this.configModel = null;
-        this.gpuModel = null;
-        this.gpuDraft = null;
-        this.gpuReport = null;
+        // Keep the previous view (main / all models / model config / provider
+        // form): leaving for another tab and coming back must land exactly
+        // where the user was, not bounce to the top of the main page.
 
         // Show the page instantly — data loads in the background and the
         // view re-renders once it arrives. Never block the UI on I/O.
@@ -441,6 +449,13 @@ export class SettingsPanel {
 
         try {
             this.render();
+            // Restore the scroll position saved on close() — render() starts
+            // a fresh view at the top, so put the user back where they were.
+            const content = document.getElementById('settings-page-content');
+            if (content && this._settingsScrollTop > 0) {
+                content.scrollTop = this._settingsScrollTop;
+                requestAnimationFrame(() => { content.scrollTop = this._settingsScrollTop; });
+            }
             await Promise.all([this.loadUserSettings(), this.loadInferenceData()]);
             this.loadGpuData().then(() => { if (this.isOpen && this.view === VIEW_MAIN) this.render(); });
             if (this.isOpen) this.render();
@@ -455,11 +470,10 @@ export class SettingsPanel {
     close() {
         console.log('[Settings] Closing Settings page');
         this.isOpen = false;
-        this.view = VIEW_MAIN;
-        this.configModel = null;
-        this.gpuModel = null;
-        this.gpuDraft = null;
-        this.gpuReport = null;
+        // Keep view/configModel/gpuDraft: reopening restores the same page.
+        // Save the scroll offset so open() can put the user back in place.
+        const content = document.getElementById('settings-page-content');
+        this._settingsScrollTop = content ? content.scrollTop : 0;
 
         const chatContainer = document.querySelector('.chat-container');
         const sidebar = document.querySelector('.sidebar');
@@ -492,21 +506,35 @@ export class SettingsPanel {
         const content = document.getElementById('settings-page-content');
         if (!content) return;
 
+        // Same-view re-renders (async data arriving, autosave feedback…)
+        // must not yank the scroll position; a view *change* starts at top.
+        const viewKey = this.view === VIEW_MODEL_CONFIG && this.configModel ? 'config' : this.view;
+        const sameView = viewKey === this._renderedViewKey;
+        const scrollTop = sameView ? content.scrollTop : 0;
+
         if (this.view === VIEW_MODEL_CONFIG && this.configModel) {
             content.innerHTML = this.renderModelConfigView();
             this.bindModelConfigEvents();
         } else if (this.view === VIEW_ALL_MODELS) {
             content.innerHTML = this.renderAllModelsView();
             this.bindAllModelsEvents();
-        } else if (this.view === VIEW_GPU_CONFIG && this.gpuModel) {
-            content.innerHTML = this.renderGpuConfigView();
-            this.bindGpuConfigEvents();
         } else if (this.view === VIEW_PROVIDER_FORM) {
             content.innerHTML = this.renderProviderFormView();
             this.bindProviderFormEvents();
         } else {
             content.innerHTML = this.renderMainView();
             this.bindMainEvents();
+        }
+
+        this.bindSettingsNav();
+        this.maybeScrollToPendingField();
+
+        this._renderedViewKey = viewKey;
+        content.scrollTop = scrollTop;
+        // Late layout shifts (fonts, async images) can clamp scrollTop —
+        // re-assert once the frame settles.
+        if (scrollTop > 0) {
+            requestAnimationFrame(() => { content.scrollTop = scrollTop; });
         }
     }
 
@@ -534,6 +562,7 @@ applyMixins(SettingsPanel, [
     SettingsMcEventsMethods,
     SettingsGpuMethods,
     SettingsUtilsMethods,
+    SettingsNavMethods,
 ]);
 
 

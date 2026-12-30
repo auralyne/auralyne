@@ -71,7 +71,7 @@ setInterval(() => {
 // (huge or special-value ranges where a slider is meaningless).
 // `restart: true` marks parameters that require a llama-server reload.
 export const MODEL_PARAM_FIELDS = {
-    temperature:      { label: 'Temperature',    min: 0,    max: 2,      step: 0.01,  hint: 'Output randomness. 0 = fully deterministic (same prompt, same answer), 2 = maximum creativity. Recommended: 0.6–0.9 for chat, 0.2–0.5 for code and factual answers.' },
+    temperature:      { label: 'Temp',           min: 0,    max: 2,      step: 0.01,  hint: 'Output randomness. 0 = fully deterministic (same prompt, same answer), 2 = maximum creativity. Recommended: 0.6–0.9 for chat, 0.2–0.5 for code and factual answers.' },
     top_p:            { label: 'Top P',          min: 0,    max: 1,      step: 0.01,  hint: 'Nucleus sampling: only the smallest set of tokens covering this cumulative probability is considered. Lower = more focused, higher = more diverse. Typical: 0.9–0.95.' },
     top_k:            { label: 'Top K',          min: 1,    max: 500,    step: 1,     hint: 'Considers only the K most probable tokens at each step. 0 or very high = effectively disabled. Typical: 20–80. Works together with Top P and Min P.' },
     min_p:            { label: 'Min P',          min: 0,    max: 1,      step: 0.01,  hint: 'Drops tokens whose probability is below this fraction of the top token\'s probability. Filters nonsense without being as aggressive as Top K. Typical: 0.02–0.1.' },
@@ -106,19 +106,22 @@ export const KV_CACHE_TYPES = ['f16', 'bf16', 'q8_0', 'q5_0', 'q4_0', 'q4_1'];
 
 export const MODEL_CONFIG_SECTIONS = [
     {
+        anchor: 'sampling',
         title: 'Sampling',
         desc: 'Controls output randomness and which tokens the model may pick.',
         restart: false,
         fields: ['temperature', 'top_p', 'top_k', 'min_p'],
     },
     {
-        title: 'Penalties',
+        anchor: 'repetition',
+        title: 'Repetition',
         desc: 'Discourages repetitions and encourages varied wording.',
         restart: false,
         fields: ['repeat_penalty', 'repeat_last_n', 'presence_penalty'],
     },
     {
-        title: 'Generation',
+        anchor: 'output',
+        title: 'Output',
         desc: 'Limits reply length and defines custom stop conditions.',
         restart: false,
         fields: ['max_tokens', 'seed'],
@@ -127,6 +130,7 @@ export const MODEL_CONFIG_SECTIONS = [
         ],
     },
     {
+        anchor: 'context',
         title: 'Context',
         desc: 'Total token window shared by the prompt, history and the reply.',
         restart: true,
@@ -134,7 +138,8 @@ export const MODEL_CONFIG_SECTIONS = [
         toggle: { key: 'fit_disabled', label: 'Auto-fit engine', invert: true, hint: 'Automatically picks the largest context and GPU layer split that fit your VRAM and RAM. Disable to force exactly what the fields above say.' },
     },
     {
-        title: 'KV cache',
+        anchor: 'cache',
+        title: 'Cache',
         desc: 'Quantization of the attention key/value caches — lower saves VRAM.',
         restart: true,
         selects: [
@@ -143,13 +148,15 @@ export const MODEL_CONFIG_SECTIONS = [
         ],
     },
     {
-        title: 'Performance & engine',
+        anchor: 'hardware',
+        title: 'Hardware',
         desc: 'GPU offload, CPU threads and prompt batch sizes.',
         restart: true,
         fields: ['gpu_layers', 'threads', 'threads_batch', 'batch_size', 'micro_batch_size'],
         toggle: { key: 'flash_attention', label: 'Flash attention', hint: 'Faster attention computation on compatible GPUs/CPUs. Usually keep enabled; disable only if you see artifacts or instability.' },
     },
     {
+        anchor: 'advanced',
         title: 'Advanced sampling',
         desc: 'Extra llama.cpp samplers — applied per request, no restart. Leave at defaults unless you know what they do.',
         restart: false,

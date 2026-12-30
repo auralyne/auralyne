@@ -18,7 +18,7 @@ export class SettingsProvidersMethods {
     renderProvidersSection() {
         const rows = this.providers.map(p => this.renderProviderRow(p)).join('');
         return `
-            <div class="settings-section">
+            <div class="settings-section" data-cat="aimodels">
                 <div class="settings-section-head">
                     <h2 class="settings-section-title">${t('AI providers')}</h2>
                     <button type="button" class="settings-btn settings-btn-secondary" id="providers-add-btn">${t('Add provider')}</button>

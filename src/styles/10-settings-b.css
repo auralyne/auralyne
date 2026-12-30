@@ -2,9 +2,17 @@
 /* ===== Inference profile cards ===== */
 .settings-profile-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    /* The 5 inference profiles (warm/serious/code/creative/custom) must
+       share a single row — auto-fit let the last card wrap alone. */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 14px;
     margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+    .settings-profile-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
 }
 
 .settings-profile-card {
@@ -69,6 +77,9 @@
     color: var(--text-tertiary);
     margin: 0;
     min-height: 38px;
+    /* Absorb spare height so the params block sits at the same offset on
+       every card regardless of description length. */
+    flex: 1 1 auto;
 }
 
 .settings-profile-card-note {
@@ -253,6 +264,23 @@
     flex: 1;
     min-width: 0;
     max-width: 420px;
+}
+
+/* Models-folder path field: full width so long paths stay readable.
+   Clickable — opens the folder picker (no separate Change button). */
+#setting-models-dir {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Compact action row inside the GPU placement section (autosave form —
+   no footer band anymore). */
+.gpu-actions {
+    display: flex;
+    gap: 14px;
+    padding-top: 4px;
 }
 
 /* ===== Toggle switch ===== */

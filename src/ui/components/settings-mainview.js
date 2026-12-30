@@ -17,22 +17,13 @@ export class SettingsMainViewMethods {
         const recent = this.modelStats.slice(0, 3);
         const useDefaultInstructions = this.userSettings?.use_default_instructions !== false;
         const customInstructions = this.userSettings?.custom_instructions || '';
-        const nickname = this.userSettings?.nickname || '';
         const llamaAutostart = this.userSettings?.llama_autostart === true;
         const idleMinutes = this.clampIdleMinutes(this.userSettings?.llama_idle_timeout_minutes);
         return `
-            <div class="settings-section">
-                <h2 class="settings-section-title">${t('Profile')}</h2>
-                <p class="settings-section-desc">${t('How Auralyne addresses you.')}</p>
-                <div class="settings-global-context">
-                    <label class="settings-param-label" for="setting-nickname">${t('Nickname')}</label>
-                    <input type="text" id="setting-nickname" class="settings-text-input" maxlength="30"
-                        placeholder="${t('e.g. Alex')}" value="${this.escapeHtml(nickname)}" />
-                    <p class="settings-hint">${t('Shown in the greeting on the home screen: "Good evening Alex".')}</p>
-                </div>
-            </div>
-
-            <div class="settings-section">
+            <div class="settings-layout">
+                ${this.renderSettingsCatNav('main')}
+                <div class="settings-main-col">
+            <div class="settings-section" data-cat="general">
                 <h2 class="settings-section-title">${t('Appearance')}</h2>
                 <p class="settings-section-desc">${t('Color theme and pixel decor.')}</p>
                 <div class="theme-swipe" id="theme-swipe">
@@ -66,7 +57,7 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
-            <div class="settings-section">
+            <div class="settings-section" data-cat="general">
                 <h2 class="settings-section-title">${t('Assistant')}</h2>
                 <p class="settings-section-desc">${t('Personalize how Auralyne behaves in every conversation.')}</p>
                 <div class="settings-global-context">
@@ -90,7 +81,7 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
-            <div class="settings-section">
+            <div class="settings-section" data-cat="aimodels">
                 <div class="settings-section-head">
                     <h2 class="settings-section-title">${t('Recent models')}</h2>
                     <button class="settings-link-btn" id="settings-show-all-models">${t('Show all models')}</button>
@@ -98,7 +89,27 @@ export class SettingsMainViewMethods {
                 ${this.renderModelGrid(recent, false)}
             </div>
 
-            <div class="settings-section">
+            ${this.renderProvidersSection()}
+
+            <div class="settings-section" data-cat="aimodels">
+                <h2 class="settings-section-title">${t('Images')}</h2>
+                <p class="settings-section-desc">${t('Vision model image size limit.')}</p>
+                <div class="settings-global-context">
+                    <div class="settings-param-head">
+                        <span class="settings-param-name">
+                            <label class="settings-param-label" for="setting-max-image-dimension">${t('Max image dimension')}</label>
+                            ${this.infoIcon(t('Maximum width/height for attached images (pixels). Larger images are rejected. Typical: 1536 (SDXL/CLIP standard). Lower = faster, Higher = more detail.'))}
+                        </span>
+                        <span class="settings-param-value" id="setting-max-image-dimension-value">${this.userSettings?.max_image_dimension || 1536} px</span>
+                    </div>
+                    <input type="range" class="settings-range" id="setting-max-image-dimension"
+                        min="512" max="4096" step="128"
+                        value="${this.userSettings?.max_image_dimension || 1536}" />
+                    <p class="settings-hint">${t('Images exceeding this dimension in width or height are rejected.')}</p>
+                </div>
+            </div>
+
+            <div class="settings-section" data-cat="generation">
                 <h2 class="settings-section-title">${t('Inference')}</h2>
                 <p class="settings-section-desc">${t('Global generation profile. Priority: model configuration &gt; profile &gt; defaults.')}</p>
                 <div class="settings-global-context">
@@ -117,22 +128,9 @@ export class SettingsMainViewMethods {
                 <div class="settings-profile-grid">
                     ${this.inferenceProfiles.map(p => this.renderProfileCard(p)).join('')}
                 </div>
-                <div class="settings-global-context">
-                    <div class="settings-param-head">
-                        <span class="settings-param-name">
-                            <label class="settings-param-label" for="setting-paste-threshold">${t('Paste threshold')}</label>
-                            ${this.infoIcon(t('Pasted plain text longer than this many characters is stored as a Paste Vault document (data/pastes) instead of being sent inline. Documents expire after 30 days.'))}
-                        </span>
-                        <span class="settings-param-value" id="setting-paste-threshold-value">${this.formatPasteThreshold(this.userSettings?.paste_threshold)}</span>
-                    </div>
-                    <input type="range" class="settings-range" id="setting-paste-threshold"
-                        min="500" max="8000" step="100"
-                        value="${this.clampPasteThreshold(this.userSettings?.paste_threshold)}" />
-                    <p class="settings-hint">${t('Documents are kept for 30 days, then moved to the recoverable trash.')}</p>
-                </div>
             </div>
 
-            <div class="settings-section">
+            <div class="settings-section" data-cat="performance">
                 <h2 class="settings-section-title">${t('Inference engine')}</h2>
                 <p class="settings-section-desc">${t('When llama.cpp runs and how long it stays loaded in memory.')}</p>
                 <div class="settings-global-context">
@@ -161,56 +159,9 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
-            ${this.renderProvidersSection()}
-
             ${this.renderRuntimeSection()}
 
-            <div class="settings-section" id="gpu-manager-section">
-                <div class="settings-section-head">
-                    <h2 class="settings-section-title">${t('GPU Manager')}</h2>
-                    ${this.gpuLoading ? `<span class="settings-badge settings-badge-muted">${t('detecting…')}</span>` : ''}
-                </div>
-                <p class="settings-section-desc">${t('Detected accelerators, live VRAM usage and per-model hardware placement.')}</p>
-                ${this.renderGpuSection()}
-            </div>
-
-            <div class="settings-section">
-                <h2 class="settings-section-title">${t('Chats')}</h2>
-                <p class="settings-section-desc">${t('Retention and cleanup of your conversations.')}</p>
-                <div class="settings-global-context">
-                    <div class="settings-param-head">
-                        <span class="settings-param-name">
-                            <label class="settings-param-label" for="setting-chat-retention">${t('Auto-delete chats')}</label>
-                            ${this.infoIcon(t('Chats with no activity for this many days are permanently deleted, along with their messages. The check runs at every launch and whenever you change this value. Range: 10–365 days.'))}
-                        </span>
-                        <span class="settings-param-value" id="setting-chat-retention-value">${this.clampChatRetention(this.userSettings?.chat_retention_days)} ${t('days')}</span>
-                    </div>
-                    <input type="range" class="settings-range" id="setting-chat-retention"
-                        min="10" max="365" step="1"
-                        value="${this.clampChatRetention(this.userSettings?.chat_retention_days)}" />
-                    <p class="settings-hint">${t('Based on the last activity in each chat. The chat currently open is never deleted.')}</p>
-                </div>
-            </div>
-
-            <div class="settings-section">
-                <h2 class="settings-section-title">${t('Images')}</h2>
-                <p class="settings-section-desc">${t('Vision model image size limit.')}</p>
-                <div class="settings-global-context">
-                    <div class="settings-param-head">
-                        <span class="settings-param-name">
-                            <label class="settings-param-label" for="setting-max-image-dimension">${t('Max image dimension')}</label>
-                            ${this.infoIcon(t('Maximum width/height for attached images (pixels). Larger images are rejected. Typical: 1536 (SDXL/CLIP standard). Lower = faster, Higher = more detail.'))}
-                        </span>
-                        <span class="settings-param-value" id="setting-max-image-dimension-value">${this.userSettings?.max_image_dimension || 1536} px</span>
-                    </div>
-                    <input type="range" class="settings-range" id="setting-max-image-dimension"
-                        min="512" max="4096" step="128"
-                        value="${this.userSettings?.max_image_dimension || 1536}" />
-                    <p class="settings-hint">${t('Images exceeding this dimension in width or height are rejected.')}</p>
-                </div>
-            </div>
-
-            <div class="settings-section" id="auralyne-flow-section">
+            <div class="settings-section" data-cat="tools" id="auralyne-flow-section">
                 <h2 class="settings-section-title">Auralyne Flow</h2>
                 <p class="settings-section-desc" id="auralyne-flow-desc">${t('Desktop agent session tuning. Applies to the next Auralyne Flow session.')}</p>
                 <div class="settings-global-context">
@@ -241,7 +192,46 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
-            <div class="settings-section">
+            <div class="settings-section" data-cat="tools">
+                <h2 class="settings-section-title">${t('Command permissions')}</h2>
+                <p class="settings-section-desc">${t('Categories the assistant is allowed to run without asking. Grants are per command type (npm, git, python…) and scoped to a chat, a workspace or the whole app.')}</p>
+                <div id="permissions-list" class="permissions-list">
+                    <p class="settings-hint">${t('Loading…')}</p>
+                </div>
+            </div>
+
+            <div class="settings-section" data-cat="data">
+                <h2 class="settings-section-title">${t('Chats')}</h2>
+                <p class="settings-section-desc">${t('Retention and cleanup of chats and stored documents.')}</p>
+                <div class="settings-global-context">
+                    <div class="settings-param-head">
+                        <span class="settings-param-name">
+                            <label class="settings-param-label" for="setting-chat-retention">${t('Auto-delete chats')}</label>
+                            ${this.infoIcon(t('Chats with no activity for this many days are permanently deleted, along with their messages. The check runs at every launch and whenever you change this value. Range: 10–365 days.'))}
+                        </span>
+                        <span class="settings-param-value" id="setting-chat-retention-value">${this.clampChatRetention(this.userSettings?.chat_retention_days)} ${t('days')}</span>
+                    </div>
+                    <input type="range" class="settings-range" id="setting-chat-retention"
+                        min="10" max="365" step="1"
+                        value="${this.clampChatRetention(this.userSettings?.chat_retention_days)}" />
+                    <p class="settings-hint">${t('Based on the last activity in each chat. The chat currently open is never deleted.')}</p>
+                </div>
+                <div class="settings-global-context">
+                    <div class="settings-param-head">
+                        <span class="settings-param-name">
+                            <label class="settings-param-label" for="setting-paste-threshold">${t('Paste threshold')}</label>
+                            ${this.infoIcon(t('Pasted plain text longer than this many characters is stored as a Paste Vault document (data/pastes) instead of being sent inline. Documents expire after 30 days.'))}
+                        </span>
+                        <span class="settings-param-value" id="setting-paste-threshold-value">${this.formatPasteThreshold(this.userSettings?.paste_threshold)}</span>
+                    </div>
+                    <input type="range" class="settings-range" id="setting-paste-threshold"
+                        min="500" max="8000" step="100"
+                        value="${this.clampPasteThreshold(this.userSettings?.paste_threshold)}" />
+                    <p class="settings-hint">${t('Documents are kept for 30 days, then moved to the recoverable trash.')}</p>
+                </div>
+            </div>
+
+            <div class="settings-section" data-cat="data">
                 <h2 class="settings-section-title">${t('Storage')}</h2>
                 <p class="settings-section-desc">${t('Where model files live on disk. Applies to downloads, imports and detection.')}</p>
                 <div class="settings-global-context">
@@ -251,36 +241,16 @@ export class SettingsMainViewMethods {
                             ${this.infoIcon(t('All GGUF files — downloaded, imported or detected — are stored in this folder. Choose a drive with enough free space (models are tens of GB).'))}
                         </span>
                         <span class="settings-param-actions">
-                            <button type="button" class="settings-btn settings-btn-secondary" id="setting-models-dir-change">${t('Change…')}</button>
                             <button type="button" class="settings-btn settings-btn-ghost" id="setting-models-dir-reset">${t('Reset')}</button>
                         </span>
                     </div>
                     <input type="text" class="settings-text-input" id="setting-models-dir" readonly
+                        title="${t('Click to choose a different folder')}"
                         value="${this.escapeHtml(this.modelsDir || '')}" />
-                    <p class="settings-hint" id="setting-models-dir-hint">${this.escapeHtml(this.modelsDir || '…')}</p>
                 </div>
             </div>
 
-            <div class="settings-section">
-                <h2 class="settings-section-title">${t('Command permissions')}</h2>
-                <p class="settings-section-desc">${t('Categories the assistant is allowed to run without asking. Grants are per command type (npm, git, python…) and scoped to a chat, a workspace or the whole app.')}</p>
-                <div id="permissions-list" class="permissions-list">
-                    <p class="settings-hint">${t('Loading…')}</p>
-                </div>
-            </div>
-
-            <div class="settings-section">
-                <h2 class="settings-section-title">${t('Application')}</h2>
-                <p class="settings-section-desc">${t('First-run setup and app-level actions.')}</p>
-                <div class="settings-global-context">
-                    <button type="button" id="settings-rerun-onboarding" class="settings-btn settings-btn-secondary">
-                        ${t('Re-run first-time setup')}
-                    </button>
-                    <p class="settings-hint">${t('Restarts the installation wizard (runtime check, model download). Your chats, settings and installed models are kept.')}</p>
-                </div>
-            </div>
-
-            <div class="settings-section">
+            <div class="settings-section" data-cat="data">
                 <h2 class="settings-section-title">${t('Privacy')}</h2>
                 <p class="settings-section-desc">${t('Anonymous usage telemetry is optional. Only the categories you enable are ever sent, and only in aggregated form.')}</p>
                 <div class="settings-global-context">
@@ -297,16 +267,16 @@ export class SettingsMainViewMethods {
                 </div>
             </div>
 
-            <div class="settings-section settings-danger-section">
+            <div class="settings-section settings-danger-section" data-cat="advanced">
                 <h2 class="settings-section-title settings-danger-title">${t('Danger zone')}</h2>
                 <p class="settings-section-desc">${t('Irreversible actions — every button asks for confirmation and cannot be undone.')}</p>
                 <div class="settings-danger-list">
                     <div class="settings-danger-row">
                         <div class="settings-danger-info">
-                            <span class="settings-param-label">${t('Reset the entire app')}</span>
-                            ${this.infoIcon(t('Factory reset: wipes every chat, model, setting, MCP connection and workspace, then restarts the app like a fresh install. The llama.cpp runtime is kept.'))}
+                            <span class="settings-param-label">${t('Re-run first-time setup')}</span>
+                            ${this.infoIcon(t('Restarts the installation wizard (runtime check, model download). Your chats, settings and installed models are kept.'))}
                         </div>
-                        <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-reset">${t('Reset app')}</button>
+                        <button type="button" class="settings-btn settings-btn-secondary" id="settings-rerun-onboarding">${t('Run')}</button>
                     </div>
                     <div class="settings-danger-row">
                         <div class="settings-danger-info">
@@ -336,6 +306,8 @@ export class SettingsMainViewMethods {
                         </div>
                         <button type="button" class="settings-btn settings-btn-danger" id="settings-danger-workspaces">${t('Delete all')}</button>
                     </div>
+                </div>
+            </div>
                 </div>
             </div>
         `;
