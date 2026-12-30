@@ -412,6 +412,17 @@ impl LlamaClient {
             );
             println!("{}", fit_line);
             crate::logging::log_info_backend(&fit_line);
+            if !fit.lever_trace.is_empty() {
+                let trace_line = format!(
+                    "[FIT] levers: {} | arch={} perf={}/{}",
+                    fit.lever_trace.join(" | "),
+                    fit.arch_class,
+                    fit.perf_class,
+                    fit.perf_note
+                );
+                println!("{}", trace_line);
+                crate::logging::log_info_backend(&trace_line);
+            }
             ctx_size = fit.ctx_size;
             effective_ngl = fit.gpu_layers;
             active_device = fit.device_names.first().cloned();
@@ -1155,12 +1166,22 @@ impl LlamaClient {
                             started.elapsed().as_secs_f64()
                         );
                     } else {
-                        println!("[PERF] smoke: no timings in response (non-fatal)");
+                        // Server answered but produced no generation
+                        // timings — the backend loads yet cannot
+                        // generate: mark known-bad for planning.
+                        crate::gpu::perf_cache::record_failure(key);
+                        println!("[PERF] smoke: no timings in response — marked failed (non-fatal)");
                     }
                 }
-                Err(e) => println!("[PERF] smoke: bad response json (non-fatal): {}", e),
+                Err(e) => {
+                    crate::gpu::perf_cache::record_failure(key);
+                    println!("[PERF] smoke: bad response json — marked failed (non-fatal): {}", e);
+                }
             },
-            Err(e) => println!("[PERF] smoke request failed (non-fatal): {}", e),
+            Err(e) => {
+                crate::gpu::perf_cache::record_failure(key);
+                println!("[PERF] smoke request failed — marked failed (non-fatal): {}", e);
+            }
         }
     }
 

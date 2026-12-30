@@ -83,12 +83,34 @@ fn save(store: &Store) {
 }
 
 /// Measured decode tok/s for this triple, if ever recorded.
+/// Returns Some(t) with t > 0 for a successful smoke generation, and
+/// Some(0.0) when the smoke test ran but generation failed — a runtime
+/// that loads but cannot generate is KNOWN-BAD and must not win
+/// planning on fit alone.
 pub fn lookup(k: &PerfKey) -> Option<f64> {
     load().entries.get(&key_string(k)).map(|e| e.tok_s)
 }
 
+/// Record a FAILED smoke generation (server healthy but no usable
+/// completion). Stored as tok_s = 0.0 — distinct from "never measured".
+pub fn record_failure(k: &PerfKey) {
+    let mut store = load();
+    let ks = key_string(k);
+    let e = store.entries.entry(ks).or_insert(Entry {
+        tok_s: 0.0,
+        samples: 0,
+        updated_at: String::new(),
+    });
+    e.tok_s = 0.0;
+    e.samples = e.samples.saturating_add(1);
+    e.updated_at = chrono::Utc::now().to_rfc3339();
+    save(&store);
+}
+
 /// Record a measurement. EMA with alpha=0.5 so a single noisy sample
-/// can't dominate but two consistent runs converge fast.
+/// can't dominate but two consistent runs converge fast. A previous
+/// failure marker (tok_s <= 0) is replaced outright — one good
+/// generation rehabilitates the triple.
 pub fn record(k: &PerfKey, tok_s: f64) {
     if !tok_s.is_finite() || tok_s <= 0.0 {
         return;
@@ -100,7 +122,7 @@ pub fn record(k: &PerfKey, tok_s: f64) {
         samples: 0,
         updated_at: String::new(),
     });
-    e.tok_s = if e.samples == 0 {
+    e.tok_s = if e.samples == 0 || e.tok_s <= 0.0 {
         tok_s
     } else {
         e.tok_s * 0.5 + tok_s * 0.5
@@ -165,6 +187,9 @@ mod tests {
         record(&k, 42.0);
         record(&k, 38.0);
         // No store path in tests → lookup may be None; just ensure no panic.
+        let _ = lookup(&k);
+        // Failure marker round-trips through the same store.
+        record_failure(&k);
         let _ = lookup(&k);
     }
 }

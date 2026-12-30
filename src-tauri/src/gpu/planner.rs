@@ -256,11 +256,19 @@ pub fn evaluate(
             continue;
         }
         let Some(fit) = fit_for(d) else { continue };
+        let measured = measured_for(d);
+        // Known-bad: a previous real-generation smoke test failed for
+        // this (gpu, runtime, arch, size) triple — the backend loads
+        // but cannot generate. Exclude it unless it is the ONLY
+        // candidate (better a degraded backend than no plan at all).
+        if measured == Some(0.0) && dirs.len() > 1 {
+            continue;
+        }
         candidates.push(RuntimeCandidate {
             family: runtime_backend_family(d),
             dir: d.clone(),
             fit,
-            measured_tok_s: measured_for(d),
+            measured_tok_s: measured,
         });
     }
     plan(candidates, incumbent, base_family_order, "")
