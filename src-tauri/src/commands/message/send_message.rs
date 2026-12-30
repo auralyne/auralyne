@@ -1,5 +1,59 @@
 use super::*;
 
+/// `call_tool` meta-calls wrap a real tool name + arguments object.
+/// Unwrap them BEFORE dedup, result budgets, paste gates, diffs and
+/// history recording so the whole pipeline treats the call exactly like
+/// a direct invocation of the inner tool (read_file via call_tool gets
+/// the large-result budget, write_file clears the dedup cache, etc.).
+/// Malformed wraps and meta/MCP inner names are left untouched so the
+/// executor can return a proper error to the model.
+fn effective_tool_call(tc: &crate::core::StreamingToolCall) -> crate::core::StreamingToolCall {
+    if tc.name != "call_tool" {
+        return tc.clone();
+    }
+    let Ok(args) = serde_json::from_str::<serde_json::Value>(&tc.arguments) else {
+        return tc.clone();
+    };
+    let Some(inner_name) = args
+        .get("name")
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    else {
+        return tc.clone();
+    };
+    if inner_name == "call_tool"
+        || inner_name == "search_tools"
+        || inner_name.starts_with("mcp__")
+    {
+        return tc.clone();
+    }
+    // `arguments` is normally an object; tolerate a JSON-encoded string.
+    let mut inner_args = match args.get("arguments") {
+        Some(serde_json::Value::String(s)) => {
+            serde_json::from_str::<serde_json::Value>(s)
+                .unwrap_or_else(|_| serde_json::Value::String(s.clone()))
+        }
+        Some(v) => v.clone(),
+        None => serde_json::json!({}),
+    };
+    // The optional "description" argument sits NEXT TO name/arguments on
+    // the wrapper — move it inside so the existing extraction picks it up.
+    if let Some(desc) = args.get("description").and_then(|v| v.as_str()) {
+        if let Some(obj) = inner_args.as_object_mut() {
+            obj.entry("description".to_string())
+                .or_insert_with(|| serde_json::json!(desc));
+        }
+    }
+    crate::core::StreamingToolCall {
+        id: tc.id.clone(),
+        index: tc.index,
+        name: inner_name.to_string(),
+        arguments: serde_json::to_string(&inner_args)
+            .unwrap_or_else(|_| "{}".to_string()),
+    }
+}
+
 #[tauri::command]
 pub async fn send_message(
     conversation_id: Option<i64>,
@@ -1555,6 +1609,10 @@ Tools are DISABLED for this conversation: you cannot read files, run commands, s
         // Execute initial tool calls
         let mut tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
         for tool_call in &tool_calls {
+            // call_tool wraps are unwrapped here so dedup, budgets, the
+            // paste gate, diffs and the DB record all see the INNER tool.
+            let unwrapped_call = effective_tool_call(tool_call);
+            let tool_call = &unwrapped_call;
             println!(
                 "[TOOLS] Executing tool: {} with args: {}",
                 tool_call.name, tool_call.arguments
@@ -2270,6 +2328,9 @@ Tools are DISABLED for this conversation: you cannot read files, run commands, s
             let mut new_tool_results: Vec<(String, String, String, Option<String>)> = Vec::new();
 
             for tool_call in &new_tool_calls {
+                // Same unwrapping as the initial batch above.
+                let unwrapped_call = effective_tool_call(tool_call);
+                let tool_call = &unwrapped_call;
                 let mut args_json: Option<serde_json::Value> =
                     serde_json::from_str(&tool_call.arguments).ok();
                 // Same as above: optional "description" argument becomes the
