@@ -59,6 +59,59 @@ pub struct InferenceParams {
     /// gpt-oss: low/medium/high). Empty/unknown falls back per template.
     #[serde(default = "default_reasoning_effort")]
     pub reasoning_effort: String,
+    /// Advanced llama.cpp samplers. Sent per-request; defaults match
+    /// llama.cpp so untouched settings change nothing.
+    #[serde(default)]
+    pub advanced: AdvancedSampling,
+}
+
+/// Advanced sampling knobs forwarded to llama-server verbatim. Field
+/// defaults are llama.cpp's own defaults — a fresh InferenceParams must
+/// produce the same request body as before these knobs existed.
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct AdvancedSampling {
+    pub frequency_penalty: f32,
+    pub typical_p: f32,
+    pub top_n_sigma: f32,
+    pub xtc_probability: f32,
+    pub xtc_threshold: f32,
+    pub dynatemp_range: f32,
+    pub dynatemp_exponent: f32,
+    pub mirostat: i32,
+    pub mirostat_tau: f32,
+    pub mirostat_eta: f32,
+    pub dry_multiplier: f32,
+    pub dry_base: f32,
+    pub dry_allowed_length: i32,
+    pub dry_penalty_last_n: i32,
+    /// Comma/newline/JSON-array separated strings that break DRY
+    /// repetition tracking (llama.cpp dry_sequence_breakers).
+    #[serde(default)]
+    pub dry_sequence_breakers: Option<String>,
+    pub ignore_eos: bool,
+}
+
+impl Default for AdvancedSampling {
+    fn default() -> Self {
+        Self {
+            frequency_penalty: 0.0,
+            typical_p: 1.0,
+            top_n_sigma: 1.0,
+            xtc_probability: 0.0,
+            xtc_threshold: 0.1,
+            dynatemp_range: 0.0,
+            dynatemp_exponent: 1.0,
+            mirostat: 0,
+            mirostat_tau: 5.0,
+            mirostat_eta: 0.1,
+            dry_multiplier: 0.8,
+            dry_base: 1.75,
+            dry_allowed_length: 2,
+            dry_penalty_last_n: 4096,
+            dry_sequence_breakers: None,
+            ignore_eos: false,
+        }
+    }
 }
 
 pub(crate) fn default_reasoning_effort() -> String {
@@ -82,6 +135,7 @@ impl Default for InferenceParams {
             stop_sequences: None,
             enable_thinking: false,
             reasoning_effort: default_reasoning_effort(),
+            advanced: AdvancedSampling::default(),
         }
     }
 }
@@ -118,6 +172,24 @@ impl InferenceParams {
         self.max_tokens = settings.max_tokens;
         self.seed = settings.seed;
         self.stop_sequences = settings.stop_sequences.clone();
+        self.advanced = AdvancedSampling {
+            frequency_penalty: settings.frequency_penalty,
+            typical_p: settings.typical_p,
+            top_n_sigma: settings.top_n_sigma,
+            xtc_probability: settings.xtc_probability,
+            xtc_threshold: settings.xtc_threshold,
+            dynatemp_range: settings.dynatemp_range,
+            dynatemp_exponent: settings.dynatemp_exponent,
+            mirostat: settings.mirostat,
+            mirostat_tau: settings.mirostat_tau,
+            mirostat_eta: settings.mirostat_eta,
+            dry_multiplier: settings.dry_multiplier,
+            dry_base: settings.dry_base,
+            dry_allowed_length: settings.dry_allowed_length,
+            dry_penalty_last_n: settings.dry_penalty_last_n,
+            dry_sequence_breakers: settings.dry_sequence_breakers.clone(),
+            ignore_eos: settings.ignore_eos,
+        };
     }
 }
 

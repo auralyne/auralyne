@@ -86,6 +86,20 @@ export const MODEL_PARAM_FIELDS = {
     threads_batch:    { label: 'Batch threads',  min: -1,   max: 64,     step: 1,     restart: true, hint: 'CPU threads dedicated to prompt/batch processing. -1 = automatic. Raising it speeds up long prompts on CPU-heavy setups.' },
     batch_size:       { label: 'Batch size',     min: 64,    max: 8192,   step: 64,    restart: true, hint: 'Tokens processed per batch during prompt ingestion. Larger = faster prefill but more memory. Must be >= Micro batch.' },
     micro_batch_size: { label: 'Micro batch',    min: 64,    max: 2048,   step: 64,    restart: true, hint: 'Sub-batch (ubatch) size for prompt processing. Smaller = less VRAM spike, slightly slower. Must be <= Batch size.' },
+    // --- Advanced sampling (per-request, no restart) ---
+    frequency_penalty: { label: 'Frequency penalty', min: -2, max: 2, step: 0.01, hint: 'Penalizes tokens proportionally to how often they already appear. Positive values reduce repetitive wording more aggressively than presence penalty.' },
+    typical_p:        { label: 'Typical P',       min: 0,    max: 1,      step: 0.01,  hint: 'Keeps tokens whose probability is coherent with the overall distribution. Lower = more focused on typical tokens, higher = more diverse.' },
+    top_n_sigma:      { label: 'Top N Sigma',     min: 0,    max: 1,      step: 0.01,  hint: 'Filters tokens whose logit deviates too far (in standard deviations) from the best one. 1.0 is the usual setting.' },
+    xtc_probability:  { label: 'XTC probability', min: 0,    max: 1,      step: 0.01,  hint: 'Probability of applying XTC filtering, which removes overly dominant token choices before sampling. 0 = disabled.' },
+    xtc_threshold:    { label: 'XTC threshold',   min: 0,    max: 1,      step: 0.01,  hint: 'Probability threshold above which XTC considers a choice too dominant. Only used when XTC probability > 0.' },
+    dynatemp_range:   { label: 'Dynamic temp. range', min: 0, max: 1,    step: 0.01,  hint: 'Adapts temperature based on model uncertainty: higher values let temperature vary more between tokens. 0 = fixed temperature.' },
+    dynatemp_exponent: { label: 'Dynamic temp. exponent', min: 0, max: 2, step: 0.01, hint: 'Controls how aggressively dynamic temperature responds to uncertainty. 1.0 is neutral.' },
+    mirostat_tau:     { label: 'Mirostat tau',    min: 0,    max: 10,     step: 0.1,   hint: 'Target entropy for Mirostat sampling — how surprising the output should be on average.' },
+    mirostat_eta:     { label: 'Mirostat eta',    min: 0,    max: 1,      step: 0.01,  hint: 'Learning rate of the Mirostat controller: how fast it adapts to hit the target entropy.' },
+    dry_multiplier:   { label: 'DRY multiplier',  min: 0,    max: 2,      step: 0.01,  hint: 'Strength of the DRY anti-repetition penalty on repeated n-grams. 0 disables DRY. Raise if the model loops on long answers.' },
+    dry_base:         { label: 'DRY base',        min: 1,    max: 3,      step: 0.01,  hint: 'Base of the exponential DRY penalty: higher values make the penalty grow faster with repetition.' },
+    dry_allowed_length: { label: 'DRY allowed length', min: 0, max: 100, step: 1,    hint: 'Repeats shorter than this many tokens are tolerated before DRY penalizes them.' },
+    dry_penalty_last_n: { label: 'DRY lookback',  min: 0,    max: 8192,   step: 64,    hint: 'How many recent tokens DRY scans for repetitions. Larger = catches longer-range loops, slower.' },
 };
 
 export const KV_CACHE_TYPES = ['f16', 'bf16', 'q8_0', 'q5_0', 'q4_0', 'q4_1'];
@@ -135,6 +149,32 @@ export const MODEL_CONFIG_SECTIONS = [
         fields: ['gpu_layers', 'threads', 'threads_batch', 'batch_size', 'micro_batch_size'],
         toggle: { key: 'flash_attention', label: 'Flash attention', hint: 'Faster attention computation on compatible GPUs/CPUs. Usually keep enabled; disable only if you see artifacts or instability.' },
     },
+    {
+        title: 'Advanced sampling',
+        desc: 'Extra llama.cpp samplers — applied per request, no restart. Leave at defaults unless you know what they do.',
+        restart: false,
+        collapsible: true,
+        fields: [
+            'frequency_penalty', 'typical_p', 'top_n_sigma',
+            'xtc_probability', 'xtc_threshold',
+            'dynatemp_range', 'dynatemp_exponent',
+            'dry_multiplier', 'dry_base', 'dry_allowed_length', 'dry_penalty_last_n',
+            'mirostat_tau', 'mirostat_eta',
+        ],
+        selects: [
+            { key: 'mirostat', label: 'Mirostat', int: true, options: [
+                { value: 0, label: 'Disabled' },
+                { value: 1, label: 'Mirostat' },
+                { value: 2, label: 'Mirostat 2.0' },
+            ], hint: 'Adaptive sampling that targets a fixed entropy instead of a fixed temperature. Mutually exclusive with most other samplers — enable one thing at a time.' },
+        ],
+        texts: [
+            { key: 'dry_sequence_breakers', label: 'DRY sequence breakers', hint: 'Strings that reset DRY repetition tracking when they appear (e.g. newlines, quotes, code fences). One per line or comma-separated. Leave empty for none.' },
+        ],
+        toggles: [
+            { key: 'ignore_eos', label: 'Ignore EOS', hint: 'Never stop at the end-of-sequence token — the model generates until max tokens or a stop sequence. Use with extreme care.' },
+        ],
+    },
 ];
 
 export const FLOAT_PARAM_KEYS = new Set(['temperature', 'top_p', 'min_p', 'repeat_penalty', 'presence_penalty']);
@@ -161,5 +201,21 @@ export const DEFAULT_MODEL_SETTINGS = {
     backend: 'auto',
     stop_sequences: '',
     fit_disabled: false,
+    frequency_penalty: 0.0,
+    typical_p: 1.0,
+    top_n_sigma: 1.0,
+    xtc_probability: 0.0,
+    xtc_threshold: 0.1,
+    dynatemp_range: 0.0,
+    dynatemp_exponent: 1.0,
+    mirostat: 0,
+    mirostat_tau: 5.0,
+    mirostat_eta: 0.1,
+    dry_multiplier: 0.8,
+    dry_base: 1.75,
+    dry_allowed_length: 2,
+    dry_penalty_last_n: 4096,
+    dry_sequence_breakers: '',
+    ignore_eos: false,
 };
 

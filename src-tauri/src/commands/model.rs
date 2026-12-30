@@ -845,6 +845,22 @@ pub async fn download_model(
         backend: "auto".to_string(),
         stop_sequences: None,
         fit_disabled: false,
+        frequency_penalty: 0.0,
+        typical_p: 1.0,
+        top_n_sigma: 1.0,
+        xtc_probability: 0.0,
+        xtc_threshold: 0.1,
+        dynatemp_range: 0.0,
+        dynatemp_exponent: 1.0,
+        mirostat: 0,
+        mirostat_tau: 5.0,
+        mirostat_eta: 0.1,
+        dry_multiplier: 0.8,
+        dry_base: 1.75,
+        dry_allowed_length: 2,
+        dry_penalty_last_n: 4096,
+        dry_sequence_breakers: None,
+        ignore_eos: false,
     };
 
     db.save_model_settings(&settings)

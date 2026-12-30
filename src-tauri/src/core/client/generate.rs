@@ -119,17 +119,47 @@ impl LlamaClient {
             "presence_penalty": self.params.presence_penalty,
             "repeat_penalty": self.params.repeat_penalty,
             "repeat_last_n": self.params.repeat_last_n,
-            // DRY sampler: penalizes repeated n-grams. repeat_penalty stays at
-            // user setting; DRY catches exact-repetition loops (e.g. gpt-oss
-            // harmony models degenerating into '**`/s' spam) without degrading
-            // normal output the way a global repeat_penalty would.
-            "dry_multiplier": 0.8,
-            "dry_base": 1.75,
-            "dry_allowed_length": 2,
-            "dry_penalty_last_n": 4096,
+            "frequency_penalty": self.params.advanced.frequency_penalty,
             "seed": self.params.seed,
             "timings_per_token": true
         });
+
+        // Advanced samplers (per-model settings, llama.cpp defaults when
+        // untouched). DRY penalizes repeated n-grams — repeat_penalty stays
+        // at user setting; DRY catches exact-repetition loops without
+        // degrading normal output the way a global repeat_penalty would.
+        let adv = &self.params.advanced;
+        request_body["typical_p"] = serde_json::json!(adv.typical_p);
+        request_body["top_n_sigma"] = serde_json::json!(adv.top_n_sigma);
+        request_body["xtc_probability"] = serde_json::json!(adv.xtc_probability);
+        request_body["xtc_threshold"] = serde_json::json!(adv.xtc_threshold);
+        request_body["dynatemp_range"] = serde_json::json!(adv.dynatemp_range);
+        request_body["dynatemp_exponent"] = serde_json::json!(adv.dynatemp_exponent);
+        request_body["mirostat"] = serde_json::json!(adv.mirostat);
+        request_body["mirostat_tau"] = serde_json::json!(adv.mirostat_tau);
+        request_body["mirostat_eta"] = serde_json::json!(adv.mirostat_eta);
+        request_body["dry_multiplier"] = serde_json::json!(adv.dry_multiplier);
+        request_body["dry_base"] = serde_json::json!(adv.dry_base);
+        request_body["dry_allowed_length"] = serde_json::json!(adv.dry_allowed_length);
+        request_body["dry_penalty_last_n"] = serde_json::json!(adv.dry_penalty_last_n);
+        if adv.ignore_eos {
+            request_body["ignore_eos"] = serde_json::json!(true);
+        }
+        if let Some(ref breakers) = adv.dry_sequence_breakers {
+            let list: Vec<String> = if breakers.trim_start().starts_with('[') {
+                serde_json::from_str::<Vec<String>>(breakers)
+                    .unwrap_or_else(|_| vec![breakers.clone()])
+            } else {
+                breakers
+                    .split(|c| c == ',' || c == '\n')
+                    .map(|s| s.trim().to_string())
+                    .filter(|s| !s.is_empty())
+                    .collect()
+            };
+            if !list.is_empty() {
+                request_body["dry_sequence_breakers"] = serde_json::json!(list);
+            }
+        }
 
         // max_tokens is set AFTER the context preflight below: it is capped
         // to the headroom actually left in n_ctx (and to the user's own

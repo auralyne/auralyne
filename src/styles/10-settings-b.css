@@ -488,6 +488,46 @@
     margin-bottom: 0;
 }
 
+/* ===== Collapsible section (advanced sampling) ===== */
+.settings-config-details {
+    padding-bottom: 14px;
+}
+
+.settings-config-details > summary.settings-config-section-head {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.settings-config-details > summary.settings-config-section-head::-webkit-details-marker {
+    display: none;
+}
+
+.settings-config-details > summary.settings-config-section-head .settings-config-section-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-details-chevron {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: 4px;
+    border-right: 1.5px solid var(--text-tertiary);
+    border-bottom: 1.5px solid var(--text-tertiary);
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+    align-self: center;
+}
+
+.settings-config-details[open] > summary .settings-details-chevron {
+    transform: rotate(45deg);
+}
+
+.settings-config-details > .settings-config-params {
+    margin-top: 14px;
+}
+
 .settings-config-footer {
     position: sticky;
     bottom: 0;

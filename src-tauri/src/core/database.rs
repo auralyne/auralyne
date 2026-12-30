@@ -489,6 +489,22 @@ impl Database {
                 backend TEXT DEFAULT 'auto',
                 stop_sequences TEXT,
                 fit_disabled INTEGER DEFAULT 0,
+                frequency_penalty REAL DEFAULT 0.0,
+                typical_p REAL DEFAULT 1.0,
+                top_n_sigma REAL DEFAULT 1.0,
+                xtc_probability REAL DEFAULT 0.0,
+                xtc_threshold REAL DEFAULT 0.1,
+                dynatemp_range REAL DEFAULT 0.0,
+                dynatemp_exponent REAL DEFAULT 1.0,
+                mirostat INTEGER DEFAULT 0,
+                mirostat_tau REAL DEFAULT 5.0,
+                mirostat_eta REAL DEFAULT 0.1,
+                dry_multiplier REAL DEFAULT 0.8,
+                dry_base REAL DEFAULT 1.75,
+                dry_allowed_length INTEGER DEFAULT 2,
+                dry_penalty_last_n INTEGER DEFAULT 4096,
+                dry_sequence_breakers TEXT,
+                ignore_eos INTEGER DEFAULT 0,
                 updated_at TEXT NOT NULL
             )",
             [],
@@ -530,6 +546,31 @@ impl Database {
             [],
         )
         .ok();
+        // Advanced sampling columns (per-request params, llama.cpp defaults)
+        for (col, ddl) in [
+            ("frequency_penalty", "REAL DEFAULT 0.0"),
+            ("typical_p", "REAL DEFAULT 1.0"),
+            ("top_n_sigma", "REAL DEFAULT 1.0"),
+            ("xtc_probability", "REAL DEFAULT 0.0"),
+            ("xtc_threshold", "REAL DEFAULT 0.1"),
+            ("dynatemp_range", "REAL DEFAULT 0.0"),
+            ("dynatemp_exponent", "REAL DEFAULT 1.0"),
+            ("mirostat", "INTEGER DEFAULT 0"),
+            ("mirostat_tau", "REAL DEFAULT 5.0"),
+            ("mirostat_eta", "REAL DEFAULT 0.1"),
+            ("dry_multiplier", "REAL DEFAULT 0.8"),
+            ("dry_base", "REAL DEFAULT 1.75"),
+            ("dry_allowed_length", "INTEGER DEFAULT 2"),
+            ("dry_penalty_last_n", "INTEGER DEFAULT 4096"),
+            ("dry_sequence_breakers", "TEXT"),
+            ("ignore_eos", "INTEGER DEFAULT 0"),
+        ] {
+            conn.execute(
+                &format!("ALTER TABLE model_settings ADD COLUMN {} {}", col, ddl),
+                [],
+            )
+            .ok();
+        }
 
         // Inference metrics table - per-generation performance records.
         // model_name uses the GGUF filename (same key as model_settings).

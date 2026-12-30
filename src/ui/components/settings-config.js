@@ -58,25 +58,39 @@ export class SettingsConfigMethods {
         const badge = section.restart
             ? `<span class="settings-badge settings-badge-warn">${t('Restart required')}</span>`
             : `<span class="settings-badge settings-badge-muted">${t('No restart')}</span>`;
+        const toggles = section.toggles || (section.toggle ? [section.toggle] : []);
+        const params = `
+            <div class="settings-config-params">
+                ${(section.fields || []).map(key => this.renderParamField(key, s[key])).join('')}
+                ${(section.selects || []).map(sel => this.renderSelectParam(sel, s[sel.key])).join('')}
+                ${(section.texts || []).map(txt => this.renderTextParam(txt, s[txt.key])).join('')}
+                ${toggles.map(tg => this.renderToggleParam(
+                    tg,
+                    s[tg.key],
+                    tg.key === 'flash_attention' ? this.isFlashAttentionForced(s) : false
+                )).join('')}
+            </div>`;
+        const head = `
+            <div class="settings-config-section-heading">
+                <h3 class="settings-config-section-title">${t(section.title)}</h3>
+                ${section.desc ? `<p class="settings-config-section-desc">${t(section.desc)}</p>` : ''}
+            </div>
+            ${badge}`;
+        if (section.collapsible) {
+            return `
+                <details class="settings-config-section settings-config-details">
+                    <summary class="settings-config-section-head">
+                        ${head}
+                        <span class="settings-details-chevron" aria-hidden="true"></span>
+                    </summary>
+                    ${params}
+                </details>
+            `;
+        }
         return `
             <section class="settings-config-section">
-                <header class="settings-config-section-head">
-                    <div class="settings-config-section-heading">
-                        <h3 class="settings-config-section-title">${t(section.title)}</h3>
-                        ${section.desc ? `<p class="settings-config-section-desc">${t(section.desc)}</p>` : ''}
-                    </div>
-                    ${badge}
-                </header>
-                <div class="settings-config-params">
-                    ${(section.fields || []).map(key => this.renderParamField(key, s[key])).join('')}
-                    ${(section.selects || []).map(sel => this.renderSelectParam(sel, s[sel.key])).join('')}
-                    ${(section.texts || []).map(txt => this.renderTextParam(txt, s[txt.key])).join('')}
-                    ${section.toggle ? this.renderToggleParam(
-                        section.toggle,
-                        s[section.toggle.key],
-                        section.toggle.key === 'flash_attention' ? this.isFlashAttentionForced(s) : false
-                    ) : ''}
-                </div>
+                <header class="settings-config-section-head">${head}</header>
+                ${params}
             </section>
         `;
     }
@@ -228,9 +242,11 @@ export class SettingsConfigMethods {
     }
 
     renderSelectParam(sel, value) {
-        const current = KV_CACHE_TYPES.includes(value) ? value : 'q8_0';
-        const options = KV_CACHE_TYPES
-            .map(t => `<option value="${t}" ${t === current ? 'selected' : ''}>${t}</option>`)
+        const options = sel.options || KV_CACHE_TYPES.map(v => ({ value: v, label: v }));
+        const strVal = value === null || value === undefined ? '' : String(value);
+        const current = options.some(o => String(o.value) === strVal) ? strVal : String(options[0].value);
+        const opts = options
+            .map(o => `<option value="${o.value}" ${String(o.value) === current ? 'selected' : ''}>${t(o.label ?? o.value)}</option>`)
             .join('');
         return `
             <div class="settings-param" data-field="${sel.key}">
@@ -239,7 +255,7 @@ export class SettingsConfigMethods {
                         <label class="settings-param-label" for="cfg-${sel.key}">${t(sel.label)}</label>
                         ${this.infoIcon(t(sel.hint))}
                     </span>
-                    <select class="settings-select" id="cfg-${sel.key}">${options}</select>
+                    <select class="settings-select" id="cfg-${sel.key}">${opts}</select>
                 </div>
             </div>
         `;

@@ -273,6 +273,66 @@ pub struct ModelSettings {
     /// apply. Persisted so the choice survives restarts.
     #[serde(default)]
     pub fit_disabled: bool,
+    // --- Advanced sampling (sent per-request, no restart needed) ---
+    // Defaults mirror llama.cpp's own defaults so an untouched row behaves
+    // exactly like before these knobs existed.
+    #[serde(default)]
+    pub frequency_penalty: f32,
+    #[serde(default = "default_one_f32")]
+    pub typical_p: f32,
+    #[serde(default = "default_one_f32")]
+    pub top_n_sigma: f32,
+    #[serde(default)]
+    pub xtc_probability: f32,
+    #[serde(default = "default_xtc_threshold")]
+    pub xtc_threshold: f32,
+    #[serde(default)]
+    pub dynatemp_range: f32,
+    #[serde(default = "default_one_f32")]
+    pub dynatemp_exponent: f32,
+    #[serde(default)]
+    pub mirostat: i32,
+    #[serde(default = "default_mirostat_tau")]
+    pub mirostat_tau: f32,
+    #[serde(default = "default_mirostat_eta")]
+    pub mirostat_eta: f32,
+    #[serde(default = "default_dry_multiplier")]
+    pub dry_multiplier: f32,
+    #[serde(default = "default_dry_base")]
+    pub dry_base: f32,
+    #[serde(default = "default_dry_allowed_length")]
+    pub dry_allowed_length: i32,
+    #[serde(default = "default_dry_penalty_last_n")]
+    pub dry_penalty_last_n: i32,
+    #[serde(default)]
+    pub dry_sequence_breakers: Option<String>,
+    #[serde(default)]
+    pub ignore_eos: bool,
+}
+
+pub(crate) fn default_one_f32() -> f32 {
+    1.0
+}
+pub(crate) fn default_xtc_threshold() -> f32 {
+    0.1
+}
+pub(crate) fn default_mirostat_tau() -> f32 {
+    5.0
+}
+pub(crate) fn default_mirostat_eta() -> f32 {
+    0.1
+}
+pub(crate) fn default_dry_multiplier() -> f32 {
+    0.8
+}
+pub(crate) fn default_dry_base() -> f32 {
+    1.75
+}
+pub(crate) fn default_dry_allowed_length() -> i32 {
+    2
+}
+pub(crate) fn default_dry_penalty_last_n() -> i32 {
+    4096
 }
 
 pub(crate) fn default_threads_batch() -> i32 {

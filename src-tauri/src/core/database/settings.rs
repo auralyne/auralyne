@@ -1,5 +1,58 @@
 use super::*;
 
+/// Column order shared by every model_settings SELECT. The row mapper
+/// below relies on these exact positions — keep them in sync.
+const MODEL_SETTINGS_COLUMNS: &str = "model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
+    context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
+    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled,
+    frequency_penalty, typical_p, top_n_sigma, xtc_probability, xtc_threshold,
+    dynatemp_range, dynatemp_exponent, mirostat, mirostat_tau, mirostat_eta,
+    dry_multiplier, dry_base, dry_allowed_length, dry_penalty_last_n, dry_sequence_breakers,
+    ignore_eos";
+
+fn model_settings_from_row(row: &rusqlite::Row) -> rusqlite::Result<ModelSettings> {
+    Ok(ModelSettings {
+        model_name: row.get(0)?,
+        temperature: row.get(1)?,
+        top_p: row.get(2)?,
+        top_k: row.get(3)?,
+        min_p: row.get(4)?,
+        repeat_penalty: row.get(5)?,
+        repeat_last_n: row.get(6)?,
+        presence_penalty: row.get(16)?,
+        max_tokens: row.get(17)?,
+        threads_batch: row.get(18)?,
+        cache_type_k: row.get(19)?,
+        cache_type_v: row.get(20)?,
+        seed: row.get(7)?,
+        context_size: row.get(8)?,
+        batch_size: row.get(9)?,
+        micro_batch_size: row.get(10)?,
+        gpu_layers: row.get(11)?,
+        flash_attention: row.get::<_, i32>(12)? == 1,
+        threads: row.get(13)?,
+        backend: row.get(14)?,
+        stop_sequences: row.get(15)?,
+        fit_disabled: row.get::<_, i32>(21)? == 1,
+        frequency_penalty: row.get(22)?,
+        typical_p: row.get(23)?,
+        top_n_sigma: row.get(24)?,
+        xtc_probability: row.get(25)?,
+        xtc_threshold: row.get(26)?,
+        dynatemp_range: row.get(27)?,
+        dynatemp_exponent: row.get(28)?,
+        mirostat: row.get(29)?,
+        mirostat_tau: row.get(30)?,
+        mirostat_eta: row.get(31)?,
+        dry_multiplier: row.get(32)?,
+        dry_base: row.get(33)?,
+        dry_allowed_length: row.get(34)?,
+        dry_penalty_last_n: row.get(35)?,
+        dry_sequence_breakers: row.get(36)?,
+        ignore_eos: row.get::<_, i32>(37)? == 1,
+    })
+}
+
 impl Database {
     pub fn update_conversation_title(&self, id: i64, title: &str) -> Result<()> {
         let now = Utc::now().to_rfc3339();
@@ -153,39 +206,12 @@ impl Database {
     // Model Settings methods
     pub fn get_model_settings(&self, model_name: &str) -> Result<Option<ModelSettings>> {
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare(
-            "SELECT model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
-                    context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
-                    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled
-             FROM model_settings WHERE model_name = ?1"
-        )?;
+        let mut stmt = conn.prepare(&format!(
+            "SELECT {} FROM model_settings WHERE model_name = ?1",
+            MODEL_SETTINGS_COLUMNS
+        ))?;
 
-        let result = stmt.query_row(params![model_name], |row| {
-            Ok(ModelSettings {
-                model_name: row.get(0)?,
-                temperature: row.get(1)?,
-                top_p: row.get(2)?,
-                top_k: row.get(3)?,
-                min_p: row.get(4)?,
-                repeat_penalty: row.get(5)?,
-                repeat_last_n: row.get(6)?,
-                presence_penalty: row.get(16)?,
-                max_tokens: row.get(17)?,
-                threads_batch: row.get(18)?,
-                cache_type_k: row.get(19)?,
-                cache_type_v: row.get(20)?,
-                seed: row.get(7)?,
-                context_size: row.get(8)?,
-                batch_size: row.get(9)?,
-                micro_batch_size: row.get(10)?,
-                gpu_layers: row.get(11)?,
-                flash_attention: row.get::<_, i32>(12)? == 1,
-                threads: row.get(13)?,
-                backend: row.get(14)?,
-                stop_sequences: row.get(15)?,
-                fit_disabled: row.get::<_, i32>(21)? == 1,
-            })
-        });
+        let result = stmt.query_row(params![model_name], model_settings_from_row);
 
         match result {
             Ok(settings) => Ok(Some(settings)),
@@ -202,8 +228,13 @@ impl Database {
             "INSERT OR REPLACE INTO model_settings
              (model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
               context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
-              presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled, updated_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23)",
+              presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled,
+              frequency_penalty, typical_p, top_n_sigma, xtc_probability, xtc_threshold,
+              dynatemp_range, dynatemp_exponent, mirostat, mirostat_tau, mirostat_eta,
+              dry_multiplier, dry_base, dry_allowed_length, dry_penalty_last_n, dry_sequence_breakers,
+              ignore_eos, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22,
+                     ?23, ?24, ?25, ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35, ?36, ?37, ?38, ?39)",
             params![
                 &settings.model_name,
                 settings.temperature,
@@ -227,6 +258,22 @@ impl Database {
                 &settings.cache_type_k,
                 &settings.cache_type_v,
                 if settings.fit_disabled { 1 } else { 0 },
+                settings.frequency_penalty,
+                settings.typical_p,
+                settings.top_n_sigma,
+                settings.xtc_probability,
+                settings.xtc_threshold,
+                settings.dynatemp_range,
+                settings.dynatemp_exponent,
+                settings.mirostat,
+                settings.mirostat_tau,
+                settings.mirostat_eta,
+                settings.dry_multiplier,
+                settings.dry_base,
+                settings.dry_allowed_length,
+                settings.dry_penalty_last_n,
+                settings.dry_sequence_breakers.as_deref(),
+                if settings.ignore_eos { 1 } else { 0 },
                 now,
             ],
         )?;
@@ -251,40 +298,13 @@ impl Database {
 
     pub fn get_all_model_settings(&self) -> Result<Vec<ModelSettings>> {
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare(
-            "SELECT model_name, temperature, top_p, top_k, min_p, repeat_penalty, repeat_last_n, seed,
-                    context_size, batch_size, micro_batch_size, gpu_layers, flash_attention, threads, backend, stop_sequences,
-                    presence_penalty, max_tokens, threads_batch, cache_type_k, cache_type_v, fit_disabled
-             FROM model_settings ORDER BY model_name"
-        )?;
+        let mut stmt = conn.prepare(&format!(
+            "SELECT {} FROM model_settings ORDER BY model_name",
+            MODEL_SETTINGS_COLUMNS
+        ))?;
 
         let settings = stmt
-            .query_map([], |row| {
-                Ok(ModelSettings {
-                    model_name: row.get(0)?,
-                    temperature: row.get(1)?,
-                    top_p: row.get(2)?,
-                    top_k: row.get(3)?,
-                    min_p: row.get(4)?,
-                    repeat_penalty: row.get(5)?,
-                    repeat_last_n: row.get(6)?,
-                    presence_penalty: row.get(16)?,
-                    max_tokens: row.get(17)?,
-                    threads_batch: row.get(18)?,
-                    cache_type_k: row.get(19)?,
-                    cache_type_v: row.get(20)?,
-                    seed: row.get(7)?,
-                    context_size: row.get(8)?,
-                    batch_size: row.get(9)?,
-                    micro_batch_size: row.get(10)?,
-                    gpu_layers: row.get(11)?,
-                    flash_attention: row.get::<_, i32>(12)? == 1,
-                    threads: row.get(13)?,
-                    backend: row.get(14)?,
-                    stop_sequences: row.get(15)?,
-                    fit_disabled: row.get::<_, i32>(21)? == 1,
-                })
-            })?
+            .query_map([], model_settings_from_row)?
             .collect::<Result<Vec<_>, _>>()?;
 
         Ok(settings)
