@@ -170,9 +170,10 @@
     border-color: var(--border);
 }
 
-/* Send Button Loading State */
+/* Send Button Loading State — keep the accent color in every state
+   (idle, hover, generating): the stop button must never go gray. */
 #send-btn.generating {
-    background: var(--bg-hover);
+    background: var(--accent);
 }
 
 #send-btn.generating .loading-icon {

@@ -207,7 +207,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let run_command_tool = crate::core::ToolDefinition {
             name: "run_command".to_string(),
-            description: "Execute allowed commands: compilation, tests, dependency checks, error analysis — and general shell/system commands (which, --version, environment checks). Works WITHOUT an attached project (runs in the user's home directory); with a project, commands run at the project root by default. The shell is cmd.exe on Windows and /bin/sh on Linux/macOS: use that shell's syntax (cmd: & | > %VAR%, sh: && || > $VAR) - no bash heredocs on Windows, no PowerShell cmdlets unless you invoke powershell explicitly. For file creation prefer write_file/edit_file over shell redirection.".to_string(),
+            description: "Execute shell commands: compilation, tests, dependency checks, error analysis, and general system commands (which, --version, environment checks). Works WITHOUT an attached project (runs in the user's home directory); with a project, commands run at the project root by default. The shell is cmd.exe on Windows and /bin/sh on Linux/macOS — use THAT shell's syntax only (cmd: dir, type, findstr, tasklist, systeminfo, %VAR%, & | >; sh: ls, cat, grep, && || > $VAR). BLOCKED and will fail: powershell, pwsh, bash, cmd, git, curl, wget and other script interpreters/downloaders — do NOT retry them; for file operations use list_files/read_file/write_file/edit_file/search_in_files instead of shell equivalents. For sorting/filtering command output prefer native tools or simple commands.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {

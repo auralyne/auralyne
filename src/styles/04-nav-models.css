@@ -359,11 +359,24 @@
     padding: 2px 0;
 }
 
+.model-picker-footer .thinking-mode-labels {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
 .model-picker-footer .thinking-mode-label {
     font-size: 13px;
     font-weight: 500;
     color: var(--text-secondary);
-    flex: 1;
+}
+
+.model-picker-footer .thinking-mode-desc {
+    font-size: 11px;
+    color: var(--text-tertiary, var(--text-secondary));
+    opacity: 0.75;
+    line-height: 1.25;
 }
 
 .model-picker-footer .thinking-mode-toggle {

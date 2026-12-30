@@ -433,7 +433,26 @@ pub async fn authorize_command(
     let granted = store.all_categories_granted(&analysis, conv_id, workspace_id);
     match decide(mode, &analysis, granted) {
         Decision::Allow => Ok(()),
-        Decision::Deny(reason) => Err(format!("Blocked by security policy: {}", reason)),
+        Decision::Deny(reason) => {
+            // Interpreter/download denials are the most common dead-ends:
+            // the model retries the same class of command unless the error
+            // tells it what to do instead.
+            let hint = if reason.contains("powershell")
+                || reason.contains("pwsh")
+                || reason.contains("bash")
+                || reason.contains("cmd")
+                || reason.contains("wscript")
+                || reason.contains("cscript")
+                || reason.contains("mshta")
+            {
+                " Script interpreters are blocked for security. Do not retry them — use the dedicated tools instead (read_file, write_file, edit_file, search_in_files, list_files) or a plain system command."
+            } else if reason.contains("git") || reason.contains("curl") || reason.contains("wget") {
+                " This command is blocked for security. Do not retry it — use the dedicated tools or another approach."
+            } else {
+                ""
+            };
+            Err(format!("Blocked by security policy: {}{}", reason, hint))
+        }
         Decision::Ask(reason) => {
             let request = ApprovalRequest {
                 request_id: format!(

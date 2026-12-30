@@ -253,7 +253,8 @@
     transform: none;
 }
 
-/* Ready state - brighter green background with black icon */
+/* Ready state - accent background with dark icon; hover keeps the
+   accent color (no color flip, no lift animation). */
 .send-btn.ready {
     background: var(--accent);
     color: #000000;
@@ -261,18 +262,19 @@
 }
 
 .send-btn.ready:hover {
-    background: #8bc34a;
-    transform: translateY(-1px);
+    background: var(--accent);
+    filter: brightness(1.08);
 }
 
-/* Generating state - green background with black square */
+/* Generating state - accent background with stop icon, hover included */
 .send-btn.generating {
     background: var(--accent);
     cursor: pointer;
 }
 
 .send-btn.generating:hover {
-    opacity: 0.9;
+    background: var(--accent);
+    filter: brightness(1.08);
 }
 
 /* Tooltip */
