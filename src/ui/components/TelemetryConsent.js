@@ -7,7 +7,8 @@
 // consent. The dialog offers three explicit actions:
 //
 //   Accept all  — grants every known category.
-//   Customize   — reveals per-category checkboxes (all OFF by default);
+//   Customize   — reveals per-category checkboxes (all CHECKED by
+//                 default); the user unchecks what they don't want and
 //                 "Save choices" persists exactly what is checked.
 //   Decline     — records an explicit all-false decision so the dialog
 //                 never reappears and nothing is ever sent.
@@ -111,14 +112,14 @@ class TelemetryConsent {
             <div class="settings-modal telemetry-consent-modal" role="dialog" aria-modal="true" aria-labelledby="telemetry-consent-title">
                 <h3 class="settings-modal-title" id="telemetry-consent-title">${esc(t('Help improve Auralyne'))}</h3>
                 <div class="settings-modal-message telemetry-consent-text">
-                    <p>${esc(t('Auralyne can send anonymous usage statistics to help us understand which hardware and software configurations people run. Participation is optional and every category is off unless you enable it.'))}</p>
+                    <p>${esc(t('Auralyne can send anonymous usage statistics to help us understand which hardware and software configurations people run. Participation is optional — customize the categories below or decline entirely.'))}</p>
                     <p>${esc(t('Only a few predefined categories are ever transmitted — for example your GPU vendor or operating system. Your conversations, prompts, files, API keys and local paths are never sent, and everything is aggregated on Cloudflare before anything is published.'))}</p>
                     <p>${esc(t('You can change or withdraw your choice at any time in Settings → Privacy.'))}</p>
                 </div>
                 <div class="telemetry-consent-cats" hidden>
                     ${TELEMETRY_CATEGORIES.map(c => `
                         <label class="telemetry-consent-cat">
-                            <input type="checkbox" class="telemetry-consent-check" data-cat="${c.key}" ${categories[c.key] ? 'checked' : ''} />
+                            <input type="checkbox" class="telemetry-consent-check" data-cat="${c.key}" ${categories[c.key] !== false ? 'checked' : ''} />
                             <span class="telemetry-consent-cat-text">
                                 <span class="telemetry-consent-cat-title">${esc(t(c.title))}</span>
                                 <span class="telemetry-consent-cat-desc">${esc(t(c.desc))}</span>
