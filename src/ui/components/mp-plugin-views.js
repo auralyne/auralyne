@@ -66,13 +66,19 @@ export class MpPluginViewsMethods {
             : kindPool;
         if (q) entries = entries.filter(e =>
             (e.name || '').toLowerCase().includes(q) || (e.description || '').toLowerCase().includes(q) || (e.id || '').toLowerCase().includes(q));
+        // Catalog + skills release still in flight: show card-shaped
+        // skeletons in the real grid instead of the empty state, which
+        // used to flash under the loader and read as broken content.
+        const catalogPending = p.catalog === null || p.skillsCatalog === null;
         const chips = [['all', 'All'], ['extension', 'Agents'], ['skill', 'Skills'], ['mcp', 'MCP connectors'], ['pack', 'Packs'], ['tool', 'Tools'], ['installed', 'Installed']]
             .map(([id, label]) => `<button class="mp-ext-chip ${f === id ? 'on' : ''}" data-action="ext-kind" data-kind="${id}">${t(label)}</button>`).join('');
         const previews = ['tool', 'skill', 'pack'].map(k => this.pluginPreviewHTML(k)).join('');
         // Default view groups entries into sections (Installed first, then
         // per kind); search/filter results stay a single flat list.
         let listHTML;
-        if (!entries.length) {
+        if (catalogPending && !entries.length) {
+            listHTML = `<div class="mp-ext-skel-list">${'<div class="mp-ext-skel-card"></div>'.repeat(4)}</div>`;
+        } else if (!entries.length) {
             listHTML = `<div class="mp-empty">${q ? t('No results for “{q}”', { q: esc(p.query) }) : t('No extension in this category.')}</div>`;
         } else if (!q && f === 'all') {
             // Catalog hierarchy: live connectors first, then available
@@ -128,7 +134,6 @@ export class MpPluginViewsMethods {
                 ${catChips ? `<div class="mp-ext-chips mp-ext-cats">${catChips}</div>` : ''}
             </div>
             ${previews}
-            ${p.catalog === null && !p.skills ? '<div class="mp-skeleton-block"></div>' : ''}
             ${p.error ? `<div class="mp-error">${esc(errText(p.error))} <button class="mp-btn" data-action="plugin-retry">${t('Retry')}</button></div>` : ''}
             ${listHTML}
             <p class="mp-plugin-note" style="margin-top:14px">${t('The catalog reads')} <code>data/plugins/catalog.json</code>. ${t('A disabled MCP connector exposes no tools to the model — its tokens are no longer injected into the context.')}</p>

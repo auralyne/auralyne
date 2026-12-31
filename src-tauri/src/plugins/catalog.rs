@@ -29,7 +29,8 @@
 use std::collections::HashSet;
 use std::fs;
 use std::path::PathBuf;
-use std::time::Duration;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
@@ -320,37 +321,107 @@ fn official_mcps_config() -> (String, String, String) {
     (repo, prefix, asset)
 }
 
-const OFFICIAL_CACHE_TTL: std::time::Duration = std::time::Duration::from_secs(15 * 60);
+const OFFICIAL_MEM_TTL: std::time::Duration = std::time::Duration::from_secs(15 * 60);
+/// Disk cache is served stale-while-revalidate up to this age — the
+/// Extensions view must paint instantly on every launch instead of
+/// blocking on a GitHub fetch.
+const OFFICIAL_DISK_MAX_AGE: std::time::Duration =
+    std::time::Duration::from_secs(24 * 60 * 60);
 
-/// Official MCP catalog entries, cached for OFFICIAL_CACHE_TTL. A
-/// failed fetch returns the stale cache when present, else empty —
-/// the marketplace must keep working offline.
+fn official_disk_path() -> PathBuf {
+    mgr().root().join("official-catalog.cache.json")
+}
+
+#[derive(Serialize, Deserialize)]
+struct OfficialDiskCache {
+    /// Unix seconds when the catalog was fetched.
+    fetched_at: u64,
+    plugins: Vec<CatalogPlugin>,
+}
+
+fn unix_now_secs() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+fn official_disk_read() -> Option<OfficialDiskCache> {
+    let raw = fs::read_to_string(official_disk_path()).ok()?;
+    serde_json::from_str(&raw).ok()
+}
+
+fn official_disk_write(plugins: &[CatalogPlugin]) {
+    let cache = OfficialDiskCache {
+        fetched_at: unix_now_secs(),
+        plugins: plugins.to_vec(),
+    };
+    if let Ok(raw) = serde_json::to_string(&cache) {
+        let _ = fs::write(official_disk_path(), raw);
+    }
+}
+
+/// Fetch + parse the official catalog asset (GitHub release).
+async fn fetch_official_plugins(repo: &str, prefix: &str, asset: &str) -> Result<Vec<CatalogPlugin>> {
+    let bytes = crate::content_sync::fetch_asset(repo, prefix, asset)
+        .await?
+        .ok_or_else(|| anyhow::anyhow!("no {} release/asset", prefix))?;
+    let text = String::from_utf8(bytes).map_err(|e| anyhow::anyhow!("utf8: {}", e))?;
+    parse_catalog_json(&text)
+}
+
+/// Official MCP catalog entries. Fresh memory cache → fresh disk cache
+/// → stale disk cache served instantly while a background task refreshes
+/// it → blocking fetch only when nothing usable is cached. A failed
+/// fetch returns the stale cache when present, else empty — the
+/// marketplace must keep working offline.
 async fn official_catalog_plugins() -> Vec<CatalogPlugin> {
     static CACHE: tokio::sync::Mutex<
         Option<(std::time::Instant, Vec<CatalogPlugin>)>,
     > = tokio::sync::Mutex::const_new(None);
+    static REFRESHING: AtomicBool = AtomicBool::new(false);
 
     {
         let guard = CACHE.lock().await;
         if let Some((at, plugins)) = guard.as_ref() {
-            if at.elapsed() < OFFICIAL_CACHE_TTL {
+            if at.elapsed() < OFFICIAL_MEM_TTL {
                 return plugins.clone();
             }
         }
     }
 
-    let (repo, prefix, asset) = official_mcps_config();
-    let fetched = async {
-        let bytes = crate::content_sync::fetch_asset(&repo, &prefix, &asset)
-            .await?
-            .ok_or_else(|| anyhow::anyhow!("no {} release/asset", prefix))?;
-        let text = String::from_utf8(bytes).map_err(|e| anyhow::anyhow!("utf8: {}", e))?;
-        parse_catalog_json(&text)
+    if let Some(disk) = official_disk_read() {
+        let age = unix_now_secs().saturating_sub(disk.fetched_at);
+        if age < OFFICIAL_DISK_MAX_AGE.as_secs() {
+            // Stale-but-usable: paint immediately, refresh in the
+            // background so the NEXT call sees fresh data.
+            if age >= OFFICIAL_MEM_TTL.as_secs()
+                && !REFRESHING.swap(true, Ordering::SeqCst)
+            {
+                let (repo, prefix, asset) = official_mcps_config();
+                tokio::spawn(async move {
+                    let result = fetch_official_plugins(&repo, &prefix, &asset).await;
+                    match result {
+                        Ok(plugins) => {
+                            official_disk_write(&plugins);
+                            let mut guard = CACHE.lock().await;
+                            *guard = Some((std::time::Instant::now(), plugins));
+                        }
+                        Err(e) => {
+                            println!("[PLUGINS] official MCP catalog refresh failed: {}", e);
+                        }
+                    }
+                    REFRESHING.store(false, Ordering::SeqCst);
+                });
+            }
+            return disk.plugins;
+        }
     }
-    .await;
 
-    match fetched {
+    let (repo, prefix, asset) = official_mcps_config();
+    match fetch_official_plugins(&repo, &prefix, &asset).await {
         Ok(plugins) => {
+            official_disk_write(&plugins);
             *CACHE.lock().await = Some((std::time::Instant::now(), plugins.clone()));
             plugins
         }

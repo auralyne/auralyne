@@ -239,6 +239,11 @@ export class MarketplacePanel {
         this.loadFavorites();
         this.loadDownloads();
         this.loadViewData('discover');
+        // Warm the extensions data in the background — the plugins view
+        // then paints instantly instead of skeleton-flashing on first
+        // visit (catalog/connectors/skills all resolve while the user
+        // is still on the model library).
+        this.loadPlugins().catch(() => {});
     }
 
     async open() {

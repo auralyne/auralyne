@@ -54,6 +54,23 @@
 }
 @media (max-width: 900px) { .mp-ext-list { grid-template-columns: 1fr; } }
 
+/* Loading placeholders: same 2-col grid and card proportions as
+   .mp-ext-list/.mp-ext-card so the layout never jumps when data lands. */
+.mp-ext-skel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+@media (max-width: 900px) { .mp-ext-skel-list { grid-template-columns: 1fr; } }
+.mp-ext-skel-card {
+    height: 128px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-hover) 50%, var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: mpShimmer 1.4s infinite;
+}
+
 .mp-ext-card {
     display: flex; flex-direction: column; gap: 13px;
     padding: 16px;

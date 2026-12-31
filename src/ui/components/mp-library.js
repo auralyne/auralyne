@@ -210,6 +210,16 @@ export class MpLibraryMethods {
 
     async loadPlugins() {
         const p = this.plugins;
+        // openPlugins()/loadViewData()/content-sync can fire this while a
+        // previous load is still in flight — share one promise instead of
+        // duplicating every IPC call.
+        if (p._inflight) return p._inflight;
+        p._inflight = this._loadPluginsInner().finally(() => { p._inflight = null; });
+        return p._inflight;
+    }
+
+    async _loadPluginsInner() {
+        const p = this.plugins;
         const jobs = [];
         if (!p.connectors) jobs.push((async () => {
             try { p.connectors = await tauriClient.getMcpConnectors(); }
