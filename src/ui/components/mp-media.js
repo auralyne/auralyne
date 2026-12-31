@@ -113,7 +113,7 @@ export class MpMediaMethods {
     // Called from the delegated error listener and media resolution.
     swapExtArtFallback(img) {
         if (img.dataset?.artFallback) { img.style.display = 'none'; return; }
-        const card = img.closest('.mp-ext-row');
+        const card = img.closest('.mp-ext-card');
         if (!card) { img.style.display = 'none'; return; }
         const entry = this.findExtEntry(card.dataset.extId);
         const box = img.closest('.mp-ext-ic');

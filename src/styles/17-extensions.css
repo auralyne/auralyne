@@ -1,8 +1,8 @@
 /* Extensions marketplace, skeletons, theme wipe */
 /* ===== Extensions marketplace (skills / MCP / packs / tools) =====
-   Narrow centered catalog (~740px): horizontal rows with hairline
-   separators — whitespace and type carry the hierarchy. */
-.mp-plugins { max-width: 740px; margin: 0 auto; width: 100%; }
+   Centered catalog (~1120px): two columns of proper cards grouped in
+   sections — cards carry the hierarchy, separators stay subtle. */
+.mp-plugins { max-width: 1120px; margin: 0 auto; width: 100%; }
 .mp-ext-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .mp-ext-head-text { min-width: 0; }
 .mp-ext-title { margin: 0; font-size: 21px; font-weight: 700; color: var(--text-primary); }
@@ -44,52 +44,76 @@
     border-radius: 999px; padding: 1px 8px;
 }
 
-/* Catalog rows: icon | name+meta / desc | single discreet action */
-.mp-ext-list { display: flex; flex-direction: column; }
-.mp-ext-row {
-    display: flex; gap: 15px; align-items: flex-start;
-    padding: 15px 10px;
-    border-bottom: 1px solid var(--border);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background .14s;
+/* Catalog grid: two columns of cards */
+.mp-ext-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
 }
-.mp-ext-row:last-child { border-bottom: none; }
-.mp-ext-row:hover { background: var(--bg-tertiary); }
-.mp-ext-row:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: -2px; }
+@media (max-width: 900px) { .mp-ext-list { grid-template-columns: 1fr; } }
 
-/* Icon tile — real MCP logos sit on a fixed light tile so dark brand
-   marks stay readable in both themes; Lucide fallbacks use tokens. */
+.mp-ext-card {
+    display: flex; flex-direction: column; gap: 13px;
+    padding: 16px;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--bg-tertiary);
+    cursor: pointer;
+    transition: border-color .16s, transform .16s, box-shadow .16s;
+}
+.mp-ext-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+}
+.mp-ext-card:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+
+.mp-ext-card-top { display: flex; gap: 13px; align-items: flex-start; }
+.mp-ext-card-main { flex: 1; min-width: 0; }
+.mp-ext-card-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mp-ext-card-name {
+    font-size: 15px; font-weight: 650; color: var(--text-primary);
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mp-ext-card-desc {
+    margin: 7px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mp-ext-perms { color: var(--text-tertiary); }
+.mp-ext-card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: auto; padding-top: 11px;
+    border-top: 1px solid var(--border);
+}
+.mp-ext-card-meta {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    font-size: 11px; color: var(--text-tertiary); font-weight: 600;
+    min-width: 0; overflow: hidden;
+}
+.mp-ext-card-meta-sep { color: var(--text-tertiary); opacity: .6; }
+.mp-ext-card-action { display: flex; align-items: center; flex-shrink: 0; }
+.mp-ext-card-btn { padding: 5px 13px; font-size: 12px; white-space: nowrap; }
+.mp-ext-chev { display: inline-flex; color: var(--text-tertiary); opacity: .55; transition: opacity .14s, color .14s; }
+.mp-ext-chev-ico { width: 17px; height: 17px; }
+.mp-ext-card:hover .mp-ext-chev { opacity: 1; color: var(--text-secondary); }
+
+/* Icon tile — brand logos get a theme-aware neutral tile: light surface
+   in light mode, dark surface in dark mode with the logo silenced to
+   white so dark marks stay readable. */
 .mp-ext-ic {
     width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    background: var(--bg-tertiary); border: 1px solid var(--border);
+    background: var(--bg-secondary, var(--bg-tertiary)); border: 1px solid var(--border);
     overflow: hidden;
 }
 .mp-ext-ic-logo { background: #f2f2f5; border-color: color-mix(in srgb, #000 10%, var(--border)); }
 .mp-ext-ic-logo img { width: 28px; height: 28px; object-fit: contain; }
+html[data-theme^="dark"] .mp-ext-ic-logo {
+    background: #1b1e24;
+    border-color: rgba(255, 255, 255, 0.09);
+}
+html[data-theme^="dark"] .mp-ext-ic-logo img { filter: brightness(0) invert(1); }
 .mp-ext-ic img.mp-skills-media { width: 100%; height: 100%; object-fit: cover; }
 .mp-ext-ic-ico { width: 22px; height: 22px; color: var(--text-secondary); }
-
-.mp-ext-row-main { flex: 1; min-width: 0; }
-.mp-ext-row-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.mp-ext-row-name {
-    font-size: 14.5px; font-weight: 650; color: var(--text-primary);
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.mp-ext-row-desc {
-    margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.mp-ext-perms { color: var(--text-tertiary); }
-.mp-ext-row-side {
-    display: flex; align-items: center; flex-shrink: 0;
-    padding-top: 3px; min-width: 0;
-}
-.mp-ext-row-btn { padding: 5px 13px; font-size: 12px; white-space: nowrap; }
-.mp-ext-chev { display: inline-flex; color: var(--text-tertiary); opacity: .55; transition: opacity .14s, color .14s; }
-.mp-ext-chev-ico { width: 17px; height: 17px; }
-.mp-ext-row:hover .mp-ext-chev { opacity: 1; color: var(--text-secondary); }
 
 .mp-ext-kind {
     --kh: var(--accent);
@@ -120,6 +144,7 @@
 .mp-ext-detail { width: min(620px, 92vw); }
 .mp-ext-detail .mp-detail-title-wrap .mp-ext-ic { width: 52px; height: 52px; border-radius: 14px; }
 .mp-ext-detail .mp-ext-ic-ico { width: 26px; height: 26px; }
+.mp-ext-detail .mp-ext-ic-logo img { width: 34px; height: 34px; }
 .mp-ext-detail-status { padding: 0 24px 4px; }
 .mp-ext-detail-status .mp-ext-status { font-size: 12px; }
 .mp-ext-detail-block { margin-bottom: 16px; }

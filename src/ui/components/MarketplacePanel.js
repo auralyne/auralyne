@@ -181,9 +181,9 @@ export class MarketplacePanel {
             const { connector, stage } = e.payload || {};
             if (!connector) return;
             const card = document.querySelector(
-                `.mp-ext-row[data-ext-id="${CSS.escape(connector)}"]`);
+                `.mp-ext-card[data-ext-id="${CSS.escape(connector)}"]`);
             if (!card) return;
-            const tag = card.querySelector('.mp-ext-tags .mp-ext-status');
+            const tag = card.querySelector('.mp-ext-card-meta .mp-ext-status');
             if (!tag) return;
             const labels = {
                 browser_opening: 'Opening browser…',

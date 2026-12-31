@@ -54,7 +54,7 @@ export class MpEventsMethods {
         }, true);
         // Catalog rows are role=button — Enter/Space opens the detail.
         root.addEventListener('keydown', (e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('mp-ext-row')) {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('mp-ext-card')) {
                 e.preventDefault();
                 e.target.click();
             }

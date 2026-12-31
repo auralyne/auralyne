@@ -201,9 +201,9 @@ export class MpPluginCardsMethods {
         const installed = !!(e.installed || instObj);
         if (!installed) {
             if (e.supported === false) {
-                return `<button class="mp-btn mp-btn-primary mp-ext-row-btn" disabled title="${t('This extension is not available on your platform')}">${t('Install')}</button>`;
+                return `<button class="mp-btn mp-btn-primary mp-ext-card-btn" disabled title="${t('This extension is not available on your platform')}">${t('Install')}</button>`;
             }
-            return `<button class="mp-btn mp-btn-primary mp-ext-row-btn" data-action="catalog-install" data-id="${esc(e.id)}" ${p.busy ? 'disabled' : ''}>${t('Install')}</button>`;
+            return `<button class="mp-btn mp-btn-primary mp-ext-card-btn" data-action="catalog-install" data-id="${esc(e.id)}" ${p.busy ? 'disabled' : ''}>${t('Install')}</button>`;
         }
         if (e.kind === 'mcp' && instObj) {
             const st = p.status?.[e.id];
@@ -213,7 +213,7 @@ export class MpPluginCardsMethods {
             const showConnect = instObj.enabled === false
                 || (!hasExplicitAuth && (st?.needs_auth || st?.state !== 'running'));
             if (showConnect) {
-                return `<button class="mp-btn mp-btn-primary mp-ext-row-btn" data-action="ext-connect" data-id="${esc(e.id)}">${t('Connect')}</button>`;
+                return `<button class="mp-btn mp-btn-primary mp-ext-card-btn" data-action="ext-connect" data-id="${esc(e.id)}">${t('Connect')}</button>`;
             }
         }
         return `<span class="mp-ext-chev" aria-hidden="true">${icon('arrowRight', 'mp-ext-chev-ico')}</span>`;
@@ -221,23 +221,34 @@ export class MpPluginCardsMethods {
 
     pluginCardHTML(e) {
         const kindLabel = t({ tool: 'Tool', skill: 'Skill', pack: 'Pack', mcp: 'MCP', extension: 'Extension' }[e.kind] || e.kind);
-        const ver = e.version ? `v${esc(e.version)}` : '';
         const inst = this.extInstFor(e);
         const installed = !!(e.installed || inst);
         const instObj = installed ? (inst || { enabled: true }) : null;
-        return `<div class="mp-ext-row" data-ext-id="${esc(e.id)}" data-action="ext-detail" data-id="${esc(e.id)}" role="button" tabindex="0">
-            ${this.pluginArtHTML(e)}
-            <div class="mp-ext-row-main">
-                <div class="mp-ext-tags mp-ext-row-top">
-                    <b class="mp-ext-row-name">${esc(e.name)}</b>
-                    <span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>${ver ? `<span class="mp-ext-ver">${ver}</span>` : ''}${e.supported === false ? `<span class="mp-ext-ver">${t('Windows only')}</span>` : ''}${this.extStatusTag(e, instObj)}
+        const est = this.extTokenEstimate(e);
+        const statusHtml = this.extStatusTag(e, instObj);
+        const meta = [
+            e.version ? `v${e.version}` : '',
+            e.supported === false ? t('Windows only') : '',
+            est && !installed ? `≈ +${this.fmtTokens(est)} ${t('tokens')}` : '',
+        ].filter(Boolean).join(' · ');
+        return `<div class="mp-ext-card" data-ext-id="${esc(e.id)}" data-action="ext-detail" data-id="${esc(e.id)}" role="button" tabindex="0">
+            <div class="mp-ext-card-top">
+                ${this.pluginArtHTML(e)}
+                <div class="mp-ext-card-main">
+                    <div class="mp-ext-card-name-row">
+                        <b class="mp-ext-card-name">${esc(e.name)}</b>
+                        <span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>
+                    </div>
+                    <p class="mp-ext-card-desc">${esc(e.description || '')}</p>
+                    ${e.kind === 'extension' && (e.permissions || []).length
+                        ? `<p class="mp-ext-card-desc mp-ext-perms">${t('Permissions')}: ${e.permissions.map(p => esc(p)).join(' · ')}</p>`
+                        : ''}
                 </div>
-                <p class="mp-ext-row-desc">${esc(e.description || '')}</p>
-                ${e.kind === 'extension' && (e.permissions || []).length
-                    ? `<p class="mp-ext-row-desc mp-ext-perms">${t('Permissions')}: ${e.permissions.map(p => esc(p)).join(' · ')}</p>`
-                    : ''}
             </div>
-            <div class="mp-ext-row-side">${this.extRowAction(e, instObj)}</div>
+            <div class="mp-ext-card-foot">
+                <span class="mp-ext-card-meta">${statusHtml}${statusHtml && meta ? '<span class="mp-ext-card-meta-sep">·</span>' : ''}${esc(meta)}</span>
+                <div class="mp-ext-card-action">${this.extRowAction(e, instObj)}</div>
+            </div>
         </div>`;
     }
 

@@ -234,7 +234,7 @@ export class MpPluginActionsMethods {
     // Rebuild just one card after install/uninstall — a full grid
     // re-render made the whole page visibly refresh on every action.
     refreshExtCard(id) {
-        const card = document.querySelector(`.mp-ext-row[data-ext-id="${CSS.escape(id)}"]`);
+        const card = document.querySelector(`.mp-ext-card[data-ext-id="${CSS.escape(id)}"]`);
         if (!card) { if (this.extDetailId) this.render(); return; }
         const e = this.findExtEntry(id);
         if (e) card.outerHTML = this.pluginCardHTML(e);
@@ -247,7 +247,7 @@ export class MpPluginActionsMethods {
     // the switch used to rebuild the whole grid (the visible "page
     // refresh" on every click).
     patchExtCard(id) {
-        const card = document.querySelector(`.mp-ext-row[data-ext-id="${CSS.escape(id)}"]`);
+        const card = document.querySelector(`.mp-ext-card[data-ext-id="${CSS.escape(id)}"]`);
         if (!card) { if (this.extDetailId) this.render(); return; }
         const p = this.plugins;
         const inst = (p.connectors || []).find(c => c.id === id)
@@ -263,7 +263,7 @@ export class MpPluginActionsMethods {
         }
         const e = (p.catalog || []).find(c => c.id === id)
             || this.installedOnlyEntries().find(c => c.id === id);
-        const tag = card.querySelector('.mp-ext-tags .mp-ext-status');
+        const tag = card.querySelector('.mp-ext-card-meta .mp-ext-status');
         if (tag && e) {
             const html = this.extStatusTag(e, inst);
             if (html) {
