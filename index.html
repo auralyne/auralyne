@@ -62,6 +62,28 @@
             if (theme.endsWith('-plain')) theme = theme.replace('-plain', '-nature');
             document.documentElement.dataset.theme = theme;
 
+            // Wildlife accent before first paint: the theme's --accent
+            // default is a sage green, so without this every accent-tinted
+            // halo/glow paints green for a frame until JS applies the
+            // species color. Mirrors SPECIES + applyWildlifeAccent in
+            // src/decor/wildlife/species.js — keep both maps in sync.
+            (function () {
+                var ACCENTS = {
+                    butterflies: '#3287ff', koi: '#f4c42c', dragonflies: '#32dc78',
+                    frogs: '#68b84c', jellyfish: '#e838b6', cranes: '#de2a2a',
+                    crabs: '#cc5234'
+                };
+                var sp = null;
+                try { sp = localStorage.getItem('auralyne_wildlife'); } catch (e) { /* noop */ }
+                if (sp === 'off') return; // theme default, no override
+                var accent = ACCENTS[sp] || ACCENTS.butterflies;
+                var n = parseInt(accent.slice(1), 16);
+                var subtleAlpha = String(theme).indexOf('light') === 0 ? 0.20 : 0.15;
+                document.documentElement.style.setProperty('--accent', accent);
+                document.documentElement.style.setProperty('--accent-subtle',
+                    'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + subtleAlpha + ')');
+            })();
+
             // First-run detection: the done flag doubles as the
             // "already installed" marker. When it's absent the wizard
             // will own the screen — hide the app shell from the very

@@ -283,7 +283,9 @@ export class PasteSkillsMethods {
             mention.contentEditable = 'false';
             mention.dataset.skillId = s.id;
             mention.title = s.description || s.id;
-            mention.textContent = s.name || s.id;
+            // Leading "/" marks it as an invoked command — a bare name
+            // read as plain text and users couldn't tell it was a skill.
+            mention.textContent = `/${s.name || s.id}`;
             frag.appendChild(mention);
         });
         input.insertBefore(frag, input.firstChild);
@@ -423,7 +425,11 @@ export class PasteSkillsMethods {
         const skill = catalog.find(s => s.id === skillId);
         if (input && ctx) {
             // Remove the "/query" token, keep the rest of the draft.
-            input.value = input.value.slice(0, ctx.start) + input.value.slice(ctx.end);
+            // "… /cmd …" would leave a doubled space — collapse it.
+            const before = input.value.slice(0, ctx.start);
+            let after = input.value.slice(ctx.end);
+            if (/\s$/.test(before) && /^\s/.test(after)) after = after.replace(/^\s/, '');
+            input.value = before + after;
             input.focus();
             input.selectionStart = input.selectionEnd = ctx.start;
             this.autoResizeMessageInput();
