@@ -648,9 +648,14 @@ html[data-theme="light-plain"] .gpu-vram-bar {
    pixel preview (generated from the animal samplers — no image assets). */
 .wildlife-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    /* 8 cards (Off + 7 species) in exactly 2 rows of 4 — auto-fill used
+       to leave the last species orphaned on its own line. */
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     margin-top: 8px;
+}
+@media (max-width: 560px) {
+    .wildlife-grid { grid-template-columns: repeat(2, 1fr); }
 }
 .wildlife-card {
     position: relative;
