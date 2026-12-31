@@ -71,7 +71,7 @@ export function topRecommended(discover) {
     const OFFICIAL_PUBS = new Set([
         'unsloth', 'unslothai',
     ]);
-    const COMMUNITY_NAME = /uncensored|abliterated|heretic|nsfw|roleplay|\brp\b|fable|fusion|brilliance|meromero|euryale|stheno|noromaid|orthia|humanlike|defiance|hivemind|orcarouter|dolphin|jailbreak|venice|parable|cold-fusion|twin-turbo|jumbo|dwarfstar|abliterated/i;
+    const COMMUNITY_NAME = /uncensored|abliterated|heretic|nsfw|roleplay|\brp\b|fable|fusion|brilliance|meromero|euryale|stheno|noromaid|orthia|humanlike|defiance|defiant|hivemind|orcarouter|dolphin|jailbreak|venice|parable|cold-fusion|twin-turbo|jumbo|dwarfstar|dark-champion|neo-max|neo-coder|neo-imatrix|\bmtp\b|\bturbo\b/i;
     const pubKey = (p) => (p || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     const isOfficialModel = (m) => {
         if (!m) return false;

@@ -84,13 +84,35 @@ const OLD_GEN_NEEDLES: &[&str] = &[
     // 27B → Qwen3.8-27B. Sizes without a successor (122B, smalls) are
     // only gently aged below — they stay reachable.
     "qwen3.5-35b", "qwen3.6-35b", "qwen3.5-27b", "qwen3.6-27b",
+    // Dedicated coders of the previous generation — Qwen3-Coder /
+    // Devstral / Codestral successors exist.
+    "qwen2.5-coder", "deepseek-coder", "codestral", "codellama",
+    "codegemma", "starcoder", "deepseek-r1-distill",
 ];
 
 /// Still-capable but superseded lines — gentle nudge so fresh
 /// releases (Qwen3.8/4, Gemma-4, Llama-4…) win ties.
 const AGING_NEEDLES: &[&str] = &[
-    "qwen2.5", "qwen2-5", "llama-3.1", "gemma-3", "phi-4-mini",
+    "qwen2.5", "qwen2-5", "llama-3.1", "gemma-3", "phi-4",
     "qwen3.5", "qwen3.6",
+    // Small Qwen3 sizes superseded by the 3.8/4 line — the bigger
+    // Qwen3 entries (14B/30B-A3B/Next) stay untouched.
+    "qwen3-4b", "qwen3-8b",
+    // Granite 4.0/4.1 → 4.2 is current.
+    "granite-4.0", "granite-4.1", "granite-3",
+];
+
+/// Community merges & uncensored variants (DavidAU "NEO-MAX-MTP",
+/// abliterated/heretic fine-tunes, fusion merges…). Legitimate
+/// downloads, but they must not outrank official releases — heavy
+/// penalty, matching the JS-side COMMUNITY_NAME filter.
+const COMMUNITY_NEEDLES: &[&str] = &[
+    "uncensored", "abliterated", "heretic", "nsfw",
+    "turbo-brilliance", "brilliance", "cold-fusion", "jumbo-fusion",
+    "twin-turbo", "fusion-", "-fusion", "fable", "defiant",
+    "dark-champion", "whiterabbitneo", "neo-max", "neo-coder",
+    "neo-imatrix", "dolphin-", "venice", "roleplay", "harem",
+    "samantha", "mytho", "eq-bench", "stheno", "euryale", "noromaid",
 ];
 
 /// Days since `last_modified` ("YYYY-MM-DD" or RFC3339), if parseable.
@@ -299,11 +321,15 @@ fn evaluate(model: &MarketplaceModel) -> (f64, Vec<String>) {
         score *= 0.92;
     }
 
-    // Community fine-tunes (uncensored/abliterated/heretic merges) are
-    // legitimate but rarely the best "known model" pick — nudge them
-    // below mainstream releases of similar score.
-    if ["uncensored", "abliterated", "heretic", "nsfw"].iter().any(|k| nl.contains(k)) {
-        score *= 0.85;
+    // Community fine-tunes/merges (uncensored/abliterated/heretic/
+    // fusion/NEO-MAX…) are legitimate but rarely the best pick —
+    // halve their score so official releases win the top slots.
+    // "-MTP" suffixes mark speculative-decoding merge variants too.
+    let community = COMMUNITY_NEEDLES.iter().any(|k| nl.contains(k))
+        || nl.split(|c: char| !c.is_ascii_alphanumeric())
+            .any(|t| t == "mtp" || t == "turbo");
+    if community {
+        score *= 0.5;
         reasons.push("Variante communautaire".into());
     }
 
