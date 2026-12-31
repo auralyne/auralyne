@@ -542,10 +542,15 @@ export class MarketplacePanel {
     // ---------- favorites ----------
 
     async toggleFavorite(model, quant) {
-        const before = this.favorites.length;
-        this.favorites = await marketplaceService.toggleFavorite(this.favorites, model, quant);
-        if (this.favorites.length === before) {
-            // removed
+        try {
+            const before = this.favorites.length;
+            this.favorites = await marketplaceService.toggleFavorite(this.favorites, model, quant);
+            if (this.favorites.length === before) {
+                // removed
+            }
+        } catch (e) {
+            console.error('[Marketplace] favorite toggle failed:', e);
+            notifications.error({ title: t('Favorite'), description: String(e?.message || e) });
         }
         this.render();
     }

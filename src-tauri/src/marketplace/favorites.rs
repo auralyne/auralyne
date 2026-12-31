@@ -12,6 +12,8 @@ pub struct Favorite {
     pub id: String,
     pub name: String,
     pub source: String, // "catalog" | "huggingface"
+    /// Server-stamped on add — the frontend does not send it.
+    #[serde(default)]
     pub added_at: String,
     /// Optional pinned quantization name.
     #[serde(default)]
