@@ -1,15 +1,22 @@
 /* ===== Settings category nav + search =====
-   The nav is an independent panel docked in the left margin of the
-   settings page; the content column centers itself in the remaining
-   space, so the page reads as [nav | centered settings]. */
+   The nav lives inside the left margin of the settings page, glued to
+   the right edge of that margin (just left of the content). A symmetric
+   ::after spacer (same width as nav + gap) keeps the CONTENT column
+   centered on the full page width while the nav occupies margin space —
+   the nav never pushes the content sideways. */
 .settings-layout {
     display: flex;
     gap: 40px;
     align-items: flex-start;
-    /* Center the whole [nav | content] block: the nav stops hugging the
-       left edge and sits right next to the content column, with the
-       leftover space split evenly on both sides. */
     justify-content: center;
+    position: relative;
+}
+
+.settings-layout::after {
+    content: "";
+    /* 216px = nav width; the flex gap supplies the same 40px on both
+       sides, so [nav+gap] and [gap+spacer] are symmetric. */
+    flex: 0 0 216px;
 }
 
 .settings-main-col {
@@ -161,12 +168,9 @@
     100% { box-shadow: 0 0 0 2px transparent; }
 }
 
-/* The content column centers in the space right of the nav — its center
-   sits 128px right of the page center ((216 nav + 40 gap) / 2). Shift the
-   header title by the same amount so title and content stay aligned. */
-.settings-page:has(.settings-layout) .settings-header-text {
-    padding-left: 256px;
-}
+/* The content column is centered on the full page width (the ::after
+   spacer balances the nav), so the centered header title already aligns
+   with it — no shift needed. */
 
 /* Scroll anchors land below nothing (side nav) — small breathing room */
 .settings-section,
@@ -207,12 +211,12 @@
         flex-shrink: 0;
     }
 
+    .settings-layout::after {
+        display: none;
+    }
+
     .settings-search-wrap {
         flex: 1;
         min-width: 160px;
-    }
-
-    .settings-page:has(.settings-layout) .settings-header-text {
-        padding-left: 0;
     }
 }

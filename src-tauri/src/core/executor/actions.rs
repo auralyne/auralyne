@@ -780,18 +780,9 @@ impl ToolExecutor {
         let limit = args.get("limit").and_then(|v| v.as_u64()).map(|v| v as usize);
         let mut out = crate::mcp::meta::search(query, limit).await;
         // Tag each result with the skill(s) that teach driving that
-        // connector, and auto-install matching catalog playbooks so the
-        // model can actually read them.
+        // connector — catalog playbooks install only on explicit user
+        // action, never automatically.
         if let Some(results) = out.get_mut("results").and_then(|r| r.as_array_mut()) {
-            let mut ids: Vec<String> = Vec::new();
-            for r in results.iter() {
-                if let Some(id) = r.get("id").and_then(|v| v.as_str()) {
-                    if !ids.iter().any(|x| x == id) {
-                        ids.push(id.to_string());
-                    }
-                }
-            }
-            self.ensure_connector_skills(&ids).await;
             for r in results.iter_mut() {
                 if let Some(id) = r.get("id").and_then(|v| v.as_str()).map(str::to_string) {
                     let skills = crate::skills::SkillManager::global()
@@ -814,7 +805,6 @@ impl ToolExecutor {
             .and_then(|v| v.as_str())
             .ok_or_else(|| anyhow::anyhow!("Missing or invalid connector"))?;
         let tool = args.get("tool").and_then(|v| v.as_str());
-        self.ensure_connector_skills(&[connector.to_string()]).await;
         let out = crate::mcp::meta::describe(connector, tool).await?;
         let mut text = serde_json::to_string_pretty(&out).unwrap_or_else(|_| out.to_string());
         if let Some(hint) = self.mcp_skill_hint(connector) {
@@ -905,7 +895,6 @@ impl ToolExecutor {
                 }
             }
         }
-        self.ensure_connector_skills(&[connector.to_string()]).await;
         let result = crate::mcp::meta::call(connector, tool, &arguments, conv_id).await;
         // Local models often emit malformed Python into execute_*_code
         // tools (merged statements, wrong bpy API names, bad casing).
@@ -1156,55 +1145,6 @@ impl ToolExecutor {
             connector_id,
             ids.join(", ")
         ))
-    }
-
-    /// Auto-install skills-catalog playbooks matching the given MCP
-    /// connectors (tag/id match), once per connector per session, so the
-    /// hints above always point at something readable. Bundled skills
-    /// (e.g. blender-mcp) need no install and match directly.
-    async fn ensure_connector_skills(&self, connector_ids: &[String]) {
-        use std::collections::HashSet;
-        use std::sync::{Mutex, OnceLock};
-        static ATTEMPTED: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
-        let attempted = ATTEMPTED.get_or_init(|| Mutex::new(HashSet::new()));
-        let cat = crate::skills::catalog::SkillsCatalog::global();
-        let mgr = crate::skills::SkillManager::global();
-        let (entries, _) = cat.load().await;
-        if entries.is_empty() {
-            return;
-        }
-        let mut installed: HashSet<String> = mgr
-            .list_summaries(self.db.as_ref())
-            .map(|v| v.into_iter().map(|s| s.id).collect())
-            .unwrap_or_default();
-        for cid in connector_ids {
-            let cid_l = cid.trim().to_lowercase();
-            if cid_l.is_empty() {
-                continue;
-            }
-            {
-                let mut guard = attempted.lock().unwrap();
-                if !guard.insert(cid_l.clone()) {
-                    continue;
-                }
-            }
-            let mut done = 0;
-            for e in entries.iter() {
-                if done >= 2 {
-                    break;
-                }
-                if installed.contains(&e.id) {
-                    continue;
-                }
-                if !crate::skills::tools::connector_skill_match(&e.id, &e.tags, &cid_l) {
-                    continue;
-                }
-                if cat.install(mgr, self.db.as_ref(), &e.id, false).await.is_ok() {
-                    installed.insert(e.id.clone());
-                    done += 1;
-                }
-            }
-        }
     }
 
     /// `search_tools` — discover REAL registered tools that are not in

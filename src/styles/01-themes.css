@@ -250,10 +250,7 @@ html[data-theme="light-plain"] .message-content .inline-code {
     color: var(--text-primary);
 }
 
-/* Nav icons are white PNG glyphs — invert them for light surfaces.
-   The Extensions icon is an inline SVG stroked with currentColor, which
-   already adapts to the theme — inverting it too would make it invisible.
-   Specificity beats the rail drop-shadow rule. */
+/* Nav icons are white glyph PNGs — invert them for light surfaces. */
 html[data-theme="light-nature"] .sidebar .nav-icon:not(.nav-icon-vector),
 html[data-theme="light-plain"] .sidebar .nav-icon:not(.nav-icon-vector),
 html[data-theme="light-nature"] .workspace-icon,
