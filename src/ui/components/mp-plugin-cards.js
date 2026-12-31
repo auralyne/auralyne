@@ -240,9 +240,6 @@ export class MpPluginCardsMethods {
                         <span class="mp-ext-kind k-${esc(e.kind)}">${kindLabel}</span>
                     </div>
                     <p class="mp-ext-card-desc">${esc(e.description || '')}</p>
-                    ${e.kind === 'extension' && (e.permissions || []).length
-                        ? `<p class="mp-ext-card-desc mp-ext-perms">${t('Permissions')}: ${e.permissions.map(p => esc(p)).join(' · ')}</p>`
-                        : ''}
                 </div>
             </div>
             <div class="mp-ext-card-foot">

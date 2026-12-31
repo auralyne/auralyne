@@ -297,8 +297,6 @@ export class MpPluginDetailMethods {
             e.source_label ? esc(e.source_label) : '',
             est ? `≈ +${this.fmtTokens(est)} ${t('tokens')}/msg` : '',
         ].filter(Boolean).join(' · ');
-        const permList = (e.permissions || []).length
-            ? `<div class="mp-ext-detail-block"><h4>${t('Permissions')}</h4><p>${e.permissions.map(x => esc(x)).join(' · ')}</p></div>` : '';
         const toolsBlock = tools.length
             ? `<div class="mp-ext-detail-block"><h4>${t('Tools')} (${tools.length})</h4>
                 <div class="mp-ext-detail-tools">${tools.map(tl => `<span class="mp-chip">${esc(tl?.name || tl)}</span>`).join('')}</div></div>` : '';
@@ -322,7 +320,7 @@ export class MpPluginDetailMethods {
                 ${this.extStatusTag(e, instObj) ? `<div class="mp-ext-detail-status">${this.extStatusTag(e, instObj)}</div>` : ''}
                 <div class="mp-detail-body">
                     <div class="mp-ext-detail-block"><h4>${t('About')}</h4><p>${esc(e.description || '—')}</p></div>
-                    ${permList}${toolsBlock}${subBlock}${depsBlock}
+                    ${toolsBlock}${subBlock}${depsBlock}
                     ${e.website ? `<div class="mp-ext-detail-block"><h4>${t('Links')}</h4><p><a class="mp-link" href="${esc(e.website)}" target="_blank" rel="noopener">${esc(e.website)} ${icon('arrowUpRight')}</a></p></div>` : ''}
                 </div>
                 <div class="mp-detail-foot mp-ext-detail-foot">
