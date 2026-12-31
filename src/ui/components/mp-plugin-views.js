@@ -39,6 +39,10 @@ import logoCanva from '../../assets/marketplace/icons/canva.svg';
 import logoFilesystem from '../../assets/marketplace/icons/filesystem.svg';
 import logoHealth from '../../assets/marketplace/icons/health.png';
 
+// First-party entries pinned at the top of the Extensions grid for
+// users who never downloaded anything.
+const OFFICIAL_IDS = ['auralyne-freefall', 'rea'];
+
 export class MpPluginViewsMethods {
     pluginBrowseHTML() {
         const p = this.plugins;
@@ -73,13 +77,21 @@ export class MpPluginViewsMethods {
         } else if (!q && f === 'all') {
             // Catalog hierarchy: live connectors first, then available
             // integrations, installed skills, and the discovery pool.
+            // Brand-new users (nothing ever downloaded/installed) get
+            // the two official packs pinned in their own section.
+            const official = this.isNewUser()
+                ? entries.filter(e => OFFICIAL_IDS.includes(e.id))
+                : [];
+            const rest = official.length
+                ? entries.filter(e => !OFFICIAL_IDS.includes(e.id))
+                : entries;
             const isConnector = e => e.kind === 'mcp' || e.kind === 'extension';
             const installed = e => this.extIsInstalled(e);
             const groups = [
-                { label: 'Connected integrations', items: entries.filter(e => installed(e) && isConnector(e)) },
-                { label: 'Available integrations', items: entries.filter(e => !installed(e) && e.kind !== 'skill') },
-                { label: null, items: entries.filter(e => installed(e) && !isConnector(e)) },
-                { label: 'Discover more', items: entries.filter(e => !installed(e) && e.kind === 'skill') },
+                { label: 'Connected integrations', items: rest.filter(e => installed(e) && isConnector(e)) },
+                { label: 'Available integrations', items: rest.filter(e => !installed(e) && e.kind !== 'skill') },
+                { label: null, items: rest.filter(e => installed(e) && !isConnector(e)) },
+                { label: 'Discover more', items: rest.filter(e => !installed(e) && e.kind === 'skill') },
             ];
             const sections = groups
                 .filter(g => g.items.length)
@@ -87,7 +99,11 @@ export class MpPluginViewsMethods {
                     label: g.label || (g.items.every(e => e.kind === 'skill') ? 'Installed Skills' : 'Installed'),
                     items: g.items,
                 }));
-            listHTML = sections.map(s => `<section class="mp-ext-sec">
+            const officialSec = official.length ? `<section class="mp-ext-sec">
+                <h3 class="mp-ext-sec-title">${esc(t('Official'))}<span class="mp-ext-sec-count">${official.length}</span></h3>
+                <div class="mp-ext-list">${official.map(e => this.pluginCardHTML(e)).join('')}</div>
+            </section>` : '';
+            listHTML = officialSec + sections.map(s => `<section class="mp-ext-sec">
                 <h3 class="mp-ext-sec-title">${esc(t(s.label))}<span class="mp-ext-sec-count">${s.items.length}</span></h3>
                 <div class="mp-ext-list">${s.items.map(e => this.pluginCardHTML(e)).join('')}</div>
             </section>`).join('');
@@ -131,6 +147,26 @@ export class MpPluginViewsMethods {
         // Single management surface: everything lives on the extensions
         // grid — no per-kind drill-down panels.
         return this.pluginBrowseHTML();
+    }
+
+    // "Nothing ever downloaded": no local models and no user-installed
+    // packs/extensions. Auto-provisioned MCP connectors and builtin
+    // skills don't count — they aren't user downloads.
+    isNewUser() {
+        if ((this.installedModels || []).length > 0) return false;
+        return ![...this.mergedCatalog(), ...this.installedOnlyEntries()]
+            .some(e => (e.kind === 'extension' || e.kind === 'pack') && this.extIsInstalled(e));
+    }
+
+    // Re-render only the extensions view body — a full render() rebuilds
+    // the whole marketplace DOM and flashes the page on every chip click.
+    patchPluginsView() {
+        const main = document.getElementById('mp-view-body');
+        if (!main || this.libraryPage !== 'plugins') return;
+        this._withFocusPreserved(() => {
+            main.innerHTML = `<div class="mp-view mp-lib">${this.pluginsHTML()}</div>`;
+        });
+        this.resolveMediaImages(main);
     }
 
     // ----- tools -----

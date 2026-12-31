@@ -243,6 +243,9 @@ export class MpLibraryMethods {
             try { p.skillsCatalog = await tauriClient.skillsCatalogList(); }
             catch (e) { p.skillsCatalog = p.skillsCatalog || []; }
         })());
+        // Installed-model scan feeds the "new user" check that pins the
+        // official packs — only fetched while the list is empty.
+        if (!this.installedModels?.length) jobs.push(this.loadInstalledModels());
         if (!jobs.length) return;
         p.loading = true; p.error = null;
         await Promise.all(jobs);

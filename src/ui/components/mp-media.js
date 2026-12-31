@@ -123,6 +123,11 @@ export class MpMediaMethods {
 
     pluginArtHTML(entry) {
         const id = entry.id || '';
+        // Official Auralyne entries carry the "auralyne" logo marker —
+        // resolved to the bundled app logo for every kind.
+        if (entry.logo === 'auralyne') {
+            return `<div class="mp-ext-ic mp-ext-ic-logo"><img src="/auralyne-logo.png" alt="" loading="lazy" draggable="false"></div>`;
+        }
         // Only real MCP integrations keep brand artwork — skills catalog
         // "logos" are generated letter avatars, so every non-MCP entry
         // gets a Lucide category icon instead.

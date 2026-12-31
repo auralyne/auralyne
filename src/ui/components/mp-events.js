@@ -206,8 +206,8 @@ export class MpEventsMethods {
                 case 'ext-detail-close':
                     if (!el.classList.contains('mp-overlay') || e.target === el) this.closeExtDetail();
                     break;
-                case 'ext-kind': this.plugins.filter = el.dataset.kind; this.plugins.skillCat = ''; this.render(); break;
-                case 'ext-cat': this.plugins.skillCat = el.dataset.cat || ''; this.render(); break;
+                case 'ext-kind': this.plugins.filter = el.dataset.kind; this.plugins.skillCat = ''; this.patchPluginsView(); break;
+                case 'ext-cat': this.plugins.skillCat = el.dataset.cat || ''; this.patchPluginsView(); break;
                 case 'tool-import-file': this.pickPluginSource('tool'); break;
                 case 'tool-import-folder': this.pickPluginSource('tool'); break;
                 case 'pack-import-file': this.pickPluginSource('pack'); break;
@@ -260,11 +260,7 @@ export class MpEventsMethods {
                 }, 250);
             } else if (e.target.id === 'mp-ext-search') {
                 this.plugins.query = e.target.value;
-                const main = document.getElementById('mp-view-body');
-                if (main && this.libraryPage === 'plugins') {
-                    this._withFocusPreserved(() => { main.innerHTML = `<div class="mp-view mp-lib">${this.pluginsHTML()}</div>`; });
-                    this.resolveMediaImages(main);
-                }
+                this.patchPluginsView();
             } else if (e.target.id === 'mp-import-name') {
                 this.importState.customName = e.target.value;
             } else if (e.target.id === 'mp-import-target') {
