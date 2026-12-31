@@ -689,9 +689,16 @@ body {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-.sidebar-toggle svg {
+.sidebar-toggle-icon {
     width: 23px;
     height: 23px;
+    object-fit: contain;
+    /* Compensate for the PNG no longer following `color` on hover. */
+    transition: filter 0.2s ease;
+}
+
+.sidebar-toggle:hover .sidebar-toggle-icon {
+    filter: brightness(1.3);
 }
 
 .sidebar-toggle:hover {

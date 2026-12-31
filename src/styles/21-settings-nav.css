@@ -1,9 +1,9 @@
 /* ===== Settings category nav + search =====
-   The nav lives inside the left margin of the settings page, glued to
-   the right edge of that margin (just left of the content). A symmetric
-   ::after spacer (same width as nav + gap) keeps the CONTENT column
-   centered on the full page width while the nav occupies margin space —
-   the nav never pushes the content sideways. */
+   The nav lives inside the left margin of the settings page, shifted
+   right of the margin's left edge and just left of the content. A
+   symmetric ::after spacer (nav width + shift) keeps the CONTENT
+   column centered on the full page width while the nav occupies
+   margin space — the nav never pushes the content sideways. */
 .settings-layout {
     display: flex;
     gap: 40px;
@@ -14,9 +14,11 @@
 
 .settings-layout::after {
     content: "";
-    /* 216px = nav width; the flex gap supplies the same 40px on both
-       sides, so [nav+gap] and [gap+spacer] are symmetric. */
-    flex: 0 0 216px;
+    /* 248px = 216px nav + 32px nav margin-left; the flex gap supplies
+       the same 40px on both sides, so [nav+margin+gap] and
+       [gap+spacer] stay symmetric and the content column remains
+       centered on the full page width. */
+    flex: 0 0 248px;
 }
 
 .settings-main-col {
@@ -33,6 +35,8 @@
     position: sticky;
     top: 8px;
     flex: 0 0 216px;
+    /* Pull the nav off the far-left edge of the page margin. */
+    margin-left: 32px;
     display: flex;
     flex-direction: column;
     gap: 16px;

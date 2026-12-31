@@ -116,11 +116,9 @@
             </script>
 
             <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar" data-i18n-title>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="12" x2="21" y2="12"/>
-                    <line x1="3" y1="6" x2="21" y2="6"/>
-                    <line x1="3" y1="18" x2="21" y2="18"/>
-                </svg>
+                <!-- Raster PNG like the nav icons: vector strokes shimmer
+                     while the sidebar width transition repaints the layer. -->
+                <img src="/src/assets/sidebar-toggle.png" alt="" class="sidebar-toggle-icon" draggable="false">
             </button>
             
             <nav class="sidebar-nav">
