@@ -266,12 +266,12 @@ export class MpPluginDetailMethods {
 
     openExtDetail(id) {
         this.extDetailId = id;
-        this.render();
+        this.renderOverlays();
     }
 
     closeExtDetail() {
         this.extDetailId = null;
-        this.render();
+        this.renderOverlays();
     }
 
     // Full extension panel: description, metadata, permissions, MCP

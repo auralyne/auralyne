@@ -65,7 +65,7 @@ export class MpDetailMethods {
                 <div class="mp-detail-foot">
                     <button class="mp-icon-btn ${marketplaceService.isFavorite(this.favorites, m) ? 'fav' : ''}" data-action="fav" data-model-id="${esc(m.id)}">${icon('star')} Favori</button>
                     <button class="mp-btn mp-btn-ghost" data-action="compare" data-model-id="${esc(m.id)}">${t('Compare')}</button>
-                    ${m.installed_file ? `<button class="mp-btn mp-btn-ghost" data-action="model-license" data-model="${esc(m.name)}">${t('License')}</button>
+                    ${m.installed_file ? `<button class="mp-btn mp-btn-ghost" data-action="model-license" data-model="${esc(m.name)}" data-repo="${esc(m.repo_id || '')}">${t('License')}</button>
                     <button class="mp-btn mp-btn-ghost" data-action="model-stats" data-model="${esc(String(m.installed_file).split(/[\\/]/).pop())}">${t('Stats')}</button>
                     <button class="mp-btn mp-btn-ghost" data-action="model-settings" data-model="${esc(String(m.installed_file).split(/[\\/]/).pop())}">${t('Settings')}</button>` : ''}
                     ${m.website ? `<a class="mp-link" href="${esc(m.website)}" target="_blank" rel="noopener">Source ${icon('arrowUpRight')}</a>` : ''}
@@ -187,16 +187,16 @@ export class MpDetailMethods {
         </div>`;
     }
 
-    async showModelLicense(modelName) {
+    async showModelLicense(modelName, repoId) {
         this.infoOverlay = { title: t('License'), loading: true, text: '', error: null };
-        this.render();
+        this.renderOverlays();
         try {
-            const text = await marketplaceService.modelLicense(modelName);
+            const text = await marketplaceService.modelLicense(modelName, repoId || null);
             this.infoOverlay = { title: `${t('License')} — ${modelName}`, loading: false, text, error: null };
         } catch (e) {
             this.infoOverlay = { title: t('License'), loading: false, text: '', error: e?.message || String(e) };
         }
-        this.render();
+        this.renderOverlays();
     }
 
     /// Jump to the per-model inference settings — works without the model
@@ -213,7 +213,7 @@ export class MpDetailMethods {
 
     async showModelStats(modelName) {
         this.infoOverlay = { title: t('Inference stats'), loading: true, text: '', error: null };
-        this.render();
+        this.renderOverlays();
         try {
             const s = await marketplaceService.modelMetrics(modelName);
             const lines = [
@@ -229,7 +229,7 @@ export class MpDetailMethods {
         } catch (e) {
             this.infoOverlay = { title: t('Inference stats'), loading: false, text: '', error: e?.message || String(e) };
         }
-        this.render();
+        this.renderOverlays();
     }
 
     // ---------- events binding ----------

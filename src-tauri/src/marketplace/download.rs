@@ -464,7 +464,7 @@ async fn download_one_file<R: tauri::Runtime>(
 }
 
 /// License file candidates tried at the repo root, in order.
-const LICENSE_CANDIDATES: &[&str] = &[
+pub(crate) const LICENSE_CANDIDATES: &[&str] = &[
     "LICENSE", "LICENSE.txt", "LICENSE.md", "LICENCE", "LICENCE.txt",
     "COPYING", "COPYING.txt", "NOTICE", "NOTICE.txt",
 ];

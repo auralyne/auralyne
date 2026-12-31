@@ -82,23 +82,50 @@ pub(crate) async fn models_dir_of(state: &State<'_, AppState>) -> PathBuf {
     state.models_dir.lock().await.clone()
 }
 
-/// License text downloaded alongside an installed model
-/// (`models/licenses/{model}.txt`). Returns the raw file content.
+/// License text downloaded alongside an installed model. Licenses land
+/// either in `models/licenses/` or inside each per-model subdir
+/// (`models/{slug}/licenses/`) depending on the download path — both
+/// are scanned. When nothing is stored locally, the repo's LICENSE is
+/// fetched from Hugging Face on demand (covers models installed before
+/// license fetching existed). Returns the raw file content.
 #[tauri::command]
-pub async fn mp_model_license(state: State<'_, AppState>, model_name: String) -> Result<String, String> {
-    let dir = models_dir_of(&state).await.join("licenses");
+pub async fn mp_model_license(
+    state: State<'_, AppState>,
+    model_name: String,
+    repo_id: Option<String>,
+) -> Result<String, String> {
+    let models_dir = models_dir_of(&state).await;
     let slug: String = model_name.chars()
         .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' })
         .take(80).collect();
-    let mut candidates = vec![dir.join(format!("{}.txt", slug))];
-    // Installed GGUF names carry quant/size suffixes the download slug may
-    // not — fall back to a prefix scan on the licenses folder.
-    if let Ok(rd) = std::fs::read_dir(&dir) {
-        let lower = slug.to_lowercase();
+    let lower = slug.to_lowercase();
+
+    let mut license_dirs = vec![models_dir.join("licenses")];
+    if let Ok(rd) = std::fs::read_dir(&models_dir) {
         for e in rd.flatten() {
-            let name = e.file_name().to_string_lossy().to_lowercase();
-            if name.starts_with(&format!("{}.", lower)) || lower.starts_with(name.trim_end_matches(".txt")) {
-                candidates.push(e.path());
+            let p = e.path();
+            if p.is_dir() {
+                license_dirs.push(p.join("licenses"));
+            }
+        }
+    }
+    let mut candidates = Vec::new();
+    for dir in &license_dirs {
+        candidates.push(dir.join(format!("{}.txt", slug)));
+        // Installed GGUF names carry quant/size suffixes the download
+        // slug may not — fall back to a fuzzy scan on licenses folders.
+        if let Ok(rd) = std::fs::read_dir(dir) {
+            for e in rd.flatten() {
+                let name = e.file_name().to_string_lossy().to_lowercase();
+                let stem = name.trim_end_matches(".txt");
+                let fuzzy = stem.len() >= 8 && (stem.contains(&lower) || lower.contains(stem));
+                if stem == lower
+                    || name.starts_with(&format!("{}.", lower))
+                    || lower.starts_with(stem)
+                    || fuzzy
+                {
+                    candidates.push(e.path());
+                }
             }
         }
     }
@@ -109,7 +136,60 @@ pub async fn mp_model_license(state: State<'_, AppState>, model_name: String) ->
             }
         }
     }
+
+    if let Some(repo) = repo_id.map(|r| r.trim().to_string()).filter(|r| !r.is_empty()) {
+        if let Some(text) = fetch_hf_license(&state, &models_dir, &repo, &slug).await {
+            return Ok(text);
+        }
+    }
     Err("No license file found for this model".into())
+}
+
+/// Fetch the repo's license file from Hugging Face and cache it under
+/// `models/licenses/`. Returns the text on success. Best-effort: every
+/// failure yields None so the caller can report "not found".
+async fn fetch_hf_license(
+    state: &State<'_, AppState>,
+    models_dir: &std::path::Path,
+    repo: &str,
+    slug: &str,
+) -> Option<String> {
+    // repo must be exactly "owner/name".
+    let mut segs = repo.split('/');
+    let (owner, name) = (segs.next()?, segs.next()?);
+    if owner.is_empty() || name.is_empty() || segs.next().is_some() {
+        return None;
+    }
+    let ep = crate::marketplace::huggingface::hf_endpoint();
+    let client = reqwest::Client::new();
+    let token = state.marketplace.hf_token();
+    for cand in crate::marketplace::download::LICENSE_CANDIDATES {
+        let url = format!("{}/{}/resolve/main/{}", ep, repo, cand);
+        let mut req = client.get(&url);
+        // Token only goes to huggingface.co itself, never to a mirror.
+        if url.starts_with("https://huggingface.co/") {
+            if let Some(tok) = &token {
+                req = req.header("Authorization", format!("Bearer {}", tok.trim()));
+            }
+        }
+        let Ok(resp) = req.send().await else { continue };
+        if !resp.status().is_success() { continue; }
+        let Ok(bytes) = resp.bytes().await else { continue };
+        if bytes.is_empty() || bytes.len() > 512 * 1024 { continue; }
+        let Ok(text) = String::from_utf8(bytes.to_vec()) else { continue };
+        if text.trim().is_empty() { continue; }
+        // Cache for next time — never fail the read on a write error.
+        let dir = models_dir.join("licenses");
+        if std::fs::create_dir_all(&dir).is_ok() {
+            let safe: String = slug.chars()
+                .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' })
+                .take(80).collect();
+            let fname = if safe.is_empty() { "model".to_string() } else { safe };
+            let _ = std::fs::write(dir.join(format!("{}.txt", fname)), &text);
+        }
+        return Some(text);
+    }
+    None
 }
 
 /// Aggregated inference metrics for an installed model — avg tokens per

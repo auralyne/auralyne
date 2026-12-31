@@ -95,8 +95,8 @@ async mpMmprojImport(path, model) {
     return await this.__TAURI__.invoke('mp_mmproj_import', { path, model });
 },
 
-async mpModelLicense(modelName) {
-    return await this.__TAURI__.invoke('mp_model_license', { modelName });
+async mpModelLicense(modelName, repoId) {
+    return await this.__TAURI__.invoke('mp_model_license', { modelName, repoId });
 },
 
 async mpModelMetrics(modelName) {

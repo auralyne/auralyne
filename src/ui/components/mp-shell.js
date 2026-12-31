@@ -60,10 +60,7 @@ export class MpShellMethods {
                 <div id="mp-view-body">${this.viewHTML()}</div>
             </main>
         </div>
-        ${this.detailHTML()}
-        ${this.extDetailHTML()}
-        ${this.compareHTML()}
-        ${this.infoOverlayHTML()}`;
+        <div id="mp-overlays">${this.detailHTML()}${this.extDetailHTML()}${this.compareHTML()}${this.infoOverlayHTML()}</div>`;
     }
 
     catalogStatusLine() {

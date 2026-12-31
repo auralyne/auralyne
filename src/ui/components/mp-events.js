@@ -113,7 +113,7 @@ export class MpEventsMethods {
                     await marketplaceService.favoriteRemove(el.dataset.id).catch(() => {});
                     this.render(); break;
                 case 'compare': { const m = findModel(); if (m) this.toggleCompare(m); break; }
-                case 'compare-close': this.compareOpen = false; this.compareSet = []; this.render(); break;
+                case 'compare-close': this.compareOpen = false; this.compareSet = []; this.renderOverlays(); break;
                 case 'quick-download': case 'dl-quant': {
                     const m = findModel();
                     const scope = el.closest('.mp-card, .mp-hero-card');
@@ -170,10 +170,10 @@ export class MpEventsMethods {
                 case 'gguf-pick-mmproj': this.pickCompanion('mmprojFile'); break;
                 case 'gguf-confirm': this.confirmImport(); break;
                 case 'gguf-cancel': this.cancelImport(); break;
-                case 'model-license': this.showModelLicense(el.dataset.model); break;
+                case 'model-license': this.showModelLicense(el.dataset.model, el.dataset.repo); break;
                 case 'model-stats': this.showModelStats(el.dataset.model); break;
                 case 'model-settings': this.openModelSettings(el.dataset.model); break;
-                case 'info-close': this.infoOverlay = null; this.render(); break;
+                case 'info-close': this.infoOverlay = null; this.renderOverlays(); break;
                 case 'gguf-cancel-overlay':
                     if (e.target === el) this.cancelImport();
                     break;

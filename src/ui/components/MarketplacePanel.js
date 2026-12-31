@@ -405,9 +405,19 @@ export class MarketplacePanel {
         this.loadCategoryModels(catId);
     }
 
+    // Overlay-only re-render: detail/compare/info/ext-detail popups live
+    // in #mp-overlays — patching just that node avoids rebuilding the
+    // whole marketplace DOM (which flashed the page on every open).
+    renderOverlays() {
+        const host = document.getElementById('mp-overlays');
+        if (!host) { this.render(); return; }
+        host.innerHTML = `${this.detailHTML()}${this.extDetailHTML()}${this.compareHTML()}${this.infoOverlayHTML()}`;
+        this.resolveMediaImages(host);
+    }
+
     async openDetail(model) {
         this.detail = { model, loading: true, error: null, tab: 'presentation' };
-        await this.render();
+        this.renderOverlays();
         try {
             // Re-fetch full detail (catalog entry may lack HF file list)
             const full = await marketplaceService.modelDetail(model.id);
@@ -415,10 +425,10 @@ export class MarketplacePanel {
         } catch (e) {
             this.detail = { model, loading: false, error: e?.message || String(e), tab: 'presentation' };
         }
-        if (this.isOpen) this.render();
+        if (this.isOpen) this.renderOverlays();
     }
 
-    closeDetail() { this.detail = null; this.render(); }
+    closeDetail() { this.detail = null; this.renderOverlays(); }
 
     // Tab switch inside the model detail overlay: patch ONLY the tab
     // body + active states in place. A full render() rebuilt the whole
@@ -646,7 +656,7 @@ export class MarketplacePanel {
         if (idx >= 0) this.compareSet.splice(idx, 1);
         else if (this.compareSet.length < 3) this.compareSet.push(model);
         this.compareOpen = this.compareSet.length >= 2;
-        this.render();
+        this.renderOverlays();
     }
 
     // ---------- render ----------
