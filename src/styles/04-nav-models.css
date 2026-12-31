@@ -532,6 +532,8 @@ body {
 .sidebar.collapsed .sidebar-toggle {
     margin-bottom: 8px;
     margin-right: 0;
+    /* Keep the 36px box: shrinking it moved the hamburger icon ~6px
+       left of its expanded position — icons must not slide on toggle. */
 }
 
 .sidebar.collapsed .sidebar-nav {
@@ -549,11 +551,14 @@ body {
 }
 
 /* Collapsed rail shows ALL five nav icons (new chat, workspace,
-   marketplace, extensions, settings) — centered like the welcome rail. */
+   marketplace, extensions, settings). Icon x-position must match the
+   expanded panel exactly (sidebar pad 16 + item pad-left 7 = 23px):
+   centering the item or using padding 10 shifted every icon ~5px. */
 .sidebar.collapsed .nav-item {
-    justify-content: center;
-    padding: 8px 10px;
-    align-self: center;
+    justify-content: flex-start;
+    padding: 8px 12px;
+    padding-left: 7px;
+    align-self: flex-start;
     margin-bottom: 0;
 }
 
