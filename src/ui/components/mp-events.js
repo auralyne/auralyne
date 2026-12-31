@@ -184,7 +184,8 @@ export class MpEventsMethods {
                 case 'ext-connect': this.connectPlugin(el.dataset.id); break;
                 case 'ext-detail': this.openExtDetail(el.dataset.id); break;
                 case 'ext-detail-close': this.closeExtDetail(); break;
-                case 'ext-kind': this.plugins.filter = el.dataset.kind; this.render(); break;
+                case 'ext-kind': this.plugins.filter = el.dataset.kind; this.plugins.skillCat = ''; this.render(); break;
+                case 'ext-cat': this.plugins.skillCat = el.dataset.cat || ''; this.render(); break;
                 case 'tool-import-file': this.pickPluginSource('tool'); break;
                 case 'tool-import-folder': this.pickPluginSource('tool'); break;
                 case 'pack-import-file': this.pickPluginSource('pack'); break;

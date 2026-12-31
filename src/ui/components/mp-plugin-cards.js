@@ -260,8 +260,12 @@ export class MpPluginCardsMethods {
         const p = this.plugins;
         const base = p.catalog || [];
         const seen = new Set(base.map(c => c.id));
+        // Ids shipped as sub-skills inside another entry's bundle — they
+        // are managed through the parent card, never listed on their own.
+        const subIds = new Set();
+        for (const s of p.skillsCatalog || []) for (const sub of s.subskills || []) subIds.add(sub);
         const skills = (p.skillsCatalog || [])
-            .filter(s => s.id && !seen.has(s.id))
+            .filter(s => s.id && !seen.has(s.id) && !subIds.has(s.id) && !s.id.includes('/'))
             .map(s => ({
                 id: s.id,
                 name: s.name || s.id,
@@ -292,9 +296,10 @@ export class MpPluginCardsMethods {
         const catIds = new Set(this.mergedCatalog().map(c => c.id));
         const out = [];
         for (const s of p.skills || []) {
-            // Core skills are NOT in the remote catalog (it only ships
-            // MCPs) — skipping them here would hide every installed
-            // skill. They render as "Built-in" cards instead.
+            // Builtin core skills and sub-skills are implementation
+            // details of their parent skill — they are not extensions
+            // and stay out of the catalog listing.
+            if (s.kind === 'core' || s.kind === 'sub') continue;
             if (catIds.has(s.id)) continue;
             out.push({ id: s.id, name: s.name || s.id, kind: 'skill', version: s.version || '', description: s.description || '', installed: true });
         }

@@ -44,11 +44,22 @@ export class MpPluginViewsMethods {
         const p = this.plugins;
         const q = (p.query || '').toLowerCase();
         const f = p.filter || 'all';
+        const cat = p.skillCat || '';
         const catalog = this.mergedCatalog();
         const installedOnly = this.installedOnlyEntries();
-        let entries = f === 'installed'
+        const kindPool = f === 'installed'
             ? installedOnly
             : [...catalog, ...installedOnly].filter(e => f === 'all' || e.kind === f);
+        // Skill category chips — only meaningful when the current kind
+        // selection actually contains categorized skills.
+        const cats = [...new Set(kindPool.filter(e => e.kind === 'skill' && e.category).map(e => e.category))].sort();
+        const catChips = cats.length > 1
+            ? [['', t('All')], ...cats.map(c => [c, c])]
+                .map(([id, label]) => `<button class="mp-ext-chip ${cat === id ? 'on' : ''}" data-action="ext-cat" data-cat="${esc(id)}">${esc(label)}</button>`).join('')
+            : '';
+        let entries = cat
+            ? kindPool.filter(e => e.kind !== 'skill' || this.skillCatMatch(e, cat))
+            : kindPool;
         if (q) entries = entries.filter(e =>
             (e.name || '').toLowerCase().includes(q) || (e.description || '').toLowerCase().includes(q) || (e.id || '').toLowerCase().includes(q));
         const chips = [['all', 'All'], ['extension', 'Agents'], ['skill', 'Skills'], ['mcp', 'MCP connectors'], ['pack', 'Packs'], ['tool', 'Tools'], ['installed', 'Installed']]
@@ -93,12 +104,12 @@ export class MpPluginViewsMethods {
             </div>
             <div class="mp-ext-toolbar">
                 <div class="mp-ext-search">${icon('search')}<input id="mp-ext-search" type="text" placeholder="${t('Search an extension…')}" value="${esc(p.query || '')}"></div>
-                <div class="mp-ext-chips">${chips}</div>
-            </div>
-            <div class="mp-ext-actions-row">
-                <button class="mp-btn mp-btn-ghost" data-action="tool-import-file">+ ${t('Tool')}</button>
-                <button class="mp-btn mp-btn-ghost" data-action="skill-import-file">+ ${t('Skill')}</button>
-                <button class="mp-btn mp-btn-ghost" data-action="pack-import-file">+ ${t('Pack')}</button>
+                <div class="mp-ext-chips">${chips}<span class="mp-ext-adds">
+                    <button class="mp-btn mp-btn-ghost mp-ext-add" data-action="tool-import-file">+ ${t('Tool')}</button>
+                    <button class="mp-btn mp-btn-ghost mp-ext-add" data-action="skill-import-file">+ ${t('Skill')}</button>
+                    <button class="mp-btn mp-btn-ghost mp-ext-add" data-action="pack-import-file">+ ${t('Pack')}</button>
+                </span></div>
+                ${catChips ? `<div class="mp-ext-chips mp-ext-cats">${catChips}</div>` : ''}
             </div>
             ${previews}
             ${p.catalog === null && !p.skills ? '<div class="mp-skeleton-block"></div>' : ''}
@@ -106,6 +117,14 @@ export class MpPluginViewsMethods {
             ${listHTML}
             <p class="mp-plugin-note" style="margin-top:14px">${t('The catalog reads')} <code>data/plugins/catalog.json</code>. ${t('A disabled MCP connector exposes no tools to the model — its tokens are no longer injected into the context.')}</p>
         </div>`;
+    }
+
+    // Category chips match a skill's `category` field first, then its
+    // tags — catalog data uses both interchangeably.
+    skillCatMatch(e, cat) {
+        const c = (cat || '').toLowerCase();
+        return (e.category || '').toLowerCase() === c
+            || (e.tags || []).some(t => String(t).toLowerCase() === c);
     }
 
     pluginsHTML() {

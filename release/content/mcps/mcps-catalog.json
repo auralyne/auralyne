@@ -6,7 +6,7 @@
    "name": "Auralyne Flow",
    "kind": "extension",
    "version": "0.1.8",
-   "description": "Desktop agent that watches your screen, understands it and acts with real mouse and keyboard input. You stay in control: any manual input pauses it instantly, Esc twice or STOP ends the session. Based on the open-source Freefall project (MIT).",
+   "description": "A desktop agent that watches your screen and acts with real mouse and keyboard — any manual input pauses it, Esc twice ends the session.",
    "author": "Auralyne",
    "website": "https://github.com/walidboulanouar/freefall",
    "permissions": [
@@ -30,7 +30,7 @@
    "name": "GitHub",
    "kind": "mcp",
    "version": "1.1.0",
-   "description": "Repositories, issues, pull requests and code search â€” official GitHub MCP server (HTTPS, OAuth or token).  Needs a GitHub account â€” one-click OAuth sign-in in the browser, or a personal access token in the connector config.",
+   "description": "Official GitHub connector — repositories, issues, pull requests and code search.",
    "author": "Auralyne",
    "logo": "https://cdn.simpleicons.org/github",
    "website": "https://github.com/features/copilot",
@@ -38,7 +38,7 @@
    "connector": {
     "id": "github",
     "name": "GitHub",
-    "description": "Repositories, issues, pull requests and code search â€” official GitHub MCP server (HTTPS, OAuth or token).",
+    "description": "Repositories, issues, pull requests and code search.",
     "enabled": true,
     "config": {
      "transport": "http",
@@ -47,37 +47,11 @@
    }
   },
   {
-   "id": "memory",
-   "name": "Memory",
-   "kind": "mcp",
-   "version": "1.0.0",
-   "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.  No prerequisites â€” works offline.",
-   "author": "Model Context Protocol",
-   "logo": "https://github.com/modelcontextprotocol.png",
-   "website": "https://github.com/modelcontextprotocol/servers",
-   "est_tokens": 800,
-   "connector": {
-    "id": "memory",
-    "name": "Memory",
-    "description": "Persistent knowledge graph: entities, relations and observations the model remembers across sessions.",
-    "enabled": false,
-    "config": {
-     "transport": "stdio",
-     "command": "npx",
-     "args": [
-      "-y",
-      "@modelcontextprotocol/server-memory"
-     ],
-     "auth_subcommand": false
-    }
-   }
-  },
-  {
    "id": "puppeteer",
    "name": "Puppeteer",
    "kind": "mcp",
    "version": "1.0.0",
-   "description": "Browser automation: navigate, screenshot, scrape and test web pages.  Needs a Chromium browser â€” downloaded automatically on first use.",
+   "description": "Browser automation — navigate, screenshot, scrape and test web pages.",
    "author": "Model Context Protocol",
    "logo": "https://cdn.simpleicons.org/puppeteer",
    "website": "https://github.com/modelcontextprotocol/servers",
@@ -85,7 +59,7 @@
    "connector": {
     "id": "puppeteer",
     "name": "Puppeteer",
-    "description": "Browser automation: navigate, screenshot, scrape and test web pages.",
+    "description": "Navigate, screenshot, scrape and test web pages.",
     "enabled": false,
     "config": {
      "transport": "stdio",
@@ -103,7 +77,7 @@
    "name": "Notion",
    "kind": "mcp",
    "version": "1.1.0",
-   "description": "Notion pages, databases and comments â€” official MCP server (HTTPS, OAuth).  Needs a Notion account â€” OAuth sign-in opens in the browser on Connect.",
+   "description": "Official Notion connector — pages, databases and comments.",
    "author": "Auralyne",
    "logo": "https://cdn.simpleicons.org/notion",
    "website": "https://www.notion.so/product",
@@ -111,7 +85,7 @@
    "connector": {
     "id": "notion",
     "name": "Notion",
-    "description": "Notion pages, databases and comments â€” official MCP server (HTTPS, OAuth).",
+    "description": "Pages, databases and comments.",
     "enabled": true,
     "config": {
      "transport": "http",
@@ -124,7 +98,7 @@
    "name": "Dropbox",
    "kind": "mcp",
    "version": "1.1.0",
-   "description": "Dropbox files and folders â€” official MCP server (beta), HTTPS + OAuth.  Needs a Dropbox account â€” OAuth sign-in opens in the browser on Connect.",
+   "description": "Official Dropbox connector — your files and folders.",
    "author": "Auralyne",
    "logo": "https://cdn.simpleicons.org/dropbox",
    "website": "https://www.dropbox.com/developers",
@@ -132,7 +106,7 @@
    "connector": {
     "id": "dropbox",
     "name": "Dropbox",
-    "description": "Dropbox files and folders â€” official MCP server (beta), HTTPS + OAuth.",
+    "description": "Your files and folders.",
     "enabled": true,
     "config": {
      "transport": "http",
@@ -145,14 +119,14 @@
    "name": "Canva",
    "kind": "mcp",
    "version": "1.1.0",
-   "description": "Canva designs: create and manage visuals â€” official server, HTTPS + OAuth.  Needs a Canva account â€” OAuth sign-in opens in the browser on Connect.",
+   "description": "Official Canva connector — create and manage designs.",
    "author": "Auralyne",
    "website": "https://www.canva.com/developers",
    "est_tokens": 1500,
    "connector": {
     "id": "canva",
     "name": "Canva",
-    "description": "Canva designs: create and manage visuals â€” official server, HTTPS + OAuth.",
+    "description": "Create and manage designs.",
     "enabled": true,
     "config": {
      "transport": "http",
@@ -165,7 +139,7 @@
    "name": "Figma",
    "kind": "mcp",
    "version": "1.1.0",
-   "description": "Mockups to code â€” Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).  Needs the Figma desktop app running with Dev Mode MCP server enabled (Figma â†’ Preferences â†’ Enable Dev Mode MCP Server). No OAuth â€” it is a local server on 127.0.0.1:3845.",
+   "description": "Official Figma connector — turn mockups into code with the Figma desktop app.",
    "author": "Auralyne",
    "logo": "https://cdn.simpleicons.org/figma",
    "website": "https://www.figma.com/developers",
@@ -173,7 +147,7 @@
    "connector": {
     "id": "figma",
     "name": "Figma",
-    "description": "Mockups to code â€” Figma desktop Dev Mode server on http://127.0.0.1:3845/mcp (requires Figma desktop app).",
+    "description": "Turn mockups into code with the Figma desktop app.",
     "enabled": false,
     "config": {
      "transport": "http",
@@ -186,7 +160,7 @@
    "name": "Creative (Blender)",
    "kind": "mcp",
    "version": "1.1.0",
-   "description": "Blender: 3D scenes, objects, materials and automated renders.  Needs Blender installed â€” auto-provisioned on first use if missing.",
+   "description": "Official Blender connector — build and render 3D scenes. Requires Blender installed.",
    "author": "Auralyne",
    "logo": "https://cdn.simpleicons.org/blender",
    "website": "https://www.blender.org/",
@@ -194,7 +168,7 @@
    "connector": {
     "id": "creative-blender",
     "name": "Creative (Blender)",
-    "description": "Blender: 3D scenes, objects, materials and automated renders.",
+    "description": "Build and render 3D scenes. Requires Blender installed.",
     "enabled": false,
     "config": {
      "transport": "stdio",
@@ -209,10 +183,10 @@
   },
   {
    "id": "rea",
-   "name": "REA â€” Reverse Engineer Anything",
+   "name": "REA — Reverse Engineer Anything",
    "kind": "pack",
    "version": "7.1.0",
-   "description": "Analyze and recreate any app: reverse-engineer native binaries, JS/Electron apps, .NET assemblies, Android apps, websites and captures â€” screenshots, UI scenarios and instruction-level analysis to rebuild behavior. Runtime auto-provisioned (Node.js + JDK + Ghidra + package, one-time ~1.1 GB, no user install needed); screenshot/UI-analysis tools need a vision-capable model (local or cloud).  Auto-provisions its runtime on first use (Node.js + JDK + Ghidra, ~1.1 GB one-time). No user install needed.",
+   "description": "Reverse-engineer any app — analyze binaries, sites and captures, then rebuild how they work.",
    "author": "morluto (REA)",
    "website": "https://rea.tools",
    "est_tokens": 3000,
