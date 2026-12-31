@@ -648,13 +648,15 @@ html[data-theme="light-plain"] .gpu-vram-bar {
    pixel preview (generated from the animal samplers — no image assets). */
 .wildlife-grid {
     display: grid;
-    /* 8 cards (Off + 7 species) in exactly 2 rows of 4 — auto-fill used
-       to leave the last species orphaned on its own line. */
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    /* All 8 cards (Off + 7 species) on a single row — smaller cards. */
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
     margin-top: 8px;
 }
-@media (max-width: 560px) {
+@media (max-width: 900px) {
+    .wildlife-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 480px) {
     .wildlife-grid { grid-template-columns: repeat(2, 1fr); }
 }
 .wildlife-card {
