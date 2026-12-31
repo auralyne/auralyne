@@ -68,38 +68,44 @@ const OFFICIAL_PUBLISHERS: &[&str] = &[
 ];
 
 /// Generations superseded by current releases — matched against the
-/// lowercased model name. Strong penalty: these are legacy models a
-/// new user should not be pushed toward when a current equivalent
-/// exists (Llama-2 → Llama-4, Qwen2 → Qwen3.8, Gemma-2 → Gemma-4…).
+/// lowercased model name. Heavy penalty: two+ generations old (Llama-2/3,
+/// Qwen2, Gemma-2/3, Phi-3/4, GLM-4, DeepSeek-V3/R1, Codestral…) — a
+/// new user should not be pushed toward them when current equivalents
+/// (Qwen3.8/4, GLM-5, DeepSeek-V4, Kimi-K3, Gemma-4…) exist.
 const OLD_GEN_NEEDLES: &[&str] = &[
-    "llama-2", "llama2", "qwen-2-", "qwen2-", "gemma-2", "gemma2",
-    "phi-2", "phi-3", "phi3", "mistral-7b", "mixtral", "falcon",
-    "pythia", "dolly", "stablelm", "stable-code", "openchat",
-    "zephyr", "wizardlm", "vicuna", "guanaco", "koala", "neural-chat",
-    "starling", "platypus", "airoboros", "everythinglm", "openhermes",
-    "hermes-2", "dolphin-2", "mpt-", "opt-13", "opt-30", "bloom",
-    "gpt-neox", "gpt4all", "baize", "xwin", "tigerbot", "goliath",
-    "samantha", "oasst", "koala-",
-    // Qwen3.5/3.6 sizes with a clear successor: 35B-A3B → Qwen4-35B-A3B,
-    // 27B → Qwen3.8-27B. Sizes without a successor (122B, smalls) are
-    // only gently aged below — they stay reachable.
-    "qwen3.5-35b", "qwen3.6-35b", "qwen3.5-27b", "qwen3.6-27b",
-    // Dedicated coders of the previous generation — Qwen3-Coder /
-    // Devstral / Codestral successors exist.
+    "llama-2", "llama2", "llama-3", "qwen-2-", "qwen2-", "qwen2.5",
+    "qwen2-5", "gemma-2", "gemma2", "gemma-3", "phi-2", "phi-3",
+    "phi3", "phi-4", "mistral-7b", "mistral-nemo", "mistral-large",
+    "mixtral", "falcon", "pythia", "dolly", "stablelm", "stable-code",
+    "openchat", "zephyr", "wizardlm", "vicuna", "guanaco", "koala",
+    "neural-chat", "starling", "platypus", "airoboros", "everythinglm",
+    "openhermes", "hermes-2", "dolphin-2", "mpt-", "opt-13", "opt-30",
+    "bloom", "gpt-neox", "gpt4all", "baize", "xwin", "tigerbot",
+    "goliath", "samantha", "oasst", "koala-",
+    // Previous-generation families with clear successors.
+    "glm-4", "deepseek-v3", "deepseek-r1", "yi-", "yi-coder", "solar",
+    "internlm", "command-r", "nemotron-2", "nemotron-nano-12b",
+    // Qwen3.5/3.6 superseded by the 3.8/4 line.
+    "qwen3.5", "qwen3.6",
+    // Previous-generation dedicated coders.
     "qwen2.5-coder", "deepseek-coder", "codestral", "codellama",
     "codegemma", "starcoder", "deepseek-r1-distill",
 ];
 
-/// Still-capable but superseded lines — gentle nudge so fresh
-/// releases (Qwen3.8/4, Gemma-4, Llama-4…) win ties.
+/// Borderline cases handled inline below (needles that would
+/// false-positive on current variants).
+#[allow(dead_code)]
 const AGING_NEEDLES: &[&str] = &[
-    "qwen2.5", "qwen2-5", "llama-3.1", "gemma-3", "phi-4",
-    "qwen3.5", "qwen3.6",
-    // Small Qwen3 sizes superseded by the 3.8/4 line — the bigger
-    // Qwen3 entries (14B/30B-A3B/Next) stay untouched.
-    "qwen3-4b", "qwen3-8b",
-    // Granite 4.0/4.1 → 4.2 is current.
-    "granite-4.0", "granite-4.1", "granite-3",
+    "qwen3-vl-4b", // oldest VL size, superseded by 8B/32B
+];
+
+/// 2026-generation families — active boost so current releases
+/// (Qwen3.8/4, GLM-5, DeepSeek-V4, Kimi-K3, Gemma-4, Mistral-5,
+/// Nemotron-3.x, MiniMax-M…) outrank everything older.
+const CURRENT_GEN_NEEDLES: &[&str] = &[
+    "qwen3.8", "qwen4", "glm-5", "deepseek-v4", "kimi-k3", "kimi-k2.5",
+    "gemma-4", "mistral-5", "minimax-m", "nemotron-3",
+    "qwen3-next", "qwen3-coder-next", "qwen3-omni",
 ];
 
 /// Community merges & uncensored variants (DavidAU "NEO-MAX-MTP",
@@ -310,15 +316,33 @@ fn evaluate(model: &MarketplaceModel) -> (f64, Vec<String>) {
     if model.tool_calling == Some(true) { score += 2.0; }
 
     // ---------- Generational decay ----------
-    // Superseded architectures (Llama-2, Qwen2, Gemma-2, Mixtral…) stay
-    // in the catalog for users who specifically want them, but they
-    // must not outrank current releases on the default sort.
+    // 2026 releases get an active boost; superseded families are cut
+    // hard. Qwen3 needs custom rules: its dense instruct sizes are
+    // old, but the A3B MoE / Next / Omni / VL / Coder-Next / 2507
+    // refreshes are still current.
     let nl = model.name.to_lowercase();
+    if CURRENT_GEN_NEEDLES.iter().any(|k| nl.contains(k)) {
+        score += 6.0;
+        reasons.push("Génération récente".into());
+    }
     if OLD_GEN_NEEDLES.iter().any(|k| nl.contains(k)) {
-        score *= 0.75;
+        score *= 0.7;
         reasons.push("Génération ancienne".into());
-    } else if AGING_NEEDLES.iter().any(|k| nl.contains(k)) {
-        score *= 0.92;
+    } else if AGING_NEEDLES.iter().any(|k| nl.contains(k))
+        || (nl.contains("qwen3-30b-a3b") && !nl.contains("2507"))
+    {
+        score *= 0.9;
+    } else {
+        const QWEN3_OLD: &[&str] = &[
+            "qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen3-8b",
+            "qwen3-14b", "qwen3-32b", "qwen3-72b",
+        ];
+        if QWEN3_OLD.iter().any(|k| nl.contains(k))
+            || (nl.contains("qwen3-coder") && !nl.contains("qwen3-coder-next"))
+        {
+            score *= 0.75;
+            reasons.push("Génération ancienne".into());
+        }
     }
 
     // Community fine-tunes/merges (uncensored/abliterated/heretic/
@@ -329,7 +353,7 @@ fn evaluate(model: &MarketplaceModel) -> (f64, Vec<String>) {
         || nl.split(|c: char| !c.is_ascii_alphanumeric())
             .any(|t| t == "mtp" || t == "turbo");
     if community {
-        score *= 0.5;
+        score *= 0.4;
         reasons.push("Variante communautaire".into());
     }
 
