@@ -308,7 +308,7 @@ export class MpPluginDetailMethods {
             ? `<div class="mp-ext-detail-block"><h4>${t('Requires')}</h4><p>${e.depends_on.map(esc).join(' · ')}</p></div>` : '';
         const updateBadge = e.update_available ? ` <span class="mp-chip mp-chip-quant">${t('Update available')}</span>` : '';
         return `<div class="mp-overlay" data-action="ext-detail-close">
-            <div class="mp-detail mp-ext-detail" onclick="event.stopPropagation()">
+            <div class="mp-detail mp-ext-detail">
                 <div class="mp-detail-head">
                     <div class="mp-detail-title-wrap">
                         ${this.pluginArtHTML(e)}

@@ -60,6 +60,15 @@ export class MpEventsMethods {
             }
         });
         root.addEventListener('click', async (e) => {
+            // External links (Source, website…) must open in the real
+            // system browser — target=_blank would spawn an in-app
+            // webview window instead.
+            const extLink = e.target.closest('a[target="_blank"]');
+            if (extLink && extLink.href) {
+                e.preventDefault();
+                tauriClient.openExternalUrl(extLink.href).catch(() => {});
+                return;
+            }
             const el = e.target.closest('[data-action]');
             if (!el) {
                 if (e.target === root.querySelector('.mp-overlay')) this.closeDetail();
@@ -113,7 +122,14 @@ export class MpEventsMethods {
                     await marketplaceService.favoriteRemove(el.dataset.id).catch(() => {});
                     this.render(); break;
                 case 'compare': { const m = findModel(); if (m) this.toggleCompare(m); break; }
-                case 'compare-close': this.compareOpen = false; this.compareSet = []; this.renderOverlays(); break;
+                case 'compare-close':
+                    // Same data-action on backdrop and X button — only
+                    // close on the button or a direct backdrop click,
+                    // never on empty clicks inside the panel.
+                    if (!el.classList.contains('mp-overlay') || e.target === el) {
+                        this.compareOpen = false; this.compareSet = []; this.renderOverlays();
+                    }
+                    break;
                 case 'quick-download': case 'dl-quant': {
                     const m = findModel();
                     const scope = el.closest('.mp-card, .mp-hero-card');
@@ -173,7 +189,11 @@ export class MpEventsMethods {
                 case 'model-license': this.showModelLicense(el.dataset.model, el.dataset.repo); break;
                 case 'model-stats': this.showModelStats(el.dataset.model); break;
                 case 'model-settings': this.openModelSettings(el.dataset.model); break;
-                case 'info-close': this.infoOverlay = null; this.renderOverlays(); break;
+                case 'info-close':
+                    if (!el.classList.contains('mp-overlay') || e.target === el) {
+                        this.infoOverlay = null; this.renderOverlays();
+                    }
+                    break;
                 case 'gguf-cancel-overlay':
                     if (e.target === el) this.cancelImport();
                     break;
@@ -183,7 +203,9 @@ export class MpEventsMethods {
                 case 'plugin-retry': this.plugins.connectors = null; this.loadPlugins(); break;
                 case 'ext-connect': this.connectPlugin(el.dataset.id); break;
                 case 'ext-detail': this.openExtDetail(el.dataset.id); break;
-                case 'ext-detail-close': this.closeExtDetail(); break;
+                case 'ext-detail-close':
+                    if (!el.classList.contains('mp-overlay') || e.target === el) this.closeExtDetail();
+                    break;
                 case 'ext-kind': this.plugins.filter = el.dataset.kind; this.plugins.skillCat = ''; this.render(); break;
                 case 'ext-cat': this.plugins.skillCat = el.dataset.cat || ''; this.render(); break;
                 case 'tool-import-file': this.pickPluginSource('tool'); break;

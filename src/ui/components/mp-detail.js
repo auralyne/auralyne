@@ -47,7 +47,7 @@ export class MpDetailMethods {
         const m = d.model;
         const tabs = [['presentation', 'Overview'], ['quantizations', 'Quantizations'], ['compatibility', 'Compatibility'], ['files', 'Files']];
         return `<div class="mp-overlay" data-action="overlay-close">
-            <div class="mp-detail" onclick="event.stopPropagation()">
+            <div class="mp-detail">
                 ${d.loading ? '<div class="mp-skeleton-block"></div>' : `
                 <div class="mp-detail-head">
                     <div class="mp-detail-title-wrap">
@@ -159,7 +159,7 @@ export class MpDetailMethods {
             [t('License'), m => m.license || '—'],
         ];
         return `<div class="mp-overlay" data-action="compare-close">
-            <div class="mp-compare" onclick="event.stopPropagation()">
+            <div class="mp-compare">
                 <div class="mp-detail-head"><h2>${t('Comparison')}</h2><button class="mp-icon-btn" data-action="compare-close">${icon('x')}</button></div>
                 <table class="mp-compare-table">
                     <thead><tr><th></th>${ms.map(m => `<th>${esc(m.name)}</th>`).join('')}</tr></thead>
@@ -175,7 +175,7 @@ export class MpDetailMethods {
         const ov = this.infoOverlay;
         if (!ov) return '';
         return `<div class="mp-overlay" data-action="info-close">
-            <div class="mp-import-card mp-info-card" onclick="event.stopPropagation()">
+            <div class="mp-import-card mp-info-card">
                 <h3>${esc(ov.title)}</h3>
                 ${ov.loading ? `<p class="mp-note">${t('Loading…')}</p>` :
                   ov.error ? `<div class="mp-import-error">${icon('alert')} ${esc(ov.error)}</div>` :
