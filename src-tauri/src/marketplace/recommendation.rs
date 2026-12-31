@@ -73,9 +73,12 @@ const OFFICIAL_PUBLISHERS: &[&str] = &[
 /// new user should not be pushed toward them when current equivalents
 /// (Qwen3.8/4, GLM-5, DeepSeek-V4, Kimi-K3, Gemma-4…) exist.
 const OLD_GEN_NEEDLES: &[&str] = &[
-    "llama-2", "llama2", "llama-3", "qwen-2-", "qwen2-", "qwen2.5",
-    "qwen2-5", "gemma-2", "gemma2", "gemma-3", "phi-2", "phi-3",
-    "phi3", "phi-4", "mistral-7b", "mistral-nemo", "mistral-large",
+    // Both hyphenated ("llama-3.2") and compact ("Llama3.2",
+    // "Phi4", "Gemma3", "Mistral7B") spellings appear in the wild.
+    "llama-2", "llama2", "llama-3", "llama3", "qwen-2-", "qwen2-",
+    "qwen2.5", "qwen2-5", "gemma-2", "gemma2", "gemma-3", "gemma3",
+    "phi-2", "phi-3", "phi3", "phi-4", "phi4", "mistral-7b",
+    "mistral7", "mistral-nemo", "mistral-large",
     "mixtral", "falcon", "pythia", "dolly", "stablelm", "stable-code",
     "openchat", "zephyr", "wizardlm", "vicuna", "guanaco", "koala",
     "neural-chat", "starling", "platypus", "airoboros", "everythinglm",
@@ -83,7 +86,8 @@ const OLD_GEN_NEEDLES: &[&str] = &[
     "bloom", "gpt-neox", "gpt4all", "baize", "xwin", "tigerbot",
     "goliath", "samantha", "oasst", "koala-",
     // Previous-generation families with clear successors.
-    "glm-4", "deepseek-v3", "deepseek-r1", "yi-", "yi-coder", "solar",
+    "glm-4", "deepseek-v3", "deepseek-v2", "deepseek-r1", "yi-",
+    "yi-coder", "solar",
     "internlm", "command-r", "nemotron-2", "nemotron-nano-12b",
     // Qwen3.5/3.6 superseded by the 3.8/4 line.
     "qwen3.5", "qwen3.6",
@@ -104,7 +108,8 @@ const AGING_NEEDLES: &[&str] = &[
 /// Nemotron-3.x, MiniMax-M…) outrank everything older.
 const CURRENT_GEN_NEEDLES: &[&str] = &[
     "qwen3.8", "qwen4", "glm-5", "deepseek-v4", "kimi-k3", "kimi-k2.5",
-    "gemma-4", "mistral-5", "minimax-m", "nemotron-3",
+    "gemma-4", "mistral-5", "minimax-m", "nemotron-3", "devstral",
+    "magistral",
     "qwen3-next", "qwen3-coder-next", "qwen3-omni",
 ];
 
@@ -117,7 +122,7 @@ const COMMUNITY_NEEDLES: &[&str] = &[
     "turbo-brilliance", "brilliance", "cold-fusion", "jumbo-fusion",
     "twin-turbo", "fusion-", "-fusion", "fable", "defiant",
     "dark-champion", "whiterabbitneo", "neo-max", "neo-coder",
-    "neo-imatrix", "dolphin-", "venice", "roleplay", "harem",
+    "neo-imatrix", "dolphin", "venice", "roleplay", "harem",
     "samantha", "mytho", "eq-bench", "stheno", "euryale", "noromaid",
 ];
 
