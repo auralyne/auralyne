@@ -233,7 +233,9 @@ export class MarketplacePanel {
     async init() {
         console.log('[Marketplace] Initializing');
         // Fire everything in parallel — nothing blocks the discover preload.
-        this.loadInstalledModels().catch(() => {});
+        // Re-render when the scan lands: the discover view may already be
+        // painted with an empty "On your machine" section.
+        this.loadInstalledModels().then(() => this.refreshCurrentView()).catch(() => {});
         this.loadFavorites();
         this.loadDownloads();
         this.loadViewData('discover');
@@ -267,6 +269,10 @@ export class MarketplacePanel {
             }
             await this.render();
             this.loadViewData(this.view);
+            // The discover preload may still be in flight (or may have
+            // failed before the models dir was ready) — refresh the
+            // installed-models strip once the scan resolves.
+            this.loadInstalledModels().then(() => this.refreshCurrentView()).catch(() => {});
         } catch (e) {
             console.error('[Marketplace] open() crashed:', e);
             // Restore a consistent closed state: isOpen=true + hidden page
