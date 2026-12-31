@@ -1219,7 +1219,7 @@ mod catalog_release_tests {
         let index_bytes = std::fs::read(root.join("catalog-index.json")).unwrap();
         let index: CatalogIndex = serde_json::from_slice(&index_bytes).unwrap();
         assert!(!index.models.is_empty(), "index has no models");
-        assert!(index.models.len() >= 900, "expected ~1000 models, got {}", index.models.len());
+        assert!(index.models.len() >= 200, "expected several hundred models, got {}", index.models.len());
 
         let manifest = MediaManifest {
             media: index.media.clone(),

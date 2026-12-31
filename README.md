@@ -64,7 +64,7 @@ npm run tauri build   # installers land in src-tauri/target/release/bundle/
 ```
 
 Platform notes:
-- **Windows**: run through `scripts/windows/dev-tauri.bat` or have the MSVC environment loaded.
+- **Windows**: run through `tools/windows/dev-tauri.bat` or have the MSVC environment loaded.
 - **Linux**: install `libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libsoup2.4-dev libappindicator3-dev librsvg2-dev patchelf` on Debian/Ubuntu. `cargo check`/`cargo test` in `src-tauri/` works without them.
 
 ### Verify
@@ -79,9 +79,13 @@ cd src-tauri && cargo test       # Rust test suite
 ```
 src/               Frontend — app core, UI components, services
 src-tauri/         Rust backend — commands, database, inference, MCP runtime
-release/content/   Catalog payloads shipped to the Marketplace (incl. Auralyne Flow)
-tools/             Catalog & skills build pipeline
-scripts/           Dev tooling
+tools/             Catalog & skills build pipeline + dev wrappers
+sdk/               Client SDKs — sdk/python (PyPI `auralyne`) and sdk/typescript (@auralyne/sdk)
+docs/              Documentation site sources
+
+Catalog sources (`catalog/`), generated skill sources (`internal/`) and
+release payloads (`release/`) are gitignored — they are built locally and
+published as GitHub release assets. See docs/content-releases.md.
 ```
 
 </details>

@@ -12,13 +12,13 @@
   <main><div class="page">
     <div class="crumbs"><a href="index.html">Accueil</a> · SDKs · CLI</div>
     <h1>CLI <code style="font-size:.6em">auralyne</code></h1>
-    <p class="lead">Deux implémentations du même CLI, zéro dépendance : <strong>Node.js</strong> (<code>sdk/bin/auralyne.mjs</code>, packagé dans <code>@auralyne/sdk</code>) et <strong>Python</strong> (<code>sdk-python/auralyne/cli.py</code>, exposé via <code>[project.scripts]</code>).</p>
+    <p class="lead">Deux implémentations du même CLI, zéro dépendance : <strong>Node.js</strong> (<code>sdk/typescript/bin/auralyne.mjs</code>, packagé dans <code>@auralyne/sdk</code>) et <strong>Python</strong> (<code>sdk/python/auralyne/cli.py</code>, exposé via <code>[project.scripts]</code>).</p>
 
     <h2>Installation</h2>
 <pre><code><span class="c"># Node — le binaire est inclus dans le package SDK</span>
 npm install -g @auralyne/sdk
 <span class="c"># ou sans install :</span>
-node sdk/bin/auralyne.mjs &lt;commande&gt;
+node sdk/typescript/bin/auralyne.mjs &lt;commande&gt;
 
 <span class="c"># Python</span>
 pip install auralyne
@@ -114,7 +114,7 @@ Plugin 'mon_outil' scaffolded (tool). Install with:
 <span class="c"># skill → SKILL.md</span>
 <span class="c"># pack  → pack.json + skills/ + tools/ + mcp.json</span>
 <span class="c"># mcp   → mcp.json (connecteur stdio)</span></code></pre>
-    <div class="tip">Le CLI Node importe <code>dist/client.js</code> — lancez <code>npm run build</code> dans <code>sdk/</code> après modification des sources. Le CLI Python utilise le package directement.</div>
+    <div class="tip">Le CLI Node importe <code>dist/client.js</code> — lancez <code>npm run build</code> dans <code>sdk/typescript/</code> après modification des sources. Le CLI Python utilise le package directement.</div>
 
     <footer class="page-foot">← <a href="sdk-examples.html">Exemples SDK</a> · <a href="api-overview.html">Référence API →</a></footer>
   </div></main>

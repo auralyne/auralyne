@@ -79,3 +79,14 @@ release/content/extensions/freefall/brain/build/
 
 # Local release exe artifact
 /Auralyne.exe
+
+# Content sources & publish payloads — regenerated locally and shipped
+# via GitHub release assets (models / skills / MCPs channels). The
+# publishing pipeline doc lives in docs/content-releases.md.
+/catalog/
+/internal/
+/release/
+
+# One-off asset generators (icon/ICO/conservatory art). The Tauri dev
+# wrapper lives in tools/ — it IS tracked.
+/scripts/
