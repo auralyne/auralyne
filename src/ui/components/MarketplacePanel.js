@@ -551,8 +551,28 @@ export class MarketplacePanel {
         } catch (e) {
             console.error('[Marketplace] favorite toggle failed:', e);
             notifications.error({ title: t('Favorite'), description: String(e?.message || e) });
+            return;
         }
-        this.render();
+        this.patchFavoriteUI(model);
+    }
+
+    // Star toggles must not rebuild the whole marketplace DOM (the old
+    // render() flashed the entire page). Flip .fav on every star for
+    // this model + refresh overlays; only the favorites list view
+    // needs a real re-render since membership changed.
+    patchFavoriteUI(model) {
+        const isFav = marketplaceService.isFavorite(this.favorites, model);
+        document.querySelectorAll(`button[data-action="fav"][data-model-id="${model.id}"]`)
+            .forEach(b => b.classList.toggle('fav', isFav));
+        // Discover/library home shows a "Your favorites" teaser — patch
+        // it in place too (or drop it when the last fav was removed).
+        const favsHost = document.getElementById('mp-favs');
+        if (favsHost) {
+            const html = this.favoritesSectionHTML();
+            if (html) favsHost.outerHTML = html; else favsHost.remove();
+        }
+        this.renderOverlays();
+        if (this.view === 'favorites') this.render();
     }
 
     // ---------- downloads ----------

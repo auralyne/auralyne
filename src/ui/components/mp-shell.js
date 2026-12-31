@@ -330,7 +330,7 @@ export class MpShellMethods {
             ];
             return pool.find(m => m.id === f.id);
         };
-        return `<section class="mp-dsec">
+        return `<section class="mp-dsec" id="mp-favs">
             <div class="mp-dsec-head">
                 <h3 class="mp-dsec-title">${t('Your favorites')}</h3>
                 <button class="mp-link-btn" data-action="nav" data-view="favorites">${t('See all')} ${icon('arrowRight')}</button>

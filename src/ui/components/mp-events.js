@@ -120,7 +120,9 @@ export class MpEventsMethods {
                 case 'fav-remove':
                     this.favorites = this.favorites.filter(x => x.id !== el.dataset.id);
                     await marketplaceService.favoriteRemove(el.dataset.id).catch(() => {});
-                    this.render(); break;
+                    // Targeted patch — a full render() flashed the page.
+                    this.patchFavoriteUI({ id: el.dataset.id });
+                    break;
                 case 'compare': { const m = findModel(); if (m) this.toggleCompare(m); break; }
                 case 'compare-close':
                     // Same data-action on backdrop and X button — only
