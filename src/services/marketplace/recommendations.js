@@ -105,12 +105,22 @@ export function topRecommended(discover) {
         return s >= vramBytes - 6 * GB && s <= vramBytes + upperPad;
     };
 
+    // Code-specialist models (Qwen*-Coder, CodeLlama, Devstral…) win
+    // coding sections but are not all-rounders — keep them out of the
+    // generalist slot even when tagged "generalist" in the catalog.
+    // "coder" only counts as a whole token so "encoder"/"decoder"
+    // utility models don't false-positive.
+    const CODE_SPECIALIST_SUB = /codestral|codellama|codegemma|starcoder|devstral|wizardcoder|octocoder|incoder|codet5|code-t5|codegen|deepseek-coder|code-llama|code llama/i;
+    const isCodeSpecialist = (m) => {
+        const nl = (m?.name || '').toLowerCase();
+        return nl.split(/[^a-z0-9]+/).includes('coder') || CODE_SPECIALIST_SUB.test(nl);
+    };
     // "Fast" = MoE when the GPU has ≥12 GB VRAM (speed comes from
     // few active params, not small size — no category constraint);
     // below that, prefer light dense models.
     const fastIsMoe = vramGb >= 12;
     const ROLES = [
-        { sec: 'best_generalist', cats: ['generalist', 'general'], tag: 'Generalist' },
+        { sec: 'best_generalist', cats: ['generalist', 'general'], tag: 'Generalist', noCode: true },
         { sec: 'best_coding', cats: ['coding', 'code'], tag: 'Code', big: true },
         { sec: 'best_lightweight', cats: fastIsMoe ? null : ['lightweight'], tag: 'Fast', moe: fastIsMoe, dense: !fastIsMoe },
     ];
@@ -177,6 +187,7 @@ export function topRecommended(discover) {
         const consider = (raw) => {
             const m = unwrap(raw);
             if (!m || used.has(keyOf(m)) || !roleOk(m, r)) return;
+            if (r.noCode && isCodeSpecialist(m)) return;
             if (!cpuOk(m)) return;
             if (useWindow && !inWindow(m)) return;
             const k = keyOf(m);

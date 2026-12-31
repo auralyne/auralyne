@@ -58,6 +58,7 @@ export class SettingsPanel {
         this.providerModels = {};      // provider_id -> ApiModelInfo[]
         this.providerForm = null;      // { mode: 'add'|'edit', provider, presetSlug }
         this._settingsScrollTop = 0;   // scroll offset restored on reopen
+        this.freefallInstalled = null; // null = unknown, fetched on open()
         this._renderedViewKey = null;  // last rendered view (scroll preserve)
     }
 
@@ -458,6 +459,12 @@ export class SettingsPanel {
             }
             await Promise.all([this.loadUserSettings(), this.loadInferenceData()]);
             this.loadGpuData().then(() => { if (this.isOpen && this.view === VIEW_MAIN) this.render(); });
+            // Auralyne Flow section only exists when the extension is
+            // actually installed — same signal as the composer button.
+            tauriClient.freefallStatus()
+                .then(st => { this.freefallInstalled = !!(st && st.installed); })
+                .catch(() => { this.freefallInstalled = false; })
+                .finally(() => { if (this.isOpen && this.view === VIEW_MAIN) this.render(); });
             if (this.isOpen) this.render();
         } catch (e) {
             // Never leave the app stuck with the chat hidden and the panel

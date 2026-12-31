@@ -161,6 +161,7 @@ export class SettingsMainViewMethods {
 
             ${this.renderRuntimeSection()}
 
+            ${this.freefallInstalled ? `
             <div class="settings-section" data-cat="tools" id="auralyne-flow-section">
                 <h2 class="settings-section-title">Auralyne Flow</h2>
                 <p class="settings-section-desc" id="auralyne-flow-desc">${t('Desktop agent session tuning. Applies to the next Auralyne Flow session.')}</p>
@@ -190,7 +191,7 @@ export class SettingsMainViewMethods {
                         <option value="high">${t('High')}</option>
                     </select>
                 </div>
-            </div>
+            </div>` : ''}
 
             <div class="settings-section" data-cat="tools">
                 <h2 class="settings-section-title">${t('Command permissions')}</h2>

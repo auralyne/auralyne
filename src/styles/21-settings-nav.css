@@ -6,19 +6,20 @@
     display: flex;
     gap: 40px;
     align-items: flex-start;
+    /* Center the whole [nav | content] block: the nav stops hugging the
+       left edge and sits right next to the content column, with the
+       leftover space split evenly on both sides. */
+    justify-content: center;
 }
 
 .settings-main-col {
-    flex: 1;
+    flex: 0 1 980px;
     min-width: 0;
-    /* Centered readable column inside the space right of the nav. */
-    max-width: 980px;
-    margin: 0 auto;
 }
 
 /* The config page packs denser grids — give it a wider column. */
 .settings-config .settings-main-col {
-    max-width: 1140px;
+    flex-basis: 1140px;
 }
 
 .settings-catnav {
@@ -177,6 +178,7 @@
 @media (max-width: 980px) {
     .settings-layout {
         flex-direction: column;
+        justify-content: flex-start;
     }
 
     .settings-catnav {

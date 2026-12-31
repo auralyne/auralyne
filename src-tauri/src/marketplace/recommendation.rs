@@ -80,12 +80,17 @@ const OLD_GEN_NEEDLES: &[&str] = &[
     "hermes-2", "dolphin-2", "mpt-", "opt-13", "opt-30", "bloom",
     "gpt-neox", "gpt4all", "baize", "xwin", "tigerbot", "goliath",
     "samantha", "oasst", "koala-",
+    // Qwen3.5/3.6 sizes with a clear successor: 35B-A3B → Qwen4-35B-A3B,
+    // 27B → Qwen3.8-27B. Sizes without a successor (122B, smalls) are
+    // only gently aged below — they stay reachable.
+    "qwen3.5-35b", "qwen3.6-35b", "qwen3.5-27b", "qwen3.6-27b",
 ];
 
 /// Still-capable but superseded lines — gentle nudge so fresh
 /// releases (Qwen3.8/4, Gemma-4, Llama-4…) win ties.
 const AGING_NEEDLES: &[&str] = &[
     "qwen2.5", "qwen2-5", "llama-3.1", "gemma-3", "phi-4-mini",
+    "qwen3.5", "qwen3.6",
 ];
 
 /// Days since `last_modified` ("YYYY-MM-DD" or RFC3339), if parseable.
@@ -360,10 +365,32 @@ pub fn score_value(model: &MarketplaceModel) -> f64 {
     evaluate(model).0
 }
 
+/// Code-specialist models (Qwen*-Coder, CodeLlama, Devstral…) are
+/// legitimate picks for "coding" sections, but a dedicated coder is
+/// not the best all-rounder — it must not take the generalist slot
+/// even when the catalog also tags it "generalist".
+fn is_code_specialist(m: &MarketplaceModel) -> bool {
+    const SUB: &[&str] = &[
+        "codestral", "codellama", "codegemma", "starcoder", "devstral",
+        "wizardcoder", "octocoder", "incoder", "codet5", "code-t5",
+        "codegen", "deepseek-coder", "code-llama", "code llama",
+    ];
+    let nl = m.name.to_lowercase();
+    // "coder" only as a whole token — "encoder"/"decoder" models are
+    // utility entries, not code assistants.
+    let coder_tok = nl
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .any(|t| t == "coder");
+    coder_tok || SUB.iter().any(|k| nl.contains(k))
+}
+
 /// Pick the best model matching a discover section predicate.
 pub fn pick_for_section<'a>(scored: &'a [ScoredModel], section: &str) -> Option<&'a ScoredModel> {
     let pred: fn(&MarketplaceModel) -> bool = match section {
-        "best_generalist" => |m| m.categories.iter().any(|c| c == "generalist" || c == "general"),
+        "best_generalist" => |m| {
+            m.categories.iter().any(|c| c == "generalist" || c == "general")
+                && !is_code_specialist(m)
+        },
         "best_coding" => |m| m.categories.iter().any(|c| c == "coding" || c == "code"),
         "best_vision" => |m| m.vision,
         "best_reasoning" => |m| m.categories.iter().any(|c| c == "reasoning"),
