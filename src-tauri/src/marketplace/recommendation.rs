@@ -384,12 +384,38 @@ fn is_code_specialist(m: &MarketplaceModel) -> bool {
     coder_tok || SUB.iter().any(|k| nl.contains(k))
 }
 
+/// MoE detection for recommendation shaping: trust the catalog flag,
+/// but fall back to the active/total params ratio and well-known MoE
+/// family names so unflagged entries (gpt-oss, GLM-Air, REAP prunes…)
+/// are still recognized.
+fn is_moe_model(m: &MarketplaceModel) -> bool {
+    if m.is_moe {
+        return true;
+    }
+    if let (Some(t), Some(a)) = (m.total_params_b, m.active_params_b) {
+        if t > 1.0 && a > 0.0 && a < t * 0.7 {
+            return true;
+        }
+    }
+    let nl = m.name.to_lowercase();
+    const NAMES: &[&str] = &[
+        "mixtral", "gpt-oss", "deepseek-v3", "deepseek-r1", "deepseek-v2",
+        "glm-4.5-air", "glm-4.6", "qwen3-next", "olmoe", "snowflake-arctic",
+        "jetmoe", "openmoe", "xverse", "dbrx",
+    ];
+    NAMES.iter().any(|k| nl.contains(k))
+        || nl.contains("a2.7b")
+        || nl.split(|c: char| !c.is_ascii_alphanumeric())
+            .any(|t| t == "moe" || t == "a3b")
+}
+
 /// Pick the best model matching a discover section predicate.
 pub fn pick_for_section<'a>(scored: &'a [ScoredModel], section: &str) -> Option<&'a ScoredModel> {
     let pred: fn(&MarketplaceModel) -> bool = match section {
         "best_generalist" => |m| {
             m.categories.iter().any(|c| c == "generalist" || c == "general")
                 && !is_code_specialist(m)
+                && !is_moe_model(m)
         },
         "best_coding" => |m| m.categories.iter().any(|c| c == "coding" || c == "code"),
         "best_vision" => |m| m.vision,

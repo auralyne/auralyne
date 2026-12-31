@@ -94,6 +94,22 @@ export function topRecommended(discover) {
         if (q?.total_bytes) return q.total_bytes;
         return m.total_params_b ? m.total_params_b * 0.62 * GB : null;
     };
+    // MoE detection mirrors Rust is_moe_model: catalog flag + params
+    // ratio + well-known MoE family names (gpt-oss, GLM-Air, REAP
+    // prunes…).
+    const isMoeModel = (m) => {
+        if (!m) return false;
+        if (m.is_moe) return true;
+        const t = m.total_params_b, a = m.active_params_b;
+        if (t > 1 && a > 0 && a < t * 0.7) return true;
+        const nl = (m.name || '').toLowerCase();
+        const NAMES = ['mixtral', 'gpt-oss', 'deepseek-v3', 'deepseek-r1', 'deepseek-v2',
+            'glm-4.5-air', 'glm-4.6', 'qwen3-next', 'olmoe', 'snowflake-arctic',
+            'jetmoe', 'openmoe', 'xverse', 'dbrx'];
+        return NAMES.some(k => nl.includes(k))
+            || nl.includes('a2.7b')
+            || nl.split(/[^a-z0-9]+/).some(tk => tk === 'moe' || tk === 'a3b');
+    };
     // Generalist/coder picks should stretch the GPU: dense models stay
     // near dedicated VRAM ([-6 GB, +6 GB]), while low-active MoE models
     // can exceed VRAM comfortably via --n-cpu-moe + --moe-cache-mib.
@@ -101,7 +117,7 @@ export function topRecommended(discover) {
         if (!vramBytes) return true; // no GPU → size window meaningless
         const s = q4kmBytes(m);
         if (!s) return true; // unknown size → don't penalize
-        const upperPad = m?.is_moe ? 10 * GB : 6 * GB;
+        const upperPad = isMoeModel(m) ? 10 * GB : 6 * GB;
         return s >= vramBytes - 6 * GB && s <= vramBytes + upperPad;
     };
 
@@ -120,7 +136,7 @@ export function topRecommended(discover) {
     // below that, prefer light dense models.
     const fastIsMoe = vramGb >= 12;
     const ROLES = [
-        { sec: 'best_generalist', cats: ['generalist', 'general'], tag: 'Generalist', noCode: true },
+        { sec: 'best_generalist', cats: ['generalist', 'general'], tag: 'Generalist', noCode: true, dense: true },
         { sec: 'best_coding', cats: ['coding', 'code'], tag: 'Code', big: true },
         { sec: 'best_lightweight', cats: fastIsMoe ? null : ['lightweight'], tag: 'Fast', moe: fastIsMoe, dense: !fastIsMoe },
     ];
@@ -162,7 +178,7 @@ export function topRecommended(discover) {
     const recRank = (m) => qRank(recQuant(m)?.name);
     const recBytes = (m) => recQuant(m)?.total_bytes || 0;
     const catOk = (m, r) => !r.cats || (m.categories || []).some(c => r.cats.includes(c));
-    const shapeOk = (m, r) => (!r.moe || !!m.is_moe) && (!r.dense || !m.is_moe);
+    const shapeOk = (m, r) => (!r.moe || isMoeModel(m)) && (!r.dense || !isMoeModel(m));
     const roleOk = (m, r) => catOk(m, r) && shapeOk(m, r);
     // CPU-only machines: only small models (<10 GB) at a Q4-tier
     // suggested quant — a 27B at IQ2 is never a pick, even as filler.
