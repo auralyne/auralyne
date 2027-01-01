@@ -385,6 +385,26 @@ mod tests {
         assert_eq!(slot_for_rel_path("text_encoders/clip_g.safetensors"), "clip_g");
         assert_eq!(slot_for_rel_path("clip_vision/clip-vise.safetensors"), "clip_vision");
         assert_eq!(slot_for_rel_path("audio_encoders/mmae.safetensors"), "audio_encoder");
+        // 2027 catalog additions: Z-Image / FLUX.2 Klein / Wan2.2 TI2V.
+        assert_eq!(
+            slot_for_rel_path("diffusion_models/z_image_turbo_bf16.safetensors"),
+            "diffusion_model"
+        );
+        assert_eq!(slot_for_rel_path("text_encoders/qwen_3_4b.safetensors"), "llm");
+        assert_eq!(
+            slot_for_rel_path("diffusion_models/flux-2-klein-4b.safetensors"),
+            "diffusion_model"
+        );
+        assert_eq!(slot_for_rel_path("vae/flux2-vae.safetensors"), "vae");
+        assert_eq!(
+            slot_for_rel_path("diffusion_models/wan2_2_ti2v_5b_bf16.safetensors"),
+            "diffusion_model"
+        );
+        assert_eq!(
+            slot_for_rel_path("text_encoders/umt5_xxl_fp8_e4m3fn.safetensors"),
+            "t5xxl"
+        );
+        assert_eq!(slot_for_rel_path("vae/wan2_2_vae_bf16.safetensors"), "vae");
     }
 
     #[test]

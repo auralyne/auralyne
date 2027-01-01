@@ -899,8 +899,14 @@ impl MediaManager {
     ) -> MediaResult<()> {
         let engine_ready = super::install::engine_is_ready(engine_dir);
         let model_ready = super::install::all_ready(model_dir, &model.files);
-
-        let model_bytes = if model_ready { 0 } else { model.total_bytes };
+        // Only count files not already on disk — models can share files
+        // (e.g. the Qwen3-4B text encoder of Z-Image and FLUX.2 Klein).
+        let model_bytes: u64 = model
+            .files
+            .iter()
+            .filter(|f| !super::install::file_ready(model_dir, f))
+            .map(|f| f.size_bytes)
+            .sum();
         let engine_est = if engine_ready {
             0
         } else if asset.size_bytes > 0 {
@@ -1302,13 +1308,23 @@ impl MediaManager {
             "sample_params": { "sample_steps": req.steps.unwrap_or(d.steps) },
         });
         match intent {
-            MediaIntent::ImageEdit | MediaIntent::ImageReference => {
+            MediaIntent::ImageEdit => {
+                // img2img-style: first ref is the image to edit.
                 if let Some(first) = ref_images.first() {
                     body["init_image"] = json!(first);
                     body["strength"] = json!(req.strength.unwrap_or(0.55));
-                    if ref_images.len() > 1 {
-                        body["ref_images"] = json!(ref_images[1..]);
+                }
+            }
+            MediaIntent::ImageReference => {
+                if model.capabilities.image_edit {
+                    // Legacy reference = weak img2img (SD1.5/SDXL).
+                    if let Some(first) = ref_images.first() {
+                        body["init_image"] = json!(first);
+                        body["strength"] = json!(req.strength.unwrap_or(0.55));
                     }
+                } else {
+                    // Pure reference models (FLUX.2 Klein) take `ref_images`.
+                    body["ref_images"] = json!(ref_images);
                 }
             }
             MediaIntent::MultiReference => {

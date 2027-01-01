@@ -275,6 +275,187 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 16,
             },
         },
+        CatalogModel {
+            id: "z-image-turbo".into(),
+            name: "Z-Image Turbo".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Image,
+            recipe: Some("z-image-turbo".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    rel_path: "diffusion_models/z_image_turbo_bf16.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Z-Image-Turbo",
+                        "split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+                    ),
+                    size_bytes: 12_309_866_400,
+                    sha256: Some("2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6".into()),
+                },
+                MediaFile {
+                    // Qwen3-4B text encoder — byte-identical file shared
+                    // with flux2-klein-4b (same rel_path → downloaded once).
+                    rel_path: "text_encoders/qwen_3_4b.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Z-Image-Turbo",
+                        "split_files/text_encoders/qwen_3_4b.safetensors",
+                    ),
+                    size_bytes: 8_044_982_048,
+                    sha256: Some("6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a".into()),
+                },
+                MediaFile {
+                    rel_path: "vae/ae.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Z-Image-Turbo",
+                        "split_files/vae/ae.safetensors",
+                    ),
+                    size_bytes: 335_304_388,
+                    sha256: Some("afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38".into()),
+                },
+            ],
+            total_bytes: 20_690_152_836,
+            capabilities: img_ckpt(true, false, false, 0),
+            est_vram_mb: 14_000,
+            est_ram_mb: 16_000,
+            min_vram_mb: 0,
+            min_ram_mb: 12_000,
+            quality: QualityTier(2),
+            speed: 4,
+            license: "Apache-2.0".into(),
+            description: "9-step turbo image model with strong photorealism. ~21 GB download; best on 12 GB+ VRAM.".into(),
+            defaults: ModelDefaults {
+                width: 1024,
+                height: 1024,
+                steps: 9,
+                cfg_scale: 1.0,
+                video_frames: 0,
+                fps: 0,
+            },
+        },
+        CatalogModel {
+            id: "flux2-klein-4b".into(),
+            name: "FLUX.2 Klein 4B".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Image,
+            recipe: Some("flux2-klein-4b".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    rel_path: "diffusion_models/flux-2-klein-4b.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Flux-2-Klein-4B",
+                        "split_files/diffusion_models/flux-2-klein-4b.safetensors",
+                    ),
+                    size_bytes: 7_751_105_712,
+                    sha256: Some("ec3d4e733a771f61c052fb4856c48b336c55eaf2c65487c2a1faeb9bbda7a343".into()),
+                },
+                MediaFile {
+                    // Same Qwen3-4B encoder as z-image-turbo — shared file.
+                    rel_path: "text_encoders/qwen_3_4b.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Flux-2-Klein-4B",
+                        "split_files/text_encoders/qwen_3_4b.safetensors",
+                    ),
+                    size_bytes: 8_044_982_048,
+                    sha256: Some("6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a".into()),
+                },
+                MediaFile {
+                    rel_path: "vae/flux2-vae.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Flux-2-Klein-4B",
+                        "split_files/vae/flux2-vae.safetensors",
+                    ),
+                    size_bytes: 336_211_292,
+                    sha256: Some("868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3".into()),
+                },
+            ],
+            total_bytes: 16_132_299_052,
+            // No img2img on this recipe — references go through `ref_images`.
+            capabilities: img_ckpt(true, false, true, 4),
+            est_vram_mb: 12_000,
+            est_ram_mb: 14_000,
+            min_vram_mb: 0,
+            min_ram_mb: 10_000,
+            quality: QualityTier(2),
+            speed: 5,
+            license: "FLUX.2 [klein] Community License".into(),
+            description: "4B distilled model: 4-step generation with reference-image editing. Shares its text encoder with Z-Image Turbo.".into(),
+            defaults: ModelDefaults {
+                width: 1024,
+                height: 1024,
+                steps: 4,
+                cfg_scale: 1.0,
+                video_frames: 0,
+                fps: 0,
+            },
+        },
+        CatalogModel {
+            id: "wan22-ti2v-5b".into(),
+            name: "Wan 2.2 TI2V 5B".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Video,
+            recipe: Some("wan22-ti2v-5b".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    // FastWan full-attention variant of TI2V-5B (bf16).
+                    rel_path: "diffusion_models/wan2_2_ti2v_5b_bf16.safetensors".into(),
+                    url: hf(
+                        "Kijai/WanVideo_comfy",
+                        "FastWan/Wan2_2-TI2V-5B-FastWanFullAttn_bf16.safetensors",
+                    ),
+                    size_bytes: 9_999_659_744,
+                    sha256: Some("5f464f043fab64d43e61d6ee162316a445209c066027c4d8082d265b74ecd328".into()),
+                },
+                MediaFile {
+                    rel_path: "text_encoders/umt5_xxl_fp8_e4m3fn.safetensors".into(),
+                    url: hf(
+                        "Kijai/WanVideo_comfy",
+                        "umt5-xxl-enc-fp8_e4m3fn.safetensors",
+                    ),
+                    size_bytes: 6_731_333_792,
+                    sha256: Some("3fe5173588270c22505d4f9158bb1644b78331b8614206a97e92760b960c9ffa".into()),
+                },
+                MediaFile {
+                    rel_path: "vae/wan2_2_vae_bf16.safetensors".into(),
+                    url: hf(
+                        "Kijai/WanVideo_comfy",
+                        "Wan2_2_VAE_bf16.safetensors",
+                    ),
+                    size_bytes: 1_409_401_152,
+                    sha256: Some("0e913a2ca571c75fcb63385a8edadcca73454af5842596cb1ad11e4142590996".into()),
+                },
+            ],
+            total_bytes: 18_140_394_688,
+            capabilities: MediaCapabilities {
+                text_to_image: false,
+                image_edit: false,
+                image_reference: false,
+                max_reference_images: 0,
+                inpaint: false,
+                text_to_video: true,
+                // TI2V conditions on a start image (and end image via API).
+                image_to_video: true,
+                min_video_frames: 9,
+                max_video_frames: 121,
+            },
+            est_vram_mb: 16_000,
+            est_ram_mb: 20_000,
+            min_vram_mb: 0,
+            min_ram_mb: 14_000,
+            quality: QualityTier(2),
+            speed: 1,
+            license: "Apache-2.0".into(),
+            description: "Wan 2.2 TI2V 5B — text AND image-to-video at 720p-class. ~18 GB; the recommended video model for 12–16 GB VRAM.".into(),
+            defaults: ModelDefaults {
+                width: 704,
+                height: 1280,
+                steps: 20,
+                cfg_scale: 5.0,
+                video_frames: 33,
+                fps: 24,
+            },
+        },
     ]
 }
 
