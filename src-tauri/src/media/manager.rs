@@ -852,6 +852,49 @@ impl MediaManager {
         outcome
     }
 
+    /// Map the engine's per-stage progress to a 0..1 fraction of the
+    /// GENERATION phase. sd-server reports `completed/total` WITHIN
+    /// each stage — "tensors" while loading weights, "steps" during
+    /// the diffusion loop, "images"/"frames" at encode time. Treating
+    /// every counter as global progress made the bar hit ~95% during
+    /// weight loading, then sit there (frontend is monotonic) through
+    /// the whole sampling loop — the dominant phase.
+    fn engine_progress_frac(
+        stage: &str,
+        unit: Option<&str>,
+        completed: Option<u64>,
+        total: Option<u64>,
+    ) -> f32 {
+        let ratio = match (completed, total) {
+            (Some(c), Some(t)) if t > 0 => Some((c as f32 / t as f32).clamp(0.0, 1.0)),
+            _ => None,
+        };
+        let s = stage.to_lowercase();
+        let u = unit.unwrap_or("").to_lowercase();
+        if s == "sampling" || u == "steps" {
+            // Diffusion loop — the long pole for images AND video.
+            0.30 + 0.60 * ratio.unwrap_or(0.0)
+        } else if s == "loading" || u == "tensors" {
+            // Weight loading — seconds for small models, longer for DiT.
+            0.03 + 0.15 * ratio.unwrap_or(0.0)
+        } else if matches!(
+            s.as_str(),
+            "vae_decode" | "decode" | "encoding" | "save" | "finalize" | "mux"
+        ) || u == "images"
+            || u == "frames"
+        {
+            // Late stages only — exact names, so an early "vae_encode"
+            // (i2v input) or "text_encoding" can't pin the bar high.
+            0.90 + 0.07 * ratio.unwrap_or(0.0)
+        } else if s == "preparing" {
+            0.10
+        } else {
+            // Unknown stage: keep it in the pre-sampling band so it can
+            // never pin the bar near 100% before sampling even starts.
+            0.20 + 0.30 * ratio.unwrap_or(0.5)
+        }
+    }
+
     /// Ask the resident chat model to classify the prompt against the
     /// content policy. Returns true only on an explicit BLOCK verdict —
     /// unclear answers, errors and timeouts fail OPEN because the
@@ -1322,14 +1365,12 @@ impl MediaManager {
             let job = sdcpp::job_status(base, &engine_job).await?;
             let status = job.get("status").and_then(|s| s.as_str()).unwrap_or("");
             if let Some(p) = job.get("progress") {
-                let stage = p.get("stage").and_then(|s| s.as_str()).unwrap_or("working");
+                let stage = p.get("stage").and_then(|s| s.as_str()).unwrap_or("");
                 let detail = p.get("detail").and_then(|s| s.as_str()).unwrap_or("");
                 let completed = p.get("completed").and_then(|v| v.as_u64());
                 let total = p.get("total").and_then(|v| v.as_u64());
-                let frac = match (completed, total) {
-                    (Some(c), Some(t)) if t > 0 => 0.05 + 0.9 * (c as f32 / t as f32),
-                    _ => 0.4,
-                };
+                let unit = p.get("unit").and_then(|s| s.as_str());
+                let frac = Self::engine_progress_frac(stage, unit, completed, total);
                 if last_progress_emit.elapsed() > Duration::from_millis(400) {
                     last_progress_emit = Instant::now();
                     let st = format!("{}:{}", stage, detail);
