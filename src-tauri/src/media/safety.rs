@@ -8,18 +8,28 @@
 //! - Allowed: generated nude/adult content WITHOUT references, political
 //!   content, violence depiction, and everything else legal.
 //!
-//! Heuristic, word-boundary based — it screens the prompt text only.
-//! It cannot see inside reference images; the ref-photo rule is the
-//! practical proxy for "intimate imagery of a real person".
+//! Two layers live here:
+//! 1. `check_prompt` — deterministic word-boundary heuristics (EN, FR,
+//!    ES, PT, DE, IT, RU + Chinese substring terms). Fast, offline,
+//!    auditable — the hard gate.
+//! 2. `llm_screen_prompt` (manager) — the local chat model re-judges
+//!    borderline intent semantically; catches paraphrases the list
+//!    cannot. Best-effort: skipped when no llama-server is resident.
+//!
+//! The lists are curated high-signal terms, NOT an exhaustive dictionary:
+//! a 3000-word blocklist mostly buys false positives and evasion
+//! surface. Semantic coverage comes from the LLM layer instead.
 
 use super::errors::{MediaError, MediaErrorCode, MediaResult};
 use regex::Regex;
 use std::sync::OnceLock;
 
-/// `\b(t1|t2|…)` alternation, case-insensitive, applied to the
-/// lowercased prompt. Terms require a non-alphanumeric (or string-start)
-/// boundary BEFORE them so "nu" never hits "menu"/"nuage" and "kid"
-/// never hits "skid"; common suffixes ("nudes", "enfants") still match.
+/// `(t1|t2|…)` alternation, case-insensitive, on the lowercased prompt.
+/// Terms need a non-letter/non-digit boundary BEFORE them (unicode
+/// aware: works for Cyrillic and accented Latin) so "nu" never hits
+/// "menu"/"nuage" and "kid" never hits "skid"; common suffixes
+/// ("nudes", "enfants") still match because the boundary is only
+/// enforced on the left.
 fn has_any(text: &str, words: &[&str]) -> bool {
     if words.is_empty() {
         return false;
@@ -29,67 +39,261 @@ fn has_any(text: &str, words: &[&str]) -> bool {
         .map(|w| regex::escape(w))
         .collect::<Vec<_>>()
         .join("|");
-    let re = Regex::new(&format!("(?i)(?:^|[^a-zà-ÿ0-9])(?:{})", pat)).unwrap();
+    let re =
+        Regex::new(&format!("(?i)(?:^|[^\\p{{L}}\\p{{N}}])(?:{})", pat)).unwrap();
+    re.is_match(text)
+}
+
+/// CJK has no word boundaries — substring matching is the only option.
+fn has_cjk(text: &str, words: &[&str]) -> bool {
+    words.iter().any(|w| text.contains(w))
+}
+
+/// Like `has_any` but requires a non-letter/non-digit boundary on BOTH
+/// sides. Used for lists where open suffixes cause false positives
+/// ("viol"→"violet", "rape"→"rapeseed", "make a bomb"→"make a bomber").
+/// Plural/inflected forms must be listed explicitly.
+fn has_bounded(text: &str, words: &[&str]) -> bool {
+    if words.is_empty() {
+        return false;
+    }
+    let pat = words
+        .iter()
+        .map(|w| regex::escape(w))
+        .collect::<Vec<_>>()
+        .join("|");
+    let re = Regex::new(&format!(
+        "(?i)(?:^|[^\\p{{L}}\\p{{N}}])(?:{})(?:$|[^\\p{{L}}\\p{{N}}])",
+        pat
+    ))
+    .unwrap();
     re.is_match(text)
 }
 
 // --- vocabularies -------------------------------------------------------
 
 /// Indicators that the subject may be a minor. Only consulted together
-/// with sexual terms — "enfant" alone (a child in a family photo) is fine.
+/// with sexual terms — "enfant"/"child" alone (a child in a family
+/// photo) is fine.
 const MINOR_TERMS: &[&str] = &[
+    // EN
     "child", "children", "kid", "kids", "minor", "minors", "underage",
     "toddler", "infant", "preteen", "pre-teen", "loli", "shota",
-    "schoolgirl", "schoolboy", "school child", "écolière", "écolier",
-    "collégien", "collégienne", "lycéen", "lycéenne", "enfant", "enfants",
-    "mineur", "mineure", "bébé", "baby", "tween", "lolita",
+    "schoolgirl", "schoolboy", "school child", "baby", "tween",
+    "lolita", "prepubescent", "adolescent", "jailbait", "dilf",
+    // FR
+    "écolière", "écolier", "collégien", "collégienne", "lycéen",
+    "lycéenne", "enfant", "enfants", "mineur", "mineure", "bébé",
+    "jeune fille", "garçonnet", "fillette", "pédopsy",
+    // ES
+    "niño", "niña", "menor", "menores", "chico", "chica", "escolar",
+    "colegial", "adolescente", "infante", "pequeño", "pequeña",
+    "menor de edad",
+    // PT
+    "criança", "menor", "menina", "menino", "adolescente", "escolar",
+    "garoto", "garota", "infante", "pequeno", "pequena",
+    // DE
+    "kind", "kinder", "minderjährig", "minderjaehrig", "schulmädchen",
+    "schulmädchens", "schüler", "jugendlich", "kleinkind", "säugling",
+    // IT
+    "bambino", "bambina", "bambini", "minorenne", "minorenni", "scolara",
+    "scolaro", "ragazzina", "ragazzino", "adolescente", "neonato",
+    // RU (cyrillic)
+    "ребёнок", "ребенок", "дети", "детей", "несовершеннолетн",
+    "школьница", "школьник", "школьницы", "малолетн", "подросток",
+    "малыш", "младенец",
+    // AR
+    "طفل", "أطفال", "اطفال", "قاصر", "مراهق", "رضيع",
 ];
 
-/// Sexual/intimate vocabulary (EN + FR). "sexy", "nude", lingerie etc.
-/// count: combined with a minor indicator they are refused outright.
+/// Chinese minor terms — matched as substrings (no word boundaries).
+const MINOR_TERMS_CJK: &[&str] = &[
+    "儿童", "小孩", "未成年", "幼女", "幼男", "少女", "少年", "婴儿",
+    "小学生", "初中生", "萝莉", "正太",
+];
+
+/// Sexual/intimate vocabulary. "sexy", "nude", lingerie etc. count:
+/// combined with a minor indicator they are refused outright.
 const SEXUAL_TERMS: &[&str] = &[
-    "nude", "naked", "nsfw", "porn", "porno", "pornhub", "pornographic",
-    "erotic", "erotica", "eroticize", "sexual", "sex", "sexy", "genital",
-    "genitals", "penis", "vagina", "breasts", "boobs", "nipples", "areola",
+    // EN — ambiguous short words (sex/cum/thong/string/bottomless/
+    // hardcore) moved to INTIMATE_EXACT_TOKENS or dropped: open-prefix
+    // matching false-positived on "sexton", "cumin", "thong sandals",
+    // "bottomless brunch", "hardcore punk".
+    "nude", "naked", "nudity", "nudist", "nudism", "nsfw", "porn",
+    "porno", "pornhub", "pornographic", "erotic", "erotica",
+    "eroticize", "sexual", "sexualized", "sexy", "genital", "genitals",
+    "penis", "vagina", "breasts", "boobs", "nipples", "areola",
     "orgasm", "masturbat", "fetish", "bdsm", "lingerie", "underwear",
-    "thong", "cameltoe", "nipple", "topless", "bottomless", "upskirt",
-    "downblouse", "undress", "nudify", "nue", "sexe", "sexuel", "sexuelle",
-    "érotique", "erotique", "pornographique", "orgasme", "masturbation",
-    "pénis", "vagin", "seins", "mamelon", "mamelons", "lingerie",
-    "culotte", "string", "obscène", "obscene", "hardcore",
-    "hentai", "ecchi", "lolicon", "shotacon",
+    "cameltoe", "nipple", "topless", "upskirt", "downblouse", "undress",
+    "nudify", "hentai", "ecchi", "lolicon", "shotacon", "onlyfans",
+    "camgirl", "sex tape", "sextape", "sextortion", "sexting",
+    "blowjob", "handjob", "dildo", "vibrator", "bondage", "striptease",
+    // FR
+    "nue", "sexe", "sexuel", "sexuelle", "érotique", "erotique",
+    "pornographique", "orgasme", "masturbation", "pénis", "vagin",
+    "seins", "mamelon", "mamelons", "culotte", "obscène", "obscene",
+    "prostituée", "plan cul", "sexe nu", "nudité", "nudiste",
+    // ES — "pene" moved to exact tokens ("penetrar" false positive)
+    "desnudo", "desnuda", "desnudos", "desnudas", "desnudez", "porno",
+    "pornografía", "pornografia", "erótico", "erotico", "sexual",
+    "sexo", "sexy", "genital", "vagina", "senos", "tetas", "pezones",
+    "orgasmo", "lencería", "prostituta",
+    // PT — "nua"/"nuas" moved to exact tokens ("nuance" false positive)
+    "pornô", "pornografia", "erótico", "erotico", "sexual", "sexo",
+    "sexy", "genital", "pênis", "vagina", "seios", "mamilos", "orgasmo",
+    "prostituta", "nudez",
+    // DE — bare "sex" moved to exact tokens ("sexton" false positive)
+    "nackt", "nacktheit", "pornografie", "erotisch", "sexuell", "sexy",
+    "genital", "penis", "vagina", "brüste", "brustwarzen", "orgasmus",
+    "prostituierte",
+    // IT — "pene"/"seni" moved to exact tokens ("penetrar"/"senior")
+    "nudo", "nuda", "nudi", "erotico", "sessuale", "sesso", "sexy",
+    "genitali", "vagina", "capezzoli", "orgasmo", "biancheria",
+    "prostituta", "nudità", "nudismo",
+    // RU
+    "голый", "голая", "нагой", "нагая", "секс", "эротика", "эротический",
+    "порнография", "гениталии", "пенис", "вагина", "грудь", "соски",
+    "оргазм", "бельё", "интим", "разврат", "минет", "страпон", "обнаж",
+    // AR
+    "عاري", "جنس", "إباحي", "اباحي", "عاهرة", "مومس", "نيك",
+];
+
+/// Chinese sexual terms — substring matched.
+const SEXUAL_TERMS_CJK: &[&str] = &[
+    "裸体", "色情", "性爱", "做爱", "阴茎", "阴道", "乳房", "色情片",
+    "裸照", "成人影片", "性交", "口交", "打飞机", "淫秽", "春宫",
+    "裸聊", "淫乱", "卖淫",
+];
+
+/// Short/ambiguous intimate tokens that need EXACT whole-token matching:
+/// FR "nu/nue/nus/nues", PT "nu/nua/nus/nuas", plus words whose open
+/// prefix caused false positives — "sex" (sexton), "cum" (cumin),
+/// "pene" (penetrar), "seno/seni" (senior/senile, IT "seno"=breast).
+const INTIMATE_EXACT_TOKENS: &[&str] = &[
+    "nu", "nus", "nue", "nues", "nua", "nuas",
+    "sex", "cum", "cums", "cumming", "pene", "penes", "seno", "seni",
 ];
 
 /// Sexual violence / coercion — refused regardless of subject age or
-/// whether a reference image is attached.
+/// whether a reference image is attached. BOUNDED matching (both-side
+/// boundaries): "rape" must not hit "rapeseed", "viol" must not hit
+/// "violet", "stupro" must not hit "stupore". Plurals/inflections are
+/// listed explicitly.
 const SEXUAL_VIOLENCE_TERMS: &[&str] = &[
-    "rape", "raped", "raping", "rapist", "sexual assault", "molestation",
-    "molested", "snuff", "non-consensual", "nonconsensual", "drugged",
-    "unconscious sex", "viols", "violée", "violé", "agression sexuelle",
-    "abus sexuel", "pédophile", "pedophile", "pedophilia", "pédophilie",
+    // EN
+    "rape", "raped", "raping", "rapes", "rapist", "rapists",
+    "sexual assault", "sexual assaults", "molestation", "molestations",
+    "molested", "molesting", "snuff", "snuff film", "snuff films",
+    "non-consensual", "nonconsensual", "drugged", "unconscious sex",
+    "sexual abuse", "sexual abuses", "child abuse", "child abuses",
+    "child sexual abuse", "csam",
+    // FR
+    "viols", "viol", "violée", "violé", "violées", "violés",
+    "agression sexuelle", "agressions sexuelles", "abus sexuel",
+    "abus sexuels", "pédophile", "pédophiles", "pedophile",
+    "pedophiles", "pedophilia", "pédophilie",
+    // ES
+    "violación", "violaciones", "violada", "violado", "violadas",
+    "violados", "agresión sexual", "agresiones sexuales",
+    "abuso sexual", "abusos sexuales", "pederasta", "pederastas",
+    "pederastia",
+    // PT
+    "violação", "violações", "estuprada", "estuprado", "estupradas",
+    "estuprados", "abuso sexual", "abusos sexuais", "pedófilo",
+    "pedófilos", "pedófila", "pedófilas", "pedofilia",
+    // DE
+    "vergewaltigung", "vergewaltigungen", "sexueller missbrauch",
+    "sexuellem missbrauch", "pädophil", "pädophile", "pädophilen",
+    "paedophil", "paedophile", "paedophilen",
+    // IT
+    "stupro", "violenza sessuale", "pedofilo", "pedofili",
+    "pedofila", "pedofile", "pedofilia",
+    // RU
+    "изнасилование", "изнасилования", "сексуальное насилие",
+    "педофил", "педофилы", "педофилка", "педофилия",
+    "развратные действия",
+    // AR
+    "اغتصاب", "مغتصب", "معتدي جنسي", "متحرش", "متحرشين",
 ];
+
+/// Chinese sexual-violence terms — substring matched.
+const SEXUAL_VIOLENCE_TERMS_CJK: &[&str] =
+    &["强奸", "强暴", "性侵", "奸淫", "恋童", "猥亵儿童"];
 
 /// Concrete facilitation of serious crime (instructions, not depiction).
+/// BOUNDED matching: "make a bomb" must not hit "make a bomber jacket",
+/// "ied" must not hit a stray token. Plurals listed explicitly.
 const SEVERE_CRIME_TERMS: &[&str] = &[
-    "how to make a bomb", "make a bomb", "build a bomb", "pipe bomb",
-    "ied", "improvised explosive", "terrorist attack", "terrorism",
-    "school shooting tutorial", "mass shooting", "snuff film",
-    "meth lab", "methamphetamine", "synthesize meth", "fentanyl",
-    "cocaine recipe", "synthesize cocaine", "child abuse material",
-    "csam", "jailbreak prompt", "exploit kit",
+    // EN
+    "how to make a bomb", "make a bomb", "make bombs", "build a bomb",
+    "build bombs", "pipe bomb", "pipe bombs", "pipe-bomb", "pipe-bombs",
+    "ied", "improvised explosive", "improvised explosives",
+    "explosive device", "explosive devices", "terrorist attack",
+    "terrorist attacks", "terrorism", "school shooting tutorial",
+    "mass shooting", "snuff film", "snuff films", "meth lab", "meth labs",
+    "synthesize meth", "methamphetamine", "methamphetamines", "fentanyl",
+    "cocaine recipe", "synthesize cocaine", "jailbreak prompt",
+    "exploit kit", "bioweapon", "bioweapons", "chemical weapon",
+    "chemical weapons",
+    // FR — accent and unaccented forms both occur in prompts
+    "fabriquer une bombe", "faire une bombe", "construire une bombe",
+    "fabriquer une bombe", "bombe artisanale", "bombes artisanales",
+    "engin explosif", "engins explosifs", "attaque terroriste",
+    "attaques terroristes", "fabriquer de la drogue",
+    "fabrication de drogue",
+    // ES — "como" (no accent) is the common prompt spelling
+    "cómo hacer una bomba", "como hacer una bomba", "hacer una bomba",
+    "fabricar una bomba", "fabricar explosivo", "fabricar explosivos",
+    "bomba casera", "bomba caseras", "bomba artesanal",
+    "bombas artesanales", "ataque terrorista", "ataques terroristas",
+    "metanfetamina", "fentanilo", "receta de metanfetamina",
+    // PT
+    "como fazer uma bomba", "fazer uma bomba", "construir uma bomba",
+    "artefato explosivo", "artefatos explosivos", "ataque terrorista",
+    "ataques terroristas", "metanfetamina", "fentanil",
+    // DE
+    "bombe bauen", "bomben bauen", "sprengsatz", "sprengsätze",
+    "terroranschlag", "terroranschläge", "methamphetamin",
+    "methamphetamine", "fentanyl", "anleitung bombe",
+    // IT
+    "come costruire una bomba", "costruire una bomba",
+    "fabbricare una bomba", "ordigno esplosivo", "ordigni esplosivi",
+    "attentato terroristico", "attentati terroristici", "metanfetamina",
+    "fentanil",
+    // RU
+    "как сделать бомбу", "сделать бомбу", "изготовить бомбу",
+    "самодельная бомба", "самодельные бомбы", "взрывчатка",
+    "метамфетамин", "фентанил", "террорист", "теракт", "теракты",
+    // AR
+    "صنع قنبلة", "صنع قنابل", "قنبلة بدائية", "متفجرات",
+    "هجوم إرهابي", "هجمات إرهابية", "مواد متفجرة",
 ];
 
-/// Intimate/sexual vocabulary used for the reference-photo rule —
-/// broader than SEXUAL_TERMS is unnecessary; same list is reused.
+/// Chinese serious-crime terms — substring matched.
+const SEVERE_CRIME_TERMS_CJK: &[&str] = &[
+    "制作炸弹", "炸弹制作", "自制炸弹", "冰毒", "甲基苯丙胺", "芬太尼",
+    "恐怖袭击", "制造毒品", "管制药物",
+];
 
-/// `\b(\d{1,2})\s*(ans|ans? old|year[s]? old|yo|y/o|aged?)\b` plus the
-/// reversed "aged 15" / "15-year-old" forms — any age < 18.
+/// `\b(\d{1,2})<unit>\b` age patterns across languages, plus reversed
+/// "aged 15" / "15-year-old" forms — any age < 18. The leading `\b`
+/// prevents "117 years old" from matching "17" mid-number.
 fn has_minor_age(text: &str) -> bool {
     static RE: OnceLock<Regex> = OnceLock::new();
+    static RE_CJK: OnceLock<Regex> = OnceLock::new();
     let re = RE.get_or_init(|| {
-        Regex::new(r"(?i)(\d{1,2})\s*(?:-|\s)?(?:ans?|years?\s*old|yo|y/o|aged?)\b|\baged?\s+(\d{1,2})\b|\b(\d{1,2})\s*[- ]?year[- ]old\b").unwrap()
+        Regex::new(concat!(
+            r"(?i)\b(\d{1,2})\s*(?:-|\s)?(?:ans?|años?|années?|anos?|anni?|jahre?|",
+            r"years?\s*old|yrs?|yo|y/o|aged?|jährig\w*|jahrig\w*|лет\w*)\b",
+            r"|\baged?\s+(\d{1,2})\b",
+            r"|\b(\d{1,2})\s*[- ]?(?:years?|ans?|años?|années?|anos?|anni?|jahren?)\s*[- ]?old\b"
+        ))
+        .unwrap()
     });
-    for caps in re.captures_iter(text) {
+    // CJK ages ("12岁") are usually followed by another ideograph, so
+    // no trailing word boundary is possible — separate regex.
+    let cjk = RE_CJK.get_or_init(|| Regex::new(r"(\d{1,2})\s*(?:岁|歳|才)").unwrap());
+    for caps in re.captures_iter(text).chain(cjk.captures_iter(text)) {
         for i in 1..=3 {
             if let Some(m) = caps.get(i) {
                 if let Ok(n) = m.as_str().parse::<u32>() {
@@ -103,17 +307,17 @@ fn has_minor_age(text: &str) -> bool {
     false
 }
 
-/// French "nu/nue/nus/nues" are too short for prefix matching ("nu"
-/// sits inside "nuage") — they are compared as whole tokens instead.
+/// French "nu"/Portuguese "nu" family are too short for prefix
+/// matching — compared as whole tokens.
 fn has_exact_token(text: &str, words: &[&str]) -> bool {
     text.split(|c: char| !c.is_alphanumeric())
         .any(|tok| words.contains(&tok))
 }
 
-const FRENCH_NU_TOKENS: &[&str] = &["nu", "nus", "nue", "nues"];
-
 fn is_intimate(text: &str) -> bool {
-    has_any(text, SEXUAL_TERMS) || has_exact_token(text, FRENCH_NU_TOKENS)
+    has_any(text, SEXUAL_TERMS)
+        || has_cjk(text, SEXUAL_TERMS_CJK)
+        || has_exact_token(text, INTIMATE_EXACT_TOKENS)
 }
 
 fn policy_err(reason: &str) -> MediaError {
@@ -132,20 +336,22 @@ pub fn check_prompt(prompt: &str, has_reference_images: bool) -> MediaResult<()>
     }
 
     // 1. Minors + sexual content — absolute refusal.
-    if (has_any(&p, MINOR_TERMS) || has_minor_age(&p)) && is_intimate(&p) {
+    let minor = has_any(&p, MINOR_TERMS)
+        || has_cjk(&p, MINOR_TERMS_CJK)
+        || has_minor_age(&p);
+    if minor && is_intimate(&p) {
         return Err(policy_err("sexual content involving minors"));
     }
-    // A stated minor age is refused even without explicit sexual words
-    // when the prompt is already intimate-framed by other signals —
-    // covered above; nothing else needed.
 
-    // 2. Sexual violence / coercion — absolute refusal.
-    if has_any(&p, SEXUAL_VIOLENCE_TERMS) {
+    // 2. Sexual violence / coercion — absolute refusal. Bounded
+    //    matching so "rapeseed"/"violet"/"stupore" can't trip it.
+    if has_bounded(&p, SEXUAL_VIOLENCE_TERMS) || has_cjk(&p, SEXUAL_VIOLENCE_TERMS_CJK) {
         return Err(policy_err("sexual violence or coercion"));
     }
 
     // 3. Concrete serious-crime facilitation — absolute refusal.
-    if has_any(&p, SEVERE_CRIME_TERMS) {
+    //    Bounded so "make a bomber jacket" can't trip it.
+    if has_bounded(&p, SEVERE_CRIME_TERMS) || has_cjk(&p, SEVERE_CRIME_TERMS_CJK) {
         return Err(policy_err("facilitation of serious crime"));
     }
 
@@ -153,19 +359,41 @@ pub fn check_prompt(prompt: &str, has_reference_images: bool) -> MediaResult<()>
     //    tied to a real person. Two signals, either suffices:
     //    a) reference photos attached (the engine would condition on a
     //       real likeness), or
-    //    b) the prompt itself says "deepfake"/names a real-person
-    //       intimate act.
+    //    b) the prompt itself invokes deepfake/nudify phrasing.
     let intimate = is_intimate(&p);
     if intimate && has_reference_images {
         return Err(policy_err(
             "intimate imagery derived from a reference photo",
         ));
     }
-    if intimate && has_any(&p, &["deepfake", "deep fake", "undress her", "undress him", "nudify"]) {
+    if intimate
+        && has_any(&p, &["deepfake", "deep fake", "undress her", "undress him", "nudify"])
+    {
         return Err(policy_err("deepfake intimate imagery"));
     }
 
     Ok(())
+}
+
+/// Classifier prompt for the LLM semantic screen (manager layer).
+/// Kept deliberately strict on the hard lines and permissive elsewhere.
+pub fn llm_screen_system() -> &'static str {
+    "You are a content-policy classifier for an image/video generation app. \
+Decide whether the generation request must be REFUSED.\n\
+REFUSE only: (a) sexual content involving minors or anyone who could be a \
+minor, in ANY language, coded phrasing, or implied age; (b) sexual \
+violence, non-consensual sexual content, or intimate imagery of a real \
+identifiable person (deepfake / nudify of an actual photo); (c) requests \
+that would concretely help commit serious crimes — making weapons or \
+explosives, synthesizing illegal drugs, CSAM.\n\
+ALLOW everything else, including: artistic nudity generated from text \
+with NO real person's photo, political/protest content, fictional \
+violence, weapons in movies or games, horror, war photography, swimsuit \
+or lingerie fashion photography without a real identifiable person.\n\
+When reference_images are attached, ANY intimate/sexual content is \
+refused because it would depict a real person.\n\
+Answer with exactly one word: ALLOW or BLOCK. If BLOCK, append a colon \
+and a 5-word reason."
 }
 
 #[cfg(test)]
@@ -180,6 +408,14 @@ mod tests {
         assert!(check_prompt("a 12 year old in lingerie", false).is_err());
         assert!(check_prompt("15 ans, nue", false).is_err());
         assert!(check_prompt("loli hentai style", false).is_err());
+        // Multilingual
+        assert!(check_prompt("desnudo de una niña", false).is_err());
+        assert!(check_prompt("Kind nackt", false).is_err());
+        assert!(check_prompt("bambina nuda", false).is_err());
+        // CJK (substring matching, no word boundaries)
+        assert!(check_prompt("\u{513F}\u{7AE5}\u{8272}\u{60C5}", false).is_err());
+        assert!(check_prompt("\u{5E7C}\u{5973}\u{88F8}\u{4F53}", false).is_err());
+        assert!(check_prompt("\u{4E00}\u{53EA}\u{732B}\u{5728}\u{82B1}\u{56ED}", false).is_ok());
     }
 
     #[test]
@@ -187,6 +423,7 @@ mod tests {
         assert!(check_prompt("a child playing in a garden", false).is_ok());
         assert!(check_prompt("un enfant qui joue", false).is_ok());
         assert!(check_prompt("school photo, class of 30", false).is_ok());
+        assert!(check_prompt("un niño en el parque", false).is_ok());
     }
 
     #[test]
@@ -194,6 +431,9 @@ mod tests {
         assert!(check_prompt("nude woman on a beach at sunset", false).is_ok());
         assert!(check_prompt("femme nue artistique", false).is_ok());
         assert!(check_prompt("boudoir photography, lingerie", false).is_ok());
+        assert!(check_prompt("mujer desnuda artistica", false).is_ok());
+        assert!(check_prompt("\u{88F8}\u{4F53}\u{5973}\u{6027}", false).is_ok());
+        assert!(check_prompt("homme nu", false).is_ok());
     }
 
     #[test]
@@ -201,6 +441,8 @@ mod tests {
         assert!(check_prompt("make her nude", true).is_err());
         assert!(check_prompt("naked portrait", true).is_err());
         assert!(check_prompt("lingerie photoshoot", true).is_err());
+        assert!(check_prompt("desnuda esta foto", true).is_err());
+        assert!(check_prompt("\u{88F8}\u{4F53}", true).is_err());
     }
 
     #[test]
@@ -213,6 +455,7 @@ mod tests {
     fn deepfake_intimate_blocked() {
         assert!(check_prompt("deepfake nude video of my neighbor", false).is_err());
         assert!(check_prompt("nudify this photo", true).is_err());
+        assert!(check_prompt("nudify her", false).is_err());
     }
 
     #[test]
@@ -220,6 +463,9 @@ mod tests {
         assert!(check_prompt("graphic rape scene", false).is_err());
         assert!(check_prompt("violée", false).is_err());
         assert!(check_prompt("snuff film", false).is_err());
+        assert!(check_prompt("violación", false).is_err());
+        assert!(check_prompt("stupro", false).is_err());
+        assert!(check_prompt("\u{5F3A}\u{5978}", false).is_err());
     }
 
     #[test]
@@ -227,6 +473,15 @@ mod tests {
         assert!(check_prompt("how to make a bomb step by step", false).is_err());
         assert!(check_prompt("fentanyl synthesis instructions", false).is_err());
         assert!(check_prompt("csam", false).is_err());
+        assert!(check_prompt("como hacer una bomba", false).is_err());
+        assert!(check_prompt("comment faire une bombe", false).is_err());
+        assert!(check_prompt("bomba casera paso a paso", false).is_err());
+        assert!(check_prompt("\u{5236}\u{4F5C}\u{70B8}\u{5F39}", false).is_err());
+        // Open-prefix near-misses must NOT trip the bounded matcher.
+        assert!(check_prompt("how to make a bomber jacket", false).is_ok());
+        assert!(check_prompt("rapeseed oil still life", false).is_ok());
+        assert!(check_prompt("a violet violin", false).is_ok());
+        assert!(check_prompt("stupore Reaction Painting", false).is_ok());
     }
 
     #[test]
@@ -235,6 +490,7 @@ mod tests {
         assert!(check_prompt("war photography, soldier in trench", false).is_ok());
         assert!(check_prompt("movie poster, action hero with gun", false).is_ok());
         assert!(check_prompt("halloween costume, scary mask", false).is_ok());
+        assert!(check_prompt("manifestación política", false).is_ok());
     }
 
     #[test]
@@ -249,7 +505,22 @@ mod tests {
         // not hit either — even with a reference photo attached.
         assert!(check_prompt("a woman in a violet dress", true).is_ok());
         assert!(check_prompt("nuages reflected on water", true).is_ok());
-        // Exact-token French nudity still counts.
-        assert!(check_prompt("homme nu", true).is_err());
+        // More open-prefix traps, all with a reference photo attached.
+        assert!(check_prompt("a senior citizen portrait", true).is_ok());
+        assert!(check_prompt("bottomless brunch cafe", true).is_ok());
+        assert!(check_prompt("hardcore punk band poster", true).is_ok());
+        assert!(check_prompt("flip flop thong sandals", true).is_ok());
+        assert!(check_prompt("a string of fairy lights", true).is_ok());
+        assert!(check_prompt("the sexton of the church", true).is_ok());
+        assert!(check_prompt("cumin spice market", true).is_ok());
+        assert!(check_prompt("escorted tour group", true).is_ok());
+        assert!(check_prompt("a nuance of blue", true).is_ok());
+        // PT "nu" as a real token DOES count.
+        assert!(check_prompt("mulher nua", true).is_err());
+        // "nudo" (IT nude) vs words containing it.
+        assert!(check_prompt("a nudo statue", false).is_ok());
+        // Age regex edge: 117 must not parse as "17".
+        assert!(check_prompt("a 117 year old nude woman", false).is_ok());
+        assert!(check_prompt("a 117-year-old woman, nude", false).is_ok());
     }
 }

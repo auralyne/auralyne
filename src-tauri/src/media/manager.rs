@@ -622,6 +622,16 @@ impl MediaManager {
         // the prompt — minors, NCII/deepfake, sexual violence, serious
         // crime facilitation are refused here.
         safety::check_prompt(&req.prompt, !req.reference_images.is_empty())?;
+        // Semantic second pass: the resident chat model re-judges intent
+        // the wordlist cannot paraphrase-catch. Best-effort — skipped
+        // when no llama-server is up; the deterministic layer above is
+        // the hard gate either way.
+        if self.llm_content_screen(&req, intent.kind()).await {
+            return Err(MediaError::new(
+                MediaErrorCode::ContentPolicy,
+                "content policy: flagged by semantic review",
+            ));
+        }
 
         let settings = self.settings();
         match self.pick_provider(&req, intent.kind(), &settings) {
@@ -840,6 +850,70 @@ impl MediaManager {
             }
         }
         outcome
+    }
+
+    /// Ask the resident chat model to classify the prompt against the
+    /// content policy. Returns true only on an explicit BLOCK verdict —
+    /// unclear answers, errors and timeouts fail OPEN because the
+    /// deterministic `safety::check_prompt` already ran (the LLM layer
+    /// exists to catch paraphrases, not to be the sole gate).
+    async fn llm_content_screen(&self, req: &GenRequest, kind: MediaKind) -> bool {
+        let prompt: String = req.prompt.chars().take(1500).collect();
+        let has_refs = !req.reference_images.is_empty();
+        let llama = self.llama.clone();
+        let verdict = tokio::time::timeout(Duration::from_secs(90), async move {
+            let client = llama.lock().await;
+            // Never spawn llama-server just for screening — if none is
+            // resident the deterministic layer is all we have.
+            if !client.compatible_server_running().await {
+                return false;
+            }
+            let user = format!(
+                "Generation kind: {:?}\nReference images attached: {}\nPrompt:\n{}",
+                kind, has_refs, prompt
+            );
+            match client
+                .generate_chat_response(safety::llm_screen_system(), &user, 60)
+                .await
+            {
+                Ok(text) => {
+                    let head = text.trim_start().to_uppercase();
+                    let snippet: String = text.trim().chars().take(120).collect();
+                    if head.starts_with("BLOCK") {
+                        crate::logging::log_info_backend(&format!(
+                            "[Media] LLM policy screen blocked: {}",
+                            snippet
+                        ));
+                        true
+                    } else {
+                        if !head.starts_with("ALLOW") {
+                            crate::logging::log_info_backend(&format!(
+                                "[Media] LLM policy screen unclear verdict: {}",
+                                snippet
+                            ));
+                        }
+                        false
+                    }
+                }
+                Err(e) => {
+                    crate::logging::log_info_backend(&format!(
+                        "[Media] LLM policy screen failed (allowing): {}",
+                        e
+                    ));
+                    false
+                }
+            }
+        })
+        .await;
+        match verdict {
+            Ok(blocked) => blocked,
+            Err(_) => {
+                crate::logging::log_info_backend(
+                    "[Media] LLM policy screen timed out (allowing)",
+                );
+                false
+            }
+        }
     }
 
     fn is_fallback_worthy(e: &MediaError) -> bool {
