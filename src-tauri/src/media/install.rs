@@ -492,6 +492,22 @@ pub fn cancel_flag() -> Arc<AtomicBool> {
     Arc::new(AtomicBool::new(false))
 }
 
+/// Bytes still needed for `files` under `root`: zero for verified
+/// finals, otherwise the declared size minus whatever the `.part`
+/// resume file already holds.
+pub fn missing_bytes(root: &Path, files: &[MediaFile]) -> u64 {
+    files
+        .iter()
+        .map(|f| {
+            if file_ready(root, f) {
+                0
+            } else {
+                f.size_bytes.saturating_sub(part_size(root, f))
+            }
+        })
+        .sum()
+}
+
 /// Delete a catalog model's payload files (final + `.part` partials)
 /// under `root`. Files still referenced by OTHER catalog models —
 /// shared text encoders/VAEs — are kept. Returns the paths that could

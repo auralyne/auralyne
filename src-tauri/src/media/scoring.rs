@@ -21,15 +21,18 @@ pub struct ScoredModel {
 /// Score every catalog model of `kind` that declares `intent` support.
 /// Returns sorted best-first; blocked models are included with
 /// `blocked = Some(reason)` so the UI can explain why nothing ran.
+/// `missing_bytes` reports how many payload bytes a model still needs
+/// on disk — the disk floor only counts what is NOT already downloaded.
 pub fn score_models(
     models: &[CatalogModel],
     hw: &HardwareProfile,
     intent: MediaIntent,
+    missing_bytes: &dyn Fn(&CatalogModel) -> u64,
 ) -> Vec<ScoredModel> {
     let mut out: Vec<ScoredModel> = models
         .iter()
         .filter(|m| m.kind == intent.kind())
-        .map(|m| score_one(m, hw, intent))
+        .map(|m| score_one(m, hw, intent, missing_bytes))
         .collect();
     out.sort_by(|a, b| {
         // Unblocked first, then score desc, then smaller download.
@@ -53,7 +56,12 @@ pub fn best_model<'a>(
     })
 }
 
-fn score_one(m: &CatalogModel, hw: &HardwareProfile, intent: MediaIntent) -> ScoredModel {
+fn score_one(
+    m: &CatalogModel,
+    hw: &HardwareProfile,
+    intent: MediaIntent,
+    missing_bytes: &dyn Fn(&CatalogModel) -> u64,
+) -> ScoredModel {
     let mut reasons = Vec::new();
     let mut score: u32 = 0;
 
@@ -88,8 +96,10 @@ fn score_one(m: &CatalogModel, hw: &HardwareProfile, intent: MediaIntent) -> Sco
     });
 
     // ---- disk floor (hard when known) ----
+    // Only bytes still missing count — an installed model must not be
+    // blocked by the size of files it already has on disk.
     let blocked = blocked.or_else(|| {
-        let need_mb = m.total_bytes / (1024 * 1024) + engine_overhead_mb(m);
+        let need_mb = missing_bytes(m) / (1024 * 1024) + engine_overhead_mb(m);
         if hw.disk_free_mb > 0 && hw.disk_free_mb < need_mb {
             Some(format!(
                 "needs ~{} MB disk, {} MB free",
@@ -206,7 +216,7 @@ mod tests {
     #[test]
     fn modest_machine_picks_sd15_for_images() {
         let h = hw(4 * 1024, 16 * 1024, 100 * 1024);
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage, &|_| 0);
         let best = best_model(&scored, MediaIntent::TextToImage).expect("a model");
         assert_eq!(best.model.id, "sd15");
     }
@@ -214,7 +224,7 @@ mod tests {
     #[test]
     fn powerful_machine_prefers_sdxl() {
         let h = hw(16 * 1024, 64 * 1024, 200 * 1024);
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage, &|_| 0);
         let best = best_model(&scored, MediaIntent::TextToImage).expect("a model");
         assert_eq!(best.model.id, "sdxl-base");
     }
@@ -222,7 +232,7 @@ mod tests {
     #[test]
     fn video_only_returns_video_models() {
         let h = hw(16 * 1024, 64 * 1024, 200 * 1024);
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToVideo);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToVideo, &|_| 0);
         assert!(scored.iter().all(|s| s.model.kind == MediaKind::Video));
         assert!(best_model(&scored, MediaIntent::TextToVideo).is_some());
     }
@@ -230,7 +240,7 @@ mod tests {
     #[test]
     fn tiny_ram_blocks_video_model() {
         let h = hw(8 * 1024, 8 * 1024, 200 * 1024);
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToVideo);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToVideo, &|_| 0);
         assert!(scored.iter().all(|s| s.blocked.is_some()));
     }
 
@@ -239,14 +249,14 @@ mod tests {
         let mut h = hw(0, 16 * 1024, 100 * 1024);
         h.gpu_name = None;
         h.gpu_vendor = None;
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage, &|_| 0);
         assert!(best_model(&scored, MediaIntent::TextToImage).is_some());
     }
 
     #[test]
     fn image_edit_requires_edit_capability() {
         let h = hw(16 * 1024, 64 * 1024, 200 * 1024);
-        let scored = score_models(&catalog_models(), &h, MediaIntent::ImageEdit);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::ImageEdit, &|_| 0);
         let best = best_model(&scored, MediaIntent::ImageEdit).expect("edit-capable");
         assert!(best.model.capabilities.image_edit);
     }
@@ -256,7 +266,7 @@ mod tests {
         // All-zero profile = detection failed entirely. Floors are guarded
         // by `> 0` checks so nothing hard-blocks on absent data.
         let h = hw(0, 0, 0);
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage, &|_| 0);
         let best = best_model(&scored, MediaIntent::TextToImage).expect("a model");
         assert!(!best.model.id.is_empty());
     }
@@ -264,7 +274,7 @@ mod tests {
     #[test]
     fn tiny_disk_blocks_everything_with_reason() {
         let h = hw(16 * 1024, 64 * 1024, 100); // 100 MB free
-        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage, &|_| 0);
         assert!(scored.iter().all(|s| s.blocked.is_some()));
         assert!(scored[0].blocked.as_deref().unwrap().contains("disk"));
     }
@@ -278,7 +288,7 @@ mod tests {
             MediaIntent::ImageReference,
             MediaIntent::MultiReference,
         ] {
-            let scored = score_models(&catalog_models(), &h, intent);
+            let scored = score_models(&catalog_models(), &h, intent, &|_| 0);
             if let Some(b) = best_model(&scored, intent) {
                 assert_eq!(b.model.kind, MediaKind::Image);
             }

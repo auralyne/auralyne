@@ -955,7 +955,18 @@ impl MediaManager {
 
         // Model selection: per-kind pin (video requests honour
         // preferred_video_model_id, everything else preferred_model_id).
-        let scored = super::scoring::score_models(&catalog::catalog_models(), &hw, intent);
+        // The disk floor only counts bytes still missing — installed
+        // payloads must not block their own model.
+        let model_dir_for_score = self.models_dir.clone();
+        let missing_bytes = move |m: &CatalogModel| {
+            super::install::missing_bytes(&model_dir_for_score, &m.files)
+        };
+        let scored = super::scoring::score_models(
+            &catalog::catalog_models(),
+            &hw,
+            intent,
+            &missing_bytes,
+        );
         let pref_id = if intent.kind() == MediaKind::Video
             && !settings.preferred_video_model_id.is_empty()
         {
@@ -1021,10 +1032,34 @@ impl MediaManager {
                 }
             }
         } else if !pref_id.is_empty() {
-            scored
-                .iter()
-                .find(|s| s.model.id == pref_id && s.blocked.is_none())
-                .or_else(|| super::scoring::best_model(&scored, intent))
+            // An explicit pin is a user choice — NEVER silently reroute
+            // to another model. Right-kind but unrunnable (disk/RAM…)
+            // fails with the scorer's reason; a pin of the wrong kind
+            // (e.g. image pin on a video request) is ignored as before.
+            match scored.iter().find(|s| s.model.id == pref_id) {
+                Some(s) if s.blocked.is_none() => Some(s),
+                Some(s) => {
+                    return Err(MediaError::new(
+                        MediaErrorCode::NoProvider,
+                        format!(
+                            "pinned model '{}': {}",
+                            pref_id,
+                            s.blocked.clone().unwrap_or_default()
+                        ),
+                    ));
+                }
+                None => {
+                    if catalog::find_model(pref_id).is_some() {
+                        // Exists but cannot serve this intent kind.
+                        super::scoring::best_model(&scored, intent)
+                    } else {
+                        return Err(MediaError::new(
+                            MediaErrorCode::NoProvider,
+                            format!("unknown pinned media model '{}'", pref_id),
+                        ));
+                    }
+                }
+            }
         } else {
             super::scoring::best_model(&scored, intent)
         }
