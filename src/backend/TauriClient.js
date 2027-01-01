@@ -17,6 +17,7 @@ import { skillsApi } from './client/skills.js';
 import { runtimeApi } from './client/runtime.js';
 import { freefallApi } from './client/freefall.js';
 import { telemetryApi } from './client/telemetry.js';
+import { mediaApi } from './client/media.js';
 
 class TauriClient {
     constructor() {
@@ -51,6 +52,7 @@ Object.assign(
     runtimeApi,
     freefallApi,
     telemetryApi,
+    mediaApi,
 );
 
 // Export singleton instance

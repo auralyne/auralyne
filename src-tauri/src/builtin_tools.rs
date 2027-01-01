@@ -1042,5 +1042,83 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
             }),
         };
         llama.register_tool(call_tool_tool);
+
+        // --- Media generation tools -------------------------------------
+        // Local-first: the manager picks hardware-appropriate models,
+        // installs engines lazily (with user approval), and can fall
+        // back to a configured external API provider.
+        let generate_image_tool = crate::core::ToolDefinition {
+            name: "generate_image".to_string(),
+            description: "Generate an image from a text description, or transform/reference user-attached images. Use for ANY request to create, draw, render, illustrate or edit an image — NOT for analyzing an existing image (that is vision, already available). AURALLYNE picks the model and prepares everything automatically; if an install is needed the user is asked once. When the user attached an image and asks to modify/transform/restyle it, pass its exact path(s) in reference_images — never replace the image with a text description. Optional: width/height (pixels, omit for auto), negative_prompt, seed, steps, strength (0..1, lower = closer to reference). Returns the saved file path once done.".to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {
+                    "prompt": {
+                        "type": "string",
+                        "description": "Detailed description of the desired image"
+                    },
+                    "reference_images": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "description": "Absolute paths of attached images to edit/reference (from SESSION CONTEXT image attachments). Omit for pure text-to-image."
+                    },
+                    "negative_prompt": {
+                        "type": "string",
+                        "description": "Optional: what to avoid in the image"
+                    },
+                    "width": { "type": "number", "description": "Optional width in pixels" },
+                    "height": { "type": "number", "description": "Optional height in pixels" },
+                    "seed": { "type": "number", "description": "Optional random seed for reproducibility" },
+                    "steps": { "type": "number", "description": "Optional sampling steps (omit for model default)" },
+                    "strength": { "type": "number", "description": "Optional 0..1 edit strength — lower stays closer to reference" },
+                    "provider": {
+                        "type": "string",
+                        "description": "Optional: 'local' to force on-device generation, or a configured API provider id"
+                    }
+                },
+                "required": ["prompt"]
+            }),
+        };
+        llama.register_tool(generate_image_tool);
+
+        let generate_video_tool = crate::core::ToolDefinition {
+            name: "generate_video".to_string(),
+            description: "Generate a short video from a text description, or animate an attached image (image-to-video). Use for ANY request to create, generate or animate a video — NOT for analyzing video content. AURALLYNE picks the model, prepares everything and asks the user once if an install is needed. For image-to-video pass the image's exact path in reference_images. Optional: width/height, duration_seconds, negative_prompt, seed. Video generation is slower — warn the user it may take minutes. Returns the saved file path once done.".to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {
+                    "prompt": {
+                        "type": "string",
+                        "description": "Detailed description of the desired video (subject, motion, camera)"
+                    },
+                    "reference_images": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "description": "Absolute paths of attached images to animate (image-to-video). Omit for text-to-video."
+                    },
+                    "negative_prompt": { "type": "string" },
+                    "width": { "type": "number", "description": "Optional width in pixels" },
+                    "height": { "type": "number", "description": "Optional height in pixels" },
+                    "duration_seconds": { "type": "number", "description": "Optional clip length in seconds (model caps apply)" },
+                    "seed": { "type": "number" },
+                    "provider": {
+                        "type": "string",
+                        "description": "Optional: 'local' or a configured API provider id"
+                    }
+                },
+                "required": ["prompt"]
+            }),
+        };
+        llama.register_tool(generate_video_tool);
+
+        let media_status_tool = crate::core::ToolDefinition {
+            name: "media_status".to_string(),
+            description: "Report the media generation subsystem state: installed engines/models, hardware class, active generation jobs, provider settings. Use when the user asks whether image/video generation is ready, what is installed, or when a generation fails and you need to explain why.".to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {}
+            }),
+        };
+        llama.register_tool(media_status_tool);
     });
 }

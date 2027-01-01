@@ -43,6 +43,9 @@ pub struct AppState {
     /// Intelligent marketplace state (catalog cache, HF provider,
     /// favorites, download registry).
     pub marketplace: Arc<crate::marketplace::state::MarketplaceState>,
+    /// Media generation orchestrator (image/video engines, lazy installs,
+    /// external providers). Lives under `<app_data>/media/`.
+    pub media: Arc<crate::media::manager::MediaManager>,
 }
 
 impl AppState {
@@ -93,6 +96,7 @@ impl AppState {
         model_downloader: ModelDownloader,
         model_name: String,
         llama_path: std::path::PathBuf,
+        app_data_dir: std::path::PathBuf,
     ) -> Self {
         let ram_gb = detect_ram_gb();
         let quantization = Quantization::from_ram_gb(ram_gb);
@@ -197,9 +201,16 @@ impl AppState {
             println!("[ENGINE] Restored API engine selection at startup");
         }
 
+        let llama_arc = Arc::new(TokioMutex::new(llama));
+        let media = crate::media::manager::MediaManager::new(
+            &app_data_dir,
+            llama_arc.clone(),
+            llama_path.clone(),
+        );
+
         Self {
             db: db_arc,
-            llama: Arc::new(TokioMutex::new(llama)),
+            llama: llama_arc,
             api: Arc::new(TokioMutex::new(None)),
             engine_kind: Arc::new(TokioMutex::new(engine_kind)),
             model_downloader: Arc::new(model_downloader),
@@ -221,6 +232,7 @@ impl AppState {
             generation_stats: Arc::new(TokioMutex::new(None)),
             web_cache,
             marketplace,
+            media,
         }
     }
 
@@ -228,6 +240,7 @@ impl AppState {
         db: Database,
         model_downloader: ModelDownloader,
         llama_path: std::path::PathBuf,
+        app_data_dir: std::path::PathBuf,
     ) -> Self {
         let ram_gb = detect_ram_gb();
         let quantization = Quantization::from_ram_gb(ram_gb);
@@ -266,9 +279,16 @@ impl AppState {
             .map(|s| s.kind)
             .unwrap_or(crate::providers::EngineKind::Local);
 
+        let llama_arc = Arc::new(TokioMutex::new(dummy_llama));
+        let media = crate::media::manager::MediaManager::new(
+            &app_data_dir,
+            llama_arc.clone(),
+            llama_path.clone(),
+        );
+
         Self {
             db: db_arc,
-            llama: Arc::new(TokioMutex::new(dummy_llama)),
+            llama: llama_arc,
             api: Arc::new(TokioMutex::new(None)),
             engine_kind: Arc::new(TokioMutex::new(engine_kind)),
             model_downloader: Arc::new(model_downloader),
@@ -290,6 +310,7 @@ impl AppState {
             generation_stats: Arc::new(TokioMutex::new(None)),
             web_cache,
             marketplace,
+            media,
         }
     }
 

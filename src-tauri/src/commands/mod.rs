@@ -4,6 +4,7 @@ pub mod conversation;
 pub mod download;
 pub mod file_safety;
 pub mod gpu;
+pub mod media;
 pub mod message;
 pub mod model;
 pub mod notification;

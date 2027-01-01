@@ -157,6 +157,11 @@ pub const CORE_TOOLS: &[&str] = &[
     "search_in_files",
     "find_files",
     "run_command",
+    // Media generation — headline feature, must be visible without a
+    // search_tools round-trip.
+    "generate_image",
+    "generate_video",
+    "media_status",
 ];
 
 /// Max non-core tools exposed per request on top of CORE + activated.

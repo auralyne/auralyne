@@ -107,6 +107,11 @@ export class ToolTimelineDetailMethods {
         const diffEl = this.buildDiffDetail(record);
         if (diffEl) detail.appendChild(diffEl);
 
+        // Generated image/video: render the result inline (lazy data-URL
+        // fetch — only when the user expands the tool detail).
+        const mediaEl = this.buildMediaDetail(record);
+        if (mediaEl) detail.appendChild(mediaEl);
+
         // Arguments (payload object or raw JSON string)
         const argsIsObj = record.args && typeof record.args === 'object';
         const argsText = argsIsObj
@@ -161,6 +166,77 @@ export class ToolTimelineDetailMethods {
 
         record.detail = detail;
         return detail;
+    }
+
+    // Generated image/video preview for generate_image/generate_video
+    // tool calls. The file is fetched lazily as a data URL only when the
+    // detail panel is opened — never blocks the timeline render.
+    buildMediaDetail(record) {
+        if (!['generate_image', 'generate_video'].includes(record.name)) return null;
+        const res = record.result;
+        if (!res) return null;
+        let parsed = null;
+        try {
+            parsed = typeof res === 'string' ? JSON.parse(res) : res;
+        } catch {
+            return null;
+        }
+        const mediaPath = parsed && parsed.media_path;
+        if (!mediaPath || parsed.status !== 'completed') return null;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'tool-media-preview';
+        const loading = document.createElement('div');
+        loading.className = 'tool-media-loading';
+        loading.textContent = t('Loading media…');
+        wrap.appendChild(loading);
+
+        tauriClient.mediaFileDataUrl(mediaPath).then(url => {
+            wrap.innerHTML = '';
+            const isVideo = (parsed.mime_type || '').startsWith('video')
+                || /\.(mp4|webm|mov|m4v)$/i.test(mediaPath);
+            if (isVideo) {
+                const v = document.createElement('video');
+                v.src = url;
+                v.controls = true;
+                v.loop = true;
+                v.muted = true;
+                v.playsInline = true;
+                v.className = 'tool-media-video';
+                wrap.appendChild(v);
+            } else {
+                const img = document.createElement('img');
+                img.src = url;
+                img.className = 'tool-media-img';
+                img.alt = parsed.prompt || 'generated image';
+                wrap.appendChild(img);
+            }
+            const meta = document.createElement('div');
+            meta.className = 'tool-media-meta';
+            const bits = [];
+            if (parsed.width && parsed.height) bits.push(`${parsed.width}×${parsed.height}`);
+            if (parsed.elapsed_seconds != null) bits.push(`${parsed.elapsed_seconds}s`);
+            if (parsed.model) bits.push(parsed.model);
+            else if (parsed.provider) bits.push(parsed.provider);
+            meta.textContent = bits.join(' · ');
+            wrap.appendChild(meta);
+
+            const openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'tool-media-open';
+            openBtn.textContent = t('Open file');
+            openBtn.addEventListener('click', () => {
+                tauriClient.mediaRevealFile(mediaPath).catch(() => {});
+            });
+            wrap.appendChild(openBtn);
+        }).catch(() => {
+            wrap.innerHTML = '';
+            const err = document.createElement('div');
+            err.className = 'tool-media-error';
+            err.textContent = t('Could not load the generated file.');
+            wrap.appendChild(err);
+        });
+        return wrap;
     }
 
     // Render the stored line-diff of a file-modifying tool call as a

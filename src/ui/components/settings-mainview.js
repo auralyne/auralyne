@@ -91,6 +91,8 @@ export class SettingsMainViewMethods {
 
             ${this.renderProvidersSection()}
 
+            ${this.renderMediaSection()}
+
             <div class="settings-section" data-cat="aimodels">
                 <h2 class="settings-section-title">${t('Images')}</h2>
                 <p class="settings-section-desc">${t('Vision model image size limit.')}</p>

@@ -17,6 +17,7 @@ mod launcher;
 mod logging;
 mod marketplace;
 mod mcp;
+mod media;
 mod models;
 mod net;
 mod notifications;
@@ -341,12 +342,25 @@ fn main() {
 
         // Create minimal app state without llama client
         let model_downloader = ModelDownloader::new(models_dir.clone(), default_models_dir.clone());
-        let app_state = AppState::new_without_llama(db, model_downloader, llama_path.clone());
+        let app_state = AppState::new_without_llama(
+            db,
+            model_downloader,
+            llama_path.clone(),
+            app_data_dir.clone(),
+        );
 
         // Register built-in tools on the placeholder client: switch_model
         // carries the registry over to the real LlamaClient, so tools must
         // be populated even when no model is present at launch.
         register_builtin_tools(&app_state);
+        app_state.tool_executor.set_media(app_state.media.clone());
+        // Media idle reaper: stops sd-server after N min without jobs.
+        {
+            let media = app_state.media.clone();
+            tauri::async_runtime::spawn(async move {
+                media.idle_reaper().await;
+            });
+        }
         // Lets background provisioning (REA runtime) re-sync MCP tools.
         mcp::rea_bootstrap::set_llama_handle(app_state.llama.clone());
         // Register enabled plugin tools (scripted tools from data/plugins).
@@ -748,7 +762,21 @@ fn main() {
                 web_commands::duckduckgo_search,
                 web_commands::inspect_website,
                 web_commands::open_webpage,
-                web_commands::read_webpage_section
+                web_commands::read_webpage_section,
+                // Media generation commands
+                commands::media::media_status,
+                commands::media::media_history,
+                commands::media::media_cancel_job,
+                commands::media::media_decide_install,
+                commands::media::media_get_settings,
+                commands::media::media_set_settings,
+                commands::media::media_provider_list,
+                commands::media::media_provider_save,
+                commands::media::media_provider_delete,
+                commands::media::media_provider_set_key,
+                commands::media::media_provider_test,
+                commands::media::media_file_data_url,
+                commands::media::media_reveal_file
             ])
             .build(tauri::generate_context!())
             .expect("error while building tauri application");
@@ -932,6 +960,7 @@ fn main() {
         model_downloader,
         selected_model.name.clone(),
         llama_path.clone(),
+        app_data_dir.clone(),
     );
 
     // Register mock tools for testing
@@ -945,6 +974,14 @@ fn main() {
         *cache = Some(local_models_for_cache);
     });
     register_builtin_tools(&app_state);
+    app_state.tool_executor.set_media(app_state.media.clone());
+    // Media idle reaper: stops sd-server after N min without jobs.
+    {
+        let media = app_state.media.clone();
+        tauri::async_runtime::spawn(async move {
+            media.idle_reaper().await;
+        });
+    }
     // Lets background provisioning (REA runtime) re-sync MCP tools.
     mcp::rea_bootstrap::set_llama_handle(app_state.llama.clone());
     {
@@ -1534,7 +1571,21 @@ fn main() {
             providers::commands::select_api_model,
             providers::commands::select_local_model,
             // Web tools commands
-            web_commands::read_webpage_section
+            web_commands::read_webpage_section,
+            // Media generation commands
+            commands::media::media_status,
+            commands::media::media_history,
+            commands::media::media_cancel_job,
+            commands::media::media_decide_install,
+            commands::media::media_get_settings,
+            commands::media::media_set_settings,
+            commands::media::media_provider_list,
+            commands::media::media_provider_save,
+            commands::media::media_provider_delete,
+            commands::media::media_provider_set_key,
+            commands::media::media_provider_test,
+            commands::media::media_file_data_url,
+            commands::media::media_reveal_file
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application");

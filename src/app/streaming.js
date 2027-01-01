@@ -259,6 +259,52 @@ export class StreamingMethods {
                 this.renderComposerPanel();
             });
 
+            // ---- Media generation events --------------------------------
+            // Install proposal: the media job is paused until the user
+            // approves — render the composer widget and wait.
+            const _mediaPayload = (raw) => {
+                // emit_main_event ships a JSON string; tolerate objects too.
+                if (raw && typeof raw === 'string') {
+                    try { return JSON.parse(raw); } catch { return null; }
+                }
+                return raw || null;
+            };
+
+            window.__TAURI__.event.listen('media_install_required', (event) => {
+                const p = _mediaPayload(event.payload);
+                if (!p || !p.job_id) return;
+                if (!this.pendingMediaInstalls) this.pendingMediaInstalls = new Map();
+                this.pendingMediaInstalls.set(p.job_id, { ...p, answered: false });
+                this.renderComposerPanel();
+            });
+
+            // Job lifecycle/progress — keep the composer widget in sync;
+            // terminal states drop the widget (the tool line shows the
+            // outcome in the message flow).
+            window.__TAURI__.event.listen('media_job_update', (event) => {
+                const job = _mediaPayload(event.payload);
+                if (!job || !job.id) return;
+                if (!this.pendingMediaJobs) this.pendingMediaJobs = new Map();
+                const prev = this.pendingMediaJobs.get(job.id);
+                // Keep the install payload fields if a job update arrives
+                // for a job still awaiting approval.
+                this.pendingMediaJobs.set(job.id, { ...(prev || {}), ...job });
+                if (['awaiting_approval'].includes(job.state)) {
+                    // Install widget owns this state.
+                }
+                this.renderComposerPanel();
+            });
+
+            // Local engine failed → cloud provider took over: tell the
+            // user once, quietly (the result still lands in the chat).
+            window.__TAURI__.event.listen('media_fallback', (event) => {
+                const p = _mediaPayload(event.payload) || {};
+                notifications?.info({
+                    title: t('Media generation switched to a cloud provider'),
+                    description: t('The on-device engine could not complete the request, so it was retried via your configured API provider.'),
+                });
+            });
+
             // The idle watchdog stopped llama-server on purpose: the next
             // /health failure is expected and must not raise the
             // "llama.cpp unreachable" error notification.

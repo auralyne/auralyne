@@ -222,6 +222,28 @@ pub async fn send_message(
     };
     println!("[SEND] engine_guard acquired t={:?}", send_start.elapsed());
 
+    // VRAM arbitration: when the local engine will (re)spawn llama-server
+    // for this turn, media's sd-server must yield the GPU first. It
+    // respawns lazily on the next media job — the chat context lives in
+    // the DB so the restart is transparent. Skipped for API engines and
+    // when llama-server is already resident (both can coexist).
+    {
+        let kind = *state.engine_kind.lock().await;
+        if kind == crate::providers::EngineKind::Local {
+            let resident = state
+                .llama
+                .lock()
+                .await
+                .server_process
+                .lock()
+                .await
+                .is_some();
+            if !resident {
+                state.media.release_for_chat().await;
+            }
+        }
+    }
+
     eprintln!("[SEND] conv_id={} content_len={} attachments={:?} paste_ids={:?}",
         conv_id, content.len(),
         attachments.as_ref().map(|a| a.len()),
@@ -904,6 +926,36 @@ Tools are DISABLED for this conversation: you cannot read files, run commands, s
             attached_names.len(),
             attached_names.join(", ")
         ));
+    }
+
+    // Image attachments with their REAL paths — generate_image /
+    // generate_video need them in `reference_images` (vision analysis
+    // and generation are different capabilities; never substitute a
+    // text description for the actual file).
+    {
+        const IMG_EXT: &[&str] =
+            &["png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff"];
+        let is_img = |ext: &str| IMG_EXT.contains(&ext.to_lowercase().as_str());
+        let mut ref_imgs: Vec<String> = conv_attachments
+            .iter()
+            .filter(|a| is_img(&a.extension))
+            .map(|a| format!("\"{}\" → {}", a.original_name, a.file_path))
+            .collect();
+        for p in &attachment_paths {
+            let ext = std::path::Path::new(p)
+                .extension()
+                .and_then(|e| e.to_str())
+                .unwrap_or("");
+            if is_img(ext) && !ref_imgs.iter().any(|s| s.contains(p.as_str())) {
+                ref_imgs.push(format!("→ {}", p));
+            }
+        }
+        if !ref_imgs.is_empty() {
+            session_ctx.push_str(&format!(
+                "- Image attachments usable as generation references — pass these EXACT paths in the reference_images argument of generate_image/generate_video: {}\n",
+                ref_imgs.join("; ")
+            ));
+        }
     }
 
     if linked_projects.is_empty() {

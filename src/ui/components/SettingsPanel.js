@@ -17,6 +17,7 @@ import { SettingsPermsMethods } from './settings-perms.js';
 import { SettingsModelsMethods } from './settings-models.js';
 import { SettingsConfigMethods } from './settings-config.js';
 import { SettingsProvidersMethods } from './settings-providers.js';
+import { SettingsMediaMethods } from './settings-media.js';
 import { SettingsEventsMethods } from './settings-events.js';
 import { SettingsMcEventsMethods } from './settings-mc-events.js';
 import { SettingsGpuMethods } from './settings-gpu.js';
@@ -565,6 +566,7 @@ applyMixins(SettingsPanel, [
     SettingsModelsMethods,
     SettingsConfigMethods,
     SettingsProvidersMethods,
+    SettingsMediaMethods,
     SettingsEventsMethods,
     SettingsMcEventsMethods,
     SettingsGpuMethods,

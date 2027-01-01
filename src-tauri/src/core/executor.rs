@@ -1,6 +1,7 @@
 use super::*;
 
 mod actions;
+mod media_tools;
 
 /// Pre-write bracket fixing is only sound for Python files: the codefix
 /// scanner understands Python comments (`#`), strings and block keywords.
@@ -34,11 +35,28 @@ fn fix_code_text<'a>(path: &str, text: &'a str) -> (std::borrow::Cow<'a, str>, V
 pub struct ToolExecutor {
     pub db: Arc<Database>,
     pub session: Arc<TokioMutex<SessionContext>>,
+    /// Media generation manager, wired once AppState exists (the executor
+    /// is built before the manager inside AppState::new). Until set, the
+    /// media tools return a clean "unavailable" error.
+    media: std::sync::OnceLock<Arc<crate::media::manager::MediaManager>>,
 }
 
 impl ToolExecutor {
     pub fn new(db: Arc<Database>, session: Arc<TokioMutex<SessionContext>>) -> Self {
-        Self { db, session }
+        Self {
+            db,
+            session,
+            media: std::sync::OnceLock::new(),
+        }
+    }
+
+    /// Wire the media manager (called once from main after AppState init).
+    pub fn set_media(&self, media: Arc<crate::media::manager::MediaManager>) {
+        let _ = self.media.set(media);
+    }
+
+    pub(crate) fn media(&self) -> Option<&Arc<crate::media::manager::MediaManager>> {
+        self.media.get()
     }
 
 

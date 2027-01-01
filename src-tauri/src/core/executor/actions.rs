@@ -1258,6 +1258,9 @@ impl ToolExecutor {
             "call_mcp_tool" => self.execute_call_mcp_tool(&args_json, conv_id).await,
             "search_tools" => self.execute_search_tools(&args_json).await,
             "call_tool" => self.execute_call_tool(&args_json, conv_id).await,
+            "generate_image" => self.execute_generate_image(&args_json, conv_id).await,
+            "generate_video" => self.execute_generate_video(&args_json, conv_id).await,
+            "media_status" => self.execute_media_status(&args_json, conv_id).await,
             "internet_search" => Ok(format!(
                 "Internet search tool executed with arguments: {}",
                 arguments

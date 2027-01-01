@@ -60,6 +60,27 @@ export class CardsMethods {
             }
         }
 
+        // Media generation: install approvals + live job progress render
+        // as composer widgets too — the chat never blocks on a download
+        // or a diffusion run, the card just sits above the input bar.
+        if (!this.pendingMediaInstalls) this.pendingMediaInstalls = new Map();
+        if (!this.pendingMediaJobs) this.pendingMediaJobs = new Map();
+        for (const job of this.pendingMediaInstalls.values()) {
+            if (!job.answered) {
+                content.appendChild(this.buildMediaInstallWidget(job));
+                hasWidgets = true;
+            }
+        }
+        for (const job of this.pendingMediaJobs.values()) {
+            if (this._mediaJobTerminal(job)) {
+                this.pendingMediaJobs.delete(job.id);
+                continue;
+            }
+            if (job.state === 'awaiting_approval') continue; // install widget covers it
+            content.appendChild(this.buildMediaJobWidget(job));
+            hasWidgets = true;
+        }
+
         // User menus only render when no mandatory widget is pending.
         if (!hasWidgets && kind === 'attach') {
             content.appendChild(this.buildAttachSheet());
@@ -345,6 +366,158 @@ export class CardsMethods {
 
     restoreApprovalCards() {
         this.renderComposerPanel();
+    }
+
+    // ---- Media generation widgets -------------------------------------
+
+    _mediaJobTerminal(job) {
+        return ['completed', 'failed', 'cancelled'].includes(job && job.state);
+    }
+
+    _fmtBytes(mb) {
+        const bytes = (mb || 0) * 1024 * 1024;
+        if (bytes >= 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024 / 1024).toFixed(1)} GB`;
+        return `${Math.round(bytes / 1024 / 1024)} MB`;
+    }
+
+    _mediaStageLabel(job) {
+        const stage = job.stage || job.state || '';
+        const map = {
+            queued: t('Queued'),
+            awaiting_approval: t('Waiting for approval'),
+            installing: t('Installing'),
+            installing_engine: t('Installing engine'),
+            installing_model: t('Downloading model'),
+            preparing: t('Preparing'),
+            generating: t('Generating'),
+            generating_api: t('Generating (cloud)'),
+            finalizing: t('Finishing'),
+            completed: t('Done'),
+            failed: t('Failed'),
+            cancelled: t('Cancelled'),
+        };
+        if (map[stage]) return map[stage];
+        // Engine progress stages arrive as "stage:detail" — show the
+        // detail when present, else the raw stage (still human-readable).
+        const detail = stage.split(':')[1];
+        return detail || stage || t('Working');
+    }
+
+    // Install proposal: the backend paused the job until the user
+    // approves the download. Payload mirrors `media_install_required`.
+    buildMediaInstallWidget(payload) {
+        const jobId = payload.job_id;
+        const widget = document.createElement('div');
+        widget.className = 'composer-widget composer-widget-approval';
+
+        const card = document.createElement('div');
+        card.className = 'approval-card media-install-card';
+        card.dataset.jobId = jobId;
+
+        const head = document.createElement('div');
+        head.className = 'approval-head';
+        const title = document.createElement('span');
+        title.className = 'approval-title';
+        title.textContent = t('Media engine install');
+        const risk = document.createElement('span');
+        risk.className = 'approval-risk approval-risk-sensitive';
+        risk.textContent = t('DOWNLOAD');
+        head.appendChild(title);
+        head.appendChild(risk);
+        card.appendChild(head);
+
+        const totalGb = ((payload.total_bytes || 0) / 1024 / 1024 / 1024).toFixed(1);
+        const parts = [];
+        if (payload.engine_bytes) parts.push(`${payload.engine_name || 'engine'} (~${this._fmtBytes(payload.engine_bytes / 1024 / 1024)})`);
+        if (payload.model_bytes) parts.push(`${payload.model_name || 'model'} (~${this._fmtBytes(payload.model_bytes / 1024 / 1024)})`);
+        const why = document.createElement('div');
+        why.className = 'approval-why';
+        why.textContent = t(
+            'To generate this media, Auralyne needs to install {what} — about {size} of disk. It runs fully on your machine afterwards.',
+            { what: parts.join(' + ') || 'the generation engine', size: `${totalGb} GB` }
+        );
+        card.appendChild(why);
+
+        const actions = document.createElement('div');
+        actions.className = 'approval-actions';
+        const answer = (approve) => {
+            if (card.classList.contains('approval-answered')) return;
+            card.classList.add('approval-answered');
+            card.querySelectorAll('button').forEach(b => { b.disabled = true; });
+            const pending = this.pendingMediaInstalls && this.pendingMediaInstalls.get(jobId);
+            if (pending) pending.answered = true;
+            const status = document.createElement('div');
+            status.className = 'approval-status';
+            status.textContent = approve ? t('Installing…') : t('Install declined — generation cancelled.');
+            card.appendChild(status);
+            tauriClient.mediaDecideInstall(jobId, approve)
+                .catch(err => console.error('[MEDIA] decide_install failed:', err));
+            this.renderComposerPanel();
+        };
+        const yesBtn = document.createElement('button');
+        yesBtn.type = 'button';
+        yesBtn.className = 'approval-yes';
+        yesBtn.textContent = t('Install');
+        yesBtn.addEventListener('click', () => answer(true));
+        const noBtn = document.createElement('button');
+        noBtn.type = 'button';
+        noBtn.className = 'approval-no';
+        noBtn.textContent = t('Not now');
+        noBtn.addEventListener('click', () => answer(false));
+        actions.appendChild(yesBtn);
+        actions.appendChild(noBtn);
+        card.appendChild(actions);
+        widget.appendChild(card);
+        return widget;
+    }
+
+    // Live job progress widget (install handled by the approval card).
+    buildMediaJobWidget(job) {
+        const widget = document.createElement('div');
+        widget.className = 'composer-widget composer-widget-media';
+
+        const card = document.createElement('div');
+        card.className = 'media-job-card';
+        card.dataset.jobId = job.id;
+
+        const head = document.createElement('div');
+        head.className = 'media-job-head';
+        const kindLabel = job.kind === 'video' ? t('Video') : t('Image');
+        const title = document.createElement('span');
+        title.className = 'media-job-title';
+        title.textContent = `${kindLabel} — ${this._mediaStageLabel(job)}`;
+        head.appendChild(title);
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'media-job-cancel';
+        cancelBtn.textContent = t('Cancel');
+        cancelBtn.addEventListener('click', () => {
+            cancelBtn.disabled = true;
+            tauriClient.mediaCancelJob(job.id)
+                .catch(err => console.error('[MEDIA] cancel failed:', err));
+        });
+        head.appendChild(cancelBtn);
+        card.appendChild(head);
+
+        const bar = document.createElement('div');
+        bar.className = 'media-job-bar';
+        const fill = document.createElement('div');
+        fill.className = 'media-job-fill';
+        const pct = Math.max(0, Math.min(100, Math.round((job.progress || 0) * 100)));
+        fill.style.width = `${pct}%`;
+        bar.appendChild(fill);
+        card.appendChild(bar);
+
+        // Byte-level detail while downloading.
+        if (job.state === 'installing' && job.bytes_total > 0) {
+            const sub = document.createElement('div');
+            sub.className = 'media-job-sub';
+            sub.textContent = `${this._fmtBytes(job.bytes_done / 1024 / 1024)} / ${this._fmtBytes(job.bytes_total / 1024 / 1024)}`;
+            card.appendChild(sub);
+        }
+        widget.appendChild(card);
+        return widget;
     }
 
     showWorkingIndicator(state = 'waiting', detail = '') {

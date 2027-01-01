@@ -1,0 +1,1497 @@
+//! MediaManager — central orchestrator for image/video generation.
+//!
+//! Responsibilities:
+//!   - job registry + lifecycle events (`media_job_update`)
+//!   - lazy install proposals (`media_install_required` → user decision)
+//!   - hardware-aware model selection (scoring.rs)
+//!   - VRAM arbitration vs llama.cpp (stop before gen, lazy respawn after)
+//!   - sd-server process lifecycle (spawn/poll/cancel/kill)
+//!   - external API providers with local↔API fallback
+//!   - generated-file registry (`results.json`) for history
+//!
+//! The chat model reaches this through the `generate_image` /
+//! `generate_video` / `media_status` tools; the UI through Tauri
+//! commands in `commands.rs`. `run()` blocks the tool call until the
+//! job reaches a terminal state — the agent loop simply waits, exactly
+//! like any other long-running tool.
+
+use super::api::{self, ApiProviderConfig, ProviderStore};
+use super::catalog;
+use super::errors::{MediaError, MediaErrorCode, MediaResult};
+use super::hardware;
+use super::intent::{self, GenRequest};
+use super::sdcpp::{self, SdServer};
+use super::types::*;
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+use tokio::sync::{oneshot, Mutex as TokioMutex};
+
+/// Persisted user-facing media settings.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MediaSettings {
+    /// "auto" | "local" | "api" — provider preference.
+    #[serde(default = "default_mode")]
+    pub mode: String,
+    /// Pin a catalog model id; empty = auto-score per request.
+    #[serde(default)]
+    pub preferred_model_id: String,
+    /// Kill sd-server after N minutes without a job (VRAM courtesy).
+    #[serde(default = "default_idle_min")]
+    pub idle_unload_minutes: u64,
+    /// Auto-fallback local→API on recoverable local failures.
+    #[serde(default = "default_true")]
+    pub api_fallback: bool,
+}
+
+fn default_mode() -> String {
+    "auto".into()
+}
+fn default_idle_min() -> u64 {
+    15
+}
+fn default_true() -> bool {
+    true
+}
+
+impl Default for MediaSettings {
+    fn default() -> Self {
+        Self {
+            mode: default_mode(),
+            preferred_model_id: String::new(),
+            idle_unload_minutes: default_idle_min(),
+            api_fallback: default_true(),
+        }
+    }
+}
+
+/// Outcome handed back to the waiting tool call.
+#[derive(Debug, Clone, Serialize)]
+pub struct MediaOutcome {
+    pub job_id: String,
+    pub kind: MediaKind,
+    pub path: String,
+    pub mime_type: String,
+    pub prompt: String,
+    pub model_id: Option<String>,
+    pub provider: String,
+    pub width: u32,
+    pub height: u32,
+    pub elapsed_seconds: f64,
+    /// Compact JSON the tool returns to the model.
+    pub tool_result: String,
+}
+
+type OutcomeMsg = Result<MediaOutcome, MediaError>;
+
+enum ProviderChoice {
+    Api(ApiProviderConfig),
+    Local,
+    None,
+}
+
+struct JobRecord {
+    job: MediaJob,
+    cancel: Arc<AtomicBool>,
+    /// User's install decision (propose_install awaits the receiver).
+    approval_tx: Option<oneshot::Sender<bool>>,
+    /// Resolves the awaiting tool call with the final outcome.
+    outcome_tx: Option<oneshot::Sender<OutcomeMsg>>,
+    last_emit: Instant,
+}
+
+pub struct MediaManager {
+    media_dir: PathBuf,
+    models_dir: PathBuf,
+    engines_dir: PathBuf,
+    generated_dir: PathBuf,
+    log_dir: PathBuf,
+    llama: Arc<TokioMutex<crate::core::LlamaClient>>,
+    llama_path: PathBuf,
+    inner: Mutex<Inner>,
+    providers: ProviderStore,
+}
+
+struct Inner {
+    jobs: HashMap<String, JobRecord>,
+    /// Install approvals awaiting a user click: job_id → receiver side
+    /// is held by the pipeline task; we only need the sender to decline
+    /// on cancel, so sender stays in the record (see JobRecord).
+    sd_server: Option<SdServer>,
+    sd_server_used_at: Instant,
+    hw_cache: Option<(Instant, HardwareProfile)>,
+    next_job: u64,
+}
+
+impl MediaManager {
+    pub fn new(
+        app_data_dir: &Path,
+        llama: Arc<TokioMutex<crate::core::LlamaClient>>,
+        llama_path: PathBuf,
+    ) -> Arc<Self> {
+        let media_dir = app_data_dir.join("media");
+        Arc::new(Self {
+            models_dir: media_dir.join("models"),
+            engines_dir: media_dir.join("engines"),
+            generated_dir: media_dir.join("generated"),
+            log_dir: app_data_dir.join("logs"),
+            media_dir: media_dir.clone(),
+            llama,
+            llama_path,
+            inner: Mutex::new(Inner {
+                jobs: HashMap::new(),
+                sd_server: None,
+                sd_server_used_at: Instant::now(),
+                hw_cache: None,
+                next_job: 0,
+            }),
+            providers: ProviderStore::new(&media_dir),
+        })
+    }
+
+    pub fn media_dir(&self) -> &Path {
+        &self.media_dir
+    }
+    pub fn generated_dir(&self) -> &Path {
+        &self.generated_dir
+    }
+    pub fn providers(&self) -> &ProviderStore {
+        &self.providers
+    }
+
+    // ---------------- settings / results persistence ----------------
+
+    fn settings_path(&self) -> PathBuf {
+        self.media_dir.join("settings.json")
+    }
+
+    pub fn settings(&self) -> MediaSettings {
+        std::fs::read_to_string(self.settings_path())
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default()
+    }
+
+    pub fn save_settings(&self, s: &MediaSettings) -> MediaResult<()> {
+        std::fs::create_dir_all(&self.media_dir).ok();
+        let json = serde_json::to_string_pretty(s)
+            .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))?;
+        std::fs::write(self.settings_path(), json)
+            .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))
+    }
+
+    fn results_path(&self) -> PathBuf {
+        self.media_dir.join("results.json")
+    }
+
+    pub fn history(&self) -> Vec<MediaRecord> {
+        std::fs::read_to_string(self.results_path())
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default()
+    }
+
+    fn record_result(&self, r: &MediaRecord) {
+        let mut all = self.history();
+        all.insert(0, r.clone());
+        all.truncate(200);
+        if let Ok(json) = serde_json::to_string_pretty(&all) {
+            std::fs::create_dir_all(&self.media_dir).ok();
+            let _ = std::fs::write(self.results_path(), json);
+        }
+    }
+
+    // ---------------- events ----------------
+
+    fn emit(&self, event: &str, payload: &Value) {
+        crate::permissions::emit_main_event(
+            event,
+            &serde_json::to_string(payload).unwrap_or_default(),
+        );
+    }
+
+    fn emit_job_snapshot(&self, job: &MediaJob) {
+        crate::permissions::emit_main_event(
+            "media_job_update",
+            &serde_json::to_string(job).unwrap_or_default(),
+        );
+    }
+
+    fn update_job<F>(&self, id: &str, f: F)
+    where
+        F: FnOnce(&mut JobRecord),
+    {
+        let mut inner = self.inner.lock().unwrap();
+        if let Some(rec) = inner.jobs.get_mut(id) {
+            f(rec);
+            let now = Instant::now();
+            // State transitions always emit; progress is throttled.
+            let transitioned = matches!(
+                rec.job.state,
+                JobState::AwaitingApproval
+                    | JobState::Installing
+                    | JobState::Generating
+                    | JobState::Finalizing
+                    | JobState::Completed
+                    | JobState::Failed
+                    | JobState::Cancelled
+            );
+            if transitioned || now.duration_since(rec.last_emit) > Duration::from_millis(350) {
+                rec.last_emit = now;
+                let snapshot = rec.job.clone();
+                drop(inner);
+                self.emit_job_snapshot(&snapshot);
+            }
+        }
+    }
+
+    fn job_prompt(&self, job_id: &str) -> String {
+        self.inner
+            .lock()
+            .unwrap()
+            .jobs
+            .get(job_id)
+            .map(|r| r.job.prompt.clone())
+            .unwrap_or_default()
+    }
+
+    // ---------------- public API ----------------
+
+    /// Status snapshot for Settings / media_status tool.
+    pub async fn status(&self) -> Value {
+        let hw = self.hardware().await;
+        let engine = catalog::sdcpp_engine();
+        let engine_installed = engine
+            .as_ref()
+            .and_then(|e| hardware::pick_engine_asset(e, &hw))
+            .map(|a| {
+                let dir = self.engines_dir.join(format!("sdcpp-{}", a.id));
+                super::install::engine_is_ready(&dir)
+            })
+            .unwrap_or(false);
+
+        let mut models = Vec::new();
+        for m in catalog::catalog_models() {
+            // All model files share the sd-server model-dir root — the
+            // engine scans it recursively, so per-model subdirs would
+            // break its type-folder convention (checkpoints/, vae/…).
+            let installed = super::install::all_ready(&self.models_dir, &m.files);
+            models.push(json!({
+                "id": m.id,
+                "name": m.name,
+                "kind": m.kind,
+                "installed": installed,
+                "size_bytes": m.total_bytes,
+                "capabilities": m.capabilities,
+                "description": m.description,
+                "license": m.license,
+            }));
+        }
+
+        let active_jobs: Vec<MediaJob> = {
+            let inner = self.inner.lock().unwrap();
+            inner
+                .jobs
+                .values()
+                .filter(|r| {
+                    !matches!(
+                        r.job.state,
+                        JobState::Completed | JobState::Failed | JobState::Cancelled
+                    )
+                })
+                .map(|r| r.job.clone())
+                .collect()
+        };
+
+        json!({
+            "hardware": hw,
+            "engine": {
+                "id": "sdcpp",
+                "supported": engine.is_some(),
+                "installed": engine_installed,
+            },
+            "models": models,
+            "settings": self.settings(),
+            "providers": self.providers.public_list(),
+            "active_jobs": active_jobs,
+            "history_count": self.history().len(),
+        })
+    }
+
+    async fn hardware(&self) -> HardwareProfile {
+        {
+            let inner = self.inner.lock().unwrap();
+            if let Some((t, ref hw)) = inner.hw_cache {
+                if t.elapsed() < Duration::from_secs(60) {
+                    return hw.clone();
+                }
+            }
+        }
+        let hw = hardware::detect_hardware(&self.media_dir, Some(&self.llama_path)).await;
+        let mut inner = self.inner.lock().unwrap();
+        inner.hw_cache = Some((Instant::now(), hw.clone()));
+        hw
+    }
+
+    /// Recent generations (newest first).
+    pub fn history_public(&self) -> Vec<MediaRecord> {
+        self.history()
+    }
+
+    /// Cancel a running/queued/waiting job.
+    pub async fn cancel_job(self: &Arc<Self>, job_id: &str) -> MediaResult<()> {
+        let (engine_job, outcome_tx, approval_tx) = {
+            let mut inner = self.inner.lock().unwrap();
+            let rec = inner
+                .jobs
+                .get_mut(job_id)
+                .ok_or_else(|| MediaError::new(MediaErrorCode::Internal, "unknown job"))?;
+            if matches!(
+                rec.job.state,
+                JobState::Completed | JobState::Failed | JobState::Cancelled
+            ) {
+                return Ok(());
+            }
+            rec.cancel.store(true, Ordering::Relaxed);
+            rec.job.state = JobState::Cancelled;
+            rec.job.stage = "cancelled".into();
+            let ej = rec.job.engine_job_id.clone();
+            let otx = rec.outcome_tx.take();
+            let atx = rec.approval_tx.take();
+            (ej, otx, atx)
+        };
+        if let Some(tx) = approval_tx {
+            let _ = tx.send(false);
+        }
+        if let Some(base) = self.server_base().await {
+            if let Some(ej) = engine_job {
+                let _ = sdcpp::cancel_job(&base, &ej).await;
+            }
+        }
+        if let Some(tx) = outcome_tx {
+            let _ = tx.send(Err(MediaError::cancelled()));
+        }
+        self.emit_job_update(job_id);
+        Ok(())
+    }
+
+    fn emit_job_update(&self, job_id: &str) {
+        let inner = self.inner.lock().unwrap();
+        if let Some(rec) = inner.jobs.get(job_id) {
+            let snapshot = rec.job.clone();
+            drop(inner);
+            self.emit_job_snapshot(&snapshot);
+        }
+    }
+
+    /// User decision on an install proposal.
+    pub async fn decide_install(self: &Arc<Self>, job_id: &str, approve: bool) -> MediaResult<()> {
+        let tx = {
+            let mut inner = self.inner.lock().unwrap();
+            let rec = inner
+                .jobs
+                .get_mut(job_id)
+                .ok_or_else(|| MediaError::new(MediaErrorCode::Internal, "unknown job"))?;
+            rec.approval_tx
+                .take()
+                .ok_or_else(|| MediaError::new(MediaErrorCode::Internal, "job is not awaiting approval"))?
+        };
+        if approve {
+            let _ = tx.send(true);
+            self.update_job(job_id, |r| {
+                r.job.state = JobState::Installing;
+                r.job.stage = "installing".into();
+            });
+        } else {
+            let _ = tx.send(false);
+            self.cancel_job(job_id).await?;
+        }
+        Ok(())
+    }
+
+    /// VRAM yield: called by send_message before the chat model spawns.
+    /// Kills sd-server so llama.cpp gets the GPU back; the next media
+    /// job respawns it transparently.
+    pub async fn release_for_chat(self: &Arc<Self>) {
+        let srv = {
+            let mut inner = self.inner.lock().unwrap();
+            inner.sd_server.take()
+        };
+        if let Some(mut srv) = srv {
+            crate::logging::log_info_backend("[Media] releasing sd-server for chat model");
+            let _ = srv.shutdown().await;
+        }
+    }
+
+    /// Idle reaper — spawned once at startup.
+    pub async fn idle_reaper(self: &Arc<Self>) {
+        loop {
+            tokio::time::sleep(Duration::from_secs(60)).await;
+            let idle = self.settings().idle_unload_minutes.max(1);
+            let srv = {
+                let mut inner = self.inner.lock().unwrap();
+                let busy = inner.jobs.values().any(|r| {
+                    !matches!(
+                        r.job.state,
+                        JobState::Completed | JobState::Failed | JobState::Cancelled
+                    )
+                });
+                if busy || inner.sd_server.is_none() {
+                    None
+                } else if inner.sd_server_used_at.elapsed() > Duration::from_secs(idle * 60) {
+                    inner.sd_server.take()
+                } else {
+                    None
+                }
+            };
+            if let Some(mut srv) = srv {
+                crate::logging::log_info_backend("[Media] idle timeout — stopping sd-server");
+                let _ = srv.shutdown().await;
+            }
+        }
+    }
+
+    async fn server_base(&self) -> Option<String> {
+        let mut inner = self.inner.lock().unwrap();
+        if let Some(srv) = inner.sd_server.as_mut() {
+            if srv.is_alive() {
+                let base = srv.base.clone();
+                inner.sd_server_used_at = Instant::now();
+                return Some(base);
+            }
+            inner.sd_server = None;
+        }
+        None
+    }
+
+    // ---------------- the pipeline ----------------
+
+    /// Entry point used by tools. Blocks until the job reaches a
+    /// terminal state, then returns the outcome (or error).
+    pub async fn run(self: &Arc<Self>, req: GenRequest, conv_id: Option<i64>) -> MediaResult<MediaOutcome> {
+        let (job_id, rx) = self.register_job(&req, conv_id);
+        let mgr = self.clone();
+        let jid = job_id.clone();
+        let req2 = req.clone();
+        tauri::async_runtime::spawn(async move {
+            let result = mgr.pipeline(jid.clone(), req2).await;
+            mgr.finish_job(&jid, result).await;
+        });
+        match rx.await {
+            Ok(r) => r,
+            Err(_) => Err(MediaError::new(MediaErrorCode::Internal, "job channel closed")),
+        }
+    }
+
+    /// Register a job + return (id, outcome receiver). The sender stays
+    /// inside the record until finish_job/cancel_job resolves it.
+    fn register_job(
+        self: &Arc<Self>,
+        req: &GenRequest,
+        conv_id: Option<i64>,
+    ) -> (String, oneshot::Receiver<OutcomeMsg>) {
+        let mut inner = self.inner.lock().unwrap();
+        inner.next_job += 1;
+        let id = format!("mj{}", inner.next_job);
+        let intent = intent::resolve_intent(req);
+        // approval_tx stays None until propose_and_install arms a real
+        // channel (arm_approval) — a sender without receiver is useless.
+        let (outcome_tx, outcome_rx) = oneshot::channel::<OutcomeMsg>();
+        inner.jobs.insert(
+            id.clone(),
+            JobRecord {
+                job: MediaJob {
+                    id: id.clone(),
+                    kind: intent.kind(),
+                    intent,
+                    state: JobState::Queued,
+                    progress: 0.0,
+                    stage: "queued".into(),
+                    prompt: req.prompt.clone(),
+                    reference_images: req.reference_images.clone(),
+                    provider: req.provider.clone().unwrap_or_default(),
+                    model_id: None,
+                    engine_job_id: None,
+                    result_path: None,
+                    error_code: None,
+                    error_message: None,
+                    conversation_id: conv_id,
+                    created_at: chrono::Utc::now().to_rfc3339(),
+                    bytes_total: 0,
+                    bytes_done: 0,
+                },
+                cancel: Arc::new(AtomicBool::new(false)),
+                approval_tx: None,
+                outcome_tx: Some(outcome_tx),
+                last_emit: Instant::now(),
+            },
+        );
+        (id, outcome_rx)
+    }
+
+    /// Create the approval channel for a job: returns the receiver for
+    /// the pipeline and stores the sender for decide/cancel.
+    fn arm_approval(&self, job_id: &str) -> oneshot::Receiver<bool> {
+        let (tx, rx) = oneshot::channel::<bool>();
+        let mut inner = self.inner.lock().unwrap();
+        if let Some(rec) = inner.jobs.get_mut(job_id) {
+            rec.approval_tx = Some(tx);
+        }
+        rx
+    }
+
+    async fn pipeline(
+        self: &Arc<Self>,
+        job_id: String,
+        req: GenRequest,
+    ) -> Result<MediaOutcome, MediaError> {
+        let intent = intent::resolve_intent(&req);
+        intent::validate_reference_images(&req.reference_images)?;
+
+        let settings = self.settings();
+        match self.pick_provider(&req, intent.kind(), &settings) {
+            ProviderChoice::Api(p) => self.run_api(&job_id, &req, intent, &p).await,
+            ProviderChoice::Local => self.run_local(&job_id, &req, intent, &settings).await,
+            ProviderChoice::None => Err(MediaError::new(
+                MediaErrorCode::NoProvider,
+                "no local engine installed and no API provider configured",
+            )),
+        }
+    }
+
+    fn pick_provider(
+        &self,
+        req: &GenRequest,
+        kind: MediaKind,
+        settings: &MediaSettings,
+    ) -> ProviderChoice {
+        if let Some(p) = &req.provider {
+            if p == "local" {
+                return ProviderChoice::Local;
+            }
+            if let Some(cfg) = self.providers.pick(kind, Some(p.as_str())) {
+                return ProviderChoice::Api(cfg);
+            }
+            return ProviderChoice::None;
+        }
+        match settings.mode.as_str() {
+            "local" => ProviderChoice::Local,
+            "api" => self
+                .providers
+                .pick(kind, None)
+                .map(ProviderChoice::Api)
+                .unwrap_or(ProviderChoice::None),
+            _ => {
+                // auto: an explicitly configured+enabled API provider
+                // wins (the user set a key = they chose API); else local.
+                if let Some(p) = self.providers.pick(kind, None) {
+                    return ProviderChoice::Api(p);
+                }
+                ProviderChoice::Local
+            }
+        }
+    }
+
+    // ---------------- local pipeline ----------------
+
+    async fn run_local(
+        self: &Arc<Self>,
+        job_id: &str,
+        req: &GenRequest,
+        intent: MediaIntent,
+        settings: &MediaSettings,
+    ) -> Result<MediaOutcome, MediaError> {
+        let hw = self.hardware().await;
+        let engine = catalog::sdcpp_engine().ok_or_else(|| {
+            MediaError::new(
+                MediaErrorCode::UnsupportedPlatform,
+                format!(
+                    "no sd.cpp binary for {}/{}",
+                    std::env::consts::OS,
+                    std::env::consts::ARCH
+                ),
+            )
+        })?;
+        let asset = hardware::pick_engine_asset(&engine, &hw).ok_or_else(|| {
+            MediaError::from(MediaErrorCode::UnsupportedPlatform)
+        })?;
+        let engine_dir = self.engines_dir.join(format!("sdcpp-{}", asset.id));
+        let engine_ready = super::install::engine_is_ready(&engine_dir);
+
+        // Model selection.
+        let scored = super::scoring::score_models(&catalog::catalog_models(), &hw, intent);
+        let chosen = if !settings.preferred_model_id.is_empty() {
+            scored
+                .iter()
+                .find(|s| s.model.id == settings.preferred_model_id && s.blocked.is_none())
+                .or_else(|| super::scoring::best_model(&scored, intent))
+        } else {
+            super::scoring::best_model(&scored, intent)
+        }
+        .ok_or_else(|| {
+            let why = scored
+                .first()
+                .and_then(|s| s.blocked.clone())
+                .unwrap_or_else(|| "no model supports this request".into());
+            MediaError::new(MediaErrorCode::NoProvider, format!("no runnable model: {}", why))
+        })?;
+        let model = chosen.model.clone();
+        intent::check_capability(&model.capabilities, intent, req.reference_images.len())?;
+
+        // Shared model-dir root (see status()): rel_path carries the
+        // sd.cpp type folder, files from different models coexist.
+        let model_dir = self.models_dir.clone();
+        let model_ready = super::install::all_ready(&model_dir, &model.files);
+
+        if !engine_ready || !model_ready {
+            self.propose_and_install(job_id, &engine, asset, &model, &model_dir, &engine_dir, &hw)
+                .await?;
+        }
+
+        let binary = self.ensure_engine_binary(&engine_dir).await?;
+        self.ensure_model_files(job_id, &model_dir, &model).await?;
+        self.yield_llama_for_media().await;
+        self.ensure_server(&binary).await?;
+        let base = self.server_base().await.unwrap();
+
+        let outcome = self
+            .generate_on_server(job_id, &base, &model, req, intent)
+            .await;
+
+        if let Err(e) = &outcome {
+            if settings.api_fallback && Self::is_fallback_worthy(e) {
+                if let Some(p) = self.providers.pick(intent.kind(), None) {
+                    crate::logging::log_info_backend(&format!(
+                        "[Media] local failed ({}), falling back to API provider {}",
+                        e.code_str, p.id
+                    ));
+                    self.emit(
+                        "media_fallback",
+                        &json!({"job_id": job_id, "from": "local", "to": p.id}),
+                    );
+                    return self.run_api(job_id, req, intent, &p).await;
+                }
+            }
+        }
+        outcome
+    }
+
+    fn is_fallback_worthy(e: &MediaError) -> bool {
+        matches!(
+            e.code,
+            MediaErrorCode::InsufficientVram
+                | MediaErrorCode::InsufficientRam
+                | MediaErrorCode::OutOfMemory
+                | MediaErrorCode::IncompatibleGpu
+                | MediaErrorCode::BackendCrashed
+                | MediaErrorCode::BackendTimeout
+                | MediaErrorCode::GenerationFailed
+        )
+    }
+
+    /// VRAM arbitration: stop llama-server gracefully before the media
+    /// engine loads. The next chat message respawns it lazily — the
+    /// conversation context lives in the DB, so the restart is
+    /// transparent.
+    async fn yield_llama_for_media(&self) {
+        let proc_arc = self.llama.lock().await.server_process.clone();
+        let running = proc_arc.lock().await.is_some();
+        if running {
+            crate::logging::log_info_backend(
+                "[Media] yielding llama-server for media generation",
+            );
+            let llama = self.llama.lock().await;
+            if let Err(e) = llama.stop_server().await {
+                crate::logging::log_info_backend(&format!(
+                    "[Media] llama stop failed (continuing): {}",
+                    e
+                ));
+            }
+        }
+    }
+
+    /// Propose the install (engine +/or model), wait for the user, then
+    /// perform downloads with progress folded into the job.
+    #[allow(clippy::too_many_arguments)]
+    async fn propose_and_install(
+        self: &Arc<Self>,
+        job_id: &str,
+        engine: &EngineSpec,
+        asset: &EngineAsset,
+        model: &CatalogModel,
+        model_dir: &Path,
+        engine_dir: &Path,
+        hw: &HardwareProfile,
+    ) -> MediaResult<()> {
+        let engine_ready = super::install::engine_is_ready(engine_dir);
+        let model_ready = super::install::all_ready(model_dir, &model.files);
+
+        let model_bytes = if model_ready { 0 } else { model.total_bytes };
+        let engine_est = if engine_ready {
+            0
+        } else if asset.size_bytes > 0 {
+            asset.size_bytes
+        } else {
+            250_000_000 // unknown zip size → ~250 MB estimate
+        };
+        let total = model_bytes + engine_est;
+
+        // Disk preflight BEFORE proposing (never start a doomed download).
+        let need = (total as f64 * 1.05) as u64;
+        if hw.disk_free_mb > 0 && hw.disk_free_mb * 1024 * 1024 < need {
+            return Err(MediaError::new(
+                MediaErrorCode::InsufficientDisk,
+                format!(
+                    "need {} MB, {} MB free",
+                    need / (1024 * 1024),
+                    hw.disk_free_mb
+                ),
+            ));
+        }
+
+        // Arm the approval channel BEFORE emitting so a fast UI click
+        // can never hit "job is not awaiting approval".
+        let rx = self.arm_approval(job_id);
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::AwaitingApproval;
+            r.job.stage = "awaiting_approval".into();
+            r.job.bytes_total = total;
+        });
+        self.emit(
+            "media_install_required",
+            &json!({
+                "job_id": job_id,
+                "engine_name": engine.name,
+                "model_name": model.name,
+                "engine_bytes": engine_est,
+                "model_bytes": model_bytes,
+                "total_bytes": total,
+                "disk_free_mb": hw.disk_free_mb,
+                "prompt": self.job_prompt(job_id),
+            }),
+        );
+
+        let approved = rx.await.unwrap_or(false);
+        if !approved {
+            return Err(MediaError::cancelled());
+        }
+
+        // Engine first (smaller), then model files.
+        if !engine_ready {
+            self.install_engine(job_id, asset, engine, engine_dir).await?;
+        }
+        if !model_ready {
+            self.install_model(job_id, model_dir, model).await?;
+        }
+        Ok(())
+    }
+
+    async fn install_engine(
+        self: &Arc<Self>,
+        job_id: &str,
+        asset: &EngineAsset,
+        engine: &EngineSpec,
+        engine_dir: &Path,
+    ) -> MediaResult<()> {
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::Installing;
+            r.job.stage = "installing_engine".into();
+        });
+        let cancel = self.job_cancel(job_id);
+        let dir = engine_dir.to_path_buf();
+        let jid = job_id.to_string();
+        let prog = |done: u64, total: u64| {
+            self.update_job(&jid, |r| {
+                r.job.bytes_done = done;
+                if total > 0 {
+                    r.job.bytes_total = total;
+                    r.job.progress = (done as f32 / total as f32 * 0.5).min(0.5);
+                }
+            });
+        };
+        let binary = super::install::install_engine_zip(
+            &dir, asset, engine.release_base.as_str(), engine.release_tag.as_str(),
+            cancel.as_ref(), &prog,
+        )
+        .await?;
+
+        // Smoke test → mark ready.
+        sdcpp::smoke_test(&binary).await?;
+        super::install::mark_engine_ready(engine_dir);
+        crate::logging::log_info_backend(&format!(
+            "[Media] engine installed at {}",
+            engine_dir.display()
+        ));
+        Ok(())
+    }
+
+    async fn install_model(
+        self: &Arc<Self>,
+        job_id: &str,
+        model_dir: &Path,
+        model: &CatalogModel,
+    ) -> MediaResult<()> {
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::Installing;
+            r.job.stage = "installing_model".into();
+        });
+        let cancel = self.job_cancel(job_id);
+        let dir = model_dir.to_path_buf();
+        let files = model.files.clone();
+        let jid = job_id.to_string();
+        let total = model.total_bytes;
+        let prog = |done: u64, _t: u64| {
+            self.update_job(&jid, |r| {
+                r.job.bytes_done = done;
+                r.job.bytes_total = total;
+                r.job.progress = 0.5 + (done as f32 / total.max(1) as f32 * 0.45).min(0.45);
+            });
+        };
+        super::install::download_files(&dir, &files, cancel.as_ref(), &prog).await?;
+        Ok(())
+    }
+
+    fn job_cancel(&self, job_id: &str) -> Arc<AtomicBool> {
+        self.inner
+            .lock()
+            .unwrap()
+            .jobs
+            .get(job_id)
+            .map(|r| r.cancel.clone())
+            .unwrap_or_else(|| Arc::new(AtomicBool::new(false)))
+    }
+
+    async fn ensure_engine_binary(&self, engine_dir: &Path) -> MediaResult<PathBuf> {
+        if let Some(b) = find_server_binary(engine_dir) {
+            return Ok(b);
+        }
+        Err(MediaError::new(
+            MediaErrorCode::RuntimeUnavailable,
+            format!("engine binary missing in {}", engine_dir.display()),
+        ))
+    }
+
+    async fn ensure_model_files(
+        &self,
+        job_id: &str,
+        model_dir: &Path,
+        model: &CatalogModel,
+    ) -> MediaResult<()> {
+        if super::install::all_ready(model_dir, &model.files) {
+            return Ok(());
+        }
+        // Safety net: install was skipped (e.g. files deleted between
+        // proposal and generation) — download without re-asking since
+        // the user already approved this model's install.
+        let cancel = self.job_cancel(job_id);
+        let dir = model_dir.to_path_buf();
+        let files = model.files.clone();
+        let jid = job_id.to_string();
+        let prog = |done: u64, _t: u64| {
+            self.update_job(&jid, |r| {
+                r.job.bytes_done = done;
+            });
+        };
+        super::install::download_files(&dir, &files, cancel.as_ref(), &prog).await?;
+        Ok(())
+    }
+
+    async fn ensure_server(self: &Arc<Self>, binary: &Path) -> MediaResult<()> {
+        {
+            let mut inner = self.inner.lock().unwrap();
+            if let Some(srv) = inner.sd_server.as_mut() {
+                if srv.is_alive() {
+                    inner.sd_server_used_at = Instant::now();
+                    return Ok(());
+                }
+                inner.sd_server = None;
+            }
+        }
+        let srv = sdcpp::spawn(binary, &self.models_dir, &self.log_dir).await?;
+        let mut inner = self.inner.lock().unwrap();
+        inner.sd_server = Some(srv);
+        inner.sd_server_used_at = Instant::now();
+        Ok(())
+    }
+
+    // ---------------- generation on sd-server ----------------
+
+    async fn generate_on_server(
+        &self,
+        job_id: &str,
+        base: &str,
+        model: &CatalogModel,
+        req: &GenRequest,
+        intent: MediaIntent,
+    ) -> Result<MediaOutcome, MediaError> {
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::Generating;
+            r.job.stage = "generating".into();
+            r.job.model_id = Some(model.id.clone());
+            r.job.progress = 0.02;
+        });
+
+        let model_sel = self.build_model_selection(base, model).await?;
+        let ref_images = self.encode_references(req)?;
+
+        let is_video = model.kind == MediaKind::Video;
+        let body = if is_video {
+            self.vid_body(model, req, model_sel, ref_images)
+        } else {
+            self.img_body(model, req, intent, model_sel, ref_images)
+        };
+
+        let engine_job = if is_video {
+            sdcpp::submit_vid_gen(base, body).await?
+        } else {
+            sdcpp::submit_img_gen(base, body).await?
+        };
+        self.update_job(job_id, |r| {
+            r.job.engine_job_id = Some(engine_job.clone());
+        });
+
+        let started = Instant::now();
+        let timeout = if is_video {
+            Duration::from_secs(90 * 60)
+        } else {
+            Duration::from_secs(30 * 60)
+        };
+        let mut last_progress_emit = Instant::now() - Duration::from_millis(500);
+        loop {
+            if self.job_cancelled(job_id) {
+                let _ = sdcpp::cancel_job(base, &engine_job).await;
+                return Err(MediaError::cancelled());
+            }
+            if started.elapsed() > timeout {
+                let _ = sdcpp::cancel_job(base, &engine_job).await;
+                return Err(MediaError::new(
+                    MediaErrorCode::BackendTimeout,
+                    format!("job {} exceeded {:?}", engine_job, timeout),
+                ));
+            }
+
+            let job = sdcpp::job_status(base, &engine_job).await?;
+            let status = job.get("status").and_then(|s| s.as_str()).unwrap_or("");
+            if let Some(p) = job.get("progress") {
+                let stage = p.get("stage").and_then(|s| s.as_str()).unwrap_or("working");
+                let detail = p.get("detail").and_then(|s| s.as_str()).unwrap_or("");
+                let completed = p.get("completed").and_then(|v| v.as_u64());
+                let total = p.get("total").and_then(|v| v.as_u64());
+                let frac = match (completed, total) {
+                    (Some(c), Some(t)) if t > 0 => 0.05 + 0.9 * (c as f32 / t as f32),
+                    _ => 0.4,
+                };
+                if last_progress_emit.elapsed() > Duration::from_millis(400) {
+                    last_progress_emit = Instant::now();
+                    let st = format!("{}:{}", stage, detail);
+                    self.update_job(job_id, |r| {
+                        r.job.stage = st.clone();
+                        r.job.progress = frac.min(0.98);
+                    });
+                }
+            }
+
+            match status {
+                "completed" => {
+                    self.update_job(job_id, |r| {
+                        r.job.state = JobState::Finalizing;
+                        r.job.stage = "finalizing".into();
+                        r.job.progress = 0.99;
+                    });
+                    return self.save_result(job_id, model, req, &job, started.elapsed()).await;
+                }
+                "failed" => {
+                    let msg = job
+                        .pointer("/error/message")
+                        .and_then(|m| m.as_str())
+                        .unwrap_or("generation failed");
+                    return Err(MediaError::new(classify_engine_error(msg), msg.to_string()));
+                }
+                "cancelled" => return Err(MediaError::cancelled()),
+                _ => tokio::time::sleep(Duration::from_millis(800)).await,
+            }
+        }
+    }
+
+    fn job_cancelled(&self, job_id: &str) -> bool {
+        self.inner
+            .lock()
+            .unwrap()
+            .jobs
+            .get(job_id)
+            .map(|r| r.cancel.load(Ordering::Relaxed))
+            .unwrap_or(true)
+    }
+
+    /// recipe + {slot: file_id} resolved against the server catalog.
+    async fn build_model_selection(
+        &self,
+        base: &str,
+        model: &CatalogModel,
+    ) -> MediaResult<Value> {
+        let mut models_map = serde_json::Map::new();
+        for f in &model.files {
+            let id = sdcpp::resolve_file_id(base, &f.rel_path).await?;
+            let slot = sdcpp::slot_for_rel_path(&f.rel_path);
+            models_map.insert(slot, json!(id));
+        }
+        let mut sel = json!({ "models": Value::Object(models_map) });
+        if let Some(recipe) = &model.recipe {
+            sel["recipe"] = json!(recipe);
+        }
+        Ok(sel)
+    }
+
+    /// Read each reference image → `data:<mime>;base64,...`.
+    /// Real pixels go to the engine — never a text description.
+    fn encode_references(&self, req: &GenRequest) -> MediaResult<Vec<String>> {
+        req.reference_images
+            .iter()
+            .map(|p| {
+                let bytes = std::fs::read(p).map_err(|e| {
+                    MediaError::new(
+                        MediaErrorCode::InvalidReferenceImage,
+                        format!("{}: {}", p, e),
+                    )
+                })?;
+                use base64::Engine;
+                let b64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
+                let ext = Path::new(p)
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .unwrap_or("")
+                    .to_lowercase();
+                let mime = match ext.as_str() {
+                    "png" => "image/png",
+                    "jpg" | "jpeg" => "image/jpeg",
+                    "webp" => "image/webp",
+                    "gif" => "image/gif",
+                    "bmp" => "image/bmp",
+                    "tif" | "tiff" => "image/tiff",
+                    _ => "image/png",
+                };
+                Ok(format!("data:{};base64,{}", mime, b64))
+            })
+            .collect()
+    }
+
+    fn img_body(
+        &self,
+        model: &CatalogModel,
+        req: &GenRequest,
+        intent: MediaIntent,
+        model_sel: Value,
+        ref_images: Vec<String>,
+    ) -> Value {
+        let d = &model.defaults;
+        let mut body = json!({
+            "model": model_sel,
+            "prompt": req.prompt,
+            "negative_prompt": req.negative_prompt.clone().unwrap_or_default(),
+            "width": req.width.unwrap_or(d.width),
+            "height": req.height.unwrap_or(d.height),
+            "seed": req.seed.unwrap_or(-1),
+            "batch_count": 1,
+            "output_format": "png",
+            "embed_image_metadata": true,
+            "sample_params": { "sample_steps": req.steps.unwrap_or(d.steps) },
+        });
+        match intent {
+            MediaIntent::ImageEdit | MediaIntent::ImageReference => {
+                if let Some(first) = ref_images.first() {
+                    body["init_image"] = json!(first);
+                    body["strength"] = json!(req.strength.unwrap_or(0.55));
+                    if ref_images.len() > 1 {
+                        body["ref_images"] = json!(ref_images[1..]);
+                    }
+                }
+            }
+            MediaIntent::MultiReference => {
+                body["ref_images"] = json!(ref_images);
+            }
+            _ => {}
+        }
+        body
+    }
+
+    fn vid_body(
+        &self,
+        model: &CatalogModel,
+        req: &GenRequest,
+        model_sel: Value,
+        ref_images: Vec<String>,
+    ) -> Value {
+        let d = &model.defaults;
+        let fps = d.fps.max(1);
+        let mut frames = req
+            .duration_seconds
+            .map(|s| s.saturating_mul(fps).max(1))
+            .unwrap_or(d.video_frames);
+        let min_f = model.capabilities.min_video_frames;
+        let max_f = model.capabilities.max_video_frames;
+        if min_f > 0 {
+            frames = frames.max(min_f);
+        }
+        if max_f > 0 {
+            frames = frames.min(max_f);
+        }
+        // Wan recipes declare frame_step=4 / frame_offset=1 — the engine
+        // rejects misaligned counts, so snap to the nearest 4k+1.
+        if model.recipe.as_deref().unwrap_or("").contains("wan") {
+            let k = (frames.saturating_sub(1) + 2) / 4;
+            frames = (4 * k + 1).max(5);
+        }
+        let mut body = json!({
+            "model": model_sel,
+            "prompt": req.prompt,
+            "negative_prompt": req.negative_prompt.clone().unwrap_or_default(),
+            "width": req.width.unwrap_or(d.width),
+            "height": req.height.unwrap_or(d.height),
+            "seed": req.seed.unwrap_or(-1),
+            "video_frames": frames,
+            "fps": fps,
+            "output_format": "mp4",
+            "sample_params": { "sample_steps": d.steps },
+        });
+        if let Some(first) = ref_images.first() {
+            body["init_image"] = json!(first);
+            if ref_images.len() > 1 {
+                body["ref_images"] = json!(ref_images[1..]);
+            }
+        }
+        body
+    }
+
+    /// Decode engine output → write to generated_dir → record + outcome.
+    async fn save_result(
+        &self,
+        job_id: &str,
+        model: &CatalogModel,
+        req: &GenRequest,
+        job: &Value,
+        elapsed: Duration,
+    ) -> Result<MediaOutcome, MediaError> {
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::Finalizing;
+            r.job.stage = "finalizing".into();
+            r.job.progress = 0.995;
+        });
+
+        let result = job.get("result").cloned().unwrap_or(json!({}));
+        let is_video = model.kind == MediaKind::Video;
+
+        let (bytes, ext, mime) = if is_video {
+            let b64 = result
+                .get("b64_json")
+                .and_then(|b| b.as_str())
+                .ok_or_else(|| {
+                    MediaError::new(MediaErrorCode::GenerationFailed, "no video payload")
+                })?;
+            let fmt = result
+                .get("output_format")
+                .and_then(|f| f.as_str())
+                .unwrap_or("webm");
+            let mime = result
+                .get("mime_type")
+                .and_then(|m| m.as_str())
+                .unwrap_or("video/webm")
+                .to_string();
+            (decode_b64(b64)?, fmt.to_string(), mime)
+        } else {
+            // Images come back either as result.images[] entries or a
+            // single result.b64_json blob depending on the engine.
+            let b64 = result
+                .get("b64_json")
+                .and_then(|b| b.as_str())
+                .map(|s| s.to_string())
+                .or_else(|| {
+                    result
+                        .get("images")
+                        .and_then(|i| i.as_array())
+                        .and_then(|a| a.first())
+                        .and_then(|im| im.get("b64_json"))
+                        .and_then(|b| b.as_str())
+                        .map(|s| s.to_string())
+                })
+                .ok_or_else(|| {
+                    MediaError::new(MediaErrorCode::GenerationFailed, "no image payload")
+                })?;
+            let fmt = result
+                .get("output_format")
+                .and_then(|f| f.as_str())
+                .unwrap_or("png");
+            (decode_b64(&b64)?, fmt.to_string(), format!("image/{}", fmt))
+        };
+
+        std::fs::create_dir_all(&self.generated_dir).ok();
+        let fname = format!(
+            "{}-{}-{}.{}",
+            if is_video { "video" } else { "image" },
+            chrono::Utc::now().format("%Y%m%d-%H%M%S"),
+            slugify(&req.prompt),
+            ext
+        );
+        let path = self.generated_dir.join(&fname);
+        std::fs::write(&path, &bytes)
+            .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))?;
+
+        let width = req.width.unwrap_or(model.defaults.width);
+        let height = req.height.unwrap_or(model.defaults.height);
+        let conv_id = self
+            .inner
+            .lock()
+            .unwrap()
+            .jobs
+            .get(job_id)
+            .and_then(|r| r.job.conversation_id);
+        self.record_result(&MediaRecord {
+            id: job_id.to_string(),
+            kind: model.kind,
+            path: path.to_string_lossy().to_string(),
+            prompt: req.prompt.clone(),
+            model_id: Some(model.id.clone()),
+            provider: "local".into(),
+            width,
+            height,
+            created_at: chrono::Utc::now().to_rfc3339(),
+            conversation_id: conv_id,
+        });
+
+        self.update_job(job_id, |r| {
+            r.job.result_path = Some(path.to_string_lossy().to_string());
+        });
+
+        Ok(MediaOutcome {
+            job_id: job_id.to_string(),
+            kind: model.kind,
+            path: path.to_string_lossy().to_string(),
+            mime_type: mime,
+            prompt: req.prompt.clone(),
+            model_id: Some(model.id.clone()),
+            provider: "local".into(),
+            width,
+            height,
+            elapsed_seconds: elapsed.as_secs_f64(),
+            tool_result: String::new(),
+        })
+    }
+
+    // ---------------- API pipeline ----------------
+
+    async fn run_api(
+        &self,
+        job_id: &str,
+        req: &GenRequest,
+        intent: MediaIntent,
+        provider: &ApiProviderConfig,
+    ) -> Result<MediaOutcome, MediaError> {
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::Generating;
+            r.job.stage = "generating_api".into();
+            r.job.provider = provider.id.clone();
+            r.job.progress = 0.1;
+        });
+        let started = Instant::now();
+        std::fs::create_dir_all(&self.generated_dir).ok();
+
+        let (path, mime) = match intent.kind() {
+            MediaKind::Image => {
+                api::generate_image_api(
+                    provider,
+                    req,
+                    req.width.unwrap_or(1024),
+                    req.height.unwrap_or(1024),
+                    &self.generated_dir,
+                )
+                .await?
+            }
+            MediaKind::Video => {
+                api::generate_video_api(
+                    provider,
+                    req,
+                    req.width.unwrap_or(1280),
+                    req.height.unwrap_or(720),
+                    req.duration_seconds.unwrap_or(6),
+                    &self.generated_dir,
+                )
+                .await?
+            }
+        };
+
+        self.update_job(job_id, |r| {
+            r.job.state = JobState::Completed;
+            r.job.stage = "completed".into();
+            r.job.progress = 1.0;
+            r.job.result_path = Some(path.to_string_lossy().to_string());
+        });
+
+        let width = req.width.unwrap_or(1024);
+        let height = req.height.unwrap_or(1024);
+        let conv_id = self
+            .inner
+            .lock()
+            .unwrap()
+            .jobs
+            .get(job_id)
+            .and_then(|r| r.job.conversation_id);
+        self.record_result(&MediaRecord {
+            id: job_id.to_string(),
+            kind: intent.kind(),
+            path: path.to_string_lossy().to_string(),
+            prompt: req.prompt.clone(),
+            model_id: None,
+            provider: provider.id.clone(),
+            width,
+            height,
+            created_at: chrono::Utc::now().to_rfc3339(),
+            conversation_id: conv_id,
+        });
+
+        Ok(MediaOutcome {
+            job_id: job_id.to_string(),
+            kind: intent.kind(),
+            path: path.to_string_lossy().to_string(),
+            mime_type: mime,
+            prompt: req.prompt.clone(),
+            model_id: None,
+            provider: provider.id.clone(),
+            width,
+            height,
+            elapsed_seconds: started.elapsed().as_secs_f64(),
+            tool_result: String::new(),
+        })
+    }
+
+    /// Called by the spawned pipeline task: mark terminal state, resolve
+    /// the tool waiter, emit final event.
+    async fn finish_job(self: &Arc<Self>, job_id: &str, result: Result<MediaOutcome, MediaError>) {
+        let (outcome_tx, snapshot) = {
+            let mut inner = self.inner.lock().unwrap();
+            let rec = match inner.jobs.get_mut(job_id) {
+                Some(r) => r,
+                None => return,
+            };
+            match &result {
+                Ok(o) => {
+                    rec.job.state = JobState::Completed;
+                    rec.job.progress = 1.0;
+                    rec.job.result_path = Some(o.path.clone());
+                    rec.job.stage = "completed".into();
+                }
+                Err(e) => {
+                    rec.job.state = if e.code == MediaErrorCode::Cancelled {
+                        JobState::Cancelled
+                    } else {
+                        JobState::Failed
+                    };
+                    rec.job.error_code = Some(e.code_str.clone());
+                    rec.job.error_message = Some(e.user_message.clone());
+                    rec.job.stage = e.code_str.clone();
+                }
+            }
+            let snap = rec.job.clone();
+            (rec.outcome_tx.take(), snap)
+        };
+
+        if let Some(tx) = outcome_tx {
+            let final_result = match result {
+                Ok(mut o) => {
+                    o.tool_result = tool_result_json(&o);
+                    Ok(o)
+                }
+                Err(e) => Err(e),
+            };
+            let _ = tx.send(final_result);
+        }
+        self.emit_job_snapshot(&snapshot);
+        crate::logging::log_info_backend(&format!(
+            "[Media] job {} -> {:?} ({})",
+            job_id, snapshot.state, snapshot.stage
+        ));
+    }
+}
+
+fn find_server_binary(dir: &Path) -> Option<PathBuf> {
+    let direct = dir.join(if cfg!(windows) { "sd-server.exe" } else { "sd-server" });
+    if direct.is_file() {
+        return Some(direct);
+    }
+    // Recursive search for any sd-server binary.
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(d) = stack.pop() {
+        if let Ok(rd) = std::fs::read_dir(&d) {
+            for e in rd.flatten() {
+                let p = e.path();
+                if p.is_dir() {
+                    stack.push(p);
+                    continue;
+                }
+                let fname = p
+                    .file_name()
+                    .map(|s| s.to_string_lossy().to_lowercase())
+                    .unwrap_or_default();
+                if fname.contains("sd-server") || fname.contains("sd_server") {
+                    return Some(p);
+                }
+            }
+        }
+    }
+    None
+}
+
+fn tool_result_json(o: &MediaOutcome) -> String {
+    json!({
+        "status": "completed",
+        "media_path": o.path,
+        "mime_type": o.mime_type,
+        "kind": o.kind,
+        "prompt": o.prompt,
+        "model": o.model_id,
+        "provider": o.provider,
+        "width": o.width,
+        "height": o.height,
+        "elapsed_seconds": (o.elapsed_seconds * 10.0).round() / 10.0,
+        "note": "The generated file is saved and shown to the user in the chat. Tell the user it is ready; do not paste the raw path unless asked."
+    })
+    .to_string()
+}
+
+fn decode_b64(b64: &str) -> MediaResult<Vec<u8>> {
+    use base64::Engine;
+    base64::engine::general_purpose::STANDARD
+        .decode(b64)
+        .map_err(|e| MediaError::new(MediaErrorCode::Internal, format!("b64 decode: {}", e)))
+}
+
+fn slugify(s: &str) -> String {
+    let mut out = String::new();
+    for c in s.chars().take(40) {
+        if c.is_alphanumeric() {
+            out.push(c.to_ascii_lowercase());
+        } else if !out.ends_with('-') && !out.is_empty() {
+            out.push('-');
+        }
+    }
+    let t = out.trim_matches('-');
+    if t.is_empty() {
+        "gen".into()
+    } else {
+        t.to_string()
+    }
+}
+
+/// Map raw engine error text to the taxonomy.
+fn classify_engine_error(msg: &str) -> MediaErrorCode {
+    let m = msg.to_lowercase();
+    if m.contains("out of memory") || m.contains("oom") || m.contains("cuda error 2") {
+        MediaErrorCode::OutOfMemory
+    } else if m.contains("cancel") {
+        MediaErrorCode::Cancelled
+    } else {
+        MediaErrorCode::GenerationFailed
+    }
+}

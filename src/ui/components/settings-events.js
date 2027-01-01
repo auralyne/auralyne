@@ -19,6 +19,7 @@ export class SettingsEventsMethods {
     bindMainEvents() {
         this.loadPermissionsSection();
         this.loadProvidersSection();
+        this.loadMediaSection();
         this.bindProviderListEvents();
         this.bindTelemetrySection();
 
