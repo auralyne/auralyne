@@ -314,8 +314,14 @@ pub fn slot_for_rel_path(rel_path: &str) -> String {
         "diffusion_models" => "diffusion_model".into(),
         "clip_vision" => "clip_vision".into(),
         "audio_encoders" => "audio_encoder".into(),
+        "embeddings_connectors" | "text_connectors" => "embeddings_connectors".into(),
+        "audio_vaes" | "audio_vae" => "audio_vae".into(),
         "text_encoders" => {
-            if name.contains("umt5") || name.contains("t5") {
+            // GGUF vision projector (llama.cpp mmproj) → `llm_vision`
+            // slot, not the text `llm` slot.
+            if name.contains("mmproj") || name.contains("vision") {
+                "llm_vision".into()
+            } else if name.contains("umt5") || name.contains("t5") {
                 "t5xxl".into()
             } else if name.contains("clip_l") {
                 "clip_l".into()
@@ -405,6 +411,27 @@ mod tests {
             "t5xxl"
         );
         assert_eq!(slot_for_rel_path("vae/wan2_2_vae.safetensors"), "vae");
+        // 2027 catalog additions: Qwen-Image / MiniMax-H3 slots.
+        assert_eq!(
+            slot_for_rel_path("text_encoders/Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf"),
+            "llm_vision"
+        );
+        assert_eq!(
+            slot_for_rel_path("text_encoders/p-h3-image_text_encoder_int8_convrot.safetensors"),
+            "llm"
+        );
+        assert_eq!(
+            slot_for_rel_path("text_encoders/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf"),
+            "llm"
+        );
+        assert_eq!(
+            slot_for_rel_path("vae/minimax_h3_video_vae_int8_convrot.safetensors"),
+            "vae"
+        );
+        assert_eq!(
+            slot_for_rel_path("embeddings_connectors/mmh3-4b-ClipProj-v3.1.safetensors"),
+            "embeddings_connectors"
+        );
     }
 
     #[test]

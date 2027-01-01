@@ -44,6 +44,7 @@ pub fn sdcpp_engine() -> Option<EngineSpec> {
                     "sd-master-400a530-bin-win-cuda12-x64.zip",
                     vec!["cudart-sd-bin-win-cu12-x64.zip".to_string()],
                 ),
+                ("rocm", "sd-master-400a530-bin-win-rocm-10.1.0-x64.zip", vec![]),
                 ("cpu", "sd-master-400a530-bin-win-cpu-x64.zip", vec![]),
             ] {
                 assets.push(EngineAsset {
@@ -64,6 +65,7 @@ pub fn sdcpp_engine() -> Option<EngineSpec> {
             for (backend, name) in [
                 ("vulkan", "sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip"),
                 ("cuda", "sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip"),
+                ("rocm", "sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64-rocm-10.1.0.zip"),
                 ("cpu", "sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64.zip"),
             ] {
                 assets.push(EngineAsset {
@@ -162,6 +164,8 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 0,
                 size_multiple: 64,
                 flow_shift: 0.0,
+                frame_step: 0,
+                frame_offset: 0,
             },
             max_width: 1024,
             max_height: 1024,
@@ -214,6 +218,8 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 0,
                 size_multiple: 64,
                 flow_shift: 0.0,
+                frame_step: 0,
+                frame_offset: 0,
             },
             max_width: 1536,
             max_height: 1536,
@@ -289,6 +295,8 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 16,
                 size_multiple: 16,
                 flow_shift: 5.0,
+                frame_step: 4,
+                frame_offset: 1,
             },
             max_width: 1280,
             max_height: 1280,
@@ -353,6 +361,8 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 0,
                 size_multiple: 16,
                 flow_shift: 0.0,
+                frame_step: 0,
+                frame_offset: 0,
             },
             max_width: 2048,
             max_height: 2048,
@@ -416,6 +426,8 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 0,
                 size_multiple: 16,
                 flow_shift: 0.0,
+                frame_step: 0,
+                frame_offset: 0,
             },
             max_width: 2048,
             max_height: 2048,
@@ -494,10 +506,410 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 fps: 16,
                 size_multiple: 32,
                 flow_shift: 5.0,
+                frame_step: 4,
+                frame_offset: 1,
             },
             max_width: 1280,
             max_height: 1280,
             max_pixels: 901_120,
+        },
+        CatalogModel {
+            id: "qwen-image".into(),
+            name: "Qwen-Image".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Image,
+            recipe: Some("qwen-image".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    // Q4_K_M GGUF — Alibaba's flagship open image model.
+                    rel_path: "diffusion_models/Qwen_Image-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "QuantStack/Qwen-Image-GGUF",
+                        "Qwen_Image-Q4_K_M.gguf",
+                    ),
+                    size_bytes: 13_065_746_976,
+                    sha256: Some("645473886d7dbb0103f84c563c798f7b0867293d919752d4d6be6a432b0bc988".into()),
+                },
+                MediaFile {
+                    // Qwen2.5-VL-7B GGUF encoder — shared with
+                    // qwen-image-edit-2511 (same rel_path → one download).
+                    rel_path: "text_encoders/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF",
+                        "Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
+                    ),
+                    size_bytes: 4_683_072_512,
+                    sha256: Some("0f00a930ba3108b6861ddadf74d8ebbd82e257c63eba728e62c3e8970f5eed94".into()),
+                },
+                MediaFile {
+                    // Qwen-Image VAE — shared with qwen-image-edit-2511.
+                    rel_path: "vae/qwen_image_vae.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Qwen-Image",
+                        "split_files/vae/qwen_image_vae.safetensors",
+                    ),
+                    size_bytes: 253_806_246,
+                    sha256: Some("a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f".into()),
+                },
+            ],
+            total_bytes: 18_002_625_734,
+            capabilities: img_ckpt(true, false, false, 0),
+            est_vram_mb: 20_000,
+            est_ram_mb: 22_000,
+            min_vram_mb: 0,
+            min_ram_mb: 16_000,
+            quality: QualityTier(3),
+            speed: 1,
+            license: "Apache-2.0".into(),
+            description: "Alibaba Qwen-Image — top-tier open text-to-image with strong text rendering. ~18 GB; shares encoder+VAE with Qwen-Image-Edit.".into(),
+            // Recipe defaults (qwen-image): 1024x1024, euler, 20 steps,
+            // cfg 4, flow_shift 3.
+            defaults: ModelDefaults {
+                width: 1024,
+                height: 1024,
+                steps: 20,
+                cfg_scale: 4.0,
+                video_frames: 0,
+                fps: 0,
+                size_multiple: 16,
+                flow_shift: 3.0,
+                frame_step: 0,
+                frame_offset: 0,
+            },
+            max_width: 2048,
+            max_height: 2048,
+            max_pixels: 4_194_304,
+        },
+        CatalogModel {
+            id: "qwen-image-edit-2511".into(),
+            name: "Qwen-Image-Edit 2511".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Image,
+            recipe: Some("qwen-image-edit-2511".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    // unsloth GGUF — the most-downloaded Qwen-Image-Edit quant.
+                    rel_path: "diffusion_models/qwen-image-edit-2511-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "unsloth/Qwen-Image-Edit-2511-GGUF",
+                        "qwen-image-edit-2511-Q4_K_M.gguf",
+                    ),
+                    size_bytes: 12_842_830_432,
+                    sha256: Some("07951f61941a81e236cbd4a9b6f250d49626b3ba518f260135bf2e01a87cf1c8".into()),
+                },
+                MediaFile {
+                    // Same encoder as qwen-image — shared file.
+                    rel_path: "text_encoders/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF",
+                        "Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
+                    ),
+                    size_bytes: 4_683_072_512,
+                    sha256: Some("0f00a930ba3108b6861ddadf74d8ebbd82e257c63eba728e62c3e8970f5eed94".into()),
+                },
+                MediaFile {
+                    // Vision projector — required by the recipe for GGUF
+                    // text encoders (lets the encoder "see" ref images).
+                    rel_path: "text_encoders/Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf".into(),
+                    url: hf(
+                        "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF",
+                        "Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
+                    ),
+                    size_bytes: 853_119_712,
+                    sha256: Some("2185ca0adf339f96845318c7b666f5d242f86bbace5657a89cb834785d0cea57".into()),
+                },
+                MediaFile {
+                    rel_path: "vae/qwen_image_vae.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Qwen-Image",
+                        "split_files/vae/qwen_image_vae.safetensors",
+                    ),
+                    size_bytes: 253_806_246,
+                    sha256: Some("a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f".into()),
+                },
+            ],
+            total_bytes: 18_632_828_902,
+            // Edit/reference model: refs go through `ref_images`, not
+            // img2img strength — image_edit stays false so img_body picks
+            // the ref_images path; supports() still admits ImageEdit via
+            // the image_reference fallback.
+            capabilities: MediaCapabilities {
+                text_to_image: true,
+                image_edit: false,
+                image_reference: true,
+                max_reference_images: 3,
+                inpaint: false,
+                text_to_video: false,
+                image_to_video: false,
+                min_video_frames: 0,
+                max_video_frames: 0,
+            },
+            est_vram_mb: 20_000,
+            est_ram_mb: 22_000,
+            min_vram_mb: 0,
+            min_ram_mb: 16_000,
+            quality: QualityTier(3),
+            speed: 1,
+            license: "Apache-2.0".into(),
+            description: "Qwen-Image-Edit 2511 — instruction-based image editing with up to 3 reference images. ~19 GB; shares encoder+VAE with Qwen-Image.".into(),
+            defaults: ModelDefaults {
+                width: 1024,
+                height: 1024,
+                steps: 20,
+                cfg_scale: 4.0,
+                video_frames: 0,
+                fps: 0,
+                size_multiple: 16,
+                flow_shift: 3.0,
+                frame_step: 0,
+                frame_offset: 0,
+            },
+            max_width: 2048,
+            max_height: 2048,
+            max_pixels: 4_194_304,
+        },
+        CatalogModel {
+            id: "wan21-t2v-14b".into(),
+            name: "Wan 2.1 T2V 14B".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Video,
+            recipe: Some("wan21-t2v".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    // city96 Q4_K_M GGUF — ~10 GB vs 29 GB bf16.
+                    rel_path: "diffusion_models/wan2.1-t2v-14b-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "city96/Wan2.1-T2V-14B-gguf",
+                        "wan2.1-t2v-14b-Q4_K_M.gguf",
+                    ),
+                    size_bytes: 10_124_581_504,
+                    sha256: Some("c9a64d612831debbac77af93744d4b5196b840bf65e9f9f5b958d03fc3baddf2".into()),
+                },
+                MediaFile {
+                    // Byte-identical UMT5-XXL shared with Wan 2.1 1.3B /
+                    // Wan 2.2 TI2V — already on disk for those users.
+                    rel_path: "text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Wan-2.1",
+                        "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+                    ),
+                    size_bytes: 6_735_906_897,
+                    sha256: Some("c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68".into()),
+                },
+                MediaFile {
+                    rel_path: "vae/wan_2.1_vae.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Wan-2.1",
+                        "split_files/vae/wan_2.1_vae.safetensors",
+                    ),
+                    size_bytes: 253_815_318,
+                    sha256: Some("2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b".into()),
+                },
+            ],
+            total_bytes: 17_114_303_719,
+            capabilities: MediaCapabilities {
+                text_to_image: false,
+                image_edit: false,
+                image_reference: false,
+                max_reference_images: 0,
+                inpaint: false,
+                text_to_video: true,
+                image_to_video: false,
+                min_video_frames: 17,
+                max_video_frames: 121,
+            },
+            est_vram_mb: 22_000,
+            est_ram_mb: 20_000,
+            min_vram_mb: 0,
+            min_ram_mb: 16_000,
+            quality: QualityTier(2),
+            speed: 1,
+            license: "Apache-2.0".into(),
+            description: "Wan 2.1 T2V 14B Q4_K_M — much better motion/consistency than the 1.3B, same encoders (shared downloads). ~17 GB total.".into(),
+            defaults: ModelDefaults {
+                width: 1280,
+                height: 720,
+                steps: 20,
+                cfg_scale: 5.0,
+                video_frames: 33,
+                fps: 16,
+                size_multiple: 16,
+                flow_shift: 5.0,
+                frame_step: 4,
+                frame_offset: 1,
+            },
+            max_width: 1280,
+            max_height: 1280,
+            max_pixels: 921_600,
+        },
+        CatalogModel {
+            id: "wan21-i2v-14b-480p".into(),
+            name: "Wan 2.1 I2V 14B 480p".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Video,
+            recipe: Some("wan21-i2v".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    rel_path: "diffusion_models/wan2.1-i2v-14b-480p-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "city96/Wan2.1-I2V-14B-480P-gguf",
+                        "wan2.1-i2v-14b-480p-Q4_K_M.gguf",
+                    ),
+                    size_bytes: 11_341_184_384,
+                    sha256: Some("d91f7139acadb42ea05cdf97b311e5099f714f11fbe4d90916500e2f53cbba82".into()),
+                },
+                MediaFile {
+                    rel_path: "text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Wan-2.1",
+                        "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+                    ),
+                    size_bytes: 6_735_906_897,
+                    sha256: Some("c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68".into()),
+                },
+                MediaFile {
+                    // CLIP-Vision-H — required by the Wan 2.1 I2V recipe
+                    // to condition on the start frame.
+                    rel_path: "clip_vision/clip_vision_h.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Wan-2.1",
+                        "split_files/clip_vision/clip_vision_h.safetensors",
+                    ),
+                    size_bytes: 1_264_219_396,
+                    sha256: Some("64a7ef761bfccbadbaa3da77366aac4185a6c58fa5de5f589b42a65bcc21f161".into()),
+                },
+                MediaFile {
+                    rel_path: "vae/wan_2.1_vae.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/Wan-2.1",
+                        "split_files/vae/wan_2.1_vae.safetensors",
+                    ),
+                    size_bytes: 253_815_318,
+                    sha256: Some("2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b".into()),
+                },
+            ],
+            total_bytes: 19_595_125_995,
+            capabilities: MediaCapabilities {
+                text_to_image: false,
+                image_edit: false,
+                image_reference: false,
+                max_reference_images: 0,
+                inpaint: false,
+                // I2V checkpoint needs a start frame — no pure T2V.
+                text_to_video: false,
+                image_to_video: true,
+                min_video_frames: 17,
+                max_video_frames: 121,
+            },
+            est_vram_mb: 24_000,
+            est_ram_mb: 22_000,
+            min_vram_mb: 0,
+            min_ram_mb: 16_000,
+            quality: QualityTier(2),
+            speed: 1,
+            license: "Apache-2.0".into(),
+            description: "Wan 2.1 I2V 14B 480p — animates a start image into video. First dedicated image-to-video model in the catalog. ~20 GB.".into(),
+            // Recipe defaults (wan21-i2v): 832x480, cfg 5, euler, 20 steps,
+            // flow_shift 3, size_multiple 16.
+            defaults: ModelDefaults {
+                width: 832,
+                height: 480,
+                steps: 20,
+                cfg_scale: 5.0,
+                video_frames: 33,
+                fps: 16,
+                size_multiple: 16,
+                flow_shift: 3.0,
+                frame_step: 4,
+                frame_offset: 1,
+            },
+            max_width: 1280,
+            max_height: 1280,
+            max_pixels: 921_600,
+        },
+        CatalogModel {
+            id: "minimax-h3-fl2va".into(),
+            name: "MiniMax-H3 FL2VA".into(),
+            engine_id: "sdcpp".into(),
+            kind: MediaKind::Video,
+            recipe: Some("minimax-h3-fl2va".into()),
+            launch_args: vec![],
+            files: vec![
+                MediaFile {
+                    // Pruned Q4_K_M DiT — leejet's official GGUF repo.
+                    rel_path: "diffusion_models/minimax_h3_fl2va_pruned-Q4_K_M.gguf".into(),
+                    url: hf(
+                        "leejet/MiniMax-H3-GGUF",
+                        "minimax_h3_fl2va_pruned-Q4_K_M.gguf",
+                    ),
+                    size_bytes: 11_420_663_904,
+                    sha256: Some("dd948e08ad0ba3c71bd42f368e283dd82e790f5122a63b276e22a3e0283d0c10".into()),
+                },
+                MediaFile {
+                    // P-H3 text encoder (Qwen3-VL-4B + bundled connector) —
+                    // the compact alternative to the 32B encoder.
+                    rel_path: "text_encoders/p-h3-image_text_encoder_int8_convrot.safetensors".into(),
+                    url: hf(
+                        "PrunaAI/P-H3-Image-Comfy",
+                        "text_encoders/p-h3-image_text_encoder_int8_convrot.safetensors",
+                    ),
+                    size_bytes: 5_120_870_504,
+                    sha256: Some("fb42c9ff0597e61729475d0b48b69b591ffe06d0b442a79dde22b14fadbe1c0f".into()),
+                },
+                MediaFile {
+                    // Video VAE only — audio VAE is optional in the recipe
+                    // and omitted here (silent video output).
+                    rel_path: "vae/minimax_h3_video_vae_int8_convrot.safetensors".into(),
+                    url: hf(
+                        "Comfy-Org/MiniMax-H3",
+                        "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+                    ),
+                    size_bytes: 2_811_065_184,
+                    sha256: Some("52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e".into()),
+                },
+            ],
+            total_bytes: 19_352_599_592,
+            capabilities: MediaCapabilities {
+                text_to_image: false,
+                image_edit: false,
+                image_reference: false,
+                max_reference_images: 0,
+                inpaint: false,
+                text_to_video: true,
+                // FL2VA conditions on a first frame (init_image feature).
+                image_to_video: true,
+                min_video_frames: 22,
+                max_video_frames: 241,
+            },
+            est_vram_mb: 26_000,
+            est_ram_mb: 26_000,
+            min_vram_mb: 0,
+            min_ram_mb: 20_000,
+            quality: QualityTier(3),
+            speed: 1,
+            license: "Apache-2.0".into(),
+            description: "MiniMax-H3 — flagship open video+audio model. This build generates silent video (audio VAE not bundled). T2V and first-frame I2V at 24fps. ~19 GB.".into(),
+            // Recipe defaults (minimax-h3-fl2va): 1344x768, euler, cfg 1,
+            // 56 frames @ 24fps, size_multiple 32, frame_step 17 offset 5.
+            defaults: ModelDefaults {
+                width: 1344,
+                height: 768,
+                steps: 30,
+                cfg_scale: 1.0,
+                video_frames: 56,
+                fps: 24,
+                size_multiple: 32,
+                flow_shift: 0.0,
+                frame_step: 17,
+                frame_offset: 5,
+            },
+            max_width: 1920,
+            max_height: 1088,
+            max_pixels: 2_073_600,
         },
     ]
 }

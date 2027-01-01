@@ -1824,10 +1824,16 @@ impl MediaManager {
         });
         match intent {
             MediaIntent::ImageEdit => {
-                // img2img-style: first ref is the image to edit.
-                if let Some(first) = ref_images.first() {
-                    body["init_image"] = json!(first);
-                    body["strength"] = json!(req.strength.unwrap_or(0.55));
+                if model.capabilities.image_edit {
+                    // img2img-style: first ref is the image to edit.
+                    if let Some(first) = ref_images.first() {
+                        body["init_image"] = json!(first);
+                        body["strength"] = json!(req.strength.unwrap_or(0.55));
+                    }
+                } else {
+                    // Reference-driven editors (Qwen-Image-Edit): all refs
+                    // go through `ref_images`, first one is the source.
+                    body["ref_images"] = json!(ref_images);
                 }
             }
             MediaIntent::ImageReference => {
@@ -1871,11 +1877,14 @@ impl MediaManager {
         if max_f > 0 {
             frames = frames.min(max_f);
         }
-        // Wan recipes declare frame_step=4 / frame_offset=1 — the engine
-        // rejects misaligned counts, so snap to the nearest 4k+1.
-        if model.recipe.as_deref().unwrap_or("").contains("wan") {
-            let k = (frames.saturating_sub(1) + 2) / 4;
-            frames = (4 * k + 1).max(5);
+        // Recipes declare frame alignment (Wan 4k+1, MiniMax-H3 17k+5) —
+        // the engine rejects misaligned counts, so snap upward to the
+        // nearest valid count.
+        let step = d.frame_step;
+        if step > 1 {
+            let off = d.frame_offset;
+            let k = frames.saturating_sub(off).div_ceil(step).max(1);
+            frames = off + step * k;
         }
         let (w, h) = Self::fit_dims(
             model,

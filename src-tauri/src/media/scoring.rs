@@ -165,6 +165,15 @@ fn score_one(
     score += (m.speed as u32) * speed_w;
     reasons.push(format!("quality tier {}", m.quality.0));
 
+    // CPU-only video generation is brutally slow (minutes per clip) —
+    // demote video models by quality tier AND download size so a CPU
+    // box picks the smallest Wan instead of a 19 GB flagship transformer.
+    if cpu_only && m.kind == super::types::MediaKind::Video {
+        let gb = (m.total_bytes as f64 / 1e9) as u32;
+        score = score.saturating_sub((m.quality.0 as u32) * 12 + gb * 2);
+        reasons.push("CPU-only: large video models are impractical".into());
+    }
+
     // Download size penalty: every extra GB costs points — users on
     // metered connections shouldn't get a 7 GB model when a 4 GB one
     // is nearly as good *for their hardware*.
@@ -251,6 +260,28 @@ mod tests {
         h.gpu_vendor = None;
         let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage, &|_| 0);
         assert!(best_model(&scored, MediaIntent::TextToImage).is_some());
+    }
+
+    #[test]
+    fn cpu_only_video_prefers_smallest_model() {
+        // No GPU at all: the 1.3B Wan must beat the 19 GB MiniMax-H3 —
+        // CPU video is already slow, flagship weights make it unusable.
+        let mut h = hw(0, 64 * 1024, 300 * 1024);
+        h.gpu_name = None;
+        h.gpu_vendor = None;
+        h.preferred_backend = Some("cpu".into());
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToVideo, &|_| 0);
+        let best = best_model(&scored, MediaIntent::TextToVideo).expect("a model");
+        assert_eq!(best.model.id, "wan21-t2v-1.3b");
+    }
+
+    #[test]
+    fn big_gpu_prefers_h3_video() {
+        // 24 GB+ VRAM with plenty of RAM: the flagship should win T2V.
+        let h = hw(24 * 1024, 64 * 1024, 300 * 1024);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToVideo, &|_| 0);
+        let best = best_model(&scored, MediaIntent::TextToVideo).expect("a model");
+        assert_eq!(best.model.id, "minimax-h3-fl2va");
     }
 
     #[test]

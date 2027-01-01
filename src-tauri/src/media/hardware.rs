@@ -42,6 +42,16 @@ pub async fn detect_hardware(
         hw.disk_free_mb = avail / (1024 * 1024);
     }
 
+    // Apple Silicon unified memory: the GPU shares system RAM and can
+    // typically use ~75% of it. When detection reports no discrete VRAM
+    // (common on macOS), treat that budget as the usable GPU memory so
+    // models score the Metal path instead of falling back to CPU.
+    #[cfg(target_os = "macos")]
+    if hw.vram_total_mb == 0 && hw.ram_total_mb > 0 {
+        hw.vram_total_mb = hw.ram_total_mb * 3 / 4;
+        hw.vram_free_mb = (hw.ram_free_mb * 3 / 4).min(hw.vram_total_mb);
+    }
+
     hw.preferred_backend = preferred_backend(&hw);
     hw.engine_supported = super::catalog::sdcpp_engine().is_some();
     hw
@@ -75,7 +85,20 @@ fn preferred_backend(hw: &HardwareProfile) -> Option<String> {
     {
         Some("cuda".into())
     } else if vendor.contains("amd") || name.contains("radeon") || name.contains("rx ") {
-        Some("vulkan".into())
+        // ROCm 10.1 covers RDNA3/RDNA4 (RX 7000/9000 series) and
+        // Radeon Pro; older parts stay on Vulkan, which is the safer
+        // default for everything else.
+        let modern_amd = ["rx 7900", "rx 7800", "rx 7700", "rx 7600", "rx 7500",
+                          "rx 6900", "rx 6800", "rx 6750", "rx 6700", "rx 6650",
+                          "rx 6600", "rx 6500", "rx 6400", "rx 9070", "rx 9060",
+                          "rx 9050", "radeon pro", "radeon vii", "mi100", "mi200", "mi300"]
+            .iter()
+            .any(|p| name.contains(p));
+        if modern_amd {
+            Some("rocm".into())
+        } else {
+            Some("vulkan".into())
+        }
     } else if cfg!(target_os = "macos") {
         Some("metal".into())
     } else if hw.vram_total_mb > 0 {

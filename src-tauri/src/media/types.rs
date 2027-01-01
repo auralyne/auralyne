@@ -64,7 +64,13 @@ impl MediaCapabilities {
     pub fn supports(&self, intent: MediaIntent) -> bool {
         match intent {
             MediaIntent::TextToImage => self.text_to_image,
-            MediaIntent::ImageEdit => self.image_edit,
+            // Reference-driven editors (Qwen-Image-Edit) take the source
+            // image through `ref_images` rather than img2img `strength` —
+            // they satisfy a single-image edit request too.
+            MediaIntent::ImageEdit => {
+                self.image_edit
+                    || (self.image_reference && self.max_reference_images >= 1)
+            }
             MediaIntent::ImageReference => self.image_reference,
             MediaIntent::MultiReference => {
                 self.image_reference && self.max_reference_images >= 2
@@ -190,6 +196,13 @@ pub struct ModelDefaults {
     /// (Wan recipes need 5; 0 = omit, recipe default applies).
     #[serde(default)]
     pub flow_shift: f32,
+    /// Engine video-frame alignment: valid counts are
+    /// `frame_offset + frame_step * k` (Wan 4/1, MiniMax-H3 17/5).
+    /// 0 = no snapping.
+    #[serde(default)]
+    pub frame_step: u32,
+    #[serde(default)]
+    pub frame_offset: u32,
 }
 
 impl Default for ModelDefaults {
@@ -203,6 +216,8 @@ impl Default for ModelDefaults {
             fps: 8,
             size_multiple: 16,
             flow_shift: 0.0,
+            frame_step: 0,
+            frame_offset: 0,
         }
     }
 }
