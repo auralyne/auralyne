@@ -69,12 +69,10 @@ pub async fn spawn(
         let mut cmd = tokio::process::Command::new(binary);
         cmd.arg("--model-dir")
             .arg(model_dir)
-            .arg("--host")
+            .arg("--listen-ip")
             .arg("127.0.0.1")
-            .arg("--port")
+            .arg("--listen-port")
             .arg(port.to_string())
-            .arg("--preview")
-            .arg("none")
             .stdin(Stdio::null())
             .stdout(match log_out {
                 Some(f) => Stdio::from(f),

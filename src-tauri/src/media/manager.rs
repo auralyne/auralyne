@@ -655,6 +655,7 @@ impl MediaManager {
         let binary = self.ensure_engine_binary(&engine_dir).await?;
         self.ensure_model_files(job_id, &model_dir, &model).await?;
         self.yield_llama_for_media().await;
+        self.preflight_resources(&model).await?;
         self.ensure_server(&binary).await?;
         let base = self.server_base().await.unwrap();
 
@@ -712,6 +713,40 @@ impl MediaManager {
                 ));
             }
         }
+    }
+
+    /// Live resource gate, run AFTER the llama yield so VRAM numbers are
+    /// post-arbitration. The cached `hardware()` snapshot can be a minute
+    /// stale and other apps eat RAM/VRAM between turns — refuse cleanly
+    /// (InsufficientRam/Vram, both fallback-worthy) instead of letting
+    /// sd-server die mid-load. Thresholds use half the model's declared
+    /// minimum: free RAM genuinely needed is well below `min_ram_mb`
+    /// (weights stream from disk), but below half of it the engine is
+    /// very likely to be OOM-killed.
+    async fn preflight_resources(&self, model: &CatalogModel) -> MediaResult<()> {
+        let live = hardware::detect_hardware(&self.media_dir, Some(&self.llama_path)).await;
+        if live.ram_free_mb > 0 && live.ram_free_mb * 2 < model.min_ram_mb as u64 {
+            return Err(MediaError::new(
+                MediaErrorCode::InsufficientRam,
+                format!(
+                    "free RAM {} MB < half of model minimum {} MB",
+                    live.ram_free_mb, model.min_ram_mb
+                ),
+            ));
+        }
+        if live.vram_total_mb > 0
+            && live.vram_free_mb > 0
+            && live.vram_free_mb * 2 < model.est_vram_mb as u64
+        {
+            return Err(MediaError::new(
+                MediaErrorCode::InsufficientVram,
+                format!(
+                    "free VRAM {} MB < half of model estimate {} MB",
+                    live.vram_free_mb, model.est_vram_mb
+                ),
+            ));
+        }
+        Ok(())
     }
 
     /// Propose the install (engine +/or model), wait for the user, then
@@ -1097,6 +1132,7 @@ impl MediaManager {
             "seed": req.seed.unwrap_or(-1),
             "batch_count": 1,
             "output_format": "png",
+            "preview": "none",
             "embed_image_metadata": true,
             "sample_params": { "sample_steps": req.steps.unwrap_or(d.steps) },
         });
@@ -1154,7 +1190,10 @@ impl MediaManager {
             "seed": req.seed.unwrap_or(-1),
             "video_frames": frames,
             "fps": fps,
-            "output_format": "mp4",
+            // webm is muxed in-process; mp4 needs an external ffmpeg we do
+            // not bundle with the sd-server binaries.
+            "output_format": "webm",
+            "preview": "none",
             "sample_params": { "sample_steps": d.steps },
         });
         if let Some(first) = ref_images.first() {
