@@ -151,7 +151,7 @@ export const libMinQuantBytes = (m) => (m.quantizations || []).reduce((mn, q) =>
 const LIB_DENY = [
     'embed', 'rerank', 'tts', 'whisper', 'transcri', 'music', 'lyric',
     'audio-classif', 'text-classif', 'moderation', 'guard', 'detector',
-    'reward',
+    'reward', 'text-generation',
 ];
 const LIB_VIDEO = [
     'sora', 'veo', 'text-to-video', 'image-to-video', 'video-to-video',
@@ -164,8 +164,7 @@ const LIB_VIDEO = [
 ];
 const LIB_IMAGE = [
     'dall-e', 'dalle', 'gpt-image', 'chatgpt-image', 'imagen',
-    'text-to-image', 'image-to-image', 'image-generation',
-    'image generation', 'image model', 'image_edit', 'image-edit',
+    'text-to-image', 'image-to-image', 'image_edit', 'image-edit',
     'flux', 'stable-diffusion', 'stable_diffusion', 'sdxl', 'sd-xl',
     'qwen-image', 'z-image', 'kandinsky', 'pixart', 'hunyuan-dit',
     'lumina', 'playground', 'dreamshaper', 'kolors', 'hidream',
@@ -174,22 +173,42 @@ const LIB_IMAGE = [
     'sdxl-turbo', 'lcm-lora', 'playground-v', 'anything-v',
     'realistic-vision', 'epicrealism', 'deliberate', 'analog-diffusion',
 ];
+// Tokens must not be glued to other word chars — bare substring matching
+// let "kling" hit "inkling" and "sana" hit unrelated names.
+const libTok = (h, tok) => {
+    let i = h.indexOf(tok);
+    while (i !== -1) {
+        const before = i === 0 ? '' : h[i - 1];
+        const after = h[i + tok.length] || '';
+        if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true;
+        i = h.indexOf(tok, i + 1);
+    }
+    return false;
+};
+const libAnyTok = (h, toks) => toks.some(t => libTok(h, t));
 const libHay = (m) => [m.name, m.publisher, m.description, m.architecture,
     ...(m.categories || []), ...(m.tags || [])].join(' ').toLowerCase();
 const libDenied = (h) => LIB_DENY.some(d => h.includes(d));
 export const libIsVideoGen = (m) => {
     const h = libHay(m);
-    return !libDenied(h) && LIB_VIDEO.some(v => h.includes(v));
+    return !libDenied(h) && libAnyTok(h, LIB_VIDEO);
 };
+// Concrete generative-tech signals — a bare "image-generation" category
+// tag is assigned by HF to chat/music models too, so it only counts as a
+// weak signal combined with an image-ish name.
+const LIB_IMAGE_TECH = [
+    'text-to-image', 'image-to-image', 't2i', 'i2i', 'comfyui',
+    'diffusers', 'safetensors', 'onnx', 'stable-diffusion',
+    'stable_diffusion', 'diffusion-single-file',
+];
 export const libIsImageGen = (m) => {
     const h = libHay(m);
     if (libDenied(h) || libIsVideoGen(m)) return false;
-    // "image-generation" alone is not enough — chat models get mis-tagged.
-    // Require a generation-family token OR an explicit image-gen
-    // category/tag combined with an image-ish model name.
-    if (LIB_IMAGE.some(v => h.includes(v))) return true;
-    return /image|flux|diffusion|dit|turbo/.test(String(m.name || '').toLowerCase())
-        && /image-generation|text-to-image|image-to-image|diffusion/.test(h);
+    if (libAnyTok(h, LIB_IMAGE)) return true;
+    const name = String(m.name || '').toLowerCase();
+    const weakCat = libTok(h, 'image-generation') || libTok(h, 'image generation');
+    return weakCat && /image|flux|diffusion|dit|turbo/.test(name)
+        && libAnyTok(h, LIB_IMAGE_TECH);
 };
 
 export const LIBRARY_CATEGORIES = [
