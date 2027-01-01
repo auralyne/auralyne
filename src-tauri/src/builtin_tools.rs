@@ -1049,7 +1049,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
         // back to a configured external API provider.
         let generate_image_tool = crate::core::ToolDefinition {
             name: "generate_image".to_string(),
-            description: "Generate an image from a text description, or transform/reference user-attached images. Use for ANY request to create, draw, render, illustrate or edit an image — NOT for analyzing an existing image (that is vision, already available). AURALLYNE picks the model and prepares everything automatically; if an install is needed the user is asked once. When the user attached an image and asks to modify/transform/restyle it, pass its exact path(s) in reference_images — never replace the image with a text description. Optional: width/height (pixels, omit for auto), negative_prompt, seed, steps, strength (0..1, lower = closer to reference). Returns the saved file path once done.".to_string(),
+            description: "Generate an image from a text description, or transform/reference user-attached images. Use for ANY request to create, draw, render, illustrate or edit an image — NOT for analyzing an existing image (that is vision, already available). AURALLYNE picks the model and prepares everything automatically; if an install is needed the user is asked once. When the user attached an image and asks to modify/transform/restyle it, pass its exact path(s) in reference_images — never replace the image with a text description. You may pass inference parameters when the user asks for quality/speed trade-offs: width/height in pixels (each model has its own native range — e.g. Z-Image Turbo up to 2048px, FLUX.2 Klein ~2048px, SDXL ~1536px; omit for the model default), steps (lower = faster/lower quality), cfg_scale (guidance strength; distilled models like Z-Image/FLUX.2 Klein use 1.0, realistic models 5-7), seed, strength (0..1, lower = closer to reference), sampler (e.g. 'euler'). Pass 'model' only when the user names a specific model or a previous result was better — valid ids: sd15, sdxl-base, z-image-turbo, flux2-klein-4b. Returns the saved file path once done.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -1066,10 +1066,13 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
                         "type": "string",
                         "description": "Optional: what to avoid in the image"
                     },
-                    "width": { "type": "number", "description": "Optional width in pixels" },
-                    "height": { "type": "number", "description": "Optional height in pixels" },
+                    "width": { "type": "number", "description": "Optional width in pixels — model limits apply (larger requests are scaled down to the model's native range)" },
+                    "height": { "type": "number", "description": "Optional height in pixels — model limits apply" },
                     "seed": { "type": "number", "description": "Optional random seed for reproducibility" },
-                    "steps": { "type": "number", "description": "Optional sampling steps (omit for model default)" },
+                    "steps": { "type": "number", "description": "Optional sampling steps (omit for model default; lower = faster, lower quality)" },
+                    "cfg_scale": { "type": "number", "description": "Optional classifier-free guidance scale (omit for model default; distilled models use ~1.0, realistic models ~5-7)" },
+                    "sampler": { "type": "string", "description": "Optional sampling method, e.g. 'euler' (omit for model default)" },
+                    "model": { "type": "string", "description": "Optional catalog model id to force: sd15, sdxl-base, z-image-turbo, flux2-klein-4b. Omit for automatic hardware-based selection." },
                     "strength": { "type": "number", "description": "Optional 0..1 edit strength — lower stays closer to reference" },
                     "provider": {
                         "type": "string",
@@ -1083,7 +1086,7 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
 
         let generate_video_tool = crate::core::ToolDefinition {
             name: "generate_video".to_string(),
-            description: "Generate a short video from a text description, or animate an attached image (image-to-video). Use for ANY request to create, generate or animate a video — NOT for analyzing video content. AURALLYNE picks the model, prepares everything and asks the user once if an install is needed. For image-to-video pass the image's exact path in reference_images. Optional: width/height, duration_seconds, negative_prompt, seed. Video generation is slower — warn the user it may take minutes. Returns the saved file path once done.".to_string(),
+            description: "Generate a short video from a text description, or animate an attached image (image-to-video). Use for ANY request to create, generate or animate a video — NOT for analyzing video content. AURALLYNE picks the model, prepares everything and asks the user once if an install is needed. For image-to-video pass the image's exact path in reference_images. Optional inference parameters: width/height in pixels (Wan models are native 720p — 1280×720 or 1280×704; larger requests scale down), duration_seconds, steps (fewer = faster), cfg_scale (~5 for Wan), seed, sampler, and 'model' to force a specific catalog id: wan21-t2v-1.3b (lightest, text-to-video only) or wan22-ti2v-5b (better quality, also image-to-video). Video generation is slow — warn the user it may take several minutes. Returns the saved file path once done.".to_string(),
             parameters: serde_json::json!({
                 "type": "object",
                 "properties": {
@@ -1097,9 +1100,13 @@ pub(crate) fn register_builtin_tools(app_state: &AppState) {
                         "description": "Absolute paths of attached images to animate (image-to-video). Omit for text-to-video."
                     },
                     "negative_prompt": { "type": "string" },
-                    "width": { "type": "number", "description": "Optional width in pixels" },
-                    "height": { "type": "number", "description": "Optional height in pixels" },
+                    "width": { "type": "number", "description": "Optional width in pixels — Wan models cap at 720p (1280×704/720)" },
+                    "height": { "type": "number", "description": "Optional height in pixels — Wan models cap at 720p" },
                     "duration_seconds": { "type": "number", "description": "Optional clip length in seconds (model caps apply)" },
+                    "steps": { "type": "number", "description": "Optional sampling steps (omit for model default)" },
+                    "cfg_scale": { "type": "number", "description": "Optional CFG scale (Wan default ~5)" },
+                    "sampler": { "type": "string", "description": "Optional sampling method, e.g. 'euler'" },
+                    "model": { "type": "string", "description": "Optional catalog model id: wan21-t2v-1.3b or wan22-ti2v-5b. Omit for automatic selection." },
                     "seed": { "type": "number" },
                     "provider": {
                         "type": "string",

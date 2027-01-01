@@ -603,6 +603,12 @@
     max-height: 520px;
     width: auto;
     height: auto;
+    animation: media-result-in 0.28s ease-out;
+}
+
+@keyframes media-result-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .media-result-loading {

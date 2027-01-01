@@ -159,6 +159,18 @@ pub struct CatalogModel {
     /// Default generation parameters tuned for this model.
     #[serde(default)]
     pub defaults: ModelDefaults,
+    /// Model-specific resolution ceiling: each side may not exceed
+    /// `max_width`/`max_height` and `width*height` may not exceed
+    /// `max_pixels` (0 = uncapped). Requests above the cap are scaled
+    /// down proportionally — never hard-rejected — then snapped to
+    /// `defaults.size_multiple`. These are the model's real limits,
+    /// not an app-imposed restriction.
+    #[serde(default)]
+    pub max_width: u32,
+    #[serde(default)]
+    pub max_height: u32,
+    #[serde(default)]
+    pub max_pixels: u64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -170,6 +182,14 @@ pub struct ModelDefaults {
     /// Video only.
     pub video_frames: u32,
     pub fps: u32,
+    /// Engine alignment requirement: width/height snap to this multiple
+    /// (recipe `size_multiple`; 0 treated as 16).
+    #[serde(default)]
+    pub size_multiple: u32,
+    /// Flow-matching shift sent as `sample_params.flow_shift`
+    /// (Wan recipes need 5; 0 = omit, recipe default applies).
+    #[serde(default)]
+    pub flow_shift: f32,
 }
 
 impl Default for ModelDefaults {
@@ -181,6 +201,8 @@ impl Default for ModelDefaults {
             cfg_scale: 7.0,
             video_frames: 25,
             fps: 8,
+            size_multiple: 16,
+            flow_shift: 0.0,
         }
     }
 }

@@ -26,6 +26,13 @@ pub struct GenRequest {
     pub negative_prompt: Option<String>,
     pub seed: Option<i64>,
     pub steps: Option<u32>,
+    /// CFG scale override — omit for the model/recipe default.
+    pub cfg_scale: Option<f32>,
+    /// Sampling method override (e.g. "euler") — omit for recipe default.
+    pub sampler: Option<String>,
+    /// Explicit catalog model id (e.g. "z-image-turbo") — overrides
+    /// settings pins and auto-scoring when set.
+    pub model_id: Option<String>,
     /// Video: requested length in seconds (converted to frames).
     pub duration_seconds: Option<u32>,
     /// Provider override: "local" or a configured API provider id.

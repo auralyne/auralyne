@@ -703,7 +703,57 @@ impl MediaManager {
         } else {
             settings.preferred_model_id.as_str()
         };
-        let chosen = if !pref_id.is_empty() {
+        // An explicit model id from the agent/tool args wins over every
+        // pin and the auto scorer — but hardware floors still apply.
+        let explicit = req
+            .model_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
+        let chosen = if let Some(mid) = explicit {
+            match scored.iter().find(|s| {
+                s.model.id == mid || s.model.name.eq_ignore_ascii_case(mid)
+            }) {
+                Some(s) if s.blocked.is_none() => Some(s),
+                Some(s) => {
+                    return Err(MediaError::new(
+                        MediaErrorCode::NoProvider,
+                        format!(
+                            "model '{}' not runnable on this machine: {}",
+                            mid,
+                            s.blocked.clone().unwrap_or_default()
+                        ),
+                    ));
+                }
+                None => {
+                    // Distinguish "no such model" from "wrong kind" —
+                    // scored only holds models matching this intent.
+                    if let Some(cm) = catalog::find_model(mid) {
+                        return Err(MediaError::new(
+                            MediaErrorCode::UnsupportedCapability,
+                            format!(
+                                "model '{}' is a {:?} model — cannot serve a {:?} request",
+                                mid,
+                                cm.kind,
+                                intent.kind()
+                            ),
+                        ));
+                    }
+                    return Err(MediaError::new(
+                        MediaErrorCode::NoProvider,
+                        format!(
+                            "unknown media model '{}'. Valid ids: {}",
+                            mid,
+                            catalog::catalog_models()
+                                .iter()
+                                .map(|m| m.id.as_str())
+                                .collect::<Vec<_>>()
+                                .join(", ")
+                        ),
+                    ));
+                }
+            }
+        } else if !pref_id.is_empty() {
             scored
                 .iter()
                 .find(|s| s.model.id == pref_id && s.blocked.is_none())
@@ -1150,6 +1200,16 @@ impl MediaManager {
         } else {
             self.img_body(model, req, intent, model_sel, ref_images)
         };
+        // Reflect the resolved (clamped/snapped) dims so the canvas card
+        // shows the real output aspect, not the raw request.
+        let (bw, bh) = (
+            body.get("width").and_then(|v| v.as_u64()).map(|v| v as u32),
+            body.get("height").and_then(|v| v.as_u64()).map(|v| v as u32),
+        );
+        self.update_job(job_id, |r| {
+            r.job.width = bw;
+            r.job.height = bh;
+        });
 
         let engine_job = if is_video {
             sdcpp::submit_vid_gen(base, body).await?
@@ -1285,6 +1345,45 @@ impl MediaManager {
             .collect()
     }
 
+    /// Clamp a requested size to the model's real limits, preserving
+    /// aspect ratio, then snap to the recipe's `size_multiple`.
+    /// Oversized requests are scaled down — never rejected — because
+    /// each model's ceiling is its own (Z-Image 2048px, Wan 720p…).
+    fn fit_dims(model: &CatalogModel, width: u32, height: u32) -> (u32, u32) {
+        let mut w = width.max(64);
+        let mut h = height.max(64);
+        let mw = model.max_width.max(64) as f64;
+        let mh = model.max_height.max(64) as f64;
+        let mut scale = (mw / w as f64).min(mh / h as f64);
+        if model.max_pixels > 0 {
+            scale = scale.min((model.max_pixels as f64 / (w as f64 * h as f64)).sqrt());
+        }
+        if scale < 1.0 {
+            w = ((w as f64 * scale) as u32).max(64);
+            h = ((h as f64 * scale) as u32).max(64);
+        }
+        let sm = model.defaults.size_multiple.max(1);
+        let snap = |v: u32| (((v + sm / 2) / sm) * sm).max(sm);
+        (snap(w).min(model.max_width.max(sm)), snap(h).min(model.max_height.max(sm)))
+    }
+
+    /// Shared `sample_params` block: steps/cfg honour the agent's
+    /// overrides, flow_shift and sampler fill recipe gaps.
+    fn sample_params(model: &CatalogModel, req: &GenRequest) -> Value {
+        let d = &model.defaults;
+        let mut sp = json!({
+            "sample_steps": req.steps.unwrap_or(d.steps),
+            "guidance": { "txt_cfg": req.cfg_scale.unwrap_or(d.cfg_scale) },
+        });
+        if d.flow_shift > 0.0 {
+            sp["flow_shift"] = json!(d.flow_shift);
+        }
+        if let Some(s) = req.sampler.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+            sp["sample_method"] = json!(s);
+        }
+        sp
+    }
+
     fn img_body(
         &self,
         model: &CatalogModel,
@@ -1294,18 +1393,23 @@ impl MediaManager {
         ref_images: Vec<String>,
     ) -> Value {
         let d = &model.defaults;
+        let (w, h) = Self::fit_dims(
+            model,
+            req.width.unwrap_or(d.width),
+            req.height.unwrap_or(d.height),
+        );
         let mut body = json!({
             "model": model_sel,
             "prompt": req.prompt,
             "negative_prompt": req.negative_prompt.clone().unwrap_or_default(),
-            "width": req.width.unwrap_or(d.width),
-            "height": req.height.unwrap_or(d.height),
+            "width": w,
+            "height": h,
             "seed": req.seed.unwrap_or(-1),
             "batch_count": 1,
             "output_format": "png",
             "preview": "none",
             "embed_image_metadata": true,
-            "sample_params": { "sample_steps": req.steps.unwrap_or(d.steps) },
+            "sample_params": Self::sample_params(model, req),
         });
         match intent {
             MediaIntent::ImageEdit => {
@@ -1362,12 +1466,17 @@ impl MediaManager {
             let k = (frames.saturating_sub(1) + 2) / 4;
             frames = (4 * k + 1).max(5);
         }
+        let (w, h) = Self::fit_dims(
+            model,
+            req.width.unwrap_or(d.width),
+            req.height.unwrap_or(d.height),
+        );
         let mut body = json!({
             "model": model_sel,
             "prompt": req.prompt,
             "negative_prompt": req.negative_prompt.clone().unwrap_or_default(),
-            "width": req.width.unwrap_or(d.width),
-            "height": req.height.unwrap_or(d.height),
+            "width": w,
+            "height": h,
             "seed": req.seed.unwrap_or(-1),
             "video_frames": frames,
             "fps": fps,
@@ -1375,7 +1484,7 @@ impl MediaManager {
             // not bundle with the sd-server binaries.
             "output_format": "webm",
             "preview": "none",
-            "sample_params": { "sample_steps": d.steps },
+            "sample_params": Self::sample_params(model, req),
         });
         if let Some(first) = ref_images.first() {
             body["init_image"] = json!(first);

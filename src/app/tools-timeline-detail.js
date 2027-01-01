@@ -287,6 +287,15 @@ export class ToolTimelineDetailMethods {
     insertLiveMediaResultCard(record) {
         const card = this.buildMediaResultCard(record);
         if (!card) return;
+        // A live gen canvas for this same tool call sits exactly where
+        // the result belongs — swap it atomically (replaceWith) instead
+        // of remove-then-insert so the user never sees an empty gap.
+        const genEntry = this._mediaGenCards && this._mediaGenCards.get(record.id);
+        if (genEntry && genEntry.card && genEntry.card.isConnected) {
+            genEntry.card.replaceWith(card);
+            this.requestStreamScroll && this.requestStreamScroll();
+            return;
+        }
         const tl = record.line && record.line.closest('.tool-timeline');
         if (tl) {
             this._mediaCardAnchor(tl).insertAdjacentElement('afterend', card);

@@ -271,9 +271,11 @@ export class ToolTimelineMethods {
         this.updateToolDiffBadge(record);
         // Media results (generate_image/video) surface as an inline card
         // in the message flow, not only inside the tool detail. The
-        // live gen canvas is removed first so the result takes its place.
-        this._removeMediaGenCard && this._removeMediaGenCard(record.id);
+        // result card is inserted FIRST: when a live gen canvas exists
+        // for this call it is swapped in place (no flicker), then the
+        // canvas bookkeeping entry is cleaned up.
         this.insertLiveMediaResultCard && this.insertLiveMediaResultCard(record);
+        this._removeMediaGenCard && this._removeMediaGenCard(record.id);
         this.refreshTaskflowOps && this.refreshTaskflowOps();
     }
 
