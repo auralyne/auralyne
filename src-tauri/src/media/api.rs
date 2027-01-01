@@ -142,6 +142,52 @@ impl ProviderStore {
     }
 }
 
+/// Classify a cached API-catalog model id as a media generator.
+/// Only meaningful on models already flagged `non_chat` by the provider
+/// catalog — this separates REAL generators (dall-e, flux, sora…)
+/// from chat/VLM/utility models that merely mention image or video.
+pub fn api_model_media_kind(model_id: &str) -> Option<MediaKind> {
+    let m = model_id.to_lowercase();
+    // Non-generative families first — they must never be picked even
+    // when a provider mislabels them.
+    const DENY: &[&str] = &[
+        "embed", "rerank", "tts", "whisper", "transcri",
+        "music", "lyric", "audio-classif", "text-classif", "moderation",
+        "guard", "detector", "reward",
+    ];
+    if DENY.iter().any(|d| m.contains(d)) {
+        return None;
+    }
+    const VIDEO: &[&str] = &[
+        "sora", "veo", "text-to-video", "image-to-video", "video-to-video",
+        "video-generation", "wan2", "wan-", "cogvideo", "mochi", "ltxv",
+        "ltx-video", "hunyuan-video", "hunyuanvideo", "skyreels",
+        "animatediff", "stable-video", "stable_video", "open-sora",
+        "opensora", "gen-3", "gen3", "runway", "pika", "seedance",
+        "hailuo", "minimax-video", "kling", "s2v", "speech-to-video",
+        "t2v", "i2v", "vace",
+    ];
+    if VIDEO.iter().any(|v| m.contains(v)) {
+        return Some(MediaKind::Video);
+    }
+    const IMAGE: &[&str] = &[
+        "dall-e", "dalle", "gpt-image", "chatgpt-image", "imagen",
+        "text-to-image", "image-to-image", "image-generation",
+        "image_edit", "image-edit", "flux", "stable-diffusion",
+        "stable_diffusion", "sdxl", "sd-xl", "qwen-image", "z-image",
+        "kandinsky", "pixart", "hunyuan-dit", "lumina", "playground",
+        "dreamshaper", "kolors", "hidream", "deepfloyd", "cogview",
+        "seedream", "seededit", "sana", "ssd-1b", "ssd1b", "emova",
+        "nano-banana", "recraft", "ideogram", "sd-turbo", "sdxl-turbo",
+        "lcm-lora", "playground-v", "anything-v", "realistic-vision",
+        "epicrealism", "deliberate", "analog-diffusion",
+    ];
+    if IMAGE.iter().any(|v| m.contains(v)) {
+        return Some(MediaKind::Image);
+    }
+    None
+}
+
 /// Run an image generation against an OpenAI-compatible provider.
 /// Returns raw image bytes + mime type.
 pub async fn generate_image_api(
@@ -409,5 +455,39 @@ pub async fn test_provider(p: &ApiProviderConfig) -> MediaResult<String> {
         Ok("ok".into())
     } else {
         Err(api_error(resp.status(), &serde_json::json!({})))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::api_model_media_kind;
+    use crate::media::types::MediaKind;
+
+    #[test]
+    fn classifies_real_generators() {
+        for id in [
+            "openai/gpt-image-1", "openai/dall-e-3", "google/imagen-4",
+            "black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0",
+            "Qwen/Qwen-Image", "Tongyi-MAI/Z-Image-Turbo",
+            "openai/sora-2", "google/veo-3.1", "Wan-AI/Wan2.1-T2V-14B",
+            "alibaba/Wan2.2-T2V-A14B", "genmo/mochi-1-preview",
+        ] {
+            assert!(api_model_media_kind(id).is_some(), "{} should classify", id);
+        }
+        assert_eq!(api_model_media_kind("openai/sora-2"), Some(MediaKind::Video));
+        assert_eq!(api_model_media_kind("openai/gpt-image-1"), Some(MediaKind::Image));
+        assert_eq!(api_model_media_kind("Wan-AI/Wan2.1-T2V-14B"), Some(MediaKind::Video));
+    }
+
+    #[test]
+    fn rejects_chat_utility_and_music() {
+        for id in [
+            "openai/gpt-4o", "Qwen/Qwen3-VL-8B-Instruct", "google/gemma-4-12b",
+            "openai/text-embedding-3-large", "openai/whisper-1",
+            "MiniMax/MiniMax-Music3", "ACE-Step/ACE-Step-1.5",
+            "meta-llama/Llama-Guard-3-8B", "Skywork/reward-model",
+        ] {
+            assert_eq!(api_model_media_kind(id), None, "{} must not classify", id);
+        }
     }
 }

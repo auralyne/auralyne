@@ -206,6 +206,7 @@ impl AppState {
             &app_data_dir,
             llama_arc.clone(),
             llama_path.clone(),
+            db_arc.clone(),
         );
 
         Self {
@@ -284,6 +285,7 @@ impl AppState {
             &app_data_dir,
             llama_arc.clone(),
             llama_path.clone(),
+            db_arc.clone(),
         );
 
         Self {

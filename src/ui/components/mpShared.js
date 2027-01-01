@@ -143,6 +143,55 @@ export const libHas = (m, ...ks) => libTags(m).some(t => ks.some(k => t.includes
 export const libModalities = (m) => (m.extra?.modalities || []).map(x => String(x).toLowerCase());
 export const libMinQuantBytes = (m) => (m.quantizations || []).reduce((mn, q) => Math.min(mn, q.total_bytes || Infinity), Infinity);
 
+// Genuine generation-model classifier for the library categories.
+// HF/catalog tags are noisy: VLMs carry "image-text-to-text" /
+// "video-text-to-text" (understanding, not generation) and music or
+// chat models are sometimes mis-tagged "image-generation". Require a
+// generation-specific signal and reject known non-generative families.
+const LIB_DENY = [
+    'embed', 'rerank', 'tts', 'whisper', 'transcri', 'music', 'lyric',
+    'audio-classif', 'text-classif', 'moderation', 'guard', 'detector',
+    'reward',
+];
+const LIB_VIDEO = [
+    'sora', 'veo', 'text-to-video', 'image-to-video', 'video-to-video',
+    'video-generation', 'video model', 'video generation', 'wan2', 'wan-',
+    'cogvideo', 'mochi', 'ltxv', 'ltx-video', 'hunyuan-video',
+    'hunyuanvideo', 'skyreels', 'animatediff', 'stable-video',
+    'stable_video', 'open-sora', 'opensora', 'gen-3', 'gen3', 'runway',
+    'pika', 'seedance', 'hailuo', 'minimax-video', 'kling', 's2v',
+    'speech-to-video', 't2v', 'i2v', 'vace',
+];
+const LIB_IMAGE = [
+    'dall-e', 'dalle', 'gpt-image', 'chatgpt-image', 'imagen',
+    'text-to-image', 'image-to-image', 'image-generation',
+    'image generation', 'image model', 'image_edit', 'image-edit',
+    'flux', 'stable-diffusion', 'stable_diffusion', 'sdxl', 'sd-xl',
+    'qwen-image', 'z-image', 'kandinsky', 'pixart', 'hunyuan-dit',
+    'lumina', 'playground', 'dreamshaper', 'kolors', 'hidream',
+    'deepfloyd', 'cogview', 'seedream', 'seededit', 'sana', 'ssd-1b',
+    'ssd1b', 'emova', 'nano-banana', 'recraft', 'ideogram', 'sd-turbo',
+    'sdxl-turbo', 'lcm-lora', 'playground-v', 'anything-v',
+    'realistic-vision', 'epicrealism', 'deliberate', 'analog-diffusion',
+];
+const libHay = (m) => [m.name, m.publisher, m.description, m.architecture,
+    ...(m.categories || []), ...(m.tags || [])].join(' ').toLowerCase();
+const libDenied = (h) => LIB_DENY.some(d => h.includes(d));
+export const libIsVideoGen = (m) => {
+    const h = libHay(m);
+    return !libDenied(h) && LIB_VIDEO.some(v => h.includes(v));
+};
+export const libIsImageGen = (m) => {
+    const h = libHay(m);
+    if (libDenied(h) || libIsVideoGen(m)) return false;
+    // "image-generation" alone is not enough — chat models get mis-tagged.
+    // Require a generation-family token OR an explicit image-gen
+    // category/tag combined with an image-ish model name.
+    if (LIB_IMAGE.some(v => h.includes(v))) return true;
+    return /image|flux|diffusion|dit|turbo/.test(String(m.name || '').toLowerCase())
+        && /image-generation|text-to-image|image-to-image|diffusion/.test(h);
+};
+
 export const LIBRARY_CATEGORIES = [
     { id: 'coding',      label: 'Coding',            icon: 'code', desc: 'Models specialized in programming',
       pred: m => libHas(m, 'coding', 'code') },
@@ -155,9 +204,9 @@ export const LIBRARY_CATEGORIES = [
     { id: 'multimodal',  label: 'Multimodal',        icon: 'layers', desc: 'Text, image and audio',
       pred: m => libHas(m, 'multimodal', 'omni') || libModalities(m).includes('audio') },
     { id: 'image-gen',   label: 'Image Generation',  icon: 'image', desc: 'Image generation',
-      pred: m => libHas(m, 'image', 'diffusion', 'flux', 'sdxl', 'stable-diffusion', 'dall') },
+      pred: m => libIsImageGen(m) },
     { id: 'video-gen',   label: 'Video Generation',  icon: 'video', desc: 'Video generation',
-      pred: m => libHas(m, 'video') },
+      pred: m => libIsVideoGen(m) },
     { id: 'audio',       label: 'Audio',             icon: 'audio', desc: 'Audio transcription and generation',
       pred: m => libHas(m, 'audio', 'tts', 'stt', 'speech', 'whisper', 'transcri') },
     { id: 'embedding',   label: 'Embedding',         icon: 'link', desc: 'Vector representations',

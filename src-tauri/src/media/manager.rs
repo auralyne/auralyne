@@ -15,8 +15,10 @@
 //! job reaches a terminal state — the agent loop simply waits, exactly
 //! like any other long-running tool.
 
-use super::api::{self, ApiProviderConfig, ProviderStore};
+use super::api::{self, api_model_media_kind, ApiProviderConfig, ProviderStore};
 use super::catalog;
+use crate::core::database::Database;
+use crate::providers::types::{ApiProtocol, ProviderConnection};
 use super::errors::{MediaError, MediaErrorCode, MediaResult};
 use super::hardware;
 use super::intent::{self, GenRequest};
@@ -56,6 +58,10 @@ pub struct MediaSettings {
     /// agent did not request explicit dimensions; "" = engine default.
     #[serde(default)]
     pub default_image_size: String,
+    /// Opt-in: allow reference images to be sent to bridged cloud
+    /// providers (AI Providers with image/video-capable models).
+    #[serde(default)]
+    pub allow_cloud_reference_images: bool,
 }
 
 fn default_mode() -> String {
@@ -77,6 +83,7 @@ impl Default for MediaSettings {
             idle_unload_minutes: default_idle_min(),
             api_fallback: default_true(),
             default_image_size: String::new(),
+            allow_cloud_reference_images: false,
         }
     }
 }
@@ -131,6 +138,10 @@ pub struct MediaManager {
     llama_path: PathBuf,
     inner: Mutex<Inner>,
     providers: ProviderStore,
+    /// BYOK provider connections — bridged into media generation so a
+    /// chat provider with an API key can serve image/video models
+    /// without a second, duplicate provider configuration.
+    db: Arc<Database>,
 }
 
 struct Inner {
@@ -154,6 +165,7 @@ impl MediaManager {
         app_data_dir: &Path,
         llama: Arc<TokioMutex<crate::core::LlamaClient>>,
         llama_path: PathBuf,
+        db: Arc<Database>,
     ) -> Arc<Self> {
         let media_dir = app_data_dir.join("media");
         // Generated media belongs with the user's pictures, not buried
@@ -178,6 +190,7 @@ impl MediaManager {
                 chat_yield_count: 0,
             }),
             providers: ProviderStore::new(&media_dir),
+            db,
         })
     }
 
@@ -189,6 +202,135 @@ impl MediaManager {
     }
     pub fn providers(&self) -> &ProviderStore {
         &self.providers
+    }
+
+    // ---------------- cloud bridging (BYOK providers → media) ----------------
+
+    /// Media-generator model ids detected in a BYOK provider's cached
+    /// catalog (`api_provider_models`), filtered by kind.
+    fn cloud_models_for(&self, provider_id: &str, kind: MediaKind) -> Vec<String> {
+        self.db
+            .list_api_provider_models(provider_id)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|m| api_model_media_kind(&m.model_id) == Some(kind))
+            .map(|m| m.model_id)
+            .collect()
+    }
+
+    /// Enabled OpenAI-compatible BYOK providers that can serve `kind`,
+    /// paired with their detected media model ids.
+    fn cloud_candidates(&self, kind: MediaKind) -> Vec<(ProviderConnection, Vec<String>)> {
+        self.db
+            .list_api_providers()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|p| {
+                p.enabled
+                    && p.protocol == ApiProtocol::OpenAiCompat
+                    && p.has_key
+                    && !p.api_key.is_empty()
+            })
+            .filter_map(|p| {
+                let models = self.cloud_models_for(&p.id, kind);
+                if models.is_empty() {
+                    None
+                } else {
+                    Some((p, models))
+                }
+            })
+            .collect()
+    }
+
+    /// Adapt a BYOK chat provider into a media `ApiProviderConfig`.
+    /// The key is re-sealed so `ProviderStore::api_key` unwraps it the
+    /// same way as native media providers.
+    fn to_media_config(
+        &self,
+        p: &ProviderConnection,
+        kind: MediaKind,
+        model: &str,
+        settings: &MediaSettings,
+    ) -> Option<ApiProviderConfig> {
+        let sealed = crate::secrets::seal(p.api_key.as_bytes()).ok()?;
+        Some(ApiProviderConfig {
+            id: format!("aip::{}", p.id),
+            name: p.name.clone(),
+            protocol: if kind == MediaKind::Image {
+                "openai_images".into()
+            } else {
+                "openai_video".into()
+            },
+            base_url: p.base_url.clone(),
+            model: model.to_string(),
+            enabled: true,
+            api_key_sealed: sealed,
+            allow_reference_images: settings.allow_cloud_reference_images,
+        })
+    }
+
+    /// Resolve a cloud generation target. `pin` accepts
+    /// `cloud:<provider_id>:<model_id>` (model optional → first detected).
+    /// With no pin, the first capable provider + first detected model wins.
+    fn bridged_provider(
+        &self,
+        kind: MediaKind,
+        settings: &MediaSettings,
+        pin: Option<&str>,
+    ) -> Option<ApiProviderConfig> {
+        let cands = self.cloud_candidates(kind);
+        if cands.is_empty() {
+            return None;
+        }
+        if let Some(pin) = pin.map(str::trim).filter(|s| s.starts_with("cloud:")) {
+            let rest = &pin["cloud:".len()..];
+            let (pid, mid) = rest.split_once(':').unwrap_or((rest, ""));
+            for (p, models) in &cands {
+                if p.id == pid {
+                    // Only models actually detected on this provider —
+                    // a hand-edited pin can't smuggle an arbitrary id.
+                    let model = if mid.is_empty() {
+                        models.first()?.clone()
+                    } else if models.iter().any(|m| m == mid) {
+                        mid.to_string()
+                    } else {
+                        return None;
+                    };
+                    return self.to_media_config(p, kind, &model, settings);
+                }
+            }
+            return None;
+        }
+        let (p, models) = cands.into_iter().next()?;
+        self.to_media_config(&p, kind, models.first()?, settings)
+    }
+
+    /// Cloud providers summary for `media_status` / Settings UI.
+    fn cloud_status(&self) -> Vec<Value> {
+        self.db
+            .list_api_providers()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|p| {
+                p.enabled
+                    && p.protocol == ApiProtocol::OpenAiCompat
+                    && p.has_key
+                    && !p.api_key.is_empty()
+            })
+            .filter_map(|p| {
+                let image = self.cloud_models_for(&p.id, MediaKind::Image);
+                let video = self.cloud_models_for(&p.id, MediaKind::Video);
+                if image.is_empty() && video.is_empty() {
+                    return None;
+                }
+                Some(json!({
+                    "id": p.id,
+                    "name": p.name,
+                    "image_models": image,
+                    "video_models": video,
+                }))
+            })
+            .collect()
     }
 
     // ---------------- settings / results persistence ----------------
@@ -209,7 +351,12 @@ impl MediaManager {
         let json = serde_json::to_string_pretty(s)
             .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))?;
         std::fs::write(self.settings_path(), json)
-            .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))
+            .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))?;
+        crate::logging::log_info_backend(&format!(
+            "[Media] settings saved: mode={} image_pin={} video_pin={}",
+            s.mode, s.preferred_model_id, s.preferred_video_model_id
+        ));
+        Ok(())
     }
 
     fn results_path(&self) -> PathBuf {
@@ -350,6 +497,7 @@ impl MediaManager {
             "models": models,
             "settings": self.settings(),
             "providers": self.providers.public_list(),
+            "cloud_providers": self.cloud_status(),
             "active_jobs": active_jobs,
             "history_count": self.history().len(),
         })
@@ -654,17 +802,53 @@ impl MediaManager {
             if p == "local" {
                 return ProviderChoice::Local;
             }
+            // Explicit cloud pick: "cloud:<pid>:<mid>" or a bridged
+            // "aip::<pid>" id resolved against the BYOK catalog.
+            if p.starts_with("cloud:") || p.starts_with("aip::") {
+                let pin = if let Some(rest) = p.strip_prefix("aip::") {
+                    format!("cloud:{}", rest)
+                } else {
+                    p.clone()
+                };
+                return self
+                    .bridged_provider(kind, settings, Some(&pin))
+                    .map(ProviderChoice::Api)
+                    .unwrap_or(ProviderChoice::None);
+            }
             if let Some(cfg) = self.providers.pick(kind, Some(p.as_str())) {
                 return ProviderChoice::Api(cfg);
             }
             return ProviderChoice::None;
         }
+        if settings.mode == "local" {
+            return ProviderChoice::Local;
+        }
+        // A pinned cloud model ("cloud:<pid>:<mid>") is an explicit user
+        // choice — honor it in every mode except "local". When the
+        // provider/model vanished we FAIL rather than silently fall
+        // back to whatever local model auto-score picks.
+        let pin = if kind == MediaKind::Video
+            && !settings.preferred_video_model_id.is_empty()
+        {
+            settings.preferred_video_model_id.as_str()
+        } else {
+            settings.preferred_model_id.as_str()
+        };
+        if pin.starts_with("cloud:") {
+            return self
+                .bridged_provider(kind, settings, Some(pin))
+                .map(ProviderChoice::Api)
+                .unwrap_or(ProviderChoice::None);
+        }
         match settings.mode.as_str() {
-            "local" => ProviderChoice::Local,
             "api" => self
                 .providers
                 .pick(kind, None)
                 .map(ProviderChoice::Api)
+                .or_else(|| {
+                    self.bridged_provider(kind, settings, None)
+                        .map(ProviderChoice::Api)
+                })
                 .unwrap_or(ProviderChoice::None),
             _ => {
                 // auto: an explicitly configured+enabled API provider
@@ -717,6 +901,13 @@ impl MediaManager {
             settings.preferred_video_model_id.as_str()
         } else {
             settings.preferred_model_id.as_str()
+        };
+        // Cloud pins ("cloud:…") are resolved in pick_provider — they
+        // must never reach the local catalog lookup.
+        let pref_id = if pref_id.starts_with("cloud:") {
+            ""
+        } else {
+            pref_id
         };
         // An explicit model id from the agent/tool args wins over every
         // pin and the auto scorer — but hardware floors still apply.
@@ -836,7 +1027,11 @@ impl MediaManager {
 
         if let Err(e) = &outcome {
             if settings.api_fallback && Self::is_fallback_worthy(e) {
-                if let Some(p) = self.providers.pick(intent.kind(), None) {
+                let fallback = self
+                    .providers
+                    .pick(intent.kind(), None)
+                    .or_else(|| self.bridged_provider(intent.kind(), settings, None));
+                if let Some(p) = fallback {
                     crate::logging::log_info_backend(&format!(
                         "[Media] local failed ({}), falling back to API provider {}",
                         e.code_str, p.id
