@@ -218,6 +218,12 @@ pub struct MediaJob {
     /// Human stage label key for the UI ("installing", "generating"…).
     pub stage: String,
     pub prompt: String,
+    /// Requested output dimensions (after settings defaults) — the UI
+    /// sizes the generation canvas from these.
+    #[serde(default)]
+    pub width: Option<u32>,
+    #[serde(default)]
+    pub height: Option<u32>,
     /// Reference image paths handed to the engine (never silently dropped).
     pub reference_images: Vec<String>,
     pub provider: String,

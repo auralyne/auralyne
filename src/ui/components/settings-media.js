@@ -35,6 +35,23 @@ export class SettingsMediaMethods {
                     <option value="local">${t('On-device only')}</option>
                     <option value="api">${t('Cloud providers only')}</option>
                 </select>
+                <div class="settings-param-head" style="margin-top:10px">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label" for="media-model-select">${t('Image model')}</label>
+                    </span>
+                </div>
+                <select id="media-model-select" class="settings-select" style="max-width:280px"></select>
+                <div class="settings-param-head" style="margin-top:10px">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label" for="media-size-select">${t('Default image size')}</label>
+                    </span>
+                </div>
+                <select id="media-size-select" class="settings-select" style="max-width:280px">
+                    <option value="">${t('Auto — model default')}</option>
+                    <option value="512">512 × 512</option>
+                    <option value="768">768 × 768</option>
+                    <option value="1024">1024 × 1024</option>
+                </select>
                 <div class="settings-section-head" style="margin-top:16px">
                     <h2 class="settings-section-title" style="font-size:0.95rem">${t('API providers')}</h2>
                     <button type="button" class="settings-btn settings-btn-secondary" id="media-provider-add-btn">${t('Add provider')}</button>
@@ -100,6 +117,39 @@ export class SettingsMediaMethods {
                     this._mediaSettings.mode = modeEl.value;
                 } catch (e) {
                     console.error('[MEDIA] set mode failed:', e);
+                }
+            };
+        }
+
+        // Image model picker: every image-capable catalog model, with a
+        // marker for what is already downloaded. Empty = auto-score.
+        const modelEl = document.getElementById('media-model-select');
+        if (modelEl) {
+            const models = (this._mediaStatus?.models || [])
+                .filter(m => (m.kind || 'image') === 'image' || m.kind === 'both');
+            modelEl.innerHTML = `<option value="">${t('Auto — best for this machine')}</option>` + models.map(m =>
+                `<option value="${this.escapeHtml(m.id)}">${this.escapeHtml(m.name || m.id)}${m.installed ? '' : ` (${t('not downloaded')})`}</option>`
+            ).join('');
+            modelEl.value = this._mediaSettings.preferred_model_id || '';
+            modelEl.onchange = async () => {
+                try {
+                    await tauriClient.mediaSetSettings({ ...this._mediaSettings, preferred_model_id: modelEl.value });
+                    this._mediaSettings.preferred_model_id = modelEl.value;
+                } catch (e) {
+                    console.error('[MEDIA] set model failed:', e);
+                }
+            };
+        }
+
+        const sizeEl = document.getElementById('media-size-select');
+        if (sizeEl) {
+            sizeEl.value = this._mediaSettings.default_image_size || '';
+            sizeEl.onchange = async () => {
+                try {
+                    await tauriClient.mediaSetSettings({ ...this._mediaSettings, default_image_size: sizeEl.value });
+                    this._mediaSettings.default_image_size = sizeEl.value;
+                } catch (e) {
+                    console.error('[MEDIA] set size failed:', e);
                 }
             };
         }

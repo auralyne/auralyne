@@ -148,6 +148,40 @@ pub async fn media_file_data_url(file_path: String) -> Result<String, String> {
     ))
 }
 
+/// Open a generated media file with the OS default application
+/// (image viewer / video player) — distinct from media_reveal_file
+/// which only selects it in the file manager.
+#[tauri::command]
+pub async fn media_open_file(file_path: String) -> Result<(), String> {
+    let path = std::path::PathBuf::from(&file_path);
+    if !path.is_file() {
+        return Err("file not found".to_string());
+    }
+    #[cfg(windows)]
+    {
+        // `start` resolves the file association (Photos, Movies…).
+        std::process::Command::new("cmd")
+            .args(["/c", "start", "", &path.to_string_lossy()])
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(&path)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(&path)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 /// Reveal a generated file in the OS file manager.
 #[tauri::command]
 pub async fn media_reveal_file(file_path: String) -> Result<(), String> {

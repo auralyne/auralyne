@@ -1227,4 +1227,10 @@ export default {
     "Could not load the generated file.": "Impossible de charger le fichier généré.",
     "Media generation switched to a cloud provider": "Génération média basculée sur un fournisseur cloud",
     "The on-device engine could not complete the request, so it was retried via your configured API provider.": "Le moteur local n'a pas pu terminer la requête ; elle a été relancée via votre fournisseur API configuré.",
+    "Show in folder": "Afficher dans le dossier",
+    "Default image size": "Taille d'image par défaut",
+    "Image model": "Modèle d'image",
+    "Auto — best for this machine": "Auto — le meilleur pour cette machine",
+    "Auto — model default": "Auto — défaut du modèle",
+    "not downloaded": "non téléchargé",
 };

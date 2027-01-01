@@ -205,7 +205,7 @@ export class ToolTimelineDetailMethods {
         card.appendChild(frame);
 
         const openFile = () => {
-            tauriClient.mediaRevealFile(mediaPath).catch(() => {});
+            tauriClient.mediaOpenFile(mediaPath).catch(() => {});
         };
 
         tauriClient.mediaFileDataUrl(mediaPath).then(url => {
@@ -226,7 +226,10 @@ export class ToolTimelineDetailMethods {
                 img.src = url;
                 img.className = 'media-result-media';
                 img.alt = parsed.prompt || 'generated image';
-                img.addEventListener('click', openFile);
+                // Click → in-app viewer, not the OS file manager.
+                img.addEventListener('click', () => {
+                    this.showMediaLightbox(url, mediaPath, false, parsed.prompt);
+                });
                 img.style.cursor = 'zoom-in';
                 frame.appendChild(img);
             }
@@ -272,7 +275,8 @@ export class ToolTimelineDetailMethods {
     _mediaCardAnchor(timelineEl) {
         let anchor = timelineEl;
         while (anchor.nextElementSibling
-            && anchor.nextElementSibling.classList.contains('media-result-card')) {
+            && (anchor.nextElementSibling.classList.contains('media-result-card')
+                || anchor.nextElementSibling.classList.contains('media-gen-card'))) {
             anchor = anchor.nextElementSibling;
         }
         return anchor;
@@ -361,7 +365,7 @@ export class ToolTimelineDetailMethods {
             openBtn.className = 'tool-media-open';
             openBtn.textContent = t('Open file');
             openBtn.addEventListener('click', () => {
-                tauriClient.mediaRevealFile(mediaPath).catch(() => {});
+                tauriClient.mediaOpenFile(mediaPath).catch(() => {});
             });
             wrap.appendChild(openBtn);
         }).catch(() => {
@@ -634,6 +638,240 @@ export class ToolTimelineDetailMethods {
         });
 
         return row;
+    }
+
+    // ---- Live generation canvas -------------------------------------
+    // A generate_image/generate_video call gets an in-chat "canvas" card
+    // (Auralyne logo + stage + progress bar) sized to the requested
+    // aspect ratio. It replaces the composer job widget for tool-
+    // initiated jobs; media_job_update events drive it via
+    // _syncMediaGenCard (matched by prompt + kind).
+
+    _genCardKindForTool(name) {
+        if (name === 'generate_image') return 'image';
+        if (name === 'generate_video') return 'video';
+        return null;
+    }
+
+    _toolArgText(record, key) {
+        const a = record && record.args;
+        if (a && typeof a === 'object') {
+            return a[key] != null ? String(a[key]) : null;
+        }
+        if (typeof a === 'string') {
+            try {
+                const p = JSON.parse(a);
+                return p && p[key] != null ? String(p[key]) : null;
+            } catch { return null; }
+        }
+        return null;
+    }
+
+    // Called from addLiveToolCall once the record is registered. The
+    // card is inserted right after the tool timeline (before any media
+    // result cards already placed there is NOT wanted — gen cards come
+    // first chronologically, results replace them).
+    createMediaGenCard(record) {
+        const kind = this._genCardKindForTool(record.name);
+        if (!kind) return null;
+        if (!this._mediaGenCards) this._mediaGenCards = new Map();
+        if (this._mediaGenCards.has(record.id)) return this._mediaGenCards.get(record.id).card;
+
+        const card = document.createElement('div');
+        card.className = 'media-gen-card';
+        card.dataset.kind = kind;
+
+        const frame = document.createElement('div');
+        frame.className = 'media-gen-frame';
+        const inner = document.createElement('div');
+        inner.className = 'media-gen-inner';
+        const logo = document.createElement('img');
+        logo.className = 'media-gen-logo';
+        logo.src = '/auralyne-logo.png';
+        logo.alt = 'Auralyne';
+        logo.draggable = false;
+        const stage = document.createElement('div');
+        stage.className = 'media-gen-stage';
+        stage.textContent = t('Starting…');
+        const bar = document.createElement('div');
+        bar.className = 'media-gen-bar';
+        const fill = document.createElement('div');
+        fill.className = 'media-gen-fill';
+        bar.appendChild(fill);
+        const sub = document.createElement('div');
+        sub.className = 'media-gen-sub';
+        inner.appendChild(logo);
+        inner.appendChild(stage);
+        inner.appendChild(bar);
+        inner.appendChild(sub);
+        frame.appendChild(inner);
+        card.appendChild(frame);
+
+        const foot = document.createElement('div');
+        foot.className = 'media-gen-foot';
+        const prompt = this._toolArgText(record, 'prompt');
+        if (prompt) {
+            const p = document.createElement('div');
+            p.className = 'media-gen-prompt';
+            p.textContent = prompt;
+            foot.appendChild(p);
+        }
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'media-gen-cancel';
+        cancelBtn.textContent = t('Cancel');
+        cancelBtn.disabled = true; // enabled once the job id is known
+        cancelBtn.addEventListener('click', () => {
+            const entry = this._mediaGenCards && this._mediaGenCards.get(record.id);
+            if (entry && entry.jobId) {
+                cancelBtn.disabled = true;
+                tauriClient.mediaCancelJob(entry.jobId)
+                    .catch(err => console.error('[MEDIA] cancel failed:', err));
+            }
+        });
+        foot.appendChild(cancelBtn);
+        card.appendChild(foot);
+
+        const entry = {
+            record, card, kind,
+            prompt: prompt ? prompt.trim() : null,
+            jobId: null,
+            frame, stage, fill, sub, cancelBtn,
+        };
+        this._mediaGenCards.set(record.id, entry);
+
+        // Anchor: right after the tool timeline, skipping cards already
+        // placed there so successive generations keep chronological
+        // order (gen2 card lands after gen1's card/result).
+        const tl = record.line && record.line.closest('.tool-timeline');
+        if (tl) {
+            this._mediaCardAnchor(tl).insertAdjacentElement('afterend', card);
+        } else {
+            const contentDiv = record.line && record.line.closest('.message-content');
+            (contentDiv || document.getElementById('messages-content'))?.appendChild(card);
+        }
+        this.requestStreamScroll && this.requestStreamScroll();
+        return card;
+    }
+
+    // media_job_update arrived: bind it to the waiting gen card (prompt
+    // + kind match; first unbound card wins) and repaint the canvas.
+    // Returns true when a card consumed the event — the composer widget
+    // must then stay hidden for this job.
+    _syncMediaGenCard(job) {
+        if (!this._mediaGenCards || this._mediaGenCards.size === 0) return false;
+        const kind = job.kind === 'video' ? 'video' : 'image';
+        for (const entry of this._mediaGenCards.values()) {
+            if (entry.kind !== kind) continue;
+            if (entry.jobId && entry.jobId !== job.id) continue;
+            if (entry.jobId == null) {
+                // Unbound card: require a prompt match when both sides
+                // know it (avoids stealing another generation's job).
+                if (entry.prompt && job.prompt && entry.prompt !== String(job.prompt).trim()) continue;
+            }
+            entry.jobId = job.id;
+            if (entry.cancelBtn) entry.cancelBtn.disabled = false;
+            const stored = this.pendingMediaJobs && this.pendingMediaJobs.get(job.id);
+            if (stored) stored._hasCanvas = true;
+            if (!entry.card.isConnected) continue;
+
+            // Canvas aspect follows the requested output dims.
+            if (job.width && job.height && entry.frame) {
+                entry.frame.style.aspectRatio = `${job.width} / ${job.height}`;
+            }
+            if (entry.stage) {
+                const kindLabel = kind === 'video' ? t('Video') : t('Image');
+                entry.stage.textContent = `${kindLabel} — ${this._mediaStageLabel(job)}`;
+            }
+            if (entry.fill) {
+                const pct = Math.max(0, Math.min(100, Math.round((job.progress || 0) * 100)));
+                entry.fill.style.width = `${pct}%`;
+            }
+            if (entry.sub) {
+                const showSub = job.state === 'installing' && job.bytes_total > 0;
+                entry.sub.textContent = showSub
+                    ? `${this._fmtBytes(job.bytes_done / 1048576)} / ${this._fmtBytes(job.bytes_total / 1048576)}`
+                    : '';
+            }
+            return true;
+        }
+        return false;
+    }
+
+    _removeMediaGenCard(recordId) {
+        const entry = this._mediaGenCards && this._mediaGenCards.get(recordId);
+        if (!entry) return;
+        this._mediaGenCards.delete(recordId);
+        if (entry.card && entry.card.isConnected) entry.card.remove();
+    }
+
+    // Fullscreen viewer for a generated image — click the result card
+    // to inspect it without leaving the chat. Offers "open with default
+    // app" and "show in folder" for the power user.
+    showMediaLightbox(url, mediaPath, isVideo, prompt) {
+        this.closeMediaLightbox();
+        const overlay = document.createElement('div');
+        overlay.className = 'media-lightbox';
+
+        const stage = document.createElement('div');
+        stage.className = 'media-lightbox-stage';
+        if (isVideo) {
+            const v = document.createElement('video');
+            v.src = url;
+            v.controls = true;
+            v.autoplay = true;
+            v.loop = true;
+            v.playsInline = true;
+            stage.appendChild(v);
+        } else {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = prompt || 'generated image';
+            stage.appendChild(img);
+        }
+        overlay.appendChild(stage);
+
+        const bar = document.createElement('div');
+        bar.className = 'media-lightbox-bar';
+        if (prompt) {
+            const p = document.createElement('span');
+            p.className = 'media-lightbox-prompt';
+            p.textContent = prompt;
+            bar.appendChild(p);
+        }
+        const mkBtn = (label, cls, fn) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `media-lightbox-btn ${cls}`;
+            b.textContent = label;
+            b.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
+            bar.appendChild(b);
+        };
+        mkBtn(t('Open'), 'media-lightbox-open', () => {
+            tauriClient.mediaOpenFile(mediaPath).catch(() => {});
+        });
+        mkBtn(t('Show in folder'), 'media-lightbox-reveal', () => {
+            tauriClient.mediaRevealFile(mediaPath).catch(() => {});
+        });
+        mkBtn(t('Close'), 'media-lightbox-close', () => this.closeMediaLightbox());
+        overlay.appendChild(bar);
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay || e.target === stage) this.closeMediaLightbox();
+        });
+        const onKey = (e) => { if (e.key === 'Escape') this.closeMediaLightbox(); };
+        overlay._keyHandler = onKey;
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(overlay);
+        this._mediaLightbox = overlay;
+    }
+
+    closeMediaLightbox() {
+        const lb = this._mediaLightbox;
+        if (!lb) return;
+        if (lb._keyHandler) document.removeEventListener('keydown', lb._keyHandler);
+        lb.remove();
+        this._mediaLightbox = null;
     }
 
     formatToolTimestamp(value) {

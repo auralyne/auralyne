@@ -821,6 +821,19 @@ pub async fn send_message(
         ctx.operation_mode = operation_mode;
         ctx.model_name = current_model.clone();
         ctx.thinking_enabled = thinking_mode;
+        // Image paths of THIS turn — the media tools use them as a
+        // fallback when the model forgets `reference_images`.
+        ctx.turn_image_paths = attachment_paths
+            .iter()
+            .filter(|p| {
+                let ext = std::path::Path::new(p.as_str())
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .unwrap_or("");
+                crate::vision::is_image_extension(ext)
+            })
+            .cloned()
+            .collect();
     }
 
     println!("[TOOLS] Tools enabled for conversation: {}", tools_enabled);

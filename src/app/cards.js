@@ -76,6 +76,7 @@ export class CardsMethods {
                 this.pendingMediaJobs.delete(job.id);
                 continue;
             }
+            if (job._hasCanvas) continue; // in-chat gen canvas owns it
             if (job.state === 'awaiting_approval') continue; // install widget covers it
             content.appendChild(this.buildMediaJobWidget(job));
             hasWidgets = true;
@@ -436,9 +437,13 @@ export class CardsMethods {
         };
         if (map[stage]) return map[stage];
         // Engine progress stages arrive as "stage:detail" — show the
-        // detail when present, else the raw stage (still human-readable).
-        const detail = stage.split(':')[1];
-        return detail || stage || t('Working');
+        // detail when present, else the head without a dangling colon.
+        if (stage.includes(':')) {
+            const [head, ...rest] = stage.split(':');
+            const detail = rest.join(':').trim();
+            return detail || head.trim() || t('Working');
+        }
+        return stage || t('Working');
     }
 
     // Install proposal: the backend paused the job until the user

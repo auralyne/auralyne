@@ -776,6 +776,7 @@ fn main() {
                 commands::media::media_provider_set_key,
                 commands::media::media_provider_test,
                 commands::media::media_file_data_url,
+                commands::media::media_open_file,
                 commands::media::media_reveal_file
             ])
             .build(tauri::generate_context!())
@@ -1585,7 +1586,8 @@ fn main() {
             commands::media::media_provider_set_key,
             commands::media::media_provider_test,
             commands::media::media_file_data_url,
-            commands::media::media_reveal_file
+            commands::media::media_open_file,
+                commands::media::media_reveal_file
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application");

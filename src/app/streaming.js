@@ -289,6 +289,10 @@ export class StreamingMethods {
                 // Keep the install payload fields if a job update arrives
                 // for a job still awaiting approval.
                 this.pendingMediaJobs.set(job.id, { ...(prev || {}), ...job });
+                // A generate_* tool call owns an in-chat canvas card:
+                // it consumes the progress events and the composer
+                // widget stays hidden for this job.
+                if (this._syncMediaGenCard && this._syncMediaGenCard(job)) return;
                 // Patch the live widget in place — rebuilding the whole
                 // composer panel on every progress tick flickers.
                 if (this._updateMediaJobWidget && this._updateMediaJobWidget(job)) return;

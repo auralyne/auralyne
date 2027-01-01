@@ -30,6 +30,10 @@ pub struct GenRequest {
     pub duration_seconds: Option<u32>,
     /// Provider override: "local" or a configured API provider id.
     pub provider: Option<String>,
+    /// True when reference images were auto-attached by the executor
+    /// (the model did not pass them explicitly) — surfaced in the tool
+    /// result so the model can mention it honestly.
+    pub auto_refs: bool,
 }
 
 /// Resolve the intent from request + attachments.

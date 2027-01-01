@@ -175,6 +175,11 @@ pub struct SessionContext {
     pub operation_mode: OperationMode,
     pub model_name: String,
     pub thinking_enabled: bool,
+    /// Image paths attached to the CURRENT user turn. The media tools
+    /// fall back to these when the model forgets to pass
+    /// `reference_images` (the paths are also listed in SESSION CONTEXT,
+    /// but small models regularly drop them).
+    pub turn_image_paths: Vec<String>,
 }
 
 impl Default for SessionContext {
@@ -183,6 +188,7 @@ impl Default for SessionContext {
             operation_mode: OperationMode::Ask,
             model_name: String::new(),
             thinking_enabled: false,
+            turn_image_paths: Vec::new(),
         }
     }
 }

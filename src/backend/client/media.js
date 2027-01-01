@@ -51,6 +51,10 @@ export const mediaApi = {
         return await this.invoke('media_file_data_url', { filePath });
     },
 
+    async mediaOpenFile(filePath) {
+        return await this.invoke('media_open_file', { filePath });
+    },
+
     async mediaRevealFile(filePath) {
         return await this.invoke('media_reveal_file', { filePath });
     },

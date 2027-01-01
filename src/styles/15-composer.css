@@ -638,3 +638,193 @@
     color: var(--text-primary);
     border-color: var(--text-tertiary);
 }
+
+/* ===== Live generation canvas (in-chat, replaces composer widget) ===== */
+.media-gen-card {
+    margin: 10px 0 4px;
+    width: fit-content;
+    max-width: min(560px, 100%);
+    min-width: 220px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-secondary, rgba(255,255,255,0.02));
+}
+
+.media-gen-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(120, 120, 255, 0.08), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0 10px, transparent 10px 20px),
+        #0b0b10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-gen-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    width: min(320px, 80%);
+}
+
+.media-gen-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    animation: media-gen-pulse 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(140, 140, 255, 0.35));
+}
+
+@keyframes media-gen-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.07); opacity: 1; }
+}
+
+.media-gen-stage {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.media-gen-bar {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+}
+
+.media-gen-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c7cff, #4fd1c5);
+    transition: width 0.35s ease;
+}
+
+.media-gen-sub {
+    font-size: 0.72rem;
+    color: var(--text-tertiary);
+    min-height: 1em;
+    text-align: center;
+}
+
+.media-gen-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px 12px;
+}
+
+.media-gen-prompt {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    flex: 1;
+    min-width: 0;
+}
+
+.media-gen-cancel {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-tertiary);
+    cursor: pointer;
+}
+
+.media-gen-cancel:hover:not(:disabled) {
+    color: var(--text-primary);
+    border-color: var(--text-tertiary);
+}
+
+.media-gen-cancel:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ===== Media lightbox ===== */
+.media-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(4, 4, 8, 0.88);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+}
+
+.media-lightbox-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    cursor: zoom-out;
+}
+
+.media-lightbox-stage img,
+.media-lightbox-stage video {
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    border-radius: 10px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+    background: #000;
+}
+
+.media-lightbox-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 720px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.media-lightbox-prompt {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.media-lightbox-btn {
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary, rgba(255,255,255,0.04));
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.media-lightbox-btn:hover {
+    border-color: var(--text-tertiary);
+}
+
+.media-lightbox-close {
+    color: var(--text-secondary);
+}

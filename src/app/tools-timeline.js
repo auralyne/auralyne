@@ -49,6 +49,12 @@ export class ToolTimelineMethods {
         // Feed elements stay inside their (now ended) plan blocks as the
         // work record; only the live registry is reset.
         this._tfFeedItems = [];
+        if (this._mediaGenCards) {
+            for (const entry of this._mediaGenCards.values()) {
+                if (entry.card && entry.card.isConnected) entry.card.remove();
+            }
+            this._mediaGenCards.clear();
+        }
     }
 
     // Fold every open category section when a tool phase ends — the last
@@ -169,6 +175,10 @@ export class ToolTimelineMethods {
         line.addEventListener('click', () => this.toggleToolDetail(record));
 
         this.activeToolCalls.set(toolCall.id, record);
+        // Media generation gets an in-chat canvas card (logo + stage +
+        // progress) driven by media_job_update events — it replaces the
+        // composer job widget for tool-initiated jobs.
+        this.createMediaGenCard && this.createMediaGenCard(record);
         this.refreshToolGroupMeta(groupEl);
         this._startToolDurationTicker();
         this.requestStreamScroll();
@@ -260,7 +270,9 @@ export class ToolTimelineMethods {
         });
         this.updateToolDiffBadge(record);
         // Media results (generate_image/video) surface as an inline card
-        // in the message flow, not only inside the tool detail.
+        // in the message flow, not only inside the tool detail. The
+        // live gen canvas is removed first so the result takes its place.
+        this._removeMediaGenCard && this._removeMediaGenCard(record.id);
         this.insertLiveMediaResultCard && this.insertLiveMediaResultCard(record);
         this.refreshTaskflowOps && this.refreshTaskflowOps();
     }
@@ -284,6 +296,7 @@ export class ToolTimelineMethods {
         if (!record) return;
         record.error = errorText;
         record.completedAt = Date.now();
+        this._removeMediaGenCard && this._removeMediaGenCard(record.id);
         this.setToolLineState(record, 'failed', {
             durationMs: record.completedAt - record.startedAt,
             error: errorText,
@@ -301,6 +314,7 @@ export class ToolTimelineMethods {
                     durationMs: record.completedAt - record.startedAt,
                 });
             }
+            this._removeMediaGenCard && this._removeMediaGenCard(record.id);
             const tl = record.line && record.line.closest('.tool-timeline');
             if (tl) this._freezeTimelineCategoryTimers(tl);
         }

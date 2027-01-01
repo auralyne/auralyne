@@ -53,6 +53,45 @@ fn build_request(args: &serde_json::Value, kind: MediaKind) -> GenRequest {
         steps: u32_arg(args, "steps"),
         duration_seconds: u32_arg(args, "duration_seconds"),
         provider: str_arg(args, "provider"),
+        auto_refs: false,
+    }
+}
+
+/// When the model forgot `reference_images` but the user attached image
+/// files to this turn, attach them automatically: the SESSION CONTEXT
+/// lists the paths, yet small models regularly drop the argument and
+/// then hallucinate the subject ("a golden retriever" instead of *your*
+/// photo). We only auto-attach images that still exist on disk, capped
+/// at 4, and flag the request so the tool result says so honestly.
+async fn apply_turn_image_fallback(
+    session: &std::sync::Arc<tokio::sync::Mutex<crate::core::SessionContext>>,
+    req: &mut GenRequest,
+) {
+    if !req.reference_images.is_empty() {
+        return;
+    }
+    let paths = {
+        let ctx = session.lock().await;
+        ctx.turn_image_paths.clone()
+    };
+    if paths.is_empty() {
+        return;
+    }
+    let mut picked: Vec<String> = Vec::new();
+    // Video takes a single conditioning frame; images allow a few refs.
+    let max_refs = if req.kind == Some(MediaKind::Video) { 1 } else { 4 };
+    for p in paths {
+        if picked.len() >= max_refs {
+            break;
+        }
+        // Never hand the engine a path that no longer exists.
+        if std::path::Path::new(&p).is_file() {
+            picked.push(p);
+        }
+    }
+    if !picked.is_empty() {
+        req.reference_images = picked;
+        req.auto_refs = true;
     }
 }
 
@@ -72,10 +111,11 @@ impl ToolExecutor {
             .media()
             .cloned()
             .ok_or_else(|| anyhow::anyhow!("media subsystem unavailable"))?;
-        let req = build_request(args, MediaKind::Image);
+        let mut req = build_request(args, MediaKind::Image);
         if req.prompt.trim().is_empty() {
             return Err(anyhow::anyhow!("Missing required argument: prompt"));
         }
+        apply_turn_image_fallback(&self.session, &mut req).await;
         let outcome = media
             .run(req, Some(conv_id))
             .await
@@ -92,10 +132,11 @@ impl ToolExecutor {
             .media()
             .cloned()
             .ok_or_else(|| anyhow::anyhow!("media subsystem unavailable"))?;
-        let req = build_request(args, MediaKind::Video);
+        let mut req = build_request(args, MediaKind::Video);
         if req.prompt.trim().is_empty() {
             return Err(anyhow::anyhow!("Missing required argument: prompt"));
         }
+        apply_turn_image_fallback(&self.session, &mut req).await;
         let outcome = media
             .run(req, Some(conv_id))
             .await

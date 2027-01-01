@@ -46,6 +46,10 @@ pub struct MediaSettings {
     /// Auto-fallback local→API on recoverable local failures.
     #[serde(default = "default_true")]
     pub api_fallback: bool,
+    /// Default square output size ("512"/"768"/"1024") applied when the
+    /// agent did not request explicit dimensions; "" = engine default.
+    #[serde(default)]
+    pub default_image_size: String,
 }
 
 fn default_mode() -> String {
@@ -65,6 +69,7 @@ impl Default for MediaSettings {
             preferred_model_id: String::new(),
             idle_unload_minutes: default_idle_min(),
             api_fallback: default_true(),
+            default_image_size: String::new(),
         }
     }
 }
@@ -82,6 +87,8 @@ pub struct MediaOutcome {
     pub width: u32,
     pub height: u32,
     pub elapsed_seconds: f64,
+    /// Reference images were attached automatically (model omitted them).
+    pub auto_refs: bool,
     /// Compact JSON the tool returns to the model.
     pub tool_result: String,
 }
@@ -142,10 +149,15 @@ impl MediaManager {
         llama_path: PathBuf,
     ) -> Arc<Self> {
         let media_dir = app_data_dir.join("media");
+        // Generated media belongs with the user's pictures, not buried
+        // in app data: <Pictures>/Auralyne (fallback: app data dir).
+        let generated_dir = dirs::picture_dir()
+            .map(|p| p.join("Auralyne"))
+            .unwrap_or_else(|| media_dir.join("generated"));
         Arc::new(Self {
             models_dir: media_dir.join("models"),
             engines_dir: media_dir.join("engines"),
-            generated_dir: media_dir.join("generated"),
+            generated_dir,
             log_dir: app_data_dir.join("logs"),
             media_dir: media_dir.clone(),
             llama,
@@ -499,6 +511,25 @@ impl MediaManager {
     /// Entry point used by tools. Blocks until the job reaches a
     /// terminal state, then returns the outcome (or error).
     pub async fn run(self: &Arc<Self>, req: GenRequest, conv_id: Option<i64>) -> MediaResult<MediaOutcome> {
+        let mut req = req;
+        // Settings default output size: square Px when the agent left
+        // both dimensions unset (explicit w/h always win).
+        if req.kind.unwrap_or(MediaKind::Image) == MediaKind::Image
+            && req.width.is_none()
+            && req.height.is_none()
+        {
+            if let Ok(px) = self
+                .settings()
+                .default_image_size
+                .trim()
+                .parse::<u32>()
+            {
+                if (256..=2048).contains(&px) {
+                    req.width = Some(px);
+                    req.height = Some(px);
+                }
+            }
+        }
         let (job_id, rx) = self.register_job(&req, conv_id);
         let mgr = self.clone();
         let jid = job_id.clone();
@@ -538,6 +569,8 @@ impl MediaManager {
                     progress: 0.0,
                     stage: "queued".into(),
                     prompt: req.prompt.clone(),
+                    width: req.width,
+                    height: req.height,
                     reference_images: req.reference_images.clone(),
                     provider: req.provider.clone().unwrap_or_default(),
                     model_id: None,
@@ -1386,6 +1419,7 @@ impl MediaManager {
             width,
             height,
             elapsed_seconds: elapsed.as_secs_f64(),
+            auto_refs: req.auto_refs,
             tool_result: String::new(),
         })
     }
@@ -1472,6 +1506,7 @@ impl MediaManager {
             width,
             height,
             elapsed_seconds: started.elapsed().as_secs_f64(),
+            auto_refs: req.auto_refs,
             tool_result: String::new(),
         })
     }
@@ -1577,7 +1612,7 @@ fn find_server_binary(dir: &Path) -> Option<PathBuf> {
 }
 
 fn tool_result_json(o: &MediaOutcome) -> String {
-    json!({
+    let mut v = json!({
         "status": "completed",
         "media_path": o.path,
         "mime_type": o.mime_type,
@@ -1589,8 +1624,12 @@ fn tool_result_json(o: &MediaOutcome) -> String {
         "height": o.height,
         "elapsed_seconds": (o.elapsed_seconds * 10.0).round() / 10.0,
         "note": "The generated file is saved and shown to the user in the chat. Tell the user it is ready; do not paste the raw path unless asked."
-    })
-    .to_string()
+    });
+    if o.auto_refs {
+        v["auto_reference_images"] = json!(true);
+        v["note"] = json!("The generated file is saved and shown to the user in the chat. The user's attached image(s) were used automatically as reference (the request omitted reference_images). Tell the user the attached image was used; do not paste the raw path unless asked.");
+    }
+    v.to_string()
 }
 
 fn decode_b64(b64: &str) -> MediaResult<Vec<u8>> {
