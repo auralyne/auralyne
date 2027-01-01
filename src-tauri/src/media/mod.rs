@@ -11,6 +11,7 @@
 //!   sdcpp.rs     — sd.cpp sd-server process manager + HTTP client
 //!   api.rs       — external API providers (OpenAI-compatible images/video)
 //!   manager.rs   — orchestrator: jobs, installs, VRAM arbitration, fallback
+//!   safety.rs    — content guardrails (prompt screening before any provider)
 //!
 //! Nothing in this module downloads anything at install time — engines
 //! and models are fetched on first use after explicit user approval.
@@ -24,4 +25,5 @@ pub mod intent;
 pub mod manager;
 pub mod scoring;
 pub mod sdcpp;
+pub mod safety;
 pub mod types;

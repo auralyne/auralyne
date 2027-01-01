@@ -47,6 +47,9 @@ pub enum MediaErrorCode {
     UnsupportedCapability,
     /// Reference image unreadable or unsupported format.
     InvalidReferenceImage,
+    /// Prompt refused by the content guardrails (minors, NCII/deepfake,
+    /// sexual violence, serious-crime facilitation).
+    ContentPolicy,
     /// Catch-all for unexpected failures.
     Internal,
 }
@@ -74,6 +77,7 @@ impl MediaErrorCode {
             MediaErrorCode::ApiError => "api_error",
             MediaErrorCode::UnsupportedCapability => "unsupported_capability",
             MediaErrorCode::InvalidReferenceImage => "invalid_reference_image",
+            MediaErrorCode::ContentPolicy => "content_policy",
             MediaErrorCode::Internal => "internal",
         }
     }
@@ -87,7 +91,8 @@ impl MediaErrorCode {
             | MediaErrorCode::InsufficientDisk
             | MediaErrorCode::UnsupportedCapability
             | MediaErrorCode::UnsupportedPlatform
-            | MediaErrorCode::ApiKeyMissing => "warning",
+            | MediaErrorCode::ApiKeyMissing
+            | MediaErrorCode::ContentPolicy => "warning",
             _ => "error",
         }
     }
@@ -146,6 +151,9 @@ impl MediaErrorCode {
             }
             MediaErrorCode::InvalidReferenceImage => {
                 "A reference image could not be read or is in an unsupported format."
+            }
+            MediaErrorCode::ContentPolicy => {
+                "This request can't be generated — it violates the content policy."
             }
             MediaErrorCode::Internal => "An unexpected error occurred.",
         }
@@ -238,6 +246,7 @@ mod tests {
         MediaErrorCode::ApiError,
         MediaErrorCode::UnsupportedCapability,
         MediaErrorCode::InvalidReferenceImage,
+        MediaErrorCode::ContentPolicy,
         MediaErrorCode::Internal,
     ];
 

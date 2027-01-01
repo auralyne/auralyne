@@ -20,6 +20,7 @@ use super::catalog;
 use super::errors::{MediaError, MediaErrorCode, MediaResult};
 use super::hardware;
 use super::intent::{self, GenRequest};
+use super::safety;
 use super::sdcpp::{self, SdServer};
 use super::types::*;
 use serde::{Deserialize, Serialize};
@@ -617,6 +618,10 @@ impl MediaManager {
     ) -> Result<MediaOutcome, MediaError> {
         let intent = intent::resolve_intent(&req);
         intent::validate_reference_images(&req.reference_images)?;
+        // Content guardrails run before ANY provider (local or API) sees
+        // the prompt — minors, NCII/deepfake, sexual violence, serious
+        // crime facilitation are refused here.
+        safety::check_prompt(&req.prompt, !req.reference_images.is_empty())?;
 
         let settings = self.settings();
         match self.pick_provider(&req, intent.kind(), &settings) {
