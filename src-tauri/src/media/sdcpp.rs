@@ -364,3 +364,33 @@ pub type CancelFlag = Arc<AtomicBool>;
 pub fn cancelled(flag: &CancelFlag) -> bool {
     flag.load(Ordering::Relaxed)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::slot_for_rel_path;
+
+    #[test]
+    fn slots_match_recipe_categories() {
+        assert_eq!(slot_for_rel_path("checkpoints/v1-5.safetensors"), "model");
+        assert_eq!(slot_for_rel_path("vae/sdxl_vae.safetensors"), "vae");
+        assert_eq!(
+            slot_for_rel_path("diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors"),
+            "diffusion_model"
+        );
+        assert_eq!(
+            slot_for_rel_path("text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"),
+            "t5xxl"
+        );
+        assert_eq!(slot_for_rel_path("text_encoders/clip_l.safetensors"), "clip_l");
+        assert_eq!(slot_for_rel_path("text_encoders/clip_g.safetensors"), "clip_g");
+        assert_eq!(slot_for_rel_path("clip_vision/clip-vise.safetensors"), "clip_vision");
+        assert_eq!(slot_for_rel_path("audio_encoders/mmae.safetensors"), "audio_encoder");
+    }
+
+    #[test]
+    fn slots_tolerate_windows_separators_and_unknown_dirs() {
+        assert_eq!(slot_for_rel_path("checkpoints\\nested\\m.safetensors"), "model");
+        assert_eq!(slot_for_rel_path("loras/style.safetensors"), "model");
+        assert_eq!(slot_for_rel_path("text_encoders/mistral_small3.safetensors"), "llm");
+    }
+}

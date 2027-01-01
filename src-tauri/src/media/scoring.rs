@@ -250,4 +250,38 @@ mod tests {
         let best = best_model(&scored, MediaIntent::ImageEdit).expect("edit-capable");
         assert!(best.model.capabilities.image_edit);
     }
+
+    #[test]
+    fn missing_hardware_info_degrades_to_conservative_not_blocked() {
+        // All-zero profile = detection failed entirely. Floors are guarded
+        // by `> 0` checks so nothing hard-blocks on absent data.
+        let h = hw(0, 0, 0);
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        let best = best_model(&scored, MediaIntent::TextToImage).expect("a model");
+        assert!(!best.model.id.is_empty());
+    }
+
+    #[test]
+    fn tiny_disk_blocks_everything_with_reason() {
+        let h = hw(16 * 1024, 64 * 1024, 100); // 100 MB free
+        let scored = score_models(&catalog_models(), &h, MediaIntent::TextToImage);
+        assert!(scored.iter().all(|s| s.blocked.is_some()));
+        assert!(scored[0].blocked.as_deref().unwrap().contains("disk"));
+    }
+
+    #[test]
+    fn video_never_picked_for_image_intent() {
+        let h = hw(16 * 1024, 64 * 1024, 200 * 1024);
+        for intent in [
+            MediaIntent::TextToImage,
+            MediaIntent::ImageEdit,
+            MediaIntent::ImageReference,
+            MediaIntent::MultiReference,
+        ] {
+            let scored = score_models(&catalog_models(), &h, intent);
+            if let Some(b) = best_model(&scored, intent) {
+                assert_eq!(b.model.kind, MediaKind::Image);
+            }
+        }
+    }
 }

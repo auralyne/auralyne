@@ -212,3 +212,68 @@ impl From<MediaErrorCode> for MediaError {
         Self::new(code, code.as_str())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ALL: &[MediaErrorCode] = &[
+        MediaErrorCode::UnsupportedPlatform,
+        MediaErrorCode::RuntimeUnavailable,
+        MediaErrorCode::ModelNotFound,
+        MediaErrorCode::InsufficientVram,
+        MediaErrorCode::InsufficientRam,
+        MediaErrorCode::InsufficientDisk,
+        MediaErrorCode::DownloadFailed,
+        MediaErrorCode::CorruptFile,
+        MediaErrorCode::IncompatibleGpu,
+        MediaErrorCode::OutOfMemory,
+        MediaErrorCode::BackendCrashed,
+        MediaErrorCode::BackendTimeout,
+        MediaErrorCode::GenerationFailed,
+        MediaErrorCode::Cancelled,
+        MediaErrorCode::NetworkError,
+        MediaErrorCode::NoProvider,
+        MediaErrorCode::ApiKeyMissing,
+        MediaErrorCode::ApiError,
+        MediaErrorCode::UnsupportedCapability,
+        MediaErrorCode::InvalidReferenceImage,
+        MediaErrorCode::Internal,
+    ];
+
+    #[test]
+    fn every_code_has_stable_strings() {
+        for c in ALL {
+            assert!(!c.as_str().is_empty());
+            assert!(!c.user_message().is_empty());
+            assert!(matches!(c.severity(), "info" | "warning" | "error"));
+            assert!(!c.recovery().is_empty());
+        }
+    }
+
+    #[test]
+    fn codes_are_unique_and_snake_case() {
+        let mut seen = std::collections::HashSet::new();
+        for c in ALL {
+            assert!(seen.insert(c.as_str()), "duplicate code {}", c.as_str());
+            assert!(!c.as_str().contains(' '));
+        }
+    }
+
+    #[test]
+    fn media_error_carries_all_fields() {
+        let e = MediaError::new(MediaErrorCode::OutOfMemory, "cuda oom at step 12");
+        assert_eq!(e.code_str, "out_of_memory");
+        assert_eq!(e.severity, "error");
+        assert_eq!(e.recovery, "reduce_resolution_or_api");
+        assert_eq!(e.tech_detail, "cuda oom at step 12");
+        assert!(!e.user_message.is_empty());
+    }
+
+    #[test]
+    fn cancelled_is_info_not_error() {
+        let e = MediaError::cancelled();
+        assert_eq!(e.code, MediaErrorCode::Cancelled);
+        assert_eq!(e.severity, "info");
+    }
+}
