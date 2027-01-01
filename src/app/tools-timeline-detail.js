@@ -780,11 +780,13 @@ export class ToolTimelineDetailMethods {
                 entry.frame.style.aspectRatio = `${job.width} / ${job.height}`;
             }
             if (entry.stage) {
-                const kindLabel = kind === 'video' ? t('Video') : t('Image');
-                entry.stage.textContent = `${kindLabel} — ${this._mediaStageLabel(job)}`;
+                entry.stage.textContent = this._mediaStageLabel(job);
             }
             if (entry.fill) {
-                const pct = Math.max(0, Math.min(100, Math.round((job.progress || 0) * 100)));
+                const frac = this._mediaProgressShown
+                    ? this._mediaProgressShown(job)
+                    : Math.max(0, Math.min(1, job.progress || 0));
+                const pct = Math.max(0, Math.min(100, Math.round(frac * 100)));
                 entry.fill.style.width = `${pct}%`;
             }
             if (entry.sub) {

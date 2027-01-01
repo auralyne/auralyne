@@ -43,6 +43,12 @@ export class SettingsMediaMethods {
                 <select id="media-model-select" class="settings-select" style="max-width:280px"></select>
                 <div class="settings-param-head" style="margin-top:10px">
                     <span class="settings-param-name">
+                        <label class="settings-param-label" for="media-video-model-select">${t('Video model')}</label>
+                    </span>
+                </div>
+                <select id="media-video-model-select" class="settings-select" style="max-width:280px"></select>
+                <div class="settings-param-head" style="margin-top:10px">
+                    <span class="settings-param-name">
                         <label class="settings-param-label" for="media-size-select">${t('Default image size')}</label>
                     </span>
                 </div>
@@ -137,6 +143,25 @@ export class SettingsMediaMethods {
                     this._mediaSettings.preferred_model_id = modelEl.value;
                 } catch (e) {
                     console.error('[MEDIA] set model failed:', e);
+                }
+            };
+        }
+
+        // Video model picker: same idea, bound to preferred_video_model_id.
+        const videoModelEl = document.getElementById('media-video-model-select');
+        if (videoModelEl) {
+            const vmodels = (this._mediaStatus?.models || [])
+                .filter(m => m.kind === 'video');
+            videoModelEl.innerHTML = `<option value="">${t('Auto — best for this machine')}</option>` + vmodels.map(m =>
+                `<option value="${this.escapeHtml(m.id)}">${this.escapeHtml(m.name || m.id)}${m.installed ? '' : ` (${t('not downloaded')})`}</option>`
+            ).join('');
+            videoModelEl.value = this._mediaSettings.preferred_video_model_id || '';
+            videoModelEl.onchange = async () => {
+                try {
+                    await tauriClient.mediaSetSettings({ ...this._mediaSettings, preferred_video_model_id: videoModelEl.value });
+                    this._mediaSettings.preferred_video_model_id = videoModelEl.value;
+                } catch (e) {
+                    console.error('[MEDIA] set video model failed:', e);
                 }
             };
         }

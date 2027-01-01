@@ -375,6 +375,38 @@ export class CardsMethods {
         return ['completed', 'failed', 'cancelled'].includes(job && job.state);
     }
 
+    // Segmented overall progress: each pipeline phase owns a slice of
+    // the bar so it never resets when the stage changes —
+    //   queue/approval ~1% · install 2→62% (bytes) · verifying ~63%
+    //   · generation 66→100% (engine progress) · finalizing ~97%
+    // Skipped phases simply jump forward; monotonic guard below makes
+    // sure a late stage regression can't move the bar backwards.
+    _mediaOverallProgress(job) {
+        const stage = job.stage || job.state || '';
+        const p = Math.max(0, Math.min(1, job.progress || 0));
+        if (job.state === 'completed') return 1;
+        if (stage === 'awaiting_approval' || stage === 'queued') return 0.01;
+        if (job.state === 'installing' || stage.startsWith('installing')) {
+            return 0.02 + p * 0.60;
+        }
+        if (stage === 'verifying') return 0.63;
+        if (job.state === 'generating' || stage.startsWith('generating')) {
+            return 0.66 + p * 0.34;
+        }
+        if (stage === 'finalizing' || stage === 'preparing') return 0.97;
+        return Math.max(p, 0.02);
+    }
+
+    // Monotonic wrapper: stores the highest fraction seen on the job
+    // object itself so widget + canvas stay in sync.
+    _mediaProgressShown(job) {
+        const v = this._mediaOverallProgress(job);
+        const prev = job._shownProgress || 0;
+        const out = Math.max(v, prev);
+        job._shownProgress = out;
+        return out;
+    }
+
     _fmtBytes(mb) {
         const bytes = (mb || 0) * 1024 * 1024;
         if (bytes >= 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024 / 1024).toFixed(1)} GB`;
@@ -406,7 +438,7 @@ export class CardsMethods {
         if (title) title.textContent = `${kindLabel} — ${this._mediaStageLabel(job)}`;
         const fill = card.querySelector('.media-job-fill');
         if (fill) {
-            const pct = Math.max(0, Math.min(100, Math.round((job.progress || 0) * 100)));
+            const pct = Math.max(0, Math.min(100, Math.round(this._mediaProgressShown(job) * 100)));
             fill.style.width = `${pct}%`;
         }
         let sub = card.querySelector('.media-job-sub');
@@ -450,9 +482,9 @@ export class CardsMethods {
         if (stage.includes(':')) {
             const [head, ...rest] = stage.split(':');
             const detail = rest.join(':').trim();
-            return detail || head.trim() || t('Working');
+            return (detail || head.trim() || t('Working')).replace(/_/g, ' ');
         }
-        return stage || t('Working');
+        return (stage || t('Working')).replace(/_/g, ' ');
     }
 
     // Install proposal: the backend paused the job until the user

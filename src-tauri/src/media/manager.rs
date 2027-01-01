@@ -40,6 +40,11 @@ pub struct MediaSettings {
     /// Pin a catalog model id; empty = auto-score per request.
     #[serde(default)]
     pub preferred_model_id: String,
+    /// Pin a VIDEO catalog model id; empty = fall back to
+    /// preferred_model_id (usually ignored — image pins are not
+    /// video-capable) then auto-score.
+    #[serde(default)]
+    pub preferred_video_model_id: String,
     /// Kill sd-server after N minutes without a job (VRAM courtesy).
     #[serde(default = "default_idle_min")]
     pub idle_unload_minutes: u64,
@@ -67,6 +72,7 @@ impl Default for MediaSettings {
         Self {
             mode: default_mode(),
             preferred_model_id: String::new(),
+            preferred_video_model_id: String::new(),
             idle_unload_minutes: default_idle_min(),
             api_fallback: default_true(),
             default_image_size: String::new(),
@@ -687,12 +693,20 @@ impl MediaManager {
         let engine_dir = self.engines_dir.join(format!("sdcpp-{}", asset.id));
         let engine_ready = super::install::engine_is_ready(&engine_dir);
 
-        // Model selection.
+        // Model selection: per-kind pin (video requests honour
+        // preferred_video_model_id, everything else preferred_model_id).
         let scored = super::scoring::score_models(&catalog::catalog_models(), &hw, intent);
-        let chosen = if !settings.preferred_model_id.is_empty() {
+        let pref_id = if intent.kind() == MediaKind::Video
+            && !settings.preferred_video_model_id.is_empty()
+        {
+            settings.preferred_video_model_id.as_str()
+        } else {
+            settings.preferred_model_id.as_str()
+        };
+        let chosen = if !pref_id.is_empty() {
             scored
                 .iter()
-                .find(|s| s.model.id == settings.preferred_model_id && s.blocked.is_none())
+                .find(|s| s.model.id == pref_id && s.blocked.is_none())
                 .or_else(|| super::scoring::best_model(&scored, intent))
         } else {
             super::scoring::best_model(&scored, intent)

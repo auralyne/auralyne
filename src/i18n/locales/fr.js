@@ -1230,6 +1230,7 @@ export default {
     "Show in folder": "Afficher dans le dossier",
     "Default image size": "Taille d'image par défaut",
     "Image model": "Modèle d'image",
+    "Video model": "Modèle de vidéo",
     "Auto — best for this machine": "Auto — le meilleur pour cette machine",
     "Auto — model default": "Auto — défaut du modèle",
     "not downloaded": "non téléchargé",
