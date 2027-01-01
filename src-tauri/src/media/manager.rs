@@ -610,7 +610,12 @@ impl MediaManager {
             _ => {
                 // auto: an explicitly configured+enabled API provider
                 // wins (the user set a key = they chose API); else local.
+                // Reference images are personal data: never route them to
+                // a provider that has not opted in — fall back to local.
                 if let Some(p) = self.providers.pick(kind, None) {
+                    if !req.reference_images.is_empty() && !p.allow_reference_images {
+                        return ProviderChoice::Local;
+                    }
                     return ProviderChoice::Api(p);
                 }
                 ProviderChoice::Local
