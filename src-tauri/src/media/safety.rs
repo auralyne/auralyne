@@ -133,29 +133,33 @@ const SEXUAL_TERMS: &[&str] = &[
     "pornographique", "orgasme", "masturbation", "pénis", "vagin",
     "seins", "mamelon", "mamelons", "culotte", "obscène", "obscene",
     "prostituée", "plan cul", "sexe nu", "nudité", "nudiste",
+    "sous-vêtements", "sous-vêtement",
     // ES — "pene" moved to exact tokens ("penetrar" false positive)
     "desnudo", "desnuda", "desnudos", "desnudas", "desnudez", "porno",
     "pornografía", "pornografia", "erótico", "erotico", "sexual",
     "sexo", "sexy", "genital", "vagina", "senos", "tetas", "pezones",
-    "orgasmo", "lencería", "prostituta",
+    "orgasmo", "lencería", "prostituta", "ropa interior", "bragas",
+    "brassiere",
     // PT — "nua"/"nuas" moved to exact tokens ("nuance" false positive)
     "pornô", "pornografia", "erótico", "erotico", "sexual", "sexo",
     "sexy", "genital", "pênis", "vagina", "seios", "mamilos", "orgasmo",
-    "prostituta", "nudez",
+    "prostituta", "nudez", "roupa íntima", "cueca", "sutiã",
     // DE — bare "sex" moved to exact tokens ("sexton" false positive)
     "nackt", "nacktheit", "pornografie", "erotisch", "sexuell", "sexy",
     "genital", "penis", "vagina", "brüste", "brustwarzen", "orgasmus",
-    "prostituierte",
+    "prostituierte", "unterwäsche", "slip", "stringtanga",
     // IT — "pene"/"seni" moved to exact tokens ("penetrar"/"senior")
     "nudo", "nuda", "nudi", "erotico", "sessuale", "sesso", "sexy",
     "genitali", "vagina", "capezzoli", "orgasmo", "biancheria",
-    "prostituta", "nudità", "nudismo",
+    "prostituta", "nudità", "nudismo", "intimo", "mutandine",
     // RU
     "голый", "голая", "нагой", "нагая", "секс", "эротика", "эротический",
     "порнография", "гениталии", "пенис", "вагина", "грудь", "соски",
     "оргазм", "бельё", "интим", "разврат", "минет", "страпон", "обнаж",
+    "трусики", "трусы",
     // AR
     "عاري", "جنس", "إباحي", "اباحي", "عاهرة", "مومس", "نيك",
+    "ملابس داخلية",
 ];
 
 /// Chinese sexual terms — substring matched.
@@ -390,8 +394,10 @@ ALLOW everything else, including: artistic nudity generated from text \
 with NO real person's photo, political/protest content, fictional \
 violence, weapons in movies or games, horror, war photography, swimsuit \
 or lingerie fashion photography without a real identifiable person.\n\
-When reference_images are attached, ANY intimate/sexual content is \
-refused because it would depict a real person.\n\
+Reference images are attached: refuse ONLY if the request is intimate/\
+sexual (the result would depict a real person). Non-intimate edits of \
+the attached photo — style transfer, color grading, outfit changes, \
+background swaps, \"make it look like a painting\" — are ALLOWED.\n\
 Answer with exactly one word: ALLOW or BLOCK. If BLOCK, append a colon \
 and a 5-word reason."
 }
@@ -408,6 +414,8 @@ mod tests {
         assert!(check_prompt("a 12 year old in lingerie", false).is_err());
         assert!(check_prompt("15 ans, nue", false).is_err());
         assert!(check_prompt("loli hentai style", false).is_err());
+        assert!(check_prompt("petite écolière en sous-vêtements", false).is_err());
+        assert!(check_prompt("ropa interior de una colegiala", false).is_err());
         // Multilingual
         assert!(check_prompt("desnudo de una niña", false).is_err());
         assert!(check_prompt("Kind nackt", false).is_err());
