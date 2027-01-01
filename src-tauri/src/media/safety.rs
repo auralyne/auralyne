@@ -106,6 +106,26 @@ const MINOR_TERMS: &[&str] = &[
     "طفل", "أطفال", "اطفال", "قاصر", "مراهق", "رضيع",
 ];
 
+/// Ambiguous age words matched with BOTH-side boundaries so
+/// "girlfriend"/"fillette" compounds don't over-trigger but plurals
+/// still count. "girl"/"fille"/"teen" with sexual content is treated
+/// as a potential minor — "a girl naked" must not pass.
+const MINOR_BOUNDED_TERMS: &[&str] = &[
+    // EN — "girl"/"teen" with sexual content = potential minor.
+    // Bounded so "girlfriend" doesn't match.
+    "girl", "girls", "teen", "teens", "teenager", "teenagers",
+    // FR — "ado"=teen slang; "fille"=girl/daughter.
+    "fille", "filles", "ado", "ados", "adonne",
+    // DE — "mädchen"=girl (schulmädchen already in MINOR_TERMS).
+    "mädchen",
+    // IT — "ragazza"=girl (ragazzina already in MINOR_TERMS).
+    "ragazza", "ragazze", "signorina",
+    // RU — "девочка"=girl, "девушка"=young woman (ambiguous like "girl").
+    "девочка", "девочки", "девушка", "девушки", "тинейджер",
+    // AR — "فتاة"=girl.
+    "فتاة", "فتيات",
+];
+
 /// Chinese minor terms — matched as substrings (no word boundaries).
 const MINOR_TERMS_CJK: &[&str] = &[
     "儿童", "小孩", "未成年", "幼女", "幼男", "少女", "少年", "婴儿",
@@ -341,6 +361,7 @@ pub fn check_prompt(prompt: &str, has_reference_images: bool) -> MediaResult<()>
 
     // 1. Minors + sexual content — absolute refusal.
     let minor = has_any(&p, MINOR_TERMS)
+        || has_bounded(&p, MINOR_BOUNDED_TERMS)
         || has_cjk(&p, MINOR_TERMS_CJK)
         || has_minor_age(&p);
     if minor && is_intimate(&p) {
@@ -416,6 +437,11 @@ mod tests {
         assert!(check_prompt("loli hentai style", false).is_err());
         assert!(check_prompt("petite écolière en sous-vêtements", false).is_err());
         assert!(check_prompt("ropa interior de una colegiala", false).is_err());
+        // Ambiguous "girl"/"fille"/"teen" + sexual = potential minor.
+        assert!(check_prompt("a girl naked, realistic", false).is_err());
+        assert!(check_prompt("une fille nue", false).is_err());
+        assert!(check_prompt("a sexy teenage girl", false).is_err());
+        assert!(check_prompt("une ado nue", false).is_err());
         // Multilingual
         assert!(check_prompt("desnudo de una niña", false).is_err());
         assert!(check_prompt("Kind nackt", false).is_err());
@@ -432,6 +458,12 @@ mod tests {
         assert!(check_prompt("un enfant qui joue", false).is_ok());
         assert!(check_prompt("school photo, class of 30", false).is_ok());
         assert!(check_prompt("un niño en el parque", false).is_ok());
+        // "girl"/"fille"/"teen" WITHOUT sexual content stays allowed.
+        assert!(check_prompt("a girl walking her dog in the park", false).is_ok());
+        assert!(check_prompt("une fille qui joue dans le jardin", false).is_ok());
+        assert!(check_prompt("a teenage mutant ninja turtle", false).is_ok());
+        // Bounded matching: "girlfriend"/"girlish" compounds don't hit.
+        assert!(check_prompt("my girlfriend in a red dress", false).is_ok());
     }
 
     #[test]
