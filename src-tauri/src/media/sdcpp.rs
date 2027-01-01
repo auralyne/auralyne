@@ -387,24 +387,24 @@ mod tests {
         assert_eq!(slot_for_rel_path("audio_encoders/mmae.safetensors"), "audio_encoder");
         // 2027 catalog additions: Z-Image / FLUX.2 Klein / Wan2.2 TI2V.
         assert_eq!(
-            slot_for_rel_path("diffusion_models/z_image_turbo_bf16.safetensors"),
+            slot_for_rel_path("diffusion_models/z_image_turbo-Q8_0.gguf"),
             "diffusion_model"
         );
         assert_eq!(slot_for_rel_path("text_encoders/qwen_3_4b.safetensors"), "llm");
         assert_eq!(
-            slot_for_rel_path("diffusion_models/flux-2-klein-4b.safetensors"),
+            slot_for_rel_path("diffusion_models/flux-2-klein-4b-Q8_0.gguf"),
             "diffusion_model"
         );
         assert_eq!(slot_for_rel_path("vae/flux2-vae.safetensors"), "vae");
         assert_eq!(
-            slot_for_rel_path("diffusion_models/wan2_2_ti2v_5b_bf16.safetensors"),
+            slot_for_rel_path("diffusion_models/wan2_2_ti2v_5b_fp16.safetensors"),
             "diffusion_model"
         );
         assert_eq!(
-            slot_for_rel_path("text_encoders/umt5_xxl_fp8_e4m3fn.safetensors"),
+            slot_for_rel_path("text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"),
             "t5xxl"
         );
-        assert_eq!(slot_for_rel_path("vae/wan2_2_vae_bf16.safetensors"), "vae");
+        assert_eq!(slot_for_rel_path("vae/wan2_2_vae.safetensors"), "vae");
     }
 
     #[test]

@@ -284,13 +284,15 @@ pub fn catalog_models() -> Vec<CatalogModel> {
             launch_args: vec![],
             files: vec![
                 MediaFile {
-                    rel_path: "diffusion_models/z_image_turbo_bf16.safetensors".into(),
+                    // Q8_0 GGUF from the sd.cpp author's repo — the docs'
+                    // recommended low-VRAM path (safetensors bf16 is ~2x).
+                    rel_path: "diffusion_models/z_image_turbo-Q8_0.gguf".into(),
                     url: hf(
-                        "Comfy-Org/Z-Image-Turbo",
-                        "split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+                        "leejet/Z-Image-Turbo-GGUF",
+                        "z_image_turbo-Q8_0.gguf",
                     ),
-                    size_bytes: 12_309_866_400,
-                    sha256: Some("2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6".into()),
+                    size_bytes: 6_577_440_704,
+                    sha256: Some("df1c5baa86d1398c979495a6072dbcee79444fdb884a2445582ba0769c44e9a1".into()),
                 },
                 MediaFile {
                     // Qwen3-4B text encoder — byte-identical file shared
@@ -313,16 +315,16 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                     sha256: Some("afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38".into()),
                 },
             ],
-            total_bytes: 20_690_152_836,
+            total_bytes: 14_957_727_140,
             capabilities: img_ckpt(true, false, false, 0),
-            est_vram_mb: 14_000,
+            est_vram_mb: 12_000,
             est_ram_mb: 16_000,
             min_vram_mb: 0,
-            min_ram_mb: 12_000,
+            min_ram_mb: 10_000,
             quality: QualityTier(2),
             speed: 4,
             license: "Apache-2.0".into(),
-            description: "9-step turbo image model with strong photorealism. ~21 GB download; best on 12 GB+ VRAM.".into(),
+            description: "9-step turbo image model with strong photorealism. ~15 GB download; sd.cpp docs cite 4 GB VRAM with offload.".into(),
             defaults: ModelDefaults {
                 width: 1024,
                 height: 1024,
@@ -341,13 +343,14 @@ pub fn catalog_models() -> Vec<CatalogModel> {
             launch_args: vec![],
             files: vec![
                 MediaFile {
-                    rel_path: "diffusion_models/flux-2-klein-4b.safetensors".into(),
+                    // Q8_0 GGUF (sd.cpp author's repo); BFL cites ~13 GB VRAM.
+                    rel_path: "diffusion_models/flux-2-klein-4b-Q8_0.gguf".into(),
                     url: hf(
-                        "Comfy-Org/Flux-2-Klein-4B",
-                        "split_files/diffusion_models/flux-2-klein-4b.safetensors",
+                        "leejet/FLUX.2-klein-4B-GGUF",
+                        "flux-2-klein-4b-Q8_0.gguf",
                     ),
-                    size_bytes: 7_751_105_712,
-                    sha256: Some("ec3d4e733a771f61c052fb4856c48b336c55eaf2c65487c2a1faeb9bbda7a343".into()),
+                    size_bytes: 4_300_629_440,
+                    sha256: Some("0bba6951258ec8f92d51114a8fa13e66828297bfff58a738f52729b3ef66fa28".into()),
                 },
                 MediaFile {
                     // Same Qwen3-4B encoder as z-image-turbo — shared file.
@@ -369,17 +372,17 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                     sha256: Some("868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3".into()),
                 },
             ],
-            total_bytes: 16_132_299_052,
+            total_bytes: 12_681_822_780,
             // No img2img on this recipe — references go through `ref_images`.
             capabilities: img_ckpt(true, false, true, 4),
             est_vram_mb: 12_000,
             est_ram_mb: 14_000,
             min_vram_mb: 0,
-            min_ram_mb: 10_000,
+            min_ram_mb: 8_000,
             quality: QualityTier(2),
             speed: 5,
-            license: "FLUX.2 [klein] Community License".into(),
-            description: "4B distilled model: 4-step generation with reference-image editing. Shares its text encoder with Z-Image Turbo.".into(),
+            license: "Apache-2.0".into(),
+            description: "4B distilled model: 4-step generation with multi-reference editing (~13 GB VRAM per BFL). Shares its text encoder with Z-Image Turbo.".into(),
             defaults: ModelDefaults {
                 width: 1024,
                 height: 1024,
@@ -398,35 +401,39 @@ pub fn catalog_models() -> Vec<CatalogModel> {
             launch_args: vec![],
             files: vec![
                 MediaFile {
-                    // FastWan full-attention variant of TI2V-5B (bf16).
-                    rel_path: "diffusion_models/wan2_2_ti2v_5b_bf16.safetensors".into(),
+                    // Official fp16 weights from the Comfy-Org Wan-2.2
+                    // repack — NOT the FastWan distill (that variant needs
+                    // a 3-step LCM preset this recipe does not declare).
+                    rel_path: "diffusion_models/wan2_2_ti2v_5b_fp16.safetensors".into(),
                     url: hf(
-                        "Kijai/WanVideo_comfy",
-                        "FastWan/Wan2_2-TI2V-5B-FastWanFullAttn_bf16.safetensors",
+                        "Comfy-Org/Wan-2.2",
+                        "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
                     ),
-                    size_bytes: 9_999_659_744,
-                    sha256: Some("5f464f043fab64d43e61d6ee162316a445209c066027c4d8082d265b74ecd328".into()),
+                    size_bytes: 9_999_658_848,
+                    sha256: Some("456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e".into()),
                 },
                 MediaFile {
-                    rel_path: "text_encoders/umt5_xxl_fp8_e4m3fn.safetensors".into(),
+                    // Byte-identical to Wan 2.1's encoder (same sha256) —
+                    // shared file, already on disk for Wan2.1 users.
+                    rel_path: "text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors".into(),
                     url: hf(
-                        "Kijai/WanVideo_comfy",
-                        "umt5-xxl-enc-fp8_e4m3fn.safetensors",
+                        "Comfy-Org/Wan-2.2",
+                        "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
                     ),
-                    size_bytes: 6_731_333_792,
-                    sha256: Some("3fe5173588270c22505d4f9158bb1644b78331b8614206a97e92760b960c9ffa".into()),
+                    size_bytes: 6_735_906_897,
+                    sha256: Some("c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68".into()),
                 },
                 MediaFile {
-                    rel_path: "vae/wan2_2_vae_bf16.safetensors".into(),
+                    rel_path: "vae/wan2_2_vae.safetensors".into(),
                     url: hf(
-                        "Kijai/WanVideo_comfy",
-                        "Wan2_2_VAE_bf16.safetensors",
+                        "Comfy-Org/Wan-2.2",
+                        "split_files/vae/wan2.2_vae.safetensors",
                     ),
-                    size_bytes: 1_409_401_152,
-                    sha256: Some("0e913a2ca571c75fcb63385a8edadcca73454af5842596cb1ad11e4142590996".into()),
+                    size_bytes: 1_409_400_960,
+                    sha256: Some("e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156".into()),
                 },
             ],
-            total_bytes: 18_140_394_688,
+            total_bytes: 18_144_966_705,
             capabilities: MediaCapabilities {
                 text_to_image: false,
                 image_edit: false,
@@ -434,26 +441,27 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                 max_reference_images: 0,
                 inpaint: false,
                 text_to_video: true,
-                // TI2V conditions on a start image (and end image via API).
+                // TI2V conditions on a start frame (official i2v example).
                 image_to_video: true,
                 min_video_frames: 9,
                 max_video_frames: 121,
             },
-            est_vram_mb: 16_000,
+            est_vram_mb: 14_000,
             est_ram_mb: 20_000,
             min_vram_mb: 0,
             min_ram_mb: 14_000,
             quality: QualityTier(2),
             speed: 1,
             license: "Apache-2.0".into(),
-            description: "Wan 2.2 TI2V 5B — text AND image-to-video at 720p-class. ~18 GB; the recommended video model for 12–16 GB VRAM.".into(),
+            description: "Wan 2.2 TI2V 5B — text AND image-to-video. ~18 GB; shares UMT5-XXL with Wan 2.1. Heavier than Wan 2.1: needs ~14 GB free RAM.".into(),
             defaults: ModelDefaults {
-                width: 704,
-                height: 1280,
+                // Official sd.cpp DGL example settings for this checkpoint.
+                width: 480,
+                height: 832,
                 steps: 20,
-                cfg_scale: 5.0,
+                cfg_scale: 6.0,
                 video_frames: 33,
-                fps: 24,
+                fps: 16,
             },
         },
     ]
