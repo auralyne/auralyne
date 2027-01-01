@@ -18,6 +18,9 @@ const BRAND_RULES: &[(&str, &[&str])] = &[
     ("deepseek", &["deepseek"]),
     ("janus", &["janus"]),
     ("llama", &["llama"]),
+    // Meta non-Llama brands (Muse Glimmer…) — precise needles only:
+    // llama/meta-llama entries are already claimed by the llama rule.
+    ("meta", &["muse-glimmer", "muse_glimmer", "meta-models/"]),
     ("mistral", &["mistral", "mixtral", "magistral", "devstral",
         "codestral", "pixtral", "ministral", "voxtral"]),
     ("medgemma", &["medgemma"]),
@@ -146,6 +149,8 @@ mod tests {
         assert_eq!(detect_slug("Kimi K2", Some("moonshotai/Kimi-K2-GGUF"), None, "Moonshot"), Some("kimi"));
         assert_eq!(detect_slug("LFM2 24B A2B", Some("LiquidAI/LFM2-24B-A2B-GGUF"), Some("lfm2"), "LiquidAI"), Some("liquid"));
         assert_eq!(detect_slug("LFM3 Coder 1.7B", Some("LiquidAI/LFM3-Coder-1.7B-GGUF"), Some("lfm3"), "LiquidAI"), Some("liquid"));
+        assert_eq!(detect_slug("Muse-Glimmer-1.5-30B-GGUF", Some("unsloth/Muse-Glimmer-1.5-30B-GGUF"), None, "unsloth"), Some("meta"));
+        assert_eq!(detect_slug("Llama 3.3 70B", Some("meta-models/Meta-Llama-3.3-70B-GGUF"), Some("llama"), "Meta"), Some("llama"));
         assert_eq!(detect_slug("Unknown Fine-tune 7B", Some("someone/random-gguf"), Some("llama"), "Someone"), Some("llama"));
         assert_eq!(detect_slug("Totally Random 1B", Some("x/y"), None, "x"), None);
     }

@@ -110,6 +110,9 @@ BRAND_RULES = [
     ("deepseek",    ["deepseek"]),
     ("janus",       ["janus"]),
     ("llama",       ["llama"]),
+    # Meta non-Llama brands (Muse Glimmer…) — precise needles only:
+    # llama/meta-llama entries are already claimed by the llama rule.
+    ("meta",        ["muse-glimmer", "muse_glimmer", "meta-models/"]),
     ("mistral",     ["mistral", "mixtral", "magistral", "devstral",
                      "codestral", "pixtral", "ministral", "voxtral"]),
     ("medgemma",    ["medgemma"]),
@@ -217,6 +220,7 @@ def brand_slug(m):
 def svg_for(slug):
     colors = {
         "qwen": "#615CED", "deepseek": "#4D6BFE", "llama": "#0467DF",
+        "meta": "#0082FB",
         "mistral": "#FA520F", "gemma": "#4285F4", "phi": "#00A4EF",
         "glm": "#1F6FEB", "kimi": "#111111", "yi": "#7C3AED",
         "nemotron": "#76B900", "granite": "#0F62FE", "olmo": "#16A34A",
