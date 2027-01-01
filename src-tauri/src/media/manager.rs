@@ -102,6 +102,9 @@ struct JobRecord {
     /// Resolves the awaiting tool call with the final outcome.
     outcome_tx: Option<oneshot::Sender<OutcomeMsg>>,
     last_emit: Instant,
+    /// This job displaced a resident llama-server — on finish, sd-server
+    /// is released once the last yielding job drains (see chat_yield_count).
+    chat_yield: bool,
 }
 
 pub struct MediaManager {
@@ -125,6 +128,11 @@ struct Inner {
     sd_server_used_at: Instant,
     hw_cache: Option<(Instant, HardwareProfile)>,
     next_job: u64,
+    /// How many finished-or-running local jobs displaced a resident
+    /// llama-server. Each completed job that yielded releases sd-server
+    /// once the count drains, so the resumed chat generation can
+    /// reclaim VRAM. >0 means "llama owes us its GPU back".
+    chat_yield_count: usize,
 }
 
 impl MediaManager {
@@ -148,6 +156,7 @@ impl MediaManager {
                 sd_server_used_at: Instant::now(),
                 hw_cache: None,
                 next_job: 0,
+                chat_yield_count: 0,
             }),
             providers: ProviderStore::new(&media_dir),
         })
@@ -419,6 +428,18 @@ impl MediaManager {
     pub async fn release_for_chat(self: &Arc<Self>) {
         let srv = {
             let mut inner = self.inner.lock().unwrap();
+            // Never pull the engine from under an active job — a second
+            // conversation's send must not kill an in-flight generation.
+            // The next send_message retries the yield once it finishes.
+            let busy = inner.jobs.values().any(|r| {
+                !matches!(
+                    r.job.state,
+                    JobState::Completed | JobState::Failed | JobState::Cancelled
+                )
+            });
+            if busy {
+                return;
+            }
             inner.sd_server.take()
         };
         if let Some(mut srv) = srv {
@@ -528,6 +549,7 @@ impl MediaManager {
                 approval_tx: None,
                 outcome_tx: Some(outcome_tx),
                 last_emit: Instant::now(),
+                chat_yield: false,
             },
         );
         (id, outcome_rx)
@@ -654,7 +676,10 @@ impl MediaManager {
 
         let binary = self.ensure_engine_binary(&engine_dir).await?;
         self.ensure_model_files(job_id, &model_dir, &model).await?;
-        self.yield_llama_for_media().await;
+        let yielded = self.yield_llama_for_media().await;
+        if yielded {
+            self.update_job(job_id, |r| r.chat_yield = true);
+        }
         self.preflight_resources(&model).await?;
         self.ensure_server(&binary).await?;
         let base = self.server_base().await.unwrap();
@@ -698,21 +723,27 @@ impl MediaManager {
     /// engine loads. The next chat message respawns it lazily — the
     /// conversation context lives in the DB, so the restart is
     /// transparent.
-    async fn yield_llama_for_media(&self) {
+    async fn yield_llama_for_media(&self) -> bool {
         let proc_arc = self.llama.lock().await.server_process.clone();
         let running = proc_arc.lock().await.is_some();
-        if running {
-            crate::logging::log_info_backend(
-                "[Media] yielding llama-server for media generation",
-            );
-            let llama = self.llama.lock().await;
-            if let Err(e) = llama.stop_server().await {
-                crate::logging::log_info_backend(&format!(
-                    "[Media] llama stop failed (continuing): {}",
-                    e
-                ));
-            }
+        if !running {
+            return false;
         }
+        crate::logging::log_info_backend(
+            "[Media] yielding llama-server for media generation",
+        );
+        let llama = self.llama.lock().await;
+        if let Err(e) = llama.stop_server().await {
+            crate::logging::log_info_backend(&format!(
+                "[Media] llama stop failed (continuing): {}",
+                e
+            ));
+        }
+        // Remember we displaced the chat model: finish_job releases
+        // sd-server once the last such job ends so llama can respawn
+        // with the GPU back.
+        self.inner.lock().unwrap().chat_yield_count += 1;
+        true
     }
 
     /// Live resource gate, run AFTER the llama yield so VRAM numbers are
@@ -1408,12 +1439,13 @@ impl MediaManager {
     /// Called by the spawned pipeline task: mark terminal state, resolve
     /// the tool waiter, emit final event.
     async fn finish_job(self: &Arc<Self>, job_id: &str, result: Result<MediaOutcome, MediaError>) {
-        let (outcome_tx, snapshot) = {
+        let (outcome_tx, snapshot, mut srv) = {
             let mut inner = self.inner.lock().unwrap();
             let rec = match inner.jobs.get_mut(job_id) {
                 Some(r) => r,
                 None => return,
             };
+            let was_yield = rec.chat_yield;
             match &result {
                 Ok(o) => {
                     rec.job.state = JobState::Completed;
@@ -1433,8 +1465,30 @@ impl MediaManager {
                 }
             }
             let snap = rec.job.clone();
-            (rec.outcome_tx.take(), snap)
+            let outcome_tx = rec.outcome_tx.take();
+            // `rec` borrow ends here — safe to touch the other Inner fields.
+            // This job displaced llama-server: hand the GPU back once the
+            // last yielding job finishes so the resumed chat generation
+            // can respawn llama.cpp without VRAM contention.
+            let srv = if was_yield {
+                inner.chat_yield_count = inner.chat_yield_count.saturating_sub(1);
+                if inner.chat_yield_count == 0 {
+                    inner.sd_server.take()
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
+            (outcome_tx, snap, srv)
         };
+
+        if let Some(s) = srv.as_mut() {
+            crate::logging::log_info_backend(
+                "[Media] job done — releasing sd-server so llama.cpp can resume",
+            );
+            let _ = s.shutdown().await;
+        }
 
         if let Some(tx) = outcome_tx {
             let final_result = match result {
