@@ -46,6 +46,21 @@ pub async fn media_decide_install(
         .map_err(|e| e.user_message)
 }
 
+/// Uninstall a catalog media model (deletes its payload files, clears
+/// any settings pin). Shared encoder/VAE files used by other catalog
+/// models are preserved.
+#[tauri::command]
+pub async fn media_uninstall_model(
+    state: State<'_, AppState>,
+    model_id: String,
+) -> Result<(), String> {
+    state
+        .media
+        .uninstall_model(&model_id)
+        .await
+        .map_err(|e| e.user_message)
+}
+
 /// Read media settings (provider mode, preferred model, idle unload…).
 #[tauri::command]
 pub async fn media_get_settings(state: State<'_, AppState>) -> Result<MediaSettings, String> {

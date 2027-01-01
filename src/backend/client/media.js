@@ -19,6 +19,10 @@ export const mediaApi = {
         return await this.invoke('media_decide_install', { jobId, approve });
     },
 
+    async mediaUninstallModel(modelId) {
+        return await this.invoke('media_uninstall_model', { modelId });
+    },
+
     async mediaGetSettings() {
         return await this.invoke('media_get_settings');
     },

@@ -594,6 +594,67 @@ impl MediaManager {
         Ok(())
     }
 
+    /// Uninstall a catalog model: refuses while a job uses it, stops
+    /// sd-server (it may hold safetensors open), deletes the payload
+    /// files not shared with other catalog models, and clears any
+    /// settings pin pointing at it.
+    pub async fn uninstall_model(&self, model_id: &str) -> MediaResult<()> {
+        let model = catalog::find_model(model_id).ok_or_else(|| {
+            MediaError::new(
+                MediaErrorCode::ModelNotFound,
+                format!("unknown media model '{model_id}'"),
+            )
+        })?;
+        {
+            let inner = self.inner.lock().unwrap();
+            let busy = inner.jobs.values().any(|r| {
+                r.job.model_id.as_deref() == Some(model_id)
+                    && !matches!(
+                        r.job.state,
+                        JobState::Completed | JobState::Failed | JobState::Cancelled
+                    )
+            });
+            if busy {
+                return Err(MediaError::new(
+                    MediaErrorCode::Cancelled,
+                    "a generation using this model is still running",
+                ));
+            }
+        }
+        let srv = {
+            let mut inner = self.inner.lock().unwrap();
+            inner.sd_server.take()
+        };
+        if let Some(mut srv) = srv {
+            let _ = srv.shutdown().await;
+        }
+        let failed = super::install::remove_model_files(&self.models_dir, &model);
+        if !failed.is_empty() {
+            return Err(MediaError::new(
+                MediaErrorCode::Internal,
+                format!(
+                    "could not delete {} file(s) — they may be locked by another app",
+                    failed.len()
+                ),
+            ));
+        }
+        let mut s = self.settings();
+        let mut dirty = false;
+        if s.preferred_model_id == model_id {
+            s.preferred_model_id.clear();
+            dirty = true;
+        }
+        if s.preferred_video_model_id == model_id {
+            s.preferred_video_model_id.clear();
+            dirty = true;
+        }
+        if dirty {
+            self.save_settings(&s)?;
+        }
+        crate::logging::log_info_backend(&format!("[Media] uninstalled model {model_id}"));
+        Ok(())
+    }
+
     /// VRAM yield: called by send_message before the chat model spawns.
     /// Kills sd-server so llama.cpp gets the GPU back; the next media
     /// job respawns it transparently.

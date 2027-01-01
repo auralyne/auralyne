@@ -16,7 +16,7 @@
 //! from zero.
 
 use super::errors::{MediaError, MediaErrorCode, MediaResult};
-use super::types::{EngineAsset, MediaFile};
+use super::types::{CatalogModel, EngineAsset, MediaFile};
 use futures_util::StreamExt;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -490,4 +490,40 @@ pub fn engine_is_ready(engine_dir: &Path) -> bool {
 /// Shared cancel flag helper for callers holding Arc<AtomicBool>.
 pub fn cancel_flag() -> Arc<AtomicBool> {
     Arc::new(AtomicBool::new(false))
+}
+
+/// Delete a catalog model's payload files (final + `.part` partials)
+/// under `root`. Files still referenced by OTHER catalog models —
+/// shared text encoders/VAEs — are kept. Returns the paths that could
+/// not be removed (e.g. locked by a running engine).
+pub fn remove_model_files(root: &Path, model: &CatalogModel) -> Vec<PathBuf> {
+    let all = super::catalog::catalog_models();
+    let shared: std::collections::HashSet<&str> = all
+        .iter()
+        .filter(|m| m.id != model.id)
+        .flat_map(|m| m.files.iter().map(|f| f.rel_path.as_str()))
+        .collect();
+    let mut failed = Vec::new();
+    for f in &model.files {
+        if shared.contains(f.rel_path.as_str()) {
+            continue;
+        }
+        for suffix in ["", ".part"] {
+            let p = root.join(format!("{}{}", f.rel_path, suffix));
+            if p.exists() && std::fs::remove_file(&p).is_err() {
+                failed.push(p);
+            }
+        }
+        // Prune emptied type folders (checkpoints/, vae/, …) — remove_dir
+        // only succeeds on empty dirs, so shared leftovers are safe.
+        let file_path = root.join(&f.rel_path);
+        let mut dir = file_path.parent().map(Path::to_path_buf);
+        while let Some(d) = dir {
+            if d == root || std::fs::remove_dir(&d).is_err() {
+                break;
+            }
+            dir = d.parent().map(Path::to_path_buf);
+        }
+    }
+    failed
 }

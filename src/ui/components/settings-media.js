@@ -41,6 +41,13 @@ export class SettingsMediaMethods {
                     </span>
                 </div>
                 <select id="media-video-model-select" class="settings-select" style="max-width:280px"></select>
+                <div class="settings-param-head" style="margin-top:14px">
+                    <span class="settings-param-name">
+                        <label class="settings-param-label">${t('Installed models')}</label>
+                    </span>
+                </div>
+                <p class="settings-section-desc" style="margin-top:0">${t('Downloaded generation models stored on this machine.')}</p>
+                <div id="media-models-list"></div>
                 <div class="settings-param-head" style="margin-top:10px">
                     <span class="settings-param-name">
                         <label class="settings-param-label" for="media-size-select">${t('Default image size')}</label>
@@ -157,6 +164,53 @@ export class SettingsMediaMethods {
             ).join('') + cloudOptions('video');
             videoModelEl.value = this._mediaSettings.preferred_video_model_id || '';
             videoModelEl.onchange = () => save({ preferred_video_model_id: videoModelEl.value });
+        }
+
+        // Installed models: list + delete (shared encoder/VAE files used
+        // by other catalog models are preserved by the backend).
+        const modelsList = document.getElementById('media-models-list');
+        if (modelsList) {
+            const installed = (status?.models || []).filter(m => m.installed);
+            if (!installed.length) {
+                modelsList.innerHTML = `<div class="settings-hint">${t('Nothing downloaded yet — models install automatically on first use.')}</div>`;
+            } else {
+                const fmtSize = (b) => {
+                    if (!b) return '';
+                    if (b >= 1e9) return `${(b / 1e9).toFixed(1)} GB`;
+                    if (b >= 1e6) return `${(b / 1e6).toFixed(0)} MB`;
+                    return `${(b / 1e3).toFixed(0)} KB`;
+                };
+                modelsList.innerHTML = installed.map(m => `
+                    <div class="provider-row media-provider-row">
+                        <div class="provider-row-head">
+                            <div class="provider-row-info">
+                                <span class="provider-row-name">${this.escapeHtml(m.name || m.id)}</span>
+                                <span class="provider-row-meta">
+                                    ${m.kind === 'video' ? t('Video') : t('Image')} · ${fmtSize(m.size_bytes)}
+                                    ${this._mediaSettings.preferred_model_id === m.id || this._mediaSettings.preferred_video_model_id === m.id ? ` · ${t('pinned')}` : ''}
+                                </span>
+                            </div>
+                            <button class="mp-btn mp-btn-ghost media-model-delete" data-model-id="${this.escapeHtml(m.id)}">${t('Delete')}</button>
+                        </div>
+                    </div>`).join('');
+                modelsList.querySelectorAll('.media-model-delete').forEach(btn => {
+                    btn.onclick = async () => {
+                        const id = btn.dataset.modelId;
+                        const name = installed.find(m => m.id === id)?.name || id;
+                        if (!confirm(t('Delete "{name}"? This frees disk space; it will re-download if used again.', { name }))) return;
+                        btn.disabled = true;
+                        try {
+                            await tauriClient.mediaUninstallModel(id);
+                            this.showToast?.(t('Model deleted'));
+                            await this.loadMediaSection();
+                        } catch (e) {
+                            console.error('[MEDIA] uninstall failed:', e);
+                            btn.disabled = false;
+                            this.showToast?.(`${t('Could not delete model')}: ${e}`, true);
+                        }
+                    };
+                });
+            }
         }
 
         const sizeEl = document.getElementById('media-size-select');
