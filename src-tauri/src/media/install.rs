@@ -169,15 +169,31 @@ async fn download_one(
         if cancel.load(Ordering::Relaxed) {
             return Err(MediaError::cancelled());
         }
-        let chunk = match stream.next().await {
-            Some(Ok(c)) => c,
-            Some(Err(e)) => {
+        // Per-chunk read timeout: connect_timeout only covers the
+        // handshake — a stalled HF stream would otherwise hang the job
+        // forever while the UI bar looks frozen. 120 s without a single
+        // byte is a dead connection, not a slow one; the .part file is
+        // kept so the next attempt resumes where it stopped.
+        let chunk = match tokio::time::timeout(
+            std::time::Duration::from_secs(120),
+            stream.next(),
+        )
+        .await
+        {
+            Err(_) => {
+                return Err(MediaError::new(
+                    MediaErrorCode::NetworkError,
+                    format!("{}: download stalled (no data for 120s)", file.rel_path),
+                ))
+            }
+            Ok(Some(Ok(c))) => c,
+            Ok(Some(Err(e))) => {
                 return Err(MediaError::new(
                     MediaErrorCode::DownloadFailed,
                     format!("{}: stream {}", file.rel_path, e),
                 ))
             }
-            None => break,
+            Ok(None) => break,
         };
         tokio::io::AsyncWriteExt::write_all(&mut out, &chunk)
             .await

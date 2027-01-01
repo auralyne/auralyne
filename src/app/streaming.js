@@ -282,13 +282,26 @@ export class StreamingMethods {
             // terminal states drop the widget (the tool line shows the
             // outcome in the message flow).
             window.__TAURI__.event.listen('media_job_update', (event) => {
-                const job = _mediaPayload(event.payload);
+                let job = _mediaPayload(event.payload);
                 if (!job || !job.id) return;
                 if (!this.pendingMediaJobs) this.pendingMediaJobs = new Map();
                 const prev = this.pendingMediaJobs.get(job.id);
                 // Keep the install payload fields if a job update arrives
                 // for a job still awaiting approval.
-                this.pendingMediaJobs.set(job.id, { ...(prev || {}), ...job });
+                const merged = { ...(prev || {}), ...job };
+                // Download throughput (EMA) so the UI can show MB/s —
+                // a silent multi-GB download looks frozen without it.
+                const now = Date.now();
+                if (prev && typeof job.bytes_done === 'number' && typeof prev.bytes_done === 'number') {
+                    const dt = (now - (prev._t || now)) / 1000;
+                    if (dt > 0.3) {
+                        const inst = Math.max(0, (job.bytes_done - prev.bytes_done) / dt);
+                        merged._rateBps = prev._rateBps ? prev._rateBps * 0.6 + inst * 0.4 : inst;
+                    }
+                }
+                merged._t = now;
+                this.pendingMediaJobs.set(job.id, merged);
+                job = merged;
                 // A generate_* tool call owns an in-chat canvas card:
                 // it consumes the progress events and the composer
                 // widget stays hidden for this job.

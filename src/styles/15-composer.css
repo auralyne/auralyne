@@ -444,13 +444,19 @@
 }
 
 /* ===== Media generation widgets ===== */
+.composer-widget-media {
+    width: 100%;
+}
+
 .composer-widget-media .media-job-card {
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     border-radius: 12px;
     background: var(--bg-tertiary);
     padding: 10px 14px;
-    max-width: 560px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
 }
 
 .media-job-head {

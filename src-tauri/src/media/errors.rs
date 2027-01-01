@@ -108,7 +108,7 @@ impl MediaErrorCode {
                 "Not enough video memory for this generation. Try a smaller model or close other GPU apps."
             }
             MediaErrorCode::InsufficientRam => {
-                "Not enough system memory for this generation."
+                "Not enough free system memory — close other apps (browser, games) and retry, or choose a lighter model in Settings."
             }
             MediaErrorCode::InsufficientDisk => {
                 "Not enough disk space to download the required files."

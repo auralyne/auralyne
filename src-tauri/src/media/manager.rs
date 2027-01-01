@@ -707,6 +707,30 @@ impl MediaManager {
         let model = chosen.model.clone();
         intent::check_capability(&model.capabilities, intent, req.reference_images.len())?;
 
+        // Early RAM gate: fail BEFORE a multi-GB download when the
+        // machine plainly cannot run this model afterwards. Post-yield
+        // free RAM is estimated as free_now + llama-server RSS (the
+        // yield below reclaims it). The authoritative live check still
+        // runs after the yield — apps can eat RAM during the download.
+        {
+            let free = hardware::ram_free_mb_now();
+            let llama_mb = match self.llama_pid().await {
+                Some(pid) => hardware::process_rss_mb(pid),
+                None => 0,
+            };
+            let est_free = free + llama_mb;
+            if est_free * 2 < model.min_ram_mb as u64 {
+                return Err(MediaError::new(
+                    MediaErrorCode::InsufficientRam,
+                    format!(
+                        "estimated free RAM after chat-model unload: {} MB (need > {} MB)",
+                        est_free,
+                        model.min_ram_mb / 2
+                    ),
+                ));
+            }
+        }
+
         // Shared model-dir root (see status()): rel_path carries the
         // sd.cpp type folder, files from different models coexist.
         let model_dir = self.models_dir.clone();
@@ -786,7 +810,30 @@ impl MediaManager {
         // sd-server once the last such job ends so llama can respawn
         // with the GPU back.
         self.inner.lock().unwrap().chat_yield_count += 1;
+        // The kill is asynchronous: the OS needs a moment to reclaim
+        // the server's RAM. Poll until free memory stops growing so the
+        // live preflight below reads the post-unload reality, not a
+        // mid-teardown snapshot (max ~4 s).
+        let mut prev = 0u64;
+        for _ in 0..10 {
+            tokio::time::sleep(Duration::from_millis(400)).await;
+            let now = hardware::ram_free_mb_now();
+            if now <= prev.saturating_add(32) {
+                break;
+            }
+            prev = now;
+        }
         true
+    }
+
+    /// Pid of the resident llama-server child, when tracked.
+    async fn llama_pid(&self) -> Option<u32> {
+        let proc_arc = self.llama.lock().await.server_process.clone();
+        let pid = {
+            let guard = proc_arc.lock().await;
+            guard.as_ref().and_then(|c| c.id())
+        };
+        pid
     }
 
     /// Live resource gate, run AFTER the llama yield so VRAM numbers are

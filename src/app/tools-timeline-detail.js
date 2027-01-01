@@ -788,10 +788,7 @@ export class ToolTimelineDetailMethods {
                 entry.fill.style.width = `${pct}%`;
             }
             if (entry.sub) {
-                const showSub = job.state === 'installing' && job.bytes_total > 0;
-                entry.sub.textContent = showSub
-                    ? `${this._fmtBytes(job.bytes_done / 1048576)} / ${this._fmtBytes(job.bytes_total / 1048576)}`
-                    : '';
+                entry.sub.textContent = this._mediaBytesSub ? this._mediaBytesSub(job) : '';
             }
             return true;
         }

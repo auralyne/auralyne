@@ -47,6 +47,23 @@ pub async fn detect_hardware(
     hw
 }
 
+/// Live free RAM in MB with a fresh sysinfo refresh — used by the
+/// early (pre-download) and post-yield resource gates.
+pub fn ram_free_mb_now() -> u64 {
+    let mut sys = sysinfo::System::new();
+    sys.refresh_memory();
+    sys.available_memory() / (1024 * 1024)
+}
+
+/// Resident memory of a process in MB (0 when the pid is gone).
+pub fn process_rss_mb(pid: u32) -> u64 {
+    let mut sys = sysinfo::System::new();
+    sys.refresh_processes();
+    sys.process(sysinfo::Pid::from_u32(pid))
+        .map(|p| p.memory() / (1024 * 1024))
+        .unwrap_or(0)
+}
+
 fn preferred_backend(hw: &HardwareProfile) -> Option<String> {
     let vendor = hw.gpu_vendor.as_deref().unwrap_or("").to_lowercase();
     let name = hw.gpu_name.as_deref().unwrap_or("").to_lowercase();

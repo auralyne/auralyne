@@ -381,6 +381,15 @@ export class CardsMethods {
         return `${Math.round(bytes / 1024 / 1024)} MB`;
     }
 
+    // "1.2 GB / 9.8 GB · 12.4 MB/s" — the rate makes a slow download
+    // visibly alive instead of looking frozen.
+    _mediaBytesSub(job) {
+        if (!(job && job.bytes_total > 0)) return '';
+        let s = `${this._fmtBytes(job.bytes_done / 1048576)} / ${this._fmtBytes(job.bytes_total / 1048576)}`;
+        if (job._rateBps > 512 * 1024) s += ` · ${(job._rateBps / 1048576).toFixed(1)} MB/s`;
+        return s;
+    }
+
     // Patch an already-rendered media job widget in place. Returns true
     // when the widget was found and updated — callers must NOT rebuild
     // the whole composer panel on every progress tick (it flickers).
@@ -401,9 +410,9 @@ export class CardsMethods {
             fill.style.width = `${pct}%`;
         }
         let sub = card.querySelector('.media-job-sub');
-        const showSub = job.state === 'installing' && job.bytes_total > 0;
+        const showSub = job.bytes_total > 0 && job.bytes_done > 0;
         if (showSub) {
-            const text = `${this._fmtBytes(job.bytes_done / 1024 / 1024)} / ${this._fmtBytes(job.bytes_total / 1024 / 1024)}`;
+            const text = this._mediaBytesSub(job);
             if (sub) {
                 sub.textContent = text;
             } else {
