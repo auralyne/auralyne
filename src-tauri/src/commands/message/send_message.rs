@@ -88,6 +88,18 @@ pub async fn send_message(
     println!("[MODE] Operation mode: {:?}", operation_mode);
     println!("[SEND] enter conv={:?} content_len={}", conversation_id, content.len());
 
+    // Severity-max chat screening: sexual content involving minors,
+    // sexual violence and serious-crime facilitation are refused
+    // before reaching ANY model — including uncensored local ones.
+    // (Media generation has its own richer pipeline-level screen.)
+    if let Err(reason) = crate::media::safety::check_chat_severity(&content) {
+        crate::logging::log_info_backend(&format!(
+            "[Safety] chat message blocked: {}",
+            reason
+        ));
+        return Err(format!("Request blocked by content policy: {}", reason));
+    }
+
     // Get the actual model loaded in the backend
     let mut current_model = state.current_model.lock().await.clone();
     println!("[INFERENCE] Current loaded model: {}", current_model);
