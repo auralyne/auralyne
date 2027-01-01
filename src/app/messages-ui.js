@@ -367,6 +367,9 @@ export class MessagesUiMethods {
                     } else {
                         messageContent.appendChild(timeline);
                     }
+                    // Generated media (image/video) renders as inline cards
+                    // right after the tool timeline on reload too.
+                    this.appendReloadMediaCards && this.appendReloadMediaCards(timeline, toolCalls);
                 }
             }
         }

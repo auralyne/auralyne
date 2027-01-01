@@ -380,6 +380,43 @@ export class CardsMethods {
         return `${Math.round(bytes / 1024 / 1024)} MB`;
     }
 
+    // Patch an already-rendered media job widget in place. Returns true
+    // when the widget was found and updated — callers must NOT rebuild
+    // the whole composer panel on every progress tick (it flickers).
+    _updateMediaJobWidget(job) {
+        const card = document.querySelector(`.media-job-card[data-job-id="${job.id}"]`);
+        if (!card) return false;
+        if (this._mediaJobTerminal(job)) {
+            // Terminal states need the panel rebuild to drop the widget.
+            this.renderComposerPanel();
+            return true;
+        }
+        const kindLabel = job.kind === 'video' ? t('Video') : t('Image');
+        const title = card.querySelector('.media-job-title');
+        if (title) title.textContent = `${kindLabel} — ${this._mediaStageLabel(job)}`;
+        const fill = card.querySelector('.media-job-fill');
+        if (fill) {
+            const pct = Math.max(0, Math.min(100, Math.round((job.progress || 0) * 100)));
+            fill.style.width = `${pct}%`;
+        }
+        let sub = card.querySelector('.media-job-sub');
+        const showSub = job.state === 'installing' && job.bytes_total > 0;
+        if (showSub) {
+            const text = `${this._fmtBytes(job.bytes_done / 1024 / 1024)} / ${this._fmtBytes(job.bytes_total / 1024 / 1024)}`;
+            if (sub) {
+                sub.textContent = text;
+            } else {
+                sub = document.createElement('div');
+                sub.className = 'media-job-sub';
+                sub.textContent = text;
+                card.appendChild(sub);
+            }
+        } else if (sub) {
+            sub.remove();
+        }
+        return true;
+    }
+
     _mediaStageLabel(job) {
         const stage = job.stage || job.state || '';
         const map = {
@@ -388,6 +425,7 @@ export class CardsMethods {
             installing: t('Installing'),
             installing_engine: t('Installing engine'),
             installing_model: t('Downloading model'),
+            verifying: t('Verifying files'),
             preparing: t('Preparing'),
             generating: t('Generating'),
             generating_api: t('Generating (cloud)'),

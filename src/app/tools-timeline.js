@@ -259,6 +259,9 @@ export class ToolTimelineMethods {
             result: record.result,
         });
         this.updateToolDiffBadge(record);
+        // Media results (generate_image/video) surface as an inline card
+        // in the message flow, not only inside the tool detail.
+        this.insertLiveMediaResultCard && this.insertLiveMediaResultCard(record);
         this.refreshTaskflowOps && this.refreshTaskflowOps();
     }
 

@@ -26,7 +26,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tokio::sync::{oneshot, Mutex as TokioMutex};
@@ -236,7 +236,12 @@ impl MediaManager {
     {
         let mut inner = self.inner.lock().unwrap();
         if let Some(rec) = inner.jobs.get_mut(id) {
+            let prev_stage = rec.job.stage.clone();
             f(rec);
+            // A stage change (e.g. downloading → verifying) is meaningful
+            // enough to emit immediately — otherwise a long silent phase
+            // (sha256 of multi-GB files) would leave the UI stale.
+            let stage_changed = rec.job.stage != prev_stage;
             let now = Instant::now();
             // State transitions always emit; progress is throttled.
             let transitioned = matches!(
@@ -249,7 +254,7 @@ impl MediaManager {
                     | JobState::Failed
                     | JobState::Cancelled
             );
-            if transitioned || now.duration_since(rec.last_emit) > Duration::from_millis(350) {
+            if transitioned || stage_changed || now.duration_since(rec.last_emit) > Duration::from_millis(350) {
                 rec.last_emit = now;
                 let snapshot = rec.job.clone();
                 drop(inner);
@@ -851,12 +856,21 @@ impl MediaManager {
             return Err(MediaError::cancelled());
         }
 
-        // Engine first (smaller), then model files.
+        // Engine first (smaller), then model files. Progress is reported
+        // on ONE byte scale across both phases (engine zip bytes + model
+        // bytes) so the bar never jumps backwards or stalls at a phase
+        // boundary.
+        let eng_done = std::sync::Arc::new(AtomicU64::new(0));
+        let eng_total = std::sync::Arc::new(AtomicU64::new(0));
         if !engine_ready {
-            self.install_engine(job_id, asset, engine, engine_dir).await?;
+            self.install_engine(
+                job_id, asset, engine, engine_dir,
+                eng_done.clone(), eng_total.clone(), model_bytes,
+            )
+            .await?;
         }
         if !model_ready {
-            self.install_model(job_id, model_dir, model).await?;
+            self.install_model(job_id, model_dir, model, eng_total).await?;
         }
         Ok(())
     }
@@ -867,6 +881,9 @@ impl MediaManager {
         asset: &EngineAsset,
         engine: &EngineSpec,
         engine_dir: &Path,
+        eng_done: std::sync::Arc<AtomicU64>,
+        eng_total: std::sync::Arc<AtomicU64>,
+        model_bytes: u64,
     ) -> MediaResult<()> {
         self.update_job(job_id, |r| {
             r.job.state = JobState::Installing;
@@ -876,12 +893,14 @@ impl MediaManager {
         let dir = engine_dir.to_path_buf();
         let jid = job_id.to_string();
         let prog = |done: u64, total: u64| {
+            eng_done.store(done, Ordering::Relaxed);
+            eng_total.store(total, Ordering::Relaxed);
+            // Global scale: engine bytes + the model bytes still to come.
+            let grand_total = total.saturating_add(model_bytes).max(1);
             self.update_job(&jid, |r| {
                 r.job.bytes_done = done;
-                if total > 0 {
-                    r.job.bytes_total = total;
-                    r.job.progress = (done as f32 / total as f32 * 0.5).min(0.5);
-                }
+                r.job.bytes_total = grand_total;
+                r.job.progress = (done as f64 / grand_total as f64).min(0.99) as f32;
             });
         };
         let binary = super::install::install_engine_zip(
@@ -905,6 +924,7 @@ impl MediaManager {
         job_id: &str,
         model_dir: &Path,
         model: &CatalogModel,
+        eng_total: std::sync::Arc<AtomicU64>,
     ) -> MediaResult<()> {
         self.update_job(job_id, |r| {
             r.job.state = JobState::Installing;
@@ -914,15 +934,29 @@ impl MediaManager {
         let dir = model_dir.to_path_buf();
         let files = model.files.clone();
         let jid = job_id.to_string();
-        let total = model.total_bytes;
+        // Engine bytes already on disk count as done; the bar continues
+        // on the same scale instead of restarting at 50%.
+        let engine_bytes = eng_total.load(Ordering::Relaxed);
+        let model_bytes = model.total_bytes.max(1);
+        let grand_total = engine_bytes.saturating_add(model_bytes).max(1);
         let prog = |done: u64, _t: u64| {
+            let grand_done = engine_bytes.saturating_add(done);
             self.update_job(&jid, |r| {
-                r.job.bytes_done = done;
-                r.job.bytes_total = total;
-                r.job.progress = 0.5 + (done as f32 / total.max(1) as f32 * 0.45).min(0.45);
+                r.job.bytes_done = grand_done;
+                r.job.bytes_total = grand_total;
+                r.job.progress = (grand_done as f64 / grand_total as f64).min(0.99) as f32;
             });
         };
-        super::install::download_files(&dir, &files, cancel.as_ref(), &prog).await?;
+        let verifier = {
+            let mgr = self.clone();
+            let vjid = job_id.to_string();
+            move || {
+                mgr.update_job(&vjid, |r| {
+                    r.job.stage = "verifying".into();
+                });
+            }
+        };
+        super::install::download_files(&dir, &files, cancel.as_ref(), &prog, &verifier).await?;
         Ok(())
     }
 
@@ -967,7 +1001,8 @@ impl MediaManager {
                 r.job.bytes_done = done;
             });
         };
-        super::install::download_files(&dir, &files, cancel.as_ref(), &prog).await?;
+        let noop_verify = || {};
+        super::install::download_files(&dir, &files, cancel.as_ref(), &prog, &noop_verify).await?;
         Ok(())
     }
 

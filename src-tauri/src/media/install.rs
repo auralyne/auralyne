@@ -31,6 +31,7 @@ pub async fn download_files(
     files: &[MediaFile],
     cancel: &AtomicBool,
     on_progress: &(dyn Fn(u64, u64) + Send + Sync),
+    on_verify: &(dyn Fn() + Send + Sync),
 ) -> MediaResult<()> {
     let total: u64 = files.iter().map(|f| f.size_bytes).sum();
     // Preflight: need total + 5% margin on the target volume.
@@ -63,7 +64,7 @@ pub async fn download_files(
         if cancel.load(Ordering::Relaxed) {
             return Err(MediaError::cancelled());
         }
-        download_one(&client, root, file, cancel, &mut done, total, on_progress).await?;
+        download_one(&client, root, file, cancel, &mut done, total, on_progress, on_verify).await?;
     }
     Ok(())
 }
@@ -106,6 +107,7 @@ async fn download_one(
     done: &mut u64,
     total: u64,
     on_progress: &(dyn Fn(u64, u64) + Send + Sync),
+    on_verify: &(dyn Fn() + Send + Sync),
 ) -> MediaResult<()> {
     let dest = final_path(root, &file.rel_path);
     let part = part_path(root, &file.rel_path);
@@ -201,9 +203,15 @@ async fn download_one(
         ));
     }
 
-    // SHA-256 verification when the catalog pins one.
+    // SHA-256 verification when the catalog pins one. Runs on a blocking
+    // thread: hashing multi-GB files in debug builds takes minutes and
+    // must not stall the async runtime (UI progress, llama streaming…).
     if let Some(expected) = &file.sha256 {
-        let actual = sha256_file(&part)?;
+        on_verify();
+        let part_for_hash = part.clone();
+        let actual = tokio::task::spawn_blocking(move || sha256_file(&part_for_hash))
+            .await
+            .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))??;
         if !actual.eq_ignore_ascii_case(expected) {
             let _ = std::fs::remove_file(&part);
             return Err(MediaError::new(
@@ -262,7 +270,16 @@ pub async fn install_engine_zip(
     let zip_dir = dest_dir.join("_dl");
     std::fs::create_dir_all(&zip_dir).ok();
     let mut total = 0u64;
-    let mut downloaded = 0u64;
+    // Resume-aware: bytes already sitting in .part files count as done.
+    let mut downloaded: u64 = zips
+        .iter()
+        .map(|u| {
+            let fname = u.rsplit('/').next().unwrap_or("engine.zip");
+            std::fs::metadata(zip_dir.join(format!("{}.part", fname)))
+                .map(|m| m.len())
+                .unwrap_or(0)
+        })
+        .sum();
 
     for (i, url) in zips.iter().enumerate() {
         let fname = url.rsplit('/').next().unwrap_or("engine.zip").to_string();

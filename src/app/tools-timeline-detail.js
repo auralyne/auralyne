@@ -168,11 +168,10 @@ export class ToolTimelineDetailMethods {
         return detail;
     }
 
-    // Generated image/video preview for generate_image/generate_video
-    // tool calls. The file is fetched lazily as a data URL only when the
-    // detail panel is opened — never blocks the timeline render.
-    buildMediaDetail(record) {
-        if (!['generate_image', 'generate_video'].includes(record.name)) return null;
+    // Parse a generate_image/generate_video tool result into its media
+    // payload, or null when the call did not produce a viewable file.
+    parseMediaToolResult(record) {
+        if (!record || !['generate_image', 'generate_video'].includes(record.name)) return null;
         const res = record.result;
         if (!res) return null;
         let parsed = null;
@@ -181,8 +180,144 @@ export class ToolTimelineDetailMethods {
         } catch {
             return null;
         }
-        const mediaPath = parsed && parsed.media_path;
-        if (!mediaPath || parsed.status !== 'completed') return null;
+        if (!parsed || parsed.status !== 'completed' || !parsed.media_path) return null;
+        return parsed;
+    }
+
+    // Inline media card rendered directly in the message flow (not inside
+    // the collapsible tool detail): the generated image/video is a first-
+    // class result of the turn, so it must be visible without expanding
+    // anything. Inserted right after the tool timeline group.
+    buildMediaResultCard(record) {
+        const parsed = this.parseMediaToolResult(record);
+        if (!parsed) return null;
+        const mediaPath = parsed.media_path;
+
+        const card = document.createElement('div');
+        card.className = 'media-result-card';
+
+        const frame = document.createElement('div');
+        frame.className = 'media-result-frame';
+        const loading = document.createElement('div');
+        loading.className = 'media-result-loading';
+        loading.textContent = t('Loading media…');
+        frame.appendChild(loading);
+        card.appendChild(frame);
+
+        const openFile = () => {
+            tauriClient.mediaRevealFile(mediaPath).catch(() => {});
+        };
+
+        tauriClient.mediaFileDataUrl(mediaPath).then(url => {
+            frame.innerHTML = '';
+            const isVideo = (parsed.mime_type || '').startsWith('video')
+                || /\.(mp4|webm|mov|m4v)$/i.test(mediaPath);
+            if (isVideo) {
+                const v = document.createElement('video');
+                v.src = url;
+                v.controls = true;
+                v.loop = true;
+                v.muted = true;
+                v.playsInline = true;
+                v.className = 'media-result-media';
+                frame.appendChild(v);
+            } else {
+                const img = document.createElement('img');
+                img.src = url;
+                img.className = 'media-result-media';
+                img.alt = parsed.prompt || 'generated image';
+                img.addEventListener('click', openFile);
+                img.style.cursor = 'zoom-in';
+                frame.appendChild(img);
+            }
+        }).catch(() => {
+            frame.innerHTML = '';
+            const err = document.createElement('div');
+            err.className = 'media-result-loading';
+            err.textContent = t('Could not load the generated file.');
+            frame.appendChild(err);
+        });
+
+        const info = document.createElement('div');
+        info.className = 'media-result-info';
+        if (parsed.prompt) {
+            const prompt = document.createElement('div');
+            prompt.className = 'media-result-prompt';
+            prompt.textContent = parsed.prompt;
+            info.appendChild(prompt);
+        }
+        const bits = [];
+        if (parsed.width && parsed.height) bits.push(`${parsed.width}×${parsed.height}`);
+        if (parsed.elapsed_seconds != null) bits.push(`${Math.round(parsed.elapsed_seconds)}s`);
+        if (parsed.model) bits.push(parsed.model);
+        else if (parsed.provider) bits.push(parsed.provider);
+        if (bits.length > 0) {
+            const meta = document.createElement('div');
+            meta.className = 'media-result-meta';
+            meta.textContent = bits.join(' · ');
+            info.appendChild(meta);
+        }
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'media-result-open';
+        openBtn.textContent = t('Open file');
+        openBtn.addEventListener('click', openFile);
+        info.appendChild(openBtn);
+        card.appendChild(info);
+        return card;
+    }
+
+    // First insertion anchor after a tool timeline: skips over media
+    // cards already placed there so successive results keep their order.
+    _mediaCardAnchor(timelineEl) {
+        let anchor = timelineEl;
+        while (anchor.nextElementSibling
+            && anchor.nextElementSibling.classList.contains('media-result-card')) {
+            anchor = anchor.nextElementSibling;
+        }
+        return anchor;
+    }
+
+    // Live path: a generate_* tool just completed — pin its result card
+    // right after the tool timeline, before any later text/tool phase.
+    insertLiveMediaResultCard(record) {
+        const card = this.buildMediaResultCard(record);
+        if (!card) return;
+        const tl = record.line && record.line.closest('.tool-timeline');
+        if (tl) {
+            this._mediaCardAnchor(tl).insertAdjacentElement('afterend', card);
+        } else {
+            const contentDiv = record.line && record.line.closest('.message-content');
+            if (!contentDiv) return;
+            contentDiv.appendChild(card);
+        }
+        this.requestStreamScroll && this.requestStreamScroll();
+    }
+
+    // Reload path: persisted tool calls — append one card per successful
+    // media generation, in call order, right after the timeline.
+    appendReloadMediaCards(timelineEl, toolCalls) {
+        if (!timelineEl) return;
+        const sorted = [...(toolCalls || [])]
+            .filter(tc => !tc.taskflow_step)
+            .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+        for (const tc of sorted) {
+            const card = this.buildMediaResultCard({
+                name: tc.tool_name || '',
+                result: tc.result ?? null,
+            });
+            if (!card) continue;
+            this._mediaCardAnchor(timelineEl).insertAdjacentElement('afterend', card);
+        }
+    }
+
+    // Generated image/video preview for generate_image/generate_video
+    // tool calls. The file is fetched lazily as a data URL only when the
+    // detail panel is opened — never blocks the timeline render.
+    buildMediaDetail(record) {
+        const parsed = this.parseMediaToolResult(record);
+        if (!parsed) return null;
+        const mediaPath = parsed.media_path;
 
         const wrap = document.createElement('div');
         wrap.className = 'tool-media-preview';

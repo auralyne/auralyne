@@ -1210,6 +1210,7 @@ export default {
     "Installing": "Installation",
     "Installing engine": "Installation du moteur",
     "Downloading model": "Téléchargement du modèle",
+    "Verifying files": "Vérification des fichiers",
     "Preparing": "Préparation",
     "Generating": "Génération",
     "Generating (cloud)": "Génération (cloud)",

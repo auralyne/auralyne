@@ -572,3 +572,69 @@
     color: var(--text-primary);
     border-color: var(--text-tertiary);
 }
+
+/* ===== Generated media card in the message flow ===== */
+.media-result-card {
+    margin: 10px 0 4px;
+    max-width: 560px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-secondary, rgba(255,255,255,0.02));
+}
+
+.media-result-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    min-height: 72px;
+}
+
+.media-result-media {
+    display: block;
+    max-width: 100%;
+    max-height: 520px;
+    width: auto;
+    height: auto;
+}
+
+.media-result-loading {
+    padding: 28px 16px;
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+}
+
+.media-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px 12px;
+}
+
+.media-result-prompt {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+
+.media-result-meta {
+    font-size: 0.72rem;
+    color: var(--text-tertiary);
+}
+
+.media-result-open {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.media-result-open:hover {
+    color: var(--text-primary);
+    border-color: var(--text-tertiary);
+}

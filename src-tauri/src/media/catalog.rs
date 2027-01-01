@@ -141,7 +141,7 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                     "v1-5-pruned-emaonly.safetensors",
                 ),
                 size_bytes: 4_265_146_304,
-                sha256: None,
+                sha256: Some("6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa".into()),
             }],
             total_bytes: 4_265_146_304,
             capabilities: img_ckpt(true, true, true, 1),
@@ -177,7 +177,7 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                         "sd_xl_base_1.0_0.9vae.safetensors",
                     ),
                     size_bytes: 6_938_078_334,
-                    sha256: None,
+                    sha256: Some("e6bb9ea85bbf7bf6478a7c6d18b71246f22e95d41bcdd80ed40aa212c33cfeff".into()),
                 },
                 MediaFile {
                     // fp16 VAE fix — the recipe's optional `vae` slot.
@@ -187,7 +187,7 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                         "sdxl_vae.safetensors",
                     ),
                     size_bytes: 334_641_162,
-                    sha256: None,
+                    sha256: Some("235745af8d86bf4a4c1b5b4f529868b37019a10f7c0b2e79ad0abca3a22bc6e1".into()),
                 },
             ],
             total_bytes: 7_272_719_496,
@@ -224,7 +224,7 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                         "split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors",
                     ),
                     size_bytes: 2_838_303_560,
-                    sha256: None,
+                    sha256: Some("be531024cd9018cb5b48c40cfbb6a6191645b1c792eb8bf4f8c1c6e10f924dc5".into()),
                 },
                 MediaFile {
                     rel_path: "text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors".into(),
@@ -233,7 +233,7 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                         "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
                     ),
                     size_bytes: 6_735_906_897,
-                    sha256: None,
+                    sha256: Some("c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68".into()),
                 },
                 MediaFile {
                     rel_path: "vae/wan_2.1_vae.safetensors".into(),
@@ -242,7 +242,7 @@ pub fn catalog_models() -> Vec<CatalogModel> {
                         "split_files/vae/wan_2.1_vae.safetensors",
                     ),
                     size_bytes: 253_815_318,
-                    sha256: None,
+                    sha256: Some("2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b".into()),
                 },
             ],
             total_bytes: 9_828_025_775,

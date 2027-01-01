@@ -289,9 +289,9 @@ export class StreamingMethods {
                 // Keep the install payload fields if a job update arrives
                 // for a job still awaiting approval.
                 this.pendingMediaJobs.set(job.id, { ...(prev || {}), ...job });
-                if (['awaiting_approval'].includes(job.state)) {
-                    // Install widget owns this state.
-                }
+                // Patch the live widget in place — rebuilding the whole
+                // composer panel on every progress tick flickers.
+                if (this._updateMediaJobWidget && this._updateMediaJobWidget(job)) return;
                 this.renderComposerPanel();
             });
 
