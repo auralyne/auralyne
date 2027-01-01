@@ -128,7 +128,7 @@ export class MpShellMethods {
                 </div>
                 <div class="mp-card-title">
                     <h3>${esc(model.name)}</h3>
-                    <span class="mp-card-publisher">${esc(model.publisher || SOURCE_LABELS[model.source] || model.source)}</span>
+                    <span class="mp-card-publisher">${esc(model.publisher || SOURCE_LABELS[model.source] || model.source)}${_sh.libTrustedPublisher(model) ? ` <span class="mp-chip mp-chip-verified" title="${esc(t('Verified publisher'))}">${esc(t('verified'))}</span>` : ''}</span>
                 </div>
                 ${score}
             </div>

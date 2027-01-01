@@ -211,6 +211,30 @@ export const libIsImageGen = (m) => {
         && libAnyTok(h, LIB_IMAGE_TECH);
 };
 
+// Publishers we consider trustworthy in the library: official model labs,
+// the llama.cpp/audio.cpp orgs, and the best-known GGUF quantizers plus
+// vetted media-model publishers (checked against their HF/GitHub presence).
+// Unknown publishers are NOT hidden — they just rank below trusted ones on
+// the relevance sort.
+const LIB_TRUSTED_PUBLISHERS = new Set([
+    // official labs / organizations
+    'qwen', 'google', 'nvidia', 'ggml-org', 'openbmb', 'tencent',
+    'ibm-granite', 'liquidai', 'microsoft', 'meta-llama', 'mistralai',
+    'allenai', 'databricks', 'snowflake', 'jetbrains', 'krafton',
+    'jinaai', 'nomic-ai', 'mixedbread-ai', 'funaudiollm', 'pfnet',
+    'llm-jp', 'localai-io', 'second-state', 'gpustack', 'aleph-alpha',
+    'hcompany', 'zyphra', 'ifm', 'audio-cpp', 'kandinskylab',
+    'sulphurai', 'diffuspace', 'atomicchat', 'grootteam', 'radixark',
+    'ente-ai',
+    // known quantizers / vetted community publishers
+    'unsloth', 'unslothai', 'bartowski', 'quantstack', 'city96',
+    'deepbeepmeep', 'videorebirthai', 'phil2sat', 'mradermacher',
+    'maziyarpanahi', 'serveurperso', 'antirez', 'handy-computer',
+    'ornith-ai', 'empero-ai', 'compendiumlabs',
+]);
+export const libTrustedPublisher = (m) =>
+    LIB_TRUSTED_PUBLISHERS.has(String(m.publisher || '').trim().toLowerCase());
+
 export const LIBRARY_CATEGORIES = [
     { id: 'coding',      label: 'Coding',            icon: 'code', desc: 'Models specialized in programming',
       pred: m => libHas(m, 'coding', 'code') },

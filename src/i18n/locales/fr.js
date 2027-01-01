@@ -703,6 +703,8 @@ export default {
     "Theoretical estimates — never real measurements.": "Estimations théoriques – jamais de mesures réelles.",
     "No file": "Aucun fichier",
     "Publisher": "Éditeur",
+    "verified": "vérifié",
+    "Verified publisher": "Éditeur vérifié",
     "Quantizations": "Quantifications",
     "Min. size": "Min. taille",
     "Compatibility": "Compatibilité",

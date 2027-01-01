@@ -2,7 +2,7 @@
 // Methods are mixed into MarketplacePanel.prototype (see utils/mixins.js).
 
 import * as _sh from './mpShared.js';
-const { esc, mpMatch, icon, LIBRARY_CATEGORIES } = _sh;
+const { esc, mpMatch, icon, LIBRARY_CATEGORIES, libTrustedPublisher } = _sh;
 
 import { modelService } from '../../services/model/ModelService.js';
 import tauriClient from '../../backend/TauriClient.js';
@@ -117,6 +117,13 @@ export class MpLibraryMethods {
         if (cs.arch !== 'all') ms = ms.filter(m => m.architecture === cs.arch);
         if (cs.quant !== 'all') ms = ms.filter(m => this.libQuantName(m) === cs.quant);
         if (cs.size !== 'any') ms = ms.filter(m => this.libSizeBucket(m) === cs.size);
+        // Relevance sort surfaces vetted publishers (official labs, known
+        // quantizers) first — unknown publishers stay reachable below.
+        if (cs.sort === 'relevance') {
+            ms = ms.map((m, i) => [m, i])
+                .sort((a, b) => (Number(libTrustedPublisher(b[0])) - Number(libTrustedPublisher(a[0]))) || (a[1] - b[1]))
+                .map(x => x[0]);
+        }
         // Popularity/date sorts bypass the relevance score, so models
         // that cannot run on this machine (best quant = Incompatible)
         // would surface at the top. Hide them from those sorts — they
