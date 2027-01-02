@@ -44,13 +44,81 @@ impl SdServer {
     }
 }
 
+/// Directories that may carry the AMD HIP runtime needed by the ROCm
+/// sd.cpp build — its release zip ships no hipblas/rocblas libraries and
+/// expects a host ROCm install. We borrow the HIP runtime that llama.cpp
+/// ROCm builds already bundle, the managed runtime dir, and the HIP SDK.
+pub fn hip_runtime_dirs(llama_path: Option<&Path>, app_data_dir: &Path) -> Vec<PathBuf> {
+    let hip_lib = if cfg!(windows) {
+        "hipblas.dll"
+    } else {
+        "libhipblas.so"
+    };
+    let mut dirs: Vec<PathBuf> = Vec::new();
+    let push_if = |d: PathBuf, dirs: &mut Vec<PathBuf>| {
+        if d.join(hip_lib).is_file() && !dirs.contains(&d) {
+            dirs.push(d);
+        }
+    };
+    if let Some(p) = llama_path {
+        push_if(p.to_path_buf(), &mut dirs);
+    }
+    for d in crate::runtime::unsloth::rocm_dirs() {
+        push_if(d.clone(), &mut dirs);
+    }
+    // Managed runtimes: <data>/runtime/<name>/ — flat extracts or
+    // bin/(Release)/ layouts.
+    if let Ok(rd) = std::fs::read_dir(app_data_dir.join("runtime")) {
+        for e in rd.flatten() {
+            let base = e.path();
+            for cand in [
+                base.clone(),
+                base.join("bin"),
+                base.join("bin").join("Release"),
+                base.join("Release"),
+            ] {
+                push_if(cand, &mut dirs);
+            }
+        }
+    }
+    #[cfg(windows)]
+    {
+        // AMD HIP SDK installs under C:\Program Files\AMD\ROCm\<ver>\bin.
+        if let Ok(rd) = std::fs::read_dir(r"C:\Program Files\AMD\ROCm") {
+            for e in rd.flatten() {
+                push_if(e.path().join("bin"), &mut dirs);
+            }
+        }
+    }
+    dirs
+}
+
+/// PATH value with `dirs` prepended, or None when there is nothing to add.
+fn path_env_with(dirs: &[PathBuf]) -> Option<std::ffi::OsString> {
+    if dirs.is_empty() {
+        return None;
+    }
+    let mut path = std::ffi::OsString::new();
+    for d in dirs {
+        path.push(d);
+        path.push(";");
+    }
+    if let Some(existing) = std::env::var_os("PATH") {
+        path.push(existing);
+    }
+    Some(path)
+}
+
 /// Spawn `sd-server --model-dir <dir>` on the first free port in
 /// [FIRST_PORT, FIRST_PORT+PORT_TRIES) and wait for the capabilities
 /// endpoint. `log_path` receives stdout+stderr (mirrors llama-server.log).
+/// `extra_path_dirs` are prepended to the child's PATH — used to expose
+/// HIP runtime DLLs to the ROCm engine build.
 pub async fn spawn(
     binary: &Path,
     model_dir: &Path,
     log_dir: &Path,
+    extra_path_dirs: &[PathBuf],
 ) -> MediaResult<SdServer> {
     std::fs::create_dir_all(log_dir)
         .map_err(|e| MediaError::new(MediaErrorCode::Internal, e.to_string()))?;
@@ -87,6 +155,9 @@ pub async fn spawn(
             cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
         }
         cmd.kill_on_drop(true);
+        if let Some(path) = path_env_with(extra_path_dirs) {
+            cmd.env("PATH", path);
+        }
 
         let mut child = match cmd.spawn() {
             Ok(c) => c,
@@ -337,7 +408,7 @@ pub fn slot_for_rel_path(rel_path: &str) -> String {
 
 /// Convenience smoke test used right after install: the binary must
 /// answer `--help` (or `--version`) within 15 s.
-pub async fn smoke_test(binary: &Path) -> MediaResult<()> {
+pub async fn smoke_test(binary: &Path, extra_path_dirs: &[PathBuf]) -> MediaResult<()> {
     let mut cmd = tokio::process::Command::new(binary);
     cmd.arg("--help")
         .stdin(Stdio::null())
@@ -348,6 +419,9 @@ pub async fn smoke_test(binary: &Path) -> MediaResult<()> {
         cmd.creation_flags(0x0800_0000);
     }
     cmd.kill_on_drop(true);
+    if let Some(path) = path_env_with(extra_path_dirs) {
+        cmd.env("PATH", path);
+    }
     let child = cmd.spawn().map_err(|e| {
         MediaError::new(MediaErrorCode::RuntimeUnavailable, e.to_string())
     })?;

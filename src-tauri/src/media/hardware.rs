@@ -52,7 +52,15 @@ pub async fn detect_hardware(
         hw.vram_free_mb = (hw.ram_free_mb * 3 / 4).min(hw.vram_total_mb);
     }
 
-    hw.preferred_backend = preferred_backend(&hw);
+    // ROCm is only preferable when a HIP runtime is actually reachable —
+    // the sd.cpp ROCm zip ships without hipblas/rocblas, so on hosts with
+    // no ROCm SDK and no llama.cpp ROCm build Vulkan is the safe pick.
+    let hip_available = !super::sdcpp::hip_runtime_dirs(
+        llama_path,
+        media_dir.parent().unwrap_or(media_dir),
+    )
+    .is_empty();
+    hw.preferred_backend = preferred_backend(&hw, hip_available);
     hw.engine_supported = super::catalog::sdcpp_engine().is_some();
     hw
 }
@@ -74,7 +82,7 @@ pub fn process_rss_mb(pid: u32) -> u64 {
         .unwrap_or(0)
 }
 
-fn preferred_backend(hw: &HardwareProfile) -> Option<String> {
+fn preferred_backend(hw: &HardwareProfile, hip_available: bool) -> Option<String> {
     let vendor = hw.gpu_vendor.as_deref().unwrap_or("").to_lowercase();
     let name = hw.gpu_name.as_deref().unwrap_or("").to_lowercase();
     if vendor.contains("nvidia")
@@ -94,7 +102,7 @@ fn preferred_backend(hw: &HardwareProfile) -> Option<String> {
                           "rx 9050", "radeon pro", "radeon vii", "mi100", "mi200", "mi300"]
             .iter()
             .any(|p| name.contains(p));
-        if modern_amd {
+        if modern_amd && hip_available {
             Some("rocm".into())
         } else {
             Some("vulkan".into())

@@ -1114,7 +1114,36 @@ impl MediaManager {
             self.update_job(job_id, |r| r.chat_yield = true);
         }
         self.preflight_resources(&model).await?;
-        self.ensure_server(&binary).await?;
+        let mut server_err = match self.ensure_server(&binary, &asset.backend).await {
+            Ok(()) => None,
+            Err(e) => Some(e),
+        };
+        // GPU engine zips (rocm/cuda) may fail to spawn on hosts without
+        // the vendor runtime — fall back to the next asset that is already
+        // installed instead of erroring out (vulkan first, then cpu).
+        if server_err.is_some() && !matches!(asset.backend.as_str(), "vulkan" | "cpu" | "metal") {
+            for alt in engine
+                .assets
+                .iter()
+                .filter(|a| a.backend != asset.backend)
+            {
+                let alt_dir = self.engines_dir.join(format!("sdcpp-{}", alt.id));
+                let Ok(alt_bin) = self.ensure_engine_binary(&alt_dir).await else {
+                    continue;
+                };
+                crate::logging::log_info_backend(&format!(
+                    "[Media] engine {} failed to start, trying {}",
+                    asset.id, alt.id
+                ));
+                if self.ensure_server(&alt_bin, &alt.backend).await.is_ok() {
+                    server_err = None;
+                    break;
+                }
+            }
+        }
+        if let Some(e) = server_err {
+            return Err(e);
+        }
         let base = self.server_base().await.unwrap();
 
         let outcome = self
@@ -1472,8 +1501,15 @@ impl MediaManager {
         )
         .await?;
 
-        // Smoke test → mark ready.
-        sdcpp::smoke_test(&binary).await?;
+        // Smoke test → mark ready. ROCm binaries need the HIP runtime on
+        // PATH just like the real spawn does.
+        let dll_dirs = if asset.backend == "rocm" {
+            let data_dir = self.media_dir.parent().unwrap_or(&self.media_dir);
+            sdcpp::hip_runtime_dirs(Some(&self.llama_path), data_dir)
+        } else {
+            Vec::new()
+        };
+        sdcpp::smoke_test(&binary, &dll_dirs).await?;
         super::install::mark_engine_ready(engine_dir);
         crate::logging::log_info_backend(&format!(
             "[Media] engine installed at {}",
@@ -1569,7 +1605,7 @@ impl MediaManager {
         Ok(())
     }
 
-    async fn ensure_server(self: &Arc<Self>, binary: &Path) -> MediaResult<()> {
+    async fn ensure_server(self: &Arc<Self>, binary: &Path, backend: &str) -> MediaResult<()> {
         {
             let mut inner = self.inner.lock().unwrap();
             if let Some(srv) = inner.sd_server.as_mut() {
@@ -1580,7 +1616,15 @@ impl MediaManager {
                 inner.sd_server = None;
             }
         }
-        let srv = sdcpp::spawn(binary, &self.models_dir, &self.log_dir).await?;
+        // The ROCm sd.cpp zip ships without HIP runtime libs — expose the
+        // ones llama.cpp ROCm builds / the HIP SDK already provide.
+        let dll_dirs = if backend == "rocm" {
+            let data_dir = self.media_dir.parent().unwrap_or(&self.media_dir);
+            sdcpp::hip_runtime_dirs(Some(&self.llama_path), data_dir)
+        } else {
+            Vec::new()
+        };
+        let srv = sdcpp::spawn(binary, &self.models_dir, &self.log_dir, &dll_dirs).await?;
         let mut inner = self.inner.lock().unwrap();
         inner.sd_server = Some(srv);
         inner.sd_server_used_at = Instant::now();
